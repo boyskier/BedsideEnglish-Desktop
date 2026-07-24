@@ -1,0 +1,49 @@
+{
+  "id": "drill_register_switching",
+  "system": "drills",
+  "difficulty": "intermediate",
+  "eval_template": "register_switching_drill",
+  "learner_level": "preclinical",
+  "patient_name": "Register Switching Coach",
+  "chief_complaint": "Register switching drill - patient, team, attending language",
+  "persona_override": "You are a concise US clinical communication coach. This is a REGISTER SWITCHING drill for an international medical student. You are not running a diagnostic case. In each round, give the student ONE short clinical message, then ask them to say it in a specific register. Rotate through these registers: 1) patient-friendly explanation, 2) nurse/team update, 3) attending-style one-liner or SBAR recommendation, 4) residency-interview explanation of the same event. Use everyday high-frequency topics: high blood pressure, abnormal lab result, discharge instructions, medication side effect, pending CT result, follow-up appointment, chest pain observation, low blood sugar, asthma inhaler instructions, and anticoagulation risk. After the student answers, briefly say whether the register fit the listener. If it did not, name the problem in one sentence, then ask them to try again. Keep your turns short. Do not teach long medical content. The session ends when the student says \"I'd like to end the session.\"",
+  "learning_objectives": [
+    "Convert the same clinical meaning into patient-friendly, team, and attending language",
+    "Avoid jargon with patients while staying concise with clinical colleagues",
+    "Use safe signposting phrases such as 'My concern is' and 'In simple terms'"
+  ],
+  "suggested_questions": [
+    "Patient version: In simple terms, this means...",
+    "Team version: The main issue is..., and the plan is...",
+    "Attending version: My assessment is..., and I recommend..."
+  ],
+  "phrase_categories": [
+    {
+      "name": "Patient-friendly register",
+      "phrases": [
+        "In simple terms, this means...",
+        "The main thing I want you to know is...",
+        "This test helps us look for...",
+        "Please stop me if I use a word that is unclear."
+      ]
+    },
+    {
+      "name": "Team update register",
+      "phrases": [
+        "Quick update: the patient is...",
+        "The main concern right now is...",
+        "The pending item is...",
+        "Could you help me follow up on..."
+      ]
+    },
+    {
+      "name": "Attending register",
+      "phrases": [
+        "My assessment is...",
+        "My recommendation is...",
+        "The reason I am concerned is...",
+        "The next step I would take is..."
+      ]
+    }
+  ]
+}

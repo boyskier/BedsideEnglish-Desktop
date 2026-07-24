@@ -1,0 +1,53 @@
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.spec
+!MedVoiceTrainer.spec
+.eggs/
+
+# ── Virtual environments ────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Database and user data (never commit) ──────────────────────
+db/sessions.db
+db/sessions_fresh.db
+db/backups/
+db/cost_reports/
+data/custom/
+data/audio/
+data/listening_audio_cache/
+
+# ── API keys and secrets ────────────────────────────────────────
+.env
+*.env.local
+*.env.*.local
+
+# ── OS files ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE files ──────────────────────────────────────────────────
+.idea/
+.vscode/
+.VSCodeCounter/
+*.sublime-project
+*.sublime-workspace
+
+# ── Test artifacts ─────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ── PyInstaller ────────────────────────────────────────────────
+*.manifest

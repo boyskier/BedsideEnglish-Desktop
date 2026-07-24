@@ -1,0 +1,66 @@
+{
+  "name": "OET-style Speaking Practice",
+  "output_sections": ["scores", "checklist", "corrections", "anki_cards", "summary"],
+  "metrics": {
+    "grammar": {
+      "label": "Language Control",
+      "anchors": {
+        "9-10": "Accurate and flexible language throughout",
+        "7-8": "Minor errors only; fully intelligible",
+        "5-6": "Errors sometimes distract but do not usually block meaning",
+        "3-4": "Frequent errors with listener effort",
+        "1-2": "Communication often unclear"
+      }
+    },
+    "medical_accuracy": {
+      "label": "Information Giving",
+      "anchors": {
+        "9-10": "Clear, accurate, and tailored health information",
+        "7-8": "Mostly accurate and patient-friendly",
+        "5-6": "Some jargon or incomplete explanation",
+        "3-4": "Information is often unclear or incomplete",
+        "1-2": "Unsafe or misleading information"
+      }
+    },
+    "clinical_reasoning": {
+      "label": "Information Gathering",
+      "anchors": {
+        "9-10": "Purposeful questions uncover concerns and priorities",
+        "7-8": "Good questioning with minor omissions",
+        "5-6": "Basic questions asked; several gaps remain",
+        "3-4": "Unfocused or incomplete questioning",
+        "1-2": "Little useful information gathered"
+      }
+    },
+    "communication_fluency": {
+      "label": "Fluency & Clarity",
+      "anchors": {
+        "9-10": "Comfortably intelligible, natural pace, effective pauses",
+        "7-8": "Mostly fluent and easy to follow",
+        "5-6": "Some hesitation or awkward phrasing",
+        "3-4": "Frequent breakdowns",
+        "1-2": "Hard to understand"
+      }
+    },
+    "professionalism": {
+      "label": "Relationship Building",
+      "anchors": {
+        "9-10": "Empathic, collaborative, and reassuring",
+        "7-8": "Professional and patient-centered",
+        "5-6": "Polite but not very responsive to patient concerns",
+        "3-4": "Misses important emotional cues",
+        "1-2": "Dismissive or unsafe communication"
+      }
+    }
+  },
+  "checklist": [
+    {"item": "opened with rapport and acknowledged the patient's concern", "required": true},
+    {"item": "asked what the patient already understands", "required": true},
+    {"item": "explained the condition in plain language", "required": true},
+    {"item": "explained next steps, follow-up, or safety-net advice", "required": true},
+    {"item": "checked understanding before closing", "required": true},
+    {"item": "invited patient questions", "required": false}
+  ],
+  "empathy_markers": [],
+  "reference_output_type": null
+}

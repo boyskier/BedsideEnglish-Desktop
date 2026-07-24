@@ -1,0 +1,90 @@
+{
+  "name": "Chart-to-Speech Drill",
+  "description": "Evaluates spoken conversion of visible chart information into patient-facing or team-facing clinical English.",
+  "output_sections": [
+    "scores",
+    "checklist",
+    "corrections",
+    "anki_cards",
+    "summary"
+  ],
+  "metrics": {
+    "grammar": {
+      "label": "Grammar & Sentence Control",
+      "anchors": {
+        "9-10": "Clear, controlled sentences with natural clinical phrasing",
+        "7-8": "Minor errors but meaning is consistently clear",
+        "5-6": "Understandable with repeated grammar or wording issues",
+        "3-4": "Frequent errors make the message hard to follow",
+        "1-2": "Language errors block most of the clinical message"
+      }
+    },
+    "medical_accuracy": {
+      "label": "Chart Accuracy",
+      "anchors": {
+        "9-10": "All key chart facts, numbers, and abnormal results are accurate",
+        "7-8": "Nearly all key facts are accurate; only minor omissions",
+        "5-6": "Main idea is correct but some important facts or numbers are missing",
+        "3-4": "Several inaccurate or unsafe chart details",
+        "1-2": "Chart information is mostly wrong or misleading"
+      }
+    },
+    "clinical_reasoning": {
+      "label": "Clinical Organization",
+      "anchors": {
+        "9-10": "Information is prioritized, concise, and organized for the audience",
+        "7-8": "Mostly organized with a clear next step",
+        "5-6": "Some structure but order or prioritization is uneven",
+        "3-4": "Disorganized; listener must reconstruct the situation",
+        "1-2": "No usable clinical structure"
+      }
+    },
+    "communication_fluency": {
+      "label": "Delivery & Number Reading",
+      "anchors": {
+        "9-10": "Smooth delivery; numbers, units, times, and medication doses are easy to understand",
+        "7-8": "Generally smooth; minor hesitation or number-reading issues",
+        "5-6": "Noticeable hesitation; some numbers or units need repetition",
+        "3-4": "Frequent stops or unclear numbers interfere with safety",
+        "1-2": "Delivery blocks understanding of key chart details"
+      }
+    },
+    "professionalism": {
+      "label": "Register & Professionalism",
+      "anchors": {
+        "9-10": "Perfectly adapts register: concise team language or plain patient language as needed",
+        "7-8": "Mostly audience-appropriate and professional",
+        "5-6": "Generally polite but sometimes too technical, vague, or casual",
+        "3-4": "Register often mismatches the audience",
+        "1-2": "Unprofessional or confusing for the audience"
+      }
+    }
+  },
+  "checklist": [
+    {
+      "item": "identified the patient and situation clearly",
+      "required": true
+    },
+    {
+      "item": "reported key abnormal vitals/labs/studies accurately",
+      "required": true
+    },
+    {
+      "item": "used the right register for the audience (team vs patient)",
+      "required": true
+    },
+    {
+      "item": "organized information in a safe clinical sequence",
+      "required": true
+    },
+    {
+      "item": "gave a clear next step, recommendation, or confirmation",
+      "required": true
+    },
+    {
+      "item": "checked understanding or confirmed read-back when appropriate",
+      "required": false
+    }
+  ],
+  "reference_output_type": "spoken_chart_summary"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Clinical English Diagnostic",
+  "output_sections": ["scores", "checklist", "corrections", "anki_cards", "summary"],
+  "metrics": {
+    "grammar": {
+      "label": "Grammar & Sentence Control",
+      "anchors": {
+        "9-10": "Accurate, flexible clinical sentences with only rare slips",
+        "7-8": "Mostly accurate; errors do not block understanding",
+        "5-6": "Frequent errors but meaning is usually recoverable",
+        "3-4": "Errors often force listener repair",
+        "1-2": "Meaning is frequently unclear"
+      }
+    },
+    "medical_accuracy": {
+      "label": "Medical Vocabulary & Plain Language",
+      "anchors": {
+        "9-10": "Precise medical words and patient-friendly translations",
+        "7-8": "Mostly precise; occasional awkward wording",
+        "5-6": "Some inaccurate terms or unexplained jargon",
+        "3-4": "Frequent vocabulary problems",
+        "1-2": "Unsafe or unintelligible medical wording"
+      }
+    },
+    "clinical_reasoning": {
+      "label": "Structure & Organization",
+      "anchors": {
+        "9-10": "Clear signposting, prioritization, and concise organization",
+        "7-8": "Generally organized with minor gaps",
+        "5-6": "Understandable but loosely structured",
+        "3-4": "Hard to follow",
+        "1-2": "No clear organization"
+      }
+    },
+    "communication_fluency": {
+      "label": "Fluency & Intelligibility",
+      "anchors": {
+        "9-10": "Comfortably intelligible with smooth pacing and useful pauses",
+        "7-8": "Mostly intelligible; minor hesitation",
+        "5-6": "Listener effort needed at times",
+        "3-4": "Frequent hesitation or unclear chunks",
+        "1-2": "Communication often breaks down"
+      }
+    },
+    "professionalism": {
+      "label": "Rapport & Repair Strategies",
+      "anchors": {
+        "9-10": "Empathic, safe, and proactive about clarification",
+        "7-8": "Professional and clear with some repair language",
+        "5-6": "Polite but mechanical or limited repair",
+        "3-4": "Misses cues or avoids clarification",
+        "1-2": "Dismissive, unsafe, or unable to repair misunderstandings"
+      }
+    }
+  },
+  "checklist": [
+    {"item": "explained at least one medical concept in patient-friendly English", "required": true},
+    {"item": "asked at least two focused follow-up questions", "required": true},
+    {"item": "gave a concise SBAR or structured handover", "required": true},
+    {"item": "used signposting or summarizing language", "required": true},
+    {"item": "used a clarification or repair phrase when appropriate", "required": false},
+    {"item": "answered an interview-style question with a specific example", "required": true}
+  ],
+  "empathy_markers": [],
+  "reference_output_type": null
+}

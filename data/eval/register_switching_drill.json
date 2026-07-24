@@ -1,0 +1,91 @@
+{
+  "name": "Register Switching Drill - Patient, Team, Attending",
+  "learner_level": "preclinical",
+  "_note": "Skill drill focused on changing the same clinical meaning across patient-friendly language, team communication, and attending-style summaries. This is an English register drill, not a diagnostic simulation.",
+  "output_sections": [
+    "scores",
+    "checklist",
+    "corrections",
+    "anki_cards",
+    "summary"
+  ],
+  "metrics": {
+    "grammar": {
+      "label": "Grammar & Sentence Control",
+      "anchors": {
+        "9-10": "Clear, controlled sentences in all registers",
+        "7-8": "Minor errors; meaning stays clear",
+        "5-6": "Understandable but with repeated sentence problems",
+        "3-4": "Frequent errors make register switching hard to follow",
+        "1-2": "Errors block most communication"
+      }
+    },
+    "medical_accuracy": {
+      "label": "Meaning Preservation",
+      "anchors": {
+        "9-10": "Preserves the clinical meaning accurately while changing register",
+        "7-8": "Mostly preserves meaning with minor imprecision",
+        "5-6": "Gets the gist but drops or changes some important details",
+        "3-4": "Several facts are distorted or invented",
+        "1-2": "Meaning is often wrong or unsafe"
+      }
+    },
+    "clinical_reasoning": {
+      "label": "Register Choice & Structure",
+      "anchors": {
+        "9-10": "Patient version is plain, team version concise, attending version structured",
+        "7-8": "Mostly appropriate register choices",
+        "5-6": "Some mismatch, such as jargon with patients or vague team updates",
+        "3-4": "Often uses the wrong register for the listener",
+        "1-2": "Cannot shift language for different listeners"
+      }
+    },
+    "communication_fluency": {
+      "label": "Fluency Across Versions",
+      "anchors": {
+        "9-10": "Switches smoothly between versions with natural pace",
+        "7-8": "Generally smooth; small hesitation",
+        "5-6": "Noticeable pauses while reformulating",
+        "3-4": "Halting delivery disrupts the exercise",
+        "1-2": "Cannot produce complete spoken versions"
+      }
+    },
+    "professionalism": {
+      "label": "Professional Tone",
+      "anchors": {
+        "9-10": "Tone fits each listener: respectful, clear, and confident",
+        "7-8": "Appropriate tone with minor stiffness",
+        "5-6": "Acceptable but sometimes too casual or too technical",
+        "3-4": "Tone is often mismatched or unclear",
+        "1-2": "Tone would undermine trust or teamwork"
+      }
+    }
+  },
+  "checklist": [
+    {
+      "item": "created a patient-friendly version using plain everyday words",
+      "required": true
+    },
+    {
+      "item": "created a concise team update for a nurse or colleague",
+      "required": true
+    },
+    {
+      "item": "created a structured attending-style summary or recommendation",
+      "required": true
+    },
+    {
+      "item": "preserved the original clinical meaning without inventing facts",
+      "required": true
+    },
+    {
+      "item": "used signposting such as 'In simple terms', 'My concern is', or 'I recommend'",
+      "required": false
+    },
+    {
+      "item": "asked for clarification when the prompt was unclear",
+      "required": false
+    }
+  ],
+  "reference_output_type": "none"
+}

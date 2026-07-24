@@ -1,0 +1,80 @@
+{
+  "id": "chart_sbar_acs",
+  "system": "chart_drills",
+  "difficulty": "intermediate",
+  "eval_template": "chart_speech_drill",
+  "patient_name": "Mr. Robert Lee",
+  "chief_complaint": "ED chest pain chart handoff",
+  "station_minutes": 4,
+  "kickoff_text": "Dr. Patel here. Give me a focused SBAR from the chart, then tell me what you need.",
+  "persona_override": "You are Dr. Anita Patel, the senior resident covering the emergency department. The learner is an IMG medical student calling with a chart-based SBAR handoff. Be brisk but professional. Ask them to start with Situation, then Background, Assessment, and Recommendation. If they miss a key abnormal result, ask one focused follow-up. Do not read the chart to them; they can see it.",
+  "chart_task": {
+    "mode": "team_handoff",
+    "title": "SBAR to senior resident: possible ACS",
+    "audience": "senior resident",
+    "student_goal": "Give a 45-60 second SBAR using the visible ED chart, then make a specific recommendation.",
+    "must_say": [
+      "62-year-old man in ED bay 4 with crushing chest pain",
+      "risk factors: hypertension, type 2 diabetes, smoker",
+      "ECG shows ST depressions in V4-V6",
+      "troponin I is elevated at 0.08 ng/mL",
+      "recommend ACS pathway, aspirin already given, repeat troponin, cardiology review"
+    ]
+  },
+  "clinical_chart": {
+    "patient": {
+      "name": "Mr. Robert Lee",
+      "age": 62,
+      "sex": "male",
+      "location": "ED bay 4"
+    },
+    "chief_complaint": "Crushing substernal chest pain for 90 minutes",
+    "triage_note": "Pain began while walking to the bus. Radiates to left arm. Diaphoretic on arrival. PMH: HTN, T2DM. Smokes 1 pack/day.",
+    "vitals": [
+      {"label": "BP", "value": "158/94 mmHg", "flag": "high"},
+      {"label": "HR", "value": "104/min", "flag": "high"},
+      {"label": "RR", "value": "22/min"},
+      {"label": "SpO2", "value": "96% on room air"},
+      {"label": "Temp", "value": "36.8 C"}
+    ],
+    "labs": [
+      {"test": "Troponin I", "value": "0.08 ng/mL", "range": "<0.04", "flag": "high"},
+      {"test": "Glucose", "value": "224 mg/dL", "flag": "high"},
+      {"test": "Creatinine", "value": "1.0 mg/dL"}
+    ],
+    "studies": [
+      "ECG: ST depressions in V4-V6, no ST elevation",
+      "CXR: no acute cardiopulmonary process"
+    ],
+    "orders": [
+      "Aspirin 325 mg given",
+      "IV access established",
+      "Repeat troponin in 3 hours",
+      "Cardiology consult pending"
+    ]
+  },
+  "phrase_categories": [
+    {
+      "name": "SBAR openings",
+      "phrases": [
+        "Situation: I'm calling about Mr. Lee, a 62-year-old man in ED bay 4 with crushing chest pain.",
+        "Background: He has hypertension, type 2 diabetes, and a smoking history.",
+        "Assessment: I'm concerned about acute coronary syndrome.",
+        "Recommendation: I'd like to start the ACS pathway and have cardiology review him urgently."
+      ]
+    },
+    {
+      "name": "Number reading",
+      "phrases": [
+        "His blood pressure is one fifty-eight over ninety-four.",
+        "His troponin I is zero point zero eight, above the reference range.",
+        "His oxygen saturation is ninety-six percent on room air."
+      ]
+    }
+  ],
+  "learning_objectives": [
+    "Convert ED chart data into a concise SBAR handoff",
+    "Read vitals and troponin values clearly",
+    "State a specific recommendation instead of only describing findings"
+  ]
+}

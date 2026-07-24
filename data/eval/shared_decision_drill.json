@@ -1,0 +1,87 @@
+{
+  "name": "Shared Decision-Making Drill — Deciding With the Patient",
+  "learner_level": "preclinical",
+  "_note": "Skill drill. Standard 4 metric keys re-pitched: medical_accuracy = balanced/plain-language options, clinical_reasoning slot = shared decision-making (the focus), communication_fluency = clarity of explanation.",
+  "output_sections": [
+    "scores",
+    "checklist",
+    "corrections",
+    "anki_cards",
+    "summary"
+  ],
+  "metrics": {
+    "grammar": {
+      "label": "Grammar & Sentences",
+      "anchors": {
+        "9-10": "Clear, well-formed sentences throughout",
+        "7-8": "Occasional minor errors; meaning always clear",
+        "5-6": "Some errors but understandable",
+        "3-4": "Frequent errors; listener must work",
+        "1-2": "Errors block most sentences"
+      }
+    },
+    "medical_accuracy": {
+      "label": "Balanced, Plain-language Options",
+      "anchors": {
+        "9-10": "Presents options with pros and cons in clear lay language, no jargon, no bias",
+        "7-8": "Mostly balanced and plain; minor jargon",
+        "5-6": "Explains options but unevenly or with some jargon",
+        "3-4": "Mentions options only vaguely or pushes one heavily",
+        "1-2": "Dictates a single plan; no real options given"
+      }
+    },
+    "clinical_reasoning": {
+      "label": "Shared Decision-Making",
+      "anchors": {
+        "9-10": "Explicitly elicits values, checks understanding, and decides together with the patient",
+        "7-8": "Asks the patient's preference and involves them in the choice",
+        "5-6": "Some attempt to involve the patient but mostly leads them",
+        "3-4": "Token involvement; effectively decides for the patient",
+        "1-2": "No attempt to involve the patient at all"
+      }
+    },
+    "communication_fluency": {
+      "label": "Clarity of Explanation",
+      "anchors": {
+        "9-10": "Explanations are smooth, well-structured, and easy to follow",
+        "7-8": "Generally clear with minor stumbles",
+        "5-6": "Understandable but disorganised in places",
+        "3-4": "Confusing or rambling explanations",
+        "1-2": "Cannot explain the options intelligibly"
+      }
+    },
+    "professionalism": {
+      "label": "Respect & Empathy",
+      "anchors": {
+        "9-10": "Treats the patient as an equal partner; respects autonomy throughout",
+        "7-8": "Respectful and warm; acknowledges the patient's views",
+        "5-6": "Polite but somewhat paternalistic",
+        "3-4": "Dismissive of the patient's preferences",
+        "1-2": "Disrespects the patient's autonomy"
+      }
+    }
+  },
+  "checklist": [
+    {
+      "item": "presented more than one reasonable option",
+      "required": true
+    },
+    {
+      "item": "explained benefits and downsides in plain language",
+      "required": true
+    },
+    {
+      "item": "checked the patient's existing understanding",
+      "required": false
+    },
+    {
+      "item": "explicitly asked what matters to the patient / their preference",
+      "required": true
+    },
+    {
+      "item": "reached the decision together rather than dictating it",
+      "required": true
+    }
+  ],
+  "reference_output_type": "none"
+}

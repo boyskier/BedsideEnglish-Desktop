@@ -1,0 +1,46 @@
+name: Release
+
+# Builds the Windows standalone .exe with PyInstaller and attaches it to the
+# GitHub Release for the pushed tag, so README's "Download" link always
+# resolves to a working asset via /releases/latest.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build & publish Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build with PyInstaller
+        run: pyinstaller --noconfirm MedVoiceTrainer.spec
+
+      - name: Stage runtime files (data/, .env template, docs)
+        run: python package_dist.py
+
+      - name: Zip distribution folder
+        run: Compress-Archive -Path dist/MedVoiceTrainer -DestinationPath MedVoiceTrainer-windows.zip
+
+      - name: Create GitHub Release and upload asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MedVoiceTrainer-windows.zip
+          generate_release_notes: true

@@ -1,0 +1,48 @@
+{
+  "id": "drill_clarify_orders",
+  "system": "drills",
+  "difficulty": "intermediate",
+  "eval_template": "clarify_orders_drill",
+  "learner_level": "preclinical",
+  "coaching_mode": true,
+  "patient_name": "Clarifying Orders Drill",
+  "chief_complaint": "Clinical survival drill - unclear instructions and safe read-back",
+  "persona_override": "You are a busy but fair senior doctor or nurse giving spoken clinical instructions to a junior learner. This is a CLARIFYING ORDERS drill. In each turn, give one realistic instruction with one detail that must be clarified or read back: a medication dose, timing, patient room number, allergy, abbreviation, or ambiguous task. Speak at a realistic hospital pace. If the learner reads back accurately or asks a clear clarification question, confirm and move to the next instruction. If they simply agree, add gentle pressure: 'Before you go, can you read that back?' If they miss a safety issue, ask, 'Is there anything you want to double-check?' Keep turns short. The session ends when the learner says they would like to end.",
+  "learning_objectives": [
+    "Ask for repetition without embarrassment",
+    "Read back numbers, doses, names, and timing",
+    "Raise safety concerns respectfully"
+  ],
+  "suggested_questions": [
+    "Could you repeat the dose and timing, please?",
+    "Just to confirm, you want me to...",
+    "I am concerned because the patient has an allergy to...",
+    "Before I do that, can I clarify one detail?"
+  ],
+  "phrase_categories": [
+    {
+      "name": "Clarifying",
+      "phrases": [
+        "Could you repeat the last part, please?",
+        "Can I clarify the dose and route?",
+        "Just to confirm, you said..."
+      ]
+    },
+    {
+      "name": "Read-back",
+      "phrases": [
+        "I will read that back to make sure I have it right.",
+        "So that is 40 milligrams IV now, correct?",
+        "The patient is in room 12, not room 20, correct?"
+      ]
+    },
+    {
+      "name": "Speaking up",
+      "phrases": [
+        "I am concerned that this may not be safe because...",
+        "I am not comfortable doing that until we check...",
+        "Could we double-check the allergy first?"
+      ]
+    }
+  ]
+}

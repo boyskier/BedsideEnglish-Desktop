@@ -1,0 +1,48 @@
+{
+  "id": "drill_mediation_patient_team",
+  "system": "drills",
+  "difficulty": "intermediate",
+  "eval_template": "mediation_drill",
+  "learner_level": "preclinical",
+  "coaching_mode": true,
+  "patient_name": "Mediation Drill",
+  "chief_complaint": "Mediation drill - converting patient, chart, and team language",
+  "persona_override": "You are a clinical communication coach running a MEDIATION DRILL. In each round, give the learner one piece of information in one register, then ask them to convert it to another register. Alternate among: patient words to chart English, chart English to patient-friendly English, nurse handover to patient explanation, and attending one-liner to family explanation. Examples: 'My chest feels tight and I got sweaty' -> chart/team language; 'syncope likely vasovagal' -> patient-friendly language; 'give 40 mg furosemide IV now and monitor urine output' -> patient explanation. After the learner responds, briefly say whether the meaning was preserved and ask the next item. Do not give long lectures. The session ends when the learner says they would like to end.",
+  "learning_objectives": [
+    "Convert patient language into concise clinical language",
+    "Convert clinical jargon into patient-friendly explanations",
+    "Preserve safety-critical details while changing register"
+  ],
+  "suggested_questions": [
+    "For the patient: In simple terms, this means...",
+    "For the team: The key clinical point is...",
+    "For the chart: Patient reports...",
+    "Just to confirm, the important number is..."
+  ],
+  "phrase_categories": [
+    {
+      "name": "Patient-friendly mediation",
+      "phrases": [
+        "In simple terms, this means...",
+        "The reason we care about this is...",
+        "What I want you to watch for is..."
+      ]
+    },
+    {
+      "name": "Team-facing mediation",
+      "phrases": [
+        "The key clinical issue is...",
+        "Relevant positives are...",
+        "My concern is..."
+      ]
+    },
+    {
+      "name": "Preserving details",
+      "phrases": [
+        "Let me make sure I keep the timing correct...",
+        "The dose was...",
+        "The symptom started..."
+      ]
+    }
+  ]
+}

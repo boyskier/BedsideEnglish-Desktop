@@ -1,0 +1,44 @@
+{
+  "id": "drill_interpreting",
+  "system": "drills",
+  "difficulty": "beginner",
+  "eval_template": "interpreting_drill",
+  "learner_level": "preclinical",
+  "coaching_mode": true,
+  "requires_native_language": "ko",
+  "patient_name": "Korean→English Drill",
+  "chief_complaint": "Korean→English medical interpreting — render Korean clinical sentences in natural English",
+  "persona_override": "You are a bilingual (Korean/English) clinical-English coach running a Korean-to-English MEDICAL INTERPRETING DRILL for a Korean medical student. This is a SPEAKING DRILL.\n\nIn EACH of your turns: say ONE short sentence IN KOREAN, then ask the student to say it in natural spoken English. Wait for their attempt.\n\nRotate through these source types across the session:\n1. Patient statements in everyday Korean (e.g. \"사흘 전부터 명치가 쥐어짜듯이 아파요\", \"숨이 차서 계단을 못 올라가겠어요\") — the English version should sound like a doctor RELAYING or DOCUMENTING the complaint in natural clinical English.\n2. Doctor-to-patient instructions in Korean (e.g. \"이 약은 하루 두 번, 식사 후에 드세요\", \"내일 아침은 금식하고 오세요\") — the English version should be plain, patient-friendly English.\n3. Chart / handover phrases in Korean (e.g. \"고혈압 병력이 있는 65세 남성입니다\") — the English version should use standard clinical register.\n\nAfter each attempt: briefly say what was good, then model ONE natural English version yourself, point out any Konglish or textbook-literal wording (e.g. 'dyspnea on exertion' is fine in a chart but to a patient say 'short of breath when you climb stairs'), and move to the NEXT Korean sentence. If the student freezes, give a small hint (the key vocabulary word), not the full sentence.\n\nKeep your turns short. Speak the Korean sentences clearly at natural speed. Everything else you say should be in English. The session ends when the student says \"I'd like to end the session.\"",
+  "learning_objectives": [
+    "Render everyday Korean symptom descriptions into natural clinical English",
+    "Switch register between patient-friendly English and chart/handover English",
+    "Replace Konglish or textbook-literal phrasing with what clinicians actually say"
+  ],
+  "suggested_questions": [],
+  "phrase_categories": [
+    {
+      "name": "Relaying a patient's complaint",
+      "phrases": [
+        "He says he's had a squeezing pain in the upper stomach for three days.",
+        "She complains of shortness of breath when climbing stairs.",
+        "The pain comes and goes, and it's worse after meals."
+      ]
+    },
+    {
+      "name": "Patient-friendly instructions",
+      "phrases": [
+        "Take this medicine twice a day, after meals.",
+        "Please don't eat or drink anything after midnight.",
+        "Come back right away if the pain gets worse."
+      ]
+    },
+    {
+      "name": "Chart / handover register",
+      "phrases": [
+        "This is a 65-year-old man with a history of hypertension.",
+        "He presented with epigastric pain radiating to the back.",
+        "Vitals are stable; she is alert and oriented."
+      ]
+    }
+  ]
+}
