@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     corrections              TEXT,
     anki_cards               TEXT,
     summary_feedback         TEXT,
+    end_reason               TEXT NOT NULL DEFAULT 'in_progress',
     debrief_chat             TEXT,
     debrief_insights         TEXT,
     docx_path                TEXT,
@@ -64,8 +65,35 @@ CREATE TABLE IF NOT EXISTS sessions (
     claude_cost_usd          REAL,
     voice_cost_usd           REAL,
     total_cost_usd           REAL,
+    voice_input_text_tokens          INTEGER NOT NULL DEFAULT 0,
+    voice_input_audio_tokens         INTEGER NOT NULL DEFAULT 0,
+    voice_output_text_tokens         INTEGER NOT NULL DEFAULT 0,
+    voice_output_audio_tokens        INTEGER NOT NULL DEFAULT 0,
+    voice_cached_input_text_tokens   INTEGER NOT NULL DEFAULT 0,
+    voice_cached_input_audio_tokens  INTEGER NOT NULL DEFAULT 0,
+    voice_thinking_tokens            INTEGER NOT NULL DEFAULT 0,
+    -- 0 unless the provider actually reported usage metadata; the cost screen
+    -- must not present a reconstruction as a measurement.
+    voice_usage_exact        INTEGER NOT NULL DEFAULT 0,
+    cost_estimated           INTEGER NOT NULL DEFAULT 1,
     cost_report_path         TEXT,
     deleted_at               TEXT
+);
+
+-- Every billable call, not just the two the sessions table happens to know about
+-- (session analysis and the Live socket). Mirrors Android's api_usage_events so
+-- the cost ledger can answer "what did today actually cost" rather than "what did
+-- the sessions I finished cost".
+CREATE TABLE IF NOT EXISTS api_usage_events (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at    TEXT NOT NULL,
+    provider      TEXT NOT NULL,
+    model         TEXT NOT NULL,
+    operation     TEXT NOT NULL,
+    input_tokens  INTEGER NOT NULL DEFAULT 0,
+    output_tokens INTEGER NOT NULL DEFAULT 0,
+    cost_usd      REAL NOT NULL,
+    estimated     INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS app_logs (
@@ -99,7 +127,9 @@ CREATE TABLE IF NOT EXISTS error_items (
     last_session_id   INTEGER,
     absent_streak     INTEGER NOT NULL DEFAULT 0,
     lapses            INTEGER NOT NULL DEFAULT 0,
-    domain            TEXT NOT NULL DEFAULT 'clinical'
+    domain            TEXT NOT NULL DEFAULT 'clinical',
+    -- Stable reusable rule id; legacy rows keep '' and fall back to surface matching.
+    pattern_id        TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS debrief_commitments (
@@ -159,6 +189,20 @@ CREATE TABLE IF NOT EXISTS listening_attempts (
 
 CREATE INDEX IF NOT EXISTS idx_listening_attempts_due
 ON listening_attempts(drill_id, next_due_at);
+
+-- UI-13 / INF-06: the durable hand-off between a report dialog and the
+-- background upload retry worker (app/reporting/worker.py). A row here is
+-- what makes the dialog's "reported" confirmation true even if the network is
+-- down or the app is closed before delivery — mirrors Android's
+-- PendingReportQueue, as a table instead of one file per report since this
+-- app already has a SQLite connection open for everything else.
+CREATE TABLE IF NOT EXISTS pending_reports (
+    report_id  TEXT PRIMARY KEY,
+    endpoint   TEXT NOT NULL,
+    payload    TEXT NOT NULL,
+    attempts   INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+);
 """
 
 DEFAULT_SETTINGS = {
@@ -178,6 +222,7 @@ DEFAULT_SETTINGS = {
     "listening_lab_max_difficulty": "adaptive",
     "font_scale": "1.0",
     "high_contrast": "false",
+    "dark_mode": "false",
 }
 
 
@@ -427,10 +472,153 @@ def init_db() -> None:
                 conn.execute(f"ALTER TABLE sessions ADD COLUMN {_col} {_type}")
             except sqlite3.OperationalError:
                 pass
+        # INF-01 — mirrors Android AppDatabase MIGRATION_3_4 / 4_5 / 6_7. Voice
+        # token counts were previously collapsed into a single cost figure, so a
+        # session could not say which half of the bill was audio.
+        try:
+            conn.execute(
+                "ALTER TABLE error_items ADD COLUMN pattern_id TEXT NOT NULL DEFAULT ''"
+            )
+        except sqlite3.OperationalError:
+            pass
+        for _col in (
+            "voice_input_text_tokens",
+            "voice_input_audio_tokens",
+            "voice_output_text_tokens",
+            "voice_output_audio_tokens",
+            "voice_cached_input_text_tokens",
+            "voice_cached_input_audio_tokens",
+            "voice_thinking_tokens",
+            "voice_usage_exact",
+        ):
+            try:
+                conn.execute(
+                    f"ALTER TABLE sessions ADD COLUMN {_col} INTEGER NOT NULL DEFAULT 0"
+                )
+            except sqlite3.OperationalError:
+                pass
+        try:
+            conn.execute(
+                "ALTER TABLE sessions ADD COLUMN cost_estimated "
+                "INTEGER NOT NULL DEFAULT 1"
+            )
+        except sqlite3.OperationalError:
+            pass
+        # Why a session stopped being live. Without it, four very different
+        # situations (crash / analysis failure / "discard" / "skip analysis")
+        # are indistinguishable, because all four leave the analysis columns
+        # empty — so the recovery prompt cannot tell an accident from a decision
+        # the learner already made.
+        _end_reason_added = False
+        try:
+            conn.execute(
+                "ALTER TABLE sessions ADD COLUMN end_reason "
+                "TEXT NOT NULL DEFAULT 'in_progress'"
+            )
+            _end_reason_added = True
+        except sqlite3.OperationalError:
+            pass
+        if _end_reason_added:
+            # Anything already carrying feedback plainly finished. Rows without
+            # it keep the default: their intent is genuinely unknown, and
+            # guessing here would either hide a real loss or invent a decision
+            # the learner never made. The freshness bar in session_recovery is
+            # what stops those from piling up.
+            #
+            # Databases old enough to predate summary_feedback exist (the column
+            # arrived after the table did), so the backfill is conditional —
+            # otherwise upgrading one of those aborts init_db entirely.
+            _has_summary_feedback = any(
+                str(row["name"]) == "summary_feedback"
+                for row in conn.execute("PRAGMA table_info(sessions)")
+            )
+            if _has_summary_feedback:
+                conn.execute(
+                    "UPDATE sessions SET end_reason='completed' "
+                    "WHERE summary_feedback IS NOT NULL AND TRIM(summary_feedback) <> ''"
+                )
         conn.commit()
         _insert_default_settings(conn)
+        _migrate_score_scale(conn)
     finally:
         conn.close()
+
+
+# Score columns that were written on the old 0-10 scale. Kept as a literal list
+# rather than "every REAL column" so a future unrelated REAL column cannot be
+# multiplied by ten because someone forgot this migration exists.
+_SCORE_COLUMNS = (
+    "grammar_score",
+    "medical_accuracy_score",
+    "clinical_reasoning_score",
+    "professionalism_score",
+    "fluency_score",
+    "self_grammar",
+    "self_medical_accuracy",
+    "self_clinical_reasoning",
+    "self_professionalism",
+    "self_fluency",
+)
+
+
+def _migrate_score_scale(conn: sqlite3.Connection) -> None:
+    """LOG-32 — move stored practice scores from 0-10 to Android's 0-100.
+
+    Runs at most once, ever. It is deliberately gated on a settings flag rather
+    than on inspecting the data: "all scores are <= 10" is also true of a learner
+    who is genuinely struggling, and re-running would turn their 7 into a 700.
+    """
+    from app.analysis.score_scale import SCALE_MIGRATION_KEY
+
+    row = conn.execute(
+        "SELECT value FROM settings WHERE key=?", (SCALE_MIGRATION_KEY,)
+    ).fetchone()
+    if row is not None and str(row["value"]) == "done":
+        return
+
+    columns = {str(r["name"]) for r in conn.execute("PRAGMA table_info(sessions)")}
+    # Databases predating any given score column exist, so both the SET list and
+    # the WHERE clause are built only from columns actually present. Naming a
+    # fixed column here aborts init_db() on those installs.
+    present = [col for col in _SCORE_COLUMNS if col in columns]
+    if present:
+        # MIN() clamps rather than trusting the old data: a stray 0-100 value
+        # already in a 0-10 column (an early hand-edited row, a restored backup)
+        # would otherwise become 1000 and dominate every average forever.
+        updates = ", ".join(f"{col} = MIN(100.0, {col} * 10)" for col in present)
+        where = " OR ".join(f"{col} IS NOT NULL" for col in present)
+        conn.execute(f"UPDATE sessions SET {updates} WHERE {where}")
+
+    # self_scores_json holds the same numbers again, keyed by metric.
+    if "self_scores_json" in columns:
+        rescaled = []
+        for record in conn.execute(
+            "SELECT id, self_scores_json FROM sessions "
+            "WHERE self_scores_json IS NOT NULL AND TRIM(self_scores_json) <> ''"
+        ):
+            try:
+                scores = json.loads(record["self_scores_json"])
+            except (TypeError, ValueError, json.JSONDecodeError):
+                continue
+            if not isinstance(scores, dict):
+                continue
+            scaled = {}
+            for key, value in scores.items():
+                try:
+                    scaled[key] = min(100.0, float(value) * 10)
+                except (TypeError, ValueError):
+                    scaled[key] = value
+            rescaled.append((json.dumps(scaled), record["id"]))
+        conn.executemany(
+            "UPDATE sessions SET self_scores_json=? WHERE id=?", rescaled
+        )
+
+    now = datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
+    conn.execute(
+        "INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES (?,?,?)",
+        (SCALE_MIGRATION_KEY, "done", now),
+    )
+    conn.commit()
 
 
 def _insert_default_settings(conn: sqlite3.Connection) -> None:

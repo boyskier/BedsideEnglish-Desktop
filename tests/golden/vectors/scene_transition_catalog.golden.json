@@ -1,0 +1,417 @@
+{
+  "python_source": "app/analysis/scene_transition_catalog.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "bounds": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "draws": [
+          0,
+          1,
+          5
+        ]
+      },
+      "fn": "scripted_random",
+      "project": "",
+      "id": "scripted_wraps_and_mods",
+      "output_canon": "[0,1,2,0,1]"
+    },
+    {
+      "args": {
+        "bounds": [
+          3,
+          3
+        ],
+        "draws": [
+          -1,
+          -4
+        ]
+      },
+      "fn": "scripted_random",
+      "project": "",
+      "id": "scripted_negative_draw_floors",
+      "output_canon": "[2,2]"
+    },
+    {
+      "args": {
+        "bounds": [
+          4,
+          4
+        ],
+        "draws": []
+      },
+      "fn": "scripted_random",
+      "project": "",
+      "id": "scripted_empty_draws_is_zero",
+      "output_canon": "[0,0]"
+    },
+    {
+      "args": {
+        "draws": [0],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "fn": "shuffled",
+      "project": "",
+      "id": "shuffle_three_zero_draws",
+      "output_canon": "[\"b\",\"c\",\"a\"]"
+    },
+    {
+      "args": {
+        "draws": [
+          2,
+          1
+        ],
+        "items": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "fn": "shuffled",
+      "project": "",
+      "id": "shuffle_three_identity_draws",
+      "output_canon": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "args": {
+        "draws": [0],
+        "items": ["a"]
+      },
+      "fn": "shuffled",
+      "project": "",
+      "id": "shuffle_single_item",
+      "output_canon": "[\"a\"]"
+    },
+    {
+      "args": {
+        "draws": [0],
+        "items": []
+      },
+      "fn": "shuffled",
+      "project": "",
+      "id": "shuffle_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": null
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_defaults_for_null",
+      "output_canon": "{\"moves\":[\"step_outside\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"go_and_ask\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "Nowhere In Particular"
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_unlisted_category_falls_back",
+      "output_canon": "{\"moves\":[\"step_outside\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"go_and_ask\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "Food & Drink"
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_partial_category_keeps_defaults",
+      "output_canon": "{\"moves\":[\"to_the_counter\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"fetch_the_order\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "Empty Category"
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_empty_category_is_all_defaults",
+      "output_canon": "{\"moves\":[\"step_outside\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"go_and_ask\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "Untitled Options"
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_untitled_options_skipped",
+      "output_canon": "{\"moves\":[\"option_2\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"go_and_ask\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "  Food & Drink  "
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_trims_category_name",
+      "output_canon": "{\"moves\":[\"to_the_counter\"],\"time_skips\":[\"later\"],\"new_characters\":[\"front_desk\"],\"errands\":[\"fetch_the_order\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "text": "{ not json",
+        "category": null
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_malformed_json_is_empty",
+      "output_canon": "{\"moves\":[],\"time_skips\":[],\"new_characters\":[],\"errands\":[],\"is_empty\":true}"
+    },
+    {
+      "args": {
+        "text": "{}",
+        "category": null
+      },
+      "fn": "menu_for",
+      "project": "",
+      "id": "menu_empty_object",
+      "output_canon": "{\"moves\":[],\"time_skips\":[],\"new_characters\":[],\"errands\":[],\"is_empty\":true}"
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": null
+      },
+      "fn": "prompt_block_for",
+      "project": "",
+      "id": "block_defaults",
+      "output_canon": "\"MOVE TO A NEARBY PLACE:\\n  - type=\\\"move\\\", title=\\\"Step outside?\\\": You step outside where it is quieter. [place=\\\"just outside\\\"]\\nSKIP AHEAD IN TIME:\\n  - type=\\\"time_skip\\\", title=\\\"Skip to later?\\\": An hour has passed.\\nA DIFFERENT PERSON TAKES OVER:\\n  - type=\\\"new_character\\\", title=\\\"Ask the desk?\\\": Someone at the desk takes over. [new_character_role=\\\"front desk staff\\\"]\\nSEND THE USER OFF ALONE, THEN HAVE THEM REPORT BACK:\\n  - type=\\\"solo_errand\\\", title=\\\"Go and ask?\\\": You go alone and report back. [place=\\\"the front desk\\\"]\""
+    },
+    {
+      "args": {
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "category": "Food & Drink"
+      },
+      "fn": "prompt_block_for",
+      "project": "",
+      "id": "block_category",
+      "output_canon": "\"MOVE TO A NEARBY PLACE:\\n  - type=\\\"move\\\", title=\\\"Move to the counter?\\\": You shuffle up to the counter. [place=\\\"the counter\\\"]\\nSKIP AHEAD IN TIME:\\n  - type=\\\"time_skip\\\", title=\\\"Skip to later?\\\": An hour has passed.\\nA DIFFERENT PERSON TAKES OVER:\\n  - type=\\\"new_character\\\", title=\\\"Ask the desk?\\\": Someone at the desk takes over. [new_character_role=\\\"front desk staff\\\"]\\nSEND THE USER OFF ALONE, THEN HAVE THEM REPORT BACK:\\n  - type=\\\"solo_errand\\\", title=\\\"Fetch the order?\\\": You collect it yourself. [place=\\\"the pickup shelf\\\"]\""
+    },
+    {
+      "args": {
+        "text": "{}",
+        "category": null
+      },
+      "fn": "prompt_block_for",
+      "project": "",
+      "id": "block_empty_catalog_is_blank",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "the front desk",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_place_matches_errand",
+      "output_canon": "[\"There are two forms to fill in.\",\"They said to come back at half past four.\",\"The person at the desk was Mia.\"]"
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "desk",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_place_matches_partially",
+      "output_canon": "[\"There are two forms to fill in.\",\"They said to come back at half past four.\",\"The person at the desk was Mia.\"]"
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "somewhere else",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_no_match_picks_at_random",
+      "output_canon": "[\"There are three forms to fill in.\",\"The person at the desk was Mia.\",\"They said to come back at half past four.\"]"
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_empty_place",
+      "output_canon": "[\"There are three forms to fill in.\",\"The person at the desk was Mia.\",\"They said to come back at half past four.\"]"
+    },
+    {
+      "args": {
+        "count": 1,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "the front desk",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_count_one",
+      "output_canon": "[\"There are two forms to fill in.\"]"
+    },
+    {
+      "args": {
+        "count": 0,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "the front desk",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_count_zero_coerced_to_one",
+      "output_canon": "[\"There are two forms to fill in.\"]"
+    },
+    {
+      "args": {
+        "count": 9,
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "the front desk",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_count_over_supply",
+      "output_canon": "[\"There are two forms to fill in.\",\"They said to come back at half past four.\",\"The person at the desk was Mia.\"]"
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [
+          1,
+          0
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}",
+        "place": "the pickup shelf",
+        "category": "Food & Drink"
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_category_errands",
+      "output_canon": "[\"Order two is ready.\",\"Ask for Tom.\"]"
+    },
+    {
+      "args": {
+        "count": 3,
+        "draws": [0],
+        "text": "{}",
+        "place": "anywhere",
+        "category": null
+      },
+      "fn": "errand_facts",
+      "project": "",
+      "id": "facts_no_errands_at_all",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "template": "Ask for {name}.",
+        "draws": [1],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}"
+      },
+      "fn": "fill_slots",
+      "project": "",
+      "id": "slots_single",
+      "output_canon": "\"Ask for Tom.\""
+    },
+    {
+      "args": {
+        "template": "{name} then {name}.",
+        "draws": [
+          0,
+          1
+        ],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}"
+      },
+      "fn": "fill_slots",
+      "project": "",
+      "id": "slots_repeated_slot_draws_twice",
+      "output_canon": "\"Mia then Tom.\""
+    },
+    {
+      "args": {
+        "template": "Ask at {counter} for {name}.",
+        "draws": [1],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}"
+      },
+      "fn": "fill_slots",
+      "project": "",
+      "id": "slots_unknown_slot_left_alone",
+      "output_canon": "\"Ask at {counter} for Tom.\""
+    },
+    {
+      "args": {
+        "template": "Nothing to fill.",
+        "draws": [0],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}"
+      },
+      "fn": "fill_slots",
+      "project": "",
+      "id": "slots_no_slots",
+      "output_canon": "\"Nothing to fill.\""
+    },
+    {
+      "args": {
+        "template": "Ask for {Name}.",
+        "draws": [0],
+        "text": "{\n  \"fact_slots\": {\n    \"name\": [\"Mia\", \"Tom\"],\n    \"time\": [\"3pm\", \"half past four\"],\n    \"number\": [\"two\", \"three\"]\n  },\n  \"defaults\": {\n    \"moves\": [\n      {\"id\": \"step_outside\", \"place\": \"just outside\", \"title\": \"Step outside?\",\n       \"description\": \"You step outside where it is quieter.\"}\n    ],\n    \"time_skips\": [\n      {\"id\": \"later\", \"title\": \"Skip to later?\", \"description\": \"An hour has passed.\"}\n    ],\n    \"new_characters\": [\n      {\"id\": \"front_desk\", \"role\": \"front desk staff\", \"title\": \"Ask the desk?\",\n       \"description\": \"Someone at the desk takes over.\"}\n    ],\n    \"errands\": [\n      {\"id\": \"go_and_ask\", \"place\": \"the front desk\", \"title\": \"Go and ask?\",\n       \"description\": \"You go alone and report back.\",\n       \"fact_templates\": [\"The person at the desk was {name}.\",\n                          \"They said to come back at {time}.\",\n                          \"There are {number} forms to fill in.\"]}\n    ]\n  },\n  \"categories\": {\n    \"Food & Drink\": {\n      \"moves\": [\n        {\"id\": \"to_the_counter\", \"place\": \"the counter\", \"title\": \"Move to the counter?\",\n         \"description\": \"You shuffle up to the counter.\"}\n      ],\n      \"errands\": [\n        {\"id\": \"fetch_the_order\", \"place\": \"the pickup shelf\",\n         \"title\": \"Fetch the order?\", \"description\": \"You collect it yourself.\",\n         \"fact_templates\": [\"Order {number} is ready.\", \"Ask for {name}.\"]}\n      ]\n    },\n    \"Empty Category\": {},\n    \"Untitled Options\": {\n      \"moves\": [\n        {\"id\": \"nameless\", \"description\": \"No title, so this one is skipped.\"},\n        {\"description\": \"Also untitled.\"},\n        {\"place\": \"the corner\", \"title\": \"Round the corner?\"}\n      ]\n    }\n  }\n}"
+      },
+      "fn": "fill_slots",
+      "project": "",
+      "id": "slots_uppercase_not_a_slot",
+      "output_canon": "\"Ask for {Name}.\""
+    }
+  ],
+  "case_count": 32,
+  "module": "scene_transition_catalog"
+}

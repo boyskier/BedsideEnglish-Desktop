@@ -22,6 +22,43 @@ import config
 # error in a polling loop must not stack an infinite pile of dialogs.
 _shown: set = set()
 
+#: §API 키 문제 판정 규칙 — the exact shapes Gemini/OpenAI/Claude actually
+#: return for a bad/expired key, ported verbatim from Android's
+#: ``looksLikeApiKeyIssue`` (ErrorDialogUi.kt). Never trim this list on a
+#: hunch — a shorter list just means some real key failures fall through to
+#: the generic "something went wrong" framing.
+_API_KEY_ISSUE_MARKERS = (
+    "401", "403", "api key", "apikey", "unauthenticated", "unauthorized",
+    "permission_denied", "invalid_api_key", "api_key_invalid",
+)
+
+_PROVIDER_ENV_NAMES = {
+    "gemini": "GEMINI_API_KEY",
+    "openai": "OPENAI_API_KEY",
+    "claude": "ANTHROPIC_API_KEY",
+}
+
+_PROVIDER_DISPLAY_NAMES = {"gemini": "Gemini", "openai": "OpenAI", "claude": "Claude"}
+
+
+def _looks_like_api_key_issue(text: str) -> bool:
+    haystack = (text or "").lower()
+    return any(marker in haystack for marker in _API_KEY_ISSUE_MARKERS)
+
+
+def _guess_provider(text: str) -> str | None:
+    """Best-effort provider name from the error text.
+
+    Android threads an explicit ``provider`` field through ``ErrorDialog.Content``;
+    desktop's exception handler only ever sees the raw traceback, so this mines
+    the same env-var names this app's own error messages already embed
+    (e.g. ``call_analysis``'s "GEMINI_API_KEY not set...")."""
+    haystack = (text or "").lower()
+    for provider, env_name in _PROVIDER_ENV_NAMES.items():
+        if env_name.lower() in haystack or provider in haystack:
+            return provider
+    return None
+
 
 def install(root: tk.Misc) -> None:
     """Route Tk callback exceptions on ``root`` through the friendly handler."""
@@ -66,8 +103,20 @@ def _show_dialog(root: tk.Misc, detail: str) -> None:
     from app.ui import theme
     p = theme.PALETTE
 
+    # §API 키 문제 판정 규칙 — swap the generic "something went wrong" framing
+    # for an actionable one when the failure looks like an auth/key problem,
+    # never mid-session key entry, just a one-tap route to Preferences.
+    key_issue = _looks_like_api_key_issue(detail)
+    provider = _guess_provider(detail) if key_issue else None
+    provider_name = _PROVIDER_DISPLAY_NAMES.get(provider)
+
     dlg = tk.Toplevel(root)
-    dlg.title(t("errdlg.title", "Something went wrong"))
+    dlg.title(
+        t("errdlg.key_issue_title", "Check your {provider} API key", provider=provider_name)
+        if key_issue and provider_name
+        else t("errdlg.key_issue_title_generic", "Check your API key") if key_issue
+        else t("errdlg.title", "Something went wrong")
+    )
     dlg.resizable(False, False)
     try:
         dlg.attributes("-topmost", True)
@@ -78,17 +127,32 @@ def _show_dialog(root: tk.Misc, detail: str) -> None:
     body = tk.Frame(dlg, bg=p["surface"], padx=24, pady=16)
     body.pack(fill=tk.BOTH, expand=True)
 
-    tk.Label(body,
-             text=t("errdlg.headline", "Something went wrong — your work is safe"),
-             font=("Segoe UI", 12, "bold"), bg=p["surface"], fg=p["text"],
+    if key_issue:
+        headline = (
+            t("errdlg.key_issue_title", "Check your {provider} API key", provider=provider_name)
+            if provider_name else t("errdlg.key_issue_title_generic", "Check your API key")
+        )
+        body_text = (
+            t("errdlg.key_issue_body",
+              "This looks like an invalid or expired {provider} API key rather than a bug — "
+              "your session content is already saved. Open Preferences to check the key.",
+              provider=provider_name)
+            if provider_name else
+            t("errdlg.key_issue_body_generic",
+              "This looks like an invalid or expired API key rather than a bug — your "
+              "session content is already saved. Open Preferences to check the key.")
+        )
+    else:
+        headline = t("errdlg.headline", "Something went wrong — your work is safe")
+        body_text = t("errdlg.body",
+                       "MedVoiceTrainer hit an unexpected error. Session transcripts are "
+                       "saved as they arrive, so nothing is lost and you can keep using "
+                       "the app.\n\nIf this keeps happening, please copy the details "
+                       "below and report it — that's how it gets fixed.")
+
+    tk.Label(body, text=headline, font=("Segoe UI", 12, "bold"), bg=p["surface"], fg=p["text"],
              wraplength=440, justify=tk.LEFT).pack(anchor="w")
-    tk.Label(body,
-             text=t("errdlg.body",
-                    "MedVoiceTrainer hit an unexpected error. Session transcripts are "
-                    "saved as they arrive, so nothing is lost and you can keep using "
-                    "the app.\n\nIf this keeps happening, please copy the details "
-                    "below and report it — that's how it gets fixed."),
-             font=("Segoe UI", 9), bg=p["surface"], fg=p["text_muted"],
+    tk.Label(body, text=body_text, font=("Segoe UI", 9), bg=p["surface"], fg=p["text_muted"],
              wraplength=440, justify=tk.LEFT).pack(anchor="w", pady=(6, 10))
 
     txt = tk.Text(body, height=6, width=64, font=("Consolas", 8),
@@ -131,11 +195,20 @@ def _show_dialog(root: tk.Misc, detail: str) -> None:
                   relief=tk.FLAT, cursor="hand2", padx=10, pady=4,
                   command=_report).pack(side=tk.LEFT, padx=(8, 0))
 
-    tk.Button(btn_row, text=t("errdlg.continue_btn", "Continue"),
-              font=("Segoe UI", 9, "bold"),
-              bg=p["success"], fg="#ffffff", activebackground=p["success_hover"],
-              relief=tk.FLAT, cursor="hand2", padx=12, pady=4,
-              command=dlg.destroy).pack(side=tk.RIGHT)
+    def _open_preferences():
+        dlg.destroy()
+        from app.ui.preferences_window import PreferencesWindow
+        PreferencesWindow(root)
+
+    tk.Button(
+        btn_row,
+        text=(t("errdlg.open_preferences_btn", "Open Preferences") if key_issue
+              else t("errdlg.continue_btn", "Continue")),
+        font=("Segoe UI", 9, "bold"),
+        bg=p["success"], fg="#ffffff", activebackground=p["success_hover"],
+        relief=tk.FLAT, cursor="hand2", padx=12, pady=4,
+        command=_open_preferences if key_issue else dlg.destroy,
+    ).pack(side=tk.RIGHT)
 
     dlg.bind("<Escape>", lambda _e: dlg.destroy())
 

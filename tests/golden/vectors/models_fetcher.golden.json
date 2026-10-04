@@ -1,0 +1,213 @@
+{
+  "python_source": "app/api/models_fetcher.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "provider": "gemini",
+        "all_models": []
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_gemini_presets_only",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.5-pro\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\"]"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "all_models": [
+          "gemini-3.5-flash",
+          "gemini-4.0-flash",
+          "gemma-3-27b",
+          "text-embedding-004",
+          "gemini-embedding-001",
+          "aqa",
+          "imagen-4.0",
+          "veo-3.0",
+          "gemini-live-2.5-flash",
+          "gemini-2.5-flash-tts",
+          "gemini-2.0-flash-audio",
+          "gpt-5.1"
+        ]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_gemini_filters_and_dedupes",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.5-pro\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\",\"gemini-4.0-flash\",\"gemma-3-27b\"]"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "all_models": [
+          "GEMINI-X-REALTIME",
+          "GEMINI-X"
+        ]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_gemini_case_insensitive",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.5-pro\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\",\"GEMINI-X\"]"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "all_models": [
+          "gpt-4.1",
+          "o1-preview",
+          "o3-mini",
+          "chatgpt-4o-latest",
+          "gpt-4o-realtime-preview",
+          "gpt-4o-audio-preview",
+          "whisper-1",
+          "dall-e-3",
+          "text-embedding-3-small",
+          "tts-1",
+          "babbage-002",
+          "davinci-002",
+          "claude-sonnet-5"
+        ]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_openai",
+      "output_canon": "[\"gpt-5.1\",\"gpt-5.6-sol\",\"gpt-5.6-luna\",\"gpt-4.1\",\"o1-preview\",\"o3-mini\",\"chatgpt-4o-latest\"]"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "all_models": [
+          "claude-sonnet-5",
+          "claude-opus-4-1",
+          "gpt-5.1",
+          "gemini-3.5-flash"
+        ]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_claude",
+      "output_canon": "[\"claude-sonnet-5\",\"claude-opus-4-8\",\"claude-haiku-4-5\",\"claude-opus-4-1\"]"
+    },
+    {
+      "args": {
+        "provider": "mistral",
+        "all_models": ["mistral-large"]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_unknown_provider",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "provider": "  GEMINI ",
+        "all_models": ["gemini-x"]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_provider_padded_and_cased",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.5-pro\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\",\"gemini-x\"]"
+    },
+    {
+      "args": {
+        "provider": "",
+        "all_models": ["gemini-x"]
+      },
+      "fn": "filter_analysis_models",
+      "project": "",
+      "id": "analysis_empty_provider",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "all_models": [
+          "gemini-3.1-flash-live-preview",
+          "gemini-2.5-flash-native-audio",
+          "gemini-bidi-x",
+          "gpt-realtime-2.1",
+          "gemini-3.5-flash"
+        ]
+      },
+      "fn": "filter_live_voice_models",
+      "project": "",
+      "id": "live_gemini",
+      "output_canon": "[\"gemini-3.1-flash-live-preview\",\"gemini-2.0-flash-exp\",\"gemini-2.5-flash-native-audio\",\"gemini-bidi-x\",\"gpt-realtime-2.1\"]"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "all_models": [
+          "gpt-4o-realtime-preview",
+          "gpt-voice-x",
+          "gpt-4.1"
+        ]
+      },
+      "fn": "filter_live_voice_models",
+      "project": "",
+      "id": "live_openai",
+      "output_canon": "[\"gpt-realtime-2.1\",\"gpt-4o-realtime-preview\",\"gpt-voice-x\"]"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "all_models": ["claude-sonnet-5"]
+      },
+      "fn": "filter_live_voice_models",
+      "project": "",
+      "id": "live_claude_has_none",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "provider": "mistral",
+        "all_models": ["x-realtime"]
+      },
+      "fn": "filter_live_voice_models",
+      "project": "",
+      "id": "live_unknown",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "api_key": ""
+      },
+      "fn": "verify_and_fetch_models",
+      "project": "",
+      "id": "verify_empty_key",
+      "output_canon": "{\"status\":\"NOT_SET\",\"message\":\"\",\"available_models\":[]}"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "api_key": "   "
+      },
+      "fn": "verify_and_fetch_models",
+      "project": "",
+      "id": "verify_blank_key",
+      "output_canon": "{\"status\":\"NOT_SET\",\"message\":\"\",\"available_models\":[]}"
+    },
+    {
+      "args": {
+        "provider": "mistral",
+        "api_key": "some-key"
+      },
+      "fn": "verify_and_fetch_models",
+      "project": "",
+      "id": "verify_unknown_provider",
+      "output_canon": "{\"status\":\"ERROR\",\"message\":\"Unknown provider: mistral\",\"available_models\":[]}"
+    },
+    {
+      "args": {
+        "provider": "  MiStRaL  ",
+        "api_key": "some-key"
+      },
+      "fn": "verify_and_fetch_models",
+      "project": "",
+      "id": "verify_unknown_provider_keeps_raw_name",
+      "output_canon": "{\"status\":\"ERROR\",\"message\":\"Unknown provider:   MiStRaL  \",\"available_models\":[]}"
+    }
+  ],
+  "case_count": 16,
+  "module": "models_fetcher"
+}

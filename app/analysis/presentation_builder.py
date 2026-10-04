@@ -105,13 +105,21 @@ def _build_persona(case: dict, transcript: list[dict]) -> str:
     )
 
 
+#: Session-owned notes exposed to the learner during the live presentation
+#: (UI-11). Matches Android's ``PresentationBuilder.AI_SOAP_FIELD`` /
+#: ``STUDENT_SOAP_FIELD`` exactly, since the SOAP reference sheet's
+#: gating (``has_presentation_soap``) reads these two keys.
+AI_SOAP_FIELD = "presentation_ai_soap"
+STUDENT_SOAP_FIELD = "presentation_student_soap"
+
+
 def build_presentation_case(session: dict) -> dict | None:
     """Dynamic case dict for EncounterTab/SessionBase, or None if ineligible."""
     if not is_presentable(session):
         return None
     case = _parse_json_field(session, "raw_case_json") or {}
     transcript = _parse_json_field(session, "raw_transcript") or []
-    return {
+    presentation_case = {
         "id": f"present_{case.get('id', session.get('id', 'unknown'))}",
         "system": "presentation",
         "difficulty": case.get("difficulty", "intermediate"),
@@ -138,6 +146,21 @@ def build_presentation_case(session: dict) -> dict | None:
             }
         ],
     }
+
+    # Snapshots of the notes produced from this exact encounter, not reloaded by
+    # id — every entry point (History, Feedback, Dashboard, Practice) then
+    # behaves identically, and a since-deleted source session can't strand an
+    # already-created presentation launch. The reference/model-answer SOAP
+    # (``reference_soap``) is deliberately excluded: this aid is a memory
+    # support for what the student themselves produced, not an answer key.
+    ai_soap = str(session.get("soap_note") or "").strip()
+    if ai_soap:
+        presentation_case[AI_SOAP_FIELD] = ai_soap
+    student_soap = str(session.get("student_soap_note") or "").strip()
+    if student_soap:
+        presentation_case[STUDENT_SOAP_FIELD] = student_soap
+
+    return presentation_case
 
 
 def build_presentation_eval() -> dict | None:

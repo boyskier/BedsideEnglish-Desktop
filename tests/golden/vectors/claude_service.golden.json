@@ -1,0 +1,104 @@
+{
+  "python_source": "app/api/claude_service.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "temperature": null,
+        "model": "claude-sonnet-5",
+        "system_prompt": null,
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_plain",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\"}"
+    },
+    {
+      "args": {
+        "temperature": null,
+        "model": "claude-sonnet-5",
+        "system_prompt": "be precise",
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_with_system",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\",\"system\":\"be precise\"}"
+    },
+    {
+      "args": {
+        "temperature": null,
+        "model": "claude-sonnet-5",
+        "system_prompt": "   ",
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_blank_system_omitted",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\"}"
+    },
+    {
+      "args": {
+        "temperature": null,
+        "model": "claude-sonnet-5",
+        "system_prompt": "",
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_empty_system_omitted",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\"}"
+    },
+    {
+      "args": {
+        "temperature": 0.1,
+        "model": "claude-sonnet-5",
+        "system_prompt": null,
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_temperature",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\",\"temperature\":0.1}"
+    },
+    {
+      "args": {
+        "temperature": 5,
+        "model": "claude-sonnet-5",
+        "system_prompt": null,
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_temperature_clamped_high",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\",\"temperature\":1}"
+    },
+    {
+      "args": {
+        "temperature": -1,
+        "model": "claude-sonnet-5",
+        "system_prompt": null,
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_temperature_clamped_low",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\",\"temperature\":0}"
+    },
+    {
+      "args": {
+        "temperature": 0,
+        "model": "claude-sonnet-5",
+        "system_prompt": null,
+        "prompt": "hello"
+      },
+      "fn": "build_payload",
+      "project": "",
+      "id": "payload_temperature_zero_kept",
+      "output_canon": "{\"max_tokens\":4096,\"messages\":[{\"content\":\"hello\",\"role\":\"user\"}],\"model\":\"claude-sonnet-5\",\"temperature\":0}"
+    }
+  ],
+  "case_count": 8,
+  "module": "claude_service"
+}

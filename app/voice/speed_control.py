@@ -22,6 +22,9 @@ queue), so no locking is needed here.
 """
 from __future__ import annotations
 
+import math
+import struct
+
 
 def _numpy():
     try:
@@ -29,6 +32,43 @@ def _numpy():
         return np
     except Exception:
         return None
+
+
+#: Amplitude at or below which a flushed sample counts as the padding
+#: :meth:`StreamingTimeStretcher.finish` fed itself rather than audio the model
+#: produced. Must stay identical to WsolaStretcher.FINISH_SILENCE_FLOOR.
+FINISH_SILENCE_FLOOR = 8
+
+
+def trim_flush_padding(pcm: bytes, rate: int) -> bytes:
+    """Drop the synthetic silence a flush fed itself, keeping a short tail.
+
+    The padding is an input, not audio the model produced. Returning it means
+    every AI turn at a non-unity speed ends with up to an eighth of a second of
+    dead air before the microphone reopens -- which a learner reads as the app
+    being slow to listen, and which is longest exactly where it is least wanted
+    (the slower the speed, the further the padding stretches).
+
+    Ledger LOG-38: Android returned it untrimmed until this was ported across.
+    """
+    if not pcm:
+        return b""
+    np = _numpy()
+    if np is None:
+        return pcm
+    samples = np.frombuffer(pcm, dtype=np.int16)
+    # int32 before abs: numpy's int16 abs(-32768) wraps back to -32768, so the
+    # loudest sample a 16-bit stream can carry would be classified as silence and
+    # a clipped final frame would be trimmed away entirely (ledger LOG-38, caught
+    # by the vector once Kotlin's own trim landed).
+    active = np.flatnonzero(np.abs(samples.astype(np.int32)) > FINISH_SILENCE_FLOOR)
+    if not len(active):
+        # Nothing above the floor at all: the flush produced no speech, so it is
+        # all padding. Returning it would be dead air with nothing in front of it.
+        return b""
+    # ~10 ms of tail, so the last speech frame is not clipped mid-decay.
+    end = min(len(samples), int(active[-1]) + max(1, rate // 100))
+    return samples[:end].tobytes()
 
 
 class StreamingTimeStretcher:
@@ -42,13 +82,23 @@ class StreamingTimeStretcher:
     MAX_SPEED = 2.5
 
     def __init__(self, sample_rate: int):
+        if sample_rate <= 0:
+            # Without this, `max(32, int(0 * 0.015))` silently yields a 32-sample
+            # hop and the stretcher runs on a geometry unrelated to the stream.
+            raise ValueError(f"Invalid audio sample rate: {sample_rate}")
         self._rate = sample_rate
         self._speed = 1.0
         # 50 % overlap WSOLA geometry: 15 ms overlap/hop, 30 ms frames,
-        # ±7.5 ms waveform-similarity search tolerance.
-        self._hop = max(32, int(sample_rate * 0.015))
+        # ±7.5 ms waveform-similarity search tolerance. Below 8 kHz those
+        # millisecond figures round down to a hop of a handful of samples, so
+        # the geometry is scaled finer instead (matching WsolaStretcher.kt).
+        if sample_rate < 8_000:
+            self._hop = max(8, int(sample_rate * 0.005))
+            self._tol = max(4, int(sample_rate * 0.0025))
+        else:
+            self._hop = max(32, int(sample_rate * 0.015))
+            self._tol = max(16, int(sample_rate * 0.0075))
         self._frame = 2 * self._hop
-        self._tol = max(16, int(sample_rate * 0.0075))
         self._reset_state()
 
     def _reset_state(self) -> None:
@@ -68,7 +118,20 @@ class StreamingTimeStretcher:
             speed = float(speed)
         except (TypeError, ValueError):
             return
-        self._speed = min(self.MAX_SPEED, max(self.MIN_SPEED, speed))
+        if speed != speed:  # NaN would survive both clamps and poison `pos`
+            return
+        clamped = min(self.MAX_SPEED, max(self.MIN_SPEED, speed))
+        # Snapped to 0.01 like WsolaStretcher.setSpeed. The analysis position
+        # advances by `hop * speed` every synthesis hop, so an unsnapped speed
+        # walks away from the other app's over the length of a turn.
+        #
+        # Two details are load-bearing. `floor(x + 0.5)` rather than round(),
+        # because Python rounds halves to even and Java's Math.round does not.
+        # And the multiply happens in float32, because Kotlin's does: a value
+        # whose product lands exactly on a half in one width and just below it
+        # in the other would otherwise snap to different hundredths.
+        scaled = struct.unpack("f", struct.pack("f", clamped * 100.0))[0]
+        self._speed = math.floor(scaled + 0.5) / 100.0
 
     def reset(self) -> None:
         """Drop all internal state (call on barge-in/turn flush/stream stop)."""
@@ -162,10 +225,22 @@ class StreamingTimeStretcher:
                 break  # wait for more input
 
             # Find the offset whose start best continues the previous tail.
-            search = self._in[lo:lo + (hi - lo)]
-            window = search[: len(self._tail) + (hi - lo - frame)]
-            corr = np.correlate(window, self._tail, mode="valid")
-            best = int(np.argmax(corr)) if len(corr) else 0
+            # `search_len` goes negative once `lo` has been clamped to 0 with a
+            # small `base`; there is no offset to search then, and letting the
+            # window get shorter than the tail makes np.correlate silently swap
+            # its arguments and return a best offset for the wrong question.
+            search_len = hi - lo - frame
+            if search_len < 0:
+                best = 0
+            else:
+                window = self._in[lo:lo + len(self._tail) + search_len]
+                # float64 to match Kotlin's Double accumulator: at hop-length
+                # sums of products of ~1e4 magnitudes, a float32 accumulator
+                # loses enough to pick a different offset on near-ties.
+                corr = np.correlate(
+                    window.astype(np.float64), self._tail.astype(np.float64),
+                    mode="valid")
+                best = int(np.argmax(corr)) if len(corr) else 0
             start = lo + best
             seg = self._in[start:start + frame]
             if len(seg) < frame:

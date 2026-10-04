@@ -1,0 +1,151 @@
+{
+  "module": "cost_tracker",
+  "python_source": "app/analysis/cost_tracker.py",
+  "generated_by": "tools/golden/cases/cost_tracker.py",
+  "case_count": 15,
+  "cases": [
+    {
+      "id": "claude_cost_basic",
+      "fn": "compute_claude_cost",
+      "args": {
+        "input_tokens": 1000000,
+        "output_tokens": 500000
+      },
+      "output_canon": "10.5"
+    },
+    {
+      "id": "claude_cost_with_cache",
+      "fn": "compute_claude_cost",
+      "args": {
+        "input_tokens": 1000000,
+        "output_tokens": 200000,
+        "cached_tokens": 400000
+      },
+      "output_canon": "4.92"
+    },
+    {
+      "id": "claude_cost_cache_exceeds_input_clamps",
+      "fn": "compute_claude_cost",
+      "args": {
+        "input_tokens": 100,
+        "output_tokens": 0,
+        "cached_tokens": 500
+      },
+      "output_canon": "0.00003"
+    },
+    {
+      "id": "claude_cost_zero",
+      "fn": "compute_claude_cost",
+      "args": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "output_canon": "0"
+    },
+    {
+      "id": "analysis_cost_gemini",
+      "fn": "compute_analysis_cost",
+      "args": {
+        "provider": "gemini",
+        "input_tokens": 1000000,
+        "output_tokens": 1000000
+      },
+      "output_canon": "3.5"
+    },
+    {
+      "id": "analysis_cost_openai",
+      "fn": "compute_analysis_cost",
+      "args": {
+        "provider": "openai",
+        "input_tokens": 1000000,
+        "output_tokens": 1000000
+      },
+      "output_canon": "11.25"
+    },
+    {
+      "id": "analysis_cost_openai_case_insensitive",
+      "fn": "compute_analysis_cost",
+      "args": {
+        "provider": "OpenAI",
+        "input_tokens": 800000,
+        "output_tokens": 200000
+      },
+      "output_canon": "3"
+    },
+    {
+      "id": "analysis_cost_claude_default",
+      "fn": "compute_analysis_cost",
+      "args": {
+        "provider": "claude",
+        "input_tokens": 1000000,
+        "output_tokens": 500000,
+        "cached_tokens": 100000
+      },
+      "output_canon": "10.23"
+    },
+    {
+      "id": "analysis_cost_unknown_provider_falls_back_to_claude",
+      "fn": "compute_analysis_cost",
+      "args": {
+        "provider": "anthropic",
+        "input_tokens": 1000000,
+        "output_tokens": 0
+      },
+      "output_canon": "3"
+    },
+    {
+      "id": "gemini_voice_cost_basic",
+      "fn": "compute_gemini_voice_cost",
+      "args": {
+        "duration_seconds": 300,
+        "output_chars": 4000
+      },
+      "output_canon": "0.102492"
+    },
+    {
+      "id": "gemini_voice_cost_zero_duration",
+      "fn": "compute_gemini_voice_cost",
+      "args": {
+        "duration_seconds": 0,
+        "output_chars": 4000
+      },
+      "output_canon": "0"
+    },
+    {
+      "id": "gemini_voice_cost_negative_duration",
+      "fn": "compute_gemini_voice_cost",
+      "args": {
+        "duration_seconds": -5,
+        "output_chars": 4000
+      },
+      "output_canon": "0"
+    },
+    {
+      "id": "openai_voice_cost_basic",
+      "fn": "compute_openai_voice_cost",
+      "args": {
+        "duration_seconds": 120,
+        "output_chars": 1500
+      },
+      "output_canon": "0.32768"
+    },
+    {
+      "id": "openai_voice_cost_zero_duration",
+      "fn": "compute_openai_voice_cost",
+      "args": {
+        "duration_seconds": 0,
+        "output_chars": 1500
+      },
+      "output_canon": "0"
+    },
+    {
+      "id": "openai_voice_cost_tiny_output_floors_to_one_token",
+      "fn": "compute_openai_voice_cost",
+      "args": {
+        "duration_seconds": 60,
+        "output_chars": 1
+      },
+      "output_canon": "0.061568"
+    }
+  ]
+}

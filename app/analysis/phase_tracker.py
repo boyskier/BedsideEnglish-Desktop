@@ -1,8 +1,34 @@
 """Deterministic interview-phase tracker backed by shared coverage rules."""
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from app.analysis.coverage import CoverageTracker, domain_phase
 from app.analysis.interview_rules import kw_hit
+
+
+@dataclass(frozen=True)
+class RescueHint:
+    """One deterministic "what could I ask next?" suggestion.
+
+    The phase it belongs to, the question, and why it is being offered:
+    ``follow_up`` (the patient just raised it), ``continue`` (next area in
+    order), or ``catch_up`` (an earlier area that was skipped).
+    """
+
+    category: str
+    question: str
+    reason: str = "continue"
+    domain_key: str = ""
+
+
+#: Shown when every applicable history area is resolved and only closing is left.
+WRAP_UP_HINT = RescueHint(
+    category="Wrap up",
+    question="Before we finish — is there anything else you'd like to mention?",
+    reason="continue",
+    domain_key="summary_closing",
+)
 
 
 def _kw_hit(text: str, keyword: str) -> bool:
@@ -203,12 +229,50 @@ class InterviewPhaseTracker:
             "complete": complete,
         }
 
-    def get_rescue_hint(self) -> str:
-        """Compatibility fallback using the same context-first coverage engine."""
+    def get_rescue_hint_parts(self) -> "RescueHint":
+        """The same hint as :meth:`get_rescue_hint`, kept split into its two parts.
+
+        The UI fills the typing box with :attr:`RescueHint.question` alone and
+        shows :attr:`RescueHint.category` as a separate label — the category is
+        context for the learner, never something they should send to the patient.
+        """
         self._sync_injected_legacy_items()
-        domain = self.coverage.next_hint()
-        if domain is None:
-            return "💡 Wrap up: ‘Before we finish — is there anything else you'd like to mention?’"
-        phase = domain_phase(domain)
-        question = (domain.get("questions") or [""])[0]
-        return f"💡 {_PHASE_LABELS.get(phase, 'Next')}: {question}"
+        hint = self.coverage.next_hint()
+        if hint is None:
+            return WRAP_UP_HINT
+        questions = hint.get("questions") or [""]
+        return RescueHint(
+            category=_PHASE_LABELS.get(hint.get("_hint_phase", 1), "Next"),
+            question=questions[0],
+            reason=hint.get("_hint_reason", "continue"),
+            domain_key=hint.get("key", ""),
+        )
+
+    def get_rescue_hint_options(self, limit: int = 3) -> list["RescueHint"]:
+        """A short menu of things worth asking next rather than a single guess.
+
+        The rules are far better at narrowing the field to a few open areas than
+        at picking the one the learner wants, so committing to a single
+        suggestion throws away most of what they know and makes every mis-rank
+        feel like a failure. Each option carries the reason it is offered, which
+        the UI shows as a grouping label ("the patient just mentioned this" /
+        "next in order" / "you may have skipped this").
+        """
+        self._sync_injected_legacy_items()
+        options: list[RescueHint] = []
+        for hint in self.coverage.hint_options(limit):
+            question = ((hint.get("questions") or [""])[0] or "").strip()
+            if not question:
+                continue
+            options.append(RescueHint(
+                category=_PHASE_LABELS.get(hint.get("_hint_phase", 1), "Next"),
+                question=question,
+                reason=hint.get("_hint_reason", "continue"),
+                domain_key=hint.get("key", ""),
+            ))
+        return options or [WRAP_UP_HINT]
+
+    def get_rescue_hint(self) -> str:
+        """Legacy single-string form, kept for the callers that render it directly."""
+        parts = self.get_rescue_hint_parts()
+        return f"💡 {parts.category}: {parts.question}"

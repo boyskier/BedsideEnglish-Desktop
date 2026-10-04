@@ -12,6 +12,11 @@ class DummySession(SessionBase):
         self._pron_audio_buffer = bytearray(b"\x00\x01\x02\x03")
         self._turn_audio_buffer = bytearray(b"\x00\x01\x02\x03")  # one turn
         self._session_id = 999
+        # LOG-04 turn wiring: off by default here so these tests keep measuring
+        # only the keepsake-clip path they were written for.
+        self._pron_capture_enabled = False
+        self._pron_turn_files = {}
+        self._pron_quality_warnings = {}
         self._voice_client = MagicMock()
         self._voice_client.INPUT_SAMPLE_RATE = 16000
 
@@ -54,38 +59,63 @@ class EncounterPhaseDispatchSession(DummySession):
 @pytest.fixture
 def mock_queries():
     with patch("app.ui.session_base.queries") as q:
+        # A bare MagicMock() != "true", which would silently disable every
+        # "== 'true'"-gated setting this module checks (e.g. UI-20's
+        # learner_audio_saving_enabled) — default to the enabled string so
+        # existing tests keep exercising the same code paths they did before
+        # any such gate existed.
+        q.get_setting.return_value = "true"
         yield q
 
 @pytest.fixture
 def dummy_session():
     return DummySession()
 
-def test_handle_event_saves_audio_for_user_turn(dummy_session, mock_queries, tmp_path):
-    with patch("app.ui.session_base.config") as mock_config:
-        mock_config.DATA_DIR = str(tmp_path)
-        
-        event = {"type": "transcript", "role": "user", "text": "Hello doctor", "turn_index": 0}
-        
-        # Action
-        dummy_session._handle_event(event)
-        
-        # Assertions
-        assert len(dummy_session._transcript) == 1
-        turn = dummy_session._transcript[0]
-        assert turn["role"] == "user"
-        assert turn["text"] == "Hello doctor"
-        
-        audio_dir = os.path.join(mock_config.DATA_DIR, "audio")
-        expected_audio_file = os.path.join(audio_dir, "session_999_turn_0.wav")
-        assert os.path.exists(expected_audio_file), "WAV file should be created"
-        assert turn["audio_path"] == os.path.join("audio", "session_999_turn_0.wav")
-        
-        # Per-turn audio is cleared, while session pronunciation evidence stays.
-        assert len(dummy_session._turn_audio_buffer) == 0
-        assert len(dummy_session._pron_audio_buffer) == 4
+def test_handle_event_saves_audio_for_user_turn(dummy_session, mock_queries, tmp_path,
+                                                monkeypatch):
+    # LOG-30: turn clips moved to the learner-audio root under BASE_DIR, in
+    # Android's layout, and the transcript carries Android's key for them.
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
 
-        # Queries should be called
-        mock_queries.append_turn.assert_called_once_with(999, turn)
+    event = {"type": "transcript", "role": "user", "text": "Hello doctor", "turn_index": 0}
+
+    # Action
+    dummy_session._handle_event(event)
+
+    # Assertions
+    assert len(dummy_session._transcript) == 1
+    turn = dummy_session._transcript[0]
+    assert turn["role"] == "user"
+    assert turn["text"] == "Hello doctor"
+
+    expected_audio_file = tmp_path / "learner_audio" / "session_999" / "turn_000.wav"
+    assert expected_audio_file.exists(), "WAV file should be created"
+    assert turn["learner_audio_path"] == "learner_audio/session_999/turn_000.wav"
+
+    # Per-turn audio is cleared, while session pronunciation evidence stays.
+    assert len(dummy_session._turn_audio_buffer) == 0
+    assert len(dummy_session._pron_audio_buffer) == 4
+
+    # Queries should be called
+    mock_queries.append_turn.assert_called_once_with(999, turn)
+
+
+def test_silent_user_turn_stores_no_audio_reference(dummy_session, mock_queries, tmp_path,
+                                                    monkeypatch):
+    # A turn that trims away to nothing must not leave a transcript key pointing
+    # at a file that was never written.
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+    dummy_session._turn_audio_buffer = bytearray(b"\x00" * 640)
+
+    dummy_session._handle_event(
+        {"type": "transcript", "role": "user", "text": "…", "turn_index": 0}
+    )
+
+    turn = dummy_session._transcript[0]
+    assert "learner_audio_path" not in turn
+    assert not (tmp_path / "learner_audio").exists()
 
 
 def test_handle_event_skips_phase_tracking_when_disabled(dummy_session, mock_queries):
@@ -134,61 +164,113 @@ def test_patient_answer_corroborates_phase_when_user_asr_was_garbled(mock_querie
     assert session.phase_ui_updates == 1
 
 
-def test_handle_event_empty_buffer_no_file(dummy_session, mock_queries, tmp_path):
+def test_handle_event_empty_buffer_no_file(dummy_session, mock_queries, tmp_path, monkeypatch):
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+
     # Empty buffer
     dummy_session._pron_audio_buffer = bytearray()
     dummy_session._turn_audio_buffer = bytearray()
-    
-    with patch("app.ui.session_base.config") as mock_config:
-        mock_config.DATA_DIR = str(tmp_path)
-        
-        event = {"type": "transcript", "role": "user", "text": "Hello doctor", "turn_index": 1}
-        
-        dummy_session._handle_event(event)
-        
-        # Assertions
-        turn = dummy_session._transcript[0]
-        assert "audio_path" not in turn or turn.get("audio_path") == ""
-        
-        audio_dir = os.path.join(mock_config.DATA_DIR, "audio")
-        assert not os.path.exists(audio_dir) or len(os.listdir(audio_dir)) == 0
+
+    event = {"type": "transcript", "role": "user", "text": "Hello doctor", "turn_index": 1}
+
+    dummy_session._handle_event(event)
+
+    # Assertions
+    turn = dummy_session._transcript[0]
+    assert "learner_audio_path" not in turn
+    assert not (tmp_path / "learner_audio").exists()
 
 
-def test_handle_event_non_user_turn_ignored(dummy_session, mock_queries, tmp_path):
+def test_handle_event_non_user_turn_ignored(dummy_session, mock_queries, tmp_path, monkeypatch):
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+
     # Buffer has data
     dummy_session._pron_audio_buffer = bytearray(b"\x00\x01\x02\x03")
     dummy_session._turn_audio_buffer = bytearray(b"\x00\x01\x02\x03")
-    
-    with patch("app.ui.session_base.config") as mock_config:
-        mock_config.DATA_DIR = str(tmp_path)
-        
-        event = {"type": "transcript", "role": "patient", "text": "How are you?"}
-        
+
+    event = {"type": "transcript", "role": "patient", "text": "How are you?"}
+
+    dummy_session._handle_event(event)
+
+    # Assertions
+    turn = dummy_session._transcript[0]
+    assert "learner_audio_path" not in turn
+    assert not (tmp_path / "learner_audio").exists()
+
+    # Buffer should NOT be cleared since it was not a user turn
+    assert len(dummy_session._pron_audio_buffer) == 4
+    assert len(dummy_session._turn_audio_buffer) == 4
+
+
+def test_handle_event_write_error_fallback(dummy_session, mock_queries, tmp_path, monkeypatch):
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+
+    # Simulate a write permission or IO error inside the store. Patched at the
+    # store rather than at `wave` — session_base no longer writes the file
+    # itself, so patching its import would no longer reach the write (LOG-30).
+    with patch("app.ui.session_base.learner_audio_store.save_turn",
+               side_effect=Exception("Mock IO Error")):
+        event = {"type": "transcript", "role": "user", "text": "Test"}
+
+        # The code should catch the exception and proceed
         dummy_session._handle_event(event)
-        
-        # Assertions
+
         turn = dummy_session._transcript[0]
-        assert "audio_path" not in turn or turn.get("audio_path") == ""
-        
-        # Buffer should NOT be cleared since it was not a user turn
+        assert "learner_audio_path" not in turn
+
+        # Turn buffer clears even on failure; session analysis still has audio.
+        assert len(dummy_session._turn_audio_buffer) == 0
         assert len(dummy_session._pron_audio_buffer) == 4
-        assert len(dummy_session._turn_audio_buffer) == 4
 
 
-def test_handle_event_wave_error_fallback(dummy_session, mock_queries, tmp_path):
-    with patch("app.ui.session_base.config") as mock_config:
-        mock_config.DATA_DIR = str(tmp_path)
-        
-        # Simulate a write permission or IO error
-        with patch("app.ui.session_base.wave.open", side_effect=Exception("Mock IO Error")):
-            event = {"type": "transcript", "role": "user", "text": "Test"}
-            
-            # The code should catch the exception and proceed
-            dummy_session._handle_event(event)
-            
-            turn = dummy_session._transcript[0]
-            assert "audio_path" not in turn or turn.get("audio_path") == ""
-            
-            # Turn buffer clears even on failure; session analysis still has audio.
-            assert len(dummy_session._turn_audio_buffer) == 0
-            assert len(dummy_session._pron_audio_buffer) == 4
+# ── LOG-04 turn wiring: the spool producer that was missing ──────────────────
+def test_handle_event_spools_the_same_pcm_it_keeps(dummy_session, mock_queries,
+                                                   tmp_path, monkeypatch):
+    """One learner turn feeds both stores from one buffer.
+
+    The keepsake clip and the analyzer's working copy have to be the same audio.
+    Re-reading the buffer for the second store — or spooling after the clear —
+    is how the two would end up describing different turns.
+    """
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+    dummy_session._pron_capture_enabled = True
+
+    seen = {}
+    from app.voice import pronunciation_audio_store
+
+    real_spool = pronunciation_audio_store.spool_turn
+
+    def recording_spool(session_id, transcript_index, raw_pcm):
+        seen["pcm"] = bytes(raw_pcm)
+        seen["index"] = transcript_index
+        return real_spool(session_id, transcript_index, raw_pcm)
+
+    monkeypatch.setattr(pronunciation_audio_store, "spool_turn", recording_spool)
+
+    dummy_session._handle_event(
+        {"type": "transcript", "role": "user", "text": "Hello doctor", "turn_index": 0})
+
+    assert seen["pcm"] == b"\x00\x01\x02\x03"
+    assert seen["index"] == 0
+    assert len(dummy_session._turn_audio_buffer) == 0
+
+
+def test_handle_event_does_not_spool_a_patient_turn(dummy_session, mock_queries,
+                                                    tmp_path, monkeypatch):
+    import config as app_config
+    monkeypatch.setattr(app_config, "BASE_DIR", str(tmp_path))
+    dummy_session._pron_capture_enabled = True
+
+    calls = []
+    from app.voice import pronunciation_audio_store
+    monkeypatch.setattr(pronunciation_audio_store, "spool_turn",
+                        lambda *a: calls.append(a) or {"file": None, "quality": {}})
+
+    dummy_session._handle_event(
+        {"type": "transcript", "role": "patient", "text": "It hurts", "turn_index": 0})
+
+    assert calls == []

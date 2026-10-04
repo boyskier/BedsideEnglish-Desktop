@@ -1,0 +1,313 @@
+{
+  "python_source": "app/voice/audio_effects.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"profile": "clean"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_clean",
+      "output_canon": "{\"label\":\"Clean studio\",\"target_snr_db\":null,\"description\":\"No added environment; use for clean replay and baseline scoring.\"}"
+    },
+    {
+      "args": {"profile": "cafe"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_cafe",
+      "output_canon": "{\"label\":\"Busy cafe\",\"target_snr_db\":15,\"description\":\"Moderate broadband room noise with low conversational modulation.\"}"
+    },
+    {
+      "args": {"profile": "transit"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_transit",
+      "output_canon": "{\"label\":\"Bus / station\",\"target_snr_db\":11,\"description\":\"Stronger low-frequency vehicle hum plus broadband station noise.\"}"
+    },
+    {
+      "args": {"profile": "hallway"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_hallway",
+      "output_canon": "{\"label\":\"Echoing hallway\",\"target_snr_db\":20,\"description\":\"Light delayed reflection and quiet room noise.\"}"
+    },
+    {
+      "args": {"profile": "phone"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_phone",
+      "output_canon": "{\"label\":\"Phone call\",\"target_snr_db\":18,\"description\":\"Telephone-band filtering with low background noise.\"}"
+    },
+    {
+      "args": {"profile": "submarine"},
+      "fn": "profile_metadata",
+      "project": "",
+      "id": "profile_unknown_falls_back_to_clean",
+      "output_canon": "{\"label\":\"Clean studio\",\"target_snr_db\":null,\"description\":\"No added environment; use for clean replay and baseline scoring.\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_tone_16k",
+      "output_canon": "\"5QQ7D7YTEhCMC5AIbQaz+jrksNmi347nmOwb8Cr99xS/IOcb9xTOEBMOsgF96jjffeTJ6z7wNvPF/x4XeyJFHQAWixGNDvMBjOod3z/kbuvL77HyMv+BFtghnhxYFeUQ6w1WAfXpjd634+7qVO9D8s3+JRaFIVMcFhWqELcNKQHO6WzenOPY6kPvNfLD/h4WgCFRHBYVrBC6DS4B1Oly3qPj3+pK7zzyyv4lFochWBwcFbIQwA0zAdnpd96n4+PqTe8/8s3+JxaJIVocHhWzEMENNAHZ6Xjep+Pj6k7vQPLN/icWiSFZHB4VsxDBDTQB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd94=\""
+    },
+    {
+      "args": {
+        "sample_rate": 8000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_tone_8k",
+      "output_canon": "\"Mw6/Ek0GagXmADv+cv3i3j/WJO6X8JL5h/+JAcgihisQFXES3gmqA3wB9d/T1vvsNO9891v9Sv+VIIgpORPhEIQIkwKaAEjfU9ah7PruW/dP/Uz/oiCbKVET+xCdCKwCsABc32TWsOwG72T3Vv1R/6UgnSlSE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+wF72P3Vf1R/6UgnSlRE/sQnQirAq8AW99j1q/sBe9j91X9Uf+lIJ0pURP7EJ0IqwKvAFvfY9av7AXvY/dV/VH/pSCdKVET+xCdCKsCrwBb32PWr+w=\""
+    },
+    {
+      "args": {
+        "sample_rate": 6000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_low_rate_pulls_the_corner_below_nyquist",
+      "output_canon": "\"bBFaDCgDjQE//Ov8Mfod2QDiafYT+XgF3gOrCs8pEiOADOMKm/yu/nv2iNdl3f/zMPVlAz8BRgllKEciAAx7CrD8dP7f9lfX6t3E87r1GwPBAfEI2ijsIWgMIAoL/R7+MPcJ1y/egPP29eEC8wHBCAQpxSGKDAIKJv0H/kT3+NY+3nTz//XaAvkBvQgHKcQhigwDCiT9Cf5A9/zWOt558/v13wL0AcIIAinIIYYMBwog/Q3+Pff/1jfefPP49eEC8gHECAApyiGEDAgKH/0O/jz3ANc23nzz+PXhAvIBxAgAKcohhAwICh/9Dv489wDXNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPP49eEC8gHECAEpyiGEDAgKH/0O/jz3/9Y23nzz+PXhAvIBxAgBKcohhAwICh/9Dv489//WNt588/j14QLyAcQIASnKIYQMCAof/Q7+PPf/1jbefPM=\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          0,
+          7
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_silence",
+      "output_canon": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          32767,
+          3
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_loud_hits_the_limiter",
+      "output_canon": "\"mBLWOdlK1BctuNCKjcMGLeReRSgQwcaR2so+NH1lLi5ixo+WHs8COMhoCDHTyJ6Y1dBoOeVp5DF1yQ2ZFtGDOd5pwTE7ycCYutAbOW5pSzHCyEWYQNCjOPpo2zBWyOCX4c9KOKdojjAQyKCXp88XOHloZjDtx4KXjs8BOGhoWDDix3mXiM/9N2VoVzDjx3uXis8BOGpoXDDox4GXkM8GOG9oYTDtx4WXlM8KOHNoZTDwx4mXl88NOHVoZzDyx4qXmc8OOHZoaDDzx4uXmc8POHdoaDDzx4uXmc8OOHZoaDDzx4uXmc8OOHZoaDDyx4qXmc8OOHZoaDDyx4qXmc8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOHZoaDDyx4qXmM8OOA==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 1,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "telephone_bandlimit",
+      "project": "",
+      "id": "band_odd_trailing_byte",
+      "output_canon": "\"5QQ7D7YTEhCMC5AIbQaz+jrksNmi347nmOwb8Cr99xS/IOcb9xTOEBMOsgF96jjffeTJ6z7wNvPF/x4XeyJFHQAWixGNDvMBjOod3z/kbuvL77HyMv+BFtghnhxYFeUQ6w1WAfXpjd634+7qVO9D8s3+JRaFIVMcFhWqELcNKQHO6WzenOPY6kPvNfLD/h4WgCFRHBYVrBC6DS4B1Oly3qPj3+pK7zzyyv4lFochWBwcFbIQwA0zAdnpd96n4+PqTe8/8s3+JxaJIVocHhWzEMENNAHZ6Xjep+Pj6k7vQPLN/icWiSFZHB4VsxDBDTQB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd96n4+PqTe8/8s3+JxaJIVkcHRWzEMENMwHZ6Xfep+Pj6k3vP/LN/icWiSFZHB0VsxDBDTMB2el33qfj4+pN7z/yzf4nFokhWRwdFbMQwQ0zAdnpd94=\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "measure_pcm",
+      "project": "",
+      "id": "measure_tone",
+      "output_canon": "{\"duration_seconds\":0.04,\"rms_dbfs\":-14.746,\"peak_dbfs\":-14.746,\"clipped_samples\":0}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          0,
+          7
+        ]]
+      },
+      "fn": "measure_pcm",
+      "project": "",
+      "id": "measure_silence",
+      "output_canon": "{\"duration_seconds\":0.02,\"rms_dbfs\":-270.309,\"peak_dbfs\":-270.309,\"clipped_samples\":0}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          32767,
+          3
+        ]]
+      },
+      "fn": "measure_pcm",
+      "project": "",
+      "id": "measure_full_scale_counts_as_clipped",
+      "output_canon": "{\"duration_seconds\":0.02,\"rms_dbfs\":0,\"peak_dbfs\":0,\"clipped_samples\":320}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 1,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "measure_pcm",
+      "project": "",
+      "id": "measure_odd_trailing_byte",
+      "output_canon": "{\"duration_seconds\":0.04,\"rms_dbfs\":-14.746,\"peak_dbfs\":-14.746,\"clipped_samples\":0}"
+    },
+    {
+      "args": {
+        "sample_rate": 8000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "measure_pcm",
+      "project": "",
+      "id": "measure_rate_changes_duration_only",
+      "output_canon": "{\"duration_seconds\":0.08,\"rms_dbfs\":-14.746,\"peak_dbfs\":-14.746,\"clipped_samples\":0}"
+    },
+    {
+      "args": {
+        "profile": "clean",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "passthrough_clean",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "profile": "submarine",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "passthrough_unknown_profile",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "profile": "",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "passthrough_empty_profile_name",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "profile": "cafe",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "not_passthrough_cafe",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "profile": "transit",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "not_passthrough_transit",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "profile": "hallway",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "not_passthrough_hallway",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "profile": "phone",
+        "spec": [[
+          2,
+          6000,
+          7
+        ]]
+      },
+      "fn": "environment_is_passthrough",
+      "project": "",
+      "id": "not_passthrough_phone",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 24,
+  "module": "audio_environment"
+}

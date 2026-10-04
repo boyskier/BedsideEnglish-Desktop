@@ -1,0 +1,124 @@
+{
+  "python_source": "app/analysis/commitment_results.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "commitment_results": [
+          {
+            "result": "kept",
+            "id": 1
+          },
+          {
+            "result": "missed",
+            "id": 2
+          }
+        ],
+        "valid_ids": [
+          1,
+          2
+        ]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "accepts_sent_ids",
+      "output_canon": "[{\"id\":1,\"result\":\"kept\"},{\"id\":2,\"result\":\"missed\"}]"
+    },
+    {
+      "args": {
+        "commitment_results": [{
+          "result": "kept",
+          "id": 99
+        }],
+        "valid_ids": [
+          1,
+          2
+        ]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "drops_hallucinated_id",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "commitment_results": [
+          {
+            "result": "missed",
+            "id": 2
+          },
+          {
+            "result": "kept",
+            "id": 1
+          }
+        ],
+        "valid_ids": [
+          1,
+          2
+        ]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "preserves_order",
+      "output_canon": "[{\"id\":2,\"result\":\"missed\"},{\"id\":1,\"result\":\"kept\"}]"
+    },
+    {
+      "args": {
+        "commitment_results": [{"result": "kept"}],
+        "valid_ids": [1]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "missing_id_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "commitment_results": [{
+          "result": "kept",
+          "id": "1"
+        }],
+        "valid_ids": [1]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "non_numeric_id_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "commitment_results": [{"id": 1}],
+        "valid_ids": [1]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "missing_result_becomes_empty",
+      "output_canon": "[{\"id\":1,\"result\":\"\"}]"
+    },
+    {
+      "args": {
+        "commitment_results": [{
+          "result": "kept",
+          "id": 1
+        }],
+        "valid_ids": []
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "empty_valid_ids_accepts_nothing",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "commitment_results": [],
+        "valid_ids": [1]
+      },
+      "fn": "planned_checks",
+      "project": "",
+      "id": "empty_results",
+      "output_canon": "[]"
+    }
+  ],
+  "case_count": 8,
+  "module": "commitment_results"
+}

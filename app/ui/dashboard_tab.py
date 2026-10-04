@@ -12,6 +12,15 @@ from app.ui import theme
 # rhythm (weekends, call weeks) and get no special treatment.
 _WINBACK_AFTER_DAYS = 4
 
+# UI-16 DashStage thresholds (Android's PracticeExperienceScreen/DashboardScreen
+# constants, ported verbatim): below this many analyzed sessions, a RETURNING
+# learner's insight groups start collapsed (avoids dumping a near-empty card
+# wall on someone's first few sessions); at/above it they start expanded. At
+# or above the POWER threshold, insights always start collapsed regardless —
+# a heavy user keeps the action-first layout.
+_INSIGHTS_HABIT_THRESHOLD = 4
+_POWER_USER_SESSIONS = 12
+
 
 class DashboardTab:
     def __init__(self, notebook: ttk.Notebook,
@@ -20,20 +29,36 @@ class DashboardTab:
                  on_start_today_session: Optional[Callable] = None,
                  on_pick_other: Optional[Callable] = None,
                  on_start_skill: Optional[Callable] = None,
-                 on_unlock_modes: Optional[Callable] = None):
+                 on_unlock_modes: Optional[Callable] = None,
+                 on_present: Optional[Callable] = None,
+                 on_open_import: Optional[Callable] = None):
         self.frame = tk.Frame(notebook, bg="#f9fafb")
         # Matplotlib is one of the slowest desktop imports. Do not pay for it
         # while a new learner is still on the unscored first-run dashboard.
-        self._chart_available: bool | None = None
-        self._chart_built = False
+        self._trend_chart_available: bool | None = None
+        self._trend_chart_built = False
+        self._category_chart_available: bool | None = None
+        self._category_chart_built = False
         self._on_start_review = on_start_review
         self._on_open_error_tracker = on_open_error_tracker
         self._on_start_today_session = on_start_today_session
         self._on_pick_other = on_pick_other
         self._on_start_skill = on_start_skill
         self._on_unlock_modes = on_unlock_modes
+        self._on_present = on_present
+        self._on_open_import = on_open_import
         self._current_rec: dict = {}
         self._today_btn_action = "session"
+        # UI-16: the 3 insight groups' *default* expand/collapse state is only
+        # ever set once (RETURNING <4 analyzed sessions starts collapsed, ≥4
+        # starts expanded, POWER always starts collapsed) — re-applying it on
+        # every refresh() would fight a learner who just opened/closed one.
+        self._insight_default_applied = False
+        # UI-16: dismissing the import card is permanent (persisted setting);
+        # dismissing the presentation nudge is per-session (instance-local,
+        # keyed by session id so a *different* newly-presentable session still
+        # gets its own nudge).
+        self._presentation_nudge_dismissed_for: Optional[int] = None
         self._build_ui()
         self.frame.after(150, self.refresh)
         notebook.bind("<<NotebookTabChanged>>", self._on_tab_changed, add="+")
@@ -112,6 +137,18 @@ class DashboardTab:
         )
         self._browse_modes_btn.pack(side=tk.LEFT, padx=(8, 0), pady=4)
         self._browse_modes_btn.bind("<Button-1>", lambda e: self._browse_all_modes())
+
+        # UI-22 — the always-on home-screen entry point for the standalone
+        # English Coach (no session required; leans on the learner's saved
+        # mistake profile alone). Rendered unconditionally, unlike the demo/
+        # survival hints below which only appear pre-unlock.
+        self._coach_entry_btn = tk.Label(
+            btn_row, text=t("dash.english_coach", "  \U0001f5e3 English Coach →"),
+            font=theme.font(9, "underline"), bg=p["surface"], fg=p["primary"],
+            cursor="hand2",
+        )
+        self._coach_entry_btn.pack(side=tk.LEFT, padx=(8, 0), pady=4)
+        self._coach_entry_btn.bind("<Button-1>", lambda e: self._open_standalone_coach())
 
         # Quiet link shown only once the demo tour is complete (§3.5) — not
         # packed by default; _refresh_hero packs/forgets it.
@@ -263,54 +300,98 @@ class DashboardTab:
                     w.config(cursor="hand2")
                     w.bind("<Button-1>", lambda e, cb=_cb: cb())
 
-        # Detail area: a segmented switcher driving a header-less notebook
-        # (the tiny tab strip looked dated and stole a full row of chrome).
+        # ── UI-16: dismissible cards between the stats strip and the insight
+        # groups (import card is permanent-dismiss; presentation nudge is
+        # per-session — see __init__ docstring comments). Built once, hidden
+        # by default; refresh() decides visibility each pass.
+        self._import_card = tk.Frame(shell, bg=p["surface"], relief=tk.FLAT, bd=0,
+                                     highlightbackground=p["border"], highlightthickness=1)
+        _import_inner = tk.Frame(self._import_card, bg=p["surface"])
+        _import_inner.pack(fill=tk.X, padx=14, pady=10)
+        _import_open = tk.Label(
+            _import_inner, text=t("dash.import_card",
+                                  "📄  Have a transcript from another app? Import it for feedback."),
+            font=theme.font(9), bg=p["surface"], fg=p["text"], cursor="hand2")
+        _import_open.pack(side=tk.LEFT)
+        _import_open.bind("<Button-1>", lambda e: self._open_import_card())
+        _import_dismiss = tk.Label(_import_inner, text="✕", font=theme.font(10, "bold"),
+                                   bg=p["surface"], fg=p["text_muted"], cursor="hand2")
+        _import_dismiss.pack(side=tk.RIGHT)
+        _import_dismiss.bind("<Button-1>", lambda e: self._dismiss_import_card())
+
+        self._presentation_nudge = tk.Frame(shell, bg=p["surface"], relief=tk.FLAT, bd=0,
+                                            highlightbackground=p["border"], highlightthickness=1)
+        _nudge_inner = tk.Frame(self._presentation_nudge, bg=p["surface"])
+        _nudge_inner.pack(fill=tk.X, padx=14, pady=10)
+        self._nudge_label = tk.Label(
+            _nudge_inner, text=t("dash.presentation_nudge", "Ready to present this case?"),
+            font=theme.font(9), bg=p["surface"], fg=p["text"], wraplength=520, justify=tk.LEFT,
+        )
+        self._nudge_label.pack(side=tk.LEFT)
+        ttk.Button(_nudge_inner, text=t("dash.present_cta", "Present"),
+                   command=self._present_latest_session).pack(side=tk.RIGHT, padx=(8, 0))
+        _nudge_dismiss = tk.Label(_nudge_inner, text="✕", font=theme.font(10, "bold"),
+                                  bg=p["surface"], fg=p["text_muted"], cursor="hand2")
+        _nudge_dismiss.pack(side=tk.RIGHT)
+        _nudge_dismiss.bind("<Button-1>", lambda e: self._dismiss_presentation_nudge())
+
+        # ── showActions block (RETURNING/POWER only): the hero above already
+        # is the Daily Mission card, so this starts with Ward Communication.
+        from app.ui.widgets import CollapsibleSection
+        self._ward_comm_card = CollapsibleSection(
+            shell, t("dash.ward_comm", "Ward communication"), expanded=False, bg=p["bg"])
+        # Not packed here: hidden until refresh()/_layout_action_cards decide
+        # this is a RETURNING/POWER stage (DashStage), like the two cards above.
+        _ward_row = tk.Frame(self._ward_comm_card.body, bg=p["bg"])
+        _ward_row.pack(fill=tk.X, pady=(4, 4))
+        for label_key, label_default, case_id in (
+            ("dash.ward_sbar", "SBAR handover", "handover_stable_signout"),
+            ("dash.ward_consult", "Consult", "consult_cardio_stable"),
+            ("dash.ward_readback", "Read-back", "readback_routine_postop_orders"),
+        ):
+            ttk.Button(
+                _ward_row, text=t(label_key, label_default),
+                command=lambda cid=case_id: self._start_ward_communication(cid),
+            ).pack(side=tk.LEFT, padx=(0, 8))
+
+        # ── 3 insight groups (RETURNING/POWER only), in decision order: what
+        # to practice → how am I doing → what keeps going wrong. One shared
+        # scroll region since a single scrolling page (not tabs) is the point
+        # of Android's journey-staged layout.
         detail_area = tk.Frame(shell, bg=p["bg"])
         self._detail_nb = detail_area  # kept name: first-run layout toggles it
+        from app.ui.widgets import ScrollableFrame
+        insight_scroll = ScrollableFrame(detail_area, bg=p["bg"])
+        insight_scroll.pack(fill=tk.BOTH, expand=True)
+        insight_body = insight_scroll.scrollable_frame
 
-        from app.ui.widgets import SegmentedControl
-        detail_nb = ttk.Notebook(detail_area, style="Hidden.TNotebook")
-        self._detail_pages = detail_nb
-        seg = SegmentedControl(
-            detail_area,
-            options=[
-                t("dash.tab_overview", "Overview"),
-                t("dash.tab_practice", "Practice Plan"),
-                t("dash.tab_vocab", "Vocabulary"),
-                t("dash.tab_trends", "Trends"),
-            ],
-            command=lambda i: detail_nb.select(i),
-        )
-        seg.pack(anchor="w", pady=(2, 8))
-        detail_nb.pack(fill=tk.BOTH, expand=True)
+        self._group_practice = CollapsibleSection(
+            insight_body, t("dash.group_practice", "What should I practice?"),
+            expanded=False, bg=p["bg"])
+        self._group_practice.pack(fill=tk.X, pady=(0, 8))
+        self._group_standing = CollapsibleSection(
+            insight_body, t("dash.group_standing", "How am I doing?"),
+            expanded=False, bg=p["bg"])
+        self._group_standing.pack(fill=tk.X, pady=(0, 8))
+        self._group_weakspots = CollapsibleSection(
+            insight_body, t("dash.group_weakspots", "What keeps going wrong?"),
+            expanded=False, bg=p["bg"])
+        self._group_weakspots.pack(fill=tk.X, pady=(0, 8))
 
-        overview_tab = tk.Frame(detail_nb, bg=p["bg"])
-        practice_tab = tk.Frame(detail_nb, bg=p["bg"])
-        vocab_tab = tk.Frame(detail_nb, bg=p["bg"])
-        trends_tab = tk.Frame(detail_nb, bg=p["bg"])
-        detail_nb.add(overview_tab, text=t("dash.tab_overview", "Overview"))
-        detail_nb.add(practice_tab, text=t("dash.tab_practice", "Practice Plan"))
-        detail_nb.add(vocab_tab, text=t("dash.tab_vocab", "Vocabulary"))
-        detail_nb.add(trends_tab, text=t("dash.tab_trends", "Trends"))
+        practice_tab = self._group_practice.body
+        standing_tab = self._group_standing.body
+        weakspots_tab = self._group_weakspots.body
 
-        overview_tab.columnconfigure(0, weight=1, uniform="overview")
-        overview_tab.columnconfigure(1, weight=1, uniform="overview")
-        overview_tab.rowconfigure(1, weight=1)
+        # Group 1 — "What should I practice?": diagnostic snapshot, guided
+        # path, roadmap (in that priority order — the snapshot is the reason
+        # the rest of the group exists).
         self._diagnostic_frame = tk.Frame(
-            overview_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
+            practice_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
             highlightbackground=p["border"], highlightthickness=1)
-        self._diagnostic_frame.grid(row=0, column=0, sticky="nsew", padx=(0, 4), pady=(8, 6))
-        self._genome_frame = tk.Frame(
-            overview_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
-            highlightbackground=p["border"], highlightthickness=1)
-        self._genome_frame.grid(row=0, column=1, sticky="nsew", padx=(4, 0), pady=(8, 6))
-        self._progress_frame = tk.Frame(
-            overview_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
-            highlightbackground=p["border"], highlightthickness=1)
-        self._progress_frame.grid(row=1, column=0, columnspan=2, sticky="nsew", pady=(0, 6))
+        self._diagnostic_frame.pack(fill=tk.X, pady=(4, 6))
 
         guided_header = tk.Frame(practice_tab, bg=p["bg"])
-        guided_header.pack(fill=tk.X, pady=(8, 0))
+        guided_header.pack(fill=tk.X, pady=(4, 0))
         tk.Label(
             guided_header, text=t("dash.guided_path", "Beginner Guided Path"),
             font=theme.font(11, "bold"), bg=p["bg"], fg=p["text"],
@@ -336,10 +417,14 @@ class DashboardTab:
             font=theme.font(8), bg=p["bg"], fg=p["text_muted"],
         ).pack(side=tk.LEFT, padx=(10, 0))
         self._roadmap_frame = tk.Frame(practice_tab, bg=p["bg"])
-        self._roadmap_frame.pack(fill=tk.BOTH, expand=True, pady=(4, 4))
+        self._roadmap_frame.pack(fill=tk.BOTH, expand=True, pady=(4, 8))
 
+        # Group 2 — "How am I doing?": vocab coverage, confidence-this-week,
+        # progress report, then the score-trend chart.
+        vocab_tab = tk.Frame(standing_tab, bg=p["bg"])
+        vocab_tab.pack(fill=tk.X)
         vocab_header = tk.Frame(vocab_tab, bg=p["bg"])
-        vocab_header.pack(fill=tk.X, pady=(10, 0))
+        vocab_header.pack(fill=tk.X, pady=(4, 0))
         tk.Label(vocab_header, text=t("dash.vocab", "OET Patient Vocabulary Coverage"),
                  font=theme.font(11, "bold"), bg=p["bg"], fg=p["text"]).pack(side=tk.LEFT)
         self.vocab_label = tk.Label(vocab_header, text="0 / 0 (0%)", font=theme.font(9),
@@ -396,7 +481,7 @@ class DashboardTab:
         # Confidence-this-week card lives with the other trend evidence (it used
         # to sit on the main dashboard stack, pushing the charts off-screen).
         self._confidence_card = tk.Frame(
-            trends_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
+            standing_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
             highlightbackground="#bbf7d0", highlightthickness=1,
         )
         self._confidence_title_lbl = tk.Label(
@@ -433,21 +518,43 @@ class DashboardTab:
         )
         self._share_week_btn.pack(side=tk.LEFT)
 
-        chart_header = tk.Frame(trends_tab, bg=p["bg"])
+        self._progress_frame = tk.Frame(
+            standing_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
+            highlightbackground=p["border"], highlightthickness=1)
+        self._progress_frame.pack(fill=tk.X, pady=(6, 6))
+
+        chart_header = tk.Frame(standing_tab, bg=p["bg"])
         chart_header.pack(fill=tk.X, pady=(10, 0))
         self._trends_chart_header = chart_header
         tk.Label(chart_header, text=t("dash.longitudinal", "Longitudinal Progress"),
                  font=theme.font(11, "bold"), bg=p["bg"], fg=p["text"]).pack(side=tk.LEFT)
         ttk.Button(chart_header, text=t("dash.refresh", "Refresh"), command=self.refresh).pack(side=tk.RIGHT)
 
-        self.chart_frame = tk.Frame(trends_tab, bg=p["bg"])
-        self.chart_frame.pack(fill=tk.BOTH, expand=True, pady=(6, 4))
+        self.chart_frame = tk.Frame(standing_tab, bg=p["bg"])
+        self.chart_frame.pack(fill=tk.BOTH, expand=True, pady=(6, 12))
 
-    def _ensure_chart(self) -> bool:
-        """Create the trends chart only after the first analyzed session."""
-        if self._chart_built:
-            return bool(self._chart_available)
-        self._chart_built = True
+        # Group 3 — "What keeps going wrong?": mistake genome (+ 7-day
+        # recurrence trend badge), then the L1-interference cluster chart.
+        self._genome_frame = tk.Frame(
+            weakspots_tab, bg=p["surface"], relief=tk.FLAT, bd=0,
+            highlightbackground=p["border"], highlightthickness=1)
+        self._genome_frame.pack(fill=tk.X, pady=(4, 8))
+
+        cat_chart_header = tk.Frame(weakspots_tab, bg=p["bg"])
+        cat_chart_header.pack(fill=tk.X, pady=(4, 0))
+        tk.Label(cat_chart_header,
+                 text=t("dash.l1_clusters", "Where your English errors cluster"),
+                 font=theme.font(11, "bold"), bg=p["bg"], fg=p["text"]).pack(side=tk.LEFT)
+        self.category_chart_frame = tk.Frame(weakspots_tab, bg=p["bg"])
+        self.category_chart_frame.pack(fill=tk.BOTH, expand=True, pady=(6, 8))
+
+    def _ensure_trend_chart(self) -> bool:
+        """Create the score-trend chart (Group 2) after the first analyzed
+        session. Split from the L1-cluster chart (UI-16: they belong to two
+        different insight groups now, not one figure with two subplots)."""
+        if self._trend_chart_built:
+            return bool(self._trend_chart_available)
+        self._trend_chart_built = True
         p = theme.PALETTE
         try:
             from matplotlib.figure import Figure
@@ -456,16 +563,13 @@ class DashboardTab:
                 dpi = max(72, round(self.frame.winfo_fpixels("1i")))
             except Exception:
                 dpi = 100
-            self.figure = Figure(
-                figsize=(8.2, 4.2), dpi=dpi, facecolor=p["surface"])
-            self.ax = self.figure.add_subplot(211)
-            self.ax_cat = self.figure.add_subplot(212)
-            self.canvas = FigureCanvasTkAgg(
-                self.figure, master=self.chart_frame)
+            self.figure = Figure(figsize=(8.2, 2.6), dpi=dpi, facecolor=p["surface"])
+            self.ax = self.figure.add_subplot(111)
+            self.canvas = FigureCanvasTkAgg(self.figure, master=self.chart_frame)
             self.canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
-            self._chart_available = True
+            self._trend_chart_available = True
         except Exception:
-            self._chart_available = False
+            self._trend_chart_available = False
             tk.Label(
                 self.chart_frame,
                 text=t(
@@ -474,7 +578,38 @@ class DashboardTab:
                 ),
                 font=theme.font(11), bg=p["bg"], foreground=p["text_subtle"],
             ).pack(pady=40)
-        return bool(self._chart_available)
+        return bool(self._trend_chart_available)
+
+    def _ensure_category_chart(self) -> bool:
+        """Create the L1-interference cluster chart (Group 3)."""
+        if self._category_chart_built:
+            return bool(self._category_chart_available)
+        self._category_chart_built = True
+        p = theme.PALETTE
+        try:
+            from matplotlib.figure import Figure
+            from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+            try:
+                dpi = max(72, round(self.frame.winfo_fpixels("1i")))
+            except Exception:
+                dpi = 100
+            self.figure_cat = Figure(figsize=(8.2, 2.6), dpi=dpi, facecolor=p["surface"])
+            self.ax_cat = self.figure_cat.add_subplot(111)
+            self.canvas_cat = FigureCanvasTkAgg(
+                self.figure_cat, master=self.category_chart_frame)
+            self.canvas_cat.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+            self._category_chart_available = True
+        except Exception:
+            self._category_chart_available = False
+            tk.Label(
+                self.category_chart_frame,
+                text=t(
+                    "dashboard.matplotlib_unavailable",
+                    "matplotlib unavailable — install it to see the progress dashboard.",
+                ),
+                font=theme.font(11), bg=p["bg"], foreground=p["text_subtle"],
+            ).pack(pady=40)
+        return bool(self._category_chart_available)
 
     def _style_axes(self, ax) -> None:
         """Brand chart chrome: recessive spines/grid/ticks so the data leads."""
@@ -658,8 +793,11 @@ class DashboardTab:
         Deliberately unconditional (no ``winfo_ismapped`` guards): before the
         window is first mapped, ``winfo_ismapped()`` is False for everything,
         which used to leave the dense layout packed underneath the intro."""
+        # UI-16: the action cards + insight groups (below the stats strip) are
+        # a separate gate now (DashStage NEW *or* DEMO, not just "zero
+        # sessions") — see _layout_action_cards/_hide_action_cards, called
+        # from refresh() itself rather than from here.
         if is_first_run:
-            self._detail_nb.pack_forget()
             self._stats_row.pack_forget()
             if self._first_run_intro is None:
                 self._first_run_intro = self._build_first_run_intro()
@@ -667,10 +805,98 @@ class DashboardTab:
         else:
             if self._first_run_intro is not None:
                 self._first_run_intro.pack_forget()
-            # Re-packing moves these to the end of the shell's pack order,
-            # which is exactly where they belong (after hero + banner slot).
+            # Re-packing moves this to the end of the shell's pack order,
+            # which is exactly where it belongs (after hero + banner slot).
             self._stats_row.pack(fill=tk.X, pady=(0, 10))
-            self._detail_nb.pack(fill=tk.BOTH, expand=True)
+
+    # ── UI-16: dismissible cards, Ward Communication, insight-group gating ────
+
+    def _hide_action_cards(self) -> None:
+        """NEW/DEMO stages (DashStage): no Mission/SRS actions, no insights."""
+        for widget in (self._import_card, self._presentation_nudge,
+                       self._ward_comm_card, self._detail_nb):
+            widget.pack_forget()
+
+    def _layout_action_cards(self) -> None:
+        """Re-pack the visible action cards in spec order every call.
+
+        ``pack()`` on an already-visible widget moves it to the end of its
+        parent's stacking order, so the only way to keep a stable order across
+        repeated refreshes is to unpack everything and repack whichever
+        subset is currently visible, in order, every time.
+        """
+        self._hide_action_cards()
+        if getattr(self, "_import_card_visible", False):
+            self._import_card.pack(fill=tk.X, pady=(0, 10))
+        if getattr(self, "_presentation_nudge_visible", False):
+            self._presentation_nudge.pack(fill=tk.X, pady=(0, 10))
+        self._ward_comm_card.pack(fill=tk.X, pady=(0, 10))
+        self._detail_nb.pack(fill=tk.BOTH, expand=True)
+
+    def _refresh_import_card(self) -> None:
+        dismissed = queries.get_setting("dashboard_import_dismissed", "false") == "true"
+        self._import_card_visible = not dismissed
+
+    def _open_import_card(self) -> None:
+        if self._on_open_import:
+            self._on_open_import()
+
+    def _dismiss_import_card(self) -> None:
+        queries.set_setting("dashboard_import_dismissed", "true")
+        self._import_card_visible = False
+        self._layout_action_cards()
+
+    def _refresh_presentation_nudge(self) -> None:
+        try:
+            session = queries.get_latest_presentable_session()
+        except Exception:
+            session = None
+        self._presentable_session = session
+        sid = session.get("id") if session else None
+        self._presentation_nudge_visible = (
+            session is not None and sid != self._presentation_nudge_dismissed_for)
+        if session is not None:
+            name = ""
+            try:
+                case = json.loads(session.get("raw_case_json") or "{}")
+                name = str(case.get("patient_name") or "").strip()
+            except Exception:
+                name = ""
+            self._nudge_label.config(text=(
+                t("dash.presentation_nudge_named", "Ready to present {name}?", name=name)
+                if name else
+                t("dash.presentation_nudge", "Ready to present this case?")))
+
+    def _present_latest_session(self) -> None:
+        session = getattr(self, "_presentable_session", None)
+        if self._on_present and session is not None:
+            self._on_present(session)
+
+    def _dismiss_presentation_nudge(self) -> None:
+        session = getattr(self, "_presentable_session", None)
+        self._presentation_nudge_dismissed_for = session.get("id") if session else None
+        self._presentation_nudge_visible = False
+        self._layout_action_cards()
+
+    def _start_ward_communication(self, case_id: str) -> None:
+        if self._on_start_today_session:
+            self._on_start_today_session(
+                {"route": {"tab": "team_communication", "case_id": case_id}})
+
+    def _apply_insight_default_expand(self, total_analyzed: int) -> None:
+        """Set the 3 insight groups' *initial* expand state once (DashStage
+        §핵심 판단): RETURNING starts collapsed until a habit forms
+        (``_INSIGHTS_HABIT_THRESHOLD`` analyzed sessions), then starts
+        expanded; POWER (12+ sessions) always starts collapsed so a heavy
+        user's action-first layout isn't buried. A later manual toggle by the
+        learner is never overridden — this only runs once per window."""
+        if self._insight_default_applied:
+            return
+        self._insight_default_applied = True
+        is_power = total_analyzed >= _POWER_USER_SESSIONS
+        expand = (not is_power) and total_analyzed >= _INSIGHTS_HABIT_THRESHOLD
+        for group in (self._group_practice, self._group_standing, self._group_weakspots):
+            group.set_expanded(expand)
 
     def _launch_today_session(self) -> None:
         if self._today_btn_action == "unlock":
@@ -710,6 +936,11 @@ class DashboardTab:
         if self._on_unlock_modes:
             self._on_unlock_modes()
         self._show_library_showcase()
+
+    def _open_standalone_coach(self) -> None:
+        """UI-22 — launch the English Coach with no session in play."""
+        from app.ui.debrief_window import DebriefWindow
+        DebriefWindow(self.frame, standalone=True)
 
     def _show_library_showcase(self) -> None:
         """One-click library: groups modes with one-line explanations + differentiators."""
@@ -796,22 +1027,30 @@ class DashboardTab:
 
     def refresh(self) -> None:
         total_analyzed = self._refresh_hero()
-        # Empty analytics, vocabulary, and matplotlib panels add noticeable
-        # first-launch work while teaching a new learner nothing. They populate
-        # immediately after the first completed session instead.
-        if total_analyzed == 0:
+        is_demo = queries.get_setting("voice_backend", "gemini") == "demo"
+        # UI-16 DashStage: NEW (no sessions) and DEMO both skip Mission/SRS
+        # actions and every insight group — the hero alone is the guidance.
+        # Empty analytics/vocabulary/matplotlib panels also add noticeable
+        # first-launch work while teaching a new learner nothing.
+        if total_analyzed == 0 or is_demo:
+            self._hide_action_cards()
             return
+        self._refresh_import_card()
+        self._refresh_presentation_nudge()
+        self._layout_action_cards()
         self._refresh_confidence_card()
         self._refresh_profile_and_genome()
         self._refresh_progress_report()
         self._refresh_guided_path()
         self._refresh_roadmap()
         self._refresh_vocabulary()
-        if self._ensure_chart():
-            sessions = queries.list_sessions(limit=100)
-            self._draw_categories(sessions)
+        self._apply_insight_default_expand(total_analyzed)
+        if self._ensure_trend_chart():
             clinical = queries.list_clinical_sessions(limit=20)
             self._draw_trend(list(reversed(clinical)))
+        if self._ensure_category_chart():
+            sessions = queries.list_sessions(limit=100)
+            self._draw_categories(sessions)
 
     def _refresh_hero(self) -> int:
         p = theme.PALETTE
@@ -1121,6 +1360,22 @@ class DashboardTab:
                 font=theme.font(8), bg="#ffffff", fg="#374151",
             ).pack(anchor="w", padx=16, pady=1)
 
+        # UI-16: 7-day recurrence trend for the dominant category — is it
+        # actually getting better, or just showing up in a smaller snapshot?
+        try:
+            trend = queries.get_mistake_genome_trend(days=7)
+        except Exception:
+            trend = {"category": None, "direction": None}
+        if trend.get("category") and trend.get("direction"):
+            arrow = {"up": "▲", "down": "▼", "flat": "→"}[trend["direction"]]
+            color = {"up": "#b91c1c", "down": "#166534", "flat": "#6b7280"}[trend["direction"]]
+            tk.Label(
+                self._genome_frame,
+                text=t("dash.genome_trend", "{label} {arrow} {delta:+.1f}pp vs prior week",
+                       label=trend["label"], arrow=arrow, delta=trend["delta_pct"]),
+                font=theme.font(8, "bold"), bg="#ffffff", fg=color,
+            ).pack(anchor="w", padx=10, pady=(2, 8))
+
     def _refresh_guided_path(self) -> None:
         for child in self._guided_frame.winfo_children():
             child.destroy()
@@ -1429,8 +1684,8 @@ class DashboardTab:
                     color=p["text_subtle"])
             ax.set_xticks([])
             ax.set_yticks([])
-            self.figure.tight_layout(pad=1.0)
-            self.canvas.draw()
+            self.figure_cat.tight_layout(pad=1.0)
+            self.canvas_cat.draw()
             return
 
         keys = list(counts.keys())[:8][::-1]
@@ -1448,3 +1703,5 @@ class DashboardTab:
         ax.grid(True, axis='x', color="#eef0f3", linewidth=0.9)
         ax.grid(False, axis='y')
         ax.set_axisbelow(True)
+        self.figure_cat.tight_layout(pad=1.0)
+        self.canvas_cat.draw()

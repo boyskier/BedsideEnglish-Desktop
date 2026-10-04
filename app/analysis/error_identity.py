@@ -23,7 +23,22 @@ try:
 except Exception:  # pragma: no cover - config always importable in app
     MATCH_THRESHOLD = 0.82
 
-_PUNCT = re.compile(r"[^\w\s]", flags=re.UNICODE)
+# Mirrors `db/ErrorIdentity.kt`. Three details are load-bearing and none of them
+# survive the obvious Python spelling of this function (ledger LOG-02, 발견 23):
+#
+#  * Apostrophes are *deleted*, not turned into a space, so "I'm" is one token
+#    ("im") rather than two ("i m"). Two tokens change the Jaccard score, and
+#    they change `EverydayPhrase.id` — a phrase kept on the phone would not
+#    resolve to the same row here.
+#  * Zero-width characters are deleted before anything else, so a BOM pasted in
+#    with a correction does not split a word.
+#  * Java's `\w` and `\s` are ASCII-only. Written as `[^\w\s]` with Python's
+#    default Unicode semantics, "café" normalizes to "café" here and to "caf" on
+#    Android — different identities for the same line.
+_ZERO_WIDTH = re.compile("[﻿​]")
+_APOSTROPHE = re.compile("['’]")
+_NON_WORD = re.compile(r"[^A-Za-z0-9_ \t\n\x0b\f\r]")
+_WHITESPACE = re.compile(r"[ \t\n\x0b\f\r]+")
 
 
 def normalize(s: str) -> str:
@@ -31,14 +46,18 @@ def normalize(s: str) -> str:
     if s is None:
         return ""
     if not isinstance(s, str):
+        # Kotlin's parameter is `String?`, so this coercion has no counterpart
+        # there. Kept as a desktop-side guard for callers that hand over a DB
+        # value straight from a row.
         if isinstance(s, (int, float, bool)):
             s = str(s)
         elif not s:
             return ""
         else:
             s = str(s)
-    s = _PUNCT.sub(" ", s.lower())
-    return " ".join(s.split())
+    stripped = _APOSTROPHE.sub("", _ZERO_WIDTH.sub("", s))
+    clean = _NON_WORD.sub(" ", stripped.lower())
+    return " ".join(part for part in _WHITESPACE.split(clean) if part)
 
 
 def _jaccard(a: set, b: set) -> float:

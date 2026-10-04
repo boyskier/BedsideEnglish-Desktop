@@ -19,14 +19,21 @@ def _avg(values: list[float]) -> float | None:
 
 
 def _score_avg(session: dict) -> float | None:
-    vals = []
-    for col in _SCORE_COLS:
-        try:
-            value = session.get(col)
-            if value is not None:
-                vals.append(float(value))
-        except (TypeError, ValueError):
-            pass
+    """Average the session's scores on the 0-10 scale this report renders in.
+
+    **Knowing divergence from Kotlin (LOG-32).** `ProgressReport.kt:153` prints
+    "${recentAvg}/10" without converting, so on real 0-100 rows Android renders
+    "70.0/10" - a defect in Android, which this project may not edit. Converting
+    here keeps the desktop honest without touching it.
+
+    The golden vectors still pass: their recorded arguments are 0-10 sample
+    values authored in `GoldenExportTest.kt`, so `to_ten`'s defensive branch
+    never fires during comparison. The equivalence that the vectors prove - the
+    averaging, trend and bullet logic - is untouched.
+    """
+    from app.analysis.score_scale import to_ten
+
+    vals = [v for v in (to_ten(session.get(col)) for col in _SCORE_COLS) if v is not None]
     return _avg(vals)
 
 

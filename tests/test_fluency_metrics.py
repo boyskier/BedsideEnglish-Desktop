@@ -206,3 +206,45 @@ def test_warmup_case_loads():
     assert case.get("kickoff_text"), "warmup_chat.json must have kickoff_text"
     assert case.get("no_score") is True, "warmup_chat.json must have no_score: true"
     assert case.get("id") == "warmup_chat"
+
+
+# ── narrator turns (LOG-27 finding 17, prerequisite of LOG-13) ────────────────
+
+def test_scene_change_narration_is_not_partner_speech():
+    """A "[SCENE CHANGE]" line was spoken by nobody.
+
+    Counting it as partner speech made the learner's talk-time ratio fall
+    *because* they accepted a scene change — the one thing that should not cost
+    them. Latent until LOG-13 lands, pinned now so it cannot regress into it.
+    """
+    from app.analysis.fluency_metrics import compute_fluency_metrics
+
+    without = compute_fluency_metrics([
+        {"role": "user", "text": "I would like to order a coffee please"},
+        {"role": "patient", "text": "Sure, what size?"},
+    ])
+    with_narration = compute_fluency_metrics([
+        {"role": "user", "text": "I would like to order a coffee please"},
+        {"role": "narrator", "text": "[SCENE CHANGE] You step up to the counter."},
+        {"role": "patient", "text": "Sure, what size?"},
+    ])
+    assert with_narration["talk_time_ratio"] == without["talk_time_ratio"]
+
+
+def test_narration_does_not_open_a_response_gap():
+    """The gap metric is "how long after the partner spoke did you answer".
+
+    A stage direction is not the partner speaking, so it must not start a clock
+    the learner is then judged against.
+    """
+    from app.analysis.fluency_metrics import compute_fluency_metrics
+
+    metrics = compute_fluency_metrics([
+        {"role": "patient", "text": "What brings you in?", "ts": 100.0},
+        {"role": "user", "text": "I have had chest pain since yesterday", "ts": 102.0},
+        {"role": "narrator", "text": "[SCENE CHANGE] Later, in the ward.", "ts": 200.0},
+        {"role": "user", "text": "It is a bit better now thank you", "ts": 260.0},
+    ])
+    # Only the real partner turn at t=100 counts: a 2 s gap, not the 60 s that
+    # the narration would have manufactured.
+    assert metrics["avg_response_gap_seconds"] == 2.0

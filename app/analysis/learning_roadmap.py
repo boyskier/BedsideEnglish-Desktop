@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from app.analysis import score_scale
+
 
 RoadmapCard = dict[str, Any]
 
@@ -26,6 +28,20 @@ _METRIC_LABELS = {
 
 
 _SKILL_AREAS: list[RoadmapCard] = [
+    {
+        # LOG-28 audit: this area was missing from the desktop roadmap entirely.
+        # The presentation feature exists (presentation_builder chains an
+        # encounter transcript into an Attending Case Presentation) but nothing
+        # on the dashboard ever routed a learner to it.
+        "key": "attending_presentation",
+        "title": "Present to a Senior",
+        "target": "Turn a completed patient interview into a focused oral case presentation.",
+        "cta": "Present Latest Patient",
+        "route": {"tab": "encounter", "action": "present_latest"},
+        "case_ids": set(),
+        "weak_metrics": {"clinical_reasoning", "professionalism", "communication_fluency"},
+        "base_priority": 78,
+    },
     {
         "key": "foundations",
         "title": "Clinical English Foundations",
@@ -198,6 +214,13 @@ def build_us_clinical_english_roadmap(
             "priority": 100 + min(due_count, 10),
         })
 
+    from app.analysis.presentation_builder import is_presentable
+
+    has_presentable = any(is_presentable(row) for row in sessions)
+    has_presentation = any(
+        str(row.get("mode") or "").lower() == "presentation" for row in sessions
+    )
+
     for area in _SKILL_AREAS:
         area_case_ids = area.get("case_ids", set())
         practiced_area = bool(area_case_ids and area_case_ids.intersection(practiced))
@@ -205,14 +228,29 @@ def build_us_clinical_english_roadmap(
         reason = "Build this core skill for US clinical settings."
         status = "Build next"
 
-        if total == 0 and area["key"] == "foundations":
+        if area["key"] == "attending_presentation" and has_presentable and not has_presentation:
+            priority += 30
+            reason = "Use your latest interview while the patient details are still fresh."
+            status = "Ready now"
+        elif area["key"] == "attending_presentation" and not has_presentable:
+            priority -= 35
+            reason = "Complete a patient encounter first; the same patient will carry forward."
+            status = "After an encounter"
+        elif total == 0 and area["key"] == "foundations":
             priority += 28
             reason = "Start here: it lowers the barrier before harder cases."
             status = "Start here"
         elif weakest_metric in area.get("weak_metrics", set()) and weakest_score is not None:
             priority += 18
             label = _METRIC_LABELS.get(weakest_metric, weakest_metric or "this skill")
-            reason = f"Your recent {label} average is {weakest_score:.1f}/10."
+            # Unconditional /10, byte-identical to LearningRoadmap.kt:250. This
+            # module was excluded from the golden suite solely because the two
+            # apps disagreed on the stored scale; matching Kotlin here is what
+            # makes it pinnable again (LOG-32).
+            reason = (
+                f"Your recent {label} average is "
+                f"{score_scale.to_ten_strict(weakest_score):.1f}/10."
+            )
             status = "Needs attention"
         elif practiced_area:
             priority -= 18
@@ -258,7 +296,9 @@ def build_post_session_practice_plan(analysis: dict, session: dict | None = None
             "cta": "Practice corrections",
         })
 
-    fluency_score = _coerce_float(scores.get("communication_fluency", scores.get("fluency")))
+    # The model reports 0-100 (LOG-32) while every threshold below is on the
+    # 0-10 readout; ``to_ten`` also tolerates legacy 0-10 analyses.
+    fluency_score = score_scale.to_ten(scores.get("communication_fluency", scores.get("fluency")))
     wpm = _coerce_float(fluency.get("wpm"))
     filler_density = _coerce_float(fluency.get("filler_density"))
     if (fluency_score is not None and fluency_score < 7.0) or (wpm is not None and wpm < 90):
@@ -276,13 +316,13 @@ def build_post_session_practice_plan(analysis: dict, session: dict | None = None
             "cta": "Repeat with pauses",
         })
 
-    med_vocab = None if everyday else _coerce_float(scores.get("medical_accuracy"))
-    structure = None if everyday else _coerce_float(scores.get("clinical_reasoning"))
-    professionalism = None if everyday else _coerce_float(scores.get("professionalism"))
+    med_vocab = None if everyday else score_scale.to_ten(scores.get("medical_accuracy"))
+    structure = None if everyday else score_scale.to_ten(scores.get("clinical_reasoning"))
+    professionalism = None if everyday else score_scale.to_ten(scores.get("professionalism"))
     if everyday:
-        naturalness = _coerce_float(everyday_scores.get("naturalness"))
-        interaction = _coerce_float(everyday_scores.get("interaction"))
-        repair = _coerce_float(everyday_scores.get("comprehension_repair"))
+        naturalness = score_scale.to_ten(everyday_scores.get("naturalness"))
+        interaction = score_scale.to_ten(everyday_scores.get("interaction"))
+        repair = score_scale.to_ten(everyday_scores.get("comprehension_repair"))
         if naturalness is not None and naturalness < 7.0:
             plan.append({
                 "title": "Make one response sound more natural",

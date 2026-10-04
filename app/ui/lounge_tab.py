@@ -8,57 +8,13 @@ from tkinter import ttk, messagebox
 import config
 from app.i18n import t
 from app.ui.session_base import SessionBase
+from app.ui.phrasebook_session_mixin import PhrasebookSessionMixin
+from app.ui.widgets import PlaceholderText
 from app.analysis.prompt_builder import build_lounge_prompt
 from app.utils.youtube import extract_video_id, fetch_transcript
 
-class PlaceholderText(tk.Text):
-    def __init__(self, master=None, placeholder="", placeholder_color="gray", **kwargs):
-        super().__init__(master, **kwargs)
-        self.placeholder = placeholder
-        self.placeholder_color = placeholder_color
-        self.default_fg_color = self.cget("fg")
-        self._is_placeholder = False
 
-        self.bind("<FocusIn>", self._on_focus_in)
-        self.bind("<FocusOut>", self._on_focus_out)
-        self._show_placeholder()
-
-    def set_placeholder(self, text):
-        self.placeholder = text
-        if self._is_placeholder or not self.get("1.0", "end-1c").strip():
-            self._show_placeholder()
-
-    def _show_placeholder(self, event=None):
-        if not self.placeholder: return
-        self.delete("1.0", tk.END)
-        self.insert("1.0", self.placeholder)
-        self.config(fg=self.placeholder_color)
-        self._is_placeholder = True
-
-    def _on_focus_in(self, event):
-        if self._is_placeholder:
-            self.delete("1.0", tk.END)
-            self.config(fg=self.default_fg_color)
-            self._is_placeholder = False
-
-    def _on_focus_out(self, event):
-        if not self.get("1.0", "end-1c").strip():
-            self._show_placeholder()
-
-    def get_text(self):
-        if self._is_placeholder:
-            return ""
-        return self.get("1.0", "end-1c")
-
-    def set_text(self, text):
-        self.delete("1.0", tk.END)
-        self.config(fg=self.default_fg_color)
-        self._is_placeholder = False
-        self.insert("1.0", text)
-        if not text.strip():
-            self._show_placeholder()
-
-class LoungeTab(SessionBase):
+class LoungeTab(PhrasebookSessionMixin, SessionBase):
     def __init__(self, parent: ttk.Notebook, dev_mode: bool = False):
         self.frame = tk.Frame(parent, bg=theme.PALETTE["bg"])
         super().__init__(self.frame, dev_mode=dev_mode)
@@ -133,13 +89,15 @@ class LoungeTab(SessionBase):
         if not scenario:
             self.current_case = None
             self.current_eval = None
+            self.refresh_phrasebook_preview()
             return
 
         self.current_case = dict(scenario)
         self.current_case["case_name"] = name  # For UI display in History
-        
+
         eval_tpl = scenario.get("eval_template", "lounge")
         self.current_eval = self._load_eval(eval_tpl)
+        self.refresh_phrasebook_preview()
 
         # Auto-fill some hints based on mode
         stype = scenario.get("scenario_type", "")
@@ -174,7 +132,7 @@ class LoungeTab(SessionBase):
                 transcript = fetch_transcript(video_id, "auto")
                 self.parent_frame.after(0, lambda: self._on_fetch_success(transcript))
             except Exception as e:
-                self.parent_frame.after(0, lambda: self._on_fetch_error(str(e)))
+                self.parent_frame.after(0, lambda msg=str(e): self._on_fetch_error(msg))
         
         threading.Thread(target=worker, daemon=True).start()
 
@@ -190,7 +148,22 @@ class LoungeTab(SessionBase):
     def _build_system_prompt(self) -> str:
         if not self.current_case:
             return "You are a helpful conversational partner."
-        
+
         context_text = self._context_text.get_text().strip()
-            
+
         return build_lounge_prompt(self.current_case, context_text)
+
+    def _add_extra_controls(self, ctrl_frame: tk.Frame) -> None:
+        self._add_phrasebook_chip(ctrl_frame)
+
+    def _after_opening_scaffold_resolved(self) -> None:
+        super()._after_opening_scaffold_resolved()
+        self._setup_phrasebook()
+
+    def _on_user_turn(self, text: str) -> None:
+        super()._on_user_turn(text)
+        self.refresh_phrasebook_usage()
+
+    def _on_stop(self, discard: bool = False) -> None:
+        super()._on_stop(discard=discard)
+        self._on_stop_phrasebook()

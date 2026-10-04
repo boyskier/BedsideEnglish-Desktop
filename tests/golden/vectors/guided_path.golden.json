@@ -1,0 +1,119 @@
+{
+  "module": "guided_path",
+  "python_source": "app/analysis/guided_path.py",
+  "generated_by": "tools/golden/cases/guided_path.py",
+  "case_count": 7,
+  "cases": [
+    {
+      "id": "guided_empty_history",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": []
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":0,\"total\":7,\"percentage\":0,\"steps\":[{\"key\":\"demo\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"opening\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"pain_history\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"plain_language\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"demo\"}"
+    },
+    {
+      "id": "guided_first_step_done",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":1,\"total\":7,\"percentage\":14.3,\"steps\":[{\"key\":\"demo\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"opening\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"pain_history\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"plain_language\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"opening\"}"
+    },
+    {
+      "id": "guided_step_via_alt_case_id_in_set",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "found_002"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":1,\"total\":7,\"percentage\":14.3,\"steps\":[{\"key\":\"demo\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"opening\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"pain_history\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"plain_language\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"demo\"}"
+    },
+    {
+      "id": "guided_case_id_from_raw_case_json",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "raw_case_json": "{\"id\": \"cardio_002\"}"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":1,\"total\":7,\"percentage\":14.3,\"steps\":[{\"key\":\"demo\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"opening\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"pain_history\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"plain_language\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"demo\"}"
+    },
+    {
+      "id": "guided_non_contiguous_completion",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline"
+          },
+          {
+            "case_id": "drill_plain_language"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":2,\"total\":7,\"percentage\":28.6,\"steps\":[{\"key\":\"demo\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"opening\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"pain_history\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"plain_language\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"opening\"}"
+    },
+    {
+      "id": "guided_all_done",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline"
+          },
+          {
+            "case_id": "found_001"
+          },
+          {
+            "case_id": "cardio_001"
+          },
+          {
+            "case_id": "drill_plain_language"
+          },
+          {
+            "case_id": "drill_mediation_patient_team"
+          },
+          {
+            "case_id": "drill_clarify_orders"
+          },
+          {
+            "case_id": "handover_night_shift"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":7,\"total\":7,\"percentage\":100,\"steps\":[{\"key\":\"demo\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"opening\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"pain_history\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"plain_language\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"mediation\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"survival\",\"completed\":true,\"status\":\"Done\"},{\"key\":\"sbar\",\"completed\":true,\"status\":\"Done\"}],\"next_step\":\"sbar\"}"
+    },
+    {
+      "id": "guided_ignores_blank_and_unknown_case_ids",
+      "fn": "build_guided_path",
+      "args": {
+        "sessions": [
+          {
+            "case_id": ""
+          },
+          {
+            "case_id": "not_a_real_case"
+          }
+        ]
+      },
+      "project": "guided_summary",
+      "output_canon": "{\"completed\":0,\"total\":7,\"percentage\":0,\"steps\":[{\"key\":\"demo\",\"completed\":false,\"status\":\"Next\"},{\"key\":\"opening\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"pain_history\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"plain_language\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"mediation\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"survival\",\"completed\":false,\"status\":\"Locked\"},{\"key\":\"sbar\",\"completed\":false,\"status\":\"Locked\"}],\"next_step\":\"demo\"}"
+    }
+  ]
+}

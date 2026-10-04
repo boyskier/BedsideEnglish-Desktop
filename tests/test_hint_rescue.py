@@ -1036,7 +1036,14 @@ class TestCoverageTrackerContextAware(unittest.TestCase):
         t = self._make()
         # _kw_hit negation: "no pain" should NOT cue 'character'.
         t.note_patient_turn("I have no pain at all")
-        self.assertEqual(t.next_hint()["key"], "opening")
+        hint = t.next_hint()
+        self.assertNotEqual(hint["key"], "character")
+        # Not "opening" either: since LOG-09 a patient narrating their complaint
+        # ("I have ... pain") is itself evidence the consultation got opened, and
+        # that rule deliberately does not filter negation — the information
+        # exists either way. So the opener is resolved and the hint moves on.
+        self.assertEqual(hint["key"], "onset_duration")
+        self.assertIn("opening", t.resolved)
 
     def test_reset_clears_cue_scores(self):
         t = self._make()

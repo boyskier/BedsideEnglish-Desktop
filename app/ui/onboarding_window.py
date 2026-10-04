@@ -1,3 +1,4 @@
+import threading
 import tkinter as tk
 import webbrowser
 from tkinter import messagebox, ttk
@@ -5,9 +6,12 @@ from typing import Callable, Optional
 
 import config
 from app import api_keys, i18n, telemetry
+from app.api import models_fetcher
 from app.i18n import t
 from app.db.queries import get_setting, set_setting
+from app.practice_experience import set_experience
 from app.ui import dialogs, theme
+from app.ui.practice_experience_widgets import build_experience_cards
 from app.ui.widgets import CollapsibleSection, ScrollableFrame
 
 GEMINI_KEY_URL = "https://aistudio.google.com/apikey"
@@ -57,9 +61,23 @@ def _active_key_values() -> dict[str, str]:
 
 
 def _language_step_chrome(setup_mode: str, demo_from_empty_key: bool) -> tuple[int, int, int]:
-    """Return ``(step, total, back_step)`` for the shared final screen."""
+    """Return ``(step, total, back_step)`` for the Language & Privacy screen.
+
+    No longer the wizard's terminal step (UI-15's practice-experience choice
+    now closes it out), so the totals below include that trailing step.
+    """
     direct_demo = setup_mode == "demo" and not demo_from_empty_key
-    return (1, 1, 0) if direct_demo else (2, 2, 1)
+    return (1, 2, 0) if direct_demo else (2, 3, 1)
+
+
+def _experience_step_chrome(setup_mode: str, demo_from_empty_key: bool) -> tuple[int, int, int]:
+    """Return ``(step, total, back_step)`` for the practice-experience screen.
+
+    Always the last step; ``back_step`` points at the Language & Privacy
+    frame (index 2 in ``self._frames``, regardless of path).
+    """
+    direct_demo = setup_mode == "demo" and not demo_from_empty_key
+    return (2, 2, 2) if direct_demo else (3, 3, 2)
 
 
 class OnboardingWindow:
@@ -82,8 +100,10 @@ class OnboardingWindow:
         self.win = tk.Toplevel(parent)
         self._dpi_scale = dialogs.dpi_scale(self.win)
         self.win.resizable(True, True)
-        dialogs.place_window(self.win, parent, 640, 600,
-                             scale=self._dpi_scale, min_size=(560, 520))
+        # Landscape, like a desktop setup dialog: the welcome step lays out in
+        # two columns so its buttons are on screen without scrolling.
+        dialogs.place_window(self.win, parent, 900, 580,
+                             scale=self._dpi_scale, min_size=(720, 520))
         self.win.grab_set()
         self.win.protocol("WM_DELETE_WINDOW", self._cancel)
 
@@ -94,6 +114,17 @@ class OnboardingWindow:
         # Replayed only after final opt-in, so onboarding analytics never run
         # ahead of the learner's privacy choice.
         self._reached_steps: set[int] = set()
+        # UI-21 completion gate: the demo CTA and the key-finish CTA are two
+        # independent buttons that could both be triggered before the first
+        # one's `_finish()` returns (e.g. a double-click) — only one may reach
+        # `on_complete()`. Released on every failure path so retry stays
+        # possible; never released on success (the window is destroyed there).
+        self._completing = False
+        # UI-21 real key verification (separate from the offline format check
+        # `_validate_gemini` already does): NOT_SET until a "Verify"/paste
+        # round-trip confirms Gemini actually accepts the key.
+        self._gemini_verify_status = models_fetcher.NOT_SET
+        self._gemini_verified_value = ""
         # Vars created once so their values survive a language re-render.
         self._ui_lang_var = tk.StringVar(value=i18n.get_language())
         saved_native = (get_setting("native_language", "") or "").strip()
@@ -114,7 +145,7 @@ class OnboardingWindow:
             name: tk.StringVar(value=active_keys.get(name, ""))
             for name in api_keys.ENV_NAMES.values()
         }
-        self._key_vars["GEMINI_API_KEY"].trace_add("write", lambda *_: self._validate_gemini())
+        self._key_vars["GEMINI_API_KEY"].trace_add("write", lambda *_: self._on_gemini_key_changed())
 
         # One keyboard shortcut per step: Return triggers the step's primary
         # action, so the whole wizard can be completed without the mouse.
@@ -133,6 +164,7 @@ class OnboardingWindow:
             self._build_welcome(self._container),
             self._build_api_keys(self._container),
             self._build_language(self._container),
+            self._build_practice_experience(self._container),
         ]
         self._show_step(self._step)
         self._validate_gemini()
@@ -183,8 +215,11 @@ class OnboardingWindow:
             self._start_demo_mode()
         elif self._step == 1:
             self._save_keys_and_next()
-        else:
-            self._finish()
+        elif self._step == 2:
+            self._show_experience_step()
+        # Step 3 (practice experience) has no keyboard default: it is a
+        # deliberate forced choice, made only by clicking a card (mirrors
+        # Android having no default-selected option either).
         return "break"
 
     # ── Step 0: Welcome ───────────────────────────────────────────────────────
@@ -202,18 +237,41 @@ class OnboardingWindow:
                  fg=_HERO_SUBTLE, font=theme.font(11)).pack(side=tk.RIGHT, padx=(int(6 * s), 0))
         self._build_ui_lang_combo(lang_bar).pack(side=tk.RIGHT)
 
-        # App mark + wordmark
-        tk.Label(f, text=t("onboarding.hero_mark", "🩺"), font=theme.font(36),
-                 bg=p["primary"], fg=p["on_primary"]).pack(pady=(int(20 * s), int(2 * s)))
-        tk.Label(f, text=t("onboarding.app_title", "MedVoiceTrainer"), font=theme.font(23, "bold"),
-                 bg=p["primary"], fg=p["on_primary"]).pack()
-        tk.Label(f, text=t("onboarding.app_subtitle",
-                           "Medical English speaking practice\nfor your US residency match"),
-                 font=theme.font(12), bg=p["primary"], fg=_HERO_SUBTLE,
-                 justify=tk.CENTER, wraplength=int(460 * s)).pack(pady=(int(6 * s), 0))
+        # Two columns: who/what on the left, the decision on the right. The
+        # single stacked column this replaces put both buttons below the fold
+        # of a desktop window — a phone layout on a landscape screen.
+        cols = tk.Frame(f, bg=p["primary"])
+        cols.pack(fill=tk.BOTH, expand=True, padx=int(36 * s), pady=(int(8 * s), int(20 * s)))
+        cols.grid_columnconfigure(0, weight=1, uniform="welcome")
+        cols.grid_columnconfigure(1, weight=1, uniform="welcome")
+        left = tk.Frame(cols, bg=p["primary"])
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, int(18 * s)))
+        right = tk.Frame(cols, bg=p["primary"])
+        right.grid(row=0, column=1, sticky="nsew", padx=(int(18 * s), 0))
 
-        tk.Frame(f, bg=p["primary_bright"], height=1).pack(
-            fill=tk.X, padx=int(70 * s), pady=int(20 * s))
+        # App mark + wordmark
+        brand = tk.Frame(left, bg=p["primary"])
+        brand.pack(anchor="w")
+        tk.Label(brand, text=t("onboarding.hero_mark", "🩺"), font=theme.font(28),
+                 bg=p["primary"], fg=p["on_primary"]).pack(side=tk.LEFT, padx=(0, int(10 * s)))
+        tk.Label(brand, text=t("onboarding.app_title", "MedVoiceTrainer"), font=theme.font(22, "bold"),
+                 bg=p["primary"], fg=p["on_primary"]).pack(side=tk.LEFT)
+        tk.Label(left, text=t("onboarding.app_subtitle",
+                              "Medical English speaking practice\nfor your US residency match"),
+                 font=theme.font(12), bg=p["primary"], fg=_HERO_SUBTLE,
+                 justify=tk.LEFT, wraplength=int(360 * s)).pack(anchor="w", pady=(int(6 * s), 0))
+
+        # Trust badge: answers the silent "does this cost money?" question on
+        # the very first screen, before a learner has decided whether to keep
+        # reading (spec: waiting until the key step means most who'd bounce on
+        # cost concerns have already left).
+        tk.Label(left, text="🔒 " + t("onboarding.trust_badge",
+                                      "No signup or payment required to try it"),
+                 font=theme.font(9, "bold"), bg=p["primary"], fg=_HERO_TEXT).pack(
+            anchor="w", pady=(int(10 * s), 0))
+
+        tk.Frame(left, bg=p["primary_bright"], height=1).pack(
+            fill=tk.X, pady=int(16 * s))
 
         # Feature list: an aligned icon column keeps the eye on one axis while
         # scanning what the app actually does. The localized strings embed the
@@ -225,8 +283,8 @@ class OnboardingWindow:
             t("onboarding.feat_srs", "🔁  Automatic error tracking with spaced-repetition review"),
             t("onboarding.feat_cases", "📝  Cases tailored for OSCE / OET / interviews"),
         ]
-        feat_wrap = tk.Frame(f, bg=p["primary"])
-        feat_wrap.pack(padx=int(70 * s), anchor="center")
+        feat_wrap = tk.Frame(left, bg=p["primary"])
+        feat_wrap.pack(fill=tk.X, anchor="w")
         for feat in features:
             icon, _, text = feat.partition("  ")
             if not text:
@@ -234,35 +292,59 @@ class OnboardingWindow:
             row = tk.Frame(feat_wrap, bg=p["primary"])
             row.pack(fill=tk.X, pady=int(4 * s))
             tk.Label(row, text=icon, font=theme.font(11), width=3,
-                     bg=p["primary"], fg=_HERO_TEXT, anchor="w").pack(side=tk.LEFT)
+                     bg=p["primary"], fg=_HERO_TEXT, anchor="w").pack(side=tk.LEFT, anchor="n")
             tk.Label(row, text=text.strip(), font=theme.font(11),
                      bg=p["primary"], fg=_HERO_TEXT,
-                     wraplength=int(400 * s), justify=tk.LEFT,
+                     wraplength=int(330 * s), justify=tk.LEFT,
                      anchor="w").pack(side=tk.LEFT, fill=tk.X)
+
+        # "Why not ChatGPT?" — a compact white card sitting on the hero. A
+        # CollapsibleSection is deliberately not reused here: its label uses
+        # `p["primary"]` for its own text, which reads as blue-on-blue against
+        # this hero background. Always-shown and short instead of collapsible
+        # (simpler than re-theming the shared component for a dark surface).
+        why_card = tk.Frame(right, bg=p["surface"], highlightthickness=1,
+                            highlightbackground=p["primary_bright"])
+        why_card.pack(fill=tk.X, pady=(int(4 * s), 0))
+        tk.Label(why_card, text=t("onboarding.why_not_chatgpt_title",
+                                  "Why not just use ChatGPT's voice mode?"),
+                 font=theme.font(10, "bold"), bg=p["surface"], fg="#1f2937",
+                 wraplength=int(330 * s), justify=tk.LEFT).pack(
+            anchor="w", padx=int(14 * s), pady=(int(10 * s), int(4 * s)))
+        tk.Label(why_card, text=t("onboarding.why_not_chatgpt_body",
+                                  "A chatbot gives you conversation practice. This app remembers "
+                                  "your mistakes across sessions and tests you on them again — "
+                                  "confidence-scored feedback instead of automatic praise, cases "
+                                  "checked against a reference answer, and errors grouped by your "
+                                  "native language. You're not paying for the conversation. "
+                                  "You're paying for the part that remembers."),
+                 font=theme.font(9), bg=p["surface"], fg=p["text_muted"],
+                 wraplength=int(330 * s), justify=tk.LEFT).pack(
+            anchor="w", padx=int(14 * s), pady=(0, int(10 * s)))
 
         # Primary CTA: the zero-key path. It still visits Language & Privacy so
         # a learner never silently inherits somebody else's L1 or telemetry.
         dialogs.button(
-            f, "⌨  " + t(
+            right, "⌨  " + t(
                 "onboarding.try_demo", "Try Typed Demo (No mic or API key)"),
             self._start_demo_mode, variant="accent", scale=s, size=12,
-        ).pack(pady=(int(26 * s), 0), ipadx=int(10 * s), ipady=int(2 * s))
+        ).pack(fill=tk.X, pady=(int(20 * s), 0), ipady=int(2 * s))
 
         # Secondary CTA: a white "outline" chip that reads clearly on the hero.
         tk.Button(
-            f, text=t("onboarding.get_started", "Get Started with API Key →"),
+            right, text=t("onboarding.get_started", "Get Started with API Key →"),
             font=theme.font(10, "bold"), bg=p["surface"], fg=p["primary"],
             activebackground="#eff6ff", activeforeground=p["primary"],
             relief=tk.FLAT, cursor="hand2", borderwidth=0, highlightthickness=2,
             highlightbackground=p["surface"], highlightcolor=p["accent"],
             padx=int(16 * s), pady=int(8 * s), command=self._start_api_setup,
-        ).pack(pady=(int(12 * s), 0))
+        ).pack(fill=tk.X, pady=(int(10 * s), 0))
 
-        tk.Label(f, text=t("onboarding.demo_note",
-                           "Type your replies—no microphone, account, or API key. "
-                           "The scripted Demo stays fully local."),
+        tk.Label(right, text=t("onboarding.demo_note",
+                               "About 3 minutes. Type your replies—no microphone, account, or API "
+                               "key. The scripted Demo stays fully local."),
                  font=theme.font(8), bg=p["primary"], fg=_HERO_SUBTLE,
-                 wraplength=int(380 * s), justify=tk.CENTER).pack(pady=(int(10 * s), int(20 * s)))
+                 wraplength=int(330 * s), justify=tk.LEFT).pack(anchor="w", pady=(int(10 * s), 0))
 
         return sf
 
@@ -367,7 +449,40 @@ class OnboardingWindow:
                               "key powers both the AI voice and your feedback. You can change "
                               "this anytime in Preferences."),
                  font=theme.font(10), bg=p["bg"], fg="#374151",
-                 wraplength=int(520 * s), justify=tk.LEFT).pack(anchor="w", pady=(0, int(12 * s)))
+                 wraplength=int(520 * s), justify=tk.LEFT).pack(anchor="w", pady=(0, int(10 * s)))
+
+        # "What's an API key?" — collapsed by default so only the learners who
+        # need the definition ever have to read it.
+        help_section = CollapsibleSection(
+            body, t("onboarding.what_is_api_key_title", "What's an API key?"),
+            expanded=False, bg=p["bg"])
+        help_section.pack(fill=tk.X, pady=(0, int(12 * s)))
+        tk.Label(help_section.body, text=t("onboarding.what_is_api_key_body",
+                                           "A personal password that lets this app talk to "
+                                           "Google's AI on your behalf. It's free to create, "
+                                           "only you can see it, and you can revoke it anytime "
+                                           "from Google's own site."),
+                 font=theme.font(9), bg=p["bg"], fg=p["text_muted"],
+                 wraplength=int(500 * s), justify=tk.LEFT).pack(
+            anchor="w", pady=(int(4 * s), 0))
+
+        # Numbered setup steps + the one external link this step needs.
+        steps = tk.Frame(body, bg=p["bg"])
+        steps.pack(fill=tk.X, pady=(0, int(12 * s)))
+        for i, (key, default) in enumerate([
+            ("onboarding.setup_step1", "Sign in with your Google account"),
+            ("onboarding.setup_step2", 'Click "Create API key" and copy it'),
+            ("onboarding.setup_step3", "Paste it below"),
+        ], start=1):
+            row = tk.Frame(steps, bg=p["bg"])
+            row.pack(anchor="w", fill=tk.X, pady=int(2 * s))
+            tk.Label(row, text=str(i), font=theme.font(9, "bold"), bg=p["primary"],
+                     fg=p["on_primary"], width=2).pack(side=tk.LEFT, padx=(0, int(8 * s)))
+            tk.Label(row, text=t(key, default), font=theme.font(9), bg=p["bg"],
+                     fg="#374151").pack(side=tk.LEFT)
+        dialogs.button(steps, "🌐 " + t("onboarding.open_ai_studio", "Open AI Studio"),
+                       lambda: webbrowser.open(GEMINI_KEY_URL), variant="ghost",
+                       scale=s, bold=False).pack(anchor="w", pady=(int(6 * s), 0))
 
         # Primary: Gemini — the one decision on this step, so it gets a card.
         card = self._card(body)
@@ -380,24 +495,37 @@ class OnboardingWindow:
                               "post-session feedback."),
                  font=theme.font(8), bg=p["surface"], fg=p["text_muted"],
                  wraplength=int(500 * s), justify=tk.LEFT).pack(anchor="w", pady=(int(2 * s), int(6 * s)))
-        self._gemini_entry = ttk.Entry(card, textvariable=self._key_vars["GEMINI_API_KEY"],
-                                       show="*", font=theme.font(11))
-        self._gemini_entry.pack(anchor="w", fill=tk.X, ipady=int(3 * s))
 
-        status_row = tk.Frame(card, bg=p["surface"])
-        status_row.pack(anchor="w", fill=tk.X, pady=(int(6 * s), 0))
-        self._gemini_status = tk.Label(status_row, text="", font=theme.font(8),
+        entry_row = tk.Frame(card, bg=p["surface"])
+        entry_row.pack(anchor="w", fill=tk.X)
+        self._gemini_entry = ttk.Entry(entry_row, textvariable=self._key_vars["GEMINI_API_KEY"],
+                                       show="*", font=theme.font(11))
+        self._gemini_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, ipady=int(3 * s))
+        tk.Button(entry_row, text=t("onboarding.paste_button", "📋 Paste"),
+                  command=self._paste_gemini_key, font=theme.font(8, "bold"),
+                  bg="#e0e7ff", fg="#3730a3", activebackground="#c7d2fe",
+                  activeforeground="#312e81", relief=tk.FLAT, cursor="hand2",
+                  borderwidth=0, padx=int(8 * s)).pack(side=tk.LEFT, padx=(int(6 * s), 0))
+
+        self._gemini_status = tk.Label(card, text="", font=theme.font(8),
                                        bg=p["surface"], anchor="w")
-        self._gemini_status.pack(side=tk.LEFT)
-        tk.Button(status_row, text=t("onboarding.get_free_key",
-                                     "📋 How to get a free key (60 sec)"),
-                  font=theme.font(8, "bold"), bg="#e0e7ff", fg="#3730a3",
-                  activebackground="#c7d2fe", activeforeground="#312e81",
-                  relief=tk.FLAT, cursor="hand2", borderwidth=0,
-                  highlightthickness=2, highlightbackground="#e0e7ff",
-                  highlightcolor=p["primary_bright"],
-                  padx=int(8 * s), pady=int(3 * s),
-                  command=self._show_key_help).pack(side=tk.RIGHT)
+        self._gemini_status.pack(anchor="w", fill=tk.X, pady=(int(6 * s), 0))
+
+        # Real verification — separate from the offline format check above.
+        # The button's label/state IS the status (§spec's core judgment call):
+        # no separate progress indicator, the button itself encodes it.
+        verify_row = tk.Frame(card, bg=p["surface"])
+        verify_row.pack(anchor="w", fill=tk.X, pady=(int(4 * s), 0))
+        self._gemini_verify_label = tk.Label(verify_row, text="", font=theme.font(8),
+                                             bg=p["surface"], anchor="w")
+        self._gemini_verify_label.pack(side=tk.LEFT)
+        self._gemini_verify_btn = tk.Button(
+            verify_row, text=t("onboarding.verify_button", "Verify"),
+            command=self._verify_gemini_key_async, font=theme.font(8, "bold"),
+            bg=p["primary"], fg=p["on_primary"], activebackground=p["primary_dark"],
+            activeforeground=p["on_primary"], relief=tk.FLAT, cursor="hand2",
+            borderwidth=0, padx=int(10 * s), pady=int(3 * s))
+        self._gemini_verify_btn.pack(side=tk.RIGHT)
 
         ttk.Checkbutton(body, text=t("onboarding.show_keys", "Show keys"),
                         variable=self._show_keys_var,
@@ -423,6 +551,27 @@ class OnboardingWindow:
                               show="*")
             entry.pack(anchor="w", fill=tk.X, pady=(int(2 * s), 0))
 
+        # Trust & cost summary — collapsed detail, one always-visible line.
+        tk.Label(body, text="🔒 " + t("onboarding.trust_summary",
+                                      "Your key stays on this device only — we never see it."),
+                 font=theme.font(8), bg=p["bg"], fg=p["text_muted"],
+                 wraplength=int(520 * s), justify=tk.LEFT).pack(
+            anchor="w", pady=(int(16 * s), 0))
+        trust_section = CollapsibleSection(
+            body, t("onboarding.trust_more", "Show more"), expanded=False, bg=p["bg"])
+        trust_section.pack(fill=tk.X)
+        tk.Label(trust_section.body, text=t("onboarding.trust_detail",
+                                            "Your key is written only to this app's local config "
+                                            "file, never uploaded anywhere by us. Requests go "
+                                            "directly from your computer to Google. Normal daily "
+                                            "practice stays within Gemini's free tier for almost "
+                                            "every learner — you only need a payment method on "
+                                            "file if you turn one on yourself."),
+                 font=theme.font(9), bg=p["bg"], fg=p["text_muted"],
+                 wraplength=int(500 * s), justify=tk.LEFT).pack(
+            anchor="w", pady=(int(4 * s), 0))
+
+        self._refresh_verify_ui()
         return f
 
     # ── Step 2: Language & privacy ────────────────────────────────────────────
@@ -432,19 +581,16 @@ class OnboardingWindow:
         s = self._dpi_scale
         f = tk.Frame(parent, bg=p["bg"])
 
-        demo_mode = self._setup_mode == "demo"
         step, total, back_step = _language_step_chrome(
             self._setup_mode, self._demo_from_empty_key)
-        final_text = (
-            "⌨  " + t(
-                "onboarding.start_demo", "Start Typed Demo →")
-            if demo_mode else
-            t("onboarding.done", "Finish Setup →")
-        )
         self._step_header(
             f, step, t("onboarding.lang_title", "Your language & privacy"), total=total)
-        self._step_nav(f, back_step, final_text, self._finish,
-                       next_variant="success")
+        # No longer the terminal step (UI-15's practice-experience choice
+        # follows), so this is a neutral "Continue" rather than "Finish"/
+        # "Start Demo" — those now live on the card that actually closes
+        # the wizard.
+        self._step_nav(f, back_step, t("onboarding.continue", "Continue →"),
+                       self._show_experience_step, next_variant="success")
 
         sf = ScrollableFrame(f, bg=p["bg"])
         sf.pack(fill=tk.BOTH, expand=True, padx=int(24 * s), pady=int(16 * s))
@@ -494,53 +640,139 @@ class OnboardingWindow:
 
         return f
 
-    # ── Key help dialog ───────────────────────────────────────────────────────
+    # ── Step 3: Practice experience (UI-15, forced, no skip) ──────────────────
 
-    def _show_key_help(self) -> None:
+    def _build_practice_experience(self, parent: tk.Frame) -> tk.Frame:
         p = theme.PALETTE
-        dlg = tk.Toplevel(self.win)
-        dlg.title(t("onboarding.key_help_title", "Get a free Google Gemini key"))
-        dpi_scale = dialogs.dpi_scale(dlg)
+        s = self._dpi_scale
+        f = tk.Frame(parent, bg=p["bg"])
 
-        dlg.resizable(True, True)
-        dialogs.place_window(dlg, self.win, 460, 380, scale=dpi_scale)
-        dlg.grab_set()
+        step, total, back_step = _experience_step_chrome(
+            self._setup_mode, self._demo_from_empty_key)
+        self._step_header(
+            f, step, t("onboarding.experience_title",
+                       "What would you like to practice?"), total=total)
 
-        # Shared branded banner — same header every popup uses.
-        dialogs.banner(dlg, dpi_scale,
-                       t("onboarding.key_help_title", "Get a free Google Gemini key"))
+        # Only a Back control here — the wizard's terminal action is picking a
+        # card below, not a nav button (mirrors Android: this choice is never
+        # skippable on first run, so there is no forward button to skip with).
+        outer = tk.Frame(f, bg=p["bg"])
+        outer.pack(side=tk.BOTTOM, fill=tk.X)
+        tk.Frame(outer, bg=p["border"], height=1).pack(fill=tk.X)
+        nav = tk.Frame(outer, bg=p["bg"])
+        nav.pack(fill=tk.X, padx=int(24 * s), pady=int(14 * s))
+        dialogs.button(nav, t("onboarding.back", "← Back"),
+                       lambda: self._show_step(back_step), variant="ghost",
+                       scale=s, bold=False).pack(side=tk.LEFT)
 
-        sf = ScrollableFrame(dlg, bg=p["surface"])
-        sf.pack(fill=tk.BOTH, expand=True)
+        sf = ScrollableFrame(f, bg=p["bg"])
+        sf.pack(fill=tk.BOTH, expand=True, padx=int(24 * s), pady=int(16 * s))
         body = sf.scrollable_frame
 
-        tk.Label(body, text=t("onboarding.key_help_body",
-                             "1. Go to aistudio.google.com and sign in with your Google account\n"
-                             "2. Click 'Get API key'\n3. Click 'Create API key'\n"
-                             "4. Copy the generated key\n"
-                             "5. Paste it into the Gemini key field in this window\n\n"
-                             "The free tier is plenty for daily practice."),
-                 font=theme.font(10), bg=p["surface"], fg=p["text"], justify=tk.LEFT,
-                 wraplength=int(400 * dpi_scale)).pack(
-                     anchor="w", padx=int(20 * dpi_scale), pady=(int(14 * dpi_scale), 0))
+        tk.Label(body, text=t("onboarding.experience_subtitle",
+                              "Choose what appears in the app. Your choice can "
+                              "be changed anytime in Settings."),
+                 font=theme.font(10), bg=p["bg"], fg="#374151",
+                 wraplength=int(520 * s), justify=tk.LEFT).pack(
+                     anchor="w", pady=(0, int(12 * s)))
 
-        # Free-tier clarity: a soft amber note card.
-        note = tk.Frame(body, bg="#fffbeb", highlightthickness=1,
-                        highlightbackground="#fde68a")
-        note.pack(fill=tk.X, padx=int(20 * dpi_scale), pady=(int(12 * dpi_scale), 0))
-        tk.Label(note,
-                 text=t("onboarding.free_tier_note",
-                         "Free tier covers normal daily practice at $0 cost to you. "
-                         "Gemini's free-tier rate limits mean pauses are possible in very long "
-                         "sessions — for most learners this is never an issue."),
-                 font=theme.font(9), bg="#fffbeb", fg="#92400e", justify=tk.LEFT,
-                 wraplength=int(390 * dpi_scale)).pack(
-                     anchor="w", padx=int(10 * dpi_scale), pady=int(8 * dpi_scale))
-        dialogs.button(body, t("onboarding.key_open_site", "🌐 Open aistudio.google.com"),
-                       lambda: webbrowser.open(GEMINI_KEY_URL),
-                       variant="primary", scale=dpi_scale).pack(pady=int(18 * dpi_scale))
+        build_experience_cards(body, self._select_practice_experience, scale=s)
+
+        tk.Label(body, text=t("onboarding.experience_footer",
+                              "This only changes which features are shown. "
+                              "It never deletes your progress."),
+                 font=theme.font(8), bg=p["bg"], fg=p["text_muted"],
+                 wraplength=int(520 * s), justify=tk.LEFT).pack(
+                     anchor="w", pady=(int(12 * s), 0))
+
+        return f
+
+    def _select_practice_experience(self, value: str) -> None:
+        # Persisted directly (not staged like keys/language) since this step's
+        # own click is the confirmation — there is no separate "Save" action.
+        set_experience(value)
+        self._finish()
 
     # ── Helpers ───────────────────────────────────────────────────────────────
+
+    def _on_gemini_key_changed(self) -> None:
+        self._validate_gemini()
+        self._refresh_verify_ui()
+
+    def _paste_gemini_key(self) -> None:
+        """Fill the field from the clipboard and, if the pasted value already
+        looks valid, kick off verification immediately — pasting should not
+        require one more click than typing-then-tabbing-away does (§spec)."""
+        try:
+            raw = self.win.clipboard_get()
+        except Exception:
+            return
+        normalized = api_keys.normalize_pasted_gemini_key(raw)
+        if not normalized:
+            return
+        self._key_vars["GEMINI_API_KEY"].set(normalized)
+        if api_keys.looks_like_gemini_key(normalized):
+            self._verify_gemini_key_async()
+
+    def _verify_gemini_key_async(self) -> None:
+        key = self._key_vars["GEMINI_API_KEY"].get().strip()
+        if not api_keys.looks_like_gemini_key(key):
+            return
+        self._gemini_verify_status = models_fetcher.VERIFYING
+        self._refresh_verify_ui()
+
+        def worker() -> None:
+            result = models_fetcher.verify_and_fetch_models("gemini", key)
+            self.win.after(0, lambda: self._on_gemini_key_verified(key, result))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_gemini_key_verified(self, submitted_key: str, result) -> None:
+        # A stale result belongs to a draft the learner has since edited away
+        # from — only trust a result that matches what's in the field now.
+        current = self._key_vars["GEMINI_API_KEY"].get().strip()
+        if submitted_key != current:
+            return
+        self._gemini_verify_status = result.status
+        self._gemini_verified_value = (
+            submitted_key if result.status == models_fetcher.VERIFIED else "")
+        self._refresh_verify_ui()
+
+    def _refresh_verify_ui(self) -> None:
+        btn = getattr(self, "_gemini_verify_btn", None)
+        label = getattr(self, "_gemini_verify_label", None)
+        if btn is None or label is None:
+            return
+        try:
+            if not btn.winfo_exists():
+                return
+        except Exception:
+            return
+        status = self._gemini_verify_status
+        current = self._key_vars["GEMINI_API_KEY"].get().strip()
+        if status == models_fetcher.VERIFIED and current != self._gemini_verified_value:
+            status = models_fetcher.NOT_SET  # edited after verifying — stale
+        if status == models_fetcher.VERIFYING:
+            label.config(text=t("onboarding.verifying", "Verifying…"),
+                        fg=theme.PALETTE["text_muted"])
+            btn.config(text=t("onboarding.verifying", "Verifying…"), state=tk.DISABLED)
+        elif status == models_fetcher.VERIFIED:
+            label.config(text=t("onboarding.verified", "✓ This key works"), fg="#16a34a")
+            btn.config(text=t("onboarding.verified_btn", "✓ Verified"), state=tk.DISABLED)
+        elif status == models_fetcher.INVALID_KEY:
+            label.config(text=t("onboarding.verify_invalid",
+                                "This key was rejected — check it and try again"), fg="#dc2626")
+            btn.config(text=t("onboarding.retry_button", "Retry"), state=tk.NORMAL)
+        elif status == models_fetcher.ERROR:
+            label.config(text=t("onboarding.verify_error",
+                                "Could not verify (network issue) — you can still continue"),
+                        fg="#b45309")
+            btn.config(text=t("onboarding.retry_button", "Retry"), state=tk.NORMAL)
+        else:
+            label.config(text="", fg=theme.PALETTE["text_muted"])
+            can_verify = api_keys.looks_like_gemini_key(current)
+            btn.config(text=t("onboarding.verify_button", "Verify"),
+                      state=tk.NORMAL if can_verify else tk.DISABLED)
 
     def _validate_gemini(self) -> None:
         widget = getattr(self, "_gemini_status", None)
@@ -600,6 +832,11 @@ class OnboardingWindow:
         """Render the last step with branch-specific progress, Back, and CTA."""
         self._setup_mode = mode
         self._step = 2
+        self._rebuild()
+
+    def _show_experience_step(self) -> None:
+        """Advance from Language & Privacy to the practice-experience choice."""
+        self._step = 3
         self._rebuild()
 
     def _mark_native_language_explicit(self) -> None:
@@ -736,6 +973,14 @@ class OnboardingWindow:
             pass
 
     def _finish(self) -> None:
+        # Completion gate (§spec): the demo CTA and the key-finish CTA are two
+        # independent buttons — only the first to arrive may proceed. Every
+        # early-return below releases the gate so a genuine failure stays
+        # retryable; the success path never releases it (window is destroyed).
+        if getattr(self, "_completing", False):
+            return
+        self._completing = True
+
         is_demo = self._setup_mode == "demo"
         keyless_fallback = self._demo_from_empty_key
         # Defense in depth for callers/tests that reach the final step without a
@@ -762,6 +1007,7 @@ class OnboardingWindow:
                     ),
                     parent=self.win,
                 )
+                self._completing = False
                 return
             if not is_demo:
                 if api_keys.voice_key_missing("gemini"):
@@ -783,10 +1029,12 @@ class OnboardingWindow:
                 ),
                 parent=self.win,
             )
+            self._completing = False
             return
         try:
             self._persist_choices()
         except Exception as exc:
+            self._completing = False
             self._abort_failed_startup(exc)
             return
 
@@ -799,6 +1047,7 @@ class OnboardingWindow:
                 self._on_complete()
             set_setting("onboarding_complete", "true")
         except Exception as exc:
+            self._completing = False
             self._abort_failed_startup(exc)
             return
 

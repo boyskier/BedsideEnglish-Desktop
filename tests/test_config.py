@@ -43,14 +43,34 @@ class TestGetBaseDir(unittest.TestCase):
 
     def test_case_systems_list(self):
         import config
-        self.assertIn("foundations", config.CASE_SYSTEMS)
-        self.assertIn("drills", config.CASE_SYSTEMS)
-        self.assertIn("chart_drills", config.CASE_SYSTEMS)
-        self.assertIn("cardio", config.CASE_SYSTEMS)
-        self.assertIn("gi", config.CASE_SYSTEMS)
-        self.assertIn("pulm", config.CASE_SYSTEMS)
-        self.assertIn("neuro", config.CASE_SYSTEMS)
-        self.assertEqual(len(config.CASE_SYSTEMS), 7)
+        for track in ("foundations", "drills", "chart_drills"):
+            self.assertIn(track, config.CASE_SYSTEMS)
+        self.assertEqual(config.CASE_COACHING_TRACKS + config.CASE_BODY_SYSTEMS,
+                         config.CASE_SYSTEMS)
+        self.assertEqual(len(config.CASE_BODY_SYSTEMS), 25,
+                         "25 body systems mirrored from the Android catalogue (CON-01)")
+        self.assertEqual(len(config.CASE_SYSTEMS), 28)
+        self.assertEqual(len(set(config.CASE_SYSTEMS)), len(config.CASE_SYSTEMS))
+
+    def test_every_case_system_has_a_content_folder(self):
+        """A system listed but not shipped would show an empty picker entry."""
+        import config
+        for system in config.CASE_SYSTEMS:
+            path = os.path.join(config.CASES_DIR, system)
+            self.assertTrue(os.path.isdir(path), f"no case folder for system '{system}'")
+            self.assertTrue([n for n in os.listdir(path) if n.endswith(".json")],
+                            f"case folder '{system}' ships no cases")
+
+    def test_case_system_categories_reference_known_systems(self):
+        import config
+        for label, members in config.CASE_SYSTEM_CATEGORIES:
+            self.assertTrue(label)
+            for member in members:
+                self.assertIn(member, config.CASE_BODY_SYSTEMS,
+                              f"category '{label}' names unknown system '{member}'")
+        grouped = {m for _label, members in config.CASE_SYSTEM_CATEGORIES for m in members}
+        self.assertEqual(grouped, set(config.CASE_BODY_SYSTEMS),
+                         "every body system must appear in at least one category")
 
     def test_window_size_format(self):
         import config

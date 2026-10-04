@@ -163,3 +163,104 @@ def test_openai_barge_in_discards_in_flight_audio():
     assert sum(e.get("type") == "audio_interrupted" for e in events) == 1
     assert not any(e.get("type") == "audio_turn_done" for e in events)
     assert not any(e.get("type") == "transcript" for e in events)
+
+
+# ── LOG-29b ──────────────────────────────────────────────────────────────────
+# What the golden vectors cannot reach. JSON carries no non-finite number, so
+# ±Infinity has no vector; and "is there exactly one meter function" is a fact
+# about the module graph, not about any one call's output.
+
+def test_infinity_clamps_instead_of_taking_the_nan_exit():
+    """The NaN guard must be narrow.
+
+    A guard written as "not finite" would send ±Infinity to the neutral 1.0 and
+    silently discard a slider dragged to either end.
+    """
+    fastest = plan_playback_speed("gemini", float("inf"))
+    slowest = plan_playback_speed("gemini", float("-inf"))
+    assert fastest.requested == pytest.approx(2.5)
+    assert fastest.local_speed == pytest.approx(2.5)
+    assert slowest.requested == pytest.approx(0.5)
+    assert slowest.local_speed == pytest.approx(0.5)
+    assert "NaN" not in fastest.explanation
+    assert "NaN" not in slowest.explanation
+
+
+def test_nan_returns_neutral_not_the_slowest_speed():
+    """`max(0.5, nan)` is 0.5 in Python — the bug this guard exists to prevent.
+
+    Kotlin needs no such guard because its clamp is written the other way round;
+    the shared answer is the neutral speed, not the slow end of the slider.
+    """
+    plan = plan_playback_speed("gemini", float("nan"))
+    assert plan.requested == pytest.approx(1.0)
+    assert plan.local_speed == pytest.approx(1.0)
+    assert plan.explanation == "Default speed due to NaN input"
+
+
+def test_non_numeric_speed_falls_back_to_neutral():
+    """Desktop-local: these callers read a Tk variable, which can yield a string."""
+    assert plan_playback_speed("gemini", "fast").requested == pytest.approx(1.0)
+    assert plan_playback_speed("gemini", None).requested == pytest.approx(1.0)
+
+
+def test_demo_and_mock_are_planned_differently():
+    """Both run MockVoiceClient; only `demo` asks for a local speed.
+
+    Dropping the `demo` branch does not raise — the slider just stops moving in
+    the keyless demo the first-run learner is standing in.
+    """
+    demo = plan_playback_speed("demo", 0.75)
+    mock = plan_playback_speed("mock", 0.75)
+    assert demo.local_speed == pytest.approx(0.75)
+    assert mock.local_speed == pytest.approx(1.0)
+    assert demo.explanation != mock.explanation
+
+
+def test_registry_keys_match_the_backend_they_declare():
+    """A key/field mismatch makes a backend unreachable without any error."""
+    from app.voice.capabilities import BACKEND_CAPABILITIES
+
+    for key, caps in BACKEND_CAPABILITIES.items():
+        assert caps.backend == key
+
+
+def test_there_is_exactly_one_mic_meter():
+    """One calibration, two meters (ledger LOG-29b).
+
+    The live-session meter (LOG-29g) and the push-to-talk recorder must answer
+    "is the app hearing me right now?" identically. A second copy would not
+    fail — it would read plausibly and disagree, and only one of the two would
+    be wrong about a dead microphone.
+    """
+    from app.voice import attempt_recorder, mic_level
+
+    assert attempt_recorder.pcm16_mic_level is mic_level.pcm16_mic_level
+    assert attempt_recorder.MIC_LEVEL_FULL_SCALE is mic_level.MIC_LEVEL_FULL_SCALE
+
+
+def test_mic_level_rises_with_amplitude_and_pins_at_full_scale():
+    """A property no single frozen vector states."""
+    from app.voice.mic_level import MIC_LEVEL_FULL_SCALE, pcm16_mic_level
+
+    def tone(amplitude: int, samples: int = 320) -> bytes:
+        return b"".join(
+            (amplitude if index % 2 == 0 else -amplitude).to_bytes(2, "little", signed=True)
+            for index in range(samples)
+        )
+
+    readings = [pcm16_mic_level(tone(a)) for a in (0, 200, 800, 1500, 3000, 6000)]
+    assert readings == sorted(readings)
+    assert readings[0] == 0.0
+    assert readings[-1] == pytest.approx(1.0)
+    assert pcm16_mic_level(tone(int(MIC_LEVEL_FULL_SCALE) * 5)) == pytest.approx(1.0)
+
+
+def test_mic_level_ignores_a_half_sample_tail():
+    """A trailing odd byte is dropped, not zero-padded into a quiet sample."""
+    from app.voice.mic_level import pcm16_mic_level
+
+    full = b"".join((1500).to_bytes(2, "little", signed=True) for _ in range(320))
+    assert pcm16_mic_level(full + b"\x7f") == pytest.approx(pcm16_mic_level(full))
+    assert pcm16_mic_level(b"\x7f") == 0.0
+    assert pcm16_mic_level(b"") == 0.0

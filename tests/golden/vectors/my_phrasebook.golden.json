@@ -1,0 +1,328 @@
+{
+  "python_source": "app/analysis/my_phrasebook.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"raw_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_two",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"I'm not sure I follow.\",\"original\":\"I don't understand you\",\"note\":\"Puts the gap on you, not them.\",\"source\":\"Everyday · At the lab\",\"added_at\":2000}]"
+    },
+    {
+      "args": {"raw_json": "[]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_empty_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_json": ""},
+      "fn": "read",
+      "project": "",
+      "id": "read_empty_string",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_json": "   "},
+      "fn": "read",
+      "project": "",
+      "id": "read_whitespace",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_json": "[ not json"},
+      "fn": "read",
+      "project": "",
+      "id": "read_malformed",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_json": "{\"en\":\"Hi.\"}"},
+      "fn": "read",
+      "project": "",
+      "id": "read_object_payload_is_a_throw_on_android",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_json": "[{\"note\":\"orphan\"},{\"en\":\"Kept.\"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_entry_without_en_dropped",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":0}]"
+    },
+    {
+      "args": {"raw_json": "[{\"en\":\"   \"},{\"en\":\"Kept.\"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_blank_en_dropped",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":0}]"
+    },
+    {
+      "args": {"raw_json": "[1,null,[\"a\"],{\"en\":\"Kept.\"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_non_object_entries_dropped",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":0}]"
+    },
+    {
+      "args": {"raw_json": "[{\"en\":\"  Kept.  \",\"original\":\"  said  \",\"note\":\"  why  \",\"source\":\"  where  \"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_fields_trimmed",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"said\",\"note\":\"why\",\"source\":\"where\",\"added_at\":0}]"
+    },
+    {
+      "args": {"raw_json": "[{\"en\":\"Kept.\",\"addedAt\":-5}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_negative_added_at_floored",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":0}]"
+    },
+    {
+      "args": {"raw_json": "[{\"en\":\"Kept.\",\"addedAt\":\"1700\"}]"},
+      "fn": "read",
+      "project": "",
+      "id": "read_added_at_as_string",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":1700}]"
+    },
+    {
+      "args": {"phrases": []},
+      "fn": "write",
+      "project": "",
+      "id": "write_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"phrases": [{
+        "note": "softer",
+        "added_at": 5,
+        "original": "",
+        "en": "Could I get a refill?",
+        "source": ""
+      }]},
+      "fn": "write",
+      "project": "",
+      "id": "write_one",
+      "output_canon": "[{\"addedAt\":5,\"en\":\"Could I get a refill?\",\"note\":\"softer\",\"original\":\"\",\"source\":\"\"}]"
+    },
+    {
+      "args": {"phrases": [{
+        "note": "  why  ",
+        "added_at": 0,
+        "original": "",
+        "en": "  Kept.  ",
+        "source": ""
+      }]},
+      "fn": "write",
+      "project": "",
+      "id": "write_preserves_untrimmed_values",
+      "output_canon": "[{\"addedAt\":0,\"en\":\"  Kept.  \",\"note\":\"  why  \",\"original\":\"\",\"source\":\"\"}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[]",
+        "phrase": {
+          "note": "",
+          "added_at": 10,
+          "original": "",
+          "en": "A brand new line.",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_to_empty",
+      "output_canon": "[{\"en\":\"A brand new line.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":10}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "phrase": {
+          "note": "",
+          "added_at": 10,
+          "original": "",
+          "en": "A brand new line.",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_newest_first",
+      "output_canon": "[{\"en\":\"A brand new line.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":10},{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"I'm not sure I follow.\",\"original\":\"I don't understand you\",\"note\":\"Puts the gap on you, not them.\",\"source\":\"Everyday · At the lab\",\"added_at\":2000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "phrase": {
+          "note": "",
+          "added_at": 0,
+          "original": "",
+          "en": "   ",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_blank_en_is_a_no_op",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"I'm not sure I follow.\",\"original\":\"I don't understand you\",\"note\":\"Puts the gap on you, not them.\",\"source\":\"Everyday · At the lab\",\"added_at\":2000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "phrase": {
+          "note": "new note",
+          "added_at": 9999,
+          "original": "",
+          "en": "I'm not sure I follow.",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_duplicate_updates_in_place",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"I'm not sure I follow.\",\"original\":\"\",\"note\":\"new note\",\"source\":\"\",\"added_at\":2000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "phrase": {
+          "note": "new note",
+          "added_at": 9999,
+          "original": "",
+          "en": "i'm NOT sure I follow!",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_duplicate_normalized_match",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"i'm NOT sure I follow!\",\"original\":\"\",\"note\":\"new note\",\"source\":\"\",\"added_at\":2000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"en\":\"Kept.\",\"addedAt\":0}]",
+        "phrase": {
+          "note": "",
+          "added_at": 42,
+          "original": "",
+          "en": "Kept.",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_duplicate_zero_existing_timestamp_takes_new",
+      "output_canon": "[{\"en\":\"Kept.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":42}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"\",\"addedAt\":1,\"original\":\"\",\"en\":\"Line number 1 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":2,\"original\":\"\",\"en\":\"Line number 2 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":3,\"original\":\"\",\"en\":\"Line number 3 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":4,\"original\":\"\",\"en\":\"Line number 4 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":5,\"original\":\"\",\"en\":\"Line number 5 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":6,\"original\":\"\",\"en\":\"Line number 6 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":7,\"original\":\"\",\"en\":\"Line number 7 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":8,\"original\":\"\",\"en\":\"Line number 8 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":9,\"original\":\"\",\"en\":\"Line number 9 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":10,\"original\":\"\",\"en\":\"Line number 10 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":11,\"original\":\"\",\"en\":\"Line number 11 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":12,\"original\":\"\",\"en\":\"Line number 12 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":13,\"original\":\"\",\"en\":\"Line number 13 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":14,\"original\":\"\",\"en\":\"Line number 14 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":15,\"original\":\"\",\"en\":\"Line number 15 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":16,\"original\":\"\",\"en\":\"Line number 16 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":17,\"original\":\"\",\"en\":\"Line number 17 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":18,\"original\":\"\",\"en\":\"Line number 18 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":19,\"original\":\"\",\"en\":\"Line number 19 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":20,\"original\":\"\",\"en\":\"Line number 20 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":21,\"original\":\"\",\"en\":\"Line number 21 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":22,\"original\":\"\",\"en\":\"Line number 22 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":23,\"original\":\"\",\"en\":\"Line number 23 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":24,\"original\":\"\",\"en\":\"Line number 24 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":25,\"original\":\"\",\"en\":\"Line number 25 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":26,\"original\":\"\",\"en\":\"Line number 26 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":27,\"original\":\"\",\"en\":\"Line number 27 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":28,\"original\":\"\",\"en\":\"Line number 28 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":29,\"original\":\"\",\"en\":\"Line number 29 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":30,\"original\":\"\",\"en\":\"Line number 30 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":31,\"original\":\"\",\"en\":\"Line number 31 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":32,\"original\":\"\",\"en\":\"Line number 32 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":33,\"original\":\"\",\"en\":\"Line number 33 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":34,\"original\":\"\",\"en\":\"Line number 34 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":35,\"original\":\"\",\"en\":\"Line number 35 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":36,\"original\":\"\",\"en\":\"Line number 36 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":37,\"original\":\"\",\"en\":\"Line number 37 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":38,\"original\":\"\",\"en\":\"Line number 38 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":39,\"original\":\"\",\"en\":\"Line number 39 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":40,\"original\":\"\",\"en\":\"Line number 40 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":41,\"original\":\"\",\"en\":\"Line number 41 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":42,\"original\":\"\",\"en\":\"Line number 42 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":43,\"original\":\"\",\"en\":\"Line number 43 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":44,\"original\":\"\",\"en\":\"Line number 44 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":45,\"original\":\"\",\"en\":\"Line number 45 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":46,\"original\":\"\",\"en\":\"Line number 46 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":47,\"original\":\"\",\"en\":\"Line number 47 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":48,\"original\":\"\",\"en\":\"Line number 48 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":49,\"original\":\"\",\"en\":\"Line number 49 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":50,\"original\":\"\",\"en\":\"Line number 50 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":51,\"original\":\"\",\"en\":\"Line number 51 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":52,\"original\":\"\",\"en\":\"Line number 52 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":53,\"original\":\"\",\"en\":\"Line number 53 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":54,\"original\":\"\",\"en\":\"Line number 54 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":55,\"original\":\"\",\"en\":\"Line number 55 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":56,\"original\":\"\",\"en\":\"Line number 56 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":57,\"original\":\"\",\"en\":\"Line number 57 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":58,\"original\":\"\",\"en\":\"Line number 58 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":59,\"original\":\"\",\"en\":\"Line number 59 here.\",\"source\":\"\"},{\"note\":\"\",\"addedAt\":60,\"original\":\"\",\"en\":\"Line number 60 here.\",\"source\":\"\"}]",
+        "phrase": {
+          "note": "",
+          "added_at": 99,
+          "original": "",
+          "en": "One more line here.",
+          "source": ""
+        }
+      },
+      "fn": "add",
+      "project": "",
+      "id": "add_at_the_cap_evicts_oldest",
+      "output_canon": "[{\"en\":\"One more line here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":99},{\"en\":\"Line number 1 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":1},{\"en\":\"Line number 2 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":2},{\"en\":\"Line number 3 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":3},{\"en\":\"Line number 4 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":4},{\"en\":\"Line number 5 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":5},{\"en\":\"Line number 6 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":6},{\"en\":\"Line number 7 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":7},{\"en\":\"Line number 8 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":8},{\"en\":\"Line number 9 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":9},{\"en\":\"Line number 10 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":10},{\"en\":\"Line number 11 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":11},{\"en\":\"Line number 12 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":12},{\"en\":\"Line number 13 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":13},{\"en\":\"Line number 14 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":14},{\"en\":\"Line number 15 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":15},{\"en\":\"Line number 16 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":16},{\"en\":\"Line number 17 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":17},{\"en\":\"Line number 18 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":18},{\"en\":\"Line number 19 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":19},{\"en\":\"Line number 20 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":20},{\"en\":\"Line number 21 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":21},{\"en\":\"Line number 22 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":22},{\"en\":\"Line number 23 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":23},{\"en\":\"Line number 24 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":24},{\"en\":\"Line number 25 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":25},{\"en\":\"Line number 26 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":26},{\"en\":\"Line number 27 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":27},{\"en\":\"Line number 28 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":28},{\"en\":\"Line number 29 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":29},{\"en\":\"Line number 30 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":30},{\"en\":\"Line number 31 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":31},{\"en\":\"Line number 32 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":32},{\"en\":\"Line number 33 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":33},{\"en\":\"Line number 34 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":34},{\"en\":\"Line number 35 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":35},{\"en\":\"Line number 36 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":36},{\"en\":\"Line number 37 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":37},{\"en\":\"Line number 38 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":38},{\"en\":\"Line number 39 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":39},{\"en\":\"Line number 40 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":40},{\"en\":\"Line number 41 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":41},{\"en\":\"Line number 42 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":42},{\"en\":\"Line number 43 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":43},{\"en\":\"Line number 44 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":44},{\"en\":\"Line number 45 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":45},{\"en\":\"Line number 46 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":46},{\"en\":\"Line number 47 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":47},{\"en\":\"Line number 48 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":48},{\"en\":\"Line number 49 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":49},{\"en\":\"Line number 50 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":50},{\"en\":\"Line number 51 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":51},{\"en\":\"Line number 52 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":52},{\"en\":\"Line number 53 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":53},{\"en\":\"Line number 54 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":54},{\"en\":\"Line number 55 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":55},{\"en\":\"Line number 56 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":56},{\"en\":\"Line number 57 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":57},{\"en\":\"Line number 58 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":58},{\"en\":\"Line number 59 here.\",\"original\":\"\",\"note\":\"\",\"source\":\"\",\"added_at\":59}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "I'm not sure I follow."
+      },
+      "fn": "remove",
+      "project": "",
+      "id": "remove_hit",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "  i'm not SURE i follow  "
+      },
+      "fn": "remove",
+      "project": "",
+      "id": "remove_normalized_hit",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "Never kept this one."
+      },
+      "fn": "remove",
+      "project": "",
+      "id": "remove_miss",
+      "output_canon": "[{\"en\":\"Could I get a refill on this?\",\"original\":\"Give me more medicine\",\"note\":\"Softer, and it asks.\",\"source\":\"Everyday · At the pharmacy\",\"added_at\":1000},{\"en\":\"I'm not sure I follow.\",\"original\":\"I don't understand you\",\"note\":\"Puts the gap on you, not them.\",\"source\":\"Everyday · At the lab\",\"added_at\":2000}]"
+    },
+    {
+      "args": {
+        "phrases_json": "[]",
+        "en": "Anything."
+      },
+      "fn": "remove",
+      "project": "",
+      "id": "remove_from_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "Could I get a refill on this?"
+      },
+      "fn": "contains",
+      "project": "",
+      "id": "contains_hit",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "COULD I GET A REFILL ON THIS"
+      },
+      "fn": "contains",
+      "project": "",
+      "id": "contains_normalized_hit",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]",
+        "en": "Never kept this one."
+      },
+      "fn": "contains",
+      "project": "",
+      "id": "contains_miss",
+      "output_canon": "false"
+    },
+    {
+      "args": {"phrases_json": "[{\"note\":\"Softer, and it asks.\",\"addedAt\":1000,\"original\":\"Give me more medicine\",\"en\":\"Could I get a refill on this?\",\"source\":\"Everyday · At the pharmacy\"},{\"note\":\"Puts the gap on you, not them.\",\"addedAt\":2000,\"original\":\"I don't understand you\",\"en\":\"I'm not sure I follow.\",\"source\":\"Everyday · At the lab\"}]"},
+      "fn": "as_category",
+      "project": "",
+      "id": "category_two",
+      "output_canon": "{\"id\":\"mine\",\"name\":\"My expressions\",\"goal\":null,\"phrases\":[{\"en\":\"Could I get a refill on this?\",\"function\":\"Everyday · At the pharmacy\",\"gloss\":\"Softer, and it asks.\",\"register\":null,\"why\":\"Give me more medicine\",\"skeleton\":\"Could I get a ___?\",\"keywords\":[],\"category_id\":\"mine\",\"category_name\":\"My expressions\",\"scene_specific\":false,\"id\":\"could i get a refill on this\"},{\"en\":\"I'm not sure I follow.\",\"function\":\"Everyday · At the lab\",\"gloss\":\"Puts the gap on you, not them.\",\"register\":null,\"why\":\"I don't understand you\",\"skeleton\":\"I'm not sure ___.\",\"keywords\":[],\"category_id\":\"mine\",\"category_name\":\"My expressions\",\"scene_specific\":false,\"id\":\"im not sure i follow\"}]}"
+    },
+    {
+      "args": {"phrases_json": "[]"},
+      "fn": "as_category",
+      "project": "",
+      "id": "category_empty_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"phrases_json": "[{\"en\":\"Kept for the frame.\"}]"},
+      "fn": "as_category",
+      "project": "",
+      "id": "category_blank_note_and_original_become_null",
+      "output_canon": "{\"id\":\"mine\",\"name\":\"My expressions\",\"goal\":null,\"phrases\":[{\"en\":\"Kept for the frame.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Kept for ___.\",\"keywords\":[],\"category_id\":\"mine\",\"category_name\":\"My expressions\",\"scene_specific\":false,\"id\":\"kept for the frame\"}]}"
+    }
+  ],
+  "case_count": 32,
+  "module": "my_phrasebook"
+}

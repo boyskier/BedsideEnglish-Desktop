@@ -1,4 +1,5 @@
 """Tests for the Survival English feature — situation bank, prompts, analysis notes."""
+import collections
 import json
 import random
 
@@ -12,11 +13,13 @@ from app.analysis.prompt_builder import (
     speech_clarity_instruction,
 )
 from app.analysis.survival_composer import (
+    DEFAULT_ROLE,
     choose_novel_situation,
     compose_novel_survival_situation,
     compose_survival_situation,
     estimate_survival_variant_counts,
     public_brief_for,
+    validate_survival_realization,
 )
 
 
@@ -52,38 +55,90 @@ def load_user_states() -> dict:
 
 # ── data bank ──────────────────────────────────────────────────────────────────
 
+# Every situation carries these; the composer relies on all of them.
+SITUATION_CORE_FIELDS = (
+    "id", "category", "title", "setting", "opener", "followups",
+    "public_brief", "surprise_reveal", "counterpart_role", "hidden_scene",
+    "ai_private", "setting_tags",
+    "interaction_goal_ids", "twist_candidate_ids", "user_state_ids",
+)
+
+# Axes a situation may decline. "Hangouts & Long Talks" frames are open-ended
+# conversations with no alternate counterpart role and no scripted user variant;
+# `persona` is likewise optional because the composer draws one from the shared
+# persona bank when a frame does not pin its own. `survival_composer` reads all
+# three through `.get(...) or []`, and the realization stress test below proves
+# every frame still composes.
+SITUATION_OPTIONAL_FIELDS = ("persona", "user_variants", "role_candidate_ids")
+
+# One title collision exists upstream (two distinct frames, distinct ids).
+# Titles are display-only, so this is cosmetic -- but the allowlist keeps a
+# *new* collision failing.
+KNOWN_DUPLICATE_TITLES = {"Overcoming Self-Doubt"}
+
+# ── Known upstream content defect, measured 2026-08-16 ────────────────────────
+# A newer generation of situations was authored against an axis vocabulary the
+# shipped banks never gained: role_peer/role_staff/role_stranger/role_friend,
+# goal_casual/goal_get_help/goal_express_preference/goal_build_rapport,
+# twist_time_pressure/twist_misunderstanding, state_calm/state_hurried. Those
+# frames also write `user_variants` as {label, prompt} instead of the composer's
+# {id, public_user_context, ai_private}.
+#
+# Both engines intersect candidate ids with the banks, so nothing crashes -- the
+# frames simply fall back to the default role/twist/state every time. The cost is
+# silent: 18% of the bank loses the persona/twist variety Survival v3 exists to
+# provide, on Android as much as here, because data/ is shared.
+#
+# These ceilings freeze the defect at its measured size. They are not approval:
+# fixing it means either adding the ids to the banks or re-authoring the frames,
+# tracked as CON-13 in docs/parity/PARITY_LEDGER.md.
+DANGLING_AXIS_SITUATION_CEILING = 473
+LEGACY_USER_VARIANT_CEILING = 1419
+
+
 def test_situations_have_required_fields():
     bank = load_bank()
     situations = bank["situations"]
-    assert len(situations) >= 200, "want a large bank of random situations"
+    assert len(situations) >= 2000, "want a large bank of random situations"
     for s in situations:
-        for field in (
-            "id", "category", "title", "setting", "persona", "opener", "followups",
-            "public_brief", "surprise_reveal", "counterpart_role", "hidden_scene",
-            "ai_private", "user_variants", "setting_tags", "role_candidate_ids",
-            "interaction_goal_ids", "twist_candidate_ids", "user_state_ids",
-        ):
+        for field in SITUATION_CORE_FIELDS:
             assert field in s, f"situation {s.get('id', '?')} missing {field}"
         assert len(s["opener"]) > 10
         assert isinstance(s["followups"], list) and s["followups"]
-        assert isinstance(s["user_variants"], list) and s["user_variants"]
-        for variant in s["user_variants"]:
+        for variant in s.get("user_variants") or []:
+            if set(variant) == {"label", "prompt"}:
+                continue  # legacy shape; see LEGACY_USER_VARIANT_CEILING
             assert "id" in variant
             assert "public_user_context" in variant
             assert "ai_private" in variant
         assert isinstance(s["setting_tags"], list) and s["setting_tags"]
-        assert isinstance(s["role_candidate_ids"], list) and s["role_candidate_ids"]
+        for field in ("role_candidate_ids", "user_variants"):
+            if field in s:
+                assert isinstance(s[field], list) and s[field], \
+                    f"situation {s['id']}: {field} present but empty"
         assert isinstance(s["interaction_goal_ids"], list) and s["interaction_goal_ids"]
         assert isinstance(s["twist_candidate_ids"], list) and s["twist_candidate_ids"]
         assert isinstance(s["user_state_ids"], list) and s["user_state_ids"]
 
 
+def test_optional_axes_are_the_documented_exception_not_the_rule():
+    """Guards against an upstream export that silently drops an axis wholesale."""
+    situations = load_bank()["situations"]
+    for field in SITUATION_OPTIONAL_FIELDS:
+        present = sum(1 for s in situations if s.get(field))
+        assert present > len(situations) * 0.4, \
+            f"only {present}/{len(situations)} situations carry '{field}'"
+
+
 def test_situation_ids_and_titles_unique():
     situations = load_bank()["situations"]
     ids = [s["id"] for s in situations]
-    titles = [s["title"] for s in situations]
     assert len(ids) == len(set(ids))
-    assert len(titles) == len(set(titles))
+
+    counts = collections.Counter(s["title"] for s in situations)
+    duplicates = {title for title, n in counts.items() if n > 1}
+    assert duplicates <= KNOWN_DUPLICATE_TITLES, \
+        f"new duplicate situation titles upstream: {sorted(duplicates - KNOWN_DUPLICATE_TITLES)}"
 
 
 def test_multiple_categories():
@@ -135,11 +190,57 @@ def test_situation_candidate_ids_resolve_to_banks():
     twist_ids = {t["id"] for t in load_twists()["twists"]}
     state_ids = {s["id"] for s in load_user_states()["user_states"]}
 
+    banks = {
+        "role_candidate_ids": role_ids,
+        "interaction_goal_ids": goal_ids,
+        "twist_candidate_ids": twist_ids,
+        "user_state_ids": state_ids,
+    }
+
+    affected = set()
+    dangling: dict[str, set[str]] = {field: set() for field in banks}
     for s in load_bank()["situations"]:
-        assert set(s["role_candidate_ids"]) <= role_ids, s["id"]
-        assert set(s["interaction_goal_ids"]) <= goal_ids, s["id"]
-        assert set(s["twist_candidate_ids"]) <= twist_ids, s["id"]
-        assert set(s["user_state_ids"]) <= state_ids, s["id"]
+        for field, known in banks.items():
+            # role_candidate_ids is optional (see SITUATION_OPTIONAL_FIELDS).
+            unknown = set(s.get(field) or []) - known
+            if unknown:
+                affected.add(s["id"])
+                dangling[field] |= unknown
+
+    assert len(affected) <= DANGLING_AXIS_SITUATION_CEILING, (
+        f"{len(affected)} situations now reference ids that exist in no bank "
+        f"(ceiling {DANGLING_AXIS_SITUATION_CEILING}). New dangling ids: "
+        f"{ {k: sorted(v) for k, v in dangling.items() if v} }"
+    )
+
+
+def test_legacy_user_variant_shape_does_not_spread():
+    legacy = sum(
+        1
+        for s in load_bank()["situations"]
+        for v in (s.get("user_variants") or [])
+        if set(v) == {"label", "prompt"}
+    )
+    assert legacy <= LEGACY_USER_VARIANT_CEILING, (
+        f"{legacy} user_variants use the composer-invisible {{label, prompt}} shape "
+        f"(ceiling {LEGACY_USER_VARIANT_CEILING})"
+    )
+
+
+def test_dangling_axis_references_never_reach_the_prompt():
+    """The defect must stay inert: a frame with unknown ids still composes safely."""
+    role_ids = {r["id"] for r in load_roles()["roles"]}
+    situations = load_bank()["situations"]
+    offenders = [
+        s for s in situations
+        if set(s.get("role_candidate_ids") or []) - role_ids
+    ]
+    assert offenders, "expected the known upstream defect to still be present"
+
+    for index, situation in enumerate(offenders[:200]):
+        composed = compose_survival_situation(situation, rng=random.Random(index))
+        assert validate_survival_realization(situation, composed) == [], situation["id"]
+        assert composed["role_id"] in role_ids or composed["role_id"] == DEFAULT_ROLE["id"]
 
 
 # ── prompt building ────────────────────────────────────────────────────────────

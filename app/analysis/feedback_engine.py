@@ -244,6 +244,22 @@ def run_analysis(
         if delta:
             result["self_assessment_delta"] = delta
 
+    # Android's shared L1 resolver refines the category before Dashboard, CSV/
+    # report, feedback triage, and SRS branch apart.  Do the same once here so
+    # every downstream consumer sees one canonical value.
+    if isinstance(result.get("corrections"), list):
+        from app.analysis.l1_interference_catalog import refine_corrections
+        from app.db.queries import get_setting
+        try:
+            native_language = get_setting("native_language", "ko")
+        except Exception:
+            # Unit/headless callers may intentionally have no initialized DB;
+            # category refinement must never turn a valid analysis into failure.
+            native_language = "ko"
+        result["corrections"] = refine_corrections(
+            result["corrections"], native_language
+        )
+
     # ── Cost tracking ──────────────────────────────────────────────────────
     _record_cost(backend, usage, session_id, transcript, case_data, eval_data, duration_seconds)
     
@@ -251,12 +267,32 @@ def run_analysis(
         from app.db.queries import update_session_models
         update_session_models(session_id, analysis_model=usage["model_used"])
 
-    # ── SRS ingestion ──────────────────────────────────────────────────────
+    # ── Correction triage pre-fill (UI-27) + SRS ingestion ─────────────────
+    # Android `initializeCorrectionDecisions`: high-confidence errors are
+    # pre-filled ACCEPTED (and only those reach the SRS/feedback-memory side
+    # effects here); everything else starts PENDING, for the learner to
+    # decide in the feedback screen's FIX group. Stamping `decision` onto
+    # each correction now — not just filtering — is what lets a reopened
+    # session restore the same triage state instead of resetting it.
     if session_id and not everyday:
+        from app.analysis import correction_triage
         from app.analysis.srs_engine import (
             ingest_corrections, update_after_review, register_absence,
         )
-        present_keys = ingest_corrections(result.get("corrections") or [], session_id)
+        from app.db.queries import get_setting
+
+        corrections = result.get("corrections") or []
+        auto_save = get_setting("correction_auto_save_enabled", "true") == "true"
+        locked = bool(result.get("evaluation_locked"))
+        decisions = correction_triage.initial_decisions(corrections, auto_save, locked)
+        result["corrections"] = correction_triage.persist_decisions_into_corrections(
+            corrections, decisions)
+
+        accepted = [c for c in result["corrections"]
+                    if c.get("decision") == correction_triage.ACCEPTED]
+        for c in accepted:
+            correction_triage.remember_correction_decision(c, correction_triage.ACCEPTED)
+        present_keys = ingest_corrections(accepted, session_id)
         if case_data.get("id") == "review_corrections":
             update_after_review(
                 result.get("checklist_results") or [],
@@ -285,18 +321,15 @@ def _record_commitment_results(
     Only ids that were actually sent to the evaluator are accepted, so a
     hallucinated id can never touch another commitment's streak.
     """
-    if not isinstance(commitment_results, list):
+    from app.analysis.commitment_results import planned_checks, valid_ids_of
+
+    checks = planned_checks(commitment_results, valid_ids_of(open_commitments))
+    if not checks:
         return
-    valid_ids = {c.get("id") for c in open_commitments}
     try:
         from app.db.queries import record_commitment_check
-        for item in commitment_results:
-            if not isinstance(item, dict):
-                continue
-            cid = item.get("id")
-            if cid not in valid_ids:
-                continue
-            record_commitment_check(cid, str(item.get("result") or ""), session_id)
+        for cid, result in checks:
+            record_commitment_check(cid, result, session_id)
     except Exception:
         pass
 
@@ -429,10 +462,10 @@ class MockAnalysisEngine:
         """Domain-correct populated result for developer-mode Survival/Lounge."""
         return {
             "overall_scores": {
-                "naturalness": 7.5,
-                "interaction": 7.0,
-                "comprehension_repair": 7.0,
-                "fluency": 6.5,
+                "naturalness": 75.0,
+                "interaction": 70.0,
+                "comprehension_repair": 70.0,
+                "fluency": 65.0,
             },
             "checklist_results": [],
             "corrections": [{

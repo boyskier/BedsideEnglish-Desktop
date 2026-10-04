@@ -29,7 +29,37 @@ SURVIVAL_USER_STATES_PATH = os.path.join(DATA_DIR, "survival_user_states.json")
 LISTENING_DRILLS_PATH = os.path.join(DATA_DIR, "listening_drills.json")
 LISTENING_AUDIO_CACHE_DIR = os.path.join(DATA_DIR, "listening_audio_cache")
 
-CASE_SYSTEMS = ["foundations", "drills", "chart_drills", "cardio", "gi", "pulm", "neuro"]
+# Mirrored from the Android upstream (docs/parity/PARITY_LEDGER.md, Phase 1).
+GUIDES_DIR = os.path.join(DATA_DIR, "guides")                              # CON-10
+EVERYDAY_PHRASES_PATH = os.path.join(DATA_DIR, "everyday_phrases.json")    # CON-07
+SURVIVAL_TRANSITIONS_PATH = os.path.join(DATA_DIR, "survival_transitions.json")  # CON-06
+
+# Coaching tracks that reuse the encounter schema but are not body systems.
+CASE_COACHING_TRACKS = ["foundations", "drills", "chart_drills"]
+
+# The 25 body-system folders under data/cases/. Mirrored from the Android
+# upstream (ENCOUNTER_SYSTEM_LABELS in ui/screens/PracticeScreen.kt) so both
+# apps offer the same catalogue; see docs/parity/PARITY_LEDGER.md CON-01.
+# Case folders NOT listed here have their own tabs: lounge, teachback,
+# follow_up (LOG-10/UI-09), team_communication (UI-10).
+CASE_BODY_SYSTEMS = [
+    "cardio", "gi", "pulm", "endo", "nephro", "hemato", "rheum", "id",
+    "allergy", "neuro", "em", "gs", "ortho", "ns", "cs", "ps", "urology",
+    "obgyn", "peds", "psych", "derm", "opht", "ent", "pmr", "fm",
+]
+
+CASE_SYSTEMS = CASE_COACHING_TRACKS + CASE_BODY_SYSTEMS
+
+# Broad specialty families for the encounter picker's drill-down. Systems that
+# genuinely straddle families (Emergency Medicine, OB/GYN, ENT) appear under
+# more than one category on purpose, matching the Android product decision.
+CASE_SYSTEM_CATEGORIES = [
+    ("Internal Medicine", ["cardio", "gi", "pulm", "endo", "nephro", "hemato",
+                           "rheum", "id", "allergy", "neuro", "em"]),
+    ("Surgery", ["gs", "ortho", "ns", "cs", "ps", "urology", "obgyn", "ent", "em"]),
+    ("Primary & Community", ["fm", "peds", "psych", "derm", "opht", "pmr",
+                             "obgyn", "ent"]),
+]
 
 # The learner's first language (L1). Drives L1-interference-aware analysis
 # feedback and which L1-specific drills are offered. A fresh install starts at

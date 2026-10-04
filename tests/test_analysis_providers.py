@@ -256,10 +256,16 @@ class TestAnalysisProviderEdgeCases(unittest.TestCase):
             "google.genai.types": fake_genai.types,
         }
 
+        # Keyed off the chain rather than off model names: which model sits in
+        # which slot is a tuning decision that has already moved once, and a test
+        # that pins the names fails on the next reshuffle without a bug existing.
+        from app.analysis.analysis_providers import GEMINI_ANALYSIS_FALLBACKS
+        first, second = GEMINI_ANALYSIS_FALLBACKS[0], GEMINI_ANALYSIS_FALLBACKS[1]
+
         def side_effect(model, contents, config=None):
-            if model == "gemini-3.5-flash":
+            if model == first:
                 raise Exception("ResourceExhausted: 429 rate limit exceeded")
-            elif model == "gemini-3.1-flash-lite":
+            elif model == second:
                 resp = MagicMock()
                 resp.text = json.dumps(VALID_JSON)
                 resp.candidates = [MagicMock(finish_reason="STOP")]
@@ -276,7 +282,7 @@ class TestAnalysisProviderEdgeCases(unittest.TestCase):
                 text, usage = call_analysis("gemini", SAMPLE_PROMPT)
 
         self.assertIn("overall_scores", text)
-        self.assertEqual(usage["model_used"], "gemini-3.1-flash-lite")
+        self.assertEqual(usage["model_used"], second)
         self.assertEqual(usage["input_tokens"], 100)
 
     def test_gemini_retries_then_falls_back_on_truncated_json(self):
@@ -303,8 +309,11 @@ class TestAnalysisProviderEdgeCases(unittest.TestCase):
             )
             return resp
 
+        from app.analysis.analysis_providers import GEMINI_ANALYSIS_FALLBACKS
+        first, second = GEMINI_ANALYSIS_FALLBACKS[0], GEMINI_ANALYSIS_FALLBACKS[1]
+
         def side_effect(model, contents, config=None):
-            if model == "gemini-3.5-flash":
+            if model == first:
                 return make_resp('{"overall_scores": {"grammar": 7.0}, "corrections": [{"original": "cut of')
             return make_resp(json.dumps(VALID_JSON))
 
@@ -315,7 +324,7 @@ class TestAnalysisProviderEdgeCases(unittest.TestCase):
                 text, usage = call_analysis("gemini", SAMPLE_PROMPT)
 
         json.loads(text)  # complete JSON from the fallback model
-        self.assertEqual(usage["model_used"], "gemini-3.1-flash-lite")
+        self.assertEqual(usage["model_used"], second)
         # Two attempts on the broken model, one on the working fallback.
         self.assertEqual(
             fake_genai.Client.return_value.models.generate_content.call_count, 3
@@ -360,12 +369,19 @@ class TestAnalysisProviderEdgeCases(unittest.TestCase):
         # Raise 429 for all models
         fake_genai.Client.return_value.models.generate_content.side_effect = Exception("429 rate limit exceeded")
 
+        from app.api.errors import ApiRequestException, QUOTA
+
         with patch.dict("os.environ", {"GEMINI_API_KEY": "k"}):
             with patch.dict("sys.modules", modules):
-                with self.assertRaises(ValueError) as ctx:
+                with self.assertRaises(ApiRequestException) as ctx:
                     call_analysis("gemini", SAMPLE_PROMPT)
 
-        self.assertIn("All Gemini fallback models failed due to rate limits", str(ctx.exception))
+        # An exhausted chain reports itself as such so an outer retry layer does
+        # not re-run a call that already tried every model twice (ledger LOG-31).
+        self.assertEqual(QUOTA, ctx.exception.kind)
+        self.assertTrue(ctx.exception.exhausted_fallback_chain)
+        # The provider's own error text must never reach a user-facing message.
+        self.assertNotIn("rate limit exceeded", str(ctx.exception))
 
     def test_gemini_fails_on_non_rate_limit(self):
         from app.analysis.analysis_providers import call_analysis

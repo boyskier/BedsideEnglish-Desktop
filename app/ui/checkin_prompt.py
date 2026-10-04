@@ -17,22 +17,63 @@ from typing import Optional
 _CHECKIN_INTERVAL = 5  # show after every 5th completed session
 
 
+def should_show_checkin(voice_backend: str, total_sessions_analyzed: int,
+                        last_checkin_session: int) -> bool:
+    """Whether the confidence check-in is due.
+
+    "How confident did you feel?" about a scripted patient isn't meaningful
+    data, and asking during the demo can steal the modal grab from the
+    post-tour decision screen when tour completion and the check-in interval
+    coincide — so the demo backend is skipped entirely.
+
+    Split out of :func:`maybe_show_checkin` so the interval arithmetic is
+    testable without a dialog and a database; pinned against the Android port by
+    tests/golden/vectors/checkin_prompt.golden.json (ledger LOG-28).
+    """
+    if voice_backend == "demo":
+        return False
+    if total_sessions_analyzed < _CHECKIN_INTERVAL:
+        return False
+    return total_sessions_analyzed - last_checkin_session >= _CHECKIN_INTERVAL
+
+
+def should_ask_testimonial(rating: int) -> bool:
+    """Only invite a testimonial from a learner who reported feeling good."""
+    return rating >= 2
+
+
+def parse_checkin_history(json_text: str) -> list[dict]:
+    """Parse the stored rating history, tolerating absent or corrupt values.
+
+    A malformed setting must never break session end, so anything unparseable
+    reads as an empty history rather than raising.
+    """
+    try:
+        raw = json.loads(json_text or "[]")
+    except (TypeError, ValueError):
+        return []
+    if not isinstance(raw, list):
+        return []
+    records = []
+    for item in raw:
+        if not isinstance(item, dict):
+            return []
+        rating = item.get("rating", 0)
+        records.append({
+            "rating": rating if isinstance(rating, int) and not isinstance(rating, bool) else 0,
+            "date": str(item.get("date", "") or ""),
+        })
+    return records
+
+
 def maybe_show_checkin(parent: tk.Widget, dev_mode: bool = False) -> None:
     """Show the check-in dialog if the session counter has crossed a multiple of N.
     Call this from the main thread after a session is fully saved."""
     try:
         from app.db.queries import get_setting, set_setting, get_total_sessions_analyzed
-        # R2-4: "How confident did you feel?" about a scripted patient isn't
-        # meaningful data, and it can steal the modal grab from the demo
-        # decision screen when tour completion and the check-in interval
-        # coincide — skip it entirely while touring the keyless demo.
-        if get_setting("voice_backend", "gemini") == "demo":
-            return
         total = get_total_sessions_analyzed()
-        if total < _CHECKIN_INTERVAL:
-            return
         last = int(get_setting("checkin_last_session", "0") or "0")
-        if total - last < _CHECKIN_INTERVAL:
+        if not should_show_checkin(get_setting("voice_backend", "gemini"), total, last):
             return
         set_setting("checkin_last_session", str(total))
         _show_dialog(parent, dev_mode)
@@ -79,7 +120,7 @@ def _show_dialog(parent: tk.Widget, dev_mode: bool) -> None:
         _save_rating(rating)
         _track(rating, dev_mode)
         dlg.destroy()
-        if rating >= 2:
+        if should_ask_testimonial(rating):
             _maybe_ask_testimonial(parent)
 
     for rating, emoji, label in _RATINGS:
@@ -88,7 +129,11 @@ def _show_dialog(parent: tk.Widget, dev_mode: bool) -> None:
             text=f"{emoji} {label}",
             font=("Segoe UI", 10, "bold"),
             bg=p["success"] if rating == 3 else (p["accent"] if rating == 2 else "#e5e7eb"),
-            fg="#ffffff" if rating >= 2 else p["text"],
+            # White on amber is 2.15:1 and fails outright; the amber button takes
+            # dark ink instead. The design spec states this rule explicitly
+            # ("never white on amber") and the desktop was breaking it here.
+            fg=("#ffffff" if rating == 3 else
+                (p["on_accent"] if rating == 2 else p["text"])),
             activebackground=p["success_hover"] if rating == 3 else p["accent_hover"],
             relief=tk.FLAT, cursor="hand2",
             padx=12, pady=8,
@@ -106,8 +151,7 @@ def _save_rating(rating: int) -> None:
     try:
         from app.db.queries import get_setting, set_setting
         import datetime as _dt
-        history_raw = get_setting("checkin_history", "[]")
-        history = json.loads(history_raw)
+        history = parse_checkin_history(get_setting("checkin_history", "[]"))
         history.append({"rating": rating, "date": _dt.date.today().isoformat()})
         history = history[-50:]  # keep last 50
         set_setting("checkin_history", json.dumps(history))

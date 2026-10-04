@@ -34,6 +34,20 @@ DEMO_CASE_PATIENT_FILE: dict[str, tuple[str, str]] = {
 }
 
 
+def demo_case_id_for_real_case_id(real_case_id: str) -> Optional[str]:
+    """Which demo case (if any) a real case id belongs to.
+
+    Reverse lookup of :data:`DEMO_CASE_PATIENT_FILE`, ported from Android
+    ``DemoTour.demoCaseIdForRealCaseId`` (ledger LOG-29f). The mock client needs
+    it to answer "which scripted patient speaks for this case?" from the same
+    input Kotlin gets — the real case id the session is actually running.
+    """
+    for demo_id, (_folder, case_id) in DEMO_CASE_PATIENT_FILE.items():
+        if case_id == real_case_id:
+            return demo_id
+    return None
+
+
 def _demo_case_ids() -> list[str]:
     from app.voice.mock_client import DEMO_CASES
     return [c["id"] for c in DEMO_CASES]

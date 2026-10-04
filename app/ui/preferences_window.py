@@ -6,6 +6,10 @@ import config
 from app import i18n, telemetry
 from app.i18n import t
 from app.db.queries import get_setting, set_setting
+from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH, get_experience, set_experience
+from app.ui import widgets
+from app.voice.mic_level import pcm16_rms
+from app.voice.session_safety import QUIET_MIC_RMS_THRESHOLD
 
 def _get_pace_labels():
     """Get pace labels for UI display (translatable via i18n)."""
@@ -21,6 +25,13 @@ PACE_LABEL_TO_CODE = _get_pace_labels()  # Will be replaced at module load time
 PACE_CODE_TO_LABEL = {code: label for label, code in PACE_LABEL_TO_CODE.items()}
 
 
+def theme_surface() -> str:
+    """Section bodies are plain ``tk.Frame``s (no ``ttk`` style), so nested
+    frames need their bg named explicitly to match the accordion body."""
+    from app.ui import theme
+    return theme.PALETTE["surface"]
+
+
 # Text-size presets: label → font_scale. Kept coarse (four steps) because a
 # free slider produced awkward half-scaled layouts; these map onto the
 # theme's clamped 0.85–1.35 range.
@@ -34,7 +45,7 @@ _TEXT_SIZE_LABELS = [
 
 class PreferencesWindow:
     def __init__(self, parent: tk.Widget, on_language_changed=None,
-                 on_appearance_changed=None):
+                 on_appearance_changed=None, on_open_import=None):
         self.win = tk.Toplevel(parent)
         self.win.title(t("prefs.title", "Preferences"))
         # No fixed geometry: let tk size the window to its content so nothing
@@ -47,13 +58,17 @@ class PreferencesWindow:
         self._test_level = 0.0
         self._on_language_changed = on_language_changed
         self._on_appearance_changed = on_appearance_changed
+        self._on_open_import = on_open_import
         self._initial_values: dict = {}
         self._build_ui()
         self._load_settings()
         self._retint_default_backgrounds()
-        # Auto-sized window: center it over the parent once content exists.
+        # A real settings window, not a phone sheet: auto-sizing from the
+        # scroll canvas's tiny default request opened it at ~480x360, which
+        # clipped each key row's "Test key" / "Get a free key" controls and
+        # showed three settings at a time. place_window clamps to the screen.
         from app.ui import dialogs
-        dialogs.place_window(self.win, parent)
+        dialogs.place_window(self.win, parent, 720, 640, min_size=(560, 420))
         # Snapshot initial values AFTER _load_settings so we can detect changes
         self.win.after(0, self._snapshot_initial)
         self.win.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -61,9 +76,22 @@ class PreferencesWindow:
     def _snapshot_initial(self) -> None:
         """Record current widget values so we can detect unsaved changes on close."""
         self._initial_values = self._current_values()
+        self._refresh_dirty_badge()
+
+    def _refresh_dirty_badge(self) -> None:
+        """Polls rather than tracing ~40 vars individually — the badge only
+        needs to be roughly live, and polling survives new fields being added
+        without a matching trace_add call each time."""
+        if not self.win.winfo_exists():
+            return
+        if self._has_unsaved_changes():
+            self._dirty_badge.pack(side=tk.RIGHT, padx=(0, 10), pady=10)
+        else:
+            self._dirty_badge.pack_forget()
+        self.win.after(500, self._refresh_dirty_badge)
 
     def _current_values(self) -> dict:
-        return {
+        values = {
             "backend": self._backend_var.get(),
             "feedback": self._feedback_var.get(),
             "tts": self._tts_var.get(),
@@ -81,7 +109,20 @@ class PreferencesWindow:
             "telemetry": self._telemetry_var.get(),
             "text_size": self._text_size_var.get(),
             "high_contrast": self._high_contrast_var.get(),
+            "dark_mode": self._dark_mode_var.get(),
+            "practice_experience": self._experience_var.get(),
+            "learner_audio": self._learner_audio_var.get(),
+            "strict_listener": self._strict_listener_var.get(),
+            "native_explanations": self._native_explanations_var.get(),
+            "auto_save_corrections": self._auto_save_corrections_var.get(),
+            "azure_region": self._azure_region_var.get(),
+            "azure_key": self._azure_key_var.get(),
+            "default_speed": round(self._default_speed_var.get(), 2),
+            "keys": {name: var.get() for name, var in self._key_vars.items()},
         }
+        values.update({f"analysis_model_{p}": v.get() for p, v in self._analysis_model_vars.items()})
+        values.update({f"voice_model_{p}": v.get() for p, v in self._voice_model_vars.items()})
+        return values
 
     def _has_unsaved_changes(self) -> bool:
         if not self._initial_values:
@@ -103,7 +144,9 @@ class PreferencesWindow:
                        subtitle=t("prefs.banner_subtitle",
                                   "Voice, language, audio, and privacy — changes apply when you press Save."))
 
-        # Save / Cancel pinned at the bottom, always reachable.
+        # UI-20 §핵심 판단: a fixed bottom bar, always reachable — no longer at
+        # the bottom of a scroll. "Unsaved changes" only shows once the first
+        # snapshot exists (see _snapshot_initial/_refresh_dirty_badge).
         btn_row = dialogs.action_bar(self.win)
         dialogs.button(btn_row, t("prefs.save_button", "Save"), self._save,
                        variant="primary", scale=scale).pack(
@@ -111,37 +154,55 @@ class PreferencesWindow:
         dialogs.button(btn_row, t("prefs.cancel_button", "Cancel"), self._on_close,
                        variant="ghost", scale=scale, bold=False).pack(
             side=tk.RIGHT, pady=10)
+        self._dirty_badge = tk.Label(
+            btn_row, text=t("prefs.unsaved_badge", "Unsaved changes"),
+            font=theme.font(8, "bold"), bg=theme.PALETTE["bg"], fg=theme.PALETTE["accent"])
+        # Packed/unpacked by _refresh_dirty_badge; not shown until dirty.
 
-        # Tabbed layout — settings are grouped so users can find what they need
-        # without scrolling through a single long list.
-        nb = ttk.Notebook(self.win)
-        nb.pack(fill=tk.BOTH, expand=True, padx=8, pady=(8, 0))
+        # UI-20 §핵심 판단 — a single-expand accordion (`ttk.Notebook` cannot
+        # express "collapsed by default", so this is a custom stack of
+        # CollapsibleSections, not tabs). Sections 1-6 + 8 below are Android's
+        # 7; "Voice & Audio" has no Android equivalent (mobile has no device
+        # picker) but needs a home, so it rides alongside the other
+        # rarely-touched settings in spirit.
+        from app.ui.widgets import AccordionGroup, ScrollableFrame
+        self._accordion = AccordionGroup()
+        scroll = ScrollableFrame(self.win, bg=theme.PALETTE["bg"])
+        scroll.pack(fill=tk.BOTH, expand=True, padx=8, pady=(8, 0))
+        accordion_root = scroll.scrollable_frame
 
-        self._build_appearance_tab(nb)
-        self._build_language_tab(nb)
-        self._build_voice_tab(nb)
-        self._build_audio_tab(nb)
-        self._build_apikeys_tab(nb)
-        self._build_analysis_tab(nb)
-        self._build_export_tab(nb)
-        self._build_privacy_tab(nb)
+        self._build_providers_section(accordion_root)
+        self._build_practice_experience_section(accordion_root)
+        self._build_practice_feedback_section(accordion_root)
+        self._build_privacy_section(accordion_root)
+        self._build_backup_section(accordion_root)
+        self._build_advanced_section(accordion_root)
+        self._build_appearance_section(accordion_root)
+        self._build_about_section(accordion_root)
 
     def _retint_default_backgrounds(self) -> None:
         from app.ui import dialogs
         dialogs.retint_default_bg(self.win)
 
-    # ── Tab helpers ───────────────────────────────────────────────────────────
+    # ── Accordion section helper ────────────────────────────────────────────
 
-    @staticmethod
-    def _tab_frame(nb: ttk.Notebook, title: str) -> tk.Frame:
+    def _section(self, parent: tk.Widget, title: str, expanded: bool = False) -> tk.Frame:
+        """Create one accordion section, register it with the single-expand
+        group, and return an inner padded+grid-ready frame for its content —
+        the same padx=16/pady=12/columnconfigure(1) contract the old tab
+        frames used, so each section's body content is unchanged."""
         from app.ui import theme
-        f = tk.Frame(nb, padx=16, pady=12, bg=theme.PALETTE["surface"])
-        nb.add(f, text=title)
-        f.columnconfigure(1, weight=1)
-        return f
+        from app.ui.widgets import CollapsibleSection
+        section = CollapsibleSection(parent, title, expanded=expanded, bg=theme.PALETTE["surface"])
+        section.pack(fill=tk.X, pady=(0, 2))
+        self._accordion.add(section)
+        inner = tk.Frame(section.body, padx=16, pady=12, bg=theme.PALETTE["surface"])
+        inner.pack(fill=tk.BOTH, expand=True)
+        inner.columnconfigure(1, weight=1)
+        return inner
 
-    def _build_appearance_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.appearance_tab", "Appearance"))
+    def _build_appearance_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.appearance_tab", "Appearance"))
 
         tk.Label(f, text=t("prefs.text_size_title", "Text size"),
                  font=("Segoe UI", 10, "bold")).grid(
@@ -175,124 +236,590 @@ class PreferencesWindow:
             text=t("prefs.high_contrast_label",
                    "High-contrast mode (black on white for low-vision users)"),
         ).grid(row=5, column=0, columnspan=2, sticky="w", padx=8)
+        self._dark_mode_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._dark_mode_var,
+            text=t("prefs.dark_mode_label",
+                   "Dark mode (dark surfaces for nighttime practice)"),
+        ).grid(row=6, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
         tk.Label(f, text=t("prefs.appearance_apply_hint",
                            "Applied when you press Save. Some already-open text "
                            "resizes fully after a restart."),
                  font=("Segoe UI", 8), foreground="#6b7280", wraplength=420,
-                 justify=tk.LEFT).grid(row=6, column=0, columnspan=2, sticky="w",
+                 justify=tk.LEFT).grid(row=7, column=0, columnspan=2, sticky="w",
                                        padx=8, pady=(8, 0))
 
-    def _build_voice_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.voice_backend_title", "Voice Backend"))
+    def _build_practice_experience_section(self, parent: tk.Widget) -> None:
+        """UI-15 entry ③ — always-editable, reversible (see module docstring)."""
+        f = self._section(parent, t("prefs.practice_experience_title", "Practice experience"))
 
-        tk.Label(f, text=t("prefs.voice_backend_title", "Voice Backend"), font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._backend_var = tk.StringVar(value="gemini")
-        ttk.Radiobutton(f, text=t("prefs.demo_no_api", "Demo (No API, scripted)"), variable=self._backend_var, value="demo").grid(
-            row=1, column=0, columnspan=2, sticky="w", padx=8)
-        ttk.Radiobutton(f, text=t("prefs.gemini_live", "Gemini Live"), variable=self._backend_var, value="gemini").grid(
-            row=2, column=0, sticky="w", padx=8)
-        ttk.Radiobutton(f, text=t("prefs.openai_realtime", "OpenAI Realtime"), variable=self._backend_var, value="openai").grid(
-            row=2, column=1, sticky="w")
+        tk.Label(f, text=t("prefs.practice_experience_hint",
+                           "Choose which practice modes appear. This never deletes "
+                           "or filters your history or saved reviews."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=0, column=0, columnspan=2, sticky="w",
+                                       padx=8, pady=(0, 8))
 
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=3, column=0, columnspan=2, sticky="ew", pady=12)
+        self._experience_var = tk.StringVar(value=ALL_FEATURES)
+        ttk.Radiobutton(
+            f, variable=self._experience_var, value=ALL_FEATURES,
+            text=t("prefs.practice_experience_all",
+                   "All features — patient conversations + everyday English"),
+        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 2))
+        ttk.Radiobutton(
+            f, variable=self._experience_var, value=EVERYDAY_ENGLISH,
+            text=t("prefs.practice_experience_everyday",
+                   "Everyday English only — hides patient-communication tools"),
+        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8)
 
-        tk.Label(f, text=t("prefs.feedback_ai_title", "Feedback AI (post-session analysis)"), font=("Segoe UI", 10, "bold")).grid(
-            row=4, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._feedback_var = tk.StringVar(value="claude")
-        fb_row = tk.Frame(f)
-        fb_row.grid(row=5, column=0, columnspan=2, sticky="w", padx=8)
-        ttk.Radiobutton(fb_row, text=t("prefs.demo_no_api_feedback", "Demo (No API)"), variable=self._feedback_var, value="demo").pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Radiobutton(fb_row, text=t("prefs.feedback_claude", "Claude"), variable=self._feedback_var, value="claude").pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Radiobutton(fb_row, text=t("prefs.feedback_gemini", "Gemini"), variable=self._feedback_var, value="gemini").pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Radiobutton(fb_row, text=t("prefs.feedback_openai", "OpenAI"), variable=self._feedback_var, value="openai").pack(side=tk.LEFT)
+    # ── §1 Providers & API keys ──────────────────────────────────────────────
 
-        tk.Label(
-            f,
-            text=t("prefs.demo_mode_note", "Demo mode is fully local/scripted. It never sends audio or text to an API."),
-            font=("Segoe UI", 8), foreground="#166534", wraplength=420, justify=tk.LEFT,
-        ).grid(row=6, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
+    def _build_providers_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.providers_title", "Providers & API keys"), expanded=True)
 
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=7, column=0, columnspan=2, sticky="ew", pady=12)
+        tk.Label(f, text=t("prefs.apikeys_env_note",
+                           "Keys set in the .env file take precedence over values entered here. "
+                           "Keys are never sent anywhere except each provider's own API."),
+                 font=("Segoe UI", 9), foreground="#6b7280", wraplength=460,
+                 justify=tk.LEFT).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
 
-        tk.Label(f, text=t("prefs.echo_prevention_title", "Echo Prevention"), font=("Segoe UI", 10, "bold")).grid(
-            row=8, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._mute_speaking_var = tk.BooleanVar()
-        ttk.Checkbutton(
-            f, variable=self._mute_speaking_var,
-            text=t("prefs.mute_while_speaking", "Mute microphone while AI is speaking (recommended without headphones)"),
-        ).grid(row=9, column=0, columnspan=2, sticky="w", padx=8)
-        tk.Label(
-            f,
-            text=t("prefs.mute_explanation", "Prevents the AI from hearing its own voice through your speakers.\nTurn OFF only if you want to barge in and interrupt the AI mid-sentence."),
-            font=("Segoe UI", 8), foreground="#6b7280", wraplength=420, justify=tk.LEFT,
-        ).grid(row=10, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 4))
+        self._key_vars: dict[str, tk.StringVar] = {}
+        self._provider_status_labels: dict[str, tk.Label] = {}
+        self._provider_verification: dict[str, dict] = {}
+        row = 1
+        for provider, key_name, label in [
+            ("gemini", "GEMINI_API_KEY", t("prefs.gemini_api_key", "Gemini API Key")),
+            ("claude", "ANTHROPIC_API_KEY", t("prefs.anthropic_api_key", "Anthropic (Claude) API Key")),
+            ("openai", "OPENAI_API_KEY", t("prefs.openai_api_key", "OpenAI API Key")),
+        ]:
+            header = tk.Frame(f, bg=theme_surface())
+            header.grid(row=row, column=0, columnspan=2, sticky="w", pady=(8, 0))
+            tk.Label(header, text=label, font=("Segoe UI", 10, "bold")).pack(side=tk.LEFT)
+            status = tk.Label(header, text=t("prefs.status_not_set", "Not set"),
+                              font=("Segoe UI", 8, "bold"), foreground="#6b7280")
+            status.pack(side=tk.LEFT, padx=(10, 0))
+            self._provider_status_labels[provider] = status
+            row += 1
 
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=11, column=0, columnspan=2, sticky="ew", pady=12)
+            var = tk.StringVar()
+            var.trace_add("write", lambda *_a, p=provider: self._on_key_field_changed(p))
+            self._key_vars[key_name] = var
+            entry_row = tk.Frame(f, bg=theme_surface())
+            entry_row.grid(row=row, column=0, columnspan=2, sticky="ew", pady=(2, 0))
+            key_entry = tk.Entry(entry_row, textvariable=var, width=34, show="•",
+                                 font=("Segoe UI", 10))
+            # Buttons are packed from the right first so the key field takes
+            # whatever width is left instead of pushing them out of view.
+            if provider == "gemini":
+                tk.Button(
+                    entry_row, text=t("prefs.get_free_key_btn", "Get a free key"),
+                    font=("Segoe UI", 8, "underline"), bg=theme_surface(),
+                    fg="#1d4ed8", relief=tk.FLAT, cursor="hand2", borderwidth=0,
+                    command=lambda: __import__("webbrowser").open(
+                        "https://aistudio.google.com/apikey"),
+                ).pack(side=tk.RIGHT, padx=(10, 0))
+            ttk.Button(entry_row, text=t("prefs.verify_key_btn", "Test key"),
+                      command=lambda p=provider: self._verify_provider_key(p)).pack(
+                          side=tk.RIGHT, padx=(6, 0))
+            key_entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
+            row += 1
 
-        tk.Label(f, text=t("prefs.ai_pace_title", "AI Speaking Pace"), font=("Segoe UI", 10, "bold")).grid(
-            row=12, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._pace_var = tk.StringVar(value=t("prefs.pace_normal", "Normal US clinic"))
-        pace_cb = ttk.Combobox(
-            f, textvariable=self._pace_var, state="readonly",
-            values=list(PACE_LABEL_TO_CODE.keys()), width=28,
-        )
-        pace_cb.grid(row=13, column=0, columnspan=2, sticky="w", padx=8)
-        tk.Label(
-            f,
-            text=t("prefs.pace_explanation", "Applies to live voice sessions through the system prompt. Use Fast or Challenge to train real US hospital listening speed."),
-            font=("Segoe UI", 8), foreground="#6b7280", wraplength=420, justify=tk.LEFT,
-        ).grid(row=14, column=0, columnspan=2, sticky="w", padx=8, pady=(2, 4))
+        tk.Label(f,
+                 text=t("prefs.apikeys_note",
+                        "• Gemini key: used for voice sessions and optional shadowing TTS\n"
+                        "• Anthropic key: used for post-session feedback and AI Tutor debrief\n"
+                        "• OpenAI key: used for voice sessions (OpenAI Realtime backend)"),
+                 font=("Segoe UI", 8), foreground="#6b7280", justify=tk.LEFT).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(12, 0))
 
-    def _build_language_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.language_tab", "Language"))
+    def _on_key_field_changed(self, provider: str) -> None:
+        """Typing invalidates whatever verification result was showing."""
+        self._provider_verification.pop(provider, None)
+        self._refresh_provider_status(provider)
 
-        tk.Label(f, text=t("prefs.display_language_title", "Display language"),
-                 font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        tk.Label(f, text=t("prefs.ui_language", "Display language"),
-                 font=("Segoe UI", 10)).grid(row=1, column=0, sticky="w", padx=8, pady=3)
-        self._ui_lang_codes = list(config.UI_LANGUAGES.keys())
-        self._ui_lang_var = tk.StringVar()
-        self._ui_lang_cb = ttk.Combobox(
-            f, textvariable=self._ui_lang_var, state="readonly",
-            values=[config.UI_LANGUAGES[c] for c in self._ui_lang_codes], width=28,
-        )
-        self._ui_lang_cb.grid(row=1, column=1, sticky="w", pady=3)
-        tk.Label(f, text=t("prefs.ui_language_hint",
-                           "Language for the app's buttons and menus. Restart to fully apply. "
-                           "Untranslated text stays in English."),
-                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=420,
-                 justify=tk.LEFT).grid(row=2, column=0, columnspan=2, sticky="w", padx=8)
+    def _refresh_provider_status(self, provider: str) -> None:
+        from app.api_keys import ENV_NAMES
+        label = self._provider_status_labels.get(provider)
+        if label is None:
+            return
+        env_name = ENV_NAMES.get(provider)
+        value = self._key_vars.get(env_name).get().strip() if env_name else ""
+        cached = self._provider_verification.get(provider)
+        if cached is not None:
+            status, color = cached["status"], cached["color"]
+        elif not value:
+            status, color = t("prefs.status_not_set", "Not set"), "#6b7280"
+        else:
+            status, color = t("prefs.status_unverified", "Unverified — click Test key"), "#b45309"
+        label.config(text=status, foreground=color)
 
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=3, column=0, columnspan=2,
-                                                    sticky="ew", pady=12)
+    def _verify_provider_key(self, provider: str) -> None:
+        from app.api_keys import ENV_NAMES
+        env_name = ENV_NAMES.get(provider)
+        key = self._key_vars.get(env_name).get().strip() if env_name else ""
+        label = self._provider_status_labels.get(provider)
+        if not key or label is None:
+            return
+        label.config(text=t("prefs.status_verifying", "Verifying…"), foreground="#1d4ed8")
+
+        def worker():
+            from app.api.models_fetcher import VERIFIED, filter_analysis_models, filter_live_voice_models, verify_and_fetch_models
+            result = verify_and_fetch_models(provider, key)
+            models = {
+                "analysis": filter_analysis_models(provider, result.available_models),
+                "voice": filter_live_voice_models(provider, result.available_models),
+            } if result.status == VERIFIED else {}
+            from app.ui.ui_dispatch import call_soon
+            call_soon(self.win, self._on_key_verified, provider, result, models)
+
+        import threading
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_key_verified(self, provider: str, result, models: dict) -> None:
+        from app.api.models_fetcher import ERROR, INVALID_KEY, VERIFIED
+        label = self._provider_status_labels.get(provider)
+        color = {
+            VERIFIED: "#16a34a", INVALID_KEY: "#dc2626", ERROR: "#dc2626",
+        }.get(result.status, "#6b7280")
+        text = {
+            VERIFIED: t("prefs.status_verified", "✓ Verified"),
+            INVALID_KEY: t("prefs.status_invalid", "Invalid key format or rejected"),
+            ERROR: t("prefs.status_error", "Could not verify (network/server error)"),
+        }.get(result.status, result.status)
+        self._provider_verification[provider] = {"status": text, "color": color}
+        if label is not None:
+            label.config(text=text, foreground=color)
+        if models.get("analysis") or models.get("voice"):
+            self._fetched_models[provider] = models
+            self._refresh_model_comboboxes()
+
+    # ── §3 Practice & feedback ───────────────────────────────────────────────
+
+    def _build_practice_feedback_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.practice_feedback_title", "Practice & feedback"))
+        row = 0
 
         tk.Label(f, text=t("prefs.native_language_title", "Native language"),
                  font=("Segoe UI", 10, "bold")).grid(
-            row=4, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        tk.Label(f, text=t("prefs.native_language", "Native language:"),
-                 font=("Segoe UI", 10)).grid(row=5, column=0, sticky="w", padx=8, pady=3)
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
         self._lang_codes = list(config.NATIVE_LANGUAGES.keys())
         self._lang_var = tk.StringVar()
         self._lang_cb = ttk.Combobox(
             f, textvariable=self._lang_var, state="readonly",
             values=[config.NATIVE_LANGUAGES[c] for c in self._lang_codes], width=28,
         )
-        self._lang_cb.grid(row=5, column=1, sticky="w", pady=3)
+        self._lang_cb.grid(row=row, column=0, columnspan=2, sticky="w", padx=8, pady=3); row += 1
         tk.Label(f, text=t("prefs.native_language_hint",
                            "Used for L1-aware feedback and language-specific drills. "
                            "It does not change the app UI language."),
-                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=420,
-                 justify=tk.LEFT).grid(row=6, column=0, columnspan=2, sticky="w", padx=8)
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
 
-    def _build_audio_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.audio_tab", "Audio Devices"))
+        tk.Label(f, text=t("prefs.ui_language", "Display language:"),
+                 font=("Segoe UI", 10)).grid(row=row, column=0, sticky="w", padx=8, pady=(10, 3))
+        self._ui_lang_codes = list(config.UI_LANGUAGES.keys())
+        self._ui_lang_var = tk.StringVar()
+        self._ui_lang_cb = ttk.Combobox(
+            f, textvariable=self._ui_lang_var, state="readonly",
+            values=[config.UI_LANGUAGES[c] for c in self._ui_lang_codes], width=22,
+        )
+        self._ui_lang_cb.grid(row=row, column=1, sticky="w", pady=(10, 3)); row += 1
+        tk.Label(f, text=t("prefs.ui_language_hint",
+                           "Restart to fully apply. Untranslated text stays in English."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
+
+        tk.Label(f, text=t("prefs.ai_pace_title", "AI Speaking Pace"), font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
+        self._pace_var = tk.StringVar(value=t("prefs.pace_normal", "Normal US clinic"))
+        ttk.Combobox(f, textvariable=self._pace_var, state="readonly",
+                    values=list(PACE_LABEL_TO_CODE.keys()), width=28).grid(
+            row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        tk.Label(f, text=t("prefs.default_speed_title", "Default patient speed"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
+        self._default_speed_var = tk.DoubleVar(value=1.0)
+        ttk.Scale(f, from_=0.5, to=2.5, orient=tk.HORIZONTAL,
+                 variable=self._default_speed_var, length=220).grid(
+            row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+        tk.Label(f, text=t("prefs.default_speed_hint",
+                           "Applied automatically at the start of every session — the in-session "
+                           "speed dial can still override it live. Immediately effective."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
+
+        # UI-20 §핵심 판단 (staged vs immediate): every toggle below writes the
+        # setting the moment it's clicked, matching Android — these are NOT
+        # part of the staged Save flow, unlike everything above this line.
+        tk.Label(f, text=t("prefs.aids_title", "Practice aids"), font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
+
+        self._guided_default_var = tk.BooleanVar(
+            value=get_setting("guided_mode_enabled", "false") == "true")
+        ttk.Checkbutton(
+            f, variable=self._guided_default_var,
+            text=t("prefs.guided_default", "Guided mode on by default (step-by-step scaffolding)"),
+            command=lambda: self._set_immediate("guided_mode_enabled", self._guided_default_var),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        self._open_book_default_var = tk.BooleanVar(
+            value=get_setting("open_book_enabled", "false") == "true")
+        ttk.Checkbutton(
+            f, variable=self._open_book_default_var,
+            text=t("prefs.open_book_default", "Open Book on by default (case answer sheet)"),
+            command=self._on_open_book_default_toggle,
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        self._mic_policy_frame = tk.Frame(f, bg=theme_surface())
+        self._mic_policy_frame.grid(row=row, column=0, columnspan=2, sticky="w", padx=26); row += 1
+        from app.analysis.open_book import OpenBookMicPolicy
+        self._mic_policy_var = tk.StringVar(
+            value=get_setting("open_book_mic_policy", OpenBookMicPolicy.READING.value))
+        for value, label_key, label_default in [
+            (OpenBookMicPolicy.READING.value, "prefs.mic_policy_reading",
+             "Mute only while reading (diagnosis/candidates) — unmutes to say things aloud"),
+            (OpenBookMicPolicy.ALWAYS.value, "prefs.mic_policy_always",
+             "Mute for as long as the sheet is open"),
+            (OpenBookMicPolicy.NEVER.value, "prefs.mic_policy_never",
+             "Never mute for Open Book"),
+        ]:
+            ttk.Radiobutton(
+                self._mic_policy_frame, variable=self._mic_policy_var, value=value,
+                text=t(label_key, label_default),
+                command=lambda: self._set_immediate("open_book_mic_policy", self._mic_policy_var),
+            ).pack(anchor="w")
+        self._refresh_mic_policy_visibility()
+
+        self._phrasebook_default_var = tk.BooleanVar(
+            value=get_setting("phrasebook_enabled", "false") == "true")
+        ttk.Checkbutton(
+            f, variable=self._phrasebook_default_var,
+            text=t("prefs.phrasebook_default", "Everyday phrasebook on by default"),
+            command=lambda: self._set_immediate("phrasebook_enabled", self._phrasebook_default_var),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
+
+        self._strict_listener_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._strict_listener_var,
+            text=t("prefs.strict_listener", "Strict listener mode (exam-style speaking judgment)"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        self._native_explanations_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._native_explanations_var,
+            text=t("prefs.native_explanations", "Explain corrections in my native language"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        self._auto_save_corrections_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._auto_save_corrections_var,
+            text=t("prefs.auto_save_corrections", "Auto-save high-confidence corrections to review"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+    def _on_open_book_default_toggle(self) -> None:
+        self._set_immediate("open_book_enabled", self._open_book_default_var)
+        self._refresh_mic_policy_visibility()
+
+    def _refresh_mic_policy_visibility(self) -> None:
+        # §Open Book 마이크 정책: only meaningful once Open Book is on.
+        if self._open_book_default_var.get():
+            self._mic_policy_frame.grid()
+        else:
+            self._mic_policy_frame.grid_remove()
+
+    @staticmethod
+    def _set_immediate(key: str, var) -> None:
+        value = var.get()
+        if isinstance(value, bool):
+            set_setting(key, "true" if value else "false")
+        else:
+            set_setting(key, str(value))
+
+    # ── §4 Data & privacy ────────────────────────────────────────────────────
+
+    def _build_privacy_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.privacy_title", "Data & privacy"))
+
+        self._learner_audio_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._learner_audio_var,
+            text=t("prefs.learner_audio_saving", "Save my spoken turns as clips (for review/playback)"),
+        ).grid(row=0, column=0, columnspan=2, sticky="w", padx=8)
+
+        self._pron_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._pron_var,
+            text=t("prefs.pronunciation_label", "Analyze mic audio for L1 pronunciation errors after each session"),
+        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=8, pady=(8, 0))
+        tk.Label(
+            f,
+            text=t("prefs.pronunciation_warning", "⚠ Requires headphones (no echo).  Sends mic audio to Gemini — adds ~$0.01/session."),
+            font=("Segoe UI", 8), foreground="#b45309", wraplength=440, justify=tk.LEFT,
+        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 4))
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=3, column=0, columnspan=2, sticky="ew", pady=12)
+
+        self._reminder_var = tk.BooleanVar(
+            value=get_setting("practice_reminder_enabled", "false") == "true")
+        ttk.Checkbutton(
+            f, variable=self._reminder_var,
+            text=t("prefs.practice_reminder", "Remind me to practice"),
+            command=lambda: self._set_immediate("practice_reminder_enabled", self._reminder_var),
+        ).grid(row=4, column=0, columnspan=2, sticky="w", padx=8)
+        tk.Label(
+            f,
+            text=t("prefs.practice_reminder_hint",
+                   "Immediately effective — schedules/cancels a local notification."),
+            font=("Segoe UI", 8), foreground="#6b7280", wraplength=440, justify=tk.LEFT,
+        ).grid(row=5, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 8))
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=6, column=0, columnspan=2, sticky="ew", pady=12)
+
+        tk.Label(f, text=t("prefs.telemetry_title", "Anonymous usage statistics"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=7, column=0, columnspan=2, sticky="w", pady=(0, 4))
+        self._telemetry_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._telemetry_var,
+            text=t("prefs.telemetry_toggle",
+                   "Share anonymous usage stats to support this free project"),
+        ).grid(row=8, column=0, columnspan=2, sticky="w", padx=8)
+        tk.Label(
+            f,
+            text=t("prefs.telemetry_detail",
+                   "Collected: session start/end, mode, session length, app version, OS, "
+                   "UI/native language, country (from system locale), rounded average score.\n"
+                   "Never collected: audio, transcripts, API keys, names, or any free text.\n"
+                   "Sent with a random anonymous ID and can be turned off anytime."),
+            font=("Segoe UI", 8), foreground="#6b7280", wraplength=460, justify=tk.LEFT,
+        ).grid(row=9, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
+
+    # ── §5 Backup & restore ──────────────────────────────────────────────────
+
+    def _build_backup_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.backup_title", "Backup & restore"))
+
+        import_card = tk.Frame(f, bg="#eff6ff", highlightthickness=1,
+                               highlightbackground="#bfdbfe")
+        import_card.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 12))
+        tk.Label(import_card, text=t("prefs.import_transcript_title", "📄 Import a conversation"),
+                 font=("Segoe UI", 10, "bold"), bg="#eff6ff", fg="#1d4ed8").pack(
+            anchor="w", padx=10, pady=(8, 2))
+        tk.Label(import_card,
+                 text=t("prefs.import_transcript_hint",
+                        "The permanent home for this once the dashboard card is dismissed — "
+                        "paste a transcript from another app for feedback."),
+                 font=("Segoe UI", 8), bg="#eff6ff", fg="#1e40af", wraplength=420,
+                 justify=tk.LEFT).pack(anchor="w", padx=10)
+        ttk.Button(import_card, text=t("prefs.import_transcript_btn", "Open Import"),
+                  command=self._open_import_transcript).pack(anchor="w", padx=10, pady=(6, 10))
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=1, column=0, columnspan=2, sticky="ew", pady=(0, 12))
+
+        tk.Label(f, text=t("prefs.docx_folder", "Docx export folder:"), font=("Segoe UI", 10)).grid(
+            row=2, column=0, sticky="w", padx=8, pady=3)
+        self._docx_dir_var = tk.StringVar()
+        docx_row = tk.Frame(f)
+        docx_row.grid(row=2, column=1, sticky="ew")
+        tk.Entry(docx_row, textvariable=self._docx_dir_var, width=24, font=("Segoe UI", 10)).pack(side=tk.LEFT)
+        ttk.Button(docx_row, text=t("prefs.browse_button", "Browse…"), command=self._browse_docx_dir).pack(side=tk.LEFT, padx=4)
+
+        self._auto_save_var = tk.BooleanVar()
+        ttk.Checkbutton(f, variable=self._auto_save_var,
+                        text=t("prefs.auto_save_label", "Save a report automatically after every session")).grid(
+            row=3, column=0, columnspan=2, sticky="w", padx=8, pady=3)
+
+        self._student_soap_var = tk.BooleanVar()
+        ttk.Checkbutton(f, variable=self._student_soap_var,
+                        text=t("prefs.student_soap_label", "Require typing SOAP note after session")).grid(
+            row=4, column=0, columnspan=2, sticky="w", padx=8, pady=3)
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=5, column=0, columnspan=2, sticky="ew", pady=12)
+
+        tk.Label(f, text=t("prefs.encrypted_backup_title", "Encrypted full backup"),
+                 font=("Segoe UI", 10, "bold")).grid(row=6, column=0, columnspan=2, sticky="w", pady=(0, 4))
+        tk.Label(f, text=t("prefs.encrypted_backup_hint",
+                           "Not available yet in this build — coming in a future update. "
+                           "Your practice folder (below) is still copied automatically as a "
+                           "local safety net."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=7, column=0, columnspan=2, sticky="w", padx=8)
+        backup_btn_row = tk.Frame(f)
+        backup_btn_row.grid(row=8, column=0, columnspan=2, sticky="w", padx=8, pady=(6, 8))
+        ttk.Button(backup_btn_row, text=t("prefs.export_backup_btn", "Export backup"),
+                  state="disabled").pack(side=tk.LEFT, padx=(0, 6))
+        ttk.Button(backup_btn_row, text=t("prefs.restore_backup_btn", "Restore backup"),
+                  state="disabled").pack(side=tk.LEFT)
+        tk.Label(f, text=t("prefs.backup_folder", "Backup folder:"), font=("Segoe UI", 10)).grid(
+            row=9, column=0, sticky="w", padx=8, pady=3)
+        self._backup_dir_var = tk.StringVar()
+        backup_row = tk.Frame(f)
+        backup_row.grid(row=9, column=1, sticky="ew")
+        tk.Entry(backup_row, textvariable=self._backup_dir_var, width=24, font=("Segoe UI", 10)).pack(side=tk.LEFT)
+        ttk.Button(backup_row, text=t("prefs.browse_button", "Browse…"), command=self._browse_backup_dir).pack(side=tk.LEFT, padx=4)
+
+    def _open_import_transcript(self) -> None:
+        opener = getattr(self, "_on_open_import", None)
+        if opener is None:
+            return
+        self._stop_mic_test()
+        self._stop_beep()
+        if self._has_unsaved_changes():
+            answer = self._prompt_unsaved()
+            if answer is None:
+                return
+            if answer is True:
+                self._save()  # saves settings and destroys the window
+                opener()
+                return
+        self.win.destroy()
+        opener()
+
+    # ── §6 Advanced ───────────────────────────────────────────────────────────
+
+    def _build_advanced_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.advanced_title", "Advanced"))
+        row = 0
+        tk.Label(f, text=t("prefs.advanced_hint",
+                           "The defaults are already correct for most learners — nothing here "
+                           "needs to change."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=460,
+                 justify=tk.LEFT).grid(row=row, column=0, columnspan=2, sticky="w", pady=(0, 10)); row += 1
+
+        tk.Label(f, text=t("prefs.voice_backend_title", "Voice Backend"), font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
+        self._backend_var = tk.StringVar(value="gemini")
+        backend_row = tk.Frame(f)
+        backend_row.grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+        for label_key, label_default, value in [
+            ("prefs.demo_no_api", "Demo (No API)", "demo"),
+            ("prefs.gemini_live", "Gemini Live", "gemini"),
+            ("prefs.openai_realtime", "OpenAI Realtime", "openai"),
+        ]:
+            ttk.Radiobutton(backend_row, text=t(label_key, label_default),
+                            variable=self._backend_var, value=value).pack(side=tk.LEFT, padx=(0, 12))
+
+        tk.Label(f, text=t("prefs.feedback_ai_title", "Feedback AI (post-session analysis)"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
+        self._feedback_var = tk.StringVar(value="claude")
+        fb_row = tk.Frame(f)
+        fb_row.grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+        for label_key, label_default, value in [
+            ("prefs.demo_no_api_feedback", "Demo (No API)", "demo"),
+            ("prefs.feedback_claude", "Claude", "claude"),
+            ("prefs.feedback_gemini", "Gemini", "gemini"),
+            ("prefs.feedback_openai", "OpenAI", "openai"),
+        ]:
+            ttk.Radiobutton(fb_row, text=t(label_key, label_default),
+                            variable=self._feedback_var, value=value).pack(side=tk.LEFT, padx=(0, 12))
+
+        # §스펙: 제공자별로 항상 보이는 콤보박스 3+2개 — 현재 선택된 백엔드에
+        # 따라 하나만 보이는 방식이 아니다 (다른 두 백엔드용 키도 함께 저장해
+        # 둔 채 전환할 수 있어야 하므로).
+        tk.Label(f, text=t("prefs.analysis_model_title", "Analysis model (per provider)"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
+        self._analysis_model_vars: dict[str, tk.StringVar] = {}
+        self._analysis_model_cbs: dict[str, ttk.Combobox] = {}
+        for provider, label_key, label_default in [
+            ("gemini", "prefs.analysis_model_gemini", "Gemini:"),
+            ("openai", "prefs.analysis_model_openai", "OpenAI:"),
+            ("claude", "prefs.analysis_model_claude", "Claude:"),
+        ]:
+            tk.Label(f, text=t(label_key, label_default), font=("Segoe UI", 10)).grid(
+                row=row, column=0, sticky="w", padx=8, pady=2)
+            var = tk.StringVar()
+            self._analysis_model_vars[provider] = var
+            cb = ttk.Combobox(f, textvariable=var, state="readonly", width=28)
+            cb.grid(row=row, column=1, sticky="w", pady=2)
+            self._analysis_model_cbs[provider] = cb
+            row += 1
+
+        tk.Label(f, text=t("prefs.voice_model_title", "Voice model (per provider)"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
+        self._voice_model_vars: dict[str, tk.StringVar] = {}
+        self._voice_model_cbs: dict[str, ttk.Combobox] = {}
+        for provider, label_key, label_default in [
+            ("gemini", "prefs.voice_model_gemini", "Gemini Live:"),
+            ("openai", "prefs.voice_model_openai", "OpenAI Realtime:"),
+        ]:
+            tk.Label(f, text=t(label_key, label_default), font=("Segoe UI", 10)).grid(
+                row=row, column=0, sticky="w", padx=8, pady=2)
+            var = tk.StringVar()
+            self._voice_model_vars[provider] = var
+            cb = ttk.Combobox(f, textvariable=var, state="readonly", width=28)
+            cb.grid(row=row, column=1, sticky="w", pady=2)
+            self._voice_model_cbs[provider] = cb
+            row += 1
+        tk.Label(f, text=t("prefs.model_hint",
+                           "Populated from \"Test key\" above once a key verifies; falls back to a "
+                           "built-in list otherwise. Not yet read by analysis/voice calls in this "
+                           "build — saved for a future release."),
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+        self._fetched_models: dict[str, dict] = {}
+        self._refresh_model_comboboxes()
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
+
+        tk.Label(f, text=t("prefs.azure_title", "Azure Speech (optional pronunciation evidence)"),
+                 font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
+        tk.Label(f, text=t("prefs.azure_region_label", "Region:"), font=("Segoe UI", 10)).grid(
+            row=row, column=0, sticky="w", padx=8, pady=3)
+        self._azure_region_var = tk.StringVar()
+        tk.Entry(f, textvariable=self._azure_region_var, width=20,
+                font=("Segoe UI", 10)).grid(row=row, column=1, sticky="w", pady=3); row += 1
+        tk.Label(f, text=t("prefs.azure_key_label", "Key:"), font=("Segoe UI", 10)).grid(
+            row=row, column=0, sticky="w", padx=8, pady=3)
+        self._azure_key_var = tk.StringVar()
+        tk.Entry(f, textvariable=self._azure_key_var, width=38, show="•",
+                font=("Segoe UI", 10)).grid(row=row, column=1, sticky="w", pady=3); row += 1
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
+
+        tk.Label(f, text=t("prefs.tts_title", "TTS Engine (Shadowing)"), font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
+        self._tts_var = tk.StringVar(value="windows")
+        tts_row = tk.Frame(f)
+        tts_row.grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+        for label_key, label_default, value in [
+            ("prefs.tts_windows", "Windows Default (Free)", "windows"),
+            ("prefs.tts_gemini", "Gemini ($)", "gemini"),
+            ("prefs.tts_openai", "OpenAI ($)", "openai"),
+        ]:
+            ttk.Radiobutton(tts_row, text=t(label_key, label_default),
+                            variable=self._tts_var, value=value).pack(side=tk.LEFT, padx=(0, 12))
+
+        tk.Label(f, text=t("prefs.echo_prevention_title", "Echo Prevention"), font=("Segoe UI", 10, "bold")).grid(
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
+        self._mute_speaking_var = tk.BooleanVar()
+        ttk.Checkbutton(
+            f, variable=self._mute_speaking_var,
+            text=t("prefs.mute_while_speaking", "Mute microphone while AI is speaking"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", padx=8); row += 1
+
+        ttk.Separator(f, orient=tk.HORIZONTAL).grid(
+            row=row, column=0, columnspan=2, sticky="ew", pady=12); row += 1
 
         tk.Label(f, text=t("prefs.microphone_title", "Microphone"), font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
+            row=row, column=0, columnspan=2, sticky="w", pady=(0, 4)); row += 1
         mic_row = tk.Frame(f)
-        mic_row.grid(row=1, column=0, columnspan=2, sticky="ew", padx=8)
+        mic_row.grid(row=row, column=0, columnspan=2, sticky="ew", padx=8); row += 1
         system_default_label = t("prefs.system_default", "(system default)")
         self._mic_var = tk.StringVar(value=system_default_label)
         devices = [system_default_label]
@@ -302,7 +829,7 @@ class PreferencesWindow:
         except Exception:
             pass
         self._mic_cb = ttk.Combobox(mic_row, textvariable=self._mic_var,
-                                    values=devices, width=50, state="readonly")
+                                    values=devices, width=42, state="readonly")
         self._mic_cb.pack(side=tk.LEFT)
         self._mic_cb.bind("<<ComboboxSelected>>", lambda e: self._stop_mic_test())
         self._mic_test_btn = ttk.Button(mic_row, text=t("prefs.test_mic", "Test Mic"), command=self._toggle_mic_test)
@@ -311,19 +838,12 @@ class PreferencesWindow:
         self._mic_level_var = tk.StringVar(value="")
         self._mic_level_label = tk.Label(f, textvariable=self._mic_level_var,
                                          font=("Segoe UI", 10), foreground="#16a34a", anchor="w")
-        self._mic_level_label.grid(row=2, column=0, columnspan=2, sticky="ew", padx=8)
-        tk.Label(f,
-                 text=t("prefs.mic_tip", "Tip: if the mic cuts out after a second, try the [MME] version of your microphone in the list above — WASAPI drivers on some laptops silently kill streams."),
-                 font=("Segoe UI", 8), foreground="#b45309", wraplength=420, justify=tk.LEFT).grid(
-            row=3, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 2))
-
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=4, column=0, columnspan=2, sticky="ew", pady=12)
+        self._mic_level_label.grid(row=row, column=0, columnspan=2, sticky="ew", padx=8); row += 1
 
         tk.Label(f, text=t("prefs.speaker_title", "Speaker / Headphones"), font=("Segoe UI", 10, "bold")).grid(
-            row=5, column=0, columnspan=2, sticky="w", pady=(0, 4))
+            row=row, column=0, columnspan=2, sticky="w", pady=(10, 4)); row += 1
         spk_row = tk.Frame(f)
-        spk_row.grid(row=6, column=0, columnspan=2, sticky="ew", padx=8)
-        system_default_label = t("prefs.system_default", "(system default)")
+        spk_row.grid(row=row, column=0, columnspan=2, sticky="ew", padx=8); row += 1
         self._spk_var = tk.StringVar(value=system_default_label)
         out_devices = [system_default_label]
         try:
@@ -332,130 +852,87 @@ class PreferencesWindow:
         except Exception:
             pass
         self._spk_cb = ttk.Combobox(spk_row, textvariable=self._spk_var,
-                                    values=out_devices, width=50, state="readonly")
+                                    values=out_devices, width=42, state="readonly")
         self._spk_cb.pack(side=tk.LEFT)
         ttk.Button(spk_row, text=t("prefs.test_speaker", "Test Speaker"), command=self._test_speaker).pack(side=tk.LEFT, padx=6)
-        tk.Label(f, text=t("prefs.speaker_tip", "Tip: with a Bluetooth headset, pick its 'Hands-Free' output if the normal one is silent during sessions."),
-                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=420, justify=tk.LEFT).grid(
-            row=7, column=0, columnspan=2, sticky="w", padx=8)
 
-    def _build_apikeys_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.apikeys_tab", "API Keys"))
+    def _refresh_model_comboboxes(self) -> None:
+        """Refills every per-provider combobox from a verified key's fetched
+        list when available, else the built-in preset fallback — called once
+        at build time and again after each successful "Test key" verify."""
+        from app.api.models_fetcher import (
+            CLAUDE_ANALYSIS_PRESETS, GEMINI_ANALYSIS_PRESETS, GEMINI_LIVE_PRESETS,
+            OPENAI_ANALYSIS_PRESETS, OPENAI_LIVE_PRESETS,
+        )
+        analysis_fallback = {
+            "gemini": GEMINI_ANALYSIS_PRESETS, "openai": OPENAI_ANALYSIS_PRESETS,
+            "claude": CLAUDE_ANALYSIS_PRESETS,
+        }
+        for provider, cb in self._analysis_model_cbs.items():
+            fetched = self._fetched_models.get(provider, {}).get("analysis")
+            cb["values"] = fetched or analysis_fallback.get(provider, [])
 
-        tk.Label(f, text=t("prefs.apikeys_title", "API Keys"), font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        tk.Label(f, text=t("prefs.apikeys_env_note", "Keys set in the .env file take precedence over values entered here."),
-                 font=("Segoe UI", 9), foreground="#6b7280").grid(row=1, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        voice_fallback = {"gemini": GEMINI_LIVE_PRESETS, "openai": OPENAI_LIVE_PRESETS}
+        for provider, cb in self._voice_model_cbs.items():
+            fetched = self._fetched_models.get(provider, {}).get("voice")
+            cb["values"] = fetched or voice_fallback.get(provider, [])
 
-        self._key_vars: dict[str, tk.StringVar] = {}
-        for row_offset, (key_name, label) in enumerate([
-            ("GEMINI_API_KEY",     t("prefs.gemini_api_key", "Gemini API Key")),
-            ("ANTHROPIC_API_KEY",  t("prefs.anthropic_api_key", "Anthropic (Claude) API Key")),
-            ("OPENAI_API_KEY",     t("prefs.openai_api_key", "OpenAI API Key")),
-        ]):
-            tk.Label(f, text=label, font=("Segoe UI", 10)).grid(
-                row=2 + row_offset, column=0, sticky="w", padx=8, pady=4)
-            var = tk.StringVar()
-            self._key_vars[key_name] = var
-            entry = tk.Entry(f, textvariable=var, width=38, show="•", font=("Segoe UI", 10))
-            entry.grid(row=2 + row_offset, column=1, sticky="ew", pady=4)
+    # ── §7 About ─────────────────────────────────────────────────────────────
 
-        tk.Label(f,
-                 text=t("prefs.apikeys_note", "• Gemini key: used for voice sessions and optional shadowing TTS\n• Anthropic key: used for post-session feedback and AI Tutor debrief\n• OpenAI key: used for voice sessions (OpenAI Realtime backend)"),
-                 font=("Segoe UI", 8), foreground="#6b7280", justify=tk.LEFT).grid(
-            row=5, column=0, columnspan=2, sticky="w", padx=8, pady=(12, 0))
+    def _build_about_section(self, parent: tk.Widget) -> None:
+        f = self._section(parent, t("prefs.about_title", "About"))
+        version = getattr(config, "APP_VERSION", "")
+        tk.Label(f, text=t("prefs.about_version", "Version {version}", version=version or "—"),
+                 font=("Segoe UI", 10)).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        ttk.Button(f, text=t("prefs.check_updates_btn", "Check for updates"),
+                  command=self._check_for_updates).grid(row=1, column=0, sticky="w", padx=8)
+        self._update_status_var = tk.StringVar(value="")
+        tk.Label(f, textvariable=self._update_status_var, font=("Segoe UI", 8),
+                foreground="#6b7280", wraplength=440, justify=tk.LEFT).grid(
+            row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 10))
 
-    def _build_export_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.export_tab", "Export"))
-        import config
+        for label_key, label_default, url in [
+            ("prefs.about_website", "Website", "https://bedsideenglish.github.io/"),
+            ("prefs.about_github", "GitHub", "https://github.com"),
+            ("prefs.about_privacy", "Privacy policy", "https://bedsideenglish.github.io/privacy.html"),
+        ]:
+            link = tk.Label(f, text=t(label_key, label_default), font=("Segoe UI", 9, "underline"),
+                            fg="#1d4ed8", cursor="hand2")
+            link.grid(sticky="w", padx=8, pady=1)
+            link.bind("<Button-1>", lambda e, u=url: __import__("webbrowser").open(u))
 
-        tk.Label(f, text=t("prefs.export_settings_title", "Export Settings"), font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
+    def _check_for_updates(self) -> None:
+        """Mirrors ``main_window._check_for_updates``: ``updates.check_async``
+        only calls back when a newer release exists, so a manual check needs
+        its own fetch to also report "you're already up to date" — otherwise
+        the button reads as broken when there's nothing new."""
+        from app import updates
+        if not updates.is_configured():
+            self._update_status_var.set(
+                t("prefs.updates_not_configured", "Update checking is not configured for this build."))
+            return
+        self._update_status_var.set(t("prefs.checking_updates", "Checking…"))
 
-        tk.Label(f, text=t("prefs.docx_folder", "Docx export folder:"), font=("Segoe UI", 10)).grid(
-            row=1, column=0, sticky="w", padx=8, pady=3)
-        self._docx_dir_var = tk.StringVar()
-        docx_row = tk.Frame(f)
-        docx_row.grid(row=1, column=1, sticky="ew")
-        tk.Entry(docx_row, textvariable=self._docx_dir_var, width=28, font=("Segoe UI", 10)).pack(side=tk.LEFT)
-        ttk.Button(docx_row, text=t("prefs.browse_button", "Browse…"), command=self._browse_docx_dir).pack(side=tk.LEFT, padx=4)
+        import threading
 
-        tk.Label(f, text=t("prefs.auto_save_docx", "Auto-save Docx:"), font=("Segoe UI", 10)).grid(
-            row=2, column=0, sticky="w", padx=8, pady=3)
-        self._auto_save_var = tk.BooleanVar()
-        ttk.Checkbutton(f, variable=self._auto_save_var,
-                        text=t("prefs.auto_save_label", "Save a report automatically after every session")).grid(row=2, column=1, sticky="w")
+        def _run() -> None:
+            latest = updates._fetch_latest()
+            if latest and updates.is_newer(latest["version"], config.APP_VERSION):
+                self.win.after(0, lambda: self._update_status_var.set(
+                    t("prefs.update_available", "A new version ({version}) is available.",
+                      version=latest["version"])))
+            else:
+                self.win.after(0, lambda: self._update_status_var.set(
+                    t("prefs.up_to_date", "You're on the latest version.")))
 
-        tk.Label(f, text=t("prefs.student_soap", "Student SOAP Note:"), font=("Segoe UI", 10)).grid(
-            row=3, column=0, sticky="w", padx=8, pady=3)
-        self._student_soap_var = tk.BooleanVar()
-        ttk.Checkbutton(f, variable=self._student_soap_var,
-                        text=t("prefs.student_soap_label", "Require typing SOAP note after session")).grid(row=3, column=1, sticky="w")
-
-        tk.Label(f, text=t("prefs.backup_folder", "Backup folder:"), font=("Segoe UI", 10)).grid(
-            row=4, column=0, sticky="w", padx=8, pady=3)
-        self._backup_dir_var = tk.StringVar()
-        backup_row = tk.Frame(f)
-        backup_row.grid(row=4, column=1, sticky="ew")
-        tk.Entry(backup_row, textvariable=self._backup_dir_var, width=28, font=("Segoe UI", 10)).pack(side=tk.LEFT)
-        ttk.Button(backup_row, text=t("prefs.browse_button", "Browse…"), command=self._browse_backup_dir).pack(side=tk.LEFT, padx=4)
-
-    def _build_analysis_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.analysis_tab", "Analysis"))
-
-        tk.Label(f, text=t("prefs.pronunciation_title", "Pronunciation Analysis"), font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._pron_var = tk.BooleanVar()
-        ttk.Checkbutton(
-            f, variable=self._pron_var,
-            text=t("prefs.pronunciation_label", "Analyze mic audio for L1 pronunciation errors after each session"),
-        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=8)
-        tk.Label(
-            f,
-            text=t("prefs.pronunciation_warning", "⚠ Requires headphones (no echo).  Sends mic audio to Gemini — adds ~$0.01/session."),
-            font=("Segoe UI", 8), foreground="#b45309", wraplength=420, justify=tk.LEFT,
-        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 4))
-
-        ttk.Separator(f, orient=tk.HORIZONTAL).grid(row=3, column=0, columnspan=2, sticky="ew", pady=12)
-
-        tk.Label(f, text=t("prefs.tts_title", "TTS Engine (Shadowing)"), font=("Segoe UI", 10, "bold")).grid(
-            row=4, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        tk.Label(f, text=t("prefs.tts_description", "Used to read aloud the ideal shadowing versions in the Feedback window."),
-                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=420, justify=tk.LEFT).grid(
-            row=5, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 6))
-        self._tts_var = tk.StringVar(value="windows")
-        tts_row = tk.Frame(f)
-        tts_row.grid(row=6, column=0, columnspan=2, sticky="w", padx=8)
-        ttk.Radiobutton(tts_row, text=t("prefs.tts_windows", "Windows Default (Free)"), variable=self._tts_var, value="windows").pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Radiobutton(tts_row, text=t("prefs.tts_gemini", "Gemini ($)"), variable=self._tts_var, value="gemini").pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Radiobutton(tts_row, text=t("prefs.tts_openai", "OpenAI ($)"), variable=self._tts_var, value="openai").pack(side=tk.LEFT)
-
-    def _build_privacy_tab(self, nb: ttk.Notebook) -> None:
-        f = self._tab_frame(nb, t("prefs.privacy_tab", "Privacy"))
-
-        tk.Label(f, text=t("prefs.telemetry_title", "Anonymous usage statistics"),
-                 font=("Segoe UI", 10, "bold")).grid(
-            row=0, column=0, columnspan=2, sticky="w", pady=(0, 4))
-        self._telemetry_var = tk.BooleanVar()
-        ttk.Checkbutton(
-            f, variable=self._telemetry_var,
-            text=t("prefs.telemetry_toggle",
-                   "Share anonymous usage stats to support this free project"),
-        ).grid(row=1, column=0, columnspan=2, sticky="w", padx=8)
-        tk.Label(
-            f,
-            text=t("prefs.telemetry_detail",
-                   "Collected: session start/end, mode, session length, app version, OS, "
-                   "UI/native language, country (from system locale), rounded average score.\n"
-                   "Never collected: audio, transcripts, API keys, names, or any free text.\n"
-                   "Sent with a random anonymous ID and can be turned off anytime."),
-            font=("Segoe UI", 8), foreground="#6b7280", wraplength=440, justify=tk.LEFT,
-        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 0))
+        threading.Thread(target=_run, name="prefs-update-check", daemon=True).start()
 
     # ── Mic test ─────────────────────────────────────────────────────────────
 
-    _BARS = "▁▂▃▄▅▆▇█"
-    _BAR_THRESHOLDS = (50, 100, 200, 400, 800, 1600, 3200)
+    # Shared with the in-session meter (ledger LOG-36): both answer the same
+    # question for the same learner, so they step at the same places.
+    _BARS = widgets.MIC_BARS
+    _BAR_THRESHOLDS = widgets.MIC_BAR_THRESHOLDS
 
     def _toggle_mic_test(self) -> None:
         if self._test_capture is not None:
@@ -476,10 +953,9 @@ class PreferencesWindow:
 
     def _on_test_chunk(self, data: bytes) -> None:  # PortAudio thread
         import array
-        samples = array.array("h")
-        samples.frombytes(data[: len(data) - (len(data) % 2)])
-        if samples:
-            self._test_level = (sum(s * s for s in samples) / len(samples)) ** 0.5
+        level = pcm16_rms(data)
+        if level:
+            self._test_level = level
 
     def _poll_test_level(self) -> None:
         if self._test_capture is None:
@@ -488,11 +964,11 @@ class PreferencesWindow:
         # streams; ensure_alive() detects the stale timestamp and reopens.
         self._test_capture.ensure_alive()
         lvl = self._test_level
-        idx = sum(1 for t in self._BAR_THRESHOLDS if lvl >= t)
+        bars = widgets.mic_level_bar(lvl)
         if lvl < 50:
             verdict = t("prefs.mic_no_signal", "No signal — check mic permissions or try a different device")
             color = "#dc2626"
-        elif lvl < 200:
+        elif lvl < QUIET_MIC_RMS_THRESHOLD:
             verdict = t("prefs.mic_quiet", "Quiet — speak louder or move closer to the mic")
             color = "#d97706"
         elif lvl < 800:
@@ -501,7 +977,7 @@ class PreferencesWindow:
         else:
             verdict = t("prefs.mic_strong", "Strong signal — good to go")
             color = "#16a34a"
-        self._mic_level_var.set(t("prefs.mic_level", "Input level: {bars}  {verdict}", bars=self._BARS[idx], verdict=verdict))
+        self._mic_level_var.set(t("prefs.mic_level", "Input level: {bars}  {verdict}", bars=bars, verdict=verdict))
         if hasattr(self, "_mic_level_label"):
             self._mic_level_label.config(foreground=color)
         self.win.after(100, self._poll_test_level)
@@ -540,15 +1016,22 @@ class PreferencesWindow:
             self._mic_test_btn.config(text="Test Mic")
             self._mic_level_var.set("")
 
+    def _prompt_unsaved(self):
+        """True = save, False = discard, None = cancel — matches
+        ``messagebox.askyesnocancel``. Shared by the Cancel/× path and the
+        Backup-section "Open Import" shortcut, which both need to gate on
+        unsaved changes before leaving the window."""
+        return messagebox.askyesnocancel(
+            t("prefs.unsaved_title", "Unsaved Changes"),
+            t("prefs.unsaved_prompt", "You have unsaved changes.\n\nSave before closing?"),
+            parent=self.win,
+        )
+
     def _on_close(self) -> None:
         self._stop_mic_test()
         self._stop_beep()
         if self._has_unsaved_changes():
-            answer = messagebox.askyesnocancel(
-                t("prefs.unsaved_title", "Unsaved Changes"),
-                t("prefs.unsaved_prompt", "You have unsaved changes.\n\nSave before closing?"),
-                parent=self.win,
-            )
+            answer = self._prompt_unsaved()
             if answer is True:
                 self._save()
                 return
@@ -594,11 +1077,32 @@ class PreferencesWindow:
         closest = min(_TEXT_SIZE_LABELS, key=lambda r: abs(r[2] - cur_scale))
         self._text_size_var.set(t(closest[0], closest[1]))
         self._high_contrast_var.set(get_setting("high_contrast", "false") == "true")
+        self._dark_mode_var.set(get_setting("dark_mode", "false") == "true")
+        self._experience_var.set(get_experience() or ALL_FEATURES)
         # Load API keys from env (masked)
         import os as _os
         for key_name in self._key_vars:
             env_val = _os.environ.get(key_name, "")
             self._key_vars[key_name].set(env_val)
+        from app.api_keys import ENV_NAMES
+        for provider in ENV_NAMES:
+            self._refresh_provider_status(provider)
+
+        # §5 new save-gated settings
+        self._learner_audio_var.set(get_setting("learner_audio_saving_enabled", "true") == "true")
+        self._strict_listener_var.set(get_setting("strict_listener_enabled", "false") == "true")
+        self._native_explanations_var.set(get_setting("native_explanations_enabled", "false") == "true")
+        self._auto_save_corrections_var.set(get_setting("correction_auto_save_enabled", "true") == "true")
+        self._azure_region_var.set(get_setting("azure_speech_region", ""))
+        self._azure_key_var.set(get_setting("azure_speech_key", ""))
+        try:
+            self._default_speed_var.set(float(get_setting("playback_speed", "1.0")))
+        except (TypeError, ValueError):
+            self._default_speed_var.set(1.0)
+        for provider, var in self._analysis_model_vars.items():
+            var.set(get_setting(f"analysis_model_{provider}", ""))
+        for provider, var in self._voice_model_vars.items():
+            var.set(get_setting(f"voice_model_{provider}", ""))
 
     def _browse_docx_dir(self) -> None:
         d = filedialog.askdirectory(title=t("prefs.select_docx_folder", "Select Docx Export Folder"))
@@ -628,6 +1132,20 @@ class PreferencesWindow:
         set_setting("pronunciation_analysis_enabled", "true" if self._pron_var.get() else "false")
         set_setting("mute_while_speaking", "true" if self._mute_speaking_var.get() else "false")
         set_setting("ai_speaking_pace", PACE_LABEL_TO_CODE.get(self._pace_var.get(), "normal"))
+        set_experience(self._experience_var.get())
+
+        # §5 new save-gated settings (Appendix C)
+        set_setting("learner_audio_saving_enabled", "true" if self._learner_audio_var.get() else "false")
+        set_setting("strict_listener_enabled", "true" if self._strict_listener_var.get() else "false")
+        set_setting("native_explanations_enabled", "true" if self._native_explanations_var.get() else "false")
+        set_setting("correction_auto_save_enabled", "true" if self._auto_save_corrections_var.get() else "false")
+        set_setting("azure_speech_region", self._azure_region_var.get().strip())
+        set_setting("azure_speech_key", self._azure_key_var.get().strip())
+        set_setting("playback_speed", f"{self._default_speed_var.get():.2f}")
+        for provider, var in self._analysis_model_vars.items():
+            set_setting(f"analysis_model_{provider}", var.get())
+        for provider, var in self._voice_model_vars.items():
+            set_setting(f"voice_model_{provider}", var.get())
         import config
         prev_lang = get_setting("native_language", config.DEFAULT_NATIVE_LANGUAGE)
         chosen_name = self._lang_var.get()
@@ -674,6 +1192,7 @@ class PreferencesWindow:
         # both accessibility settings, then re-apply the theme live.
         prev_scale = get_setting("font_scale", "1.0")
         prev_contrast = get_setting("high_contrast", "false")
+        prev_dark = get_setting("dark_mode", "false")
         new_scale = "1.00"
         for key, default, scale in _TEXT_SIZE_LABELS:
             if t(key, default) == self._text_size_var.get():
@@ -682,7 +1201,10 @@ class PreferencesWindow:
         set_setting("font_scale", new_scale)
         new_contrast = "true" if self._high_contrast_var.get() else "false"
         set_setting("high_contrast", new_contrast)
-        appearance_changed = (new_scale != prev_scale or new_contrast != prev_contrast)
+        new_dark = "true" if self._dark_mode_var.get() else "false"
+        set_setting("dark_mode", new_dark)
+        appearance_changed = (new_scale != prev_scale or new_contrast != prev_contrast
+                               or new_dark != prev_dark)
         if appearance_changed and self._on_appearance_changed:
             self._on_appearance_changed()
 

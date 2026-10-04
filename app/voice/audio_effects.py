@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import hashlib
+import struct
 from typing import Any
 
 
@@ -93,10 +94,16 @@ def apply_environment(
     rng = np.random.default_rng(int.from_bytes(seed_bytes, "little"))
 
     if profile == "phone":
-        spectrum = np.fft.rfft(samples)
-        freqs = np.fft.rfftfreq(len(samples), 1.0 / sample_rate)
-        spectrum[(freqs < 300.0) | (freqs > 3400.0)] = 0
-        samples = np.fft.irfft(spectrum, n=len(samples)).astype(np.float32)
+        # The band-limit is `telephone_bandlimit`'s RBJ biquad cascade, the same
+        # filter Android runs (AudioEffects.applyEnvironment pre-filters with
+        # telephoneBandlimit). This used to be an FFT brick wall applied here
+        # while the biquad sat unused a few hundred lines below — two different
+        # telephone filters in one file, and the listening lab got the one the
+        # speaking judge does not use. A brick wall also rings: zeroing bins
+        # outright is not what a phone line does to speech.
+        samples = _pcm_array(telephone_bandlimit(pcm, sample_rate), np)
+        if len(samples) == 0:
+            return pcm
     elif profile == "hallway":
         delay = max(1, int(sample_rate * 0.075))
         reflected = np.zeros_like(samples)
@@ -144,3 +151,144 @@ def measure_pcm(pcm: bytes, sample_rate: int) -> dict[str, Any]:
 
 def profile_metadata(profile: str) -> dict[str, Any]:
     return dict(NOISE_PROFILES.get(profile, NOISE_PROFILES["clean"]))
+
+
+# ── telephone band-limiting ──────────────────────────────────────────────────
+# Ported from Android `voice/AudioEffects.telephoneBandlimit` for ledger LOG-05,
+# which is the only caller: the speaking judge's `strict` mode hands the blind
+# listener the same narrow-band signal a phone order carries, so "would this
+# survive a phone call?" is asked with a phone-shaped signal rather than as a
+# stricter opinion about a clean one. The rest of `AudioEffects` stays LOG-29 —
+# only the function that gates LOG-05 moved, as `_should_start_live_microphone`
+# did for LOG-13 (ledger §4.5).
+
+#: A 300–3400 Hz passband, the classic telephone channel.
+TELEPHONE_HIGHPASS_HZ = 300.0
+TELEPHONE_LOWPASS_HZ = 3400.0
+
+#: Butterworth Q (1/sqrt(2)) — the flattest passband, so the filter shapes
+#: bandwidth without colouring what is left.
+_BIQUAD_Q = 0.70710678
+
+
+def _biquad(samples: list[float], sample_rate: int, cutoff_hz: float, highpass: bool) -> None:
+    """One RBJ biquad pass, in place.
+
+    An IIR filter is sequential by construction — each output depends on the two
+    before it — so this stays a plain loop rather than reaching for numpy, which
+    could not vectorise it anyway and is an optional dependency here.
+    """
+    if not samples or sample_rate <= 0:
+        return
+    w0 = 2.0 * math.pi * (cutoff_hz / sample_rate)
+    cos_w0 = math.cos(w0)
+    sin_w0 = math.sin(w0)
+    alpha = sin_w0 / (2.0 * _BIQUAD_Q)
+    if highpass:
+        b0 = (1.0 + cos_w0) / 2.0
+        b1 = -(1.0 + cos_w0)
+        b2 = (1.0 + cos_w0) / 2.0
+    else:
+        b0 = (1.0 - cos_w0) / 2.0
+        b1 = 1.0 - cos_w0
+        b2 = (1.0 - cos_w0) / 2.0
+    a0 = 1.0 + alpha
+    a1 = -2.0 * cos_w0
+    a2 = 1.0 - alpha
+    nb0, nb1, nb2 = b0 / a0, b1 / a0, b2 / a0
+    na1, na2 = a1 / a0, a2 / a0
+    x1 = x2 = y1 = y2 = 0.0
+    for index in range(len(samples)):
+        x0 = samples[index]
+        y0 = nb0 * x0 + nb1 * x1 + nb2 * x2 - na1 * y1 - na2 * y2
+        samples[index] = y0
+        x2, x1 = x1, x0
+        y2, y1 = y1, y0
+
+
+def telephone_bandlimit(pcm: bytes, sample_rate: int) -> bytes:
+    """Squeeze PCM16 mono into a telephone passband.
+
+    Returns the input unchanged when there is nothing to filter (empty buffer,
+    non-positive rate, or fewer than two bytes), matching Kotlin. The low-pass
+    cutoff is held below Nyquist so a low sample rate cannot ask for a corner
+    the signal cannot represent.
+    """
+    if not pcm or sample_rate <= 0:
+        return pcm
+    usable_len = len(pcm) - (len(pcm) % 2)
+    if usable_len <= 0:
+        return pcm
+    samples = [float(v) for v in struct.unpack(f"<{usable_len // 2}h", pcm[:usable_len])]
+    if not samples:
+        return pcm
+    _biquad(samples, sample_rate, TELEPHONE_HIGHPASS_HZ, highpass=True)
+    _biquad(samples, sample_rate, min(TELEPHONE_LOWPASS_HZ, sample_rate / 2.0 - 100.0), highpass=False)
+    limited = _limit_samples(samples)
+    # Kotlin writes `v.toInt().toShort()`: a float-to-int conversion that
+    # truncates toward zero, not Python's round-half-even.
+    return struct.pack(f"<{len(limited)}h", *(int(v) for v in limited))
+
+
+#: Peak a normalized attempt is lifted toward. Short of full scale on purpose —
+#: a recording pushed to 32767 clips on the loud syllables the judge listens to.
+SPEECH_TARGET_PEAK = 22_000.0
+
+#: Ceiling on the lift. Beyond this the room is being amplified, not the voice.
+MAX_SPEECH_GAIN = 12.0
+
+#: Below this peak there is no voice to normalize, only noise to make louder.
+MIN_NORMALIZABLE_PEAK = 200.0
+
+
+def normalize_for_speech(pcm: bytes, sample_rate: int = 16_000) -> bytes:
+    """Lift a quiet attempt to a level the judge can actually assess.
+
+    Port of Kotlin `AudioEffects.normalizeForSpeech`. A built-in laptop mic held
+    at speaking distance records several times quieter than a headset, and the
+    blind listener hears the difference as mumbling rather than as gain. Without
+    this the same sentence gets a worse verdict on worse hardware.
+
+    Returns the input unchanged whenever normalizing would be wrong rather than
+    merely unnecessary: nothing to work with, already loud enough, or a lift so
+    small (≤1.05×) it is not worth reallocating the buffer for.
+    """
+    if sample_rate <= 0:
+        return pcm
+    usable_len = len(pcm) - (len(pcm) % 2)
+    if usable_len < 2:
+        return pcm
+    samples = struct.unpack(f"<{usable_len // 2}h", pcm[:usable_len])
+    peak = max(abs(sample) for sample in samples)
+    if peak < MIN_NORMALIZABLE_PEAK or peak >= SPEECH_TARGET_PEAK:
+        return pcm
+    gain = min(MAX_SPEECH_GAIN, SPEECH_TARGET_PEAK / peak)
+    if gain <= 1.05:
+        return pcm
+    # Kotlin's `(sample * gain).toInt()` truncates toward zero before clamping,
+    # so rounding here would drift by a bit on half the samples.
+    scaled = [max(-32_768, min(32_767, int(sample * gain))) for sample in samples]
+    return struct.pack(f"<{len(scaled)}h", *scaled)
+
+
+def _limit_samples(samples: list[float], peak: float = 30000.0) -> list[float]:
+    """`AudioEffects.applySafetyLimiter` on a plain list.
+
+    NaN/Inf are zeroed before the peak is measured — one poisoned sample would
+    otherwise scale the whole buffer to silence — but the *scale* is applied to
+    the original samples, exactly as Kotlin does.
+    """
+    if not samples:
+        return []
+    clean = [0.0 if (v != v or v in (float("inf"), float("-inf"))) else v for v in samples]
+    max_abs = max((abs(v) for v in clean), default=0.0)
+    scale = peak / max_abs if max_abs > peak else 1.0
+    out = []
+    for value in samples:
+        scaled = value * scale
+        if scaled < -32768.0:
+            scaled = -32768.0
+        elif scaled > 32767.0:
+            scaled = 32767.0
+        out.append(scaled)
+    return out

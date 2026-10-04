@@ -160,3 +160,96 @@ def test_audio_player_complete_turn_flushes_tail_and_keeps_turns_separate(monkey
     second_size = player.buffered_bytes - first_size
     assert first_size == second_size
     assert len(data) * 0.45 < first_size < len(data) * 0.55
+
+
+# ── LOG-29c ──────────────────────────────────────────────────────────────────
+
+def test_finish_trims_the_synthetic_padding_it_fed_itself():
+    """The desktop is ahead of Android here, and this is what holds it there.
+
+    `finish()` pushes ~125 ms of silence through so WSOLA can emit its last
+    speech frame, then trims that padding back off. `WsolaStretcher.finish`
+    returns it untrimmed — its own comment says "just return as is (simpler in
+    Kotlin)" — so the golden vector for this call is marked legacy in
+    tests/golden/provenance.py rather than copied. Without this test the
+    desktop could quietly adopt Kotlin's shortcut and nobody would notice
+    except a learner waiting an eighth of a second for their turn.
+    """
+    stretcher = StreamingTimeStretcher(RATE)
+    stretcher.set_speed(1.5)
+    speech = make_sine(0.4)
+    body = stretcher.process(speech)
+    tail = stretcher.finish()
+
+    padding_samples = max(1, RATE // 8)
+    assert len(tail) // 2 < padding_samples, "the synthetic silence came back out"
+    if tail:
+        trailing = struct.unpack(f"<{len(tail) // 2}h", tail)
+        # Trimming keeps 10 ms past the last audible sample; nothing beyond it.
+        assert max(abs(v) for v in trailing[-max(1, RATE // 100):]) < 3000
+    assert len(body) > 0
+
+
+def test_speed_snaps_to_hundredths():
+    """`pos` advances by `hop * speed` every hop, so an unsnapped speed walks
+    away from the other app's over the length of one turn."""
+    stretcher = StreamingTimeStretcher(RATE)
+    stretcher.set_speed(1.333333)
+    assert stretcher.speed == pytest.approx(1.33)
+    # float32 decides this one: 1.005 * 100 is exactly 100.5 in float32 and
+    # 100.49999999999999 in float64, and Kotlin multiplies in float32.
+    stretcher.set_speed(1.005)
+    assert stretcher.speed == pytest.approx(1.01)
+
+
+def test_nan_speed_is_ignored_rather_than_stored():
+    """NaN survives both clamps and would poison `pos` for the whole session."""
+    stretcher = StreamingTimeStretcher(RATE)
+    stretcher.set_speed(1.25)
+    stretcher.set_speed(float("nan"))
+    assert stretcher.speed == pytest.approx(1.25)
+
+
+def test_a_non_positive_sample_rate_is_refused():
+    """Otherwise `max(32, int(0 * 0.015))` yields a geometry unrelated to the stream."""
+    for rate in (0, -16_000):
+        with pytest.raises(ValueError):
+            StreamingTimeStretcher(rate)
+
+
+@pytest.mark.parametrize("rate,hop,tol", [
+    (24_000, 360, 180), (16_000, 240, 120), (8_000, 120, 60),
+    (7_999, 39, 19), (4_000, 20, 10), (1_000, 8, 4),
+])
+def test_geometry_scales_finer_below_8_khz(rate, hop, tol):
+    """Below 8 kHz the millisecond figures round down to a handful of samples."""
+    stretcher = StreamingTimeStretcher(rate)
+    assert (stretcher._hop, stretcher._frame, stretcher._tol) == (hop, 2 * hop, tol)
+
+
+def test_the_hop_and_tolerance_floors_are_unreachable_above_8_khz():
+    """Documented, not defended: at 8 kHz the products are already 120 and 60.
+
+    Both floors are dead in the branch that carries them. They are kept because
+    Kotlin carries them too — pinning the fact rather than silently diverging.
+    """
+    assert 8_000 * 0.015 > 32
+    assert 8_000 * 0.0075 > 16
+
+
+def test_streamed_output_matches_a_single_shot_within_a_frame():
+    """It is a streaming stretcher; a caller that only ever feeds it whole
+    utterances never exercises the buffer it keeps between chunks."""
+    speech = make_sine(0.5)
+    whole = StreamingTimeStretcher(RATE)
+    whole.set_speed(1.5)
+    single = whole.process(speech)
+
+    chunked = StreamingTimeStretcher(RATE)
+    chunked.set_speed(1.5)
+    step = (len(speech) // 7) // 2 * 2
+    streamed = b"".join(
+        chunked.process(speech[offset:offset + step])
+        for offset in range(0, len(speech), step)
+    )
+    assert abs(len(streamed) - len(single)) <= chunked._frame * 2

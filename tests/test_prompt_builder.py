@@ -306,7 +306,7 @@ class TestPromptConstants(unittest.TestCase):
         """All {placeholders} in PATIENT_SYSTEM_PROMPT must be fillable."""
         from app.analysis.prompt_builder import PATIENT_SYSTEM_PROMPT
         filled = PATIENT_SYSTEM_PROMPT.format(
-            patient_name="X", age=1, gender="F", chief_complaint="X",
+            patient_name="X", age=1, gender="F", care_setting="a clinic", chief_complaint="X",
             hpi_details="X", ideas="X", concerns="X", expectations="X",
             pmh="X", medications="X", social_hx="X",
         )
@@ -319,6 +319,91 @@ class TestPromptConstants(unittest.TestCase):
             opening_question="Tell me about yourself."
         )
         self.assertIsInstance(filled, str)
+
+
+class TestSurvivalAdvancedBetaPrompt(unittest.TestCase):
+    """Ledger UI-30: the Survival "Advanced Beta" scene-transition prompts."""
+
+    def _situation(self, **overrides):
+        base = {
+            "counterpart_role": "a pharmacist",
+            "public_brief": "You're at a pharmacy counter.",
+            "opener": "Hi there, what can I get for you?",
+            "followups": ["side effects", "dosage"],
+            "category": "pharmacy",
+            "scene_transition_menu": "  - type=\"move\", title=\"Go to the register?\": pay up front",
+        }
+        base.update(overrides)
+        return base
+
+    def test_menu_is_spliced_into_rules_block(self):
+        from app.analysis.prompt_builder import build_survival_advanced_beta_prompt
+        prompt = build_survival_advanced_beta_prompt(self._situation())
+        self.assertIn("propose_scene_transition", prompt)
+        self.assertIn('Go to the register?', prompt)
+        self.assertNotIn("{scene_transition_menu}", prompt)
+        self.assertNotIn("{scene_transition_rules}", prompt)
+        self.assertNotIn("{spice}", prompt)
+
+    def test_empty_menu_omits_the_rules_entirely(self):
+        from app.analysis.prompt_builder import (
+            build_survival_advanced_beta_prompt, build_survival_prompt,
+        )
+        situation = self._situation(scene_transition_menu="")
+        beta = build_survival_advanced_beta_prompt(situation)
+        self.assertNotIn("propose_scene_transition", beta)
+        # With no menu the beta template collapses to exactly the ordinary
+        # Survival prompt (Android's own documented equivalence).
+        plain = build_survival_prompt(situation)
+        self.assertEqual(beta, plain)
+
+    def test_rapid_fire_falls_back_to_the_plain_builder(self):
+        from app.analysis.prompt_builder import build_survival_advanced_beta_prompt
+        prompt = build_survival_advanced_beta_prompt({
+            "scenario_type": "rapid_fire", "question_samples": ["you okay?"],
+        })
+        self.assertNotIn("propose_scene_transition", prompt)
+        self.assertIn("you okay?", prompt)
+
+    def test_accent_and_style_still_append(self):
+        from app.analysis.prompt_builder import build_survival_advanced_beta_prompt
+        prompt = build_survival_advanced_beta_prompt(
+            self._situation(), accent="uk", style="dense")
+        self.assertIn("ACCENT:", prompt)
+        self.assertIn("DELIVERY:", prompt)
+
+
+class TestSceneCharacterPrompt(unittest.TestCase):
+    """Ledger UI-30: the stand-in / return-trip prompts for NEW_CHARACTER and RETURN_TO_PREVIOUS."""
+
+    def test_new_character_prompt_names_role_and_previous(self):
+        from app.analysis.prompt_builder import build_scene_character_prompt
+        prompt = build_scene_character_prompt(
+            "front desk staff", "You are at the front desk.", "the pharmacist")
+        self.assertIn("front desk staff", prompt)
+        self.assertIn("the pharmacist", prompt)
+        self.assertIn("propose_scene_transition", prompt)  # return_to_previous rules
+        self.assertNotIn("{scene_return_rules}", prompt)
+        self.assertNotIn("{new_character_role}", prompt)
+        self.assertNotIn("{previous_role}", prompt)
+
+    def test_blank_role_and_scene_get_natural_fallbacks(self):
+        from app.analysis.prompt_builder import build_scene_character_prompt
+        prompt = build_scene_character_prompt("", "", "")
+        self.assertIn("a new person who has just joined the scene", prompt)
+        self.assertIn("someone else", prompt)
+
+    def test_scene_return_note_names_who_the_learner_was_with(self):
+        from app.analysis.prompt_builder import scene_return_note
+        note = scene_return_note("They found the aisle.", "front desk staff")
+        self.assertIn("front desk staff", note)
+        self.assertIn("They found the aisle.", note)
+
+    def test_scene_return_note_blank_scene_omits_the_recap_sentence(self):
+        from app.analysis.prompt_builder import scene_return_note
+        note = scene_return_note("", "")
+        self.assertIn("someone else", note)
+        self.assertNotIn("What happened while they were away", note)
 
 
 class TestAssignComplexityModifier(unittest.TestCase):

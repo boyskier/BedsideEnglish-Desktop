@@ -1,0 +1,747 @@
+{
+  "python_source": "app/analysis/cost_tracker.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"model": ""},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_empty_defaults_3x",
+      "output_canon": "32"
+    },
+    {
+      "args": {"model": "gemini-3.1-flash-live-preview"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_3x_live",
+      "output_canon": "32"
+    },
+    {
+      "args": {"model": "gemini-2.5-flash-native-audio"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_2x_native_audio",
+      "output_canon": "25"
+    },
+    {
+      "args": {"model": "gemini-live-2.5-flash"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_2x_live_prefix",
+      "output_canon": "25"
+    },
+    {
+      "args": {"model": "gemini-1.5-flash"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_1x",
+      "output_canon": "25"
+    },
+    {
+      "args": {"model": "models/gemini-2.5-flash-live"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_models_prefix_stripped",
+      "output_canon": "25"
+    },
+    {
+      "args": {"model": "some-future-model"},
+      "fn": "gemini_audio_tokens_per_second",
+      "project": "",
+      "id": "tps_unknown_defaults_3x",
+      "output_canon": "32"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_exact_alias",
+      "output_canon": "{\"provider\":\"gemini\",\"aliases\":[\"gemini-3.1-flash-live-preview\",\"gemini-3.1-flash-live\"],\"text_input\":0.75,\"audio_input\":3,\"text_output\":4.5,\"audio_output\":12,\"cached_text_input\":0.075,\"cached_audio_input\":0.3}"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash-live-001"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_alias_with_suffix",
+      "output_canon": "{\"provider\":\"gemini\",\"aliases\":[\"gemini-2.5-flash-native-audio-preview-12-2025\",\"gemini-2.5-flash-native-audio\",\"gemini-2.5-flash-live\",\"gemini-live-2.5-flash\"],\"text_input\":0.5,\"audio_input\":3,\"text_output\":2,\"audio_output\":12,\"cached_text_input\":0.05,\"cached_audio_input\":0.3}"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "model": "gemini-2.5-something-new"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_family_fallback_2x",
+      "output_canon": "{\"provider\":\"gemini\",\"aliases\":[\"gemini-2.5-flash-native-audio-preview-12-2025\",\"gemini-2.5-flash-native-audio\",\"gemini-2.5-flash-live\",\"gemini-live-2.5-flash\"],\"text_input\":0.5,\"audio_input\":3,\"text_output\":2,\"audio_output\":12,\"cached_text_input\":0.05,\"cached_audio_input\":0.3}"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "model": "totally-unknown"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_unknown_id_newest_row",
+      "output_canon": "{\"provider\":\"gemini\",\"aliases\":[\"gemini-3.1-flash-live-preview\",\"gemini-3.1-flash-live\"],\"text_input\":0.75,\"audio_input\":3,\"text_output\":4.5,\"audio_output\":12,\"cached_text_input\":0.075,\"cached_audio_input\":0.3}"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "model": "gpt-realtime-2.1"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_openai_realtime",
+      "output_canon": "{\"provider\":\"openai\",\"aliases\":[\"gpt-realtime-2.1\",\"gpt-realtime-2\"],\"text_input\":4,\"audio_input\":32,\"text_output\":24,\"audio_output\":64,\"cached_text_input\":0.4,\"cached_audio_input\":0.4}"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "model": "gpt-4o-realtime-preview"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_openai_legacy_4o",
+      "output_canon": "{\"provider\":\"openai\",\"aliases\":[\"gpt-4o-realtime-preview\"],\"text_input\":5,\"audio_input\":40,\"text_output\":20,\"audio_output\":80,\"cached_text_input\":2.5,\"cached_audio_input\":2.5}"
+    },
+    {
+      "args": {
+        "provider": "mock",
+        "model": "whatever"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_unknown_provider_is_free",
+      "output_canon": "{\"provider\":\"none\",\"aliases\":[],\"text_input\":0,\"audio_input\":0,\"text_output\":0,\"audio_output\":0,\"cached_text_input\":0,\"cached_audio_input\":0}"
+    },
+    {
+      "args": {
+        "provider": "GEMINI",
+        "model": "gemini-3.1-flash-live"
+      },
+      "fn": "lookup_voice_model_pricing",
+      "project": "",
+      "id": "vp_case_insensitive_provider",
+      "output_canon": "{\"provider\":\"gemini\",\"aliases\":[\"gemini-3.1-flash-live-preview\",\"gemini-3.1-flash-live\"],\"text_input\":0.75,\"audio_input\":3,\"text_output\":4.5,\"audio_output\":12,\"cached_text_input\":0.075,\"cached_audio_input\":0.3}"
+    },
+    {
+      "args": {"model": "gemini-3.5-flash"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_exact_wins_over_prefix",
+      "output_canon": "{\"provider\":\"gemini\",\"display_name\":\"Gemini 3.5 Flash\",\"input\":1.5,\"output\":9,\"cache\":0.15}"
+    },
+    {
+      "args": {"model": "gemini-3.5-flash-lite"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_lite_sibling_not_confused",
+      "output_canon": "{\"provider\":\"gemini\",\"display_name\":\"Gemini 3.5 Flash-Lite\",\"input\":0.3,\"output\":2.5,\"cache\":0.03}"
+    },
+    {
+      "args": {"model": "claude-sonnet-5-20260620"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_dated_suffix_prefix_match",
+      "output_canon": "{\"provider\":\"claude\",\"display_name\":\"Claude Sonnet 5\",\"input\":3,\"output\":15,\"cache\":0.3}"
+    },
+    {
+      "args": {"model": "models/gemini-2.5-pro"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_models_prefix_stripped",
+      "output_canon": "{\"provider\":\"gemini\",\"display_name\":\"Gemini 2.5 Pro\",\"input\":2.5,\"output\":15,\"cache\":0.625}"
+    },
+    {
+      "args": {"model": "no-such-model"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_unknown_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"model": ""},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_blank_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"model": "gpt-5"},
+      "fn": "lookup_model_pricing",
+      "project": "",
+      "id": "mp_openai_alias",
+      "output_canon": "{\"provider\":\"openai\",\"display_name\":\"GPT-5.1\",\"input\":1.25,\"output\":10,\"cache\":0.125}"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "output_tokens": 900,
+        "model": "",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_claude_default",
+      "output_canon": "0.021"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "output_tokens": 900,
+        "model": "",
+        "input_tokens": 2500,
+        "cached_tokens": 1000
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_claude_with_cache",
+      "output_canon": "0.0183"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "output_tokens": 50,
+        "model": "",
+        "input_tokens": 100,
+        "cached_tokens": 5000
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_cached_above_input_is_clamped",
+      "output_canon": "0.00078"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "output_tokens": -10,
+        "model": "",
+        "input_tokens": -10,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_negative_tokens_clamped",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "output_tokens": 900,
+        "model": "",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_gemini_provider_fallback",
+      "output_canon": "0.00395"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "output_tokens": 900,
+        "model": "",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_openai_provider_fallback",
+      "output_canon": "0.012125"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "output_tokens": 900,
+        "model": "gemini-3.5-pro",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_model_pro",
+      "output_canon": "0.01975"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "output_tokens": 900,
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_model_flash_lite",
+      "output_canon": "0.001975"
+    },
+    {
+      "args": {
+        "provider": "claude",
+        "output_tokens": 900,
+        "model": "claude-sonnet-5",
+        "input_tokens": 2500,
+        "cached_tokens": 1200
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_model_cache_rate_used",
+      "output_canon": "0.01776"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "output_tokens": 900,
+        "model": "no-such-model",
+        "input_tokens": 2500,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_unknown_model_falls_back",
+      "output_canon": "0.00395"
+    },
+    {
+      "args": {
+        "provider": "unsupported",
+        "output_tokens": 10,
+        "model": "",
+        "input_tokens": 10,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_unsupported_provider_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "provider": "ollama_local",
+        "output_tokens": 10,
+        "model": "",
+        "input_tokens": 10,
+        "cached_tokens": 0
+      },
+      "fn": "compute_analysis_cost",
+      "project": "",
+      "id": "ac_local_provider_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "input_text_tokens": 5000,
+        "cached_input_audio_tokens": 30000,
+        "output_text_tokens": 200,
+        "provider": "gemini",
+        "output_audio_tokens": 12000,
+        "cached_input_text_tokens": 4000,
+        "thinking_tokens": 150,
+        "model": "gemini-3.1-flash-live",
+        "input_audio_tokens": 40000
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_gemini_3x_all_modalities",
+      "output_canon": "0.185625"
+    },
+    {
+      "args": {
+        "input_text_tokens": 5000,
+        "cached_input_audio_tokens": 0,
+        "output_text_tokens": 0,
+        "provider": "gemini",
+        "output_audio_tokens": 12000,
+        "cached_input_text_tokens": 0,
+        "thinking_tokens": 0,
+        "model": "gemini-3.1-flash-live",
+        "input_audio_tokens": 40000
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_gemini_no_cache",
+      "output_canon": "0.26775"
+    },
+    {
+      "args": {
+        "input_text_tokens": 100,
+        "cached_input_audio_tokens": 9999,
+        "output_text_tokens": 0,
+        "provider": "gemini",
+        "output_audio_tokens": 0,
+        "cached_input_text_tokens": 9999,
+        "thinking_tokens": 0,
+        "model": "gemini-3.1-flash-live",
+        "input_audio_tokens": 100
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_cached_above_input_clamped",
+      "output_canon": "0.000038"
+    },
+    {
+      "args": {
+        "input_text_tokens": 2000,
+        "cached_input_audio_tokens": 0,
+        "output_text_tokens": 100,
+        "provider": "openai",
+        "output_audio_tokens": 8000,
+        "cached_input_text_tokens": 0,
+        "thinking_tokens": 0,
+        "model": "gpt-realtime-2.1",
+        "input_audio_tokens": 30000
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_openai_realtime",
+      "output_canon": "1.4824"
+    },
+    {
+      "args": {
+        "input_text_tokens": 5000,
+        "cached_input_audio_tokens": 0,
+        "output_text_tokens": 0,
+        "provider": "mock",
+        "output_audio_tokens": 12000,
+        "cached_input_text_tokens": 0,
+        "thinking_tokens": 0,
+        "model": "",
+        "input_audio_tokens": 40000
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_mock_backend_is_free",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "input_text_tokens": 0,
+        "cached_input_audio_tokens": 0,
+        "output_text_tokens": 0,
+        "provider": "gemini",
+        "output_audio_tokens": 0,
+        "cached_input_text_tokens": 0,
+        "thinking_tokens": 10000,
+        "model": "gemini-3.1-flash-live",
+        "input_audio_tokens": 0
+      },
+      "fn": "compute_voice_cost",
+      "project": "",
+      "id": "vc_thinking_bills_as_text_output",
+      "output_canon": "0.045"
+    },
+    {
+      "args": {"case_json": null},
+      "fn": "system_prompt_chars_for",
+      "project": "",
+      "id": "spc_null_is_default",
+      "output_canon": "6000"
+    },
+    {
+      "args": {"case_json": "{}"},
+      "fn": "system_prompt_chars_for",
+      "project": "",
+      "id": "spc_empty_object_is_default",
+      "output_canon": "6000"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"cardio_001\",\"chief_complaint\":\"Chest pain\"}"},
+      "fn": "system_prompt_chars_for",
+      "project": "",
+      "id": "spc_real_case_measured",
+      "output_canon": "1450"
+    },
+    {
+      "args": {
+        "duration_seconds": 180,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_short_chat",
+      "output_canon": "{\"cost_usd\":0.032265,\"input_tokens\":11785,\"output_tokens\":305}"
+    },
+    {
+      "args": {
+        "duration_seconds": 180,
+        "system_prompt_chars": 6000,
+        "model": "gemini-2.5-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_2x_model_cheaper_rate",
+      "output_canon": "{\"cost_usd\":0.024945,\"input_tokens\":9863,\"output_tokens\":238}"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": []
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_no_ai_turns_assumes_exchanges",
+      "output_canon": "{\"cost_usd\":0.405675,\"input_tokens\":132900,\"output_tokens\":4800}"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [{
+          "role": "doctor",
+          "text": "Hello there"
+        }]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_only_learner_turns",
+      "output_canon": "{\"cost_usd\":0.405675,\"input_tokens\":132900,\"output_tokens\":4800}"
+    },
+    {
+      "args": {
+        "duration_seconds": 0,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_zero_duration",
+      "output_canon": "{\"cost_usd\":0,\"input_tokens\":0,\"output_tokens\":0}"
+    },
+    {
+      "args": {
+        "duration_seconds": -5,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_negative_duration",
+      "output_canon": "{\"cost_usd\":0,\"input_tokens\":0,\"output_tokens\":0}"
+    },
+    {
+      "args": {
+        "duration_seconds": 3600,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_long_session_hits_window_cap",
+      "output_canon": "{\"cost_usd\":0.19791,\"input_tokens\":67000,\"output_tokens\":305}"
+    },
+    {
+      "args": {
+        "duration_seconds": 180,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [
+          {
+            "role": "doctor",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "patient",
+            "text": "I have had chest pain since yesterday morning and it comes and goes."
+          },
+          {
+            "role": "doctor",
+            "text": "Can you describe the pain?"
+          },
+          {
+            "role": "patient",
+            "text": "It feels tight, like a band across my chest, and it spreads to my left arm."
+          }
+        ]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_real_case_prompt_chars",
+      "output_canon": "{\"cost_usd\":0.032265,\"input_tokens\":11785,\"output_tokens\":305}"
+    },
+    {
+      "args": {
+        "duration_seconds": 120,
+        "system_prompt_chars": 6000,
+        "model": "gemini-3.1-flash-live",
+        "turns": [{
+          "role": "interviewer",
+          "text": "Tell me about a time you failed."
+        }]
+      },
+      "fn": "estimate_gemini_live_cost",
+      "project": "",
+      "id": "live_interviewer_counts_as_ai",
+      "output_canon": "{\"cost_usd\":0.013461,\"input_tokens\":5340,\"output_tokens\":68}"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "model": "",
+        "output_chars": 900
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_typical_five_minutes",
+      "output_canon": "0.310635"
+    },
+    {
+      "args": {
+        "duration_seconds": 1800,
+        "model": "",
+        "output_chars": 6000
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_long_session",
+      "output_canon": "6.95397"
+    },
+    {
+      "args": {
+        "duration_seconds": 0,
+        "model": "",
+        "output_chars": 900
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_zero_duration",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "model": "",
+        "output_chars": 0
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_no_output_chars",
+      "output_canon": "0.247275"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "model": "gemini-2.5-flash-live",
+        "output_chars": 900
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_2x_model",
+      "output_canon": "0.24075"
+    },
+    {
+      "args": {
+        "duration_seconds": 300,
+        "model": "",
+        "output_chars": -1
+      },
+      "fn": "compute_gemini_voice_cost_v2",
+      "project": "",
+      "id": "proj_negative_chars_raises",
+      "output_canon": "{\"__raises__\":true}"
+    }
+  ],
+  "case_count": 58,
+  "module": "cost_pricing"
+}

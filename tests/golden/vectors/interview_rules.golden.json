@@ -1,0 +1,276 @@
+{
+  "module": "interview_rules",
+  "python_source": "app/analysis/interview_rules.py",
+  "generated_by": "tools/golden/cases/interview_rules.py",
+  "case_count": 30,
+  "cases": [
+    {
+      "id": "normalize_curly_apostrophe_and_case",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": "I don’t Smoke"
+      },
+      "output_canon": "\"i don't smoke\""
+    },
+    {
+      "id": "normalize_dashes_and_punct",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": "Chest pain — sharp, stabbing; (worse on breathing)"
+      },
+      "output_canon": "\"chest pain - sharp stabbing worse on breathing\""
+    },
+    {
+      "id": "normalize_asr_repair_meditations",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": "Are you taking any meditations regularly?"
+      },
+      "output_canon": "\"are you taking any medication regularly?\""
+    },
+    {
+      "id": "normalize_asr_repair_energies",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": "Any drug energies?"
+      },
+      "output_canon": "\"any drug allergies?\""
+    },
+    {
+      "id": "normalize_collapses_whitespace",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": "  what   brings   you    in  today  "
+      },
+      "output_canon": "\"what brings you in today\""
+    },
+    {
+      "id": "normalize_empty",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": ""
+      },
+      "output_canon": "\"\""
+    },
+    {
+      "id": "normalize_none",
+      "fn": "normalize_transcript",
+      "args": {
+        "text": null
+      },
+      "output_canon": "\"\""
+    },
+    {
+      "id": "kwhit_plain_match",
+      "fn": "kw_hit",
+      "args": {
+        "text": "i have chest pain here",
+        "keyword": "pain"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "kwhit_negated_is_false",
+      "fn": "kw_hit",
+      "args": {
+        "text": "i have no chest pain",
+        "keyword": "pain"
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "kwhit_negated_but_ignore_negation",
+      "fn": "kw_hit",
+      "args": {
+        "text": "i have no chest pain",
+        "keyword": "pain",
+        "respect_negation": false
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "kwhit_stem_match",
+      "fn": "kw_hit",
+      "args": {
+        "text": "do you have any allergies",
+        "keyword": "allerg"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "kwhit_empty_keyword",
+      "fn": "kw_hit",
+      "args": {
+        "text": "anything",
+        "keyword": ""
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "student_kw_question_bypasses_negation",
+      "fn": "student_keyword_hit",
+      "args": {
+        "text": "you don't smoke?",
+        "keyword": "smoke"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "student_kw_statement_respects_negation",
+      "fn": "student_keyword_hit",
+      "args": {
+        "text": "the patient does not have pain",
+        "keyword": "pain"
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "domain_opening",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "opening",
+        "text": "Hi, what brings you in today?"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_smoking",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "smoking",
+        "text": "Do you smoke at all?"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_alcohol_true",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "alcohol",
+        "text": "How much alcohol do you drink each week?"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_alcohol_collision_guard_coffee",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "alcohol",
+        "text": "Do you drink coffee in the morning?"
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "domain_severity_scale",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "severity",
+        "text": "On a scale of 1 to 10 how bad is the pain?"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_medications_true",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "medications",
+        "text": "Are you taking any regular medication?"
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_medications_collision_guard_reactions",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "medications",
+        "text": "Any reactions to medicines?"
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "domain_negated_statement_not_a_question_is_false",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "smoking",
+        "text": "the patient reports no smoking"
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "domain_keyword_fallback",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "concerns",
+        "text": "tell me your biggest fear",
+        "keywords": [
+          "fear",
+          "afraid"
+        ]
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "domain_empty_text",
+      "fn": "student_domain_hit",
+      "args": {
+        "key": "opening",
+        "text": ""
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "patient_onset",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "onset_duration",
+        "text": "It started about two days ago."
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "patient_severity",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "severity",
+        "text": "It's about 8 out of 10."
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "patient_character",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "character",
+        "text": "It's a sharp, stabbing pain."
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "patient_smoking",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "smoking",
+        "text": "I smoke 10 cigarettes a day."
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "patient_location",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "location",
+        "text": "The pain is in my chest, right here."
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "patient_no_evidence",
+      "fn": "patient_domain_evidence",
+      "args": {
+        "key": "severity",
+        "text": "It hurts quite a lot."
+      },
+      "output_canon": "false"
+    }
+  ]
+}

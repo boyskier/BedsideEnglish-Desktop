@@ -131,7 +131,7 @@ class TestMockAnalysisResult(unittest.TestCase):
         for k, v in MOCK_ANALYSIS_RESULT["overall_scores"].items():
             self.assertIsInstance(v, float, f"{k} is not float")
             self.assertGreater(v, 0)
-            self.assertLessEqual(v, 10)
+            self.assertLessEqual(v, 100)
 
     def test_checklist_results_structure(self):
         from app.voice.mock_client import MOCK_ANALYSIS_RESULT
@@ -441,15 +441,24 @@ class TestVoiceClientEdgeCases(unittest.TestCase):
             with patch.dict("os.environ", {"OPENAI_API_KEY": "dummy"}):
                 with patch("websockets.connect", new=mock_connect):
                     await client.connect("prompt", {})
-                    
-        asyncio.run(run())
-        
+
+        async def mock_sleep(_seconds):
+            pass
+
+        # Without this the exponential schedule really waits 31 seconds.
+        with patch("asyncio.sleep", mock_sleep):
+            asyncio.run(run())
+
         events = []
         while not q.empty():
             events.append(q.get_nowait())
         error_events = [e for e in events if e["type"] == "error"]
         self.assertGreaterEqual(len(error_events), 1)
-        self.assertIn("timeout", error_events[0]["message"].lower())
+        # Ledger LOG-29g: the learner-facing line says what survived; the
+        # exception name moved to the diagnostic channel.
+        self.assertIn("transcript is saved", error_events[0]["message"])
+        diags = [e for e in events if e.get("type") == "voice_diag"]
+        self.assertTrue(any(d.get("error_type") == "TimeoutError" for d in diags))
 
     def test_openai_connection_dropped_mid_session(self):
         from app.voice.openai_client import OpenAIRealtimeClient
@@ -471,20 +480,31 @@ class TestVoiceClientEdgeCases(unittest.TestCase):
         async def mock_connect(*args, **kwargs):
             yield MockWS()
 
+        real_sleep = asyncio.sleep
+
         async def run():
             with patch.dict("os.environ", {"OPENAI_API_KEY": "dummy"}):
                 with patch("websockets.connect", new=mock_connect):
                     await client.connect("prompt", {})
-                    await asyncio.sleep(0.1)
-                    
-        asyncio.run(run())
-        
+                    await real_sleep(0.1)
+
+        async def mock_sleep(_seconds):
+            pass
+
+        # A socket that fails on every send now exhausts the exponential
+        # schedule, which really waits 31 seconds (ledger LOG-29g).
+        with patch("asyncio.sleep", mock_sleep):
+            asyncio.run(run())
+
         events = []
         while not q.empty():
             events.append(q.get_nowait())
-            
+
         error_events = [e for e in events if e["type"] == "error"]
         self.assertGreaterEqual(len(error_events), 1)
+        # A drop the learner did not ask for is retried before it is given up on.
+        status_texts = [e.get("text", "") for e in events if e.get("type") == "status"]
+        self.assertTrue(any("Retrying" in t for t in status_texts))
 
 
 class TestGeminiClientCandidateModels(unittest.TestCase):
@@ -616,14 +636,23 @@ class TestGeminiClientConnectionFallbacks(unittest.TestCase):
         with patch("asyncio.sleep", mock_sleep):
             asyncio.run(run())
 
-        self.assertEqual(len(connect_calls), 2)
+        # One first try plus RECONNECT_MAX_ATTEMPTS retries (ledger LOG-29g:
+        # was a single 1.5s retry, now the shared exponential schedule).
+        from app.voice.session_safety import RECONNECT_MAX_ATTEMPTS
+
+        self.assertEqual(len(connect_calls), RECONNECT_MAX_ATTEMPTS + 1)
 
         events = []
         while not self.q.empty():
             events.append(self.q.get_nowait())
 
         error_events = [e for e in events if e.get("type") == "error"]
-        self.assertTrue(any("connection failed" in e.get("message", "").lower() for e in error_events))
+        # The learner is told their transcript survived, not which exception fired.
+        self.assertTrue(any("transcript is saved" in e.get("message", "")
+                            for e in error_events))
+        status_texts = [e.get("text", "") for e in events if e.get("type") == "status"]
+        self.assertTrue(any("attempt 1 of" in t for t in status_texts))
+        self.assertTrue(any(f"attempt {RECONNECT_MAX_ATTEMPTS} of" in t for t in status_texts))
 
     def test_receive_loop_normal_flow(self):
         from app.voice.gemini_client import GeminiLiveClient
@@ -756,6 +785,155 @@ class TestGeminiClientConnectionFallbacks(unittest.TestCase):
 
         status_events = [e for e in events if e.get("type") == "status"]
         self.assertTrue(any("closed" in e.get("text", "").lower() for e in status_events))
+
+
+
+# ── LOG-29f ──────────────────────────────────────────────────────────────────
+# What the golden vectors cannot reach: the shape of the contract itself, and
+# the instance-state bug the pure `pick_script` refactor removed.
+
+class TestVoiceClientContract(unittest.TestCase):
+    """Android declares optional capability as interface defaults; the desktop
+    had it as `hasattr()` probes at the call site. A probe that goes stale fails
+    silently — the guard is false, the branch is skipped, nothing is logged."""
+
+    #: Backends that still owe `send_text`, and the ledger item that owes it.
+    #: This list was the obligation and it shrank to nothing: LOG-29d removed
+    #: GeminiLiveClient, LOG-29e removed OpenAIRealtimeClient. Empty, this test
+    #: asserts that every backend answers the contract — which is the point.
+    SEND_TEXT_PENDING: dict = {}
+
+    def test_send_text_refuses_loudly_rather_than_swallowing_a_turn(self):
+        """A backend with no typed path must not quietly discard the sentence.
+
+        Silence here means the learner types, presses enter, and watches nothing
+        happen with no explanation anywhere.
+        """
+        from app.voice.gemini_client import GeminiLiveClient
+        from app.voice.openai_client import OpenAIRealtimeClient
+
+        for client_cls in (GeminiLiveClient, OpenAIRealtimeClient):
+            with self.subTest(client=client_cls.__name__):
+                client = client_cls(queue.Queue())
+                pending = self.SEND_TEXT_PENDING.get(client_cls.__name__)
+                if pending is None:
+                    # Implemented: with no live session it is a no-op, not a raise.
+                    self.assertIsNone(asyncio.run(client.send_text("hello")))
+                    continue
+                with self.assertRaises(NotImplementedError) as caught:
+                    asyncio.run(client.send_text("hello"))
+                message = str(caught.exception)
+                self.assertIn(client_cls.__name__, message)
+                self.assertIn("LOG-29", message)
+
+    def test_mock_answers_send_text(self):
+        from app.voice.mock_client import MockVoiceClient
+
+        ui_queue = queue.Queue()
+        client = MockVoiceClient(ui_queue, interactive=True)
+        client._running = True
+        asyncio.run(client.send_text("When did the pain start?"))
+
+        events = []
+        while not ui_queue.empty():
+            events.append(ui_queue.get_nowait())
+        user_turns = [e for e in events
+                      if e.get("type") == "transcript" and e.get("role") == "user"]
+        self.assertEqual([t["text"] for t in user_turns], ["When did the pain start?"])
+
+    def test_request_output_speed_is_a_no_op_where_unsupported(self):
+        """Default no-op, exactly as in Kotlin — not an error, not a hasattr probe."""
+        from app.voice.gemini_client import GeminiLiveClient
+        from app.voice.mock_client import MockVoiceClient
+
+        for client in (GeminiLiveClient(queue.Queue()), MockVoiceClient(queue.Queue())):
+            with self.subTest(client=type(client).__name__):
+                self.assertIsNone(asyncio.run(client.request_output_speed(1.25)))
+
+    def test_no_client_emits_an_event_no_consumer_knows(self):
+        """VOICE_EVENTS is the desktop's mirror of Kotlin's VoiceClientListener.
+
+        A client that invents a private event name is not an error at runtime —
+        the UI's dispatch simply falls through and the event is dropped in
+        silence. This catches that at the source.
+        """
+        import ast
+        import os
+
+        from app.voice.base_client import VOICE_EVENTS
+
+        voice_dir = os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "app", "voice")
+        emitted = set()
+        for name in ("gemini_client.py", "openai_client.py", "mock_client.py"):
+            path = os.path.join(voice_dir, name)
+            with open(path, encoding="utf-8") as handle:
+                tree = ast.parse(handle.read(), filename=path)
+            for node in ast.walk(tree):
+                # Only `…emit({...})` — a `{"type": "server_vad"}` in this file is
+                # an OpenAI wire-protocol value being sent *to* the provider, not
+                # an event being handed to the UI.
+                if not (isinstance(node, ast.Call)
+                        and isinstance(node.func, ast.Attribute)
+                        and node.func.attr == "emit"
+                        and node.args
+                        and isinstance(node.args[0], ast.Dict)):
+                    continue
+                payload = node.args[0]
+                for key, value in zip(payload.keys, payload.values):
+                    if (isinstance(key, ast.Constant) and key.value == "type"
+                            and isinstance(value, ast.Constant)):
+                        emitted.add(value.value)
+
+        self.assertTrue(emitted, "found no emit() calls to check")
+        unknown = sorted(emitted - set(VOICE_EVENTS))
+        self.assertEqual(unknown, [], f"events not declared in VOICE_EVENTS: {unknown}")
+
+
+class TestMockScriptSelection(unittest.TestCase):
+
+    def test_second_connect_does_not_inherit_the_previous_script(self):
+        """The bug the pure `pick_script` removed.
+
+        The old code patched `self._lines` inside an if/elif chain, so an
+        ordinary encounter that followed a warm-up on the same object kept
+        talking as the warm-up peer — no branch reassigned the lines.
+        """
+        from app.voice.mock_client import MOCK_WARMUP_PARTNER_LINES, MockVoiceClient
+
+        client = MockVoiceClient(queue.Queue(), mode="encounter", interactive=True)
+        asyncio.run(client.connect("You are Alex, a warm-up partner.", {}))
+        self.assertEqual(client._lines, MOCK_WARMUP_PARTNER_LINES)
+
+        asyncio.run(client.connect("You are Mr. Johnson with chest pain.", {}))
+        self.assertNotEqual(client._lines, MOCK_WARMUP_PARTNER_LINES)
+        self.assertFalse(client._warmup_mode)
+
+    def test_scripts_are_copies_not_aliases_of_the_module_constants(self):
+        from app.voice import mock_client as mc
+
+        lines = mc.pick_script("interview", "cardio_001", {})
+        lines.append("mutated")
+        self.assertNotIn("mutated", mc.MOCK_INTERVIEW_LINES)
+
+    def test_case_id_comes_from_the_session_case_then_the_demo_table(self):
+        """Kotlin's mock is handed the real case id; the desktop recovers it."""
+        from app.voice.mock_client import MockVoiceClient
+
+        live = MockVoiceClient(queue.Queue(), session_case={"id": "pulm_demo_chen"})
+        self.assertEqual(live._case_id, "pulm_demo_chen")
+
+        from_setting = MockVoiceClient(queue.Queue(), demo_case="abdominal_pain")
+        self.assertEqual(from_setting._case_id, "gi_demo_patel")
+
+    def test_demo_case_ids_and_real_case_ids_are_different_key_spaces(self):
+        """Passing one where the other belongs must not silently half-work."""
+        from app.analysis.demo_tour import demo_case_id_for_real_case_id
+
+        self.assertEqual(demo_case_id_for_real_case_id("pulm_demo_chen"), "dyspnea")
+        self.assertIsNone(demo_case_id_for_real_case_id("dyspnea"))
+        self.assertIsNone(demo_case_id_for_real_case_id(""))
+
 
 
 if __name__ == "__main__":

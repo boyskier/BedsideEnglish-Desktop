@@ -1,0 +1,573 @@
+{
+  "python_source": "app/api/errors.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "status_code": 401,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_401",
+      "output_canon": "\"AUTHENTICATION\""
+    },
+    {
+      "args": {
+        "status_code": 403,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_403",
+      "output_canon": "\"AUTHENTICATION\""
+    },
+    {
+      "args": {
+        "status_code": 429,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_429",
+      "output_canon": "\"QUOTA\""
+    },
+    {
+      "args": {
+        "status_code": 404,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_404",
+      "output_canon": "\"MODEL_UNAVAILABLE\""
+    },
+    {
+      "args": {
+        "status_code": 400,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_400",
+      "output_canon": "\"INVALID_REQUEST\""
+    },
+    {
+      "args": {
+        "status_code": 500,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_500",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": 503,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_503",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": 200,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_200_empty_body",
+      "output_canon": "\"UNKNOWN\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "unauthorized: quota exceeded"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_auth_beats_quota",
+      "output_canon": "\"AUTHENTICATION\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "RESOURCE_EXHAUSTED: model not found"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_quota_beats_model",
+      "output_canon": "\"QUOTA\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "model_not_found: invalid_request"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_model_beats_invalid",
+      "output_canon": "\"MODEL_UNAVAILABLE\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "invalid argument, service unavailable"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_invalid_beats_temporary",
+      "output_canon": "\"INVALID_REQUEST\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "overloaded, connection reset"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_temporary_beats_network",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": 200,
+        "raw": "The model is overloaded"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_200_overloaded_body",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "The model is Overloaded"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_null_overloaded_body",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "UNAUTHENTICATED"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_body_markers_are_lowercased",
+      "output_canon": "\"AUTHENTICATION\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "insufficient_quota"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_insufficient_quota",
+      "output_canon": "\"QUOTA\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "ResourceExhausted"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_resourceexhausted_nounderscore",
+      "output_canon": "\"QUOTA\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "Too Many Requests"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_too_many_requests",
+      "output_canon": "\"QUOTA\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "This model is no longer available"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_no_longer_available",
+      "output_canon": "\"MODEL_UNAVAILABLE\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "Bad Request"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_bad_request",
+      "output_canon": "\"INVALID_REQUEST\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "internal error"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_internal_error",
+      "output_canon": "\"TEMPORARY_SERVICE\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "the request timed out"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_timed_out",
+      "output_canon": "\"NETWORK\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "connection refused"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_connection_refused",
+      "output_canon": "\"NETWORK\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "UnknownHostException"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_unknownhost",
+      "output_canon": "\"NETWORK\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": "something else entirely"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_unknown",
+      "output_canon": "\"UNKNOWN\""
+    },
+    {
+      "args": {
+        "status_code": null,
+        "raw": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "classify_empty",
+      "output_canon": "\"UNKNOWN\""
+    },
+    {
+      "args": {
+        "provider": "Gemini",
+        "kind": "AUTHENTICATION"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_auth",
+      "output_canon": "\"Gemini could not verify the API key. Check it in Preferences.\""
+    },
+    {
+      "args": {
+        "provider": "Gemini",
+        "kind": "QUOTA"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_quota",
+      "output_canon": "\"Gemini API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {
+        "provider": "OpenAI",
+        "kind": "MODEL_UNAVAILABLE"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_model",
+      "output_canon": "\"OpenAI model is unavailable. Choose another model in Preferences and try again.\""
+    },
+    {
+      "args": {
+        "provider": "OpenAI",
+        "kind": "INVALID_REQUEST"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_invalid",
+      "output_canon": "\"OpenAI rejected this request. Check the selected model and try again.\""
+    },
+    {
+      "args": {
+        "provider": "Claude",
+        "kind": "TEMPORARY_SERVICE"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_temporary",
+      "output_canon": "\"Claude is temporarily unavailable. Please try again shortly.\""
+    },
+    {
+      "args": {
+        "provider": "Claude",
+        "kind": "NETWORK"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_network",
+      "output_canon": "\"Couldn't reach Claude. Check your internet connection and try again.\""
+    },
+    {
+      "args": {
+        "provider": "Azure Speech",
+        "kind": "UNKNOWN"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_unknown",
+      "output_canon": "\"Azure Speech returned an unexpected error. Please try again.\""
+    },
+    {
+      "args": {
+        "provider": "",
+        "kind": "QUOTA"
+      },
+      "fn": "message_for",
+      "project": "",
+      "id": "message_empty_provider",
+      "output_canon": "\" API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {
+        "status_code": 401,
+        "provider": "Gemini",
+        "raw": "{\"error\":{\"message\":\"API key not valid\"}}"
+      },
+      "fn": "user_message_http",
+      "project": "",
+      "id": "um_http_401",
+      "output_canon": "\"Gemini could not verify the API key. Check it in Preferences.\""
+    },
+    {
+      "args": {
+        "status_code": 429,
+        "provider": "Gemini",
+        "raw": "{\"error\":{\"message\":\"quota exceeded for project 12345\"}}"
+      },
+      "fn": "user_message_http",
+      "project": "",
+      "id": "um_http_429",
+      "output_canon": "\"Gemini API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {
+        "status_code": 500,
+        "provider": "OpenAI",
+        "raw": "internal error, request id req_abc"
+      },
+      "fn": "user_message_http",
+      "project": "",
+      "id": "um_http_500",
+      "output_canon": "\"OpenAI is temporarily unavailable. Please try again shortly.\""
+    },
+    {
+      "args": {"message": "something went wrong"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_plain_text",
+      "output_canon": "\"The AI request couldn't be completed. Please try again.\""
+    },
+    {
+      "args": {"message": "{\"error\": \"unauthenticated\"}"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_json_body",
+      "output_canon": "\"The AI service could not verify the API key. Check it in Preferences.\""
+    },
+    {
+      "args": {"message": "HTTP 429 from server"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_http_4_marker",
+      "output_canon": "\"The AI service returned an unexpected error. Please try again.\""
+    },
+    {
+      "args": {"message": "HTTP 503 from server"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_http_5_marker",
+      "output_canon": "\"The AI service returned an unexpected error. Please try again.\""
+    },
+    {
+      "args": {"message": "openai returned resource_exhausted"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_openai_named",
+      "output_canon": "\"OpenAI API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {"message": "claude quota exceeded"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_claude_named",
+      "output_canon": "\"Claude API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {"message": "anthropic rate limit"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_anthropic_named",
+      "output_canon": "\"Claude API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\""
+    },
+    {
+      "args": {"message": "azure invalid_api_key"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_azure_named",
+      "output_canon": "\"Azure Speech could not verify the API key. Check it in Preferences.\""
+    },
+    {
+      "args": {"message": "overloaded"},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_unnamed_provider",
+      "output_canon": "\"The AI service is temporarily unavailable. Please try again shortly.\""
+    },
+    {
+      "args": {"message": ""},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_empty",
+      "output_canon": "\"The AI request couldn't be completed. Please try again.\""
+    },
+    {
+      "args": {"message": null},
+      "fn": "user_message",
+      "project": "",
+      "id": "um_null",
+      "output_canon": "\"The AI request couldn't be completed. Please try again.\""
+    },
+    {
+      "args": {
+        "status_code": 429,
+        "raw": ""
+      },
+      "fn": "is_quota_http",
+      "project": "",
+      "id": "quota_429",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "status_code": 401,
+        "raw": ""
+      },
+      "fn": "is_quota_http",
+      "project": "",
+      "id": "quota_401",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "status_code": 200,
+        "raw": "rate limit reached"
+      },
+      "fn": "is_quota_http",
+      "project": "",
+      "id": "quota_body_marker",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "status_code": 429,
+        "raw": ""
+      },
+      "fn": "is_temporary_http",
+      "project": "",
+      "id": "temp_429",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "status_code": 503,
+        "raw": ""
+      },
+      "fn": "is_temporary_http",
+      "project": "",
+      "id": "temp_503",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "status_code": 401,
+        "raw": ""
+      },
+      "fn": "is_temporary_http",
+      "project": "",
+      "id": "temp_401",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "status_code": 404,
+        "raw": ""
+      },
+      "fn": "is_temporary_http",
+      "project": "",
+      "id": "temp_404",
+      "output_canon": "false"
+    },
+    {
+      "args": {"message": "overloaded"},
+      "fn": "is_temporary",
+      "project": "",
+      "id": "temp_msg_overloaded",
+      "output_canon": "true"
+    },
+    {
+      "args": {"message": "nothing to see"},
+      "fn": "is_temporary",
+      "project": "",
+      "id": "temp_msg_plain",
+      "output_canon": "false"
+    },
+    {
+      "args": {"message": "quota exceeded"},
+      "fn": "is_temporary",
+      "project": "",
+      "id": "temp_msg_quota",
+      "output_canon": "true"
+    },
+    {
+      "args": {"message": null},
+      "fn": "is_temporary",
+      "project": "",
+      "id": "temp_msg_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {},
+      "fn": "all_models_unavailable",
+      "project": "",
+      "id": "exhausted_chain",
+      "output_canon": "{\"kind\":\"QUOTA\",\"status_code\":429,\"exhausted\":true,\"message\":\"Gemini API usage limit has been reached. Try again later, use another model/provider, or check your API plan.\"}"
+    }
+  ],
+  "case_count": 61,
+  "module": "api_error"
+}

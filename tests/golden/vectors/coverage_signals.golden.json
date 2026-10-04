@@ -1,0 +1,514 @@
+{
+  "python_source": "app/analysis/coverage_signals.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "text": "It started about three days ago.",
+        "key": "onset_duration"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_ported_onset",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I'm here because my chest hurts.",
+        "key": "opening"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_opening_here_because",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I came in to see you about my knee.",
+        "key": "opening"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_opening_came_in",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "My shoulder hurts so much.",
+        "key": "opening"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_opening_my_x_hurts",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "Thanks for seeing me, doctor.",
+        "key": "opening"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_opening_thanks_for_seeing",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "The weather has been lovely.",
+        "key": "opening"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_opening_unrelated",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "text": "It came on this morning.",
+        "key": "onset_duration"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_onset_this_morning",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "Ever since the wedding.",
+        "key": "onset_duration"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_onset_ever_since",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "It's on the left side of my chest.",
+        "key": "location"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_location_left_side",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "It feels like a heavy weight.",
+        "key": "character"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_character_feels_like",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "It hurts quite a lot really.",
+        "key": "severity"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_severity_has_no_extra_rule",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "text": "It's worse when I'm walking.",
+        "key": "aggravating"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_aggravating_worse_when",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "Nothing really helps.",
+        "key": "relieving"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_relieving_nothing_helps",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "It comes and goes.",
+        "key": "progression"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_progression_comes_and_goes",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I've also been feeling sick and dizzy.",
+        "key": "associated_symptoms"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_associated_also_nausea",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I'm otherwise healthy.",
+        "key": "pmh"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_pmh_otherwise_healthy",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I take lisinopril every morning.",
+        "key": "medications"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_meds_named_drug",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I don't take any medication at all.",
+        "key": "medications"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_meds_negated_still_counts",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "No allergies that I know of.",
+        "key": "allergies"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_allergies_none",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I gave up smoking years ago.",
+        "key": "smoking"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_smoking_quit",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I'm teetotal.",
+        "key": "alcohol"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_alcohol_teetotal",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I've never used drugs.",
+        "key": "substances"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_substances_never",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I'm retired now.",
+        "key": "living_work"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_living_work_retired",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "It runs in the family.",
+        "key": "family_hx"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_family_runs_in_family",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I googled it and got worried.",
+        "key": "ideas"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_ideas_googled",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "Is it serious, doctor?",
+        "key": "concerns"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_concerns_is_it_serious",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "Can you check my blood pressure?",
+        "key": "expectations"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_extra_expectations_can_you_check",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "text": "I take lisinopril every morning.",
+        "key": "not_a_domain"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_unknown_key",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "text": "   ",
+        "key": "medications"
+      },
+      "fn": "patient_evidence",
+      "project": "",
+      "id": "patient_blank",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "keywords": [],
+        "text": "When did the pain start?",
+        "key": "onset_duration"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_strong_question",
+      "output_canon": "\"LEARNER_STRONG\""
+    },
+    {
+      "args": {
+        "keywords": [],
+        "text": "You don't smoke, do you?",
+        "key": "smoking"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_strong_negative_confirmation",
+      "output_canon": "\"LEARNER_STRONG\""
+    },
+    {
+      "args": {
+        "keywords": ["medication"],
+        "text": "medication",
+        "key": "medications"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_weak_keyword_only",
+      "output_canon": "\"LEARNER_WEAK\""
+    },
+    {
+      "args": {
+        "keywords": [],
+        "text": "Let me examine your chest.",
+        "key": "allergies"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_none",
+      "output_canon": "\"NONE\""
+    },
+    {
+      "args": {
+        "keywords": [],
+        "text": "",
+        "key": "allergies"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_blank",
+      "output_canon": "\"NONE\""
+    },
+    {
+      "args": {
+        "keywords": [],
+        "text": "Do you drink much coffee?",
+        "key": "alcohol"
+      },
+      "fn": "learner_source",
+      "project": "",
+      "id": "learner_alcohol_coffee_guard",
+      "output_canon": "\"NONE\""
+    },
+    {
+      "args": {
+        "limit": 90,
+        "text": "When did the pain start?"
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_short_unchanged",
+      "output_canon": "\"When did the pain start?\""
+    },
+    {
+      "args": {
+        "limit": 90,
+        "text": "  When   did\n\nthe pain   start? "
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_whitespace_collapsed",
+      "output_canon": "\"When did the pain start?\""
+    },
+    {
+      "args": {
+        "limit": 90,
+        "text": "I would like to ask you a series of questions about your past medical history and any operations you may have had over the years."
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_cut_at_word_boundary",
+      "output_canon": "\"I would like to ask you a series of questions about your past medical history and any\u2026\""
+    },
+    {
+      "args": {
+        "limit": 20,
+        "text": "Supercalifragilisticexpialidociousandthensome extra"
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_no_late_space",
+      "output_canon": "\"Supercalifragilistic\u2026\""
+    },
+    {
+      "args": {
+        "limit": 10,
+        "text": "abcdefghij"
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_exactly_at_limit",
+      "output_canon": "\"abcdefghij\""
+    },
+    {
+      "args": {
+        "limit": 90,
+        "text": ""
+      },
+      "fn": "short_quote",
+      "project": "",
+      "id": "quote_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "other": [
+          "LEARNER_STRONG",
+          2,
+          "strong line"
+        ],
+        "evidence": [
+          "LEARNER_WEAK",
+          1,
+          "weak line"
+        ]
+      },
+      "fn": "merged_with",
+      "project": "",
+      "id": "merge_stronger_wins",
+      "output_canon": "{\"source\":\"LEARNER_STRONG\",\"turn_index\":2,\"quote\":\"strong line\",\"is_met\":true,\"is_confident\":true}"
+    },
+    {
+      "args": {
+        "other": [
+          "LEARNER_WEAK",
+          1,
+          "weak line"
+        ],
+        "evidence": [
+          "LEARNER_STRONG",
+          2,
+          "strong line"
+        ]
+      },
+      "fn": "merged_with",
+      "project": "",
+      "id": "merge_weaker_ignored",
+      "output_canon": "{\"source\":\"LEARNER_STRONG\",\"turn_index\":2,\"quote\":\"strong line\",\"is_met\":true,\"is_confident\":true}"
+    },
+    {
+      "args": {
+        "other": [
+          "PATIENT_VOLUNTEERED",
+          5,
+          "second"
+        ],
+        "evidence": [
+          "PATIENT_VOLUNTEERED",
+          1,
+          "first"
+        ]
+      },
+      "fn": "merged_with",
+      "project": "",
+      "id": "merge_tie_keeps_first",
+      "output_canon": "{\"source\":\"PATIENT_VOLUNTEERED\",\"turn_index\":1,\"quote\":\"first\",\"is_met\":true,\"is_confident\":false}"
+    },
+    {
+      "args": {
+        "other": [
+          "MANUAL",
+          -1,
+          ""
+        ],
+        "evidence": [
+          "LEARNER_STRONG",
+          2,
+          "asked"
+        ]
+      },
+      "fn": "merged_with",
+      "project": "",
+      "id": "merge_manual_beats_everything",
+      "output_canon": "{\"source\":\"MANUAL\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":true,\"is_confident\":true}"
+    },
+    {
+      "args": {
+        "other": [
+          "LEARNER_WEAK",
+          0,
+          "maybe"
+        ],
+        "evidence": [
+          "NONE",
+          -1,
+          ""
+        ]
+      },
+      "fn": "merged_with",
+      "project": "",
+      "id": "merge_none_loses",
+      "output_canon": "{\"source\":\"LEARNER_WEAK\",\"turn_index\":0,\"quote\":\"maybe\",\"is_met\":true,\"is_confident\":false}"
+    }
+  ],
+  "case_count": 46,
+  "module": "coverage_signals"
+}

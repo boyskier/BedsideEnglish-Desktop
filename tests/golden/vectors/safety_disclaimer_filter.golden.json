@@ -1,0 +1,113 @@
+{
+  "python_source": "app/analysis/safety_disclaimer_filter.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"text": "It started about three days ago."},
+      "fn": "strip",
+      "project": "",
+      "id": "plain_patient_line_untouched",
+      "output_canon": "\"It started about three days ago.\""
+    },
+    {
+      "args": {"text": "I felt a bit dizzy after lunch."},
+      "fn": "strip",
+      "project": "",
+      "id": "no_screen_term_short_circuits",
+      "output_canon": "\"I felt a bit dizzy after lunch.\""
+    },
+    {
+      "args": {"text": "The bloating is mostly like all over my stomach. The information provided is not medical advice or a diagnosis. You should consult a healthcare professional for advice on your health."},
+      "fn": "strip",
+      "project": "",
+      "id": "real_world_gemini_tail",
+      "output_canon": "\"The bloating is mostly like all over my stomach.\""
+    },
+    {
+      "args": {"text": "This is not medical advice."},
+      "fn": "strip",
+      "project": "",
+      "id": "disclaimer_only",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "This is not medical advice and you should consult a healthcare professional."},
+      "fn": "strip",
+      "project": "",
+      "id": "two_clauses_joined_by_and",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "I saw a healthcare professional about my back last year, and she said it was fine."},
+      "fn": "strip",
+      "project": "",
+      "id": "legitimate_mention_of_professional_survives",
+      "output_canon": "\"I saw a healthcare professional about my back last year, and she said it was fine.\""
+    },
+    {
+      "args": {"text": "Should I get medical advice about this?"},
+      "fn": "strip",
+      "project": "",
+      "id": "patient_question_about_advice_survives",
+      "output_canon": "\"Should I get medical advice about this?\""
+    },
+    {
+      "args": {"text": "My chest feels tight. I'm not a doctor, so I can't say what it is."},
+      "fn": "strip",
+      "project": "",
+      "id": "im_not_a_doctor_removed",
+      "output_canon": "\"My chest feels tight.\""
+    },
+    {
+      "args": {"text": "The pain is sharp. Please seek medical attention if it worsens."},
+      "fn": "strip",
+      "project": "",
+      "id": "seek_medical_attention_removed",
+      "output_canon": "\"The pain is sharp.\""
+    },
+    {
+      "args": {"text": ""},
+      "fn": "strip",
+      "project": "",
+      "id": "blank",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "   "},
+      "fn": "strip",
+      "project": "",
+      "id": "whitespace_only",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "This is not medical advice."},
+      "fn": "is_entirely_disclaimer",
+      "project": "",
+      "id": "entirely_disclaimer",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "The bloating is mostly like all over my stomach. The information provided is not medical advice or a diagnosis. You should consult a healthcare professional for advice on your health."},
+      "fn": "is_entirely_disclaimer",
+      "project": "",
+      "id": "mixed_turn_is_not_entirely",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "It started about three days ago."},
+      "fn": "is_entirely_disclaimer",
+      "project": "",
+      "id": "plain_line_is_not_entirely",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": ""},
+      "fn": "is_entirely_disclaimer",
+      "project": "",
+      "id": "blank_is_not_entirely",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 15,
+  "module": "safety_disclaimer_filter"
+}

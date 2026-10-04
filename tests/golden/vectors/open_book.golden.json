@@ -1,0 +1,64 @@
+{
+  "python_source": "app/analysis/open_book.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"key": "reading"},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_reading",
+      "output_canon": "\"reading\""
+    },
+    {
+      "args": {"key": "always"},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_always",
+      "output_canon": "\"always\""
+    },
+    {
+      "args": {"key": "never"},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_never",
+      "output_canon": "\"never\""
+    },
+    {
+      "args": {"key": "ALWAYS"},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_uppercase",
+      "output_canon": "\"always\""
+    },
+    {
+      "args": {"key": "  never  "},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_padded",
+      "output_canon": "\"never\""
+    },
+    {
+      "args": {"key": "sometimes"},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_unknown_defaults",
+      "output_canon": "\"reading\""
+    },
+    {
+      "args": {"key": null},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_null_defaults",
+      "output_canon": "\"reading\""
+    },
+    {
+      "args": {"key": ""},
+      "fn": "mic_policy_of",
+      "project": "",
+      "id": "policy_empty_defaults",
+      "output_canon": "\"reading\""
+    }
+  ],
+  "case_count": 8,
+  "module": "open_book"
+}

@@ -1,0 +1,366 @@
+{
+  "python_source": "app/analysis/pronunciation_evidence_policy.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"category": "pronunciation"},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_plain",
+      "output_canon": "true"
+    },
+    {
+      "args": {"category": "pronunciation:word_stress"},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_with_pattern",
+      "output_canon": "true"
+    },
+    {
+      "args": {"category": "Pronunciation:R_L"},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_uppercase",
+      "output_canon": "true"
+    },
+    {
+      "args": {"category": "   pronunciation:th  "},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_padded",
+      "output_canon": "true"
+    },
+    {
+      "args": {"category": "pronunciations"},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_prefix_of_a_longer_word",
+      "output_canon": "true"
+    },
+    {
+      "args": {"category": "grammar:articles"},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_grammar",
+      "output_canon": "false"
+    },
+    {
+      "args": {"category": ""},
+      "fn": "is_pronunciation",
+      "project": "",
+      "id": "is_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"category": "pronunciation"},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_no_delimiter",
+      "output_canon": "\"other\""
+    },
+    {
+      "args": {"category": "pronunciation:word_stress"},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_simple",
+      "output_canon": "\"word_stress\""
+    },
+    {
+      "args": {"category": "pronunciation:WORD_STRESS"},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_uppercase_lowered",
+      "output_canon": "\"word_stress\""
+    },
+    {
+      "args": {"category": "pronunciation:  r_l  "},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_padded",
+      "output_canon": "\"r_l\""
+    },
+    {
+      "args": {"category": "pronunciation:"},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_empty_tail",
+      "output_canon": "\"other\""
+    },
+    {
+      "args": {"category": "pronunciation:   "},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_whitespace_tail",
+      "output_canon": "\"other\""
+    },
+    {
+      "args": {"category": "pronunciation:word:stress"},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_second_colon_kept",
+      "output_canon": "\"word:stress\""
+    },
+    {
+      "args": {"category": ""},
+      "fn": "pattern",
+      "project": "",
+      "id": "pattern_empty_category",
+      "output_canon": "\"other\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:word_stress",
+        "target": "metoprolol"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_simple",
+      "output_canon": "\"pronunciation.word_stress.metoprolol\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:word_stress",
+        "target": "Metoprolol"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_uppercase_target",
+      "output_canon": "\"pronunciation.word_stress.metoprolol\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:word_stress",
+        "target": "meto-prolol!!"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_punctuation_becomes_underscore",
+      "output_canon": "\"pronunciation.word_stress.meto_prolol\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "doesn't"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_apostrophe_survives",
+      "output_canon": "\"pronunciation.th.doesn't\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "  ...thin...  "
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_edges_trimmed",
+      "output_canon": "\"pronunciation.th.thin\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "환자"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_non_ascii_target",
+      "output_canon": "\"pronunciation.th.unknown_target\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "   "
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_blank_target",
+      "output_canon": "\"pronunciation.th.unknown_target\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "!!!"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_punctuation_only_target",
+      "output_canon": "\"pronunciation.th.unknown_target\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_long_target_truncated",
+      "output_canon": "\"pronunciation.th.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_bbbbbbbbbbbbbbbbbbb\""
+    },
+    {
+      "args": {
+        "category": "pronunciation:th",
+        "target": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa tail"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_long_target_cut_lands_on_underscore",
+      "output_canon": "\"pronunciation.th.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_\""
+    },
+    {
+      "args": {
+        "category": "pronunciation",
+        "target": "metoprolol"
+      },
+      "fn": "evidence_key",
+      "project": "",
+      "id": "key_no_pattern_in_category",
+      "output_canon": "\"pronunciation.other.metoprolol\""
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_no_items",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.metoprolol",
+          "category": "pronunciation:word_stress",
+          "last_session_id": 3,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_matches_pattern_id_from_other_session",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.metoprolol",
+          "category": "pronunciation:word_stress",
+          "last_session_id": 7,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_same_session_does_not_confirm",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "",
+          "category": "pronunciation:word_stress",
+          "last_session_id": 3,
+          "key": "pron:pronunciation.word_stress.metoprolol"
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_matches_legacy_pron_key",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.amlodipine",
+          "category": "pronunciation:word_stress",
+          "last_session_id": 3,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_different_target_is_not_evidence",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.metoprolol",
+          "category": "grammar:articles",
+          "last_session_id": 3,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_non_pronunciation_row_ignored",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "current_session_id": null,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.metoprolol",
+          "category": "pronunciation:word_stress",
+          "last_session_id": 3,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_null_session_id_differs_from_a_number",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "current_session_id": null,
+        "category": "pronunciation:word_stress",
+        "items": [{
+          "pattern_id": "pronunciation.word_stress.metoprolol",
+          "category": "pronunciation:word_stress",
+          "last_session_id": null,
+          "key": ""
+        }],
+        "target": "metoprolol"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_null_on_both_sides_is_the_same_session",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "current_session_id": 7,
+        "category": "grammar:articles",
+        "items": [],
+        "target": "a"
+      },
+      "fn": "has_prior_session_evidence",
+      "project": "",
+      "id": "prior_non_pronunciation_category_is_open",
+      "output_canon": "true"
+    }
+  ],
+  "case_count": 35,
+  "module": "pronunciation_evidence_policy"
+}

@@ -30,9 +30,14 @@ def _banks() -> dict:
 def test_ten_thousand_seeded_realizations_preserve_frame_invariants():
     situations = _load(config.SURVIVAL_SITUATIONS_PATH, "situations")
     banks = _banks()
+    # Every frame must be exercised, and at least 10,000 realizations overall.
+    # The seed count is derived rather than fixed: the bank grew from 244 frames
+    # to 2,637 with the CON-05 content sync, and a hardcoded 50 would have made
+    # this a 131,850-realization test.
+    seeds_per_frame = max(4, -(-10_000 // len(situations)))
     sampled = 0
     for frame_index, situation in enumerate(situations):
-        for seed_offset in range(50):
+        for seed_offset in range(seeds_per_frame):
             composed = compose_survival_situation(
                 situation,
                 rng=random.Random(frame_index * 1000 + seed_offset),
@@ -45,7 +50,8 @@ def test_ten_thousand_seeded_realizations_preserve_frame_invariants():
             assert composed["counterpart_role"] == situation["counterpart_role"]
             assert composed["setting_tags"] == sorted(composed["setting_tags"])
             sampled += 1
-    assert sampled == 10_000
+    assert sampled >= 10_000
+    assert sampled == len(situations) * seeds_per_frame
 
 
 def test_ordinary_scene_is_modal_and_challenge_axes_never_stack():

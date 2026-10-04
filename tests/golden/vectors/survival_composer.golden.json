@@ -1,0 +1,592 @@
+{
+  "module": "survival_composer",
+  "python_source": "app/analysis/survival_composer.py",
+  "generated_by": "tools/golden/cases/survival_composer.py",
+  "case_count": 25,
+  "cases": [
+    {
+      "id": "public_brief_prefers_public_brief",
+      "fn": "public_brief_for",
+      "args": {
+        "situation": {
+          "public_brief": "You reach the counter.",
+          "setting": "a shop"
+        }
+      },
+      "output_canon": "\"You reach the counter.\""
+    },
+    {
+      "id": "public_brief_falls_back_to_setting",
+      "fn": "public_brief_for",
+      "args": {
+        "situation": {
+          "setting": "a busy platform"
+        }
+      },
+      "output_canon": "\"a busy platform\""
+    },
+    {
+      "id": "public_brief_default",
+      "fn": "public_brief_for",
+      "args": {
+        "situation": {}
+      },
+      "output_canon": "\"A real-life situation starts around you.\""
+    },
+    {
+      "id": "surprise_reveal_prefers_reveal",
+      "fn": "surprise_reveal_for",
+      "args": {
+        "situation": {
+          "surprise_reveal": "It was your neighbor.",
+          "public_brief": "b",
+          "setting": "s"
+        }
+      },
+      "output_canon": "\"It was your neighbor.\""
+    },
+    {
+      "id": "surprise_reveal_chain_to_public_brief",
+      "fn": "surprise_reveal_for",
+      "args": {
+        "situation": {
+          "public_brief": "b",
+          "setting": "s"
+        }
+      },
+      "output_canon": "\"b\""
+    },
+    {
+      "id": "surprise_reveal_default",
+      "fn": "surprise_reveal_for",
+      "args": {
+        "situation": {}
+      },
+      "output_canon": "\"A real-life situation just started.\""
+    },
+    {
+      "id": "personas_general_id_and_tagged_pass_untagged_specific_dropped",
+      "fn": "compatible_personas",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "personas": [
+          {
+            "id": "warm_question_asker",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "nurse_backstory",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "tagged_helper",
+            "compatible_categories": [
+              "*"
+            ],
+            "compatible_tags": [
+              "service"
+            ]
+          },
+          {
+            "id": "tagged_mismatch",
+            "compatible_categories": [
+              "*"
+            ],
+            "compatible_tags": [
+              "food"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"warm_question_asker\",\"tagged_helper\"]"
+    },
+    {
+      "id": "personas_empty_returns_scenario_default",
+      "fn": "compatible_personas",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "personas": []
+      },
+      "project": "ids",
+      "output_canon": "[\"scenario_default\"]"
+    },
+    {
+      "id": "personas_excludes_any_tag_drops_it",
+      "fn": "compatible_personas",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "personas": [
+          {
+            "id": "tagged_helper",
+            "compatible_categories": [
+              "*"
+            ],
+            "compatible_tags": [
+              "service"
+            ],
+            "excludes_any_tags": [
+              "price"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"scenario_default\"]"
+    },
+    {
+      "id": "goals_required_tag_gate",
+      "fn": "compatible_goals",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "interaction_goal_ids": [
+            "confirm_information",
+            "keep_smalltalk_alive"
+          ]
+        },
+        "goals": [
+          {
+            "id": "confirm_information",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "keep_smalltalk_alive",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"confirm_information\"]"
+    },
+    {
+      "id": "goals_none_match_returns_default",
+      "fn": "compatible_goals",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "interaction_goal_ids": [
+            "ask_for_or_give_directions"
+          ]
+        },
+        "goals": [
+          {
+            "id": "ask_for_or_give_directions",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"scenario_followups\"]"
+    },
+    {
+      "id": "twists_default_kept_others_gated",
+      "fn": "compatible_twists",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "twist_candidate_ids": [
+            "no_extra_twist",
+            "numbers_too_fast",
+            "misheard_detail"
+          ]
+        },
+        "twists": [
+          {
+            "id": "no_extra_twist",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "numbers_too_fast",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "misheard_detail",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"no_extra_twist\"]"
+    },
+    {
+      "id": "twists_price_tag_admits_numbers_twist",
+      "fn": "compatible_twists",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "twist_candidate_ids": [
+            "no_extra_twist",
+            "numbers_too_fast"
+          ]
+        },
+        "twists": [
+          {
+            "id": "no_extra_twist",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "numbers_too_fast",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"no_extra_twist\",\"numbers_too_fast\"]"
+    },
+    {
+      "id": "roles_alt_with_opener_included",
+      "fn": "compatible_roles",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "role_variants": {
+            "alt_role": {
+              "role_id": "alt_role",
+              "opener": "Hi there, need help?"
+            }
+          }
+        },
+        "roles": [
+          {
+            "id": "scenario_default_role",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "alt_role",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"scenario_default_role\",\"alt_role\"]"
+    },
+    {
+      "id": "roles_alt_without_opener_excluded",
+      "fn": "compatible_roles",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "role_variants": {
+            "alt_role": {
+              "role_id": "alt_role"
+            }
+          }
+        },
+        "roles": [
+          {
+            "id": "scenario_default_role",
+            "compatible_categories": [
+              "*"
+            ]
+          },
+          {
+            "id": "alt_role",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"scenario_default_role\"]"
+    },
+    {
+      "id": "user_states_local_variants_win",
+      "fn": "compatible_user_states",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "user_variants": [
+            {
+              "id": "local_confused"
+            },
+            {
+              "id": "local_local"
+            }
+          ]
+        },
+        "user_states": [
+          {
+            "id": "bank_state",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"local_confused\",\"local_local\"]"
+    },
+    {
+      "id": "user_states_fall_back_to_bank",
+      "fn": "compatible_user_states",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "user_state_ids": [
+            "bank_state"
+          ]
+        },
+        "user_states": [
+          {
+            "id": "bank_state",
+            "compatible_categories": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"bank_state\"]"
+    },
+    {
+      "id": "variant_key_full",
+      "fn": "survival_variant_key",
+      "args": {
+        "case": {
+          "id": "airport_gate",
+          "ai_role_id": "gate_agent",
+          "ai_persona_id": "warm_question_asker",
+          "user_state_id": "traveler",
+          "interaction_goal_id": "confirm_information",
+          "twist_id": "numbers_too_fast"
+        }
+      },
+      "output_canon": "\"airport_gate|gate_agent|warm_question_asker|traveler|confirm_information|numbers_too_fast\""
+    },
+    {
+      "id": "variant_key_fallback_fields_and_blanks",
+      "fn": "survival_variant_key",
+      "args": {
+        "case": {
+          "id": "cafe",
+          "role_id": "barista",
+          "persona_id": "shy_apologetic"
+        }
+      },
+      "output_canon": "\"cafe|barista|shy_apologetic|||\""
+    },
+    {
+      "id": "variant_key_include_listening",
+      "fn": "survival_variant_key",
+      "args": {
+        "case": {
+          "id": "cafe",
+          "listening_accent": "us",
+          "speech_style": "clear"
+        },
+        "include_listening": true
+      },
+      "output_canon": "\"cafe||||||us|clear\""
+    },
+    {
+      "id": "validate_clean_realization",
+      "fn": "validate_survival_realization",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "composed": {
+          "opener": "Hi, how can I help?",
+          "counterpart_role": "clerk",
+          "public_brief": "at the desk"
+        }
+      },
+      "output_canon": "[]"
+    },
+    {
+      "id": "validate_missing_core_fields",
+      "fn": "validate_survival_realization",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "composed": {
+          "opener": "  ",
+          "counterpart_role": "",
+          "public_brief": null
+        }
+      },
+      "output_canon": "[\"missing opener\",\"missing counterpart role\",\"missing public brief\"]"
+    },
+    {
+      "id": "validate_persona_and_twist_stacked",
+      "fn": "validate_survival_realization",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "composed": {
+          "opener": "Hi",
+          "counterpart_role": "clerk",
+          "public_brief": "desk",
+          "persona_id": "warm_question_asker",
+          "twist_id": "numbers_too_fast"
+        }
+      },
+      "output_canon": "[\"persona and twist challenge axes were stacked\"]"
+    },
+    {
+      "id": "validate_twist_incompatible_with_tags",
+      "fn": "validate_survival_realization",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service"
+          ],
+          "goal_tags": [],
+          "twist_tags": []
+        },
+        "composed": {
+          "opener": "Hi",
+          "counterpart_role": "clerk",
+          "public_brief": "desk",
+          "twist_id": "misheard_detail"
+        }
+      },
+      "output_canon": "[\"twist is incompatible with frame tags\"]"
+    },
+    {
+      "id": "validate_alt_role_wrong_opener",
+      "fn": "validate_survival_realization",
+      "args": {
+        "situation": {
+          "category": "service",
+          "setting_tags": [
+            "service",
+            "price"
+          ],
+          "goal_tags": [],
+          "twist_tags": [],
+          "role_variants": {
+            "alt_role": {
+              "role_id": "alt_role",
+              "opener": "The real opener"
+            }
+          }
+        },
+        "composed": {
+          "opener": "some other opener",
+          "counterpart_role": "clerk",
+          "public_brief": "desk",
+          "role_id": "alt_role"
+        }
+      },
+      "output_canon": "[\"alternate role inherited the wrong opener\"]"
+    }
+  ]
+}

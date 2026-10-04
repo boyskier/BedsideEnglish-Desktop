@@ -8,7 +8,7 @@ from tkinter import ttk, messagebox
 import config
 from app.db import queries
 from app.i18n import t, get_language
-from app.ui import theme
+from app.ui import coach, theme
 from app.ui.widgets import ScrollableFrame
 
 
@@ -44,6 +44,10 @@ class HelpWikiWindow:
         self.node_to_index = {}
         self.search_matches = []
         self.current_match_idx = -1
+        # §UI-07 성능 최적화 1 — a search scan on every keystroke is what
+        # Android's own bug report called "typing stutters"; debounce so a
+        # fast typist only triggers one scan per pause, not one per key.
+        self._search_after_id = None
         
         # Fetch font scaling
         try:
@@ -51,7 +55,11 @@ class HelpWikiWindow:
         except Exception:
             self.user_scale = 1.0
             
-        # Default native names for languages in dropdown
+        # Default native names for languages in dropdown. Matches Android's
+        # GUIDE_LANG_NAMES (WikiScreen.kt) exactly, gaps included: bn/it/th
+        # have no entry there either, so they fall back to "CODE (code)"
+        # below — that fallback IS the spec (§UI-07 언어 폴백 규칙), not a
+        # placeholder to fill in.
         self.lang_names = {
             "en": "English (en)",
             "ko": "한국어 (ko)",
@@ -60,7 +68,13 @@ class HelpWikiWindow:
             "ar": "العربية (ar)",
             "hi": "हिन्दी (hi)",
             "pt": "Português (pt)",
-            "tl": "Tagalog (tl)"
+            "tl": "Tagalog (tl)",
+            "fr": "Français (fr)",
+            "ja": "日本語 (ja)",
+            "de": "Deutsch (de)",
+            "id": "Bahasa Indonesia (id)",
+            "vi": "Tiếng Việt (vi)",
+            "ru": "Русский (ru)",
         }
         self.selected_lang = get_language() or "en"
         
@@ -109,7 +123,14 @@ class HelpWikiWindow:
         
         self.search_status = tk.Label(top_bar, text="", font=(fam, base_size), bg=p["bg"], fg=p["text_muted"])
         self.search_status.pack(side=tk.LEFT, padx=(10, 5))
-        
+
+        # UI-07 — the one place "How it works" can be reopened after the
+        # first-session primer has already been dismissed once elsewhere.
+        how_it_works_btn = ttk.Button(
+            top_bar, text=t("help_wiki.how_it_works", "ℹ How it works"),
+            command=lambda: coach.how_it_works(self.win))
+        how_it_works_btn.pack(side=tk.RIGHT, padx=(5, 0))
+
         # --- Split Paned Window ---
         paned = ttk.Panedwindow(self.win, orient=tk.HORIZONTAL)
         paned.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 10))
@@ -248,19 +269,46 @@ class HelpWikiWindow:
         self.text_view.tag_config("SEARCH_HIGHLIGHT", background="#fef08a", foreground="#111827")
         self.text_view.tag_config("SEARCH_ACTIVE", background=p["accent"], foreground=p["on_accent"])
 
+    def _guide_dirs(self) -> list[str]:
+        """Directories searched for user guides, most authoritative first.
+
+        The root-level USER_GUIDE_EN/KO.md are written for this desktop app
+        (sidebar, Preferences, exports). data/guides/ mirrors the Android
+        guides (ledger CON-10), which describe a phone UI — bottom navigation,
+        app permissions — so they are only used for languages with no desktop
+        guide, under a note saying so (see ``_mirrored_guide_note``).
+        """
+        return [config.BASE_DIR, config.GUIDES_DIR]
+
+    def _is_mirrored_guide(self, path: str) -> bool:
+        try:
+            return os.path.dirname(os.path.abspath(path)) == os.path.abspath(config.GUIDES_DIR)
+        except Exception:
+            return False
+
+    @staticmethod
+    def _mirrored_guide_note() -> str:
+        return t(
+            "help_wiki.mirrored_guide_note",
+            "> Note: this translation was written for the Android app, so a few "
+            "screens differ on desktop — navigation is the left sidebar, settings "
+            "are under Preferences, and there are no app permissions to grant. "
+            "The English and Korean guides describe the desktop app exactly.",
+        )
+
     def _resolve_guide_path(self) -> str:
-        lang = self.selected_lang
-        filename = f"USER_GUIDE_{lang.upper()}.md"
-        path = os.path.join(config.BASE_DIR, filename)
-        
-        if os.path.exists(path):
-            return path
-        
+        filename = f"USER_GUIDE_{self.selected_lang.upper()}.md"
+        for directory in self._guide_dirs():
+            path = os.path.join(directory, filename)
+            if os.path.exists(path):
+                return path
+
         # Fallback to English guide
-        fallback_path = os.path.join(config.BASE_DIR, "USER_GUIDE_EN.md")
-        if os.path.exists(fallback_path):
-            return fallback_path
-            
+        for directory in self._guide_dirs():
+            fallback_path = os.path.join(directory, "USER_GUIDE_EN.md")
+            if os.path.exists(fallback_path):
+                return fallback_path
+
         # Last resort fallback to README.md
         readme_path = os.path.join(config.BASE_DIR, "README.md")
         return readme_path
@@ -282,6 +330,8 @@ class HelpWikiWindow:
             self.text_view.config(state=tk.DISABLED)
             return
             
+        if self._is_mirrored_guide(path):
+            content = self._mirrored_guide_note() + "\n\n" + content
         self._render_markdown(content)
 
     def _render_markdown(self, markdown_text: str) -> None:
@@ -339,7 +389,13 @@ class HelpWikiWindow:
             # Headers
             if line.startswith("# "):
                 title = line[2:].strip()
-                idx = self.text_view.index(tk.END)
+                # "end-1c", not tk.END: on a still-empty Text widget,
+                # index(tk.END) reports "2.0" (Tk's internal phantom trailing
+                # line), one line past where the very next insert(tk.END, ...)
+                # actually lands — silently mispositioning the TOC's first
+                # heading. "end-1c" resolves to the true next-write position
+                # on both an empty and a populated widget.
+                idx = self.text_view.index("end-1c")
                 headers.append((title, idx, 1))
                 self.text_view.insert(tk.END, title + "\n", "H1")
                 
@@ -353,14 +409,26 @@ class HelpWikiWindow:
                 
             elif line.startswith("## "):
                 title = line[3:].strip()
-                idx = self.text_view.index(tk.END)
+                # "end-1c", not tk.END: on a still-empty Text widget,
+                # index(tk.END) reports "2.0" (Tk's internal phantom trailing
+                # line), one line past where the very next insert(tk.END, ...)
+                # actually lands — silently mispositioning the TOC's first
+                # heading. "end-1c" resolves to the true next-write position
+                # on both an empty and a populated widget.
+                idx = self.text_view.index("end-1c")
                 headers.append((title, idx, 2))
                 self.text_view.insert(tk.END, title + "\n", "H2")
                 self.slug_to_index[self._slugify(title)] = idx
                 
             elif line.startswith("### "):
                 title = line[4:].strip()
-                idx = self.text_view.index(tk.END)
+                # "end-1c", not tk.END: on a still-empty Text widget,
+                # index(tk.END) reports "2.0" (Tk's internal phantom trailing
+                # line), one line past where the very next insert(tk.END, ...)
+                # actually lands — silently mispositioning the TOC's first
+                # heading. "end-1c" resolves to the true next-write position
+                # on both an empty and a populated widget.
+                idx = self.text_view.index("end-1c")
                 headers.append((title, idx, 3))
                 self.text_view.insert(tk.END, title + "\n", "H3")
                 self.slug_to_index[self._slugify(title)] = idx
@@ -531,8 +599,9 @@ class HelpWikiWindow:
         end_idx = f"{line_num}.end"
         
         self.text_view.tag_add("FLASH", start_idx, end_idx)
-        # Remove highlight after 400ms
-        self.win.after(400, lambda: self.text_view.tag_remove("FLASH", start_idx, end_idx))
+        # Remove highlight after 500ms (Android: 500ms fade; tk.Text can't
+        # animate the fade, so this matches the duration only).
+        self.win.after(500, lambda: self.text_view.tag_remove("FLASH", start_idx, end_idx))
 
     def _on_link_click(self, url: str) -> None:
         if url.startswith("#"):
@@ -557,53 +626,71 @@ class HelpWikiWindow:
                 pass
 
     def _on_search_changed(self, event=None) -> None:
+        """Debounced (180ms, §UI-07 성능 최적화): a fast typist should trigger
+        one scan per pause, not one per keystroke."""
+        if self._search_after_id is not None:
+            self.win.after_cancel(self._search_after_id)
+        self._search_after_id = self.win.after(180, self._run_search)
+
+    def _run_search(self) -> None:
+        self._search_after_id = None
         query = self.search_entry.get().strip()
-        
+
         # Clear search tag highlights
         self.text_view.tag_remove("SEARCH_HIGHLIGHT", "1.0", tk.END)
         self.text_view.tag_remove("SEARCH_ACTIVE", "1.0", tk.END)
         self.search_matches.clear()
         self.current_match_idx = -1
-        
+
         if not query:
             self.search_status.config(text="")
             self.prev_btn.config(state=tk.DISABLED)
             self.next_btn.config(state=tk.DISABLED)
             return
-            
+
+        # Tk 8.6's literal ``nocase`` search segfaults the whole process once
+        # the widget holds a non-BMP character (the guide's emoji headings).
+        # The regexp engine handles them, so search an escaped pattern and let
+        # Tk report the match length (emoji count as two Tk indices).
+        pattern = re.escape(query)
+        match_len = tk.IntVar(self.win)
         start_pos = "1.0"
         while True:
-            pos = self.text_view.search(query, start_pos, stopindex=tk.END, nocase=True)
-            if not pos:
+            pos = self.text_view.search(
+                pattern, start_pos, stopindex=tk.END,
+                regexp=True, nocase=True, count=match_len)
+            if not pos or match_len.get() <= 0:
                 break
-            end_pos = f"{pos} + {len(query)}c"
+            end_pos = f"{pos} + {match_len.get()}c"
             self.text_view.tag_add("SEARCH_HIGHLIGHT", pos, end_pos)
             self.search_matches.append((pos, end_pos))
             start_pos = end_pos
-            
+
         if self.search_matches:
             self.current_match_idx = 0
             self.prev_btn.config(state=tk.NORMAL)
             self.next_btn.config(state=tk.NORMAL)
             self._update_search_match()
         else:
-            self.search_status.config(text="0 results", fg="#ef4444")
+            self.search_status.config(
+                text=t("help_wiki.no_results", "No results"), fg="#ef4444")
             self.prev_btn.config(state=tk.DISABLED)
             self.next_btn.config(state=tk.DISABLED)
 
     def _update_search_match(self) -> None:
         if not self.search_matches:
             return
-            
+
         self.text_view.tag_remove("SEARCH_ACTIVE", "1.0", tk.END)
-        
+
         pos, end_pos = self.search_matches[self.current_match_idx]
         self.text_view.tag_add("SEARCH_ACTIVE", pos, end_pos)
         self.text_view.see(pos)
-        
+
         count = len(self.search_matches)
         self.search_status.config(
-            text=f"{self.current_match_idx + 1} of {count}", 
+            text=t("help_wiki.match_count", "{current} of {total}",
+                   current=self.current_match_idx + 1, total=count),
             fg=theme.PALETTE["text_muted"]
         )
 
@@ -620,18 +707,20 @@ class HelpWikiWindow:
         self._update_search_match()
 
     def _find_available_guide_languages(self) -> list[str]:
-        """Scan config.BASE_DIR for user guides in the format USER_GUIDE_*.md."""
+        """Scan the guide directories for files named USER_GUIDE_*.md."""
         codes = []
-        try:
-            for name in os.listdir(config.BASE_DIR):
+        for directory in self._guide_dirs():
+            try:
+                names = os.listdir(directory)
+            except OSError:
+                continue
+            for name in names:
                 if name.upper().startswith("USER_GUIDE_") and name.lower().endswith(".md"):
                     parts = name.split("_")
                     if len(parts) >= 3:
                         # Extract "KO" from "USER_GUIDE_KO.md"
                         code = parts[2][:-3].lower()
                         codes.append(code)
-        except OSError:
-            pass
 
         # Fallbacks to guarantee basic languages
         if "en" not in codes:
@@ -648,8 +737,13 @@ class HelpWikiWindow:
         
         if code != self.selected_lang:
             self.selected_lang = code
-            
-            # Clear any active search query and highlights
+
+            # Clear any active search query and highlights, and drop a
+            # pending debounced scan so it can't fire against the guide this
+            # switch is about to replace.
+            if self._search_after_id is not None:
+                self.win.after_cancel(self._search_after_id)
+                self._search_after_id = None
             self.search_entry.delete(0, tk.END)
             self.search_status.config(text="")
             self.prev_btn.config(state=tk.DISABLED)

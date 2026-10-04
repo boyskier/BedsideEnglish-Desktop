@@ -41,11 +41,18 @@ class MainWindow:
         except Exception:
             pass
         self._ui_built = False
+        # UI-15: process-local only (never persisted — see practice_experience
+        # module docstring), so a "Not now" only silences the nudge for this run.
+        self._experience_prompt_dismissed = False
         if self._needs_onboarding():
             self._show_onboarding()
         else:
             self._build_app_ui()
             self.root.deiconify()
+        # Worker threads must never be the ones that garbage-collect Tk
+        # objects — Tcl aborts the process when they do (see tk_gc).
+        from app.ui import tk_gc
+        tk_gc.install(self.root)
 
     def _build_app_ui(self) -> None:
         """Build the main surface once, then start post-build background work."""
@@ -56,6 +63,50 @@ class MainWindow:
         # Silent background update check (no-op until a repo is configured).
         # Scheduling lives here so it can never run against an unbuilt UI.
         self.root.after(3000, self._auto_update_check)
+        # UI-14: home tour, once per install, after the window has a real
+        # on-screen position for the nav items it points at.
+        self.root.after(600, self._maybe_show_home_tour)
+        # UI-15 entry ②: only reachable for pre-existing users whose install
+        # predates this setting (fresh onboarding always sets it via entry ①,
+        # so the guard below is naturally a no-op for them). Delayed past the
+        # home tour so the two popups don't stack on first paint.
+        self.root.after(1400, self._maybe_show_practice_experience_prompt)
+
+    def _should_show_experience_prompt(self) -> bool:
+        from app.practice_experience import get_experience
+        if self._experience_prompt_dismissed:
+            return False
+        if get_setting("onboarding_complete") != "true":
+            return False
+        return get_experience() is None
+
+    def _maybe_show_practice_experience_prompt(self) -> None:
+        if not self._should_show_experience_prompt():
+            return
+        from app.ui.practice_experience_widgets import PracticeExperiencePromptDialog
+        PracticeExperiencePromptDialog(
+            self.root, on_close=self._on_experience_prompt_closed)
+
+    def _on_experience_prompt_closed(self) -> None:
+        self._experience_prompt_dismissed = True
+
+    def _maybe_show_home_tour(self) -> None:
+        from app.ui.first_run_tutorial import (
+            build_home_tour_steps, should_show_home_tour, HomeTourOverlay,
+        )
+        if not should_show_home_tour(active_session=False):
+            return
+        dashboard_item = self._nav_items.get(str(self.dashboard_tab.frame), (None,))[0]
+        encounter_item = self._nav_items.get(str(self.encounter_tab.frame), (None,))[0]
+        history_item = self._nav_items.get(str(self.history_tab.frame), (None,))[0]
+        steps = build_home_tour_steps(
+            home_target=dashboard_item, practice_target=encounter_item,
+            srs_target=getattr(self, "_my_mistakes_nav_item", None),
+            history_target=history_item,
+            help_target=getattr(self, "_help_nav_item", None),
+            pron_lab_target=getattr(self, "_pronunciation_lab_nav_item", None),
+        )
+        HomeTourOverlay(self.root, steps)
 
     def _restore_geometry(self) -> None:
         geom = get_setting("window_geometry")
@@ -73,9 +124,12 @@ class MainWindow:
         except (TypeError, ValueError):
             user_scale = 1.0
         high_contrast = get_setting("high_contrast", "false") == "true"
-        theme.apply(self.root, scale=user_scale, high_contrast=high_contrast)
+        dark_mode = get_setting("dark_mode", "false") == "true"
+        theme.apply(self.root, scale=user_scale, high_contrast=high_contrast,
+                    dark_mode=dark_mode)
         try:
-            self.root.configure(bg=theme.PALETTE["bg"])
+            palette = theme.DARK_PALETTE if dark_mode else theme.PALETTE
+            self.root.configure(bg=palette["bg"])
         except Exception:
             pass
 
@@ -156,8 +210,12 @@ class MainWindow:
         from app.ui.lounge_tab import LoungeTab
         from app.ui.survival_tab import SurvivalTab
         from app.ui.teachback_tab import TeachbackTab
+        from app.ui.team_communication_tab import TeamCommunicationTab
+        from app.ui.import_transcript_screen import ImportTranscriptTab
+        from app.ui.follow_up_tab import FollowUpTab
         from app.ui.history_tab import HistoryTab
         from app.ui.dashboard_tab import DashboardTab
+        from app.ui.everyday_dashboard_tab import EverydayDashboardTab
         from app.ui.exam_tab import ExamTab
 
         self.encounter_tab = EncounterTab(self.notebook, dev_mode=self.dev_mode)
@@ -167,14 +225,21 @@ class MainWindow:
         self.lounge_tab = LoungeTab(self.notebook, dev_mode=self.dev_mode)
         self.survival_tab = SurvivalTab(self.notebook, dev_mode=self.dev_mode)
         self.custom_tab = CustomTab(self.notebook, dev_mode=self.dev_mode)
+        self.team_communication_tab = TeamCommunicationTab(self.notebook, dev_mode=self.dev_mode)
+        self.import_transcript_tab = ImportTranscriptTab(self.notebook, dev_mode=self.dev_mode)
+        self.follow_up_tab = FollowUpTab(self.notebook, dev_mode=self.dev_mode)
         self.history_tab = HistoryTab(self.notebook, on_present=self._start_presentation)
 
         # Inject history refresh callback into all session tabs so the History
         # tab updates automatically whenever a Feedback window is closed. We also
         # reveal the advanced practice modes the first time a session completes.
-        for tab in (self.encounter_tab, self.exam_tab, self.teachback_tab,
-                    self.interview_tab, self.lounge_tab, self.survival_tab,
-                    self.custom_tab):
+        self._all_session_tabs = (
+            self.encounter_tab, self.exam_tab, self.teachback_tab,
+            self.interview_tab, self.lounge_tab, self.survival_tab,
+            self.custom_tab, self.team_communication_tab,
+            self.import_transcript_tab, self.follow_up_tab,
+        )
+        for tab in self._all_session_tabs:
             tab._on_feedback_close = self._after_session_analyzed
         self.dashboard_tab = DashboardTab(
             self.notebook,
@@ -184,6 +249,18 @@ class MainWindow:
             on_pick_other=self._go_to_encounter,
             on_start_skill=self._start_roadmap_skill,
             on_unlock_modes=self._manual_unlock_modes,
+            on_present=self._start_presentation,
+            on_open_import=lambda: self._select_tab(self.import_transcript_tab),
+        )
+        # UI-03: a separate home surface for the Everyday-only track (UI-15),
+        # swapped in at the home slot below — never a branch inside
+        # DashboardTab (Android's own reasoning, ported: keeps the full
+        # dashboard pixel-stable regardless of what this screen needs).
+        self.everyday_dashboard_tab = EverydayDashboardTab(
+            self.notebook,
+            on_start_conversation=self._start_everyday_conversation,
+            on_open_practice_mode=self._open_everyday_practice_mode,
+            on_change_experience=self._open_change_experience_dialog,
         )
 
         # Progressive disclosure: a brand-new user sees only the core tabs
@@ -194,7 +271,7 @@ class MainWindow:
         # feature is removed — hidden tabs are still fully built and revealed in
         # their canonical order. ``core=True`` marks the always-visible tabs.
         self._tab_specs = [
-            (self.dashboard_tab.frame, t("tab.dashboard", "Dashboard"), True),
+            (self._home_frame(), t("tab.dashboard", "Dashboard"), True),
             (self.exam_tab.frame, t("tab.exam", "Exam & Diagnostic"), False),
             # This surface also hosts the first non-clinical conversation, but
             # the tab is labeled for its primary use case.
@@ -207,15 +284,21 @@ class MainWindow:
             # advanced medical mode. Keep it discoverable from first launch.
             (self.survival_tab.frame, t("tab.survival", "Survival English"), True),
             (self.custom_tab.frame, t("tab.custom", "Custom Scenario"), False),
+            (self.team_communication_tab.frame,
+             t("tab.team_communication", "Team Communication"), False),
+            (self.import_transcript_tab.frame,
+             t("tab.import_transcript", "Import a Conversation"), False),
+            (self.follow_up_tab.frame, t("tab.follow_up", "Follow-up Visit"), False),
             (self.history_tab.frame, t("tab.history", "Session History"), True),
         ]
         # Sidebar grouping: Home on top, then practice modes (encounter first —
         # it's the primary surface), then review/history. Visibility per item
-        # still follows the core/unlocked flags in _tab_specs. Icons are BMP
-        # glyphs that render monochrome on both DejaVu (Linux) and Segoe UI
-        # Symbol (Windows) — verified by rendering, not assumed.
+        # still follows the core/unlocked flags in _tab_specs. Icons must stay
+        # BMP glyphs that render monochrome on both DejaVu (Linux) and Segoe UI
+        # Symbol (Windows): Tk 8.6 draws emoji (outside the BMP) as mismatched
+        # colour/tofu glyphs and miscounts them in text indices.
         self._nav_sections = [
-            (None, [self.dashboard_tab.frame]),
+            (None, [self._home_frame()]),
             (t("nav.practice", "PRACTICE"), [
                 self.encounter_tab.frame,
                 self.exam_tab.frame,
@@ -224,19 +307,26 @@ class MainWindow:
                 self.lounge_tab.frame,
                 self.survival_tab.frame,
                 self.custom_tab.frame,
+                self.team_communication_tab.frame,
+                self.import_transcript_tab.frame,
+                self.follow_up_tab.frame,
             ]),
             (t("nav.progress", "PROGRESS"), [self.history_tab.frame]),
         ]
         self._nav_icons = {
             str(self.dashboard_tab.frame): "⌂",
+            str(self.everyday_dashboard_tab.frame): "⌂",
             str(self.encounter_tab.frame): "⚕",
             str(self.exam_tab.frame): "⏱",
-            str(self.teachback_tab.frame): "🎓",
-            str(self.interview_tab.frame): "💼",
+            str(self.teachback_tab.frame): "✍",
+            str(self.interview_tab.frame): "❖",
             str(self.lounge_tab.frame): "☕",
             str(self.survival_tab.frame): "✈",
             str(self.custom_tab.frame): "✎",
-            str(self.history_tab.frame): "📈",
+            str(self.team_communication_tab.frame): "⇄",
+            str(self.import_transcript_tab.frame): "⇩",
+            str(self.follow_up_tab.frame): "↻",
+            str(self.history_tab.frame): "▤",
         }
         from app.db.queries import get_total_sessions_analyzed
         self._advanced_unlocked = (
@@ -316,12 +406,16 @@ class MainWindow:
         # Help popup (tour / guide / updates / about).
         tk.Frame(self._nav_footer, bg=p["nav_hover"], height=1).pack(
             fill=tk.X, pady=(6, 0))
-        self._add_footer_action("★", t("nav.my_mistakes", "My Mistakes"),
-                                self._open_error_tracker)
+        self._my_mistakes_nav_item = self._add_footer_action(
+            "★", t("nav.my_mistakes", "My Mistakes"), self._open_error_tracker)
+        self._pronunciation_lab_nav_item = self._add_footer_action(
+            "♪", t("nav.pronunciation_lab", "Pronunciation Lab"), self._open_pronunciation_lab)
+        self._add_footer_action("❝", t("nav.say_it", "Say It"), self._open_say_it)
         self._add_footer_action("⚙", t("nav.preferences", "Preferences"),
                                 self._show_preferences)
         help_item = self._add_footer_action(
             "?", t("nav.help", "Help"), None)
+        self._help_nav_item = help_item
         help_item.bind("<Button-1>",
                        lambda e, w=help_item: self._show_help_menu(w))
         for child in help_item.winfo_children():
@@ -533,9 +627,78 @@ class MainWindow:
             except Exception:
                 pass
 
+    # ── UI-03: Everyday home swap ────────────────────────────────────────────
+
+    def _home_frame(self) -> tk.Frame:
+        from app.practice_experience import is_everyday_only
+        if is_everyday_only():
+            return self.everyday_dashboard_tab.frame
+        return self.dashboard_tab.frame
+
+    def _apply_home_tab_choice(self) -> None:
+        """Re-derive which dashboard occupies the home slot after the learner
+        changes their practice-experience track, and swap the notebook tab in
+        place. A no-op when the choice didn't actually change."""
+        new_frame = self._home_frame()
+        old_frame, label, core = self._tab_specs[0]
+        if new_frame is old_frame:
+            return
+        self._tab_specs[0] = (new_frame, label, core)
+        self._nav_sections[0] = (self._nav_sections[0][0], [new_frame])
+        if str(old_frame) in self.notebook.tabs():
+            self.notebook.forget(old_frame)
+        self._render_tabs()
+        self._select_tab_by_frame(new_frame)
+
+    def _select_tab_by_frame(self, frame: tk.Frame) -> None:
+        try:
+            self.notebook.select(frame)
+        except Exception:
+            pass
+
+    def _open_change_experience_dialog(self) -> None:
+        from app.ui.practice_experience_widgets import PracticeExperiencePromptDialog
+        PracticeExperiencePromptDialog(self.root, on_close=self._apply_home_tab_choice)
+
+    def _start_everyday_conversation(self) -> None:
+        """The Everyday home's primary CTA. Android auto-starts a canned
+        "survival_quick_start" case; the desktop Survival tab already
+        randomizes its situation on ● Start (see survival_tab.py's module
+        docstring), so selecting the tab and letting the learner press the
+        existing Start control reaches the same outcome without inventing a
+        case id that has no desktop content behind it."""
+        self._select_tab(self.survival_tab)
+
+    def _open_everyday_practice_mode(self, mode: str) -> None:
+        if mode == "survival":
+            self._select_tab(self.survival_tab)
+        elif mode == "lounge":
+            self._select_tab(self.lounge_tab)
+        elif mode == "listening":
+            self._open_listening_lab()
+        elif mode == "say_it_everyday":
+            self._open_say_it()
+        elif mode == "pronunciation_lab":
+            self._open_pronunciation_lab()
+
+    def _open_listening_lab(self) -> None:
+        from app.ui.listening_lab_window import ListeningLabWindow
+        ListeningLabWindow(self.root)
+
     def _open_error_tracker(self) -> None:
-        from app.ui.error_tracker_window import ErrorTrackerWindow
-        ErrorTrackerWindow(self.root)
+        """UI-01: the unified SRS screen (Practice flashcard drill + All
+        Mistakes browser) — `error_tracker_window.py`'s standalone browser
+        is now this window's "All Mistakes" mode."""
+        from app.ui.srs_screen import SrsWindow
+        SrsWindow(self.root, on_practice_my_mistakes=self._launch_review_from_dashboard)
+
+    def _open_pronunciation_lab(self) -> None:
+        from app.ui.pronunciation_lab_window import PronunciationLabWindow
+        PronunciationLabWindow(self.root)
+
+    def _open_say_it(self) -> None:
+        from app.ui.say_it_window import SayItWindow
+        SayItWindow(self.root)
 
     def _go_to_encounter(self) -> None:
         """Switch to Patient Encounter tab (no pre-selection)."""
@@ -586,6 +749,12 @@ class MainWindow:
             if category and hasattr(self.interview_tab, "set_category"):
                 self.interview_tab.set_category(category)
             self._select_tab(self.interview_tab)
+            return
+        if route.get("tab") == "team_communication":
+            # UI-16 Ward Communication quick starts — pin one case directly
+            # rather than landing on whatever the combobox defaulted to.
+            self.team_communication_tab.select_case_by_id(route.get("case_id"))
+            self._select_tab(self.team_communication_tab)
             return
         priority = rec.get("priority", "freestyle")
         if priority == "srs_review":
@@ -742,6 +911,7 @@ class MainWindow:
             self.root,
             on_language_changed=self.encounter_tab.reload_cases,
             on_appearance_changed=self._apply_theme,
+            on_open_import=lambda: self._select_tab(self.import_transcript_tab),
         )
 
     def _export_anki(self) -> None:
@@ -867,6 +1037,26 @@ class MainWindow:
         )
 
     def _on_quit(self) -> None:
+        # UI-18 AnalyzingScreen: quitting mid-analysis kills the worker thread
+        # along with it (unlike hiding the progress UI, which lets it keep
+        # running) — ask first rather than silently losing a paid-for,
+        # in-flight scoring call. Best-effort: a tab that never finished
+        # building has no `_analysis_running` attribute yet.
+        running_tabs = [
+            tab for tab in getattr(self, "_all_session_tabs", [])
+            if getattr(tab, "_analysis_running", False)
+        ]
+        if running_tabs:
+            if not messagebox.askyesno(
+                t("session.quit_during_analysis_title", "Analysis still running"),
+                t("session.quit_during_analysis_body",
+                  "Feedback is still being generated for at least one session. "
+                  "Quitting now stops that analysis before it saves — your "
+                  "transcript is safe, but you'll need to retry the analysis "
+                  "later. Quit anyway?"),
+                parent=self.root,
+            ):
+                return
         geom = self.root.geometry()
         set_setting("window_geometry", geom)
         try:

@@ -18,6 +18,38 @@ class TestNormalize(unittest.TestCase):
         self.assertEqual(ei.normalize(123), "123")  # type: ignore[arg-type]
 
 
+class TestNormalizeAndroidParity(unittest.TestCase):
+    """Regression cover for ledger LOG-02 발견 23.
+
+    `normalize` used to turn an apostrophe into a space and to read `\\w`/`\\s`
+    with Python's Unicode semantics, while `db/ErrorIdentity.kt` deletes
+    apostrophes and matches ASCII only. The same sentence therefore got two
+    different identities on the two apps — which is the one thing this function
+    exists to prevent. The golden vectors that caught it are
+    `my_phrasebook/category_two` and `add_duplicate_normalized_match`.
+    """
+
+    def test_apostrophe_is_deleted_not_split(self):
+        self.assertEqual(ei.normalize("I'm not sure I follow."), "im not sure i follow")
+
+    def test_curly_apostrophe_too(self):
+        self.assertEqual(ei.normalize("I don’t know"), ei.normalize("I don't know"))
+
+    def test_zero_width_characters_do_not_split_a_word(self):
+        self.assertEqual(ei.normalize("a﻿b"), "ab")
+        self.assertEqual(ei.normalize("a​b"), "ab")
+
+    def test_word_class_is_ascii_only(self):
+        # Kotlin's `[^\w\s]` is ASCII, so an accented letter is punctuation to it.
+        self.assertEqual(ei.normalize("café visit"), "caf visit")
+
+    def test_contraction_pair_matches_above_threshold(self):
+        # The real consequence: two phrasings of one correction have to collapse.
+        self.assertGreaterEqual(
+            ei.similarity("I'm not sure I follow", "im not sure i follow"), 1.0
+        )
+
+
 class TestSimilarity(unittest.TestCase):
     def test_identical_is_one(self):
         self.assertEqual(ei.similarity("an analgesic", "an analgesic!"), 1.0)

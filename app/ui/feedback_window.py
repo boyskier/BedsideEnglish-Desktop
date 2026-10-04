@@ -6,6 +6,7 @@ from tkinter import ttk, messagebox, filedialog
 from typing import Optional
 
 import config
+from app.analysis import score_scale
 from app.db.queries import get_setting, save_docx_path
 
 
@@ -49,35 +50,54 @@ class FeedbackWindow:
                        "Your results for this session — scores, corrections, and what to practice next."),
         )
 
-        # One-time 'how to read your scores' banner above the tabs (first session).
-        from app.ui import coach
-        coach.maybe_feedback_explainer(self.win)
-
         # Keyless-demo framing: a persistent banner so the user never mistakes the
         # limited demo for the limits of the app.
         self._is_demo = bool(analysis.get("_demo"))
         if self._is_demo:
             self._build_demo_banner(self.win)
 
-        self._notebook = ttk.Notebook(self.win)
-        self._notebook.pack(fill=tk.BOTH, expand=True, padx=6, pady=6)
+        # UI-17: six-group accordion (docs/parity/specs/UI-17.md), replacing the
+        # old eleven-tab Notebook. Declaration order in feedback_layout.FeedbackSection
+        # IS display order — English-first groups lead, CLINICAL sits at the tail.
+        from app.ui import feedback_layout as fl
+        self._fl = fl
+        self._expansion = fl.FeedbackExpansionState(fl.default_expanded_sections())
+        self._accordion_cards: dict = {}
+        self._self_assessment_saved = bool(self._saved_self_scores())
+        self._soap_saved = bool((self.session.get("student_soap_note") or "").strip())
 
-        # Summary first — gives immediate "so what?" before detailed tabs
-        self._build_summary_tab(self._notebook)
-        self._build_next_practice_tab(self._notebook)
-        self._build_scores_tab(self._notebook)
-        self._build_self_assessment_tab(self._notebook)
-        self._build_corrections_tab(self._notebook)
-        if not self._everyday:
-            self._build_checklist_tab(self._notebook)
-        self._build_fluency_tab(self._notebook)
-        self._build_intelligibility_tab(self._notebook)
-        if not self._everyday:
-            self._build_soap_tab(self._notebook)
-        self._build_shadowing_tab(self._notebook)
+        # UI-27: each correction's `decision` field is already stamped by
+        # feedback_engine.run_analysis() at finalize time (fresh sessions) — or
+        # absent (sessions saved before this migration, or the demo path,
+        # which never runs that stamping step), which correctly defaults to
+        # PENDING. Either way this dict is the single source of truth the FIX
+        # group reads and writes for the life of this window.
+        from app.analysis import correction_triage as ctriage
+        self._ctriage = ctriage
+        self._corrections = self.analysis.get("corrections") or []
+        self._correction_decisions = {
+            ctriage.decision_key(c): c.get("decision", ctriage.PENDING)
+            for c in self._corrections if isinstance(c, dict)
+        }
+        self._correction_predictions: dict[str, str] = {}
 
         # Bottom action bar — shared surface + hairline rule (see app.ui.dialogs).
+        # Built before the scrolling body so pack gives it its space first: a
+        # short window shrinks the results, never the buttons that close it.
         action_bar = dialogs.action_bar(self.win)
+
+        self._build_top_of_screen(self.win)
+
+        # The results fill the window's width (a fixed-width column inside a
+        # wide window read like a phone screen), and the mouse wheel is bound
+        # only while the pointer is over them — a window-global binding kept
+        # scrolling a destroyed canvas after this window closed.
+        from app.ui.widgets import ScrollableFrame
+        scroll = ScrollableFrame(self.win, bg=self.win.cget("bg"))
+        scroll.pack(fill=tk.BOTH, expand=True, padx=6, pady=6)
+        self._sections_frame = scroll.scrollable_frame
+
+        self._render_sections()
 
         if self._is_demo:
             # Under demo mode, only show the two requested buttons:
@@ -100,27 +120,41 @@ class FeedbackWindow:
                 self._open_demo_next, variant="primary", scale=dpi_scale,
             ).pack(side=tk.RIGHT, padx=6, pady=6)
         else:
+            # Two rows, so nothing is ever clipped off the right edge at a
+            # normal window width: what to do next (practice, tutor, close) on
+            # top, and the file/export actions beneath.
+            main_row = tk.Frame(action_bar, bg=action_bar.cget("bg"))
+            main_row.pack(fill=tk.X)
+            export_row = tk.Frame(action_bar, bg=action_bar.cget("bg"))
+            export_row.pack(fill=tk.X)
+
+            # Packed first so it keeps its place however narrow the window is.
+            ttk.Button(main_row, text=t("feedback.close", "Close"), command=self._on_destroy).pack(side=tk.RIGHT, padx=6, pady=(6, 2))
+
             # "Practice again" — keep window open so user can still review corrections
             corrections = analysis.get("corrections") or []
             if corrections and on_practice_again:
                 dialogs.button(
-                    action_bar,
+                    main_row,
                     t("feedback.practice_corrections", "↩  Practice these {n} corrections", n=len(corrections)),
                     self._practice_again, variant="accent", scale=dpi_scale,
-                ).pack(side=tk.LEFT, padx=6, pady=6)
+                ).pack(side=tk.LEFT, padx=6, pady=(6, 2))
 
-            ttk.Button(action_bar, text=t("feedback.export_anki", "Export Anki"), command=self._export_anki).pack(side=tk.LEFT, padx=4, pady=6)
-            ttk.Button(action_bar, text=t("feedback.save_docx", "Save Docx Report"), command=self._save_docx).pack(side=tk.LEFT, padx=4, pady=6)
-            ttk.Button(action_bar, text=t("feedback.copy_share", "Copy Share Card"), command=self._copy_share_card).pack(side=tk.LEFT, padx=4, pady=6)
-            ttk.Button(action_bar, text=t("feedback.share_image", "Save Card Image"), command=self._save_share_card_image).pack(side=tk.LEFT, padx=4, pady=6)
-            if not self._everyday:
-                ttk.Button(
-                    action_bar,
-                    text=t("feedback.debrief", "Debrief with AI Tutor"),
-                    command=self._open_debrief,
-                ).pack(side=tk.LEFT, padx=4, pady=6)
+            # UI-22: the Speaking Tutor/English Coach now covers everyday
+            # sessions too (its own title/opener already adapt to domain) —
+            # unlike the old Socratic-clinical debrief this replaced, it is
+            # no longer clinical-only.
+            ttk.Button(
+                main_row,
+                text=(t("feedback.coach", "English Coach") if self._everyday
+                      else t("feedback.debrief", "Speaking Tutor")),
+                command=self._open_debrief,
+            ).pack(side=tk.LEFT, padx=4, pady=(6, 2))
 
-            ttk.Button(action_bar, text=t("feedback.close", "Close"), command=self._on_destroy).pack(side=tk.RIGHT, padx=6, pady=6)
+            ttk.Button(export_row, text=t("feedback.export_anki", "Export Anki"), command=self._export_anki).pack(side=tk.LEFT, padx=(6, 4), pady=(2, 6))
+            ttk.Button(export_row, text=t("feedback.save_docx", "Save Docx Report"), command=self._save_docx).pack(side=tk.LEFT, padx=4, pady=(2, 6))
+            ttk.Button(export_row, text=t("feedback.copy_share", "Copy Share Card"), command=self._copy_share_card).pack(side=tk.LEFT, padx=4, pady=(2, 6))
+            ttk.Button(export_row, text=t("feedback.share_image", "Save Card Image"), command=self._save_share_card_image).pack(side=tk.LEFT, padx=4, pady=(2, 6))
 
         # Auto-save docx if enabled
         if get_setting("auto_save_docx") == "true":
@@ -139,6 +173,312 @@ class FeedbackWindow:
                             mode=session.get("mode"))
         except Exception:
             pass
+
+    # ── UI-17 top-of-screen (outside every accordion group) ────────────────────
+
+    def _build_top_of_screen(self, parent: tk.Widget) -> None:
+        """docs/parity/specs/UI-17.md §"상단" — case name, AI-report entry point
+        ②, then the one-time banner priority queue. OpenBookUsedBadge (UI-02)
+        and PhrasebookRecapCard (UI-03) are not built yet, so this section
+        degrades gracefully when their data is absent."""
+        from app.i18n import t
+
+        # The learner-facing case name, not the internal id ("found_001").
+        case_name = str(self.session.get("case_name") or self.session.get("case_id") or "").strip()
+        # One header row: the case on the left, the report entry point on the
+        # right — stacking them cost a whole row of the results' height.
+        head = tk.Frame(parent)
+        head.pack(fill=tk.X, padx=12, pady=(8, 0))
+        if not self._is_demo and self.analysis.get("summary_feedback"):
+            ttk.Button(head, text=t("ai_report.entry_btn", "⚑ Report"),
+                       command=self._report_summary_feedback).pack(side=tk.RIGHT)
+        if case_name:
+            tk.Label(head, text=case_name, font=("Segoe UI", 13, "bold"),
+                     anchor="w").pack(side=tk.LEFT, fill=tk.X, expand=True)
+
+        self._banner_area = tk.Frame(parent)
+        self._banner_area.pack(fill=tk.X)
+        self._render_banner()
+
+    def _is_live_session(self) -> bool:
+        """Cost primer / reminder opt-in only make sense for a real voice
+        session — a demo or a typed/imported transcript burned no API quota
+        and has no "come back tomorrow" moment to earn."""
+        backend = str(self.session.get("voice_backend") or "").lower()
+        return not self._is_demo and backend not in ("demo", "imported")
+
+    def _render_banner(self) -> None:
+        for child in self._banner_area.winfo_children():
+            child.destroy()
+        from app.i18n import t
+        from app.ui import coach
+
+        if getattr(self, "_reminder_scheduled", False):
+            self._render_dismissible_note(
+                t("early.reminder_scheduled", "Reminder set — see you tomorrow!"))
+            return
+
+        locked = bool(self.analysis.get("evaluation_locked") or self._is_demo)
+        live = self._is_live_session()
+        banner = self._fl.active_feedback_banner(
+            explainer_pending=not coach.seen(coach.KEY_FEEDBACK_EXPLAINER),
+            cost_primer_pending=live and not locked and not coach.seen(coach.KEY_FIRST_COST_PRIMER),
+            reminder_pending=live and not coach.seen(coach.KEY_REMINDER_OPTIN),
+        )
+        if getattr(self, "_banner_dismissed", False):
+            banner = None
+        if banner is None:
+            return
+
+        # "Seen" is recorded only once the banner actually reaches the screen —
+        # marking all three up front would silently burn the two the queue
+        # never showed (docs/parity/specs/UI-17.md §배너 우선순위 큐).
+        if banner == self._fl.FeedbackBanner.EXPLAINER:
+            coach.mark_seen(coach.KEY_FEEDBACK_EXPLAINER)
+            self._render_dismissible_note(t(
+                "coach.feedback_explainer",
+                "👋 First feedback! Each group covers one thing — Overview is the "
+                "big picture, Fix is what to correct, and nothing here is graded "
+                "for real, it's practice."))
+        elif banner == self._fl.FeedbackBanner.COST_PRIMER:
+            coach.mark_seen(coach.KEY_FIRST_COST_PRIMER)
+            self._render_dismissible_note(t(
+                "early.cost_primer",
+                "This analysis used a small amount of your free API quota — most "
+                "learners can practice for weeks before it runs low."))
+        else:
+            from app.ui.feedback_subpanels import ReminderOptInCard
+            card = ReminderOptInCard(
+                self._banner_area, on_opt_in=self._on_reminder_opt_in,
+                on_decline=self._on_reminder_decline, t=t,
+            )
+            card.pack(fill=tk.X, pady=(6, 0))
+
+    def _render_dismissible_note(self, text: str) -> None:
+        from app.ui import theme
+        p = theme.PALETTE
+        bar = tk.Frame(self._banner_area, bg=p["info_bg"], highlightbackground=p["border"],
+                       highlightthickness=1)
+        bar.pack(fill=tk.X, pady=(6, 0))
+        tk.Label(bar, text=text, font=("Segoe UI", 9), bg=p["info_bg"], fg=p["info_ink"],
+                 wraplength=680, justify=tk.LEFT).pack(side=tk.LEFT, fill=tk.X, expand=True,
+                                                        padx=10, pady=6)
+        dismiss = tk.Label(bar, text="✕", font=("Segoe UI", 10, "bold"), bg=p["info_bg"],
+                           fg=p["info_ink"], cursor="hand2")
+        dismiss.pack(side=tk.RIGHT, padx=(4, 8))
+        dismiss.bind("<Button-1>", lambda e: self._dismiss_banner())
+
+    def _dismiss_banner(self) -> None:
+        self._banner_dismissed = True
+        self._render_banner()
+
+    def _on_reminder_opt_in(self) -> None:
+        """Records the choice for INF-08's worker to read once it exists.
+        INF-08 (background jobs + notifications) is still MISSING, so this
+        does not yet schedule a real OS notification — see
+        docs/parity/specs/UI-29.md #7."""
+        from app.ui import coach
+        from app.db.queries import set_setting
+        coach.mark_seen(coach.KEY_REMINDER_OPTIN)
+        set_setting("practice_reminder_enabled", "true")
+        self._reminder_scheduled = True
+        self._render_banner()
+
+    def _on_reminder_decline(self) -> None:
+        from app.ui import coach
+        coach.mark_seen(coach.KEY_REMINDER_OPTIN)
+        self._banner_dismissed = True
+        self._render_banner()
+
+    # ── UI-17 accordion groups ──────────────────────────────────────────────────
+
+    def _render_sections(self) -> None:
+        fl = self._fl
+        sections = fl.feedback_sections(self._everyday)
+        for section in sections:
+            headline = self._section_headline(section)
+            card = fl.FeedbackAccordionCard(
+                self._sections_frame,
+                title=self._section_title(section),
+                headline=headline,
+                expanded=self._expansion.is_expanded(section),
+                on_toggle=lambda s=section: self._toggle_section(s),
+            )
+            card.pack(fill=tk.X, pady=6)
+            self._accordion_cards[section] = card
+            if self._expansion.is_expanded(section):
+                self._render_section_body(section, card.body)
+
+    def _toggle_section(self, section) -> None:
+        self._expansion.toggle(section)
+        card = self._accordion_cards[section]
+        expanded = self._expansion.is_expanded(section)
+        card.set_expanded(expanded)
+        if expanded and not card.body.winfo_children():
+            self._render_section_body(section, card.body)
+
+    def _section_title(self, section) -> str:
+        from app.i18n import t
+        fl = self._fl
+        defaults = {
+            fl.FeedbackSection.OVERVIEW: "Overview",
+            fl.FeedbackSection.FIX: "Fix & practice",
+            fl.FeedbackSection.DELIVERY: "Delivery",
+            fl.FeedbackSection.REFLECT: "Reflect & next",
+            fl.FeedbackSection.TRANSCRIPT: "Transcript",
+            fl.FeedbackSection.CLINICAL: "Clinical realism",
+        }
+        return t(section.label_key, defaults[section])
+
+    def _section_headline(self, section) -> str:
+        from app.i18n import t
+        fl = self._fl
+        if section == fl.FeedbackSection.OVERVIEW:
+            return fl.overview_headline(self.analysis, t)
+        if section == fl.FeedbackSection.FIX:
+            stats = fl.correction_triage_stats(self._corrections, self._correction_decisions)
+            return fl.corrections_headline(stats, bool(self.analysis.get("evaluation_locked")), t)
+        if section == fl.FeedbackSection.DELIVERY:
+            return fl.delivery_headline(self.analysis.get("fluency_metrics"),
+                                         self.analysis.get("intelligibility"))
+        if section == fl.FeedbackSection.REFLECT:
+            plan = self._next_practice_plan()
+            return fl.reflect_headline(len(plan), self._self_assessment_saved, t)
+        if section == fl.FeedbackSection.TRANSCRIPT:
+            try:
+                turns = json.loads(self.session.get("raw_transcript") or "[]")
+            except Exception:
+                turns = []
+            return fl.transcript_headline(len(turns), t)
+        if section == fl.FeedbackSection.CLINICAL:
+            return fl.clinical_headline(self.analysis.get("checklist_results") or [],
+                                         self._soap_saved, t)
+        return ""
+
+    def _next_practice_plan(self) -> list:
+        if self._is_demo:
+            return []
+        from app.analysis.learning_roadmap import build_post_session_practice_plan
+        return build_post_session_practice_plan(self.analysis, self.session)
+
+    def _render_section_body(self, section, parent: tk.Widget) -> None:
+        fl = self._fl
+        if section == fl.FeedbackSection.OVERVIEW:
+            self._build_summary_tab(parent)
+            ttk.Separator(parent).pack(fill=tk.X, pady=8)
+            self._build_scores_tab(parent)
+        elif section == fl.FeedbackSection.FIX:
+            self._build_corrections_tab(parent)
+            ttk.Separator(parent).pack(fill=tk.X, pady=8)
+            self._build_shadowing_tab(parent)
+        elif section == fl.FeedbackSection.DELIVERY:
+            self._build_fluency_tab(parent)
+            ttk.Separator(parent).pack(fill=tk.X, pady=8)
+            self._build_intelligibility_tab(parent)
+        elif section == fl.FeedbackSection.REFLECT:
+            self._build_reflect_group(parent)
+        elif section == fl.FeedbackSection.TRANSCRIPT:
+            self._build_transcript_tab(parent)
+        elif section == fl.FeedbackSection.CLINICAL:
+            self._build_clinical_group(parent)
+
+    def _build_reflect_group(self, parent: tk.Widget) -> None:
+        """REFLECT = session reflection (UI-29 #2) + next-practice plan +
+        self-assessment (opt-in, 0-100 scale per LOG-32)."""
+        if not self.analysis.get("evaluation_locked") and not self._is_demo:
+            self._build_session_reflection(parent)
+            ttk.Separator(parent).pack(fill=tk.X, pady=8)
+        self._build_next_practice_tab(parent)
+        ttk.Separator(parent).pack(fill=tk.X, pady=8)
+        self._build_self_assessment_tab(parent)
+
+    def _build_session_reflection(self, parent: tk.Widget) -> None:
+        """UI-29 #2 — LOG-18's feeling picker, unwired until now."""
+        from app.analysis import session_reflection
+        from app.db import queries as q
+        from app.i18n import t
+
+        session_id = self.session.get("id")
+        sessions = q.list_sessions(limit=50)
+        reason = None
+        if session_id:
+            reason = session_reflection.automatic_prompt_reason(
+                sessions, session_id,
+                q.get_setting(session_reflection.LAST_AUTO_DATE_KEY, ""),
+                int(q.get_setting(session_reflection.LAST_AUTO_SESSION_KEY, "0") or 0),
+            )
+        history = session_reflection.parse_history(
+            q.get_setting(session_reflection.HISTORY_KEY, "[]"))
+        selected = next((r["feeling"] for r in history if r["session_id"] == session_id), None)
+
+        from app.ui.feedback_subpanels import SessionReflectionBlock
+
+        def on_select(feeling: str) -> None:
+            import datetime
+            today = datetime.date.today().isoformat()
+            new_history = session_reflection.record(
+                q.get_setting(session_reflection.HISTORY_KEY, "[]"),
+                session_id or 0, feeling, today, reason or "manual",
+            )
+            q.set_setting(session_reflection.HISTORY_KEY, new_history)
+            if reason:
+                q.set_setting(session_reflection.LAST_AUTO_DATE_KEY, today)
+                q.set_setting(session_reflection.LAST_AUTO_SESSION_KEY, str(session_id or 0))
+            self._refresh_reflect_group(parent)
+
+        plan_count = len(self._next_practice_plan())
+        SessionReflectionBlock(
+            parent, prompt_reason=reason, selected_feeling=selected, plan_count=plan_count,
+            on_select_feeling=on_select,
+            on_practice_now=self._open_debrief,
+            t=t,
+        ).pack(fill=tk.X, pady=(0, 4))
+
+    def _refresh_reflect_group(self, parent: tk.Widget) -> None:
+        for child in parent.winfo_children():
+            child.destroy()
+        self._build_reflect_group(parent)
+        card = self._accordion_cards.get(self._fl.FeedbackSection.REFLECT)
+        # Headline text lives in the (already-drawn) card header — not refreshed
+        # here since only the feeling selection changed, not the plan/self-check.
+
+    def _build_clinical_group(self, parent: tk.Widget) -> None:
+        """CLINICAL = misconception review (UI-29 #3/#4) + checklist + SOAP
+        (restructured per UI-29 #10: your note, AI note, reference note)."""
+        from app.analysis import misconception_review
+        from app.i18n import t
+
+        if self.analysis.get("evaluation_locked"):
+            from app.ui.feedback_subpanels import LockedFeedbackPanel
+            LockedFeedbackPanel(parent, t(
+                "demo.locked_clinical",
+                "Clinical-realism review — misconception check, checklist, and "
+                "SOAP comparison — unlocks with your free key.")).pack(fill=tk.X)
+            return
+
+        findings = misconception_review.parse_json(
+            self.analysis.get("misconception_review_json")
+            or json.dumps(self.analysis.get("misconception_review") or []))
+        if findings:
+            from app.ui.feedback_subpanels import MisconceptionReviewBlock
+            MisconceptionReviewBlock(
+                parent, findings, on_deep_review=self._request_deep_review, t=t,
+            ).pack(fill=tk.X, pady=(0, 8))
+            ttk.Separator(parent).pack(fill=tk.X, pady=8)
+
+        self._build_checklist_tab(parent)
+        ttk.Separator(parent).pack(fill=tk.X, pady=8)
+        self._build_soap_tab(parent)
+
+    def _request_deep_review(self, finding: dict, on_done) -> None:
+        from app.db import queries as q
+        from app.ui.feedback_subpanels import request_deep_clinical_review
+
+        case_json = self.session.get("raw_case_json") or "{}"
+        native_language = q.get_setting("native_language", "ko")
+        backend = q.get_setting("feedback_backend", "gemini")
+        request_deep_clinical_review(
+            finding, case_json, native_language, backend, on_done, self.win)
 
     # ── Keyless-demo framing ──────────────────────────────────────────────────
 
@@ -235,9 +575,21 @@ class FeedbackWindow:
         )
 
     def _on_destroy(self) -> None:
-        if self._on_close_cb:
-            self._on_close_cb()
-        self.win.destroy()
+        # Shadowing audio must not keep playing from a window that is gone.
+        player = getattr(self, "_shadow_player", None)
+        if player is not None:
+            try:
+                player.stop()
+            except Exception:
+                pass
+            self._shadow_player = None
+        try:
+            if self._on_close_cb:
+                self._on_close_cb()
+        finally:
+            # A failing refresh hook (History, milestones) must never leave the
+            # learner with a Feedback window that refuses to close.
+            self.win.destroy()
         # The tour just finished and the user closed the window without an
         # explicit choice (X button, not "Try another" / "See what unlocks")
         # — this is the last, strongest unlock ask, shown at most once a day
@@ -256,11 +608,11 @@ class FeedbackWindow:
             except Exception:
                 pass
 
-    def _build_next_practice_tab(self, nb: ttk.Notebook) -> None:
+    def _build_next_practice_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
 
-        frame = tk.Frame(nb, bg="#ffffff")
-        nb.add(frame, text=t("feedback.next_practice_tab", "Next Practice"))
+        frame = tk.Frame(parent, bg="#ffffff")
+        frame.pack(fill=tk.BOTH, expand=True)
 
         if self._is_demo:
             self._demo_locked_panel(frame, t(
@@ -350,7 +702,7 @@ class FeedbackWindow:
                 saved.setdefault(key, value)
         return saved
 
-    def _build_self_assessment_tab(self, nb: ttk.Notebook) -> None:
+    def _build_self_assessment_tab(self, parent: tk.Widget) -> None:
         """Allow the user to rate their own performance after seeing the summary.
 
         Scores are saved to the DB and the delta vs. AI is reflected in the
@@ -372,18 +724,22 @@ class FeedbackWindow:
         if not metrics:
             return  # No metrics to rate — skip this tab entirely
 
-        frame = tk.Frame(nb, bg="#f8fafc")
-        nb.add(frame, text=t("feedback.self_assessment_tab", "Self-Assessment"))
+        frame = tk.Frame(parent, bg="#f8fafc")
+        frame.pack(fill=tk.BOTH, expand=True)
 
         tk.Label(frame, text=t("feedback.self_assessment_q", "How did you feel you performed?"),
                  font=("Segoe UI", 11, "bold"), bg="#f8fafc").pack(pady=(16, 2))
         tk.Label(frame,
-                 text=t("feedback.self_assessment_hint", "Rate yourself on each dimension then click Submit  (0 = poor · 10 = excellent)"),
+                 text=t("feedback.self_assessment_hint",
+                        "Rate yourself on each dimension then click Submit  (0 = poor · 100 = excellent)"),
                  font=("Segoe UI", 9), foreground="#6b7280", bg="#f8fafc").pack(pady=(0, 12))
 
-        self._sa_sliders: dict[str, tk.DoubleVar] = {}
+        self._sa_sliders: dict[str, tk.IntVar] = {}
 
-        # Pre-fill with any previously saved self scores
+        # Pre-fill with any previously saved self scores. LOG-32: the storage
+        # scale is 0-100 integer, but rows written before that migration are
+        # 0-10 — lift them the same way the Scores tab's bar already does.
+        from app.analysis import score_scale
         saved = self._saved_self_scores()
 
         sliders_frame = tk.Frame(frame, bg="#f8fafc")
@@ -395,15 +751,20 @@ class FeedbackWindow:
             tk.Label(row, text=label, width=26, anchor="w",
                      font=("Segoe UI", 10), bg="#f8fafc").pack(side=tk.LEFT)
             initial = saved.get(key)
-            var = tk.DoubleVar(value=float(initial) if initial is not None else 5.0)
+            if initial is not None:
+                initial_val = float(initial)
+                initial_val = initial_val * 10 if 0 < initial_val <= 10 else initial_val
+            else:
+                initial_val = float(score_scale.SELF_ASSESSMENT_DEFAULT)
+            var = tk.IntVar(value=round(initial_val))
             self._sa_sliders[key] = var
-            scale = ttk.Scale(row, from_=0, to=10, orient=tk.HORIZONTAL,
+            scale = ttk.Scale(row, from_=0, to=score_scale.STORAGE_MAX, orient=tk.HORIZONTAL,
                               variable=var, length=200)
             scale.pack(side=tk.LEFT, padx=8)
-            val_lbl = tk.Label(row, text=f"{var.get():.1f}", width=4,
+            val_lbl = tk.Label(row, text=str(var.get()), width=4,
                                font=("Segoe UI", 10), bg="#f8fafc")
             val_lbl.pack(side=tk.LEFT)
-            scale.config(command=lambda v, lbl=val_lbl: lbl.config(text=f"{float(v):.1f}"))
+            scale.config(command=lambda v, lbl=val_lbl: lbl.config(text=str(round(float(v)))))
 
         self._sa_status_var = tk.StringVar(value="")
         tk.Label(frame, textvariable=self._sa_status_var, bg="#f8fafc",
@@ -415,7 +776,8 @@ class FeedbackWindow:
     def _submit_self_assessment(self) -> None:
         import json as _json
         from app.db import queries as _q
-        self_scores = {k: round(v.get(), 1) for k, v in self._sa_sliders.items()}
+        from app.i18n import t
+        self_scores = {k: int(round(v.get())) for k, v in self._sa_sliders.items()}
         session_id = self.session.get("id")
         if session_id:
             _q.save_self_scores(session_id, self_scores)
@@ -442,17 +804,18 @@ class FeedbackWindow:
                 self.session[col] = v
         for metric in getattr(self, "_score_self_areas", {}):
             self._render_self_score(metric)
-        self._sa_status_var.set("Saved — the Scores tab now includes your rating and delta.")
-        if hasattr(self, "_scores_tab_frame"):
-            self._notebook.select(self._scores_tab_frame)
+        self._sa_status_var.set(t(
+            "feedback.self_assessment_saved",
+            "Saved — see your rating and delta in the Overview group above."))
+        self._self_assessment_saved = True
 
     # ── Scores Tab ────────────────────────────────────────────────────────────
 
-    def _build_scores_tab(self, nb: ttk.Notebook) -> None:
+    def _build_scores_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb)
+        frame = tk.Frame(parent)
         self._scores_tab_frame = frame
-        nb.add(frame, text=t("feedback.scores_tab", "Scores"))
+        frame.pack(fill=tk.BOTH, expand=True)
 
         if self._is_demo:
             self._demo_locked_panel(frame, (
@@ -495,6 +858,11 @@ class FeedbackWindow:
                 card, text=title, font=("Segoe UI", 10, "bold"), bg=bg, fg="#111827",
                 wraplength=700, justify=tk.LEFT,
             ).pack(anchor="w", padx=10, pady=(8, 2))
+            # UI-29 #9 — the LOW/MEDIUM/HIGH badge Android puts next to the score.
+            from app.ui.feedback_subpanels import evidence_confidence_badge
+            word_count = (self.analysis.get("fluency_metrics") or {}).get("user_word_count")
+            evidence_confidence_badge(card, conf, word_count=word_count, t=t).pack(
+                anchor="w", padx=10, pady=(0, 4))
             tk.Label(
                 card, text=reliability.get("notice", ""),
                 font=("Segoe UI", 9), bg=bg, fg="#374151",
@@ -517,7 +885,7 @@ class FeedbackWindow:
             bar_frame.pack(fill=tk.X, padx=10, pady=4)
 
             # Claude score bar
-            self._draw_score_bar(bar_frame, f"Claude: {score:.1f}/10", score, "#3b82f6")
+            self._draw_score_bar(bar_frame, f"AI: {score:.0f}/100", score, "#3b82f6")
             self_area = tk.Frame(card, bg="#f0f9ff")
             self_area.pack(fill=tk.X, padx=10, pady=(0, 4))
             self._score_self_areas[metric] = (self_area, score, label)
@@ -539,7 +907,7 @@ class FeedbackWindow:
             self_val = float(self_val)
         except (TypeError, ValueError):
             return
-        self._draw_score_bar(area, f"Self: {self_val:.1f}/10", self_val, "#10b981")
+        self._draw_score_bar(area, f"Self: {self_val:.0f}/100", self_val, "#10b981")
         d = (self.analysis.get("self_assessment_delta") or {}).get(metric)
         if d is None:
             # Self scores are stored after the AI response. Recompute on reopen
@@ -583,16 +951,20 @@ class FeedbackWindow:
         bar_bg = tk.Frame(row, bg="#e5e7eb", width=300, height=16)
         bar_bg.pack(side=tk.LEFT, padx=4)
         bar_bg.pack_propagate(False)
-        clamped = max(0.0, min(value, 10.0))
-        fill_w = int(300 * clamped / 10)
+        # Scores are stored 0-100 (LOG-32). Legacy rows written before that
+        # migration are 0-10 and would otherwise render as a 1%-wide sliver, so
+        # they are lifted here the same way Kotlin's Diagnostic does it.
+        value = value * 10 if 0 < value <= 10 else value
+        clamped = max(0.0, min(value, float(score_scale.STORAGE_MAX)))
+        fill_w = int(300 * clamped / score_scale.STORAGE_MAX)
         tk.Frame(bar_bg, bg=color, width=fill_w, height=16).place(x=0, y=0)
 
     # ── Checklist Tab ─────────────────────────────────────────────────────────
 
-    def _build_checklist_tab(self, nb: ttk.Notebook) -> None:
+    def _build_checklist_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb)
-        nb.add(frame, text=t("feedback.checklist_tab", "Checklist"))
+        frame = tk.Frame(parent)
+        frame.pack(fill=tk.BOTH, expand=True)
 
         if self._is_demo:
             self._demo_locked_panel(frame, t(
@@ -659,10 +1031,13 @@ class FeedbackWindow:
 
     # ── SOAP Tab ──────────────────────────────────────────────────────────────
 
-    def _build_soap_tab(self, nb: ttk.Notebook) -> None:
+    def _build_soap_tab(self, parent: tk.Widget) -> None:
+        """UI-29 #10 — three parts: ① the learner's own SOAP note (editable,
+        saved to the same `student_soap_note` column the pre-session dialog
+        writes), ② the AI-generated note, ③ the case's reference note."""
         from app.i18n import t
-        frame = tk.Frame(nb)
-        nb.add(frame, text=t("feedback.soap_tab", "SOAP"))
+        frame = tk.Frame(parent)
+        frame.pack(fill=tk.BOTH, expand=True)
 
         if self._is_demo:
             self._demo_locked_panel(frame, t(
@@ -671,7 +1046,16 @@ class FeedbackWindow:
                 "reference to compare against — unlocks with your free key."))
             return
 
+        self._build_student_soap_editor(frame)
+        ttk.Separator(frame).pack(fill=tk.X, pady=8)
+
         soap = self.analysis.get("soap_note")
+        if isinstance(soap, str):
+            # The schema asks for an object, but providers sometimes answer with
+            # the whole note in one labelled string. Split it here rather than
+            # letting make_soap_panel call .get() on a str and take the tab down.
+            from app.analysis.soap_note_formatter import soap_sections
+            soap = soap_sections(soap) or None
         ref_soap_str = self.session.get("reference_soap")
         if not ref_soap_str and self.session.get("raw_case_json"):
             try:
@@ -690,7 +1074,12 @@ class FeedbackWindow:
         paned = ttk.PanedWindow(frame, orient=tk.HORIZONTAL)
         paned.pack(fill=tk.BOTH, expand=True, padx=6, pady=6)
 
-        def make_soap_panel(title: str, soap_dict: Optional[dict]) -> tk.Frame:
+        from app.analysis.soap_note_formatter import (
+            format_soap_subjective, not_elicited_ranges,
+        )
+
+        def make_soap_panel(title: str, soap_dict: Optional[dict],
+                            mark_not_elicited: bool = False) -> tk.Frame:
             panel = tk.Frame(paned)
             tk.Label(panel, text=title, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=4)
             if not soap_dict:
@@ -698,15 +1087,56 @@ class FeedbackWindow:
                 return panel
             for key, label in [("subjective", "S"), ("objective", "O"), ("assessment", "A"), ("plan", "P")]:
                 tk.Label(panel, text=f"{label}:", font=("Segoe UI", 10, "bold"), foreground="#1d4ed8").pack(anchor="w", padx=4, pady=(6, 0))
+                # Subjective arrives as the six history-taking subsections;
+                # everything else is plain text. The formatter passes an older
+                # plain-string subjective through untouched.
+                body = (format_soap_subjective(soap_dict.get(key))
+                        if key == "subjective" else str(soap_dict.get(key) or ""))
                 # NB: must not be named ``t`` — that would shadow the i18n
                 # lookup above and make the empty-panel branch crash.
-                txt = tk.Text(panel, wrap=tk.WORD, height=4, font=("Segoe UI", 10), bg="#f8fafc", relief=tk.FLAT)
-                txt.insert("1.0", soap_dict.get(key, ""))
+                txt = tk.Text(panel, wrap=tk.WORD,
+                              height=7 if key == "subjective" else 4,
+                              font=("Segoe UI", 10), bg="#f8fafc", relief=tk.FLAT)
+                txt.insert("1.0", body)
+                if mark_not_elicited:
+                    # The colour is decided here, never by the model: the
+                    # evaluator is told to emit the plain marker and no markup,
+                    # so a provider cannot forget the visual signal that
+                    # separates "never asked" from "the patient said no".
+                    txt.tag_configure("not_elicited", foreground="#dc2626",
+                                      font=("Segoe UI", 10, "bold"))
+                    # Tk 8.6 counts an emoji as two indices, Python as one;
+                    # shift Python offsets by the astral characters before them
+                    # whenever this Tk build does so (Tk 9 does not).
+                    try:
+                        tk_len = int(txt.count("1.0", "end-1c", "chars")[0])
+                    except Exception:
+                        tk_len = len(body)
+                    astral_extra = 1 if tk_len > len(body) else 0
+
+                    def _tk_off(i: int) -> int:
+                        return i + astral_extra * sum(
+                            1 for ch in body[:i] if ord(ch) > 0xFFFF)
+
+                    for start, end in not_elicited_ranges(body):
+                        txt.tag_add("not_elicited", f"1.0+{_tk_off(start)}c",
+                                    f"1.0+{_tk_off(end)}c")
                 txt.config(state=tk.DISABLED)
                 txt.pack(fill=tk.X, padx=4, pady=2)
             return panel
 
-        left = make_soap_panel(t("feedback.soap_yours", "Your SOAP Note"), soap)
+        left = make_soap_panel(t("feedback.soap_ai", "AI-generated SOAP"), soap,
+                               mark_not_elicited=True)
+        if soap:
+            tk.Label(
+                left,
+                text=t("feedback.soap_not_elicited_legend",
+                       'Red "Not elicited" marks history you never asked about. '
+                       'A stated denial (e.g. "denies smoking") is a real answer '
+                       'and is written out instead.'),
+                font=("Segoe UI", 8), foreground="#6b7280",
+                wraplength=380, justify=tk.LEFT,
+            ).pack(anchor="w", padx=4, pady=(6, 0))
         paned.add(left, weight=1)
 
         ref_soap = None
@@ -718,12 +1148,61 @@ class FeedbackWindow:
         right = make_soap_panel(t("feedback.soap_reference", "Reference SOAP (Model Answer)"), ref_soap)
         paned.add(right, weight=1)
 
+    def _build_student_soap_editor(self, parent: tk.Widget) -> None:
+        from app.i18n import t
+        from app.db import queries as q
+
+        try:
+            existing = json.loads(self.session.get("student_soap_note") or "{}")
+            if not isinstance(existing, dict):
+                existing = {}
+        except Exception:
+            existing = {}
+
+        header = tk.Frame(parent)
+        header.pack(fill=tk.X)
+        tk.Label(header, text=t("feedback.soap_yours", "Your SOAP Note"),
+                 font=("Segoe UI", 10, "bold")).pack(side=tk.LEFT, anchor="w", pady=4)
+
+        fields: dict[str, tk.Text] = {}
+        for key, label in [("subjective", "S"), ("objective", "O"), ("assessment", "A"), ("plan", "P")]:
+            tk.Label(parent, text=f"{label}:", font=("Segoe UI", 10, "bold"),
+                     foreground="#1d4ed8").pack(anchor="w", padx=4, pady=(6, 0))
+            txt = tk.Text(parent, wrap=tk.WORD, height=3, font=("Segoe UI", 10),
+                          bg="#f8fafc", relief=tk.FLAT)
+            txt.insert("1.0", existing.get(key, ""))
+            txt.pack(fill=tk.X, padx=4, pady=2)
+            fields[key] = txt
+
+        status_var = tk.StringVar(value="")
+
+        def save():
+            note = {k: w.get("1.0", tk.END).strip() for k, w in fields.items()}
+            session_id = self.session.get("id")
+            combined = json.dumps(note)
+            if session_id:
+                q.save_student_soap(session_id, combined)
+            self.session["student_soap_note"] = combined
+            self._soap_saved = bool(any(v.strip() for v in note.values()))
+            status_var.set(t("feedback.soap_saved", "Saved."))
+
+        row = tk.Frame(parent)
+        row.pack(fill=tk.X, pady=(4, 0))
+        ttk.Button(row, text=t("feedback.soap_save_btn", "Save my SOAP note"),
+                   command=save).pack(side=tk.LEFT)
+        tk.Label(row, textvariable=status_var, font=("Segoe UI", 9, "italic"),
+                 foreground="#16a34a").pack(side=tk.LEFT, padx=8)
+
     # ── Corrections Tab ───────────────────────────────────────────────────────
 
-    def _build_corrections_tab(self, nb: ttk.Notebook) -> None:
+    def _build_corrections_tab(self, parent: tk.Widget) -> None:
+        """UI-27 — correction triage ("Spot the issue"): masked cards that
+        reveal only once the learner predicts or decides, plus bulk-accept
+        and a progress bar. `docs/parity/specs/UI-27.md`."""
         from app.i18n import t
-        frame = tk.Frame(nb)
-        nb.add(frame, text=t("feedback.corrections_tab", "Corrections"))
+        self._fix_corrections_frame = tk.Frame(parent)
+        self._fix_corrections_frame.pack(fill=tk.BOTH, expand=True)
+        frame = self._fix_corrections_frame
 
         if self._is_demo:
             self._demo_locked_panel(frame, t(
@@ -732,11 +1211,39 @@ class FeedbackWindow:
                 "phrasing, an explanation, and Anki cards — unlock with your free key."))
             return
 
-        corrections = self.analysis.get("corrections", [])
+        corrections = self._corrections
         if not corrections:
             tk.Label(frame, text=t("feedback.no_corrections", "No corrections — great work!"),
                      font=("Segoe UI", 10), foreground="#16a34a").pack(pady=40)
             return
+
+        ordered = self._fl.order_corrections_by_impact(corrections)
+        self._fix_show_all = getattr(self, "_fix_show_all", False)
+
+        stats = self._fl.correction_triage_stats(corrections, self._correction_decisions)
+        header = tk.Frame(frame, bg="#f8fafc")
+        header.pack(fill=tk.X, padx=4, pady=(4, 8))
+        tk.Label(header, text=t("feedback.review_lesson_title", "Review your corrections"),
+                 font=("Segoe UI", 11, "bold"), bg="#f8fafc").pack(anchor="w")
+        tk.Label(header, text=t(
+            "feedback.correction_auto_note",
+            "High-confidence errors are pre-saved; you decide the rest."),
+            font=("Segoe UI", 9), bg="#f8fafc", foreground="#6b7280").pack(anchor="w")
+        pb = ttk.Progressbar(header, mode="determinate", maximum=max(stats.total, 1),
+                              value=stats.reviewed)
+        pb.pack(fill=tk.X, pady=(6, 2))
+        tk.Label(header, text=t(
+            "feedback.review_lesson_progress", "{done}/{total} reviewed",
+            done=stats.reviewed, total=stats.total),
+            font=("Segoe UI", 9), bg="#f8fafc", foreground="#6b7280").pack(anchor="w")
+
+        if stats.pending_bulk_acceptable > 1:
+            ttk.Button(
+                header, text="✓ " + t(
+                    "feedback.save_all_high_confidence",
+                    "Save all {count} high-confidence errors", count=stats.pending_bulk_acceptable),
+                command=self._accept_all_high_confidence,
+            ).pack(fill=tk.X, pady=(6, 0))
 
         # Build lookup from turn_index → what the student actually said, so we
         # can show context alongside each correction without tab-switching.
@@ -750,47 +1257,328 @@ class FeedbackWindow:
         except Exception:
             pass
 
-        canvas = tk.Canvas(frame, bg="#ffffff")
+        cards_area = tk.Frame(frame, bg="#ffffff")
+        cards_area.pack(fill=tk.BOTH, expand=True)
+
+        visible = ordered if self._fix_show_all else ordered[: self._fl.CORRECTION_PREVIEW_COUNT]
+        for i, corr in enumerate(ordered, 1):
+            if corr not in visible:
+                continue
+            self._render_correction_card(cards_area, corr, i, transcript_map)
+
+        if len(ordered) > self._fl.CORRECTION_PREVIEW_COUNT:
+            toggle_text = (
+                t("feedback.review_show_less", "Show less")
+                if self._fix_show_all else
+                t("feedback.review_show_more", "Show {n} more",
+                  n=len(ordered) - self._fl.CORRECTION_PREVIEW_COUNT)
+            )
+            ttk.Button(frame, text=toggle_text, command=self._toggle_fix_show_all).pack(
+                anchor="w", pady=(4, 0))
+
+        self._fix_redo_area = tk.Frame(frame, bg="#ffffff")
+        self._fix_redo_area.pack(fill=tk.X)
+        self._build_redo_panel(self._fix_redo_area)
+
+    def _toggle_fix_show_all(self) -> None:
+        self._fix_show_all = not getattr(self, "_fix_show_all", False)
+        self._refresh_fix_corrections()
+
+    def _refresh_fix_corrections(self) -> None:
+        """Re-render the corrections card list + progress header in place,
+        after any decision/prediction/bulk-accept changes state.
+
+        A no-op if the FIX group has never been expanded (accordion groups
+        render lazily, §_render_section_body) — an action can still update
+        `self._correction_decisions` and its DB/SRS side effects even when
+        there is no visible card list to refresh yet.
+        """
+        if not hasattr(self, "_fix_corrections_frame") or not self._fix_corrections_frame.winfo_exists():
+            return
+        parent = self._fix_corrections_frame.master
+        self._fix_corrections_frame.destroy()
+        self._build_corrections_tab(parent)
+        fl = self._fl
+        card = self._accordion_cards.get(fl.FeedbackSection.FIX)
+        if card is not None:
+            from app.i18n import t
+            stats = fl.correction_triage_stats(self._corrections, self._correction_decisions)
+            card.set_headline(fl.corrections_headline(
+                stats, bool(self.analysis.get("evaluation_locked")), t))
+
+    def _render_correction_card(self, parent: tk.Widget, corr: dict, index: int,
+                                 transcript_map: dict) -> None:
+        from app.i18n import t
+        ctriage = self._ctriage
+        key = ctriage.decision_key(corr)
+        decision = self._correction_decisions.get(key, ctriage.PENDING)
+        prediction = self._correction_predictions.get(key)
+        revealed = decision != ctriage.PENDING or prediction is not None
+        pronunciation_candidate = "pronunciation" in str(corr.get("category") or "").lower()
+
+        card = tk.Frame(parent, bg="#fff7ed" if not revealed else "#f8fafc",
+                         relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
+        card.pack(fill=tk.X, padx=10, pady=6)
+
+        label = f"#{index} · {corr.get('category', '') if revealed else t('feedback.review_spot_issue', 'Spot the issue')}"
+        tk.Label(card, text=label, font=("Segoe UI", 9, "bold"), bg=card["bg"],
+                 foreground="#92400e").pack(anchor="w", padx=8, pady=(6, 2))
+
+        turn_idx = corr.get("turn_index")
+        context = transcript_map.get(turn_idx, "") if turn_idx is not None else ""
+        if context and revealed:
+            short = (context[:110] + "…") if len(context) > 110 else context
+            tk.Label(card, text=t("feedback.you_said", 'You said: "{short}"', short=short),
+                     font=("Segoe UI", 9, "italic"), bg=card["bg"], foreground="#78350f",
+                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=(0, 2))
+
+        if not revealed and pronunciation_candidate:
+            original_text = t("feedback.review_listen_first", "Listen first, before you look.")
+        else:
+            original_text = corr.get("original", "")
+        tk.Label(
+            card, text=original_text, font=("Segoe UI", 10, "bold" if not revealed else "normal"),
+            bg=card["bg"],
+            foreground="#dc2626" if revealed else "#111827",
+            wraplength=680, justify=tk.LEFT,
+        ).pack(anchor="w", padx=8, pady=2)
+
+        if not revealed:
+            tk.Label(card, text=t("feedback.review_predict_prompt", "Is this a mistake, or not?"),
+                     font=("Segoe UI", 9), bg=card["bg"], foreground="#6b7280",
+                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8)
+            row = tk.Frame(card, bg=card["bg"])
+            row.pack(fill=tk.X, padx=8, pady=(4, 4))
+            ttk.Button(row, text=t("feedback.review_predict_error", "This is a mistake"),
+                       command=lambda: self._predict_correction(corr, True)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
+            ttk.Button(row, text=t("feedback.review_predict_okay", "No, it's fine"),
+                       command=lambda: self._predict_correction(corr, False)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True)
+            ttk.Button(card, text=t("feedback.correction_stt_error", "This was a transcript error"),
+                       command=lambda: self._decide_correction(corr, ctriage.STT_ERROR)).pack(
+                anchor="w", padx=8, pady=(0, 6))
+        else:
+            if prediction is not None:
+                pred_key, pred_default = (
+                    ("feedback.review_prediction_error", "You predicted: mistake")
+                    if prediction == "error" else
+                    ("feedback.review_prediction_okay", "You predicted: fine")
+                )
+                tk.Label(card, text=t(pred_key, pred_default), font=("Segoe UI", 8, "bold"),
+                         bg=card["bg"], foreground="#1d4ed8").pack(anchor="w", padx=8)
+            tk.Label(card, text=corr.get("corrected", ""), font=("Segoe UI", 10, "bold"),
+                     bg=card["bg"], foreground="#16a34a",
+                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=2)
+            type_key, type_default = (
+                ("feedback.correction_type_style", "Style suggestion")
+                if corr.get("feedback_type") == "style" else
+                ("feedback.correction_type_error", "Error")
+            )
+            tk.Label(card, text=t(type_key, type_default), font=("Segoe UI", 8),
+                     bg=card["bg"], foreground="#6b7280").pack(anchor="w", padx=8)
+            if corr.get("explanation"):
+                tk.Label(card, text=corr["explanation"], font=("Segoe UI", 9, "italic"),
+                         bg=card["bg"], foreground="#6b7280",
+                         wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=(2, 2))
+            if corr.get("pattern_id"):
+                tk.Label(card, text=t("feedback.review_rule", "Rule: {value}", value=corr["pattern_id"]),
+                         font=("Segoe UI", 8), bg=card["bg"], foreground="#6b7280").pack(
+                    anchor="w", padx=8)
+            confidence = corr.get("confidence")
+            if confidence is not None:
+                try:
+                    pct = round(float(confidence) * 100)
+                    tk.Label(card, text=t("feedback.correction_confidence",
+                                           "Model confidence: {value}%", value=pct),
+                             font=("Segoe UI", 8), bg=card["bg"], foreground="#6b7280").pack(
+                        anchor="w", padx=8, pady=(0, 4))
+                except (TypeError, ValueError):
+                    pass
+
+        if revealed and decision == ctriage.PENDING:
+            tk.Label(card, text=t("feedback.review_final_decision", "Final decision:"),
+                     font=("Segoe UI", 9, "bold"), bg=card["bg"]).pack(anchor="w", padx=8, pady=(4, 2))
+            row1 = tk.Frame(card, bg=card["bg"])
+            row1.pack(fill=tk.X, padx=8)
+            ttk.Button(row1, text=t("feedback.correction_save", "Save as my error"),
+                       command=lambda: self._decide_correction(corr, ctriage.ACCEPTED)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
+            ttk.Button(row1, text=t("feedback.correction_not_error", "Not an error"),
+                       command=lambda: self._decide_correction(corr, ctriage.NOT_ERROR)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True)
+            row2 = tk.Frame(card, bg=card["bg"])
+            row2.pack(fill=tk.X, padx=8, pady=(4, 8))
+            ttk.Button(row2, text=t("feedback.correction_stt_error", "Transcript error"),
+                       command=lambda: self._decide_correction(corr, ctriage.STT_ERROR)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4))
+            ttk.Button(row2, text=t("feedback.correction_style_only", "Style only"),
+                       command=lambda: self._decide_correction(corr, ctriage.STYLE_ONLY)).pack(
+                side=tk.LEFT, fill=tk.X, expand=True)
+        elif decision != ctriage.PENDING:
+            status_map = {
+                ctriage.ACCEPTED: ("feedback.correction_saved", "Saved to your mistake tracker"),
+                ctriage.NOT_ERROR: ("feedback.correction_marked_not_error", "Marked: not an error"),
+                ctriage.STT_ERROR: ("feedback.correction_marked_stt", "Marked: transcript error"),
+                ctriage.STYLE_ONLY: ("feedback.correction_marked_style", "Marked: style only"),
+            }
+            status_key, status_default = status_map.get(decision, ("", ""))
+            row = tk.Frame(card, bg=card["bg"])
+            row.pack(fill=tk.X, padx=8, pady=(4, 8))
+            tk.Label(row, text=t(status_key, status_default), font=("Segoe UI", 9, "bold"),
+                     bg=card["bg"], foreground="#1d4ed8").pack(side=tk.LEFT)
+            change_btn = tk.Label(row, text=t("feedback.correction_change_decision", "Change decision"),
+                                   font=("Segoe UI", 9, "underline"), bg=card["bg"],
+                                   foreground="#6b7280", cursor="hand2")
+            change_btn.pack(side=tk.RIGHT)
+            change_btn.bind("<Button-1>", lambda _e: self._reset_correction_decision(corr))
+
+    # ── UI-27 triage handlers ────────────────────────────────────────────────
+
+    def _predict_correction(self, correction: dict, predicts_error: bool) -> None:
+        key = self._ctriage.decision_key(correction)
+        self._correction_predictions[key] = "error" if predicts_error else "okay"
+        self._refresh_fix_corrections()
+
+    def _decide_correction(self, correction: dict, decision: str) -> None:
+        locked = bool(self.analysis.get("evaluation_locked"))
+        key = self._ctriage.decision_key(correction)
+        previous = self._correction_decisions.get(key, self._ctriage.PENDING)
+        updated = self._ctriage.decide_correction(
+            correction, decision, self._correction_decisions, locked)
+        if updated is None:
+            return
+        self._correction_decisions = updated
+        self._ctriage.remember_correction_decision(correction, decision)
+
+        session_id = self.session.get("id")
+        if decision == self._ctriage.ACCEPTED and previous != self._ctriage.ACCEPTED:
+            from app.analysis.srs_engine import ingest_corrections
+            if session_id:
+                ingest_corrections([correction], session_id)
+        elif previous == self._ctriage.ACCEPTED and decision != self._ctriage.ACCEPTED:
+            self._remove_correction_from_srs(correction)
+
+        self._persist_correction_decisions()
+        self._refresh_fix_corrections()
+
+    def _reset_correction_decision(self, correction: dict) -> None:
+        locked = bool(self.analysis.get("evaluation_locked"))
+        key = self._ctriage.decision_key(correction)
+        previous = self._correction_decisions.get(key)
+        updated = self._ctriage.reset_correction_decision(
+            correction, self._correction_decisions, locked)
+        if updated is None:
+            return
+        self._correction_decisions = updated
+        if previous == self._ctriage.ACCEPTED:
+            self._remove_correction_from_srs(correction)
+        self._persist_correction_decisions()
+        self._refresh_fix_corrections()
+
+    def _accept_all_high_confidence(self) -> None:
+        locked = bool(self.analysis.get("evaluation_locked"))
+        before = dict(self._correction_decisions)
+        updated = self._ctriage.accept_all_high_confidence_corrections(
+            self._corrections, self._correction_decisions, locked)
+        self._correction_decisions = updated
+        session_id = self.session.get("id")
+        newly_accepted = [
+            c for c in self._corrections
+            if isinstance(c, dict)
+            and updated.get(self._ctriage.decision_key(c)) == self._ctriage.ACCEPTED
+            and before.get(self._ctriage.decision_key(c)) != self._ctriage.ACCEPTED
+        ]
+        for c in newly_accepted:
+            self._ctriage.remember_correction_decision(c, self._ctriage.ACCEPTED)
+        if session_id and newly_accepted:
+            from app.analysis.srs_engine import ingest_corrections
+            ingest_corrections(newly_accepted, session_id)
+        self._persist_correction_decisions()
+        self._refresh_fix_corrections()
+
+    def _remove_correction_from_srs(self, correction: dict) -> None:
+        try:
+            from app.db import queries as q
+            q.remove_correction_from_srs(correction, self.session.get("id"))
+        except Exception:
+            pass
+
+    def _persist_correction_decisions(self) -> None:
+        session_id = self.session.get("id")
+        if not session_id:
+            return
+        try:
+            from app.db import queries as q
+            stamped = self._ctriage.persist_decisions_into_corrections(
+                self._corrections, self._correction_decisions, self._correction_predictions)
+            q.update_session_corrections(session_id, json.dumps(stamped))
+            self._corrections = stamped
+            self.analysis["corrections"] = stamped
+        except Exception:
+            pass
+
+    def _build_redo_panel(self, parent: tk.Widget) -> None:
+        """Ledger LOG-06 / UI-29. Say the top corrections out loud, now.
+
+        Below the list rather than above it: the targets are the corrections the
+        learner has just read, and a redo card offered first is a phrase with
+        nothing behind it.
+        """
+        try:
+            from app.analysis import redo_session
+            from app.ui.redo_panel import SpokenRedoPanel
+            targets = redo_session.redo_targets(self.analysis, self._correction_decisions)
+        except Exception:
+            return
+        if not targets:
+            return
+        panel = SpokenRedoPanel(parent, targets)
+        panel.pack(fill=tk.X, padx=10, pady=(4, 10))
+
+    # ── Transcript Tab (UI-12) ──────────────────────────────────────────────────
+
+    def _build_transcript_tab(self, parent: tk.Widget) -> None:
+        """docs/parity/specs/UI-12.md — shared by this window's two entry
+        points (fresh feedback and History's "view feedback" reopen)."""
+        from app.i18n import t
+        from app.ui import theme
+        p = theme.PALETTE
+        frame = tk.Frame(parent, bg=p["surface"])
+        frame.pack(fill=tk.BOTH, expand=True)
+
+        # Not demo-gated (unlike Corrections/SOAP/Shadowing): this is the raw
+        # record of what was said, not an AI-computed insight — the same
+        # "real, computed from your own words" bucket as Fluency/Intelligibility.
+        # Demo sessions are typed (no `learner_audio_path`), so it degrades to
+        # text-only automatically via playable_transcript's own has_audio check.
+        try:
+            raw_transcript = json.loads(self.session.get("raw_transcript") or "[]")
+        except Exception:
+            raw_transcript = []
+        if not raw_transcript:
+            tk.Label(frame, text=t("feedback.no_transcript", "No transcript for this session."),
+                     font=("Segoe UI", 10), foreground="#9ca3af", bg=p["surface"]).pack(pady=40)
+            return
+
+        canvas = tk.Canvas(frame, bg=p["surface"], highlightthickness=0)
         vsb = ttk.Scrollbar(frame, orient=tk.VERTICAL, command=canvas.yview)
         canvas.configure(yscrollcommand=vsb.set)
         vsb.pack(side=tk.RIGHT, fill=tk.Y)
         canvas.pack(fill=tk.BOTH, expand=True)
-        inner = tk.Frame(canvas, bg="#ffffff")
+        inner = tk.Frame(canvas, bg=p["surface"])
         canvas.create_window((0, 0), window=inner, anchor="nw")
         inner.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
 
-        for i, corr in enumerate(corrections, 1):
-            card = tk.Frame(inner, bg="#fff7ed", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
-            card.pack(fill=tk.X, padx=10, pady=6)
-            turn_idx = corr.get("turn_index")
-            turn_label = t("feedback.turn_label", "Turn {n}", n=turn_idx) if turn_idx is not None else "?"
-            tk.Label(card, text=f"#{i}  [{turn_label}]",
-                     font=("Segoe UI", 9, "bold"), bg="#fff7ed", foreground="#92400e").pack(anchor="w", padx=8, pady=(6, 2))
-            # Show what the student actually said at this turn for quick context.
-            context = transcript_map.get(turn_idx, "") if turn_idx is not None else ""
-            if context:
-                short = (context[:110] + "…") if len(context) > 110 else context
-                from app.i18n import t
-                label_text = t("feedback.you_said", 'You said: "{short}"', short=short)
-                tk.Label(card, text=label_text,
-                         font=("Segoe UI", 9, "italic"), bg="#fff7ed", foreground="#78350f",
-                         wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=(0, 2))
-            tk.Label(card, text=f"Original: {corr.get('original', '')}",
-                     font=("Segoe UI", 10), bg="#fff7ed", foreground="#dc2626",
-                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=2)
-            tk.Label(card, text=f"Corrected: {corr.get('corrected', '')}",
-                     font=("Segoe UI", 10), bg="#fff7ed", foreground="#16a34a",
-                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=2)
-            tk.Label(card, text=corr.get("explanation", ""),
-                     font=("Segoe UI", 9, "italic"), bg="#fff7ed", foreground="#6b7280",
-                     wraplength=680, justify=tk.LEFT).pack(anchor="w", padx=8, pady=(2, 8))
+        from app.ui.playable_transcript import render_playable_transcript
+        render_playable_transcript(inner, raw_transcript)
 
     # ── Fluency Tab ───────────────────────────────────────────────────────────
 
-    def _build_fluency_tab(self, nb: ttk.Notebook) -> None:
+    def _build_fluency_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb, bg="#ffffff")
-        nb.add(frame, text=t("feedback.fluency_tab", "Fluency"))
+        frame = tk.Frame(parent, bg="#ffffff")
+        frame.pack(fill=tk.BOTH, expand=True)
 
         fm = self.analysis.get("fluency_metrics", {})
         if not fm:
@@ -905,10 +1693,10 @@ class FeedbackWindow:
 
     # ── Shadowing Tab ─────────────────────────────────────────────────────────
 
-    def _build_intelligibility_tab(self, nb: ttk.Notebook) -> None:
+    def _build_intelligibility_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb, bg="#ffffff")
-        nb.add(frame, text=t("feedback.intelligibility_tab", "Intelligibility"))
+        frame = tk.Frame(parent, bg="#ffffff")
+        frame.pack(fill=tk.BOTH, expand=True)
 
         data = self.analysis.get("intelligibility") or {}
         if not data:
@@ -920,6 +1708,15 @@ class FeedbackWindow:
 
         if self._is_demo:
             self._demo_real_badge(frame)
+
+        # UI-29 #5 — blind-listener observations, unwired render layer. The
+        # underlying acoustic_metrics() data is already merged into this same
+        # `intelligibility` dict by pronunciation_session.merge_into_result
+        # for any live session that captured audio (see session_base.py).
+        blind_area = tk.Frame(frame, bg="#ffffff")
+        blind_area.pack(fill=tk.X, padx=12)
+        from app.ui.feedback_subpanels import render_blind_observation_section
+        render_blind_observation_section(blind_area, data, t=t)
 
         score = data.get("score")
         grade = data.get("grade", "")
@@ -984,10 +1781,10 @@ class FeedbackWindow:
                 wraplength=700, justify=tk.LEFT,
             ).pack(anchor="w", padx=10, pady=(8, 8))
 
-    def _build_shadowing_tab(self, nb: ttk.Notebook) -> None:
+    def _build_shadowing_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb, bg="#ffffff")
-        nb.add(frame, text=t("feedback.shadowing_tab", "Shadowing"))
+        frame = tk.Frame(parent, bg="#ffffff")
+        frame.pack(fill=tk.BOTH, expand=True)
 
         if self._is_demo:
             self._demo_locked_panel(frame, (
@@ -1085,7 +1882,8 @@ class FeedbackWindow:
         def worker():
             from app.analysis.shadowing_engine import synthesize_tts
             result = synthesize_tts(text)
-            self.win.after(0, lambda: self._on_tts_ready(result, btn))
+            from app.ui.ui_dispatch import call_soon
+            call_soon(btn, self._on_tts_ready, result, btn)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -1131,22 +1929,38 @@ class FeedbackWindow:
 
     # ── Summary Tab ───────────────────────────────────────────────────────────
 
-    def _build_summary_tab(self, nb: ttk.Notebook) -> None:
+    def _build_summary_tab(self, parent: tk.Widget) -> None:
         from app.i18n import t
-        frame = tk.Frame(nb)
-        nb.add(frame, text=t("feedback.summary_tab", "Summary"))
+        frame = tk.Frame(parent)
+        frame.pack(fill=tk.BOTH, expand=True)
 
         summary = self.analysis.get("summary_feedback", "")
 
+        # UI-13 · AI-response report entry point ② (surface="feedback_summary").
+        ttk.Button(frame, text=t("ai_report.entry_btn", "⚑ Report"),
+                  command=self._report_summary_feedback).pack(anchor="e",
+                                                               padx=8, pady=(6, 0))
+
         from app.i18n import t as i18n_t
+        # Sized to its own text (re-measured on resize): a fixed-height box
+        # with a scrollbar inside the already-scrolling window left a large
+        # empty panel under a short summary and nested two scroll areas.
         text_widget = tk.Text(frame, wrap=tk.WORD, font=("Segoe UI", 11), bg="#f8fafc", relief=tk.FLAT,
-                    padx=16, pady=12)
-        vsb = ttk.Scrollbar(frame, orient=tk.VERTICAL, command=text_widget.yview)
-        text_widget.configure(yscrollcommand=vsb.set)
-        vsb.pack(side=tk.RIGHT, fill=tk.Y)
-        text_widget.pack(fill=tk.BOTH, expand=True)
+                    padx=16, pady=12, height=4)
+        text_widget.pack(fill=tk.X)
         text_widget.insert("1.0", summary or i18n_t("feedback.no_summary", "No summary feedback available."))
         text_widget.config(state=tk.DISABLED)
+
+        def _fit_height(_event=None) -> None:
+            try:
+                lines = text_widget.count("1.0", "end", "displaylines")
+                lines = int(lines[0]) if lines else 1
+                if int(text_widget.cget("height")) != max(2, lines):
+                    text_widget.config(height=max(2, lines))
+            except (tk.TclError, TypeError, ValueError):
+                pass
+
+        text_widget.bind("<Configure>", _fit_height, add="+")
 
         # Fluency strip — compact, non-judgmental, always visible in Summary
         fm = self.analysis.get("fluency_metrics") or {}
@@ -1207,6 +2021,24 @@ class FeedbackWindow:
                     fill=tk.X, padx=10, pady=(2, 0))
             tk.Frame(promise_box, bg="#eff6ff", height=6).pack()
 
+        # UI-03 §B4 — the Everyday Phrasebook recap, only for Survival/Lounge/
+        # Listening sessions and only when the sheet actually offered something
+        # (matches Open Book's "no aids, no badge" rule).
+        if self._everyday:
+            try:
+                from app.analysis import everyday_phrasebook as _ephrase
+                aids = _ephrase.aids_from_case_json(self.session.get("raw_case_json") or "{}")
+            except Exception:
+                aids = None
+            if aids is not None and aids.any and aids.offered:
+                from app.ui.phrasebook_widgets import PhrasebookRecapCard, open_drill
+                case_name = str(self.session.get("case_name") or "Everyday")
+                PhrasebookRecapCard(
+                    frame, aids.offered, aids.used,
+                    on_drill_unused=lambda unused: open_drill(self.win, unused),
+                    source=f"Everyday · {case_name}",
+                ).pack(fill=tk.X, padx=8, pady=(4, 0))
+
         footer = tk.Frame(frame, bg="#f9fafb")
         footer.pack(fill=tk.X, padx=8, pady=(2, 4))
 
@@ -1232,6 +2064,17 @@ class FeedbackWindow:
                     ).pack(side=tk.RIGHT)
             except Exception:
                 pass
+
+    def _report_summary_feedback(self) -> None:
+        from app.db import queries
+        from app.ui.report_dialogs import show_ai_response_report_dialog
+        show_ai_response_report_dialog(
+            self.win,
+            ai_response=self.analysis.get("summary_feedback", "") or "",
+            surface="feedback_summary",
+            provider=queries.get_setting("feedback_backend", "gemini"),
+            model=str(self.analysis.get("analysis_model") or ""),
+        )
 
     # ── Actions ───────────────────────────────────────────────────────────────
 

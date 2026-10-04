@@ -1,0 +1,258 @@
+{
+  "python_source": "app/analysis/session_mapper.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"turns": [
+        {
+          "role": "doctor",
+          "text": "Good morning."
+        },
+        {
+          "role": "patient",
+          "text": "My chest hurts."
+        },
+        {
+          "role": "user",
+          "text": "Since when?"
+        },
+        {
+          "role": "model",
+          "text": "Two days."
+        },
+        {
+          "role": "system",
+          "text": "Session started."
+        },
+        {
+          "role": "narrator",
+          "text": "[SCENE CHANGE] the pharmacy"
+        },
+        {
+          "role": "assistant",
+          "text": "unknown roles fold into model"
+        }
+      ]},
+      "fn": "to_python_role_transcript_maps",
+      "project": "",
+      "id": "maps_every_role",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Good morning.\"},{\"role\":\"model\",\"text\":\"My chest hurts.\"},{\"role\":\"user\",\"text\":\"Since when?\"},{\"role\":\"model\",\"text\":\"Two days.\"},{\"role\":\"system\",\"text\":\"Session started.\"},{\"role\":\"narrator\",\"text\":\"[SCENE CHANGE] the pharmacy\"},{\"role\":\"model\",\"text\":\"unknown roles fold into model\"}]"
+    },
+    {
+      "args": {"turns": []},
+      "fn": "to_python_role_transcript_maps",
+      "project": "",
+      "id": "maps_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"turns": [
+        {
+          "role": "doctor",
+          "text": ""
+        },
+        {
+          "role": "patient",
+          "text": "   "
+        }
+      ]},
+      "fn": "to_python_role_transcript_maps",
+      "project": "",
+      "id": "maps_blank_text_kept",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"\"},{\"role\":\"model\",\"text\":\"   \"}]"
+    },
+    {
+      "args": {"turns": [
+        {
+          "role": "Doctor",
+          "text": "hi"
+        },
+        {
+          "role": "PATIENT",
+          "text": "hello"
+        }
+      ]},
+      "fn": "to_python_role_transcript_maps",
+      "project": "",
+      "id": "maps_role_case_is_significant",
+      "output_canon": "[{\"role\":\"model\",\"text\":\"hi\"},{\"role\":\"model\",\"text\":\"hello\"}]"
+    },
+    {
+      "args": {"turns": [
+        {
+          "role": "doctor",
+          "text": "Good morning."
+        },
+        {
+          "role": "patient",
+          "text": "My chest hurts."
+        },
+        {
+          "role": "user",
+          "text": "Since when?"
+        },
+        {
+          "role": "model",
+          "text": "Two days."
+        },
+        {
+          "role": "system",
+          "text": "Session started."
+        },
+        {
+          "role": "narrator",
+          "text": "[SCENE CHANGE] the pharmacy"
+        },
+        {
+          "role": "assistant",
+          "text": "unknown roles fold into model"
+        }
+      ]},
+      "fn": "to_python_role_transcript_json",
+      "project": "",
+      "id": "json_every_role",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Good morning.\"},{\"role\":\"model\",\"text\":\"My chest hurts.\"},{\"role\":\"user\",\"text\":\"Since when?\"},{\"role\":\"model\",\"text\":\"Two days.\"},{\"role\":\"system\",\"text\":\"Session started.\"},{\"role\":\"narrator\",\"text\":\"[SCENE CHANGE] the pharmacy\"},{\"role\":\"model\",\"text\":\"unknown roles fold into model\"}]"
+    },
+    {
+      "args": {"turns": []},
+      "fn": "to_python_role_transcript_json",
+      "project": "",
+      "id": "json_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_transcript": "[{\"role\":\"doctor\",\"text\":\"Good morning.\"},{\"role\":\"patient\",\"text\":\"My chest hurts.\"}]"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_doctor_and_patient",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Good morning.\"},{\"role\":\"model\",\"text\":\"My chest hurts.\"}]"
+    },
+    {
+      "args": {"raw_transcript": "[{\"role\":\"system\",\"text\":\"start\"},{\"role\":\"narrator\",\"text\":\"[SCENE CHANGE]\"},{\"role\":\"assistant\",\"text\":\"x\"}]"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_leaves_other_roles_alone",
+      "output_canon": "[{\"role\":\"system\",\"text\":\"start\"},{\"role\":\"narrator\",\"text\":\"[SCENE CHANGE]\"},{\"role\":\"assistant\",\"text\":\"x\"}]"
+    },
+    {
+      "args": {"raw_transcript": "[{\"role\":\"user\",\"text\":\"hi\"},{\"role\":\"model\",\"text\":\"hello\"}]"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_already_python_roles",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"hi\"},{\"role\":\"model\",\"text\":\"hello\"}]"
+    },
+    {
+      "args": {"raw_transcript": "[{\"text\":\"no role at all\"}]"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_missing_role_key",
+      "output_canon": "[{\"role\":\"\",\"text\":\"no role at all\"}]"
+    },
+    {
+      "args": {"raw_transcript": "[]"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_empty_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"raw_transcript": "not json at all"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_malformed_returns_input",
+      "output_canon": "\"not json at all\""
+    },
+    {
+      "args": {"raw_transcript": ""},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_blank_returns_input",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"raw_transcript": "{\"role\":\"doctor\"}"},
+      "fn": "transcript_with_python_roles",
+      "project": "",
+      "id": "remap_object_not_array_returns_input",
+      "output_canon": "{\"role\":\"doctor\"}"
+    },
+    {
+      "args": {"session": {}},
+      "fn": "to_analysis_map",
+      "project": "",
+      "id": "analysis_map_defaults",
+      "output_canon": "{\"id\":0,\"created_at\":\"2026-01-01T00:00:00\",\"mode\":\"encounter\",\"analysis_domain\":\"clinical\",\"case_name\":\"\",\"case_id\":null,\"eval_template\":null,\"voice_backend\":\"gemini\",\"voice_model\":null,\"analysis_model\":null,\"duration_seconds\":0,\"learner_turn_count\":0,\"raw_case_json\":\"{}\",\"raw_claude_response\":null,\"raw_eval_json\":null,\"raw_transcript\":\"[]\",\"corrections\":null,\"anki_cards\":null,\"checklist_results\":null,\"empathy_markers_found\":null,\"grammar_score\":0,\"medical_accuracy_score\":0,\"clinical_reasoning_score\":0,\"professionalism_score\":0,\"fluency_score\":0,\"self_grammar\":0,\"self_medical_accuracy\":0,\"self_clinical_reasoning\":0,\"self_professionalism\":0,\"self_fluency\":0,\"self_scores_json\":null,\"history_completeness\":0,\"ice_elicited\":0,\"student_soap_note\":null,\"soap_note\":null,\"reference_soap\":null,\"summary_feedback\":null,\"debrief_chat\":null,\"debrief_insights\":null,\"docx_path\":null,\"claude_input_tokens\":0,\"claude_output_tokens\":0,\"claude_cached_tokens\":0,\"claude_cost_usd\":0,\"voice_cost_usd\":0,\"total_cost_usd\":0,\"voice_input_text_tokens\":0,\"voice_input_audio_tokens\":0,\"voice_output_text_tokens\":0,\"voice_output_audio_tokens\":0,\"voice_cached_input_text_tokens\":0,\"voice_cached_input_audio_tokens\":0,\"voice_thinking_tokens\":0,\"voice_usage_exact\":false,\"cost_estimated\":true,\"cost_report_path\":null,\"deleted_at\":null,\"user_word_count\":0,\"words_per_minute\":0,\"filler_rate\":0,\"talk_time_ratio\":0}"
+    },
+    {
+      "args": {"session": {
+        "voice_output_text_tokens": 120,
+        "self_clinical_reasoning": 65,
+        "voice_cached_input_audio_tokens": 250,
+        "medical_accuracy_score": 74,
+        "self_professionalism": 80,
+        "self_scores_json": "{\"grammar\":70}",
+        "soap_note": "S: chest pain",
+        "mode": "follow_up",
+        "case_id": "cardio_001",
+        "voice_output_audio_tokens": 6100,
+        "cost_report_path": "C:/exports/cost42.json",
+        "id": 42,
+        "checklist_results": "[{\"item\":\"greeting\",\"passed\":true}]",
+        "empathy_markers_found": "[\"I understand\"]",
+        "grammar_score": 82,
+        "summary_feedback": "Solid history taking.",
+        "raw_eval_json": "{\"_locked\":false}",
+        "total_cost_usd": 0.2152,
+        "self_fluency": 75,
+        "filler_rate": 4.2,
+        "self_medical_accuracy": 60,
+        "voice_cached_input_text_tokens": 30,
+        "analysis_model": "claude-opus-5",
+        "deleted_at": "2026-08-17T10:00:00",
+        "words_per_minute": 96.5,
+        "corrections": "[{\"original\":\"I go\",\"corrected\":\"I went\"}]",
+        "professionalism_score": 91,
+        "analysis_domain": "everyday",
+        "claude_input_tokens": 1200,
+        "self_grammar": 70,
+        "reference_soap": "{\"S\":\"chest pain\"}",
+        "claude_cost_usd": 0.0312,
+        "raw_claude_response": "{\"overall_scores\":{}}",
+        "voice_input_text_tokens": 90,
+        "student_soap_note": "S: typed by the learner",
+        "case_name": "Cardio 001",
+        "debrief_insights": "{\"commitments\":[]}",
+        "created_at": "2026-08-16T09:30:00",
+        "ice_elicited": 1,
+        "claude_output_tokens": 800,
+        "voice_model": "gpt-realtime",
+        "cost_estimated": false,
+        "user_word_count": 310,
+        "claude_cached_tokens": 400,
+        "learner_turn_count": 12,
+        "docx_path": "C:/exports/session42.docx",
+        "duration_seconds": 480,
+        "clinical_reasoning_score": 68,
+        "debrief_chat": "[{\"role\":\"user\",\"text\":\"why?\"}]",
+        "voice_thinking_tokens": 15,
+        "voice_usage_exact": true,
+        "voice_input_audio_tokens": 5400,
+        "eval_template": "history_taking",
+        "anki_cards": "[{\"front\":\"a\",\"back\":\"b\"}]",
+        "raw_transcript": "[{\"role\":\"doctor\",\"text\":\"hi\"}]",
+        "voice_cost_usd": 0.184,
+        "fluency_score": 77,
+        "raw_case_json": "{\"id\":\"cardio_001\"}",
+        "talk_time_ratio": 0.41,
+        "voice_backend": "openai",
+        "history_completeness": 0.75
+      }},
+      "fn": "to_analysis_map",
+      "project": "",
+      "id": "analysis_map_populated",
+      "output_canon": "{\"id\":42,\"created_at\":\"2026-08-16T09:30:00\",\"mode\":\"follow_up\",\"analysis_domain\":\"everyday\",\"case_name\":\"Cardio 001\",\"case_id\":\"cardio_001\",\"eval_template\":\"history_taking\",\"voice_backend\":\"openai\",\"voice_model\":\"gpt-realtime\",\"analysis_model\":\"claude-opus-5\",\"duration_seconds\":480,\"learner_turn_count\":12,\"raw_case_json\":\"{\\\"id\\\":\\\"cardio_001\\\"}\",\"raw_claude_response\":\"{\\\"overall_scores\\\":{}}\",\"raw_eval_json\":\"{\\\"_locked\\\":false}\",\"raw_transcript\":\"[{\\\"role\\\":\\\"doctor\\\",\\\"text\\\":\\\"hi\\\"}]\",\"corrections\":\"[{\\\"original\\\":\\\"I go\\\",\\\"corrected\\\":\\\"I went\\\"}]\",\"anki_cards\":\"[{\\\"front\\\":\\\"a\\\",\\\"back\\\":\\\"b\\\"}]\",\"checklist_results\":\"[{\\\"item\\\":\\\"greeting\\\",\\\"passed\\\":true}]\",\"empathy_markers_found\":\"[\\\"I understand\\\"]\",\"grammar_score\":82,\"medical_accuracy_score\":74,\"clinical_reasoning_score\":68,\"professionalism_score\":91,\"fluency_score\":77,\"self_grammar\":70,\"self_medical_accuracy\":60,\"self_clinical_reasoning\":65,\"self_professionalism\":80,\"self_fluency\":75,\"self_scores_json\":\"{\\\"grammar\\\":70}\",\"history_completeness\":0.75,\"ice_elicited\":1,\"student_soap_note\":\"S: typed by the learner\",\"soap_note\":\"S: chest pain\",\"reference_soap\":\"{\\\"S\\\":\\\"chest pain\\\"}\",\"summary_feedback\":\"Solid history taking.\",\"debrief_chat\":\"[{\\\"role\\\":\\\"user\\\",\\\"text\\\":\\\"why?\\\"}]\",\"debrief_insights\":\"{\\\"commitments\\\":[]}\",\"docx_path\":\"C:/exports/session42.docx\",\"claude_input_tokens\":1200,\"claude_output_tokens\":800,\"claude_cached_tokens\":400,\"claude_cost_usd\":0.0312,\"voice_cost_usd\":0.184,\"total_cost_usd\":0.2152,\"voice_input_text_tokens\":90,\"voice_input_audio_tokens\":5400,\"voice_output_text_tokens\":120,\"voice_output_audio_tokens\":6100,\"voice_cached_input_text_tokens\":30,\"voice_cached_input_audio_tokens\":250,\"voice_thinking_tokens\":15,\"voice_usage_exact\":true,\"cost_estimated\":false,\"cost_report_path\":\"C:/exports/cost42.json\",\"deleted_at\":\"2026-08-17T10:00:00\",\"user_word_count\":310,\"words_per_minute\":96.5,\"filler_rate\":4.2,\"talk_time_ratio\":0.41}"
+    }
+  ],
+  "case_count": 16,
+  "module": "session_mapper"
+}

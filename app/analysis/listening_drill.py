@@ -666,6 +666,71 @@ def _write_wav(path: str, pcm: bytes, rate: int) -> None:
         wf.writeframes(pcm)
 
 
+#: Ceiling for the generated-narration cache (ledger INF-12). Android bounds its
+#: in-memory equivalent by entry count; a disk cache that survives restarts is
+#: better bounded by size, since the whole reason it exists is to stop re-paying
+#: for TTS. At roughly 200 KB per clip this holds several hundred of them, which
+#: is far more than a learner revisits, while staying an unremarkable amount of
+#: disk to find in an app folder.
+LISTENING_CACHE_MAX_BYTES = 128 * 1024 * 1024
+
+
+def _touch(path: str) -> None:
+    """Mark a cache hit, so eviction is least-recently-*used* and not oldest.
+
+    Without this a clip the learner replays every day is evicted on its
+    birthday, and the next replay pays for the same audio again — the exact
+    cost the cache exists to avoid.
+    """
+    try:
+        os.utime(path, None)
+    except OSError:
+        pass
+
+
+def prune_listening_cache(
+    cache_dir: str, keep: str = "", max_bytes: int = LISTENING_CACHE_MAX_BYTES,
+) -> list[str]:
+    """Evict least-recently-used clips until the cache fits, and say what went.
+
+    `keep` is never evicted: it is the clip the caller just wrote and is about
+    to play, and a cache that deletes the file it was asked for is worse than
+    no cache at all.
+    """
+    try:
+        entries = []
+        for name in os.listdir(cache_dir):
+            if not name.endswith(".wav"):
+                continue
+            full = os.path.join(cache_dir, name)
+            try:
+                stat = os.stat(full)
+            except OSError:
+                continue
+            entries.append((stat.st_mtime, stat.st_size, full))
+    except OSError:
+        return []
+
+    total = sum(size for _mtime, size, _full in entries)
+    if total <= max_bytes:
+        return []
+
+    keep_real = os.path.realpath(keep) if keep else ""
+    removed: list[str] = []
+    for _mtime, size, full in sorted(entries):
+        if total <= max_bytes:
+            break
+        if keep_real and os.path.realpath(full) == keep_real:
+            continue
+        try:
+            os.remove(full)
+        except OSError:
+            continue
+        total -= size
+        removed.append(full)
+    return removed
+
+
 def _extract_generate_content_audio(response) -> bytes:
     for candidate in getattr(response, "candidates", None) or []:
         content = getattr(candidate, "content", None)
@@ -700,6 +765,7 @@ def synthesize_listening_audio(
     cache_path = os.path.join(cache_dir, _cache_key(drill, accent, pace, voice, model) + ".wav")
     if os.path.exists(cache_path):
         pcm, rate = _read_wav(cache_path)
+        _touch(cache_path)
         return pcm, rate, {"source": "gemini_tts_cache", "path": cache_path, "model": model}
 
     from app.analysis.prompt_builder import LISTENING_ACCENTS
@@ -755,4 +821,5 @@ def synthesize_listening_audio(
             rate = wf.getframerate()
             pcm = wf.readframes(wf.getnframes())
     _write_wav(cache_path, pcm, rate)
+    prune_listening_cache(cache_dir, keep=cache_path)
     return pcm, rate, {"source": "gemini_tts", "path": cache_path, "model": model}

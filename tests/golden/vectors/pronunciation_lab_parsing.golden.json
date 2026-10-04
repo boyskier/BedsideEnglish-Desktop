@@ -1,0 +1,1283 @@
+{
+  "python_source": "app/analysis/pronunciation_lab.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 3,
+            "transcript_text": "c"
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "a"
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 2,
+            "transcript_text": "b"
+          }
+        ],
+        "max_bytes": 1000000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_orders_by_turn",
+      "output_canon": "[[1,2,3]]"
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 3199,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "a"
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 2,
+            "transcript_text": "b"
+          }
+        ],
+        "max_bytes": 1000000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_drops_tiny_audio",
+      "output_canon": "[[2]]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 3200,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "a"
+        }],
+        "max_bytes": 1000000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_keeps_exact_min_audio",
+      "output_canon": "[[1]]"
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "   "
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 2,
+            "transcript_text": "b"
+          }
+        ],
+        "max_bytes": 1000000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_drops_blank_transcript",
+      "output_canon": "[[2]]"
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 6000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "a"
+          },
+          {
+            "byte_size": 6000,
+            "mime_type": "audio/wav",
+            "turn_index": 2,
+            "transcript_text": "b"
+          },
+          {
+            "byte_size": 6000,
+            "mime_type": "audio/wav",
+            "turn_index": 3,
+            "transcript_text": "c"
+          }
+        ],
+        "max_bytes": 10000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_splits_on_cap",
+      "output_canon": "[[1],[2],[3]]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 20000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "a"
+        }],
+        "max_bytes": 10000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_oversize_single_source",
+      "output_canon": "[[1]]"
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 5000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "a"
+          },
+          {
+            "byte_size": 5000,
+            "mime_type": "audio/wav",
+            "turn_index": 2,
+            "transcript_text": "b"
+          }
+        ],
+        "max_bytes": 10000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_exact_fit",
+      "output_canon": "[[1,2]]"
+    },
+    {
+      "args": {
+        "sources": [],
+        "max_bytes": 10000
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "a"
+        }],
+        "max_bytes": 0
+      },
+      "fn": "batch_sources",
+      "project": "",
+      "id": "batch_zero_cap_rejected",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"I take meta pro lol twenty five milligrams daily\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":1,\"uncertain_words\":[\"metoprolol\"],\"critical_items_clear\":false}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_ok",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"I take meta pro lol twenty five milligrams daily\",\"uncertain_words\":[\"metoprolol\"],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0.833333,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"time\",\"expected\":\"(none)\",\"heard\":\"daily\"}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":99}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_unknown_turn_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":1.5,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_confidence_out_of_range",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":6,\"confidence\":0.8,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_comprehensibility_out_of_range",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":0,\"confidence\":0.8,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_comprehensibility_zero",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"   \",\"comprehensibility\":1,\"confidence\":0.8,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_blank_heard_at_comp_one",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"[No reliable words heard]\",\"uncertain_words\":[],\"comprehensibility\":1,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"could_not_assess\",\"understood\":false,\"critical_differences\":[]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"   \",\"comprehensibility\":2,\"confidence\":0.8,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_blank_heard_above_comp_one",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":1,\"uncertain_words\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\",\"w6\",\"w7\",\"w8\",\"w9\",\"w10\",\"w11\",\"w12\",\"w13\",\"w14\",\"w15\",\"w16\",\"w17\",\"w18\",\"w19\",\"w20\"]}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_uncertain_capped_at_12",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"x\",\"uncertain_words\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\",\"w6\",\"w7\",\"w8\",\"w9\",\"w10\",\"w11\",\"w12\"],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"twenty five milligrams\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":1,\"uncertain_words\":[\"  \",\" kept \"]}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_uncertain_blank_dropped",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"x\",\"uncertain_words\":[\"kept\"],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"twenty five milligrams\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_transcript\":\"x\",\"critical_meaning_preserved\":true,\"comprehensibility\":4,\"confidence\":0.9,\"turn_index\":1}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_legacy_field_name",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":4,\"confidence\":0.9,\"critical_items_clear\":true,\"word_match_rate\":0,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"twenty five milligrams\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "```json\n[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":1}]\n```"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_code_fence",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"twenty five milligrams\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "```\n[{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":1}]\n```"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_code_fence_no_tag",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"metoprolol\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"twenty five milligrams\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "I take metoprolol twenty five milligrams daily."
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 4,
+            "transcript_text": "No chest pain since Tuesday."
+          }
+        ],
+        "raw": "[{\"heard_transcript\":\"I take metoprolol twenty five milligrams daily\",\"comprehensibility\":5,\"confidence\":0.95,\"turn_index\":1,\"critical_items_clear\":true},{\"heard_transcript\":\"no chest pain since tuesday\",\"comprehensibility\":5,\"confidence\":0.95,\"turn_index\":4,\"critical_items_clear\":true}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_two_turns",
+      "output_canon": "[{\"turn_index\":1,\"expected_transcript\":\"I take metoprolol twenty five milligrams daily.\",\"heard_transcript\":\"I take metoprolol twenty five milligrams daily\",\"uncertain_words\":[],\"comprehensibility\":5,\"confidence\":0.95,\"critical_items_clear\":true,\"word_match_rate\":1,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"time\",\"expected\":\"(none)\",\"heard\":\"daily\"}]},{\"turn_index\":4,\"expected_transcript\":\"No chest pain since Tuesday.\",\"heard_transcript\":\"no chest pain since tuesday\",\"uncertain_words\":[],\"comprehensibility\":5,\"confidence\":0.95,\"critical_items_clear\":true,\"word_match_rate\":1,\"outcome\":\"critical_mismatch\",\"understood\":false,\"critical_differences\":[{\"type\":\"medication_or_name\",\"expected\":\"Tuesday.\",\"heard\":null}]}]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "sorry, I cannot do that"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_not_json",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "{\"turn_index\": 1}"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_object_not_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_empty_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 2,
+          "transcript_text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }],
+        "raw": "[{\"heard_transcript\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"comprehensibility\":3,\"confidence\":0.8,\"turn_index\":2}]"
+      },
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_expected_truncated_at_900",
+      "output_canon": "[{\"turn_index\":2,\"expected_transcript\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"heard_transcript\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"uncertain_words\":[],\"comprehensibility\":3,\"confidence\":0.8,\"critical_items_clear\":false,\"word_match_rate\":0,\"outcome\":\"effortful\",\"understood\":false,\"critical_differences\":[]}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_ok",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"warfarin\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_target_not_in_transcript",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":99,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_unknown_turn",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.74,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_low_confidence",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.75,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_confidence_at_threshold",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 75% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.75,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"minor\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_bad_severity",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"MAJOR\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_severity_cased",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - major - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"made_up\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_bad_pattern",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"WORD_STRESS\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_pattern_cased",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"   \",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blank_issue",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blank_tip",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"Metoprolol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_heard_as_equals_target",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Unclear pronunciation of: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"  \",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_heard_as_blank",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Unclear pronunciation of: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":9000,\"target\":\"metoprolol\",\"start_ms\":0}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_window_too_long",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":1000,\"target\":\"metoprolol\",\"start_ms\":5000}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_window_inverted",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":500,\"target\":\"metoprolol\",\"start_ms\":-1}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_window_negative_start",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":121000,\"target\":\"metoprolol\",\"start_ms\":119000}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_window_past_two_minutes",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":9000,\"target\":\"metoprolol\",\"start_ms\":1000}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_window_exactly_8s",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1000,\"end_ms\":9000}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta\",\"severity\":\"major\",\"issue\":\"i\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"th\",\"correction\":\"t\",\"end_ms\":100,\"word\":\"metoprolol\",\"start_ms\":0}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_alternate_field_names",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - major - 90% confidence] i Tip: t\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.9,\"pattern\":\"th\",\"start_ms\":0,\"end_ms\":100}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "```json\n[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]\n```"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_code_fence",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "nope"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_not_json",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blind_gate_drops_comfortable",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": true
+        }],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blind_gate_keeps_when_uncertain",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily.",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blind_gate_keeps_when_not_heard",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 3,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blind_gate_keeps_at_comprehensibility_3",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "x",
+          "heard_transcript": "x",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 4,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }],
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "raw": "[{\"heard_as\":\"meta pro lol\",\"severity\":\"moderate\",\"issue\":\"The middle syllable was not audible.\",\"confidence\":0.9,\"turn_index\":1,\"pattern\":\"word_stress\",\"coaching_tip\":\"Say meh-TOE-pro-lol.\",\"end_ms\":2400,\"target\":\"metoprolol\",\"start_ms\":1200}]"
+      },
+      "fn": "parse_batch_response",
+      "project": "",
+      "id": "batch_blind_gate_other_turn_ignored",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"metoprolol (sounded like: meta pro lol)\",\"corrected\":\"metoprolol\",\"explanation\":\"[Pronunciation - moderate - 90% confidence] The middle syllable was not audible. Tip: Say meh-TOE-pro-lol.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.9,\"pattern\":\"word_stress\",\"start_ms\":1200,\"end_ms\":2400}]"
+    },
+    {
+      "args": {"findings": []},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"findings": [{
+        "severity": "moderate",
+        "original": "o:a",
+        "confidence": 0.8,
+        "turn_index": 1,
+        "pattern": "other",
+        "explanation": "e",
+        "end_ms": null,
+        "corrected": "a",
+        "start_ms": null
+      }]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_single",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:a\",\"corrected\":\"a\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "moderate",
+          "original": "o:a",
+          "confidence": 0.99,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "a",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:b",
+          "confidence": 0.76,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "b",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_severity_first",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:b\",\"corrected\":\"b\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.76,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:a\",\"corrected\":\"a\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.99,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "major",
+          "original": "o:a",
+          "confidence": 0.8,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "a",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:b",
+          "confidence": 0.95,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "b",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_confidence_breaks_severity_tie",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:b\",\"corrected\":\"b\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.95,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:a\",\"corrected\":\"a\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "moderate",
+          "original": "o:metoprolol",
+          "confidence": 0.99,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "metoprolol",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:Metoprolol",
+          "confidence": 0.76,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "Metoprolol",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_dedupes_same_target",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:Metoprolol\",\"corrected\":\"Metoprolol\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.76,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "major",
+          "original": "o:same",
+          "confidence": 0.9,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "same",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:same",
+          "confidence": 0.9,
+          "turn_index": 2,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "same",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_full_tie_keeps_first",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:same\",\"corrected\":\"same\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.9,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "unknown",
+          "original": "o:a",
+          "confidence": 0.99,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "a",
+          "start_ms": null
+        },
+        {
+          "severity": "moderate",
+          "original": "o:b",
+          "confidence": 0.1,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "b",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_unknown_severity_ranks_zero",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:b\",\"corrected\":\"b\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.1,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:a\",\"corrected\":\"a\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"unknown\",\"confidence\":0.99,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"findings": [
+        {
+          "severity": "major",
+          "original": "o:t1",
+          "confidence": 0.51,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t1",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t2",
+          "confidence": 0.52,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t2",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t3",
+          "confidence": 0.53,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t3",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t4",
+          "confidence": 0.54,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t4",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t5",
+          "confidence": 0.55,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t5",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t6",
+          "confidence": 0.56,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t6",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t7",
+          "confidence": 0.5700000000000001,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t7",
+          "start_ms": null
+        },
+        {
+          "severity": "major",
+          "original": "o:t8",
+          "confidence": 0.58,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "t8",
+          "start_ms": null
+        }
+      ]},
+      "fn": "rank_corrections",
+      "project": "",
+      "id": "rank_caps_at_five",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"o:t8\",\"corrected\":\"t8\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.58,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:t7\",\"corrected\":\"t7\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.57,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:t6\",\"corrected\":\"t6\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.56,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:t5\",\"corrected\":\"t5\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.55,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null},{\"turn_index\":1,\"original\":\"o:t4\",\"corrected\":\"t4\",\"explanation\":\"e\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.54,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {"blind_observations": []},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_empty",
+      "output_canon": "{}"
+    },
+    {
+      "args": {"blind_observations": [{
+        "expected_transcript": "no chest pain since tuesday",
+        "heard_transcript": "no chest pain since tuesday",
+        "comprehensibility": 5,
+        "confidence": 0.95,
+        "turn_index": 1,
+        "uncertain_words": [],
+        "critical_items_clear": true
+      }]},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_all_comfortable",
+      "output_canon": "{\"acoustic_grade\":\"Comfortably understood by the blind AI listener\",\"acoustic_measured\":true,\"acoustic_outcome\":\"comfortable\",\"acoustic_principle\":\"The first AI listener wrote what it heard without seeing the script. Only then did the app compare intended meaning and diagnose likely blockers.\",\"blind_attention_turns\":0,\"blind_model_used\":\"m-blind\",\"blind_observations\":[{\"critical_differences\":[],\"heard\":\"no chest pain since tuesday\",\"intended\":\"no chest pain since tuesday\",\"outcome\":\"comfortable\",\"turn_index\":1,\"uncertain_words\":[]}],\"blind_total_turns\":1,\"blind_understood_turns\":1,\"diagnostic_model_used\":\"m-diag\"}"
+    },
+    {
+      "args": {"blind_observations": [
+        {
+          "expected_transcript": "no chest pain since tuesday",
+          "heard_transcript": "no chest pain since tuesday",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        },
+        {
+          "expected_transcript": "take twenty five milligrams",
+          "heard_transcript": "take fifty milligrams",
+          "comprehensibility": 4,
+          "confidence": 0.9,
+          "turn_index": 4,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }
+      ]},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_worst_outcome_wins",
+      "output_canon": "{\"acoustic_grade\":\"A meaning-critical word sounded different\",\"acoustic_measured\":true,\"acoustic_outcome\":\"critical_mismatch\",\"acoustic_principle\":\"The first AI listener wrote what it heard without seeing the script. Only then did the app compare intended meaning and diagnose likely blockers.\",\"blind_attention_turns\":1,\"blind_model_used\":\"m-blind\",\"blind_observations\":[{\"critical_differences\":[],\"heard\":\"no chest pain since tuesday\",\"intended\":\"no chest pain since tuesday\",\"outcome\":\"comfortable\",\"turn_index\":1,\"uncertain_words\":[]},{\"critical_differences\":[{\"expected\":\"twenty five milligrams\",\"heard\":\"fifty milligrams\",\"type\":\"dose_or_number\"}],\"heard\":\"take fifty milligrams\",\"intended\":\"take twenty five milligrams\",\"outcome\":\"critical_mismatch\",\"turn_index\":4,\"uncertain_words\":[]}],\"blind_total_turns\":2,\"blind_understood_turns\":1,\"diagnostic_model_used\":\"m-diag\"}"
+    },
+    {
+      "args": {"blind_observations": [{
+        "expected_transcript": "I take metoprolol daily",
+        "heard_transcript": "I take something daily",
+        "comprehensibility": 3,
+        "confidence": 0.8,
+        "turn_index": 1,
+        "uncertain_words": ["metoprolol"],
+        "critical_items_clear": false
+      }]},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_effortful",
+      "output_canon": "{\"acoustic_grade\":\"A meaning-critical word sounded different\",\"acoustic_measured\":true,\"acoustic_outcome\":\"critical_mismatch\",\"acoustic_principle\":\"The first AI listener wrote what it heard without seeing the script. Only then did the app compare intended meaning and diagnose likely blockers.\",\"blind_attention_turns\":1,\"blind_model_used\":\"m-blind\",\"blind_observations\":[{\"critical_differences\":[{\"expected\":\"metoprolol\",\"heard\":\"\",\"type\":\"medication_or_name\"}],\"heard\":\"I take something daily\",\"intended\":\"I take metoprolol daily\",\"outcome\":\"critical_mismatch\",\"turn_index\":1,\"uncertain_words\":[\"metoprolol\"]}],\"blind_total_turns\":1,\"blind_understood_turns\":0,\"diagnostic_model_used\":\"m-diag\"}"
+    },
+    {
+      "args": {"blind_observations": [{
+        "expected_transcript": "anything at all",
+        "heard_transcript": "[No reliable words heard]",
+        "comprehensibility": 1,
+        "confidence": 0.9,
+        "turn_index": 1,
+        "uncertain_words": [],
+        "critical_items_clear": false
+      }]},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_could_not_assess",
+      "output_canon": "{\"acoustic_grade\":\"Some audio could not be assessed reliably\",\"acoustic_measured\":true,\"acoustic_outcome\":\"could_not_assess\",\"acoustic_principle\":\"The first AI listener wrote what it heard without seeing the script. Only then did the app compare intended meaning and diagnose likely blockers.\",\"blind_attention_turns\":1,\"blind_model_used\":\"m-blind\",\"blind_observations\":[{\"critical_differences\":[],\"heard\":\"[No reliable words heard]\",\"intended\":\"anything at all\",\"outcome\":\"could_not_assess\",\"turn_index\":1,\"uncertain_words\":[]}],\"blind_total_turns\":1,\"blind_understood_turns\":0,\"diagnostic_model_used\":\"m-diag\"}"
+    },
+    {
+      "args": {"blind_observations": [
+        {
+          "expected_transcript": "b b b",
+          "heard_transcript": "b b b",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 7,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        },
+        {
+          "expected_transcript": "a a a",
+          "heard_transcript": "a a a",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 2,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        }
+      ]},
+      "fn": "acoustic_metrics",
+      "project": "",
+      "id": "metrics_sorted_by_turn",
+      "output_canon": "{\"acoustic_grade\":\"Comfortably understood by the blind AI listener\",\"acoustic_measured\":true,\"acoustic_outcome\":\"comfortable\",\"acoustic_principle\":\"The first AI listener wrote what it heard without seeing the script. Only then did the app compare intended meaning and diagnose likely blockers.\",\"blind_attention_turns\":0,\"blind_model_used\":\"m-blind\",\"blind_observations\":[{\"critical_differences\":[],\"heard\":\"a a a\",\"intended\":\"a a a\",\"outcome\":\"comfortable\",\"turn_index\":2,\"uncertain_words\":[]},{\"critical_differences\":[],\"heard\":\"b b b\",\"intended\":\"b b b\",\"outcome\":\"comfortable\",\"turn_index\":7,\"uncertain_words\":[]}],\"blind_total_turns\":2,\"blind_understood_turns\":2,\"diagnostic_model_used\":\"m-diag\"}"
+    }
+  ],
+  "case_count": 66,
+  "module": "pronunciation_lab_parsing"
+}

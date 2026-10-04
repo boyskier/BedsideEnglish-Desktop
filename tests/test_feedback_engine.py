@@ -69,7 +69,7 @@ class TestMockAnalysisEngine(unittest.TestCase):
         for k, v in result["overall_scores"].items():
             self.assertIsInstance(v, float, f"Score {k} is not float: {v}")
             self.assertGreaterEqual(v, 0.0)
-            self.assertLessEqual(v, 10.0)
+            self.assertLessEqual(v, 100.0)  # 0-100 storage scale (LOG-32)
 
     def test_contains_summary_feedback(self):
         from app.analysis.feedback_engine import MockAnalysisEngine
@@ -138,7 +138,12 @@ class TestMockAnalysisEngine(unittest.TestCase):
         soap = result["soap_note"]
         for key in ("subjective", "objective", "assessment", "plan"):
             self.assertIn(key, soap)
+        for key in ("objective", "assessment", "plan"):
             self.assertIsInstance(soap[key], str)
+        # `subjective` is the six-subsection object the schema now asks for.
+        self.assertIsInstance(soap["subjective"], dict)
+        self.assertEqual(
+            list(soap["subjective"]), ["cc", "hpi", "pmhx", "fhx", "shx", "ros"])
 
 
 class TestRunAnalysisAPIIntegration(unittest.TestCase):

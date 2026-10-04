@@ -1,0 +1,316 @@
+{
+  "python_source": "app/voice/voice_api_usage.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {"type": "response.done"}
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "no_usage_returns_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {}
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "empty_event_returns_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {"usage": {
+          "output_tokens": 400,
+          "input_token_details": {
+            "cached_tokens_details": {"audio_tokens": 250},
+            "audio_tokens": 800,
+            "cached_tokens": 300
+          },
+          "input_tokens": 900,
+          "output_token_details": {
+            "audio_tokens": 350,
+            "reasoning_tokens": 20
+          }
+        }}
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "usage_at_the_top_level_is_accepted",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":800,\"output_text_tokens\":30,\"output_audio_tokens\":350,\"cached_input_text_tokens\":50,\"cached_input_audio_tokens\":250,\"thinking_tokens\":20}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 400,
+            "input_token_details": {
+              "cached_tokens_details": {"audio_tokens": 250},
+              "audio_tokens": 800,
+              "cached_tokens": 300
+            },
+            "input_tokens": 900,
+            "output_token_details": {
+              "audio_tokens": 350,
+              "reasoning_tokens": 20
+            }
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "usage_under_response_is_accepted",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":800,\"output_text_tokens\":30,\"output_audio_tokens\":350,\"cached_input_text_tokens\":50,\"cached_input_audio_tokens\":250,\"thinking_tokens\":20}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime-mini",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 400,
+            "input_token_details": {
+              "cached_tokens_details": {"audio_tokens": 250},
+              "audio_tokens": 800,
+              "cached_tokens": 300
+            },
+            "input_tokens": 900,
+            "output_token_details": {
+              "audio_tokens": 350,
+              "reasoning_tokens": 20
+            }
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "model_is_carried_through",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime-mini\",\"input_text_tokens\":100,\"input_audio_tokens\":800,\"output_text_tokens\":30,\"output_audio_tokens\":350,\"cached_input_text_tokens\":50,\"cached_input_audio_tokens\":250,\"thinking_tokens\":20}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {}},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "empty_usage_object_is_all_zeros",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 200,
+            "input_token_details": {"audio_tokens": 400},
+            "input_tokens": 500,
+            "output_token_details": {"audio_tokens": 150}
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "text_is_the_remainder_when_details_are_silent",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":400,\"output_text_tokens\":50,\"output_audio_tokens\":150,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "input_token_details": {
+              "audio_tokens": 400,
+              "text_tokens": 0
+            },
+            "input_tokens": 500
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "an_explicit_zero_text_count_is_not_a_missing_one",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":400,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "input_token_details": {
+              "audio_tokens": 400,
+              "text_tokens": 60
+            },
+            "input_tokens": 500
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "explicit_text_wins_over_the_remainder",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":60,\"input_audio_tokens\":400,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "input_token_details": {"audio_tokens": 400},
+            "input_tokens": 100
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "audio_larger_than_the_total_does_not_go_negative",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":400,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {"usage": {
+          "outputTokenDetails": {
+            "reasoningTokens": 20,
+            "audioTokens": 350
+          },
+          "inputTokens": 900,
+          "outputTokens": 400,
+          "inputTokenDetails": {
+            "cachedTokensDetails": {"audioTokens": 250},
+            "cachedTokens": 300,
+            "audioTokens": 800
+          }
+        }}
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "camel_case_spelling_is_read_too",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":800,\"output_text_tokens\":30,\"output_audio_tokens\":350,\"cached_input_text_tokens\":50,\"cached_input_audio_tokens\":250,\"thinking_tokens\":20}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "input_token_details": {
+              "cached_tokens_details": {"audio_tokens": 320},
+              "audio_tokens": 900,
+              "cached_tokens": 400
+            },
+            "input_tokens": 1000
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "cached_splits_into_audio_and_the_remainder",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":900,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":80,\"cached_input_audio_tokens\":320,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "input_token_details": {
+              "audio_tokens": 900,
+              "cached_tokens": 400
+            },
+            "input_tokens": 1000
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "cached_without_details_is_all_text",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":100,\"input_audio_tokens\":900,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":400,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {"input_token_details": {
+            "cached_tokens_details": {"audio_tokens": 400},
+            "cached_tokens": 100
+          }}},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "cached_audio_above_the_cached_total_does_not_go_negative",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":400,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 300,
+            "output_token_details": {
+              "audio_tokens": 100,
+              "reasoning_tokens": 50
+            }
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "reasoning_is_moved_out_of_output_text",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":150,\"output_audio_tokens\":100,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":50}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 120,
+            "output_token_details": {
+              "audio_tokens": 100,
+              "reasoning_tokens": 90
+            }
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "reasoning_larger_than_the_text_does_not_go_negative",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":100,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":90}"
+    },
+    {
+      "args": {
+        "model": "gpt-realtime",
+        "event": {
+          "response": {"usage": {
+            "output_tokens": 300,
+            "output_token_details": {"audio_tokens": 100}
+          }},
+          "type": "response.done"
+        }
+      },
+      "fn": "parse_openai_realtime_usage",
+      "project": "",
+      "id": "no_reasoning_leaves_the_text_bucket_whole",
+      "output_canon": "{\"provider\":\"openai\",\"model\":\"gpt-realtime\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":200,\"output_audio_tokens\":100,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    }
+  ],
+  "case_count": 17,
+  "module": "openai_realtime_usage"
+}

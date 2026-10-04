@@ -1,0 +1,253 @@
+{
+  "python_source": "app/analysis/phrase_blanks.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"text": "my name is ___."},
+      "fn": "has_blank",
+      "project": "",
+      "id": "has_two_underscores",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "my name is __."},
+      "fn": "has_blank",
+      "project": "",
+      "id": "has_exactly_two",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "see the _note field"},
+      "fn": "has_blank",
+      "project": "",
+      "id": "has_single_underscore_is_not_a_blank",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "Hello there."},
+      "fn": "has_blank",
+      "project": "",
+      "id": "has_none",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": ""},
+      "fn": "has_blank",
+      "project": "",
+      "id": "has_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "Hello there."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_plain_sentence",
+      "output_canon": "[\"Hello there.\"]"
+    },
+    {
+      "args": {"text": "   Hello there.   "},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_trims_plain_sentence",
+      "output_canon": "[\"Hello there.\"]"
+    },
+    {
+      "args": {"text": "___"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_blank_only",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "___ is my name."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_leading_blank",
+      "output_canon": "[\"is my name.\"]"
+    },
+    {
+      "args": {"text": "Hello, my name is ___."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_trailing_blank_strands_period",
+      "output_canon": "[\"Hello, my name is\"]"
+    },
+    {
+      "args": {"text": "I'm calling about ___, a ___-year-old patient with ___."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_multiple_blanks_strand_punctuation",
+      "output_canon": "[\"I'm calling about\",\"a\",\"year-old patient with\"]"
+    },
+    {
+      "args": {"text": "Take ______ every day."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_blank_run_longer_than_three",
+      "output_canon": "[\"Take\",\"every day.\"]"
+    },
+    {
+      "args": {"text": "___ ___ please."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_adjacent_blanks",
+      "output_canon": "[\"please.\"]"
+    },
+    {
+      "args": {"text": ""},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "   \n  "},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_whitespace_only",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "___ ! ___ done"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_punctuation_only_fragment",
+      "output_canon": "[\"done\"]"
+    },
+    {
+      "args": {"text": "Take ___   twice   a day."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_collapses_internal_whitespace",
+      "output_canon": "[\"Take\",\"twice a day.\"]"
+    },
+    {
+      "args": {"text": "Take ___\ttwice\na day."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_tab_and_newline_collapse",
+      "output_canon": "[\"Take\",\"twice a day.\"]"
+    },
+    {
+      "args": {"text": "Room ___ 12"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_digit_only_fragment_kept",
+      "output_canon": "[\"Room\",\"12\"]"
+    },
+    {
+      "args": {"text": "___ 씨, 안녕하세요"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_nonascii_kept",
+      "output_canon": "[\"씨, 안녕하세요\"]"
+    },
+    {
+      "args": {"text": "Take ___ ½ ___ now"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_vulgar_fraction_fragment_dropped",
+      "output_canon": "[\"Take\",\"now\"]"
+    },
+    {
+      "args": {"text": "Grade ___ Ⅶ ___ now"},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_roman_numeral_fragment_dropped",
+      "output_canon": "[\"Grade\",\"now\"]"
+    },
+    {
+      "args": {"text": "Take one pill ___ daily."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_nbsp_inside_segment_survives",
+      "output_canon": "[\"Take one pill\",\"daily.\"]"
+    },
+    {
+      "args": {"text": "___ twice a day."},
+      "fn": "segments",
+      "project": "",
+      "id": "segments_nbsp_leading_is_still_trimmed",
+      "output_canon": "[\"twice a day.\"]"
+    },
+    {
+      "args": {"text": "Hello there."},
+      "fn": "comparison_target",
+      "project": "",
+      "id": "target_no_blank",
+      "output_canon": "\"Hello there.\""
+    },
+    {
+      "args": {"text": "Hello, my name is ___."},
+      "fn": "comparison_target",
+      "project": "",
+      "id": "target_one_blank",
+      "output_canon": "\"Hello, my name is\""
+    },
+    {
+      "args": {"text": "I'm calling about ___, a ___-year-old patient with ___."},
+      "fn": "comparison_target",
+      "project": "",
+      "id": "target_multiple_blanks",
+      "output_canon": "\"I'm calling about a year-old patient with\""
+    },
+    {
+      "args": {"text": "___"},
+      "fn": "comparison_target",
+      "project": "",
+      "id": "target_blank_only",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "Hello there."},
+      "fn": "speech_text",
+      "project": "",
+      "id": "speech_no_blank",
+      "output_canon": "\"Hello there.\""
+    },
+    {
+      "args": {"text": "Hello, my name is ___."},
+      "fn": "speech_text",
+      "project": "",
+      "id": "speech_one_blank",
+      "output_canon": "\"Hello, my name is\""
+    },
+    {
+      "args": {"text": "Take ___ pills, ___ times a day."},
+      "fn": "speech_text",
+      "project": "",
+      "id": "speech_multiple_blanks",
+      "output_canon": "\"Take, pills,, times a day.\""
+    },
+    {
+      "args": {"text": "Hello, my name is ___."},
+      "fn": "described_for_prompt",
+      "project": "",
+      "id": "described_one",
+      "output_canon": "\"Hello, my name is [the learner's own words].\""
+    },
+    {
+      "args": {"text": "___ and ___"},
+      "fn": "described_for_prompt",
+      "project": "",
+      "id": "described_many",
+      "output_canon": "\"[the learner's own words] and [the learner's own words]\""
+    },
+    {
+      "args": {"text": "Hello there."},
+      "fn": "described_for_prompt",
+      "project": "",
+      "id": "described_none",
+      "output_canon": "\"Hello there.\""
+    },
+    {
+      "args": {"text": ""},
+      "fn": "described_for_prompt",
+      "project": "",
+      "id": "described_empty",
+      "output_canon": "\"\""
+    }
+  ],
+  "case_count": 35,
+  "module": "phrase_blanks"
+}

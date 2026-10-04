@@ -9,7 +9,7 @@
 1. [API Key Setup and Configuration](#1-api-key-setup-and-configuration)
 2. [Installation and Execution (Download or build.bat/run.bat)](#2-installation-and-execution-download-or-buildbatrunbat)
 3. [First-Run Onboarding Flow](#3-first-run-onboarding-flow)
-4. [UI Layout Overview (The 9 Main Tabs & Progressive Disclosure)](#4-ui-layout-overview-the-9-main-tabs--progressive-disclosure)
+4. [UI Layout Overview (Sidebar Navigation & Progressive Disclosure)](#4-ui-layout-overview-sidebar-navigation--progressive-disclosure)
 5. [Mastering the Dashboard](#5-mastering-the-dashboard)
 6. [Exam & Diagnostic Mode](#6-exam-and-diagnostic-mode)
 7. [Patient Encounters](#7-patient-encounters)
@@ -97,33 +97,50 @@ After onboarding, the app lands on the **Dashboard** tab, which shows the calm f
 
 ---
 
-## 4. UI Layout Overview (The 9 Main Tabs & Progressive Disclosure)
+## 4. UI Layout Overview (Sidebar Navigation & Progressive Disclosure)
 
 ### Progressive Disclosure — Calm First Screen
-A brand-new user sees **4 core tabs** on first launch (Dashboard · Patient Encounter · Survival English · Session History). The specialized medical modes unlock automatically after you complete your **first session**. You can also unlock everything immediately via **View → Show all practice modes**.
+A brand-new user sees only the core screens in the left sidebar (Dashboard · Patient Encounter · Survival English · Session History). The specialized practice modes unlock automatically after you complete your **first session**. You can also unlock everything immediately with **＋ Show all modes** at the bottom of the sidebar.
 
-### All 9 Tabs (in canonical order)
+### The main window
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────────────┐
-│ Dashboard │ Exam │ Patient Encounter │ Teach-back │ Interview │ Lounge │ Survival │ Custom │ History │
-├──────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                      │
-│   [Mode-specific input boxes and parameters]                                         │
-│                                                                                      │
-│   ▶ Pre-session Checklist / Phrase Helper / Live Coverage Tracker (conditionally)    │
-│                                                                                      │
-│   [Live Chat transcript log]                                                         │
-│   AI Participant (Blue background)  vs  You (Green background)                        │
-│                                                                                      │
-│  ● Start      ■ End & Analyze     ⏱ 00:00      🎤 Status Indicator   [💡 Help me continue] │
-└──────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────┬────────────────────────────────────────────────────────────┐
+│ ⚕ MedVoiceTrainer     │  [Case search · Practice focus · Case · Difficulty]        │
+│                       │  ▸ Options & practice aids                                 │
+│ ⌂ Dashboard           │  ▶ Pre-session Checklist / Phrase Helper                   │
+│ PRACTICE              │                                                            │
+│   Patient Encounter   │  [Live transcript]                                         │
+│   Exam & Diagnostic   │  AI partner (blue)  vs  You (green)                        │
+│   Lecture Teach-back  │                                                            │
+│   Residency Interview │                                                            │
+│   Free English Lounge │  ● Start   ■ End & Analyze   Send turn [Space]   …         │
+│   Survival English    │  ⏱ 00:00   turn state   🎤 mic status          AI speed ── │
+│   Custom Scenario     │                                                            │
+│   Team Communication  │                                                            │
+│   Import a Conversation│                                                           │
+│   Follow-up Visit     │                                                            │
+│ PROGRESS              │                                                            │
+│   Session History     │                                                            │
+│ ───────────────────── │                                                            │
+│ ★ My Mistakes         │                                                            │
+│ Pronunciation Lab     │                                                            │
+│ Say It                │                                                            │
+│ ⚙ Preferences         │                                                            │
+│ ? Help                │                                                            │
+└───────────────────────┴────────────────────────────────────────────────────────────┘
 ```
 
-### Menu Bar
-- **View**: Error Tracker, Show all practice modes, Increase/Decrease Text Size, Toggle High Contrast
-- **Preferences…**: Full preferences window
-- **Help**: How it works / Quick tour, **User Guide & Wiki** (in-app Help Wiki), Check for Updates…, About
+While a session is running, the case-selection rows fold into a single **Now practicing** line so the transcript gets the room.
+
+### Sidebar utilities (replacing the old menu bar)
+- **My Mistakes**: the spaced-repetition error tracker (Practice drill + All Mistakes browser).
+- **Pronunciation Lab** and **Say It**: focused speaking drills.
+- **Preferences**: API keys, voices, language, text size, high contrast, dark mode.
+- **Help**: How it works / Quick tour, **User Guide & Wiki** (this guide), Check for Updates…, About.
+
+### Session History shortcuts
+Double-click a session (or press Enter) to reopen its feedback. Right-click a session for every action — Retry Analysis, Present Case, exports, Move to Trash. File exports are also under **Export ▾**, and the Error Tracker, API Cost report and Trash are under **More ▾**.
 
 ---
 
@@ -310,7 +327,7 @@ Errors are automatically stored and scheduled for review.
   * Items not seen in 3 consecutive sessions get an implicit "correct" credit.
   * Mastery requires 3 consecutive successful reviews.
   * Run **Practice My Mistakes** to clear daily cards via vocal quizzes. Success advances the error toward **Mastery**.
-* **Error Tracker Window**: Accessible from **View → Error Tracker**. View all tracked errors, their state (pending/mastered/stubborn), category tags, and schedule. Delete or reset items individually.
+* **Error Tracker Window**: Open **★ My Mistakes** in the sidebar. View all tracked errors, their state (pending/mastered/stubborn), category tags, and schedule. Delete or reset items individually.
 
 ---
 
@@ -431,8 +448,8 @@ Configure options via **Preferences** to fit your hardware and budget:
 **Q: How do I reset my progress / start fresh?**
 * Delete or rename the `db/sessions.db` file. The app will create a fresh database on next launch. Your API keys (in `.env`) and custom scenarios (in `data/custom/`) are preserved.
 
-**Q: The advanced practice tabs (Exam, Teach-back, Interview, Lounge, Custom) are not visible.**
-* Complete your first session and the tabs will unlock automatically. Alternatively, go to **View → Show all practice modes** to unlock everything immediately.
+**Q: The advanced practice modes (Exam, Teach-back, Interview, Lounge, Custom, …) are not visible in the sidebar.**
+* Complete your first session and the tabs will unlock automatically. Alternatively, click **＋ Show all modes** at the bottom of the sidebar to unlock everything immediately.
 
 **Q: My confidence check-in dialog appeared — what is it?**
 * Every 5 completed sessions, a quick confidence check-in asks you to rate your improvement (1–3 stars). The rating is stored locally only. No text, transcript, or personal information is transmitted.

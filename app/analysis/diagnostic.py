@@ -6,11 +6,16 @@ from typing import Any
 
 
 def _score(row: dict, col: str) -> float | None:
-    try:
-        value = row.get(col)
-        return float(value) if value is not None else None
-    except (TypeError, ValueError):
-        return None
+    """Read a stored score onto the 0-10 scale this module reports in.
+
+    Mirrors Kotlin `Diagnostic.kt:12` exactly, including its defensive shape:
+    scores are stored 0-100 since LOG-32, but rows written before that migration
+    (and any restored from an old backup) are still 0-10, and both have to land
+    on the same readout.
+    """
+    from app.analysis.score_scale import to_ten
+
+    return to_ten(row.get(col))
 
 
 def build_diagnostic_profile(sessions: list[dict]) -> dict[str, Any]:

@@ -1,0 +1,246 @@
+{
+  "python_source": "app/analysis/speaking_judge.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"raw": "{\"heard_transcript\":\"I take metoprolol daily\",\"comprehensibility\":4,\"confidence\":0.85,\"uncertain_words\":[\"metoprolol\"],\"critical_items_clear\":true}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_ok",
+      "output_canon": "{\"heard_transcript\":\"I take metoprolol daily\",\"uncertain_words\":[\"metoprolol\"],\"comprehensibility\":4,\"critical_items_clear\":true,\"confidence\":0.85}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":4}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_missing_confidence",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":4,\"confidence\":0}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_confidence_zero_is_valid",
+      "output_canon": "{\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":4,\"critical_items_clear\":false,\"confidence\":0}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":4,\"confidence\":1.01}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_confidence_above_one",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":4,\"confidence\":1}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_confidence_one_is_valid",
+      "output_canon": "{\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":4,\"critical_items_clear\":false,\"confidence\":1}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":0,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_comprehensibility_zero",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":6,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_comprehensibility_six",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_missing_comprehensibility",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"   \",\"comprehensibility\":1,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_blank_at_comp_one",
+      "output_canon": "{\"heard_transcript\":\"[No reliable words heard]\",\"uncertain_words\":[],\"comprehensibility\":1,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"  \",\"comprehensibility\":2,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_blank_at_comp_two",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"comprehensibility\":1,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_missing_transcript_at_comp_one",
+      "output_canon": "{\"heard_transcript\":\"[No reliable words heard]\",\"uncertain_words\":[],\"comprehensibility\":1,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.5,\"uncertain_words\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\",\"w6\",\"w7\",\"w8\",\"w9\",\"w10\",\"w11\",\"w12\"]}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_uncertain_capped_at_8",
+      "output_canon": "{\"heard_transcript\":\"x\",\"uncertain_words\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\",\"w6\",\"w7\",\"w8\"],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.5,\"uncertain_words\":[\"  \",\" kept \",\"\"]}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_uncertain_blanks_dropped",
+      "output_canon": "{\"heard_transcript\":\"x\",\"uncertain_words\":[\"kept\"],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"comprehensibility\":3,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_heard_truncated_at_500",
+      "output_canon": "{\"heard_transcript\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\"uncertain_words\":[],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "{\"heard_transcript\":\"x\",\"comprehensibility\":3,\"confidence\":0.5}"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_critical_items_default_false",
+      "output_canon": "{\"heard_transcript\":\"x\",\"uncertain_words\":[],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "```json\n{\"heard_transcript\":\"fenced\",\"comprehensibility\":3,\"confidence\":0.5}\n```"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_code_fence",
+      "output_canon": "{\"heard_transcript\":\"fenced\",\"uncertain_words\":[],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "```\n{\"heard_transcript\":\"fenced\",\"comprehensibility\":3,\"confidence\":0.5}\n```"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_code_fence_no_tag",
+      "output_canon": "{\"heard_transcript\":\"fenced\",\"uncertain_words\":[],\"comprehensibility\":3,\"critical_items_clear\":false,\"confidence\":0.5}"
+    },
+    {
+      "args": {"raw": "I could not hear that clearly."},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_not_json",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "[{\"heard_transcript\":\"x\"}]"},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_array_not_object",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": ""},
+      "fn": "parse_blind_observation",
+      "project": "",
+      "id": "blind_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"Clear and easy to follow.\",\"focus_words\":[],\"verdict\":\"pass\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_pass",
+      "output_canon": "{\"pass\":true,\"feedback\":\"Clear and easy to follow.\",\"focus_words\":[],\"outcome\":\"comfortable\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"Slow the middle syllable.\",\"focus_words\":[\"metoprolol\",\"milligrams\"],\"verdict\":\"retry\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_retry",
+      "output_canon": "{\"pass\":false,\"feedback\":\"Slow the middle syllable.\",\"focus_words\":[\"metoprolol\",\"milligrams\"],\"outcome\":\"effortful\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"ok\",\"verdict\":\"PASS\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_verdict_cased",
+      "output_canon": "{\"pass\":true,\"feedback\":\"ok\",\"focus_words\":[],\"outcome\":\"comfortable\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"ok\",\"verdict\":\"  retry  \"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_verdict_padded",
+      "output_canon": "{\"pass\":false,\"feedback\":\"ok\",\"focus_words\":[],\"outcome\":\"effortful\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"ok\",\"verdict\":\"maybe\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_verdict_unknown",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"ok\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_verdict_missing",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"f\",\"focus_words\":[\"a\",\"b\",\"c\",\"d\",\"e\"],\"verdict\":\"retry\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_focus_capped_at_3",
+      "output_canon": "{\"pass\":false,\"feedback\":\"f\",\"focus_words\":[\"a\",\"b\",\"c\"],\"outcome\":\"effortful\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"f\",\"focus_words\":[\"\",\"  kept  \",\"b\"],\"verdict\":\"retry\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_focus_blanks_dropped",
+      "output_canon": "{\"pass\":false,\"feedback\":\"f\",\"focus_words\":[\"kept\",\"b\"],\"outcome\":\"effortful\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"verdict\":\"pass\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_feedback_missing",
+      "output_canon": "{\"pass\":true,\"feedback\":\"\",\"focus_words\":[],\"outcome\":\"comfortable\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "{\"feedback\":\"  hi  \",\"verdict\":\"pass\"}"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_feedback_padded",
+      "output_canon": "{\"pass\":true,\"feedback\":\"hi\",\"focus_words\":[],\"outcome\":\"comfortable\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "```json\n{\"feedback\":\"fenced\",\"verdict\":\"pass\"}\n```"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_code_fence",
+      "output_canon": "{\"pass\":true,\"feedback\":\"fenced\",\"focus_words\":[],\"outcome\":\"comfortable\",\"intended_text\":\"\",\"heard_transcript\":\"\",\"uncertain_words\":[],\"critical_differences\":[]}"
+    },
+    {
+      "args": {"raw": "no"},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_not_json",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": ""},
+      "fn": "parse_judgment",
+      "project": "",
+      "id": "judgment_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {},
+      "fn": "audio_caps",
+      "project": "",
+      "id": "audio_caps",
+      "output_canon": "{\"min_audio_bytes\":8000,\"max_audio_bytes\":1920000}"
+    }
+  ],
+  "case_count": 34,
+  "module": "speaking_judge_parsing"
+}

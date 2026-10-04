@@ -1,0 +1,136 @@
+{
+  "python_source": "app/analysis/transcript_import_parser.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "You: Good morning.\nPatient: Morning, doctor.\nYou: What brings you in?"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "inline_prefixes",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Good morning.\"},{\"role\":\"patient\",\"text\":\"Morning, doctor.\"},{\"role\":\"user\",\"text\":\"What brings you in?\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "Chest pain role play\nYou said:\nHello, what brings you in today?\nChatGPT said:\nI've had this chest pain since yesterday.\nIt gets worse when I walk.\nYou said:\nCan you describe the pain?"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "chatgpt_web_ui_paste",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Hello, what brings you in today?\"},{\"role\":\"patient\",\"text\":\"I've had this chest pain since yesterday. It gets worse when I walk.\"},{\"role\":\"user\",\"text\":\"Can you describe the pain?\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "You: First line\nstill the same turn\nAI: Reply here"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "multiline_turn_is_joined",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"First line still the same turn\"},{\"role\":\"patient\",\"text\":\"Reply here\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "Conversation title\nYou: Hello there"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "preamble_before_first_speaker_dropped",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Hello there\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "Good morning.\n\nMorning, doctor.\n\nWhat brings you in?"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "unlabelled_alternating_learner_first",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"Good morning.\"},{\"role\":\"patient\",\"text\":\"Morning, doctor.\"},{\"role\":\"user\",\"text\":\"What brings you in?\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "other_first",
+        "raw": "Good morning.\n\nMorning, doctor.\n\nWhat brings you in?"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "unlabelled_alternating_other_first",
+      "output_canon": "[{\"role\":\"patient\",\"text\":\"Good morning.\"},{\"role\":\"user\",\"text\":\"Morning, doctor.\"},{\"role\":\"patient\",\"text\":\"What brings you in?\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "One\nTwo\nThree"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "unlabelled_single_line_per_turn",
+      "output_canon": "[{\"role\":\"user\",\"text\":\"One\"},{\"role\":\"patient\",\"text\":\"Two\"},{\"role\":\"user\",\"text\":\"Three\"}]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "Just one pasted paragraph."
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "single_paragraph_yields_nothing",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": ""
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "speaker_order": "learner_first",
+        "raw": "ChatGPT\nHello there\nYou\nHi"
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "bare_marker_without_colon",
+      "output_canon": "[{\"role\":\"patient\",\"text\":\"Hello there\"},{\"role\":\"user\",\"text\":\"Hi\"}]"
+    },
+    {
+      "args": {"raw": "You: Good morning.\nPatient: Morning, doctor.\nYou: What brings you in?"},
+      "fn": "has_speaker_labels",
+      "project": "",
+      "id": "labels_inline",
+      "output_canon": "true"
+    },
+    {
+      "args": {"raw": "Chest pain role play\nYou said:\nHello, what brings you in today?\nChatGPT said:\nI've had this chest pain since yesterday.\nIt gets worse when I walk.\nYou said:\nCan you describe the pain?"},
+      "fn": "has_speaker_labels",
+      "project": "",
+      "id": "labels_standalone_marker",
+      "output_canon": "true"
+    },
+    {
+      "args": {"raw": "Good morning.\n\nMorning, doctor.\n\nWhat brings you in?"},
+      "fn": "has_speaker_labels",
+      "project": "",
+      "id": "labels_absent",
+      "output_canon": "false"
+    },
+    {
+      "args": {"raw": ""},
+      "fn": "has_speaker_labels",
+      "project": "",
+      "id": "labels_empty",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 14,
+  "module": "transcript_import_parser"
+}

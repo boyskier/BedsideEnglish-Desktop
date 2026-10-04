@@ -121,6 +121,41 @@
       "label": "Soft exit",
       "instruction": "Let the conversation run just long enough that the user may need to end it politely or say they have to go.",
       "compatible_categories": ["*"]
+    },
+    {
+      "id": "get_to_know_each_other",
+      "label": "Get to know each other",
+      "instruction": "Deepen the small talk into really getting to know each other. Ask a genuine follow-up about their life, then share something real about yourself in return, and keep building on it turn after turn instead of moving to a new topic.",
+      "compatible_categories": ["*"],
+      "requires_any_tags": ["hangout"]
+    },
+    {
+      "id": "swap_stories",
+      "label": "Swap stories",
+      "instruction": "Trade a real story of your own for one of theirs. React to their story in detail before offering a related story or memory of your own — do not just move on to a new topic.",
+      "compatible_categories": ["*"],
+      "requires_any_tags": ["hangout"]
+    },
+    {
+      "id": "go_deep_on_one_topic",
+      "label": "Go deep on one topic",
+      "instruction": "Once a topic naturally comes up, do not drop it after one exchange. Dig into it: ask why, ask for more detail, share your own take, and mildly agree or disagree with something specific they said.",
+      "compatible_categories": ["*"],
+      "requires_any_tags": ["hangout"]
+    },
+    {
+      "id": "catch_up_after_a_while",
+      "label": "Catch up",
+      "instruction": "Talk like two people catching up properly. Ask what is new, react to their updates, and loop back to something from earlier in the conversation before it winds down.",
+      "compatible_categories": ["*"],
+      "requires_any_tags": ["hangout"]
+    },
+    {
+      "id": "wind_down_and_debrief",
+      "label": "Wind down and debrief",
+      "instruction": "Keep a slow, reflective, end-of-day energy. Talk through how the day or event actually went, what was good or annoying about it, and what happens next — there is no urgency, just processing it together.",
+      "compatible_categories": ["*"],
+      "requires_any_tags": ["hangout"]
     }
   ]
 }

@@ -85,6 +85,17 @@ def infer_analysis_domain(
     return "everyday" if everyday else "clinical"
 
 
+def is_everyday_domain(domain: str | None) -> bool:
+    """Read an already-decided domain string, defaulting an absent one to clinical.
+
+    Distinct from :func:`is_everyday_session`, which infers the domain from a
+    whole row. This one only reads the durable column that
+    :func:`infer_analysis_domain` wrote. Mirrors Android's
+    ``EvalPromptBuilder.isEverydayDomain``.
+    """
+    return str(domain if domain is not None else "clinical").lower() == "everyday"
+
+
 def is_survival_session(session: Any) -> bool:
     """Recognize current and legacy Survival rows without trusting one field."""
     if str(_value(session, "mode", "") or "").lower() == "survival":

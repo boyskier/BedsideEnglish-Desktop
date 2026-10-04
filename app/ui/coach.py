@@ -13,6 +13,8 @@ import threading
 import tkinter as tk
 from tkinter import ttk
 
+from app.voice.mic_level import mic_level_from_rms, pcm16_rms
+from app.voice.session_safety import QUIET_MIC_RMS_THRESHOLD
 from app.db import queries
 from app.i18n import t
 from app.ui.widgets import ScrollableFrame
@@ -81,6 +83,9 @@ def mark_seen(key: str) -> None:
 KEY_AUDIO_PREFLIGHT = "coach_audio_preflight_done"
 KEY_SESSION_TIP = "coach_session_tip_seen"
 KEY_FEEDBACK_EXPLAINER = "coach_feedback_explainer_seen"
+#: UI-17's banner priority queue (docs/parity/specs/UI-17.md §배너 우선순위 큐).
+KEY_FIRST_COST_PRIMER = "coach_first_cost_primer_seen"
+KEY_REMINDER_OPTIN = "coach_reminder_optin_seen"
 
 
 # ── the six practice modes, in one plain sentence each ────────────────────────
@@ -139,7 +144,9 @@ class _AudioPreflightDialog:
     """Modal: recommend headphones, offer a live mic check, then start."""
 
     _METER_SECONDS = 6.0
-    _OK_PEAK = 200.0  # same threshold mic_check.py uses for "we heard you"
+    # "We heard you" is the same judgement the live session makes when it
+    # decides the microphone is dead, so it is the same number (LOG-36).
+    _OK_PEAK = QUIET_MIC_RMS_THRESHOLD
 
     def __init__(self, parent: tk.Widget):
         self.proceed = False
@@ -260,11 +267,8 @@ class _AudioPreflightDialog:
         self._poll_meter()
 
     def _on_chunk(self, data: bytes) -> None:  # PortAudio thread — no tk here
-        import array
-        samples = array.array("h")
-        samples.frombytes(data[: len(data) - (len(data) % 2)])
-        if samples:
-            rms = (sum(s * s for s in samples) / len(samples)) ** 0.5
+        rms = pcm16_rms(data)
+        if rms:
             self._level = rms
             if rms > self._peak:
                 self._peak = rms
@@ -273,7 +277,11 @@ class _AudioPreflightDialog:
         if not self._metering:
             return
         import time
-        pct = min(100.0, self._level / 30.0)  # ~3000 RMS == full bar
+        # The shared meter curve (ledger LOG-36). This bar used to be linear and
+        # full at RMS 3000 while every other meter in the app used the sqrt
+        # curve — so a learner learned "the bar fills, my mic is fine" here and
+        # then watched the same voice half-fill the meter in a real session.
+        pct = mic_level_from_rms(self._level) * 100.0
         try:
             self._meter["value"] = pct
         except Exception:
@@ -346,30 +354,23 @@ def first_session_tip(typed_demo: bool = False) -> str | None:
              "Click “■ End & Analyze” whenever you are ready for feedback.")
 
 
-# ── feedback window first-time explainer ──────────────────────────────────────
+def opening_scaffold_line(patient_name: str | None) -> str:
+    """The model opening line for UI-18's Opening Scaffold card — a literal
+    sentence the learner can say (or hear via TTS) the moment the mic opens
+    on an empty transcript.
 
-def maybe_feedback_explainer(parent_frame: tk.Widget) -> None:
-    """Insert a one-time 'how to read your scores' banner above the feedback
-    notebook on the very first analyzed session."""
-    if seen(KEY_FEEDBACK_EXPLAINER):
-        return
-    mark_seen(KEY_FEEDBACK_EXPLAINER)
-    banner = tk.Frame(parent_frame, bg="#eff6ff", highlightbackground="#bfdbfe",
-                      highlightthickness=1)
-    banner.pack(fill=tk.X, padx=6, pady=(6, 0))
-    inner = tk.Frame(banner, bg="#eff6ff")
-    inner.pack(fill=tk.X, padx=12, pady=8)
-    tk.Label(inner, text=t("coach.feedback_explainer",
-                           "👋 First feedback! Each tab covers one thing: Summary is the "
-                           "big picture, Scores rates 5 skills 0–10, and Corrections lists "
-                           "fixes you can review later as flashcards. Nothing here is graded "
-                           "for real — it is practice."),
-             font=("Segoe UI", 9), bg="#eff6ff", fg="#1e3a8a",
-             wraplength=720, justify=tk.LEFT, anchor="w").pack(side=tk.LEFT, fill=tk.X, expand=True)
-    dismiss = tk.Label(inner, text="✕", font=("Segoe UI", 11, "bold"),
-                       bg="#eff6ff", fg="#1e3a8a", cursor="hand2")
-    dismiss.pack(side=tk.RIGHT, padx=(8, 0))
-    dismiss.bind("<Button-1>", lambda e: banner.pack_forget())
+    Android's ``Coach.openingScaffoldLine`` parses the greeting name out of a
+    display label formatted as "Chief complaint — Patient label (age/sex)".
+    The desktop case dict already carries ``patient_name`` as its own field,
+    so this reads that directly instead of re-deriving it from a label string
+    that is a view-layer artifact, not part of the case schema.
+    """
+    name = (patient_name or "").strip()
+    if not name:
+        name = t("coach.opening_scaffold.fallback_name", "there")
+    return t("coach.opening_scaffold.greeting",
+             "Hello {name}, I'm your doctor today. What brings you in?",
+             name=name)
 
 
 # ── re-openable 'How it works' tour ───────────────────────────────────────────

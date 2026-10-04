@@ -81,8 +81,13 @@ def build_score_reliability(
         confidence = "low"
 
     practice_band = None
+    percent = None
     if avg_score is not None:
-        percent = avg_score * 10.0
+        # Scores are stored 0-100 (LOG-32); ``to_ten`` also accepts legacy 0-10
+        # analyses. Multiplying the raw 0-100 average by 10 is what printed a
+        # "725.0%" practice estimate on every real session.
+        from app.analysis.score_scale import to_ten
+        percent = round(to_ten(avg_score) * 10.0, 1)
         if everyday and percent >= 80:
             practice_band = "strong real-life response"
         elif everyday and percent >= 70:
@@ -103,7 +108,7 @@ def build_score_reliability(
     return {
         "confidence": confidence,
         "avg_score": avg_score,
-        "practice_percent": round(avg_score * 10.0, 1) if avg_score is not None else None,
+        "practice_percent": percent,
         "practice_band": practice_band,
         "evidence_rate": round(evidence_rate, 2),
         "user_word_count": words,

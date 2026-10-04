@@ -55,6 +55,30 @@ def register_absence(present_keys: set, session_id: int) -> None:
         pass
 
 
+def review_verdict(item: dict) -> bool:
+    """Read a checklist result's pass/fail verdict.
+
+    The analysis prompt's schema returns ``passed``; this function used to read
+    only ``met``, so every graded "My Mistakes" review scored as a failure --
+    resetting the learner's streak and counting a lapse even on a perfect
+    review. Accept the keys the analysis actually emits, in the order Android
+    settled on: ``met`` (the historical name), then ``passed``, then
+    ``elicited``. Anything absent or non-boolean is False, preserving the old
+    ``bool(item.get("met", False))`` behaviour for genuinely empty results.
+    """
+    for key in ("met", "passed", "elicited"):
+        raw = item.get(key)
+        if raw is None:
+            continue
+        if isinstance(raw, bool):
+            return raw
+        if isinstance(raw, str):
+            # Matches Kotlin's String.toBoolean(): case-insensitive "true" only.
+            return raw.lower() == "true"
+        return False
+    return False
+
+
 def update_after_review(checklist_results: list[dict], targets: list[dict]) -> None:
     """Update SRS streaks after a My Mistakes review session.
 
@@ -78,13 +102,15 @@ def update_after_review(checklist_results: list[dict], targets: list[dict]) -> N
             met = None
             if i < len(results) and isinstance(results[i], dict):
                 result_item = results[i]
-                text = result_item.get("item", "")
+                text = result_item.get("item", "") or ""
                 if text.count('"') >= 2:
                     inner = text.split('"')[1]
                     if _norm(inner) == _norm(t.get("corrected", "")):
-                        met = bool(result_item.get("met", False))
-                else:
-                    met = bool(result_item.get("met", False))
+                        met = review_verdict(result_item)
+                elif text.strip():
+                    # A blank item text carries no verdict to read; falling through
+                    # here used to score it as a failure.
+                    met = review_verdict(result_item)
             if met is None:
                 continue  # no verdict → no-op (never penalise on a parse miss)
             queries.update_error_item_review(key, met)

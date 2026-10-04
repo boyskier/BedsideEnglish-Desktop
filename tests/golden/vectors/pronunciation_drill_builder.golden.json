@@ -1,0 +1,210 @@
+{
+  "python_source": "app/analysis/pronunciation_drill_builder.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"contrast": "right, light"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_two_words",
+      "output_canon": "[\"right\",\"light\"]"
+    },
+    {
+      "args": {"contrast": "thin, tin; this, dis"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_takes_only_the_first_group",
+      "output_canon": "[\"thin\",\"tin\"]"
+    },
+    {
+      "args": {"contrast": "school, not suh-cool"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_description_side_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {"contrast": "well, well-known"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_hyphenated_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {"contrast": "right"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_single_word_only",
+      "output_canon": "null"
+    },
+    {
+      "args": {"contrast": "right, Right"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_identical_words",
+      "output_canon": "null"
+    },
+    {
+      "args": {"contrast": "cap, cab, cat"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_extra_words_ignored",
+      "output_canon": "[\"cap\",\"cab\"]"
+    },
+    {
+      "args": {"contrast": "  ask ,  asked  "},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_padding_trimmed",
+      "output_canon": "[\"ask\",\"asked\"]"
+    },
+    {
+      "args": {"contrast": ""},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"contrast": "; this, dis"},
+      "fn": "minimal_pair_of",
+      "project": "",
+      "id": "pair_empty_first_group",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:r_l",
+        "target": "metoprolol"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_contrast_and_cue",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"right, light\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":[\"right\",\"light\"]},{\"label\":\"Mouth or stress cue\",\"text\":\"metoprolol\",\"instruction\":\"For /l/, touch the tongue tip behind the upper teeth. For /r/, keep it back.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:word_stress",
+        "target": "metoprolol"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_cue_only",
+      "output_canon": "[{\"label\":\"Mouth or stress cue\",\"text\":\"metoprolol\",\"instruction\":\"Make one syllable longer, clearer, and slightly louder than the others.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:other",
+        "target": "metoprolol"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_no_contrast_no_cue",
+      "output_canon": "[{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:not_a_pattern",
+        "target": "metoprolol"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_unknown_pattern",
+      "output_canon": "[{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation",
+        "target": "metoprolol"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_no_delimiter_is_other",
+      "output_canon": "[{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "everyday",
+        "category": "pronunciation:f_p",
+        "target": "receipt"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_everyday_domain",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"fan, pan\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":[\"fan\",\"pan\"]},{\"label\":\"Mouth or stress cue\",\"text\":\"receipt\",\"instruction\":\"For /f/, keep air flowing between the lower lip and upper teeth; /p/ is one burst.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"receipt\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: receipt.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to make the word receipt clear.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "CLINICAL",
+        "category": "pronunciation:f_p",
+        "target": "receipt"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_domain_case_insensitive",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"fan, pan\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":[\"fan\",\"pan\"]},{\"label\":\"Mouth or stress cue\",\"text\":\"receipt\",\"instruction\":\"For /f/, keep air flowing between the lower lip and upper teeth; /p/ is one burst.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"receipt\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: receipt.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term receipt.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:inserted_vowel",
+        "target": "school"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_inserted_vowel_contrast_has_no_pair",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"school, not suh-cool\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":null},{\"label\":\"Mouth or stress cue\",\"text\":\"school\",\"instruction\":\"Move directly between consonants without adding an extra uh sound.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"school\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: school.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term school.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:th",
+        "target": "   metoprolol   "
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_target_trimmed",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"thin, tin; this, dis\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":[\"thin\",\"tin\"]},{\"label\":\"Mouth or stress cue\",\"text\":\"metoprolol\",\"instruction\":\"Place the tongue tip lightly between the teeth and let air pass.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"metoprolol\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: metoprolol.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term metoprolol.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:th",
+        "target": "   "
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_blank_target",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:th",
+        "target": ""
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_empty_target",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "domain": "clinical",
+        "category": "pronunciation:final_consonant",
+        "target": "cap, cab"
+      },
+      "fn": "build",
+      "project": "",
+      "id": "build_same_text_two_labels_both_kept",
+      "output_canon": "[{\"label\":\"Hear the contrast\",\"text\":\"cap, cab\",\"instruction\":\"Listen first. Identify which side contains the sound you need before repeating.\",\"minimal_pair\":[\"cap\",\"cab\"]},{\"label\":\"Mouth or stress cue\",\"text\":\"cap, cab\",\"instruction\":\"Finish the last consonant without adding an extra vowel.\",\"minimal_pair\":null},{\"label\":\"Target\",\"text\":\"cap, cab\",\"instruction\":\"Say it slowly once, then at a natural speed without changing the key sound or stress.\",\"minimal_pair\":null},{\"label\":\"Carrier phrase\",\"text\":\"Please confirm the term: cap, cab.\",\"instruction\":\"Keep the target clear inside a short phrase.\",\"minimal_pair\":null},{\"label\":\"New context\",\"text\":\"I want to clarify the clinical term cap, cab.\",\"instruction\":\"Say the whole sentence naturally. Preserve the target while shifting attention to meaning.\",\"minimal_pair\":null}]"
+    }
+  ],
+  "case_count": 22,
+  "module": "pronunciation_drill_builder"
+}

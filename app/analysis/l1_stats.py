@@ -25,11 +25,23 @@ CATEGORY_LABELS = {
 }
 
 
-def _normalize(category: str) -> str | None:
+def normalize_category(category: str | None) -> str | None:
+    """Collapse whitespace, lowercase, spaces->underscores; unknown tags -> "other".
+
+    Public because the correction-identity layer (``korean_l1_catalog``,
+    ``correction_evidence``, ``correction_pattern_id``) all canonicalize through
+    this one function; Android exposes it as ``L1Stats.normalizeCategory`` for the
+    same reason. ``_normalize`` stays as the private alias the existing golden
+    vectors call by name.
+    """
     key = " ".join((category or "").lower().split()).replace(" ", "_")
     if not key:
         return None
     return key if key in CATEGORY_LABELS else "other"
+
+
+# The frozen l1_stats vectors record `fn: "_normalize"`; keep the name callable.
+_normalize = normalize_category
 
 
 def aggregate_categories(sessions: list[dict]) -> dict[str, int]:

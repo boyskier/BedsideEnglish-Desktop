@@ -33,7 +33,11 @@ def test_mock_client_interview_mode():
     from app.voice.mock_client import MockVoiceClient, MOCK_INTERVIEW_LINES
     q = queue.Queue()
     client = MockVoiceClient(q, mode="interview")
-    assert client._lines is MOCK_INTERVIEW_LINES
+    # Value, not identity (ledger LOG-29f): pick_script hands back a copy so a
+    # client that mutates its own script cannot corrupt the module constant for
+    # every later session in the process.
+    assert client._lines == MOCK_INTERVIEW_LINES
+    assert client._lines is not MOCK_INTERVIEW_LINES
 
 
 def test_demo_mode_never_reads_api_key(monkeypatch):
@@ -78,7 +82,8 @@ def test_warmup_detection_from_system_prompt():
     asyncio.run(_run())
 
     assert client._warmup_mode is True
-    assert client._lines is MOCK_WARMUP_PARTNER_LINES
+    assert client._lines == MOCK_WARMUP_PARTNER_LINES
+    assert client._lines is not MOCK_WARMUP_PARTNER_LINES
 
 
 def test_interactive_demo_emits_only_opening_line_then_waits():

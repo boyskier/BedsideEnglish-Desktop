@@ -2,6 +2,58 @@ import tkinter as tk
 from tkinter import ttk
 
 
+class PlaceholderText(tk.Text):
+    """A ``tk.Text`` that shows greyed-out placeholder text when empty,
+    matching the browser-native ``<textarea placeholder>`` behavior."""
+
+    def __init__(self, master=None, placeholder="", placeholder_color="gray", **kwargs):
+        super().__init__(master, **kwargs)
+        self.placeholder = placeholder
+        self.placeholder_color = placeholder_color
+        self.default_fg_color = self.cget("fg")
+        self._is_placeholder = False
+
+        self.bind("<FocusIn>", self._on_focus_in)
+        self.bind("<FocusOut>", self._on_focus_out)
+        self._show_placeholder()
+
+    def set_placeholder(self, text):
+        self.placeholder = text
+        if self._is_placeholder or not self.get("1.0", "end-1c").strip():
+            self._show_placeholder()
+
+    def _show_placeholder(self, event=None):
+        if not self.placeholder:
+            return
+        self.delete("1.0", tk.END)
+        self.insert("1.0", self.placeholder)
+        self.config(fg=self.placeholder_color)
+        self._is_placeholder = True
+
+    def _on_focus_in(self, event):
+        if self._is_placeholder:
+            self.delete("1.0", tk.END)
+            self.config(fg=self.default_fg_color)
+            self._is_placeholder = False
+
+    def _on_focus_out(self, event):
+        if not self.get("1.0", "end-1c").strip():
+            self._show_placeholder()
+
+    def get_text(self):
+        if self._is_placeholder:
+            return ""
+        return self.get("1.0", "end-1c")
+
+    def set_text(self, text):
+        self.delete("1.0", tk.END)
+        self.config(fg=self.default_fg_color)
+        self._is_placeholder = False
+        self.insert("1.0", text)
+        if not text.strip():
+            self._show_placeholder()
+
+
 class SegmentedControl(tk.Frame):
     """A flat segmented switcher — a modern replacement for small notebook
     tab strips. Pair it with a ``Hidden.TNotebook`` whose pages it drives.
@@ -133,6 +185,36 @@ class CollapsibleSection(tk.Frame):
         return self._expanded
 
 
+class AccordionGroup:
+    """Coordinates a set of :class:`CollapsibleSection`\\ s so expanding one
+    collapses the others (UI-20 §핵심 판단: "한 번에 하나만 펼쳐짐").
+
+    Build each section with ``expanded=False`` (the group decides the initial
+    open one, if any, via its own :meth:`CollapsibleSection.set_expanded`
+    call after registering), then register it::
+
+        group = AccordionGroup()
+        section = group.add(CollapsibleSection(parent, "Title"))
+    """
+
+    def __init__(self) -> None:
+        self._sections: list[CollapsibleSection] = []
+
+    def add(self, section: CollapsibleSection) -> CollapsibleSection:
+        section._on_toggle = self._handler_for(section)
+        self._sections.append(section)
+        return section
+
+    def _handler_for(self, section: CollapsibleSection):
+        def handler(expanded: bool) -> None:
+            if not expanded:
+                return
+            for other in self._sections:
+                if other is not section and other.expanded:
+                    other.set_expanded(False)
+        return handler
+
+
 class ScrollableFrame(tk.Frame):
     """A reusable, self-contained scrollable frame component for Tkinter.
     
@@ -216,3 +298,22 @@ class ScrollableFrame(tk.Frame):
                 self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
         except Exception:
             pass
+
+
+# ── Microphone level bar (ledger LOG-36) ─────────────────────────────────────
+# The in-session meter and the Preferences "Test Mic" meter each carried their
+# own copy of this ladder. Identical copies, which is the dangerous kind: one
+# could be tuned and the other left behind, and both answer the same question
+# for the same learner — "is the app hearing me right now?"
+
+MIC_BARS = "▁▂▃▄▅▆▇█"
+
+#: Raw-RMS steps for :data:`MIC_BARS`. The third step is
+#: ``session_safety.QUIET_MIC_RMS_THRESHOLD``, so "three blocks or fewer" and
+#: "the mic seems dead" are the same judgement rendered two ways.
+MIC_BAR_THRESHOLDS = (50, 100, 200, 400, 800, 1600, 3200)
+
+
+def mic_level_bar(rms: float) -> str:
+    """One block character for an RMS reading."""
+    return MIC_BARS[sum(1 for step in MIC_BAR_THRESHOLDS if rms >= step)]

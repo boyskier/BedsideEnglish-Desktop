@@ -1,0 +1,193 @@
+{
+  "python_source": "app/ui/tomorrow_toast.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "today_iso": "2026-08-16",
+        "last_shown_date_iso": "",
+        "milestone_shown": false
+      },
+      "fn": "should_show",
+      "project": "",
+      "id": "show_first_time_today",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "today_iso": "2026-08-16",
+        "last_shown_date_iso": "2026-08-16",
+        "milestone_shown": false
+      },
+      "fn": "should_show",
+      "project": "",
+      "id": "show_already_shown_today",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "today_iso": "2026-08-16",
+        "last_shown_date_iso": "2026-08-15",
+        "milestone_shown": false
+      },
+      "fn": "should_show",
+      "project": "",
+      "id": "show_shown_yesterday",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "today_iso": "2026-08-16",
+        "last_shown_date_iso": "",
+        "milestone_shown": true
+      },
+      "fn": "should_show",
+      "project": "",
+      "id": "show_suppressed_by_milestone",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "today_iso": "2026-08-16",
+        "last_shown_date_iso": "2026-08-15",
+        "milestone_shown": true
+      },
+      "fn": "should_show",
+      "project": "",
+      "id": "show_milestone_wins_even_if_new_day",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": "Review 3 corrections",
+        "streak": 1
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_day_one",
+      "output_canon": "{\"headline\":\"🔥 Day 1 done \u2014 come back tomorrow to make it a streak!\",\"subline\":\"Tomorrow's 5-minute mission: Review 3 corrections\",\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": null,
+        "streak": 0
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_day_zero_reads_as_day_one",
+      "output_canon": "{\"headline\":\"🔥 Day 1 done \u2014 come back tomorrow to make it a streak!\",\"subline\":null,\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": "Review 3 corrections",
+        "streak": 5
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_streak_five",
+      "output_canon": "{\"headline\":\"🔥 5-day streak secured \u2014 tomorrow makes it 6!\",\"subline\":\"Tomorrow's 5-minute mission: Review 3 corrections\",\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": null,
+        "streak": 5
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_streak_no_mission",
+      "output_canon": "{\"headline\":\"🔥 5-day streak secured \u2014 tomorrow makes it 6!\",\"subline\":null,\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": "   ",
+        "streak": 5
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_blank_mission_is_dropped",
+      "output_canon": "{\"headline\":\"🔥 5-day streak secured \u2014 tomorrow makes it 6!\",\"subline\":null,\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": false,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": "  Practice handovers  ",
+        "streak": 5
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_mission_is_trimmed",
+      "output_canon": "{\"headline\":\"🔥 5-day streak secured \u2014 tomorrow makes it 6!\",\"subline\":\"Tomorrow's 5-minute mission: Practice handovers\",\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": true,
+        "demo_tour_complete": false,
+        "next_demo_case_label": "Chest pain",
+        "mission_title": "ignored in demo",
+        "streak": 3
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_demo_with_next_case",
+      "output_canon": "{\"headline\":\"🔥 3-day streak secured \u2014 tomorrow makes it 4!\",\"subline\":\"Chest pain is waiting \u2014 2 minutes\",\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": true,
+        "demo_tour_complete": true,
+        "next_demo_case_label": "Chest pain",
+        "mission_title": "ignored in demo",
+        "streak": 3
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_demo_tour_complete",
+      "output_canon": "{\"headline\":\"🔥 3-day streak secured \u2014 tomorrow makes it 4!\",\"subline\":\"Ready for live AI voice? Add your free key any time \u2014 about a minute.\",\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": true,
+        "demo_tour_complete": false,
+        "next_demo_case_label": null,
+        "mission_title": "ignored in demo",
+        "streak": 3
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_demo_no_next_case",
+      "output_canon": "{\"headline\":\"🔥 3-day streak secured \u2014 tomorrow makes it 4!\",\"subline\":null,\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    },
+    {
+      "args": {
+        "is_demo_backend": true,
+        "demo_tour_complete": false,
+        "next_demo_case_label": "  ",
+        "mission_title": null,
+        "streak": 3
+      },
+      "fn": "build_toast_content",
+      "project": "",
+      "id": "content_demo_blank_next_case",
+      "output_canon": "{\"headline\":\"🔥 3-day streak secured \u2014 tomorrow makes it 4!\",\"subline\":null,\"footer\":\"It'll be one click on the Dashboard. See you tomorrow!\"}"
+    }
+  ],
+  "case_count": 15,
+  "module": "tomorrow_toast"
+}

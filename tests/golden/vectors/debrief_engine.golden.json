@@ -1,0 +1,122 @@
+{
+  "module": "debrief_engine",
+  "python_source": "app/analysis/debrief_engine.py",
+  "generated_by": "tools/golden/cases/debrief_engine.py",
+  "case_count": 7,
+  "cases": [
+    {
+      "id": "engagement_empty",
+      "fn": "learner_engagement",
+      "args": {
+        "messages": []
+      },
+      "output_canon": "[0,0]"
+    },
+    {
+      "id": "engagement_counts_user_turns_and_chars",
+      "fn": "learner_engagement",
+      "args": {
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "How did it go?"
+          },
+          {
+            "role": "user",
+            "content": "I struggled with articles"
+          },
+          {
+            "role": "user",
+            "content": "  and plural forms  "
+          },
+          {
+            "role": "assistant",
+            "content": "Good insight."
+          }
+        ]
+      },
+      "output_canon": "[2,41]"
+    },
+    {
+      "id": "engagement_excludes_kickoff_and_blank",
+      "fn": "learner_engagement",
+      "args": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Let's reflect on your session. What stood out to you?"
+          },
+          {
+            "role": "user",
+            "content": "   "
+          },
+          {
+            "role": "user",
+            "content": "I want to slow down and enunciate numbers"
+          }
+        ],
+        "kickoff_message": "Let's reflect on your session. What stood out to you?"
+      },
+      "output_canon": "[1,41]"
+    },
+    {
+      "id": "worth_false_empty",
+      "fn": "worth_extracting",
+      "args": {
+        "messages": []
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "worth_false_too_few_turns",
+      "fn": "worth_extracting",
+      "args": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "yes exactly that is right for sure indeed"
+          }
+        ]
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "worth_false_enough_turns_too_few_chars",
+      "fn": "worth_extracting",
+      "args": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "yes"
+          },
+          {
+            "role": "user",
+            "content": "no"
+          },
+          {
+            "role": "user",
+            "content": "ok"
+          }
+        ]
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "worth_true_substantial",
+      "fn": "worth_extracting",
+      "args": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I noticed I kept dropping articles before organs and body parts"
+          },
+          {
+            "role": "user",
+            "content": "Next time I will slow down and check my plural endings out loud"
+          }
+        ]
+      },
+      "output_canon": "true"
+    }
+  ]
+}

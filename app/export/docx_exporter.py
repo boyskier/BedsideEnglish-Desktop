@@ -9,6 +9,27 @@ from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 
+def _add_not_elicited_aware_paragraph(doc, text: str, ranges_fn) -> None:
+    """Add ``text`` as one paragraph with every "Not elicited" marker in red.
+
+    The UI twin is the ``not_elicited`` tag in
+    :meth:`app.ui.feedback_window.FeedbackWindow._build_soap_tab` — both colour
+    the marker the app itself filled in, never markup the model produced.
+    """
+    paragraph = doc.add_paragraph()
+    cursor = 0
+    for start, end in ranges_fn(text):
+        if start < cursor:
+            continue
+        if start > cursor:
+            paragraph.add_run(text[cursor:start])
+        run = paragraph.add_run(text[start:end])
+        run.font.color.rgb = RGBColor(0xCC, 0x00, 0x00)
+        cursor = end
+    if cursor < len(text):
+        paragraph.add_run(text[cursor:])
+
+
 def generate_report(session: dict, output_path: str) -> str:
     """Generate a .docx report from session data and save to output_path."""
     from app.analysis.score_domains import is_everyday_session
@@ -98,8 +119,8 @@ def generate_report(session: dict, output_path: str) -> str:
         score_table.style = "Table Grid"
         headers = score_table.rows[0].cells
         headers[0].text = "Metric"
-        headers[1].text = "AI Score (/10)"
-        headers[2].text = "Self Score (/10)"
+        headers[1].text = "AI Score (/100)"
+        headers[2].text = "Self Score (/100)"
         headers[3].text = "Delta"
         def _fmt(value, spec=".1f"):
             try:
@@ -146,10 +167,22 @@ def generate_report(session: dict, output_path: str) -> str:
     soap = None if everyday else analysis.get("soap_note")
     if soap:
         doc.add_heading("SOAP Note", level=2)
+        from app.analysis.soap_note_formatter import (
+            format_soap_subjective, not_elicited_ranges,
+        )
         for section_key, section_label in [("subjective", "S — Subjective"), ("objective", "O — Objective"),
                                             ("assessment", "A — Assessment"), ("plan", "P — Plan")]:
             doc.add_heading(section_label, level=3)
-            doc.add_paragraph(soap.get(section_key, ""))
+            if section_key == "subjective":
+                # The Subjective section carries the six history-taking
+                # subsections; "Not elicited" is coloured here rather than in
+                # the model output so an unasked question stays visually
+                # distinct from a patient's denial.
+                _add_not_elicited_aware_paragraph(
+                    doc, format_soap_subjective(soap.get(section_key)),
+                    not_elicited_ranges)
+            else:
+                doc.add_paragraph(soap.get(section_key, ""))
 
         ref_soap_str = session.get("reference_soap")
         if not ref_soap_str:

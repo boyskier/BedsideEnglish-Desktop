@@ -106,9 +106,17 @@ def test_demo_cta_routes_to_language_privacy_without_persisting():
 
 
 def test_final_step_navigation_matches_the_path_taken():
-    assert onboarding._language_step_chrome("demo", False) == (1, 1, 0)
-    assert onboarding._language_step_chrome("demo", True) == (2, 2, 1)
-    assert onboarding._language_step_chrome("live", False) == (2, 2, 1)
+    # UI-15: the practice-experience choice is now the wizard's terminal step,
+    # so Language & Privacy is a middle step (totals include the trailing one).
+    assert onboarding._language_step_chrome("demo", False) == (1, 2, 0)
+    assert onboarding._language_step_chrome("demo", True) == (2, 3, 1)
+    assert onboarding._language_step_chrome("live", False) == (2, 3, 1)
+
+
+def test_experience_step_is_always_terminal_and_follows_language():
+    assert onboarding._experience_step_chrome("demo", False) == (2, 2, 2)
+    assert onboarding._experience_step_chrome("demo", True) == (3, 3, 2)
+    assert onboarding._experience_step_chrome("live", False) == (3, 3, 2)
 
 
 def test_invalid_nonempty_gemini_key_cannot_persist_or_proceed():

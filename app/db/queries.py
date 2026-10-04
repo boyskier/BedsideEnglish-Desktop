@@ -9,6 +9,7 @@ from app.analysis.score_domains import (
     is_everyday_session,
     normalize_survival_scores,
 )
+from app.analysis.score_scale import to_ten
 
 
 def _session_local_date(stored_timestamp: str):
@@ -203,6 +204,34 @@ def update_session_models(session_id: int, voice_model: Optional[str] = None, an
     conn.close()
 
 
+def save_voice_usage(session_id: int, usage) -> None:
+    """Persist a session's exact, provider-reported voice token counts.
+
+    The columns have existed since INF-01 and `cost_tracker._stored_voice_usage`
+    has read them since LOG-22; nothing wrote them until the live socket
+    started reporting (LOG-29d). `voice_usage_exact` is the flag that tells the
+    pricing path to use these instead of reconstructing context from audio
+    duration.
+    """
+    conn = get_connection()
+    conn.execute(
+        """UPDATE sessions SET
+               voice_input_text_tokens=?, voice_input_audio_tokens=?,
+               voice_output_text_tokens=?, voice_output_audio_tokens=?,
+               voice_cached_input_text_tokens=?, voice_cached_input_audio_tokens=?,
+               voice_thinking_tokens=?, voice_usage_exact=1
+           WHERE id=?""",
+        (
+            int(usage.input_text_tokens), int(usage.input_audio_tokens),
+            int(usage.output_text_tokens), int(usage.output_audio_tokens),
+            int(usage.cached_input_text_tokens), int(usage.cached_input_audio_tokens),
+            int(usage.thinking_tokens), session_id,
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+
 def save_cost_data(
     session_id: int,
     claude_input: int,
@@ -258,6 +287,19 @@ def save_self_scores(session_id: int, self_scores: dict) -> None:
 def save_student_soap(session_id: int, soap_text: str) -> None:
     conn = get_connection()
     conn.execute("UPDATE sessions SET student_soap_note=? WHERE id=?", (soap_text, session_id))
+    conn.commit()
+    conn.close()
+
+
+def update_session_corrections(session_id: int, corrections_json: str) -> None:
+    """UI-27 — persist triage decisions (Android `persistCorrectionDecisions`).
+
+    Rewrites the whole `corrections` column, same as `finalize_session` does
+    at analysis time; a later reopen of this session sees each correction's
+    `decision`/`learner_prediction` fields already stamped in.
+    """
+    conn = get_connection()
+    conn.execute("UPDATE sessions SET corrections=? WHERE id=?", (corrections_json, session_id))
     conn.commit()
     conn.close()
 
@@ -559,17 +601,30 @@ def restore_session(session_id: int) -> None:
 def purge_old_trash(days: int = 7) -> int:
     """Permanently delete sessions that have been in Trash for more than `days` days.
     Returns the count of rows removed."""
+    from app.voice import learner_audio_store
+
     cutoff = (
         datetime.now(timezone.utc).replace(tzinfo=None) -
         timedelta(days=days)
     ).isoformat()
     conn = get_connection()
+    # Read the transcripts before the rows go: once deleted, nothing on disk
+    # names these clips any more and they become orphaned recordings of the
+    # learner's own voice. Mirrors Android's Repository.purgeOldTrash().
+    doomed = conn.execute(
+        """SELECT id, raw_transcript FROM sessions
+           WHERE deleted_at IS NOT NULL AND deleted_at < ?""",
+        (cutoff,),
+    ).fetchall()
     cur = conn.execute(
         "DELETE FROM sessions WHERE deleted_at IS NOT NULL AND deleted_at < ?", (cutoff,)
     )
     conn.commit()
     count = cur.rowcount
     conn.close()
+    for row in doomed:
+        learner_audio_store.delete_audio_referenced_by(row["raw_transcript"] or "")
+        learner_audio_store.delete_session_audio(row["id"])
     return count
 
 
@@ -605,10 +660,21 @@ def get_sessions_for_case(case_id: str) -> list[dict]:
 
 
 def delete_session(session_id: int) -> None:
+    from app.voice import learner_audio_store
+
     conn = get_connection()
+    row = conn.execute(
+        "SELECT raw_transcript FROM sessions WHERE id=?", (session_id,)
+    ).fetchone()
     conn.execute("DELETE FROM sessions WHERE id=?", (session_id,))
     conn.commit()
     conn.close()
+    # Same reason as purge_old_trash. The directory sweep also covers a session
+    # that died before its transcript was ever written — Android has no such
+    # case, because a Room row is written before the first clip.
+    if row is not None:
+        learner_audio_store.delete_audio_referenced_by(row["raw_transcript"] or "")
+    learner_audio_store.delete_session_audio(session_id)
 
 def finalize_empty_session(session_id: int, duration_seconds: int) -> None:
     conn = get_connection()
@@ -633,6 +699,11 @@ except Exception:  # pragma: no cover
     _MASTERY_STREAK = 3
     _ABSENCE_PROMOTE = 3
     _LEECH_LAPSES = 4
+
+
+#: `PronunciationEvidencePolicy.OBSERVED_STATE`. Imported by value rather than by
+#: module so this query layer keeps no dependency on the analysis package.
+_OBSERVED_STATE = "observed"
 
 
 def _schedule_for_streak(now_dt, streak: int):
@@ -704,6 +775,49 @@ def upsert_error_item(
     return resolved
 
 
+def remove_correction_from_srs(correction: dict, session_id: Optional[int]) -> None:
+    """UI-27 — undo `upsert_error_item`'s effect of the *most recent* accept.
+
+    Port of Android `removeCorrectionFromSRS`. Guarded to only act when this
+    session was the one that last touched the matched item — an earlier
+    session's contribution to `seen_count` must survive an unrelated later
+    reset. A first-time occurrence (`seen_count <= 1`) is deleted outright;
+    otherwise the item survives with its count decremented and, if it had
+    just graduated, un-mastered.
+    """
+    from app.analysis.error_identity import best_match
+    category = correction.get("category") or ""
+    corrected = correction.get("corrected") or ""
+    original = correction.get("original") or ""
+    conn = get_connection()
+    candidates = [
+        dict(r) for r in conn.execute(
+            "SELECT key, corrected, original, category, seen_count, correct_streak, "
+            "last_session_id, state FROM error_items WHERE domain='clinical'"
+        ).fetchall()
+    ]
+    key = best_match(corrected, original, category, candidates)
+    if not key:
+        conn.close()
+        return
+    item = next((c for c in candidates if c["key"] == key), None)
+    if item is None or item["last_session_id"] != session_id:
+        conn.close()
+        return
+    if (item["seen_count"] or 0) <= 1:
+        conn.execute("DELETE FROM error_items WHERE key=?", (key,))
+    else:
+        new_state = "learning" if item["state"] == "mastered" else item["state"]
+        conn.execute(
+            """UPDATE error_items SET
+                seen_count=seen_count-1, last_session_id=NULL, correct_streak=0, state=?
+               WHERE key=?""",
+            (new_state, key),
+        )
+    conn.commit()
+    conn.close()
+
+
 def register_session_presence(present_keys, session_id: Optional[int] = None) -> None:
     """Credit implicit progress for active errors that did NOT recur this session.
 
@@ -773,32 +887,63 @@ def get_all_active_error_items(max_items: int = 6) -> list[dict]:
     return [dict(r) for r in rows]
 
 
-def update_error_item_review(key: str, correct: bool) -> None:
+def update_error_item_review(
+    key: str, correct: bool, counts_toward_mastery: bool = True
+) -> None:
     """Update streak and schedule after a My Mistakes review.
+
+    Desktop counterpart of Android `MainViewModel.submitSrsAnswer`, and the four
+    branches are its four branches.
 
     A failed review also increments ``lapses`` so stubborn 'leech' items can be
     surfaced. Callers must only pass an explicit True/False — a missing/unmatched
     checklist result must NOT be coerced to False (that would penalise progress
     the model simply failed to echo back). See srs_engine.update_after_review.
+
+    ``counts_toward_mastery=False`` is the spoken-redo path (LOG-06): saying the
+    corrected form seconds after reading it is encoding practice, not spaced
+    retrieval. Crediting it toward the streak would let a learner reach
+    "mastered" without ever recalling the phrase cold.
     """
     from datetime import timedelta
     now_dt = datetime.now(timezone.utc).replace(tzinfo=None)
     now = now_dt.isoformat()
     conn = get_connection()
     row = conn.execute(
-        "SELECT correct_streak FROM error_items "
+        "SELECT correct_streak, state FROM error_items "
         "WHERE key=? AND domain='clinical'", (key,)
     ).fetchone()
     if not row:
         conn.close()
         return
-    if correct:
+    if correct and row["state"] == _OBSERVED_STATE:
+        # A finding that has only ever been *observed* once, re-said correctly on
+        # the spot, is most likely transient. Keep the evidence, but do not
+        # schedule homework until a later session sees it again.
+        due = (now_dt + timedelta(days=7)).isoformat()
+        conn.execute(
+            """UPDATE error_items SET
+               correct_streak=1, interval_days=7, state=?, due_at=?, last_seen=?,
+               seen_count=seen_count+1
+            WHERE key=? AND domain='clinical'""",
+            (_OBSERVED_STATE, due, now, key),
+        )
+    elif correct and not counts_toward_mastery:
+        due = (now_dt + timedelta(days=1)).isoformat()
+        conn.execute(
+            """UPDATE error_items SET
+               due_at=?, last_seen=?, seen_count=seen_count+1, absent_streak=0,
+               state='learning'
+            WHERE key=? AND domain='clinical'""",
+            (due, now, key),
+        )
+    elif correct:
         new_streak = row["correct_streak"] + 1
         interval, state, due = _schedule_for_streak(now_dt, new_streak)
         conn.execute(
             """UPDATE error_items SET
                correct_streak=?, interval_days=?, state=?, due_at=?, last_seen=?,
-               absent_streak=0
+               seen_count=seen_count+1, absent_streak=0
             WHERE key=? AND domain='clinical'""",
             (new_streak, interval, state, due, now, key),
         )
@@ -807,7 +952,7 @@ def update_error_item_review(key: str, correct: bool) -> None:
         conn.execute(
             """UPDATE error_items SET
                correct_streak=0, interval_days=1, state='learning', due_at=?,
-               last_seen=?, absent_streak=0, lapses=lapses+1
+               last_seen=?, seen_count=seen_count+1, absent_streak=0, lapses=lapses+1
             WHERE key=? AND domain='clinical'""",
             (due, now, key),
         )
@@ -816,25 +961,28 @@ def update_error_item_review(key: str, correct: bool) -> None:
 
 
 def get_error_item_stats() -> dict:
-    """Counts by state plus active/total/leech rollups for the History tab."""
+    """Counts by state plus active/total/leech rollups for the History tab.
+
+    The rollup itself lives in ``analysis.stats_engine`` so it can be tested and
+    compared against Android; this only decides which rows it sees.
+
+    ``domain='clinical'`` is the scope, matching ``get_due_error_items`` /
+    ``get_all_active_error_items`` / ``get_all_error_items`` / ``get_due_count``:
+    the clinical SRS is a clinical-only ladder, and
+    ``TestErrorDomainIsolation`` holds all five to that. Android splits the same
+    way but one layer out — its ``ErrorTrackerStats`` is domain-agnostic and
+    ``SrsScreen`` hands it pre-scoped rows. Same rule, different seam, so the
+    engine stays agnostic here too. Pronunciation findings get their own scope
+    decision when LOG-04 lands and starts producing them.
+    """
+    from app.analysis import stats_engine
+
     conn = get_connection()
     rows = conn.execute(
-        "SELECT state, COUNT(*) as cnt FROM error_items "
-        "WHERE domain='clinical' GROUP BY state"
+        "SELECT state, domain, category, lapses FROM error_items WHERE domain='clinical'"
     ).fetchall()
-    leech = conn.execute(
-        "SELECT COUNT(*) AS cnt FROM error_items "
-        "WHERE state != 'mastered' AND lapses >= ? AND domain='clinical'",
-        (_LEECH_LAPSES,),
-    ).fetchone()
     conn.close()
-    stats: dict[str, int] = {"new": 0, "learning": 0, "mastered": 0}
-    for r in rows:
-        stats[r["state"]] = r["cnt"]
-    stats["active"] = stats["new"] + stats["learning"]
-    stats["total"] = stats["active"] + stats["mastered"]
-    stats["leech"] = leech["cnt"] if leech else 0
-    return stats
+    return stats_engine.error_item_stats([dict(r) for r in rows])
 
 
 def get_all_error_items(order_recent: bool = True) -> list[dict]:
@@ -854,33 +1002,38 @@ def get_all_error_items(order_recent: bool = True) -> list[dict]:
 
 def is_leech(item: dict) -> bool:
     """A still-active item the student keeps failing."""
-    return (item.get("state") != "mastered"
-            and (item.get("lapses") or 0) >= _LEECH_LAPSES)
+    from app.analysis import stats_engine
+
+    return stats_engine.is_leech(item)
 
 
 def get_streak() -> int:
-    """Count consecutive calendar days (local time) with at least one completed session."""
-    from datetime import date, timedelta
+    """Consecutive calendar days (local time) with at least one completed session.
+
+    ``deleted_at IS NULL`` matters: without it a session the learner trashed still
+    held its day in the streak, so deleting a bad attempt left a day the app was
+    counting and the learner had disowned (ledger LOG-23).
+    """
+    from app.analysis import stats_engine
+
     conn = get_connection()
     rows = conn.execute(
-        "SELECT created_at FROM sessions WHERE raw_claude_response IS NOT NULL ORDER BY created_at DESC"
+        "SELECT created_at, raw_claude_response, deleted_at FROM sessions "
+        "WHERE raw_claude_response IS NOT NULL AND deleted_at IS NULL "
+        "ORDER BY created_at DESC"
     ).fetchall()
     conn.close()
-    if not rows:
-        return 0
-    dates_with_sessions: set = set()
+    # Stored timestamps are naive UTC; the streak is a *local* calendar question,
+    # so convert here and hand the engine plain local dates. An unparseable row is
+    # dropped rather than defaulting to today, which would invent a streak day.
+    local: list[dict] = []
     for r in rows:
         try:
-            dates_with_sessions.add(_session_local_date(r["created_at"]))
+            stamp = _session_local_date(r["created_at"]).isoformat()
         except Exception:
             continue
-    today = date.today()
-    check = today if today in dates_with_sessions else today - timedelta(days=1)
-    streak = 0
-    while check in dates_with_sessions:
-        streak += 1
-        check -= timedelta(days=1)
-    return streak
+        local.append({**dict(r), "created_at": stamp})
+    return stats_engine.compute_streak(local)
 
 
 def has_session_today() -> bool:
@@ -989,6 +1142,18 @@ def get_total_sessions_analyzed() -> int:
     return row["cnt"] if row else 0
 
 
+def get_everyday_sessions_analyzed() -> int:
+    """Analyzed Survival/Lounge/Listening sessions — UI-03's dashboard stat tile."""
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT COUNT(*) as cnt FROM sessions "
+        "WHERE raw_claude_response IS NOT NULL AND deleted_at IS NULL "
+        "AND analysis_domain='everyday'"
+    ).fetchone()
+    conn.close()
+    return row["cnt"] if row else 0
+
+
 def get_lifetime_stats() -> dict:
     """All-time practice totals (milestones + progress surfaces).
 
@@ -1088,6 +1253,27 @@ def get_mistake_genome() -> dict:
     return build_mistake_genome(get_all_error_items(order_recent=False))
 
 
+def get_mistake_genome_trend(days: int = 7) -> dict:
+    """Is the dominant mistake category recurring more or less lately (UI-16)."""
+    from app.analysis.mistake_genome import genome_trend
+    return genome_trend(get_all_error_items(order_recent=False), days=days)
+
+
+def get_l1_interference_clusters(max_categories: int = 5) -> list[dict]:
+    """Top tagged-correction categories across recent clinical sessions.
+
+    Thin wrapper around ``l1_stats.aggregate_categories`` for UI-16's "weak
+    spots" group — the same aggregation already drives the Trends chart
+    (``_draw_categories``), just capped and shaped for a compact card.
+    """
+    from app.analysis.l1_stats import CATEGORY_LABELS, aggregate_categories
+    counts = aggregate_categories(list_clinical_sessions(limit=200))
+    return [
+        {"category": key, "label": CATEGORY_LABELS.get(key, key), "count": count}
+        for key, count in list(counts.items())[:max_categories]
+    ]
+
+
 def get_beginner_guided_path() -> dict:
     """Return the step-by-step beginner clinical survival English path."""
     from app.analysis.guided_path import build_guided_path
@@ -1101,6 +1287,19 @@ def get_progress_report() -> dict:
         list_clinical_sessions(limit=200),
         get_error_item_stats(),
     )
+
+
+def get_latest_presentable_session() -> Optional[dict]:
+    """Most recent encounter that can feed the Presentation nudge (UI-16).
+
+    ``list_clinical_sessions`` is already newest-first, so the first match is
+    the latest — no separate sort needed.
+    """
+    from app.analysis.presentation_builder import is_presentable
+    for session in list_clinical_sessions(limit=30):
+        if is_presentable(session):
+            return session
+    return None
 
 
 def get_session_recommendation() -> dict:
@@ -1193,7 +1392,11 @@ def get_session_recommendation() -> dict:
             "drill them now before they fade."
         )
         rec["cta"] = f"Review {due_count} due errors"
-    elif weakest_metric and weakest_score is not None and weakest_score < 7.5:
+    elif weakest_metric and weakest_score is not None and to_ten(weakest_score) < 7.5:
+        # Stored scores are 0-100 (LOG-32); the threshold and the "/10" copy
+        # are on the 0-10 readout, so compare and print the converted value.
+        weakest_score = to_ten(weakest_score)
+        rec["weakest_score"] = weakest_score
         label = _METRIC_LABELS.get(weakest_metric, weakest_metric)
         sys_label = _SYSTEM_LABELS.get(least_practiced or "", least_practiced or "a case")
         rec["priority"] = "weak_metric"
@@ -1352,3 +1555,68 @@ def get_mastered_this_week(days: int = 7) -> int:
     ).fetchone()
     conn.close()
     return row["cnt"] if row else 0
+
+
+# ── LOG-22 · API cost ledger ─────────────────────────────────────────────────
+
+def insert_api_usage_event(
+    created_at: str,
+    provider: str,
+    model: str,
+    operation: str,
+    input_tokens: int = 0,
+    output_tokens: int = 0,
+    cost_usd: float = 0.0,
+    estimated: bool = False,
+) -> None:
+    """Append one billed call to `api_usage_events`.
+
+    Deliberately not tied to a session: the calls this table exists for — a
+    pronunciation check, a spoken-redo judgement, a TTS render, a model-list
+    fetch — happen outside any finished session row, which is why the session
+    cost report could never see them.
+    """
+    conn = get_connection()
+    conn.execute(
+        """INSERT INTO api_usage_events
+           (created_at, provider, model, operation, input_tokens, output_tokens,
+            cost_usd, estimated)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (created_at, provider, model, operation,
+         max(0, int(input_tokens)), max(0, int(output_tokens)),
+         max(0.0, float(cost_usd)), 1 if estimated else 0),
+    )
+    conn.commit()
+    conn.close()
+
+
+def get_api_usage_events(since: str = "", limit: int = 5000) -> list[dict]:
+    """Ledger rows at or after `since` (ISO string), newest first."""
+    conn = get_connection()
+    if since:
+        rows = conn.execute(
+            "SELECT * FROM api_usage_events WHERE created_at >= ? "
+            "ORDER BY created_at DESC LIMIT ?",
+            (since, limit),
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            "SELECT * FROM api_usage_events ORDER BY created_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def purge_api_usage_events(before: str) -> int:
+    """Drop ledger rows older than `before`. Returns how many were removed.
+
+    The ledger is append-only and every provider call adds a row, so without a
+    sweep it is the one table that grows without bound.
+    """
+    conn = get_connection()
+    cursor = conn.execute("DELETE FROM api_usage_events WHERE created_at < ?", (before,))
+    removed = cursor.rowcount or 0
+    conn.commit()
+    conn.close()
+    return removed

@@ -1,0 +1,78 @@
+{
+  "python_source": "app/analysis/soap_note_formatter.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"value": "{\"cc\":\"chest pain\",\"hpi\":\"2 hours, radiates to left arm\",\"pmhx\":\"HTN on lisinopril\",\"fhx\":\"father MI at 62\",\"shx\":\"denies smoking\",\"ros\":\"denies dyspnoea\"}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "all_six_present",
+      "output_canon": "\"CC: chest pain\\nPI/HPI: 2 hours, radiates to left arm\\nPMHx: HTN on lisinopril\\nFHx: father MI at 62\\nSHx: denies smoking\\nROS: denies dyspnoea\""
+    },
+    {
+      "args": {"value": "{\"cc\":\"chest pain\",\"hpi\":\"2 hours\",\"shx\":\"denies smoking\"}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "unasked_areas_become_the_marker",
+      "output_canon": "\"CC: chest pain\\nPI/HPI: 2 hours\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: denies smoking\\nROS: Not elicited\""
+    },
+    {
+      "args": {"value": "{\"cc\":\"chest pain\",\"hpi\":\"   \",\"pmhx\":null}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "blank_and_null_are_unasked",
+      "output_canon": "\"CC: chest pain\\nPI/HPI: Not elicited\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: Not elicited\\nROS: Not elicited\""
+    },
+    {
+      "args": {"value": "{\"chief_complaint\":\"headache\",\"history_of_present_illness\":\"3 days\",\"past_medical_history\":\"migraine\",\"family_history\":\"none\",\"social_history\":\"non-smoker\",\"review_of_systems\":\"no visual change\"}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "alternative_provider_key_names",
+      "output_canon": "\"CC: headache\\nPI/HPI: 3 days\\nPMHx: migraine\\nFHx: none\\nSHx: non-smoker\\nROS: no visual change\""
+    },
+    {
+      "args": {"value": "{\"cc\":\"cough\",\"ice\":\"worried about TB\"}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "unknown_key_is_appended_not_dropped",
+      "output_canon": "\"CC: cough\\nPI/HPI: Not elicited\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: Not elicited\\nROS: Not elicited\\nICE: worried about TB\""
+    },
+    {
+      "args": {"value": "{}"},
+      "fn": "format_soap_subjective",
+      "project": "",
+      "id": "empty_object_is_all_unasked",
+      "output_canon": "\"CC: Not elicited\\nPI/HPI: Not elicited\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: Not elicited\\nROS: Not elicited\""
+    },
+    {
+      "args": {"value": "{\"subjective\":{\"cc\":\"chest pain\",\"shx\":\"denies smoking\"},\"objective\":\"BP 120/80\",\"assessment\":\"possible ACS\",\"plan\":\"ECG\"}"},
+      "fn": "flatten_soap_note",
+      "project": "",
+      "id": "structured_subjective_note",
+      "output_canon": "\"SUBJECTIVE:\\nCC: chest pain\\nPI/HPI: Not elicited\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: denies smoking\\nROS: Not elicited\\nOBJECTIVE: BP 120/80\\nASSESSMENT: possible ACS\\nPLAN: ECG\""
+    },
+    {
+      "args": {"value": "{\"subjective\":\"chest pain\",\"objective\":\"BP 120/80\",\"assessment\":\"GERD\",\"plan\":\"PPI\"}"},
+      "fn": "flatten_soap_note",
+      "project": "",
+      "id": "legacy_flat_subjective_note",
+      "output_canon": "\"SUBJECTIVE: chest pain\\nOBJECTIVE: BP 120/80\\nASSESSMENT: GERD\\nPLAN: PPI\""
+    },
+    {
+      "args": {"value": "{\"S\":\"chest pain\",\"O\":\"BP 120/80\"}"},
+      "fn": "flatten_soap_note",
+      "project": "",
+      "id": "reference_style_single_letter_keys",
+      "output_canon": "\"S: chest pain\\nO: BP 120/80\""
+    },
+    {
+      "args": {"value": "{\"plan\":\"PPI\",\"subjective\":\"chest pain\",\"triage\":\"ESI 2\"}"},
+      "fn": "flatten_soap_note",
+      "project": "",
+      "id": "unknown_sections_are_appended",
+      "output_canon": "\"SUBJECTIVE: chest pain\\nPLAN: PPI\\nTRIAGE: ESI 2\""
+    }
+  ],
+  "case_count": 10,
+  "module": "soap_subjective_subsections"
+}

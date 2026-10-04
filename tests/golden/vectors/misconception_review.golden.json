@@ -1,0 +1,1215 @@
+{
+  "python_source": "app/analysis/misconception_review.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_grounded_finding",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": null,
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_without_transcript_skips_quote_gate",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": null,
+        "raw": []
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_null_raw",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.79,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_low_confidence_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.8,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_confidence_at_floor_kept",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.8}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 1.4,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_confidence_above_one_clamped",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":1}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": -1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_negative_turn_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 99,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_turn_out_of_range_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 0,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_non_learner_turn_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Beta blockers cause asthma in everyone",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_quote_not_in_turn_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin   is  contraindicated",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_quote_whitespace_insensitive",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin   is  contraindicated\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "   ",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_blank_claim_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "vibes",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_bad_classification_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "catastrophic",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_bad_severity_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "wrong",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_bad_verdict_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "  ",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_blank_concept_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["fluency"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_no_valid_score_impact_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": [
+            "medical_accuracy",
+            "medical_accuracy"
+          ],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_score_impact_deduped",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": [
+            "medical_accuracy",
+            "clinical_reasoning",
+            "fluency"
+          ],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_score_impact_capped_at_two",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\",\"clinical_reasoning\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_why_capped_at_four",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"a\",\"b\",\"c\",\"d\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": [
+            "a",
+            "   ",
+            "b"
+          ],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_why_blanks_dropped",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"a\",\"b\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_topic_clipped",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          }
+        ]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_duplicate_key_deduped",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "high",
+            "learner_claim": "I would start antibiotics for this viral sore throat",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["clinical_reasoning"],
+            "verdict": "unsafe",
+            "confidence": 0.92,
+            "turn_index": 3,
+            "correct_concept": "Viral pharyngitis does not need antibiotics.",
+            "topic": "AERD",
+            "classification": "unsafe_recommendation",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          }
+        ]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_second_finding_kept",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92},{\"turn_index\":3,\"learner_claim\":\"I would start antibiotics for this viral sore throat\",\"classification\":\"unsafe_recommendation\",\"topic\":\"AERD\",\"severity\":\"high\",\"verdict\":\"unsafe\",\"correct_concept\":\"Viral pharyngitis does not need antibiotics.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"clinical_reasoning\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "deep_review": {
+            "general_rule": "rule",
+            "explanation": "kept"
+          },
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "parse",
+      "project": "",
+      "id": "parse_deep_review_carried",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92,\"deep_review\":{\"explanation\":\"kept\",\"general_rule\":\"rule\"}}]"
+    },
+    {
+      "args": {
+        "transcript": null,
+        "raw": [
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraind",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindi",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindic",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindica",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicat",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicate",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          },
+          {
+            "severity": "moderate",
+            "learner_claim": "Aspirin is contraindicated",
+            "why_in_this_patient": ["This patient has no history of nasal polyps."],
+            "score_impact": ["medical_accuracy"],
+            "verdict": "misleading",
+            "confidence": 0.92,
+            "turn_index": 1,
+            "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+            "topic": "AERD",
+            "classification": "overgeneralization",
+            "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+          }
+        ]
+      },
+      "fn": "sanitize_evaluation_array",
+      "project": "",
+      "id": "sanitize_caps_at_five",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraind\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92},{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindi\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92},{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindic\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92},{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindica\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92},{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicat\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "assistant",
+            "What do you think is going on?"
+          ],
+          [
+            "user",
+            "Aspirin is contraindicated in all patients with asthma."
+          ],
+          [
+            "assistant",
+            "Anything else?"
+          ],
+          [
+            "user",
+            "I would start antibiotics for this viral sore throat."
+          ]
+        ],
+        "raw": [{
+          "severity": "moderate",
+          "learner_claim": "Aspirin is contraindicated in all patients with asthma",
+          "why_in_this_patient": ["This patient has no history of nasal polyps."],
+          "score_impact": ["medical_accuracy"],
+          "verdict": "misleading",
+          "confidence": 0.92,
+          "turn_index": 1,
+          "correct_concept": "Only a minority of asthmatics have aspirin-exacerbated respiratory disease.",
+          "topic": "AERD",
+          "classification": "overgeneralization",
+          "reasoning_repair": "Ask about prior aspirin tolerance before declaring a contraindication."
+        }]
+      },
+      "fn": "sanitize_evaluation_array",
+      "project": "",
+      "id": "sanitize_passes_through_gate",
+      "output_canon": "[{\"turn_index\":1,\"learner_claim\":\"Aspirin is contraindicated in all patients with asthma\",\"classification\":\"overgeneralization\",\"topic\":\"AERD\",\"severity\":\"moderate\",\"verdict\":\"misleading\",\"correct_concept\":\"Only a minority of asthmatics have aspirin-exacerbated respiratory disease.\",\"why_in_this_patient\":[\"This patient has no history of nasal polyps.\"],\"reasoning_repair\":\"Ask about prior aspirin tolerance before declaring a contraindication.\",\"score_impact\":[\"medical_accuracy\"],\"confidence\":0.92}]"
+    },
+    {
+      "args": {"raw": "{\"explanation\":\"AERD affects a minority.\",\"patient_specific_reasoning\":[\"No polyps.\"],\n \"general_rule\":\"Ask before excluding.\",\"boundaries_and_exceptions\":[\"Severe asthma\"],\n \"memory_hook\":\"Samter's triad\",\"check_question\":\"Which triad?\",\"check_answer\":\"Asthma, polyps, aspirin.\",\n \"uncertainty_note\":\"\"}"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_full",
+      "output_canon": "{\"boundaries_and_exceptions\":[\"Severe asthma\"],\"check_answer\":\"Asthma, polyps, aspirin.\",\"check_question\":\"Which triad?\",\"explanation\":\"AERD affects a minority.\",\"general_rule\":\"Ask before excluding.\",\"memory_hook\":\"Samter's triad\",\"patient_specific_reasoning\":[\"No polyps.\"],\"uncertainty_note\":\"\"}"
+    },
+    {
+      "args": {"raw": "```json\n{\"explanation\":\"AERD affects a minority.\",\"patient_specific_reasoning\":[\"No polyps.\"],\n \"general_rule\":\"Ask before excluding.\",\"boundaries_and_exceptions\":[\"Severe asthma\"],\n \"memory_hook\":\"Samter's triad\",\"check_question\":\"Which triad?\",\"check_answer\":\"Asthma, polyps, aspirin.\",\n \"uncertainty_note\":\"\"}\n```"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_fenced",
+      "output_canon": "{\"boundaries_and_exceptions\":[\"Severe asthma\"],\"check_answer\":\"Asthma, polyps, aspirin.\",\"check_question\":\"Which triad?\",\"explanation\":\"AERD affects a minority.\",\"general_rule\":\"Ask before excluding.\",\"memory_hook\":\"Samter's triad\",\"patient_specific_reasoning\":[\"No polyps.\"],\"uncertainty_note\":\"\"}"
+    },
+    {
+      "args": {"raw": "{\"explanation\":\"e\",\"patient_specific_reasoning\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],\n                    \"general_rule\":\"g\",\"boundaries_and_exceptions\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\n                    \"memory_hook\":\"m\",\"check_question\":\"q\",\"check_answer\":\"a\",\"uncertainty_note\":\"u\"}"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_arrays_capped",
+      "output_canon": "{\"boundaries_and_exceptions\":[\"1\",\"2\",\"3\",\"4\"],\"check_answer\":\"a\",\"check_question\":\"q\",\"explanation\":\"e\",\"general_rule\":\"g\",\"memory_hook\":\"m\",\"patient_specific_reasoning\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\"uncertainty_note\":\"u\"}"
+    },
+    {
+      "args": {"raw": "{\"explanation\":\"e\",\"check_question\":\"q\",\"check_answer\":\"a\"}"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_missing_rule_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"raw": "{\"explanation\":\"e\",\"general_rule\":\"g\",\"check_question\":\"q\",\"check_answer\":\"   \"}"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_blank_answer_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"raw": "totally not json"},
+      "fn": "sanitize_deep_review",
+      "project": "",
+      "id": "deep_not_json_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "native_language": "Korean",
+        "finding_json": "{\"turn_index\":1}",
+        "case_json": "{\"id\":\"cardio_001\",\"chief_complaint\":\"Chest pain\",\"pmh\":[\"HTN\"],\n \"clinical_knowledge\":{\"key_concept\":\"Stable angina is exertional.\",\"pitfalls\":[\"Missing ACS\"]}}"
+      },
+      "fn": "build_deep_review_prompts",
+      "project": "",
+      "id": "prompts_curated",
+      "output_canon": "{\"system\":\"You are a careful clinical educator repairing one misconception already identified in a\\nsimulated-patient transcript. You are teaching, not rescoring the encounter and not giving\\npersonal medical advice. Ground every statement in the supplied case knowledge. If curated\\nclinical_knowledge is absent or the fallback case details do not support a detail, omit it or\\nstate the uncertainty. Do not invent citations, quotations, doses, contraindications, or patient\\nfacts. Explain in the learner's requested language where practical, while preserving standard\\nEnglish medical terms that help clinical-English learning.\\n\\nReturn ONLY valid JSON with this exact schema:\\n{\\n  \\\"explanation\\\": \\\"clear explanation of the misconception\\\",\\n  \\\"patient_specific_reasoning\\\": [\\\"how a supplied clue changes the reasoning\\\"],\\n  \\\"general_rule\\\": \\\"portable rule for the next patient\\\",\\n  \\\"boundaries_and_exceptions\\\": [\\\"when the rule may not apply or needs senior/local guidance\\\"],\\n  \\\"memory_hook\\\": \\\"short memorable contrast\\\",\\n  \\\"check_question\\\": \\\"one retrieval question\\\",\\n  \\\"check_answer\\\": \\\"brief answer\\\",\\n  \\\"uncertainty_note\\\": \\\"what could not be established from supplied ground truth, or empty string\\\"\\n}\",\"head\":\"            LEARNER LANGUAGE: Korean\\n\\n            CONFIRMED, TRANSCRIPT-GROUNDED FINDING:\\n            {\\\"turn_index\\\":1}\\n\\n            \",\"label\":\"(CURATED)\",\"grounding\":{\"key_concept\":\"Stable angina is exertional.\",\"pitfalls\":[\"Missing ACS\"]},\"tail\":\"Produce the focused concept-repair JSON now. Do not repeat numeric scores.\"}"
+    },
+    {
+      "args": {
+        "native_language": "Spanish",
+        "finding_json": "{\"turn_index\":1}",
+        "case_json": "{\"id\":\"cardio_002\",\"chief_complaint\":\"Chest pain\",\"hpi_details\":\"Two weeks of exertional pain\",\n \"pmh\":[\"HTN\"],\"medications\":[\"aspirin\"],\"social_hx\":\"Smoker\",\"teaching\":\"Grade the exertion\",\n \"learning_objectives\":[\"Elicit exertional pattern\"],\"unused_field\":\"ignored\"}"
+      },
+      "fn": "build_deep_review_prompts",
+      "project": "",
+      "id": "prompts_fallback",
+      "output_canon": "{\"system\":\"You are a careful clinical educator repairing one misconception already identified in a\\nsimulated-patient transcript. You are teaching, not rescoring the encounter and not giving\\npersonal medical advice. Ground every statement in the supplied case knowledge. If curated\\nclinical_knowledge is absent or the fallback case details do not support a detail, omit it or\\nstate the uncertainty. Do not invent citations, quotations, doses, contraindications, or patient\\nfacts. Explain in the learner's requested language where practical, while preserving standard\\nEnglish medical terms that help clinical-English learning.\\n\\nReturn ONLY valid JSON with this exact schema:\\n{\\n  \\\"explanation\\\": \\\"clear explanation of the misconception\\\",\\n  \\\"patient_specific_reasoning\\\": [\\\"how a supplied clue changes the reasoning\\\"],\\n  \\\"general_rule\\\": \\\"portable rule for the next patient\\\",\\n  \\\"boundaries_and_exceptions\\\": [\\\"when the rule may not apply or needs senior/local guidance\\\"],\\n  \\\"memory_hook\\\": \\\"short memorable contrast\\\",\\n  \\\"check_question\\\": \\\"one retrieval question\\\",\\n  \\\"check_answer\\\": \\\"brief answer\\\",\\n  \\\"uncertainty_note\\\": \\\"what could not be established from supplied ground truth, or empty string\\\"\\n}\",\"head\":\"            LEARNER LANGUAGE: Spanish\\n\\n            CONFIRMED, TRANSCRIPT-GROUNDED FINDING:\\n            {\\\"turn_index\\\":1}\\n\\n            \",\"label\":\"(FALLBACK; NOT CURATED)\",\"grounding\":{\"fallback_case_details\":{\"chief_complaint\":\"Chest pain\",\"hpi_details\":\"Two weeks of exertional pain\",\"learning_objectives\":[\"Elicit exertional pattern\"],\"medications\":[\"aspirin\"],\"pmh\":[\"HTN\"],\"social_hx\":\"Smoker\",\"teaching\":\"Grade the exertion\"},\"fallback_warning\":\"No curated clinical_knowledge is available. Be conservative and explicitly state uncertainty.\"},\"tail\":\"Produce the focused concept-repair JSON now. Do not repeat numeric scores.\"}"
+    },
+    {
+      "args": {
+        "native_language": "Korean",
+        "finding_json": "{\"turn_index\":1}",
+        "case_json": ""
+      },
+      "fn": "build_deep_review_prompts",
+      "project": "",
+      "id": "prompts_empty_case",
+      "output_canon": "{\"system\":\"You are a careful clinical educator repairing one misconception already identified in a\\nsimulated-patient transcript. You are teaching, not rescoring the encounter and not giving\\npersonal medical advice. Ground every statement in the supplied case knowledge. If curated\\nclinical_knowledge is absent or the fallback case details do not support a detail, omit it or\\nstate the uncertainty. Do not invent citations, quotations, doses, contraindications, or patient\\nfacts. Explain in the learner's requested language where practical, while preserving standard\\nEnglish medical terms that help clinical-English learning.\\n\\nReturn ONLY valid JSON with this exact schema:\\n{\\n  \\\"explanation\\\": \\\"clear explanation of the misconception\\\",\\n  \\\"patient_specific_reasoning\\\": [\\\"how a supplied clue changes the reasoning\\\"],\\n  \\\"general_rule\\\": \\\"portable rule for the next patient\\\",\\n  \\\"boundaries_and_exceptions\\\": [\\\"when the rule may not apply or needs senior/local guidance\\\"],\\n  \\\"memory_hook\\\": \\\"short memorable contrast\\\",\\n  \\\"check_question\\\": \\\"one retrieval question\\\",\\n  \\\"check_answer\\\": \\\"brief answer\\\",\\n  \\\"uncertainty_note\\\": \\\"what could not be established from supplied ground truth, or empty string\\\"\\n}\",\"head\":\"            LEARNER LANGUAGE: Korean\\n\\n            CONFIRMED, TRANSCRIPT-GROUNDED FINDING:\\n            {\\\"turn_index\\\":1}\\n\\n            \",\"label\":\"(FALLBACK; NOT CURATED)\",\"grounding\":{\"fallback_case_details\":{},\"fallback_warning\":\"No curated clinical_knowledge is available. Be conservative and explicitly state uncertainty.\"},\"tail\":\"Produce the focused concept-repair JSON now. Do not repeat numeric scores.\"}"
+    },
+    {
+      "args": {
+        "native_language": "Korean",
+        "finding_json": "{\"turn_index\":1}",
+        "case_json": "{not json"
+      },
+      "fn": "build_deep_review_prompts",
+      "project": "",
+      "id": "prompts_malformed_case",
+      "output_canon": "{\"system\":\"You are a careful clinical educator repairing one misconception already identified in a\\nsimulated-patient transcript. You are teaching, not rescoring the encounter and not giving\\npersonal medical advice. Ground every statement in the supplied case knowledge. If curated\\nclinical_knowledge is absent or the fallback case details do not support a detail, omit it or\\nstate the uncertainty. Do not invent citations, quotations, doses, contraindications, or patient\\nfacts. Explain in the learner's requested language where practical, while preserving standard\\nEnglish medical terms that help clinical-English learning.\\n\\nReturn ONLY valid JSON with this exact schema:\\n{\\n  \\\"explanation\\\": \\\"clear explanation of the misconception\\\",\\n  \\\"patient_specific_reasoning\\\": [\\\"how a supplied clue changes the reasoning\\\"],\\n  \\\"general_rule\\\": \\\"portable rule for the next patient\\\",\\n  \\\"boundaries_and_exceptions\\\": [\\\"when the rule may not apply or needs senior/local guidance\\\"],\\n  \\\"memory_hook\\\": \\\"short memorable contrast\\\",\\n  \\\"check_question\\\": \\\"one retrieval question\\\",\\n  \\\"check_answer\\\": \\\"brief answer\\\",\\n  \\\"uncertainty_note\\\": \\\"what could not be established from supplied ground truth, or empty string\\\"\\n}\",\"head\":\"            LEARNER LANGUAGE: Korean\\n\\n            CONFIRMED, TRANSCRIPT-GROUNDED FINDING:\\n            {\\\"turn_index\\\":1}\\n\\n            \",\"label\":\"(FALLBACK; NOT CURATED)\",\"grounding\":{\"fallback_case_details\":{},\"fallback_warning\":\"No curated clinical_knowledge is available. Be conservative and explicitly state uncertainty.\"},\"tail\":\"Produce the focused concept-repair JSON now. Do not repeat numeric scores.\"}"
+    }
+  ],
+  "case_count": 37,
+  "module": "misconception_review"
+}

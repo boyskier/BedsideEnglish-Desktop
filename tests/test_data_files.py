@@ -25,13 +25,22 @@ REQUIRED_DRILL_FIELDS = [
 def is_drill(case: dict) -> bool:
     return bool(case.get("persona_override"))
 
-REQUIRED_EVAL_FIELDS = ["name", "output_sections", "metrics", "checklist"]
+REQUIRED_EVAL_FIELDS = ["name", "metrics", "checklist"]
 
 VALID_DIFFICULTIES = {"beginner", "intermediate", "advanced"}
 VALID_OUTPUT_SECTIONS = {
     "scores", "checklist", "history_completeness", "ice_empathy",
     "soap_note", "corrections", "anki_cards", "summary",
+    # Follow-up rubrics, mirrored from upstream with the CON-03 content.
+    "follow_up_completeness", "shared_plan",
 }
+
+# Rubrics authored for the consult / handover tracks (CON-04) carry no
+# `output_sections`: on Android their schema comes from EvalPromptBuilder's
+# fixed clinical schema rather than the rubric. The desktop prompt falls back to
+# prompt_builder.DEFAULT_OUTPUT_SECTIONS for them. Listing them here keeps the
+# omission deliberate -- a *new* rubric that forgets the field still fails.
+EVAL_TEMPLATES_WITHOUT_SECTIONS = {"consult_referral", "transfer_handover"}
 VALID_METRIC_KEYS = {"grammar", "medical_accuracy", "clinical_reasoning", "communication_fluency", "professionalism"}
 
 
@@ -48,15 +57,19 @@ def load_all_cases() -> list[dict]:
     return cases
 
 
-def load_all_eval_templates() -> list[dict]:
-    templates = []
+def load_eval_templates_by_stem() -> dict[str, dict]:
+    templates = {}
     if not os.path.isdir(config.EVAL_DIR):
         return templates
     for fname in os.listdir(config.EVAL_DIR):
         if fname.endswith(".json"):
             with open(os.path.join(config.EVAL_DIR, fname), encoding="utf-8") as f:
-                templates.append(json.load(f))
+                templates[fname[:-len(".json")]] = json.load(f)
     return templates
+
+
+def load_all_eval_templates() -> list[dict]:
+    return list(load_eval_templates_by_stem().values())
 
 
 def load_interview_scenarios() -> list[dict]:
@@ -104,12 +117,18 @@ class TestCaseFiles(unittest.TestCase):
             self.assertIsInstance(case["id"], str)
             self.assertTrue(len(case["id"]) > 0)
 
-    def test_age_is_positive_integer(self):
+    def test_age_is_a_plausible_patient_age(self):
+        """Paediatric and allergy cases include infants: age 0, 0.5 and 0.8 are
+        authored on purpose (a newborn, a 6-month-old, a 10-month-old), so age is
+        a non-negative number rather than a positive int. Matches upstream."""
         for case in self.cases:
             if is_drill(case):
                 continue
-            self.assertIsInstance(case["age"], int, f"Case {case['id']}: age must be int")
-            self.assertGreater(case["age"], 0)
+            age = case["age"]
+            self.assertIsInstance(age, (int, float), f"Case {case['id']}: age must be numeric")
+            self.assertNotIsInstance(age, bool, f"Case {case['id']}: age must not be a bool")
+            self.assertGreaterEqual(age, 0, f"Case {case['id']}: age must not be negative")
+            self.assertLess(age, 120, f"Case {case['id']}: implausible age {age}")
 
     def test_difficulty_is_valid(self):
         for case in self.cases:
@@ -155,7 +174,8 @@ class TestCaseFiles(unittest.TestCase):
 
 class TestEvalTemplates(unittest.TestCase):
     def setUp(self):
-        self.templates = load_all_eval_templates()
+        self.by_stem = load_eval_templates_by_stem()
+        self.templates = list(self.by_stem.values())
 
     def test_minimum_template_count(self):
         self.assertGreaterEqual(len(self.templates), 5, "Need at least 5 eval templates")
@@ -176,10 +196,24 @@ class TestEvalTemplates(unittest.TestCase):
                 self.assertIn(section, VALID_OUTPUT_SECTIONS,
                               f"Template {tpl['name']}: unknown section '{section}'")
 
-    def test_output_sections_always_includes_summary(self):
-        for tpl in self.templates:
-            self.assertIn("summary", tpl.get("output_sections", []),
-                          f"Template {tpl['name']}: must include 'summary' section")
+    def test_output_sections_declared_unless_deliberately_omitted(self):
+        for stem, tpl in self.by_stem.items():
+            if stem in EVAL_TEMPLATES_WITHOUT_SECTIONS:
+                self.assertNotIn("output_sections", tpl,
+                                 f"Template {stem} now declares sections; drop it from "
+                                 f"EVAL_TEMPLATES_WITHOUT_SECTIONS")
+                continue
+            self.assertIn("output_sections", tpl,
+                          f"Template {stem} missing field: output_sections")
+
+    def test_every_template_produces_a_summary(self):
+        """A rubric that asks for no summary leaves the feedback window empty."""
+        from app.analysis.prompt_builder import DEFAULT_OUTPUT_SECTIONS
+        self.assertIn("summary", DEFAULT_OUTPUT_SECTIONS)
+        for stem, tpl in self.by_stem.items():
+            sections = tpl.get("output_sections") or DEFAULT_OUTPUT_SECTIONS
+            self.assertIn("summary", sections,
+                          f"Template {stem}: must include 'summary' section")
 
     def test_metrics_are_dicts(self):
         for tpl in self.templates:

@@ -137,12 +137,17 @@ def compute_intelligibility_metrics(
         score += 0.4
     score = round(max(0.0, min(10.0, score)), 1)
 
+    # These labels describe what the heuristic can actually see. Nothing here
+    # inspects audio, so calling a transcript "intelligible" claimed a
+    # measurement the app never made -- a learner reading "Comfortably
+    # intelligible" would reasonably believe their pronunciation had been
+    # assessed. Re-synced from the Android wording (ledger LOG-16).
     if score >= 8.0:
-        grade = "Comfortably intelligible"
+        grade = "Strong communication structure"
     elif score >= 6.5:
-        grade = "Mostly intelligible"
+        grade = "Generally clear structure"
     else:
-        grade = "Listener effort required"
+        grade = "Clarity support needed"
 
     coaching = []
     if long_turns:
@@ -174,9 +179,10 @@ def compute_intelligibility_metrics(
         "jargon_density": jargon_density,
         "jargon_examples": sorted(set(jargon_hits))[:8],
         "coaching": coaching[:4],
+        # One principle for both domains: the honest caveat does not depend on
+        # whether the session was clinical.
         "principle": (
-            "Aim to be comfortably understood in the situation, not to sound like a native speaker."
-            if not clinical else
-            "Aim for comfortably intelligible clinical English, not a native-like accent."
+            "Transcript-only estimate of wording and structure; pronunciation and "
+            "acoustic intelligibility are not measured here."
         ),
     }

@@ -48,13 +48,27 @@ class _PhraseText:
     def delete(self, *_args):
         self.inserted.clear()
 
-    def insert(self, _where, text, tag):
+    def insert(self, _where, text, tag=None):
         self.inserted.append((text, tag))
 
     def index(self, _where):
         return "1.0"
 
     def see(self, _where):
+        pass
+
+    # UI-13's per-turn "Report" affordance tags the AI's turns — a no-op
+    # stand-in is enough since this fake never asserts on tag state.
+    def tag_add(self, *_args, **_kwargs):
+        pass
+
+    def tag_bind(self, *_args, **_kwargs):
+        pass
+
+    def tag_config(self, *_args, **_kwargs):
+        pass
+
+    def tag_raise(self, *_args, **_kwargs):
         pass
 
 

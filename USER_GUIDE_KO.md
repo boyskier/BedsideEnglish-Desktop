@@ -9,7 +9,7 @@
 1. [시작하기 전에 — API 키 발급 및 설정](#1-시작하기-전에--api-키-발급-및-설정)
 2. [설치 및 실행 (다운로드 또는 build.bat/run.bat)](#2-설치-및-실행-다운로드-또는-buildbatrunbat)
 3. [첫 실행 온보딩 흐름 (First-Run Onboarding Flow)](#3-첫-실행-온보딩-흐름-first-run-onboarding-flow)
-4. [화면 구성 한눈에 보기 (9대 탭)](#4-화면-구성-한눈에-보기-9대-탭)
+4. [화면 구성 한눈에 보기 (왼쪽 사이드바)](#4-화면-구성-한눈에-보기-왼쪽-사이드바)
 5. [대시보드 (Dashboard) 활용하기](#5-대시보드-dashboard-활용하기)
 6. [평가 및 진단 모드 (Exam & Diagnostic Mode)](#6-평가-및-진단-모드-exam--diagnostic-mode)
 7. [환자 진료 연습 (Patient Encounter)](#7-환자-진료-연습-patient-encounter)
@@ -84,25 +84,47 @@ MedVoiceTrainer를 처음 실행할 때, 학습 준비를 돕기 위한 3단계 
 
 ---
 
-## 4. 화면 구성 한눈에 보기 (9대 탭)
+## 4. 화면 구성 한눈에 보기 (왼쪽 사이드바)
 
-첫 실행에서는 **Dashboard · Patient Encounter · Survival English · Session History** 네 개의 핵심 탭이 보입니다. 전문 의학 모드는 첫 세션을 마친 뒤 자동으로 열리며, 전체 프로그램은 총 9개의 메인 탭으로 구성됩니다.
+첫 실행에서는 왼쪽 사이드바에 **Dashboard · Patient Encounter · Survival English · Session History** 핵심 화면만 보입니다. 나머지 연습 모드는 첫 세션을 마치면 자동으로 열리며, 사이드바 아래쪽의 **＋ Show all modes**를 누르면 바로 모두 열 수 있습니다.
 
 ```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ Dashboard │ Exam │ Patient Encounter │ Teach-back │ Interview │ Lounge │ Survival │ Custom │ History │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                        │
-│   [각 탭별 전용 대화 제어 및 자료 입력 영역]                                                 │
-│                                                                                        │
-│   ▶ Pre-session Checklist 또는 Phrase Helper (상황에 따라 자동 노출)                       │
-│                                                                                        │
-│   [대화 텍스트 출력 영역]                                                               │
-│   상대방/환자 (파란색 배경)  vs  나/의사 (초록색 배경)                                       │
-│                                                                                        │
-│  ● Start      ■ End & Analyze     ⏱ 00:00      🎤 상태 표시       [💡 다음 말 도와주세요] │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────┬────────────────────────────────────────────────────────────┐
+│ ⚕ MedVoiceTrainer     │  [케이스 검색 · Practice focus · Case · Difficulty]          │
+│                       │  ▸ Options & practice aids                                 │
+│ ⌂ Dashboard           │  ▶ Pre-session Checklist / Phrase Helper                   │
+│ PRACTICE              │                                                            │
+│   Patient Encounter   │  [대화 텍스트 출력 영역]                                      │
+│   Exam & Diagnostic   │  상대방/환자 (파란색)  vs  나 (초록색)                          │
+│   Lecture Teach-back  │                                                            │
+│   Residency Interview │                                                            │
+│   Free English Lounge │  ● Start   ■ End & Analyze   Send turn [Space]   …         │
+│   Survival English    │  ⏱ 00:00   대화 차례   🎤 마이크 상태            AI speed ──  │
+│   Custom Scenario     │                                                            │
+│   Team Communication  │                                                            │
+│   Import a Conversation│                                                           │
+│   Follow-up Visit     │                                                            │
+│ PROGRESS              │                                                            │
+│   Session History     │                                                            │
+│ ───────────────────── │                                                            │
+│ ★ My Mistakes         │                                                            │
+│ Pronunciation Lab     │                                                            │
+│ Say It                │                                                            │
+│ ⚙ Preferences         │                                                            │
+│ ? Help                │                                                            │
+└───────────────────────┴────────────────────────────────────────────────────────────┘
 ```
+
+세션이 진행되는 동안에는 케이스 선택 영역이 **연습 중:** 한 줄로 접혀서 대화 창이 넓어집니다.
+
+### 사이드바 하단 메뉴 (예전 메뉴 바를 대체)
+- **My Mistakes**: 간격 반복(SRS) 에러 트래커 (연습 드릴 + 전체 실수 목록)
+- **Pronunciation Lab**, **Say It**: 집중 말하기 드릴
+- **Preferences**: API 키, 음성, 언어, 글자 크기, 고대비, 다크 모드
+- **Help**: 사용 방법 / 빠른 둘러보기, **User Guide & Wiki**(이 설명서), 업데이트 확인, 정보
+
+### Session History 단축 조작
+세션을 더블클릭(또는 Enter)하면 피드백이 다시 열립니다. 세션을 오른쪽 클릭하면 분석 다시 실행, 케이스 발표, 내보내기, 휴지통 이동 등 모든 작업을 고를 수 있습니다. 파일 내보내기는 **내보내기 ▾**, 에러 트래커·API 비용·휴지통은 **더 보기 ▾**에도 있습니다.
 
 ---
 

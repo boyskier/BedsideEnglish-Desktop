@@ -70,6 +70,12 @@ def build_daily_mission(
     open_commitments: list[dict] | None = None,
 ) -> dict[str, Any]:
     """Pick one high-leverage 5-minute task for today."""
+    # A negative due count is a caller bug, not a state to render. Without this
+    # the `due_count > 0` branch simply falls through and the learner is shown a
+    # weak-metric mission while their actual review queue goes unmentioned.
+    # Matches the Android port's contract (ledger LOG-28).
+    if due_count < 0:
+        raise ValueError(f"due_count cannot be negative: {due_count}")
     from app.analysis.score_domains import clinical_sessions
     sessions = clinical_sessions(sessions)
     today = today or date.today()

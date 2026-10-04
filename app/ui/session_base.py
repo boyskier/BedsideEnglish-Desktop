@@ -17,8 +17,16 @@ from typing import Optional
 import wave
 
 import config
+from app.analysis import score_scale
 from app.db import queries
 from app.i18n import t
+from app.ui import widgets
+from app.ui.voice_waveform import VoiceWaveform
+from app.voice import learner_audio_store
+from app.voice import scene_transition
+from app.voice.mic_level import mic_level_from_rms, pcm16_rms
+from app.voice.scene_transition import NARRATOR_ROLE
+from app.voice.session_safety import QUIET_MIC_RMS_THRESHOLD
 from app.voice.gemini_client import SEND_TIMEOUT_SECONDS as _GEMINI_SEND_TIMEOUT_SECONDS
 
 
@@ -87,11 +95,25 @@ class SessionBase:
         self._mic_level = 0.0       # RMS of the latest mic chunk (PortAudio thread writes)
         self._mic_peak = 0.0        # session peak, for the "mic seems dead" warning
         self._low_mic_warned = False
+        # UI-18 turn-state machine inputs the desktop can actually produce —
+        # see app/analysis/turn_state.py's module docstring for why this is a
+        # set of tracked booleans rather than a formal connection-state enum.
+        # USER_PAUSED has no desktop equivalent (no separate pause control;
+        # `_user_muted` covers "the learner stopped the mic on purpose") so it
+        # stays permanently False — a documented, deliberate simplification.
+        self._user_muted = False
+        self._mic_hardware_available = True
+        self._reconnecting = False
+        self._connection_failed = False
+        self._opening_scaffold_card = None
         self._active_voice_backend = (
             "mock" if dev_mode else queries.get_setting("voice_backend", "gemini")
         )
+        self._active_voice_model = ""  # set once the provider reports one (below)
         self._speed_plan = None
         self._pending_speed_plan = None
+        # Exact per-response voice usage, accumulated across the session.
+        self._voice_usage = None
         self._ai_audio_turn_active = False
         self._turn_wait_request_id: Optional[int] = None
         self._turn_wait_after_id = None
@@ -102,12 +124,29 @@ class SessionBase:
         self._buffered_ai_audio = bytearray()
         self._typed_demo = False
 
+        # Case-authored investigation state.  The four lists mirror Android's
+        # Available / Orderable / Results available / Reviewed sections.
+        self._available_results = []
+        self._authored_investigation_events = []
+        self._pending_investigation_events = []
+        self._revealed_investigation_events = []
+        self._investigation_window = None
+
         # Pronunciation audio buffer — filled by PortAudio thread, capped at ~6 MB
         # (~3 min of 16 kHz PCM16) to stay within Gemini's inline audio limit.
         self._pron_audio_buffer: bytearray = bytearray()
         self._turn_audio_buffer: bytearray = bytearray()
         _MAX_PRON_BYTES = 6 * 1024 * 1024
         self._pron_audio_max = _MAX_PRON_BYTES
+
+        # LOG-04 turn wiring (Android SessionAudioCapture). Each learner turn is
+        # spooled to its own WAV so a finding can name the turn it came from; the
+        # whole-session buffer above stays as the fallback for sessions where the
+        # gate rejected everything. Written on the Tk thread only (the transcript
+        # handler), so plain dicts are enough.
+        self._pron_capture_enabled = False
+        self._pron_turn_files: dict[int, str] = {}
+        self._pron_quality_warnings: dict[int, str] = {}
 
         # These must be set by subclass before _build_session_ui is called
         self.mode: str = "encounter"
@@ -119,6 +158,19 @@ class SessionBase:
         self._blink_state: bool = False
         self._current_ui_phase: int = -1
         self._phase_start_times: dict = {}
+
+        # Survival "Advanced Beta" scene transitions (ledger UI-30 / LOG-13).
+        # Every ordinary session leaves these at their initial values forever —
+        # the chip/relay-card/return-bar frames are built but stay pack_forget()
+        # unless a scene-transition event actually arrives.
+        self._scene_transition: Optional[dict] = None  # the pending proposal (parsed from the event)
+        self._scene_transition_deadline: Optional[float] = None  # time.time() the chip auto-declines at
+        self._scene_transition_after_id = None  # root.after handle driving the countdown bar
+        self._relay_fact_card: Optional[dict] = None  # {"place", "facts", "awaiting_return"}
+        self._pending_relay_proposal: Optional[dict] = None  # accepted solo errand, response deferred
+        self._scene_character_role: Optional[str] = None  # non-None while away with a stand-in
+        self._scene_original_prompt: Optional[str] = None  # retained system prompt, for the return trip
+        self._scene_previous_role: str = ""  # who the learner was with before any switch
 
 
     # ── Build shared UI (call from subclass) ─────────────────────────────────
@@ -135,19 +187,33 @@ class SessionBase:
         ctrl_frame = tk.Frame(container, bg="#ffffff", relief=tk.FLAT, bd=0,
                               highlightbackground="#e5e7eb", highlightthickness=1)
         ctrl_frame.pack(side=tk.BOTTOM, fill=tk.X, padx=6, pady=(2, 4))
+        # Stashed so a mixin (e.g. OpenBookSessionMixin's pinned HUD strip)
+        # can insert a sibling frame directly above the control row.
+        self._ctrl_frame = ctrl_frame
+        self._session_container = container
+
+        # Two rows: what you can do (start, end, send turn, mode extras) and
+        # what is happening (timer, turn state, mic, AI speed). In one row the
+        # status text was clipped at the right edge on a normal laptop width.
+        actions = tk.Frame(ctrl_frame, bg="#ffffff")
+        actions.pack(fill=tk.X)
+        status = tk.Frame(ctrl_frame, bg="#ffffff")
+        status.pack(fill=tk.X)
+        self._ctrl_actions = actions
+        self._ctrl_status = status
 
         from app.i18n import t
-        self._start_btn = ttk.Button(ctrl_frame, text=t("session.start_btn", "● Start"),
+        self._start_btn = ttk.Button(actions, text=t("session.start_btn", "● Start"),
                                      style=_theme.SUCCESS_BUTTON, command=self._on_start)
         self._start_btn.pack(side=tk.LEFT, padx=6, pady=6)
 
-        self._stop_btn = ttk.Button(ctrl_frame, text=t("session.end_btn", "■ End & Analyze"),
+        self._stop_btn = ttk.Button(actions, text=t("session.end_btn", "■ End & Analyze"),
                                     style=_theme.PRIMARY_BUTTON,
-                                    command=self._on_stop, state=tk.DISABLED)
+                                    command=self._open_end_session_sheet, state=tk.DISABLED)
         self._stop_btn.pack(side=tk.LEFT, padx=4, pady=6)
 
         self._turn_end_btn = ttk.Button(
-            ctrl_frame,
+            actions,
             text=t("session.turn_end_btn", "Send turn  [Space]"),
             command=self._on_manual_turn_end,
             state=tk.DISABLED,
@@ -155,24 +221,48 @@ class SessionBase:
         self._turn_end_btn.pack(side=tk.LEFT, padx=4, pady=6)
         container.winfo_toplevel().bind("<space>", self._on_manual_turn_end_key, add="+")
 
-        self._add_extra_controls(ctrl_frame)
+        self._investigation_btn = ttk.Button(
+            actions,
+            text=t("investigation.sheet_button", "🧪 Tests & results"),
+            command=self._open_investigation_results,
+        )
 
-        self._timer_label = ttk.Label(ctrl_frame, text=t("session.timer", "⏱ {time}", time="00:00"), style="Status.TLabel")
+        self._add_extra_controls(actions)
+
+        self._timer_label = ttk.Label(status, text=t("session.timer", "⏱ {time}", time="00:00"), style="Status.TLabel")
         self._timer_label.pack(side=tk.LEFT, padx=10)
         self._timer_label.pack_forget()  # hidden until session starts
 
-        self._mic_label = ttk.Label(ctrl_frame, text=t("session.mic_idle", "🎤 Idle"), style="Status.TLabel")
+        # UI-18 — the 8-state turn badge, additive alongside `_mic_label` (which
+        # keeps its richer free-text detail, e.g. the live level bar). A single
+        # tk.Label re-rendered by `_refresh_turn_badge`, not per-state widgets.
+        self._turn_badge_label = ttk.Label(status, text="", style="Status.TLabel")
+        self._turn_badge_label.pack(side=tk.LEFT, padx=(6, 0))
+
+        self._mute_btn = ttk.Button(
+            status, text=t("session.mute_btn", "🔇 Mute"),
+            command=self._toggle_user_mute, state=tk.DISABLED)
+        self._mute_btn.pack(side=tk.LEFT, padx=4)
+
+        self._mic_label = ttk.Label(status, text=t("session.mic_idle", "🎤 Idle"), style="Status.TLabel")
         self._mic_label.pack(side=tk.LEFT, padx=4)
 
+        # UI-12 — live mic level bars (`VoiceWaveform.kt`). Packed only while
+        # it's the learner's turn (§진입점: turnState == YOUR_TURN), same as
+        # Android; hidden the rest of the time rather than shown flat, since
+        # "not the learner's turn" and "learner's turn but silent" are
+        # different states and only the second one should read as a flatline.
+        self._mic_waveform = VoiceWaveform(status, width=90, height=20)
+
         if self.dev_mode:
-            dev_badge = ttk.Label(ctrl_frame, text=t("session.dev_mode", "[DEV MODE]"), foreground="red", style="Status.TLabel")
+            dev_badge = ttk.Label(status, text=t("session.dev_mode", "[DEV MODE]"), foreground="red", style="Status.TLabel")
             dev_badge.pack(side=tk.RIGHT, padx=8)
 
         # AI voice speed dial — pitch-preserving client-side time-stretch of the
         # AI's speech (0.5× = half speed, 2.5× = extreme challenge). Works live mid-session
         # and independently of the prompt-level "AI speaking pace" preference,
         # so the learner always has a guaranteed listening-speed control.
-        self._speed_frame = speed_frame = tk.Frame(ctrl_frame, bg="#ffffff")
+        self._speed_frame = speed_frame = tk.Frame(status, bg="#ffffff")
         speed_frame.pack(side=tk.RIGHT, padx=8)
         saved_speed = self._current_playback_speed()
         self._speed_var = tk.DoubleVar(value=saved_speed)
@@ -275,18 +365,51 @@ class SessionBase:
         self._transcript_container = transcript_frame
         self._session_paned.add(transcript_frame, weight=1)
 
-        # Analysis progress bar — shown only while analysis is running
+        # Analysis progress bar — shown only while analysis is running.
+        # UI-18 AnalyzingScreen: an accumulating checklist (each _status()
+        # call appends a line, done ones get a check), a reassurance that the
+        # transcript survives even if this window/app closes, and the two
+        # normal-path actions (error path instead shows _show_retry_analysis).
         self._analysis_progress_frame = tk.Frame(transcript_frame, bg="#eff6ff", relief=tk.FLAT, bd=0,
                                                  highlightbackground="#bfdbfe", highlightthickness=1)
         self._analysis_status_var = tk.StringVar(value="")
         tk.Label(
             self._analysis_progress_frame, textvariable=self._analysis_status_var,
             bg="#eff6ff", font=("Segoe UI", 9), foreground="#1d4ed8", anchor="w",
+            justify=tk.LEFT,
         ).pack(fill=tk.X, padx=8, pady=(4, 0))
         self._analysis_progressbar = ttk.Progressbar(
             self._analysis_progress_frame, mode="indeterminate", length=400,
         )
-        self._analysis_progressbar.pack(fill=tk.X, padx=8, pady=(2, 6))
+        self._analysis_progressbar.pack(fill=tk.X, padx=8, pady=(2, 4))
+        tk.Label(
+            self._analysis_progress_frame,
+            text=t("session.analysis_survives_close",
+                   "If this window or the app closes, your saved transcript "
+                   "resumes in History — nothing is lost."),
+            bg="#eff6ff", font=("Segoe UI", 8), foreground="#3b82f6", anchor="w",
+        ).pack(fill=tk.X, padx=8, pady=(0, 4))
+        self._analysis_action_row = tk.Frame(self._analysis_progress_frame, bg="#eff6ff")
+        self._analysis_action_row.pack(fill=tk.X, padx=8, pady=(0, 6))
+        ttk.Button(
+            self._analysis_action_row, text=t("session.analysis_continue_bg", "Continue in background"),
+            command=self._hide_analysis_progress,
+        ).pack(side=tk.LEFT)
+        ttk.Button(
+            self._analysis_action_row, text=t("session.analysis_skip", "Skip (keep transcript)"),
+            command=self._skip_analysis,
+        ).pack(side=tk.LEFT, padx=(6, 0))
+        self._analysis_running = False
+        self._analysis_skip_requested = False
+        # UI-26 session-completion-ownership guard: bumped every time a new
+        # session actually starts running (see _set_session_running). An
+        # analysis worker captures this value at dispatch time and compares
+        # it against the live value when its result arrives, so a session
+        # that took long enough to be superseded by a new one never pops its
+        # feedback window over the new session's live screen.
+        self._session_generation = 0
+
+        self._build_scene_transition_widgets(transcript_frame, theme=_theme)
 
         self._transcript_text = tk.Text(
             transcript_frame, state=tk.DISABLED, wrap=tk.WORD,
@@ -309,12 +432,20 @@ class SessionBase:
         self._transcript_text.tag_configure("system", background=SYSTEM_BG, lmargin1=4, lmargin2=4, spacing3=2)
         self._transcript_text.tag_configure("error", background=ERROR_BG, lmargin1=4, lmargin2=4, spacing3=2)
         self._transcript_text.tag_configure("turn_label", font=("Segoe UI", 8, "bold"), foreground="#6b7280")
+        # [SCENE CHANGE] stage-direction lines (ledger UI-30): a centered,
+        # italic, background-free line inline in the transcript — not a
+        # speech bubble like "patient"/"user", and not an app announcement
+        # like "system".
+        self._transcript_text.tag_configure(
+            "narrator", font=("Segoe UI", 9, "italic"),
+            foreground="#6b7280", justify=tk.CENTER, spacing1=2, spacing3=2)
         self._transcript_text.tag_configure(
             "placeholder_title", font=("Segoe UI", 13, "bold"),
             foreground="#9ca3af", justify=tk.CENTER, spacing3=6)
         self._transcript_text.tag_configure(
             "placeholder_body", font=("Segoe UI", 10),
             foreground="#9ca3af", justify=tk.CENTER, spacing3=4)
+        self._build_investigation_result_prompt(transcript_frame)
         self._show_transcript_placeholder()
 
         # Typed-demo input bar — only shown in the keyless Demo (no mic). Built
@@ -336,6 +467,10 @@ class SessionBase:
         # Start action available, but remove the disabled manual-turn button and
         # audio-speed dial until a live backend is selected.
         self._set_typed_demo_controls(False)
+
+        # UI-18: paint the initial "Connecting" badge immediately — otherwise
+        # it stays blank until the first status/mute/session-state event.
+        self._refresh_turn_badge()
 
     # ── AI playback speed dial ────────────────────────────────────────────────
 
@@ -428,8 +563,10 @@ class SessionBase:
 
     def _request_provider_speed(self, provider_speed: float) -> None:
         self._speed_provider_after_id = None
+        # No hasattr probe: `request_output_speed` is on the VoiceClient contract
+        # with a no-op default, so backends without server-side speed answer it
+        # honestly instead of the caller guessing which ones can (ledger LOG-29f).
         if (self._voice_client is None
-                or not hasattr(self._voice_client, "request_output_speed")
                 or self._voice_loop is None or self._voice_loop.is_closed()):
             return
         try:
@@ -494,8 +631,18 @@ class SessionBase:
             return
         self._demo_input_var.set("")
         client = getattr(self, "_voice_client", None)
-        if client is not None and hasattr(client, "submit_user_text"):
+        if client is None:
+            return
+        # The typed-demo bar is only ever shown for a backend that accepts typed
+        # turns, so a NotImplementedError here is a wiring bug worth surfacing
+        # rather than a learner's sentence silently disappearing (LOG-29f).
+        try:
             client.submit_user_text(text)
+        except AttributeError:
+            self._set_mic_status("listening", t(
+                "session.typed_input_unsupported",
+                "This backend cannot accept typed replies.",
+            ))
 
     def _toggle_checklist(self) -> None:
         if self._checklist_visible.get():
@@ -581,7 +728,11 @@ class SessionBase:
         self._phrase_bank_cache = None
         self._phrase_frame = tk.Frame(container, bg="#ecfdf5", relief=tk.FLAT, bd=0,
                                       highlightbackground="#a7f3d0", highlightthickness=1)
-        self._phrase_visible = tk.BooleanVar(value=False)
+        # UI-20 Appendix C `phrasebook_enabled`: seeds the initial visibility
+        # only — the beginner-case auto-expand logic in refresh_phrase_helper
+        # still runs unchanged after this.
+        self._phrase_visible = tk.BooleanVar(
+            value=queries.get_setting("phrasebook_enabled", "false") == "true")
         header = tk.Frame(self._phrase_frame, bg="#ecfdf5")
         header.pack(fill=tk.X)
         from app.i18n import t
@@ -725,7 +876,14 @@ class SessionBase:
         safe and useful to change while an AI turn is live.
         """
         self._running = bool(running)
+        if running:
+            # UI-26: a new generation now owns the screen — any analysis
+            # still in flight from a prior generation must discard its
+            # result rather than presenting it over this one.
+            self._session_generation += 1
         self._on_session_running_changed(self._running)
+        self._refresh_investigation_controls()
+        self._refresh_turn_badge()
 
     def _capture_session_snapshot(self, system_prompt: str) -> None:
         """Freeze the exact case, rubric, and prompt used for this session."""
@@ -806,6 +964,172 @@ class SessionBase:
                 return False
         return True
 
+    # ── Case-authored tests and results ─────────────────────────────────────
+
+    def _prepare_investigation_state(self) -> None:
+        from app.analysis import investigation_results
+        case = self.current_case or {}
+        self._available_results = investigation_results.parse_available_results(case)
+        self._authored_investigation_events = investigation_results.parse_events(case)
+        self._pending_investigation_events = []
+        self._revealed_investigation_events = []
+        self._refresh_investigation_controls()
+
+    def _build_investigation_result_prompt(self, parent: tk.Widget) -> None:
+        from app.ui import theme
+        p = theme.PALETTE
+        frame = tk.Frame(
+            parent, bg=p["info_bg"],
+            highlightbackground=p["border"], highlightthickness=1,
+        )
+        self._investigation_prompt_frame = frame
+        self._investigation_prompt_title = tk.StringVar()
+        text = tk.Frame(frame, bg=p["info_bg"])
+        text.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=10, pady=6)
+        tk.Label(
+            text, text=t("investigation.result_available", "Result available"),
+            bg=p["info_bg"], fg=p["text"], font=("Segoe UI", 9, "bold"),
+            anchor="w",
+        ).pack(fill=tk.X)
+        tk.Label(
+            text, textvariable=self._investigation_prompt_title,
+            bg=p["info_bg"], fg=p["text_muted"], font=("Segoe UI", 8),
+            anchor="w",
+        ).pack(fill=tk.X)
+        ttk.Button(
+            frame, text=t("investigation.view", "View result"),
+            command=self._view_first_pending_investigation,
+        ).pack(side=tk.RIGHT, padx=10, pady=8)
+
+    def _investigation_state(self):
+        return (
+            tuple(self._available_results),
+            tuple(self._authored_investigation_events),
+            tuple(self._pending_investigation_events),
+            tuple(self._revealed_investigation_events),
+        )
+
+    def _refresh_investigation_controls(self) -> None:
+        if not self._running:
+            window = getattr(self, "_investigation_window", None)
+            if window is not None:
+                try:
+                    if window.win.winfo_exists():
+                        window.win.destroy()
+                except tk.TclError:
+                    pass
+                self._investigation_window = None
+        button = getattr(self, "_investigation_btn", None)
+        has_content = bool(
+            getattr(self, "_available_results", [])
+            or getattr(self, "_authored_investigation_events", [])
+            or getattr(self, "_pending_investigation_events", [])
+            or getattr(self, "_revealed_investigation_events", [])
+        )
+        if button is not None:
+            if self._running and has_content and not button.winfo_manager():
+                button.pack(side=tk.LEFT, padx=4, pady=6, after=self._turn_end_btn)
+            elif (not self._running or not has_content) and button.winfo_manager():
+                button.pack_forget()
+
+        prompt = getattr(self, "_investigation_prompt_frame", None)
+        pending = getattr(self, "_pending_investigation_events", [])
+        if prompt is None:
+            return
+        if self._running and pending:
+            # Deliberately neutral: never render availability_message before
+            # explicit View result because authored prose may contain the answer.
+            self._investigation_prompt_title.set(pending[0].title)
+            if not prompt.winfo_manager():
+                prompt.pack(fill=tk.X, before=self._transcript_text, pady=(0, 2))
+        elif prompt.winfo_manager():
+            prompt.pack_forget()
+
+    def _open_investigation_results(self) -> None:
+        from app.ui.investigation_results import show_investigation_results
+        existing = getattr(self, "_investigation_window", None)
+        if existing is not None and existing.win.winfo_exists():
+            existing.render()
+            existing.win.lift()
+            return
+        self._investigation_window = show_investigation_results(
+            self.parent_frame,
+            self._investigation_state,
+            self._order_investigation,
+            self._reveal_investigation_result,
+        )
+
+    def _make_investigation_results_available(self, candidates, source: str) -> None:
+        active_ids = {
+            event.id for event in (
+                list(self._pending_investigation_events)
+                + list(self._revealed_investigation_events)
+            )
+        }
+        for event in candidates:
+            if event.id in active_ids:
+                continue
+            active_ids.add(event.id)
+            self._pending_investigation_events.append(event)
+            self._record_learning_event(
+                "investigation_result_available",
+                event_id=event.id,
+                title=event.title,
+                source=source,
+            )
+        self._refresh_investigation_controls()
+
+    def _detect_investigation_orders(self, learner_turn: str) -> None:
+        events = getattr(self, "_authored_investigation_events", [])
+        if not getattr(self, "_running", False) or not events:
+            return
+        from app.analysis.investigation_results import detect_orders
+        triggered = {
+            event.id for event in (
+                list(self._pending_investigation_events)
+                + list(self._revealed_investigation_events)
+            )
+        }
+        self._make_investigation_results_available(
+            detect_orders(learner_turn, events, triggered),
+            source="voice",
+        )
+
+    def _order_investigation(self, event_id: str) -> None:
+        if not self._running:
+            return
+        event = next(
+            (item for item in self._authored_investigation_events if item.id == event_id),
+            None,
+        )
+        if event is not None:
+            self._make_investigation_results_available([event], source="ui")
+
+    def _reveal_investigation_result(self, event_id: str) -> None:
+        if not self._running:
+            return
+        event = next(
+            (item for item in self._pending_investigation_events if item.id == event_id),
+            None,
+        )
+        if event is None:
+            return
+        self._pending_investigation_events = [
+            item for item in self._pending_investigation_events if item.id != event_id
+        ]
+        if not any(item.id == event_id for item in self._revealed_investigation_events):
+            self._revealed_investigation_events.append(event)
+        self._record_learning_event(
+            "investigation_result_viewed", event_id=event.id, title=event.title
+        )
+        self._refresh_investigation_controls()
+
+    def _view_first_pending_investigation(self) -> None:
+        if not self._pending_investigation_events:
+            return
+        self._reveal_investigation_result(self._pending_investigation_events[0].id)
+        self._open_investigation_results()
+
     def start_session_if_ready(self) -> None:
         """Begin a session from an external trigger (e.g. the dashboard's
         'Start Now') when a case is loaded and nothing is running yet, so one
@@ -863,6 +1187,9 @@ class SessionBase:
                 queries.delete_session(session_id)
             except Exception:
                 pass
+        # Android sweeps the spool from cancelSession for the same reason: the row
+        # is gone, so nothing will ever name these working copies again.
+        self._reset_pronunciation_capture(session_id)
         self._session_id = None
         self._start_time = None
         self._typed_demo = False
@@ -970,6 +1297,19 @@ class SessionBase:
             messagebox.showwarning("No case selected", "Please select a case or scenario before starting.")
             return
 
+        # UI-18: per-session turn-state flags, reset so a prior session's
+        # mute/reconnect/hardware-failure state can't leak into a new one.
+        self._user_muted = False
+        self._mic_hardware_available = True
+        self._reconnecting = False
+        self._connection_failed = False
+        if self._opening_scaffold_card is not None:
+            try:
+                self._opening_scaffold_card.destroy()
+            except Exception:
+                pass
+            self._opening_scaffold_card = None
+
         # Imported for both live and typed-demo branches. Keeping this inside
         # the method avoids a UI-heavy module import at startup, while avoiding
         # the typed-demo UnboundLocalError caused by importing only in ``else``.
@@ -1021,14 +1361,72 @@ class SessionBase:
             if not coach.audio_preflight(self.parent_frame, dev_mode=self.dev_mode):
                 return
 
+        # UI-02: Open Book's pre-visit "Go in Cold" / "Review First" gate.
+        # A no-op hook here (EncounterTab's OpenBookSessionMixin overrides it);
+        # must run before the transcript/mic state below, since choosing to
+        # review the case notes must not let the microphone open early.
+        if not self._maybe_resolve_open_book_briefing():
+            return
+
+        self._prepare_investigation_state()
+        if self._available_results:
+            from app.ui.investigation_results import show_pre_encounter_results
+            case_name = str(
+                self.current_case.get("patient_name")
+                or self.current_case.get("id")
+                or "Patient encounter"
+            )
+            if not show_pre_encounter_results(
+                self.parent_frame, case_name, self._available_results
+            ):
+                return
+
         # Collapse checklist
         if self._checklist_visible.get():
             self._toggle_checklist()
 
+        # From here on the tab flips into its running state. Any failure while
+        # the session is being wired up (prompt building, the DB row, the voice
+        # client) must roll back to a clean, retryable screen — otherwise Start
+        # stays disabled under a ticking timer with nothing polling events.
+        # The previous session's id is cleared first so the rollback can never
+        # delete (or later finalize) a session that already finished.
+        self._session_id = None
+        try:
+            self._begin_session()
+        except Exception as exc:
+            self._handle_start_failure(exc)
+
+    def _handle_start_failure(self, exc: BaseException) -> None:
+        import traceback
+        traceback.print_exception(type(exc), exc, exc.__traceback__)
+        try:
+            from app import telemetry
+            telemetry.track_error("session_start", exc)
+        except Exception:
+            pass
+        try:
+            self.recover_failed_start()
+        except Exception:
+            pass
+        messagebox.showerror(
+            t("session.start_failed_title", "Could not start the session"),
+            t("session.start_failed_body",
+              "The session could not be started, so nothing was recorded.\n\n"
+              "Details: {error}\n\nPlease try again, or pick another case.",
+              error=f"{type(exc).__name__}: {exc}"[:300]),
+            parent=self.parent_frame.winfo_toplevel(),
+        )
+
+    def _begin_session(self) -> None:
+        """Wire up and start a session whose preflight already succeeded."""
+        from app.ui import coach
+        backend = queries.get_setting("voice_backend", "gemini")
         self._transcript.clear()
         self._cancel_turn_wait()
         self._pron_audio_buffer.clear()
         self._turn_audio_buffer.clear()
+        self._reset_pronunciation_capture()
         self._clear_transcript_display()
         self._start_btn.config(state=tk.DISABLED)
         self._stop_btn.config(state=tk.NORMAL)
@@ -1042,7 +1440,14 @@ class SessionBase:
         self._mic_peak = 0.0
         self._low_mic_warned = False
         self._mute_while_speaking = queries.get_setting("mute_while_speaking", "true") == "true"
-        
+        # Decided once per session, like Android's analyzePronunciationForSession:
+        # flipping the preference mid-session would leave a half-spooled run whose
+        # findings cover only part of what the learner said.
+        self._pron_capture_enabled = (
+            not self.dev_mode
+            and queries.get_setting("pronunciation_analysis_enabled") == "true"
+        )
+
         if self._phase_tracker_enabled():
             from app.analysis.phase_tracker import InterviewPhaseTracker
             self.phase_tracker = InterviewPhaseTracker(case=self.current_case)
@@ -1083,8 +1488,12 @@ class SessionBase:
 
         backend = queries.get_setting("voice_backend", "gemini")
         self._active_voice_backend = "mock" if self.dev_mode else backend
+        # Both live backends can commit the microphone buffer on demand now
+        # (ledger LOG-29e); the mock and the typed demo have no live turn to end.
         self._turn_end_btn.config(
-            state=tk.NORMAL if self._active_voice_backend == "gemini" else tk.DISABLED
+            state=tk.NORMAL
+            if self._active_voice_backend in ("gemini", "openai")
+            else tk.DISABLED
         )
         from app.voice.capabilities import plan_playback_speed
         self._speed_plan = plan_playback_speed(
@@ -1167,6 +1576,13 @@ class SessionBase:
         voice_config.update(extra_voice_config)
         voice_config["provider_speed"] = self._speed_plan.provider_speed
 
+        # Survival "Advanced Beta" scene transitions (ledger UI-30 / LOG-13).
+        # Only survival_tab ever stamps `advanced_beta` on the composed case;
+        # every other mode leaves this False and the tool is never declared.
+        if self._active_case_snapshot.get("advanced_beta"):
+            voice_config["scene_transition_enabled"] = True
+            self._scene_previous_role = str(self._active_case_snapshot.get("counterpart_role") or "")
+
         from app.voice.factory import create_voice_client
         voice_client = create_voice_client(
             self._ui_queue,
@@ -1210,7 +1626,67 @@ class SessionBase:
         if tip:
             self._append_system_message(tip)
 
+        self._maybe_show_opening_scaffold()
+        # Hook for a subclass's own post-start UI (e.g. EncounterTab's Live
+        # Checklist Card) — called after the scaffold so it always renders
+        # below it (both pack(before=self._transcript_text); see UI-18 spec
+        # §표시 정보 order 4 then 5).
+        self._after_opening_scaffold_resolved()
+
         self.parent_frame.after(config.QUEUE_POLL_MS, self._poll_queue)
+
+    def _after_opening_scaffold_resolved(self) -> None:
+        """No-op for tabs with nothing to add here (overridden by EncounterTab)."""
+        pass
+
+    def _maybe_resolve_open_book_briefing(self) -> bool:
+        """No-op outside EncounterTab (overridden by OpenBookSessionMixin).
+
+        Returns ``False`` to abort ``_on_start`` — never happens here, only
+        when a forced pre-visit dialog exists to abort out of, but kept as a
+        return value so the override's shape matches every other start-gate
+        in this method (missing key, typed-demo picker, audio preflight)."""
+        return True
+
+    # ── UI-18: Opening Scaffold card (Encounter, live mic, first time only) ──
+
+    def _maybe_show_opening_scaffold(self) -> None:
+        from app.ui import first_run_tutorial
+        if getattr(self, "mode", None) != "encounter":
+            return
+        if self._typed_demo or self.dev_mode:
+            # No live mic to open on — fold the framing into the one-time
+            # standalone dialog instead (Android: a typed/demo first
+            # encounter shows EnglishFirstIntroDialog, not the scaffold).
+            if first_run_tutorial.should_show_english_first_intro():
+                first_run_tutorial.show_english_first_intro(self.parent_frame)
+            return
+        if self._transcript or not first_run_tutorial.should_show_opening_scaffold():
+            return
+        from app.ui import coach as _coach
+        from app.ui.opening_scaffold import OpeningScaffoldCard
+        line = _coach.opening_scaffold_line((self.current_case or {}).get("patient_name"))
+        show_framing = first_run_tutorial.should_show_english_first_intro()
+        card = OpeningScaffoldCard(
+            self._transcript_container, line, show_framing,
+            on_hide=self._dismiss_opening_scaffold)
+        card.pack(fill=tk.X, before=self._transcript_text, pady=(0, 4))
+        self._opening_scaffold_card = card
+
+    def _dismiss_opening_scaffold(self) -> None:
+        from app.ui import first_run_tutorial
+        first_run_tutorial.mark_opening_scaffold_seen()
+        # §핵심 판단: the scaffold carries the framing, so a learner who has
+        # seen it has effectively seen the standalone dialog's content too.
+        if first_run_tutorial.should_show_english_first_intro():
+            first_run_tutorial.mark_english_first_intro_seen()
+        card = self._opening_scaffold_card
+        self._opening_scaffold_card = None
+        if card is not None:
+            try:
+                card.destroy()
+            except Exception:
+                pass
 
     # ── Audio I/O (microphone in, speaker out) ───────────────────────────────
 
@@ -1271,6 +1747,8 @@ class SessionBase:
             self._audio_capture.start()
         except Exception as exc:
             self._audio_capture = None
+            self._mic_hardware_available = False
+            self._refresh_turn_badge()
             from app.i18n import t
             self._append_error_message(
                 t("session.audio_input_error", "Microphone unavailable: {error}. Check your input device and OS microphone permissions.", error=str(exc))
@@ -1294,7 +1772,11 @@ class SessionBase:
         # to "listening" only every QUEUE_POLL_MS — later still when the turn's
         # transcript/DB work stalls Tk — and that lag used to swallow the first
         # words of a learner who answers the instant the AI stops talking.
-        if self._mute_while_speaking and self._ai_output_audible():
+        # UI-18 user mute: same "send silence, not nothing" treatment as the
+        # echo-prevention mute below, so either one keeps the VAD stream alive.
+        # getattr: lightweight test doubles construct a SessionBase subclass
+        # without running __init__ (see tests/test_session_turn_wait.py).
+        if (self._mute_while_speaking and self._ai_output_audible()) or getattr(self, "_user_muted", False):
             try:
                 asyncio.run_coroutine_threadsafe(
                     client.send_audio_chunk(bytes(len(data))), loop
@@ -1305,10 +1787,8 @@ class SessionBase:
 
         # Track the input level so the UI can show a live mic meter (and warn
         # when the mic appears dead). int16 mono PCM.
-        samples = array.array("h")
-        samples.frombytes(data[: len(data) - (len(data) % 2)])
-        if samples:
-            rms = (sum(s * s for s in samples) / len(samples)) ** 0.5
+        rms = pcm16_rms(data)
+        if rms:
             self._mic_level = rms
             if rms > self._mic_peak:
                 self._mic_peak = rms
@@ -1387,9 +1867,26 @@ class SessionBase:
         finally:
             loop.close()
 
-    def _on_stop(self) -> None:
+    def _open_end_session_sheet(self) -> None:
+        """UI-18 EndSessionSheet — the one place the End button (and, in
+        time, every other exit path) lands. "Keep talking" needs no callback
+        (the sheet just closes and the session is untouched)."""
+        from app.ui.end_session_sheet import EndSessionSheet
+        EndSessionSheet(
+            self.parent_frame,
+            on_finish=self._on_stop,
+            on_discard=lambda: self._on_stop(discard=True),
+        )
+
+    def _on_stop(self, discard: bool = False) -> None:
+        # The End sheet stays open while events keep polling, so a server-side
+        # "session_end" can stop the session first; a second stop here would
+        # finalize and analyse the same session twice (with duration 0).
+        if not getattr(self, "_running", False):
+            return
         self._set_session_running(False)
         self._cancel_turn_wait()
+        self._reset_scene_transition_state()
         self._turn_end_btn.config(state=tk.DISABLED)
         self._stop_audio_io()
         if self._timer_after_id:
@@ -1413,7 +1910,7 @@ class SessionBase:
         # grace period and drain the queue once more before analysing, so the
         # closing turns are not silently dropped from the analysis. Start stays
         # disabled until then so a new session cannot race the old one's events.
-        self.parent_frame.after(600, lambda: self._finish_session(duration))
+        self.parent_frame.after(600, lambda: self._finish_session(duration, discard=discard))
 
     def _on_manual_turn_end_key(self, event):
         """Space finishes speech unless the user is editing text."""
@@ -1635,11 +2132,21 @@ class SessionBase:
         except Exception:
             pass
 
-    def _finish_session(self, duration: int) -> None:
+    def _finish_session(self, duration: int, discard: bool = False) -> None:
         self._drain_queue()
         self._start_btn.config(state=tk.NORMAL)
         self._set_typed_demo_controls(False)
         self._timer_label.pack_forget()
+        if discard:
+            # UI-18 EndSessionSheet "Discard without analyzing": the transcript
+            # is already on disk (every turn is persisted as it arrives), so
+            # nothing is lost — this only skips the paid analysis call.
+            queries.finalize_empty_session(self._session_id, duration)
+            self._append_system_message(t(
+                "session.discarded",
+                "Session discarded — not analyzed. Your transcript is still saved.",
+            ))
+            return
         if self._transcript:
             self._run_analysis(duration)
         else:
@@ -1661,15 +2168,13 @@ class SessionBase:
         except queue.Empty:
             pass
 
-    _LEVEL_BARS = "▁▂▃▄▅▆▇█"
-    # RMS thresholds per bar step — roughly logarithmic so quiet mics still
-    # visibly register speech.
-    _LEVEL_THRESHOLDS = (50, 100, 200, 400, 800, 1600, 3200)
+    # One ladder for every microphone meter in the app (ledger LOG-36).
+    _LEVEL_BARS = widgets.MIC_BARS
+    _LEVEL_THRESHOLDS = widgets.MIC_BAR_THRESHOLDS
 
     @classmethod
     def _level_bar(cls, rms: float) -> str:
-        idx = sum(1 for t in cls._LEVEL_THRESHOLDS if rms >= t)
-        return cls._LEVEL_BARS[idx]
+        return widgets.mic_level_bar(rms)
 
     def _poll_queue(self) -> None:
         try:
@@ -1690,6 +2195,8 @@ class SessionBase:
                 # is actually being picked up.
                 if self._mic_state == "listening" and self._audio_capture is not None:
                     self._mic_label.config(text=f"🎤 Listening… {self._level_bar(self._mic_level)}")
+                    self._mic_waveform.set_level(
+                        mic_level_from_rms(self._mic_level), active=True)
                 self._check_mic_health()
         except Exception as e:
             print(f"Error in queue poll loop: {e}")
@@ -1713,12 +2220,129 @@ class SessionBase:
         if (self._low_mic_warned or self._audio_capture is None
                 or not self._start_time):
             return
-        if time.time() - self._start_time > 12 and self._mic_peak < 200:
+        if (time.time() - self._start_time > 12
+                and self._mic_peak < QUIET_MIC_RMS_THRESHOLD):
             self._low_mic_warned = True
             from app.i18n import t
             self._append_error_message(
                 t("session.mic_health_warning", "Your voice doesn't seem to be reaching the microphone — the input level has stayed near zero since the session started. Check: Windows Settings → System → Sound → Input: pick the right device and raise its volume, then restart the session.")
             )
+
+    # ── LOG-04 turn wiring ────────────────────────────────────────────────────
+
+    def _spool_pronunciation_turn(self, turn_idx: int, pcm: bytes) -> None:
+        """Gate one learner turn and spool it for the post-session pass.
+
+        Port of the `capture.analyzePronunciation` half of Android's
+        `scheduleLearnerAudioCapture`. The gate runs here, before any API call,
+        because audio the on-device check already knows is unusable would spend a
+        multimodal round-trip to be told what the samples said for free.
+
+        A rejected turn is not silently dropped: its reason is kept so the
+        feedback summary can say the turn was skipped rather than let the learner
+        read an empty pronunciation section as "nothing was wrong".
+        """
+        if not self._pron_capture_enabled or not self._session_id or not pcm:
+            return
+        try:
+            from app.voice import pronunciation_audio_store
+            spool = pronunciation_audio_store.spool_turn(self._session_id, turn_idx, pcm)
+        except Exception as exc:
+            print(f"Error spooling pronunciation turn: {exc}")
+            return
+        path = spool.get("file")
+        if path:
+            self._pron_turn_files[turn_idx] = path
+            return
+        reason = (spool.get("quality") or {}).get("reason")
+        if reason:
+            self._pron_quality_warnings[turn_idx] = str(reason)
+
+    def _run_pronunciation_pass(
+        self,
+        result: dict,
+        transcript: list,
+        pron_turns: dict,
+        pron_warnings: dict,
+        pron_audio: bytes,
+        domain: str = "clinical",
+    ) -> None:
+        """Run the blind-listener pass and fold it into ``result``.
+
+        Port of Android's `runPronunciationAnalysis` + the `qualityAwareEval` /
+        `calibratedEval` merge. Runs on the analysis worker thread.
+
+        Two entry points, and which one runs is decided by what the session
+        actually captured rather than by a setting. Per-turn sources are the real
+        path — a finding that can name its turn is a finding the learner can
+        replay. The whole-session buffer is the fallback for a session where the
+        quality gate rejected every turn, or one recorded before this wiring
+        existed; its findings are correct but unanchored, which is strictly
+        better than reporting nothing.
+        """
+        import os
+
+        from app.analysis import pronunciation_session
+
+        l1 = queries.get_setting("native_language", "ko")
+        gemini_key = os.environ.get("GEMINI_API_KEY", "")
+        explanation_language = ""
+        if queries.get_setting("native_explanations_enabled", "false") == "true":
+            lang = (l1 or "").strip()
+            if lang and lang.lower() not in ("en", "english"):
+                explanation_language = lang
+
+        sources = pronunciation_session.build_sources(pron_turns, transcript)
+        if sources:
+            analysis = pronunciation_session.run_pronunciation_analysis(
+                sources,
+                domain=domain,
+                l1_lang=l1,
+                # Blank until UI-20 adds the fields; the Azure route then lights
+                # up without another change here, and stays inert until it does.
+                azure_key=queries.get_setting("azure_speech_key", ""),
+                azure_region=queries.get_setting("azure_speech_region", ""),
+                gemini_key=gemini_key,
+                explanation_language=explanation_language,
+            )
+            # The per-turn blind rows ride inside `intelligibility` (they are part
+            # of acoustic_metrics()), not as a second top-level key: UI-29's
+            # observation card reads the Android shape, and a duplicate list in a
+            # different shape is how the two apps start disagreeing.
+            pronunciation_session.merge_into_result(result, analysis, pron_warnings)
+            return
+
+        # Fallback: one source covering the whole session.
+        if not pron_audio:
+            pronunciation_session.merge_into_result(result, None, pron_warnings)
+            return
+        from app.analysis.pronunciation_lab import analyze_pronunciation
+        corrections = analyze_pronunciation(
+            gemini_key, pron_audio, transcript, l1, domain=domain,
+        )
+        pronunciation_session.merge_into_result(result, None, pron_warnings)
+        if corrections:
+            result["corrections"] = list(result.get("corrections") or []) + [
+                c.as_dict() for c in corrections
+            ]
+
+    def _reset_pronunciation_capture(self, session_id: Optional[int] = None) -> None:
+        """Forget this session's spool and delete the files behind it.
+
+        Called at session start, after analysis, and when a session is abandoned.
+        The spool lives under a cache directory precisely so an interrupted run
+        leaves nothing a learner has to clean up, but that only holds if every
+        exit path actually sweeps it.
+        """
+        target = session_id if session_id is not None else self._session_id
+        self._pron_turn_files = {}
+        self._pron_quality_warnings = {}
+        if target:
+            try:
+                from app.voice import pronunciation_audio_store
+                pronunciation_audio_store.cleanup_session(target)
+            except Exception:
+                pass
 
     def _handle_event(self, event: dict) -> None:
         etype = event.get("type")
@@ -1727,32 +2351,46 @@ class SessionBase:
             text = event.get("text", "")
             if role != "user":
                 self._acknowledge_turn_response("assistant_transcript")
+            # UI-18: the first real turn is "seen" the opening scaffold —
+            # a learner who has started talking doesn't need the card anymore.
+            # getattr (not self._opening_scaffold_card): several tests build a
+            # SessionBase-derived tab via __new__ and call _handle_event
+            # directly without running __init__.
+            if getattr(self, "_opening_scaffold_card", None) is not None:
+                self._dismiss_opening_scaffold()
             turn_idx = event.get("turn_index", len(self._transcript))
             turn = {"turn_index": turn_idx, "role": role, "text": text, "ts": time.time()}
             
             audio_path = ""
             if role == "user" and self._turn_audio_buffer and self._session_id:
-                try:
-                    audio_dir = os.path.join(config.DATA_DIR, "audio")
-                    os.makedirs(audio_dir, exist_ok=True)
-                    file_name = f"session_{self._session_id}_turn_{turn_idx}.wav"
-                    full_path = os.path.join(audio_dir, file_name)
-                    
-                    sample_rate = getattr(self._voice_client, "INPUT_SAMPLE_RATE", 16000)
-                    with wave.open(full_path, "wb") as wf:
-                        wf.setnchannels(1)
-                        wf.setsampwidth(2)
-                        wf.setframerate(sample_rate)
-                        wf.writeframes(self._turn_audio_buffer)
-                        
-                    audio_path = os.path.join("audio", file_name)
-                except Exception as e:
-                    print(f"Error saving turn audio: {e}")
-                finally:
-                    self._turn_audio_buffer.clear()
-            
+                turn_pcm = bytes(self._turn_audio_buffer)
+                # UI-20 Appendix C `learner_audio_saving_enabled` — gates only
+                # the keepsake clip (UI-12 playback), not the pronunciation
+                # spool two lines down: that reads the same `turn_pcm` but is
+                # its own independent toggle (`pronunciation_analysis_enabled`),
+                # already gated inside _spool_pronunciation_turn. Defaults to
+                # the desktop's existing always-on behavior so turning this
+                # setting on for the first time can't silently disable either.
+                if queries.get_setting("learner_audio_saving_enabled", "true") == "true":
+                    try:
+                        clip = learner_audio_store.save_turn(
+                            self._session_id, turn_idx, turn_pcm
+                        )
+                        # None means the turn was silence once trimmed — nothing worth
+                        # keeping, and no clickable clip to offer for it.
+                        if clip is not None:
+                            audio_path = clip["relativePath"]
+                    except Exception as e:
+                        print(f"Error saving turn audio: {e}")
+                # LOG-04 turn wiring. Both stores read the *same* PCM: the keepsake
+                # clip is the learner's, the spool is the analyzer's working copy,
+                # and re-deriving one from the other would let them disagree about
+                # what was said in this turn.
+                self._spool_pronunciation_turn(turn_idx, turn_pcm)
+                self._turn_audio_buffer.clear()
+
             if audio_path:
-                turn["audio_path"] = audio_path
+                turn[learner_audio_store.TRANSCRIPT_AUDIO_KEY] = audio_path
 
             self._transcript.append(turn)
             if self._session_id:
@@ -1762,6 +2400,7 @@ class SessionBase:
             if self._should_display_transcript_turn(role, text, turn_idx):
                 self._append_transcript_turn(role, text, turn_idx, audio_path=audio_path)
             if role == "user":
+                self._detect_investigation_orders(text)
                 self._update_phase_tracking_from_user_turn(text)
                 self._on_user_turn(text)
             else:
@@ -1769,9 +2408,23 @@ class SessionBase:
                 self._on_patient_turn(text)
 
         elif etype == "status":
-            # Connection notices must not overwrite an active response/wait.
-            if self._running and self._mic_state not in ("speaking", "waiting"):
-                self._set_mic_status("listening", event.get("text", ""))
+            from app.voice import reconnect_policy
+            status_text = event.get("text", "")
+            # UI-18: distinguish "reconnecting" from a normal listening status —
+            # both arrive as the same event type, told apart only by wording
+            # (§bug found while porting: this used to render the reconnect
+            # message under a plain "listening" mic state).
+            if reconnect_policy.is_reconnect_status(status_text):
+                self._reconnecting = True
+                self._refresh_turn_badge()
+                self._mic_label.config(text=status_text)
+            else:
+                self._reconnecting = False
+                # Connection notices must not overwrite an active response/wait.
+                if self._running and self._mic_state not in ("speaking", "waiting"):
+                    self._set_mic_status("listening", status_text)
+                else:
+                    self._refresh_turn_badge()
 
         elif etype == "voice_diag":
             diag_event = str(event.get("event", "unknown"))
@@ -1813,8 +2466,27 @@ class SessionBase:
 
         elif etype == "model_used":
             model = event.get("model")
+            if model:
+                self._active_voice_model = model
             if self._session_id and model:
                 queries.update_session_models(self._session_id, voice_model=model)
+
+        elif etype == "usage":
+            # One completed response's provider-reported counts. Summed here and
+            # written once at session end: Gemini Live's prompt counts already
+            # include the reprocessed context, so the running total is what the
+            # provider actually bills (ledger LOG-22 / LOG-29d).
+            usage = event.get("usage")
+            if usage is not None:
+                try:
+                    self._voice_usage = (
+                        usage if self._voice_usage is None else self._voice_usage + usage
+                    )
+                except ValueError:
+                    # Two providers in one session cannot be summed into a total
+                    # any pricing table can price. Keep the first rather than
+                    # producing a number nothing can price.
+                    pass
 
         elif etype == "audio_turn_started":
             # OpenAI exposes response.created before the first audio delta.
@@ -1869,12 +2541,432 @@ class SessionBase:
                 error_type="provider_error",
                 level="WARNING",
             )
-            self._append_error_message(event.get("message", "Unknown error"))
+            error_message = event.get("message", "Unknown error")
+            from app.voice import reconnect_policy
+            if reconnect_policy.is_exhausted_message(error_message):
+                self._reconnecting = False
+                self._connection_failed = True
+                self._refresh_turn_badge()
+            self._append_error_message(error_message)
             self._track_session_error("voice_stream")
+
+        elif etype == "scene_transition_proposal":
+            self._on_scene_transition_proposal(event)
+
+        elif etype == "scene_transition_dismissed":
+            call_id = event.get("id")
+            if self._scene_transition is not None and self._scene_transition.get("id") == call_id:
+                self._cancel_scene_transition_timer()
+                self._scene_transition = None
+                self._render_scene_transition_widgets()
 
         elif etype == "session_end":
             if self._running:
                 self._on_stop()
+
+    # ── Survival "Advanced Beta" scene transitions (ledger UI-30) ────────────
+
+    def _build_scene_transition_widgets(self, parent: tk.Frame, theme) -> None:
+        """Proposal chip / relay fact card / return bar, stacked above the transcript.
+
+        Three ``tk.Frame``s, each ``pack_forget()`` by default — the tkinter
+        equivalent of a Compose value being null and the block not composing
+        at all (see the UI-30 spec card). Colors: chip=accent/on_accent, relay
+        card=info_bg/border, return bar=surface/border — a deliberate reuse of
+        existing tokens, not a new brand decision: Android's own three roles
+        are unbranded Material3 baseline colors with no app palette behind
+        them to match (see docs/parity/specs/UI-30.md's "Android를 따라 할
+        근거 자체가 없는 드문 사례").
+        """
+        p = theme.PALETTE
+
+        chip = tk.Frame(parent, bg=p["accent"])
+        self._scene_chip_frame = chip
+        self._scene_chip_title_var = tk.StringVar()
+        self._scene_chip_desc_var = tk.StringVar()
+        tk.Label(
+            chip, textvariable=self._scene_chip_title_var, bg=p["accent"], fg=p["on_accent"],
+            font=("Segoe UI", 10, "bold"), anchor="w", justify=tk.LEFT, wraplength=560,
+        ).pack(fill=tk.X, padx=10, pady=(8, 0))
+        tk.Label(
+            chip, textvariable=self._scene_chip_desc_var, bg=p["accent"], fg=p["on_accent"],
+            font=("Segoe UI", 9), anchor="w", justify=tk.LEFT, wraplength=560,
+        ).pack(fill=tk.X, padx=10, pady=(2, 4))
+        chip_btn_row = tk.Frame(chip, bg=p["accent"])
+        chip_btn_row.pack(fill=tk.X, padx=10, pady=(0, 6))
+        ttk.Button(
+            chip_btn_row, text=t("scene_transition.accept", "Let's go"), style=theme.ACCENT_BUTTON,
+            command=lambda: self._decide_scene_transition(True),
+        ).pack(side=tk.LEFT)
+        tk.Button(
+            chip_btn_row, text=t("scene_transition.decline", "Not now"),
+            bg=p["accent"], fg=p["on_accent"], relief=tk.FLAT, bd=0,
+            activebackground=p["accent_hover"], font=("Segoe UI", 9),
+            command=lambda: self._decide_scene_transition(False),
+        ).pack(side=tk.LEFT, padx=(8, 0))
+        # timeoutMillis varies with the session's tool-call mode (blocking vs
+        # non-blocking) on Android; the desktop always declares the tool
+        # non-blocking (see gemini_client._build_live_config), so a single
+        # PROPOSAL_TIMEOUT_MILLIS is the only value this bar ever animates —
+        # still read from the event's timeout_ms, never hardcoded here.
+        self._scene_chip_progress = ttk.Progressbar(chip, mode="determinate", maximum=1000, length=200)
+        self._scene_chip_progress.pack(fill=tk.X, padx=10, pady=(0, 8))
+
+        card = tk.Frame(parent, bg=p["info_bg"], highlightbackground=p["border"], highlightthickness=1)
+        self._relay_card_frame = card
+        self._relay_card_header_var = tk.StringVar()
+        self._relay_card_guidance_var = tk.StringVar()
+        tk.Label(
+            card, textvariable=self._relay_card_header_var, bg=p["info_bg"], fg=p["info_ink"],
+            font=("Segoe UI", 10, "bold"), anchor="w",
+        ).pack(fill=tk.X, padx=10, pady=(8, 0))
+        tk.Label(
+            card, textvariable=self._relay_card_guidance_var, bg=p["info_bg"], fg=p["text_muted"],
+            font=("Segoe UI", 9), anchor="w", justify=tk.LEFT, wraplength=560,
+        ).pack(fill=tk.X, padx=10, pady=(2, 4))
+        self._relay_card_facts_frame = tk.Frame(card, bg=p["info_bg"])
+        self._relay_card_facts_frame.pack(fill=tk.X, padx=10)
+        relay_btn_row = tk.Frame(card, bg=p["info_bg"])
+        relay_btn_row.pack(fill=tk.X, padx=10, pady=(4, 8))
+        self._relay_card_action_btn = ttk.Button(relay_btn_row, style=theme.ACCENT_BUTTON)
+        self._relay_card_action_btn.pack(side=tk.RIGHT)
+
+        bar = tk.Frame(parent, bg=p["surface"], highlightbackground=p["border"], highlightthickness=1)
+        self._return_bar_frame = bar
+        self._return_bar_var = tk.StringVar()
+        tk.Label(
+            bar, textvariable=self._return_bar_var, bg=p["surface"], fg=p["text"],
+            font=("Segoe UI", 9), anchor="w",
+        ).pack(side=tk.LEFT, padx=10, pady=6)
+        tk.Button(
+            bar, text=t("scene_transition.go_back", "Go back"), bg=p["surface"], fg=p["primary_bright"],
+            relief=tk.FLAT, bd=0, font=("Segoe UI", 9, "underline"),
+            command=self._on_return_to_previous_character,
+        ).pack(side=tk.RIGHT, padx=10, pady=6)
+
+    def _render_scene_transition_widgets(self) -> None:
+        """Sync the three frames to current state. Idempotent — safe to call after any mutation."""
+        self._scene_chip_frame.pack_forget()
+        self._relay_card_frame.pack_forget()
+        self._return_bar_frame.pack_forget()
+
+        proposal = self._scene_transition
+        if proposal is not None:
+            icon = {
+                "move": "📍", "time_skip": "⏭️", "new_character": "🧑",
+                "solo_errand": "🚶", "return_to_previous": "↩️",
+            }.get(proposal.get("transition_type"), "")
+            self._scene_chip_title_var.set(f"{icon} {proposal.get('title', '')}".strip())
+            self._scene_chip_desc_var.set(proposal.get("description", ""))
+            self._scene_chip_frame.pack(fill=tk.X, before=self._transcript_text, pady=(0, 2))
+
+        card = self._relay_fact_card
+        if card is not None:
+            header = t("scene_transition.relay_header", "📋 What you found out")
+            place = card.get("place", "")
+            if place:
+                header += f" · {place}"
+            self._relay_card_header_var.set(header)
+            awaiting = card.get("awaiting_return", True)
+            self._relay_card_guidance_var.set(
+                t("scene_transition.relay_reading",
+                  "Take your time reading these — nobody is waiting on you yet.")
+                if awaiting else
+                t("scene_transition.relay_reporting",
+                  "They weren't with you — tell them all of this in your own words.")
+            )
+            for child in self._relay_card_facts_frame.winfo_children():
+                child.destroy()
+            from app.ui import theme as _t
+            for fact in card.get("facts", []):
+                tk.Label(
+                    self._relay_card_facts_frame, text=f"• {fact}", bg=_t.PALETTE["info_bg"],
+                    fg=_t.PALETTE["text"], font=("Segoe UI", 9), anchor="w", justify=tk.LEFT,
+                    wraplength=540,
+                ).pack(fill=tk.X, anchor="w")
+            self._relay_card_action_btn.config(
+                text=t("scene_transition.relay_report", "I'm back — tell them") if awaiting
+                else t("scene_transition.relay_done", "Done reporting"),
+                command=self._on_relay_card_report if awaiting else self._on_relay_card_done,
+            )
+            self._relay_card_frame.pack(fill=tk.X, before=self._transcript_text, pady=(0, 2))
+
+        if self._scene_character_role:
+            role = self._scene_character_role.strip() or "someone else"
+            self._return_bar_var.set(t(
+                "scene_transition.with_character", "🧑 You're talking to {role}", role=role))
+            self._return_bar_frame.pack(fill=tk.X, before=self._transcript_text, pady=(0, 2))
+
+    def _reset_scene_transition_state(self) -> None:
+        """Cleared at session end (spec: chip/card/stand-in role never survive a session)."""
+        self._cancel_scene_transition_timer()
+        self._scene_transition = None
+        self._relay_fact_card = None
+        self._pending_relay_proposal = None
+        self._scene_character_role = None
+        self._scene_previous_role = ""
+        if hasattr(self, "_scene_chip_frame"):
+            self._render_scene_transition_widgets()
+
+    def _append_narrator_turn(self, text: str) -> None:
+        """[SCENE CHANGE] stage-direction line (ledger UI-30): a centered italic line, not a
+        speech bubble. Persisted like any other turn but exempt from ear-only hiding — it is
+        stage direction, not something the partner said (matches Android's NARRATOR_ROLE
+        exclusion from fluency_metrics.is_partner_turn / the ear-only reveal).
+        """
+        turn_idx = len(self._transcript)
+        turn = {"turn_index": turn_idx, "role": NARRATOR_ROLE, "text": text, "ts": time.time()}
+        self._transcript.append(turn)
+        if self._session_id:
+            queries.append_turn(self._session_id, turn)
+        tw = self._transcript_text
+        tw.config(state=tk.NORMAL)
+        tw.insert(tk.END, f"{text}\n\n", "narrator")
+        tw.config(state=tk.DISABLED)
+        if getattr(self, "_transcript_autoscroll", True):
+            tw.see(tk.END)
+
+    def _scene_transition_proposal_from_dict(self, event: dict) -> scene_transition.SceneTransitionProposal:
+        return scene_transition.SceneTransitionProposal(
+            id=event.get("id", ""),
+            type=scene_transition.SceneTransitionType.from_wire(event.get("transition_type")),
+            title=event.get("title", ""),
+            description=event.get("description", ""),
+            new_character_role=event.get("new_character_role", ""),
+            place=event.get("place", ""),
+        )
+
+    def _on_scene_transition_proposal(self, event: dict) -> None:
+        self._scene_transition = dict(event)
+        timeout_ms = int(event.get("timeout_ms") or scene_transition.PROPOSAL_TIMEOUT_MILLIS)
+        self._start_scene_transition_timer(timeout_ms)
+        self._render_scene_transition_widgets()
+
+    def _start_scene_transition_timer(self, timeout_ms: int) -> None:
+        self._cancel_scene_transition_timer()
+        self._scene_transition_total_ms = max(timeout_ms, 1)
+        self._scene_transition_deadline = time.time() + timeout_ms / 1000.0
+        self._tick_scene_transition_timeout()
+
+    def _cancel_scene_transition_timer(self) -> None:
+        if self._scene_transition_after_id is not None:
+            try:
+                self.parent_frame.after_cancel(self._scene_transition_after_id)
+            except Exception:
+                pass
+            self._scene_transition_after_id = None
+        self._scene_transition_deadline = None
+
+    def _tick_scene_transition_timeout(self) -> None:
+        if self._scene_transition is None or self._scene_transition_deadline is None:
+            return
+        remaining = self._scene_transition_deadline - time.time()
+        fraction = max(0.0, min(1.0, remaining / (self._scene_transition_total_ms / 1000.0)))
+        if hasattr(self, "_scene_chip_progress"):
+            self._scene_chip_progress["value"] = fraction * 1000
+        if remaining <= 0:
+            self._scene_transition_after_id = None
+            self._on_scene_transition_timeout()
+            return
+        self._scene_transition_after_id = self.parent_frame.after(100, self._tick_scene_transition_timeout)
+
+    def _decide_scene_transition(self, accept: bool) -> None:
+        if accept:
+            self._accept_scene_transition()
+        else:
+            self._decline_scene_transition()
+
+    def _decline_scene_transition(self) -> None:
+        event = self._scene_transition
+        if event is None:
+            return
+        self._cancel_scene_transition_timer()
+        self._scene_transition = None
+        self._render_scene_transition_widgets()
+        proposal = self._scene_transition_proposal_from_dict(event)
+        self._respond_scene_transition(proposal, scene_transition.SceneTransitionOutcome.DECLINED_BY_USER)
+
+    def _on_scene_transition_timeout(self) -> None:
+        event = self._scene_transition
+        if event is None:
+            return
+        self._cancel_scene_transition_timer()
+        self._scene_transition = None
+        self._render_scene_transition_widgets()
+        proposal = self._scene_transition_proposal_from_dict(event)
+        self._respond_scene_transition(proposal, scene_transition.SceneTransitionOutcome.EXPIRED_UNANSWERED)
+
+    def _accept_scene_transition(self) -> None:
+        event = self._scene_transition
+        if event is None:
+            return
+        self._cancel_scene_transition_timer()
+        self._scene_transition = None
+        self._render_scene_transition_widgets()
+        proposal = self._scene_transition_proposal_from_dict(event)
+
+        is_solo_errand = proposal.type is scene_transition.SceneTransitionType.SOLO_ERRAND
+        relay_facts: list[str] = []
+        if is_solo_errand:
+            from app.analysis import scene_transition_catalog
+            category = (self.current_case or {}).get("category")
+            relay_facts = scene_transition_catalog.load().errand_facts(category, proposal.place)
+            if not relay_facts:
+                # Not a refusal: the learner said yes and the app could not
+                # deliver a relay task. Telling the model it was turned down
+                # would make it back off from an idea nobody rejected.
+                self._respond_scene_transition(
+                    proposal, scene_transition.SceneTransitionOutcome.EXPIRED_UNANSWERED)
+                self._set_mic_status(
+                    "listening", "That errand didn't work out — carry on where you are.")
+                return
+
+        self._append_narrator_turn(scene_transition.transcript_line_for(proposal, relay_facts))
+        # Read by prompt_builder's RELAY_TASK_SCORING_NOTE gate
+        # (case_data.get("advanced_beta")) and mirrors Android's unconditional
+        # recordLearningEvent("scene_transition", ...) at accept time. Also
+        # what re-persists the snapshot to the DB (see _record_learning_event) —
+        # relayed_facts below piggybacks on that same flush.
+        self._record_learning_event("scene_transition", transition_type=proposal.type.wire, title=proposal.title)
+
+        if is_solo_errand:
+            self._relay_fact_card = {
+                "place": proposal.place or proposal.title,
+                "facts": relay_facts,
+                "awaiting_return": True,
+            }
+            self._pending_relay_proposal = event
+            # Read by prompt_builder's RELAY_TASK_SCORING_NOTE
+            # (case_data.get("relay_facts")) so post-session scoring can grade the
+            # report against what the learner was actually handed. Mutates the
+            # frozen *snapshot*, not self.current_case — analysis reads
+            # self._active_case_snapshot (see _analysis_session_context), which
+            # was already deep-copied at session start. Appended, not
+            # overwritten — a session may run more than one errand. The
+            # _record_learning_event call above already flushed this session's
+            # snapshot to the DB once; re-persisted again here since this key
+            # is set after that call.
+            snapshot = getattr(self, "_active_case_snapshot", None)
+            if isinstance(snapshot, dict):
+                snapshot.setdefault("relay_facts", []).append({
+                    "place": proposal.place or proposal.title,
+                    "facts": list(relay_facts),
+                })
+                session_id = getattr(self, "_session_id", None)
+                if session_id:
+                    try:
+                        queries.update_session_case_snapshot(session_id, snapshot)
+                    except Exception:
+                        pass
+            self._render_scene_transition_widgets()
+            # Stage 3: the learner is off on the errand now, reading the facts
+            # they were handed. Only the stage direction waits for their tap —
+            # releasing it here would have the partner ask "so what did they
+            # say?" while the learner is still on the first line. The
+            # acceptance itself is answered right away so the model stays
+            # unblocked.
+            self._respond_scene_transition(proposal, scene_transition.SceneTransitionOutcome.ACCEPTED)
+            return
+
+        self._respond_scene_transition(proposal, scene_transition.SceneTransitionOutcome.ACCEPTED)
+        stage_direction = scene_transition.stage_direction_for(proposal)
+        if not proposal.type.requires_reconnect:
+            self._send_scene_stage_direction(stage_direction)
+            return
+        self._begin_character_switch(proposal, stage_direction)
+
+    def _on_relay_card_report(self) -> None:
+        """'I'm back — tell them': release the deferred stage direction; the card stays up as a
+        reference list (Android: the card converts, it does not close)."""
+        event = self._pending_relay_proposal
+        if event is None:
+            return
+        self._pending_relay_proposal = None
+        if self._relay_fact_card is not None:
+            self._relay_fact_card["awaiting_return"] = False
+        proposal = self._scene_transition_proposal_from_dict(event)
+        self._send_scene_stage_direction(scene_transition.stage_direction_for(proposal))
+        self._render_scene_transition_widgets()
+
+    def _on_relay_card_done(self) -> None:
+        """'Done reporting': dismiss the card. Defensive fallback — release the stage direction
+        first if 'I'm back' was somehow never tapped, so the scene is never left stalled."""
+        if self._pending_relay_proposal is not None:
+            self._on_relay_card_report()
+        self._relay_fact_card = None
+        self._render_scene_transition_widgets()
+
+    def _respond_scene_transition(
+        self, proposal: scene_transition.SceneTransitionProposal,
+        outcome: scene_transition.SceneTransitionOutcome,
+    ) -> None:
+        client = self._voice_client
+        loop = getattr(self, "_voice_loop", None)
+        # respond_to_scene_transition/switch_character exist only on
+        # GeminiLiveClient — the only client that ever emits a
+        # scene_transition_proposal event in the first place, so this branch
+        # is unreachable for any other backend today. Guarded anyway rather
+        # than relying on that invariant never changing.
+        if client is None or loop is None or loop.is_closed() or not hasattr(
+                client, "respond_to_scene_transition"):
+            return
+        try:
+            asyncio.run_coroutine_threadsafe(
+                client.respond_to_scene_transition(proposal.id, proposal.name, outcome), loop)
+        except RuntimeError:
+            pass
+
+    def _send_scene_stage_direction(self, text: str) -> None:
+        client = self._voice_client
+        loop = getattr(self, "_voice_loop", None)
+        if client is None or loop is None or loop.is_closed():
+            return
+        try:
+            asyncio.run_coroutine_threadsafe(client.send_text(text), loop)
+        except RuntimeError:
+            pass
+
+    def _begin_character_switch(
+        self, proposal: scene_transition.SceneTransitionProposal, stage_direction: str,
+    ) -> None:
+        from app.analysis import prompt_builder
+        returning = proposal.type is scene_transition.SceneTransitionType.RETURN_TO_PREVIOUS
+        case = self.current_case or {}
+        accent = case.get("listening_accent", "us")
+        style = case.get("speech_style", "clear")
+        if returning:
+            base_prompt = self._active_prompt_snapshot or ""
+            new_prompt = base_prompt + prompt_builder.scene_return_note(
+                proposal.description or proposal.title, self._scene_character_role or "")
+            self._scene_character_role = None
+        else:
+            new_prompt = prompt_builder.build_scene_character_prompt(
+                proposal.new_character_role, proposal.description or proposal.title,
+                self._scene_previous_role, accent=accent, style=style)
+            self._scene_character_role = (proposal.new_character_role or "").strip() or "someone else"
+        self._render_scene_transition_widgets()
+
+        client = self._voice_client
+        loop = getattr(self, "_voice_loop", None)
+        if client is None or loop is None or loop.is_closed() or not hasattr(client, "switch_character"):
+            return
+        try:
+            asyncio.run_coroutine_threadsafe(
+                client.switch_character(new_prompt, stage_direction, returning=returning), loop)
+        except RuntimeError:
+            pass
+
+    def _on_return_to_previous_character(self) -> None:
+        """The learner's own "Go back" tap — not a model-initiated proposal, so there is no
+        outstanding tool call to answer (mirrors Android's blank-id synthesized proposal)."""
+        if not self._scene_character_role:
+            return
+        proposal = scene_transition.SceneTransitionProposal(
+            id="", type=scene_transition.SceneTransitionType.RETURN_TO_PREVIOUS,
+            title="", description="",
+        )
+        self._append_narrator_turn(scene_transition.transcript_line_for(proposal))
+        self._begin_character_switch(proposal, scene_transition.stage_direction_for(proposal))
 
     # ── Transcript display ────────────────────────────────────────────────────
 
@@ -1907,26 +2999,72 @@ class SessionBase:
             label = role.upper()
         if audio_path:
             label += "  " + t("session.mic_listening", "🔊 (Click to listen)")
-            
-        tw.insert(tk.END, f"[{turn_index}] {label}\n", "turn_label")
-        
+
+        tw.insert(tk.END, f"[{turn_index}] {label}", "turn_label")
+
+        # UI-13 · AI-response report entry point ① (surface="live_patient_response").
+        # Only the AI's own turns are reportable — the learner's own speech isn't.
+        if tag == "patient":
+            report_tag = f"report_turn_{turn_index}"
+            tw.insert(tk.END, "  ", "turn_label")
+            tw.insert(tk.END, t("ai_report.entry_link", "⚑ Report"),
+                     ("turn_label", report_tag))
+            tw.tag_bind(report_tag, "<Button-1>",
+                       lambda e, resp=text: self._report_ai_turn(resp))
+            from app.ui import theme as _theme
+            tw.tag_config(report_tag, foreground=_theme.PALETTE["danger"])
+            tw.tag_raise(report_tag)  # win the foreground color over "turn_label"
+        tw.insert(tk.END, "\n", "turn_label")
+
         start_idx = tw.index(tk.END)
         tw.insert(tk.END, f"{text}\n\n", tag)
-        
+
         if audio_path:
             turn_tag = f"turn_audio_{turn_index}"
             tw.tag_add(turn_tag, start_idx, tw.index(f"{tk.END}-2c"))
             tw.tag_bind(turn_tag, "<Button-1>", lambda e, p=audio_path: self._play_turn_audio(p))
-            
+
         tw.config(state=tk.DISABLED)
         if getattr(self, "_transcript_autoscroll", True):
             tw.see(tk.END)
 
+    @staticmethod
+    def _resolve_legacy_turn_audio(path: str) -> Optional[str]:
+        """Absolute path of a clip saved before LOG-30, or None.
+
+        Those turns stored `audio/session_N_turn_I.wav` under `data/`. The files
+        are still on disk and are still the learner's own voice, so old sessions
+        keep playing; only new turns use the learner-audio root. Containment is
+        checked the same way the new store checks it — the path comes from a
+        stored transcript either way.
+        """
+        if not path or not path.strip():
+            return None
+        try:
+            root = os.path.realpath(os.path.join(config.DATA_DIR, "audio"))
+            candidate = os.path.realpath(os.path.join(config.DATA_DIR, path))
+        except OSError:
+            return None
+        if not candidate.startswith(root + os.sep) or not os.path.isfile(candidate):
+            return None
+        return candidate
+
+    def _report_ai_turn(self, ai_response: str) -> None:
+        from app.ui.report_dialogs import show_ai_response_report_dialog
+        show_ai_response_report_dialog(
+            self.parent_frame, ai_response=ai_response,
+            surface="live_patient_response",
+            provider=self._active_voice_backend, model=self._active_voice_model,
+        )
+
     def _play_turn_audio(self, path: str) -> None:
-        full_path = os.path.join(config.DATA_DIR, path)
-        if not os.path.exists(full_path):
+        full_path = learner_audio_store.resolve(path)
+        if full_path is None:
+            full_path = self._resolve_legacy_turn_audio(path)
+        if full_path is None:
             return
-            
+
+
         def play():
             try:
                 from app.voice.audio_io import sounddevice_available
@@ -2173,6 +3311,15 @@ class SessionBase:
         }
         self._mic_state = state
         self._mic_label.config(text=text, foreground=colors.get(state, "#9ca3af"))
+        waveform = getattr(self, "_mic_waveform", None)
+        if waveform is not None:
+            if state == "listening":
+                waveform.pack(side=tk.LEFT, padx=(2, 4))
+            else:
+                # Flattens to a centerline before it's hidden rather than
+                # freezing mid-bar, so a re-show never starts on a stale level.
+                waveform.set_level(0.0, active=False)
+                waveform.pack_forget()
         button = getattr(self, "_turn_end_btn", None)
         if button is not None:
             enabled = (
@@ -2181,6 +3328,41 @@ class SessionBase:
                 and state == "listening"
             )
             button.config(state=tk.NORMAL if enabled else tk.DISABLED)
+        self._refresh_turn_badge()
+
+    # ── UI-18: 8-state turn badge + user mute ───────────────────────────────
+
+    def _refresh_turn_badge(self) -> None:
+        from app.analysis import turn_state
+        widget = getattr(self, "_turn_badge_label", None)
+        if widget is None:
+            return
+        state = turn_state.derive_turn_state(
+            running=getattr(self, "_running", False),
+            connecting=getattr(self, "_running", False) and self._mic_state == "idle",
+            reconnecting=self._reconnecting,
+            connection_failed=self._connection_failed,
+            mic_available=self._mic_hardware_available,
+            mic_muted=self._user_muted,
+            ai_speaking=self._mic_state in ("speaking", "waiting"),
+        )
+        badge = turn_state.BADGES[state]
+        widget.config(
+            text=f"{badge.emoji} {t(badge.text_key, badge.text_default)}",
+            foreground=badge.color,
+        )
+        mute_btn = getattr(self, "_mute_btn", None)
+        if mute_btn is not None:
+            can_mute = getattr(self, "_running", False) and self._mic_hardware_available
+            mute_btn.config(
+                state=tk.NORMAL if can_mute else tk.DISABLED,
+                text=(t("session.unmute_btn", "🔊 Unmute") if self._user_muted
+                      else t("session.mute_btn", "🔇 Mute")),
+            )
+
+    def _toggle_user_mute(self) -> None:
+        self._user_muted = not self._user_muted
+        self._refresh_turn_badge()
 
     def _apply_ai_speaking_pace(self, system_prompt: str) -> str:
         """Append the user's pace preference to the live model prompt.
@@ -2203,15 +3385,53 @@ class SessionBase:
     # ── Analysis progress UI ─────────────────────────────────────────────────
 
     def _show_analysis_progress(self, text: str) -> None:
-        self._analysis_status_var.set(text)
-        if not self._analysis_progress_frame.winfo_ismapped():
+        # `_analysis_running` (not winfo_ismapped()) is the "already open"
+        # check: a tab that isn't the notebook's currently-selected page can
+        # stay unmapped even after pack(), which used to reset the checklist
+        # log back to empty on every single call.
+        first_call = not self._analysis_running
+        if first_call:
+            self._analysis_stage_log: list[str] = []
+            self._analysis_running = True
+            self._analysis_skip_requested = False
             self._analysis_progress_frame.pack(fill=tk.X, padx=0, pady=(0, 2),
                                                before=self._transcript_text)
             self._analysis_progressbar.start(12)
+        # Accumulating checklist: every prior line is done (✓), the newest is
+        # in progress (…) — UI-18's "3단계 체크리스트" spirit, without forcing
+        # this pipeline's real step order into a fixed 3-name template.
+        log = getattr(self, "_analysis_stage_log", [])
+        if log:
+            log[-1] = f"✓ {log[-1].split(' ', 1)[-1]}"
+        log.append(f"… {text}")
+        self._analysis_stage_log = log
+        self._analysis_status_var.set("\n".join(log))
 
     def _hide_analysis_progress(self) -> None:
+        self._analysis_running = False
         self._analysis_progressbar.stop()
         self._analysis_progress_frame.pack_forget()
+
+    def _skip_analysis(self) -> None:
+        """UI-18 AnalyzingScreen "Skip (keep transcript)": stop waiting now.
+
+        The transcript is already safe (persisted per turn), so this only
+        suppresses the Feedback window / fluency-summary popup this analysis
+        would otherwise open when it finishes — the already-dispatched AI
+        call still runs to completion and its result is still saved (SRS
+        cards, error tracker, and debrief-commitment updates all happen deep
+        inside that worker; unwinding them mid-flight risked leaving those in
+        an inconsistent state, so this is a deliberately narrower "skip" than
+        a true cancel). The scored result is still reachable from History
+        once that screen ships (UI-19).
+        """
+        self._analysis_skip_requested = True
+        self._hide_analysis_progress()
+        self._append_system_message(t(
+            "session.analysis_skip_confirm",
+            "Not waiting for feedback — the scored result will still be "
+            "saved and reachable from History when it's ready.",
+        ))
 
     # ── Analysis flow ────────────────────────────────────────────────────────
 
@@ -2260,16 +3480,21 @@ class SessionBase:
             row.pack(fill=tk.X, padx=20, pady=4)
             tk.Label(row, text=meta.get("label", key), width=26, anchor="w",
                      font=("Segoe UI", 10)).pack(side=tk.LEFT)
-            var = tk.DoubleVar(value=5.0)
+            # 0-100 integers, matching Android's self-assessment slider
+            # (FeedbackScreen.kt: valueRange = 0f..100f, default 50) and the
+            # scale the AI scores are now stored on. See LOG-32.
+            var = tk.DoubleVar(value=float(score_scale.SELF_ASSESSMENT_DEFAULT))
             sliders[key] = var
-            scale = ttk.Scale(row, from_=0, to=10, orient=tk.HORIZONTAL, variable=var, length=160)
+            scale = ttk.Scale(row, from_=0, to=score_scale.STORAGE_MAX,
+                              orient=tk.HORIZONTAL, variable=var, length=160)
             scale.pack(side=tk.LEFT, padx=8)
-            val_label = tk.Label(row, text="5.0", width=4, font=("Segoe UI", 10))
+            val_label = tk.Label(row, text=str(score_scale.SELF_ASSESSMENT_DEFAULT),
+                                 width=4, font=("Segoe UI", 10))
             val_label.pack(side=tk.LEFT)
-            scale.config(command=lambda v, lbl=val_label: lbl.config(text=f"{float(v):.1f}"))
+            scale.config(command=lambda v, lbl=val_label: lbl.config(text=f"{round(float(v))}"))
 
         def submit():
-            self_scores = {k: round(v.get(), 1) for k, v in sliders.items()}
+            self_scores = {k: float(round(v.get())) for k, v in sliders.items()}
             if self._session_id:
                 queries.save_self_scores(self._session_id, self_scores)
             dialog.destroy()
@@ -2326,7 +3551,13 @@ class SessionBase:
         case: Optional[dict] = None,
         eval_data: Optional[dict] = None,
         pron_audio: Optional[bytes] = None,
+        pron_turns: Optional[dict] = None,
+        pron_warnings: Optional[dict] = None,
     ) -> None:
+        # UI-26 ownership guard: the generation this analysis belongs to,
+        # frozen now so the eventual result can tell whether a *newer*
+        # session has since claimed the screen (see _should_present_late_result).
+        finishing_generation = self._session_generation
         # Snapshot the session's state up front. The analysis runs in a worker
         # thread; meanwhile the user can start a new session or change the case,
         # which would otherwise mutate self._session_id / self._transcript /
@@ -2359,6 +3590,21 @@ class SessionBase:
             self._turn_audio_buffer.clear()
         else:
             pron_audio = bytes(pron_audio)
+
+        # LOG-04 turn wiring. Snapshot the spool the same way: the worker runs on
+        # another thread while the learner is free to start a new session, and the
+        # files are deleted after this analysis, so the retry path must carry its
+        # own copy of the mapping rather than re-read live state.
+        if pron_turns is None:
+            pron_turns = dict(self._pron_turn_files)
+            pron_warnings = dict(self._pron_quality_warnings)
+            # The dicts are cleared but the *files* are not: the worker below still
+            # has to read them. Cleanup happens once the pass is done.
+            self._pron_turn_files = {}
+            self._pron_quality_warnings = {}
+        else:
+            pron_turns = dict(pron_turns)
+            pron_warnings = dict(pron_warnings or {})
 
         def worker():
             def _status(msg: str) -> None:
@@ -2409,19 +3655,20 @@ class SessionBase:
 
                 # ── Feature ①: audio pronunciation analysis (optional) ───────
                 pron_enabled = queries.get_setting("pronunciation_analysis_enabled") == "true"
-                if pron_enabled and pron_audio and not demo_analysis:
+                if pron_enabled and (pron_turns or pron_audio) and not demo_analysis:
                     _status("Step 3/4: Analysing pronunciation audio…")
-                    from app.analysis.pronunciation_engine import analyze_pronunciation
-                    l1 = queries.get_setting("native_language", "ko")
-                    pron_corr = analyze_pronunciation(
-                        pron_audio,
+                    # Ledger LOG-04. The blind-listener engine replaces the old
+                    # single reference-aware prompt, which was shown the intended
+                    # words and asked whether they were said clearly -- a question
+                    # it almost always answered yes to.
+                    self._run_pronunciation_pass(
+                        result,
                         transcript,
-                        l1,
+                        pron_turns,
+                        pron_warnings,
+                        pron_audio,
                         domain="everyday" if everyday_session else "clinical",
                     )
-                    if pron_corr:
-                        result.setdefault("corrections", [])
-                        result["corrections"] = result["corrections"] + pron_corr
 
                 # ── Feature ③: shadowing material ────────────────────────────
                 if not demo_analysis:
@@ -2451,6 +3698,15 @@ class SessionBase:
                             queries.save_fluency_metrics(session_id, fm_to_save)
                         except Exception:
                             pass
+
+                # Exact voice usage, if the provider reported any. Written once
+                # per session rather than per turn: the counts are cumulative
+                # and a mid-session write would be re-superseded every turn.
+                if self._voice_usage is not None:
+                    try:
+                        queries.save_voice_usage(session_id, self._voice_usage)
+                    except Exception:
+                        pass
 
                 # Anonymous telemetry: a completed, analyzed session — the core
                 # engagement signal. Only coarse counters (mode, duration, rounded
@@ -2485,15 +3741,11 @@ class SessionBase:
                 if _no_score:
                     # Warm-up / no-score path: skip scored feedback, show
                     # an encouraging fluency summary and store the baseline.
-                    self.parent_frame.after(0, lambda: (
-                        self._hide_analysis_progress(),
-                        self._open_fluency_summary(_fm_snap, _sid_snap),
-                    ))
+                    self.parent_frame.after(0, lambda: self._deliver_fluency_summary(
+                        _fm_snap, _sid_snap, finishing_generation))
                 else:
-                    self.parent_frame.after(0, lambda: (
-                        self._hide_analysis_progress(),
-                        self._open_feedback(result, self_scores, session_id),
-                    ))
+                    self.parent_frame.after(0, lambda: self._deliver_feedback(
+                        result, self_scores, session_id, finishing_generation))
             except Exception as exc:
                 import traceback
                 tb = traceback.format_exc()
@@ -2507,12 +3759,55 @@ class SessionBase:
                         self._show_retry_analysis(
                             duration, self_scores, student_soap, error_message,
                             session_id, transcript, case, eval_data, pron_audio,
+                            pron_turns, pron_warnings,
                         ),
                     )
                 )
+            finally:
+                # The spool is swept on every exit, including the failing one.
+                # A retry still has audio to work with — the whole-session buffer
+                # is in memory and is passed back — so keeping working copies on
+                # disk against a retry that may never come is the worse trade.
+                if session_id:
+                    try:
+                        from app.voice import pronunciation_audio_store
+                        pronunciation_audio_store.cleanup_session(session_id)
+                    except Exception:
+                        pass
 
         t = threading.Thread(target=worker, daemon=True)
         t.start()
+
+    def _should_present_late_result(self, finishing_generation: int) -> bool:
+        """UI-26 — the two-gate check a just-arrived analysis result must
+        pass before it may open a window over whatever is on screen now."""
+        from app.analysis.session_completion_ownership import (
+            should_present_feedback, still_owns_ui,
+        )
+        if not still_owns_ui(finishing_generation, self._session_generation):
+            return False
+        return should_present_feedback(has_evaluation=True, has_active_session=self._running)
+
+    def _deliver_fluency_summary(
+        self, fm: dict, session_id: Optional[int], finishing_generation: int,
+    ) -> None:
+        self._hide_analysis_progress()
+        if self._analysis_skip_requested:
+            return
+        if not self._should_present_late_result(finishing_generation):
+            return
+        self._open_fluency_summary(fm, session_id)
+
+    def _deliver_feedback(
+        self, result: dict, self_scores: Optional[dict], session_id: Optional[int],
+        finishing_generation: int,
+    ) -> None:
+        self._hide_analysis_progress()
+        if self._analysis_skip_requested:
+            return
+        if not self._should_present_late_result(finishing_generation):
+            return
+        self._open_feedback(result, self_scores, session_id)
 
     def _open_feedback(self, result: dict, self_scores: Optional[dict], session_id: Optional[int]) -> None:
         session = queries.get_session(session_id) if session_id else {}
@@ -2706,6 +4001,10 @@ class SessionBase:
         # Auto-sized dialog: center it over the main window once built.
         from app.ui import dialogs
         dialogs.place_window(dialog, self.parent_frame)
+        # ``focus_set`` above may run before a newly created Toplevel is mapped.
+        # Reassert focus once idle so Escape reliably reaches this modal even
+        # after another dialog has just been destroyed.
+        dialog.after_idle(dialog.focus_force)
 
     def _show_retry_analysis(
         self,
@@ -2718,6 +4017,8 @@ class SessionBase:
         case: dict,
         eval_data: dict,
         pron_audio: bytes,
+        pron_turns: Optional[dict] = None,
+        pron_warnings: Optional[dict] = None,
     ) -> None:
         self._append_error_message(f"Analysis failed: {error}")
         self._track_session_error("analysis_failed")
@@ -2729,7 +4030,8 @@ class SessionBase:
             command=lambda: (
                 frame.destroy(),
                 self._do_analysis(duration, self_scores, student_soap,
-                                  session_id, transcript, case, eval_data, pron_audio),
+                                  session_id, transcript, case, eval_data, pron_audio,
+                                  pron_turns, pron_warnings),
             ),
         ).pack(pady=4)
 

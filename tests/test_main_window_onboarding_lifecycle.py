@@ -34,13 +34,17 @@ def test_build_app_ui_schedules_updates_only_after_one_successful_build():
     win._ui_built = False
     win._build_notebook = lambda: events.append("build")
     win._auto_update_check = Mock()
+    win._maybe_show_home_tour = Mock()  # UI-14: scheduled alongside the update check
+    win._maybe_show_practice_experience_prompt = Mock()  # UI-15: scheduled after the home tour
 
     win._build_app_ui()
     win._build_app_ui()
 
     assert events[0] == "build"
     assert events[1][0:2] == ("after", 3000)
-    assert len(events) == 2
+    assert events[2][0:2] == ("after", 600)
+    assert events[3][0:2] == ("after", 1400)
+    assert len(events) == 4
 
 
 def test_legacy_user_with_sessions_skips_onboarding_and_is_marked_complete():

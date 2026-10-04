@@ -1,0 +1,159 @@
+{
+  "module": "fluency_metrics",
+  "python_source": "app/analysis/fluency_metrics.py",
+  "generated_by": "tools/golden/cases/fluency_metrics.py",
+  "case_count": 8,
+  "cases": [
+    {
+      "id": "fluency_empty_transcript",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": []
+      },
+      "output_canon": "{}"
+    },
+    {
+      "id": "fluency_no_user_turns",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          }
+        ]
+      },
+      "output_canon": "{}"
+    },
+    {
+      "id": "fluency_simple_no_timestamps",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "i went to the store and bought some bread today"
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":10,\"user_turn_count\":1,\"words_per_minute\":null,\"filler_rate\":0,\"talk_time_ratio\":1,\"avg_response_gap_seconds\":null,\"very_short_turn_count\":0,\"confidence_band\":\"finding your voice\",\"filler_count\":0,\"filler_density\":0,\"avg_turn_length\":10}"
+    },
+    {
+      "id": "fluency_with_fillers",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "um i think like the pain is you know kind of sharp actually"
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":13,\"user_turn_count\":1,\"words_per_minute\":null,\"filler_rate\":38.5,\"talk_time_ratio\":1,\"avg_response_gap_seconds\":null,\"very_short_turn_count\":0,\"confidence_band\":\"finding your voice\",\"filler_count\":5,\"filler_density\":38.5,\"avg_turn_length\":13}"
+    },
+    {
+      "id": "fluency_with_timestamps_wpm_and_gaps",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "what brings you in",
+            "ts": 0
+          },
+          {
+            "role": "user",
+            "text": "i have chest pain since this morning it is quite bad",
+            "ts": 5
+          },
+          {
+            "role": "assistant",
+            "text": "tell me more",
+            "ts": 20
+          },
+          {
+            "role": "user",
+            "text": "it spreads to my left arm and i feel short of breath",
+            "ts": 25
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":23,\"user_turn_count\":2,\"words_per_minute\":69,\"filler_rate\":0,\"talk_time_ratio\":0.77,\"avg_response_gap_seconds\":5,\"very_short_turn_count\":0,\"confidence_band\":\"finding your voice\",\"filler_count\":0,\"filler_density\":0,\"avg_turn_length\":11.5}"
+    },
+    {
+      "id": "fluency_very_short_turns_freezing",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "yes"
+          },
+          {
+            "role": "user",
+            "text": "no"
+          },
+          {
+            "role": "user",
+            "text": "okay sure"
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":4,\"user_turn_count\":3,\"words_per_minute\":null,\"filler_rate\":0,\"talk_time_ratio\":1,\"avg_response_gap_seconds\":null,\"very_short_turn_count\":3,\"confidence_band\":\"finding your voice\",\"filler_count\":0,\"filler_density\":0,\"avg_turn_length\":1.3}"
+    },
+    {
+      "id": "fluency_warming_up_band",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "I woke up this morning with a sharp pain in my chest that spread toward my left shoulder very slowly"
+          },
+          {
+            "role": "user",
+            "text": "The pain got worse when I climbed the stairs and it made me feel short of breath and quite dizzy"
+          },
+          {
+            "role": "user",
+            "text": "I took some water and rested on the sofa for a while but the tight feeling did not go away"
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":60,\"user_turn_count\":3,\"words_per_minute\":null,\"filler_rate\":0,\"talk_time_ratio\":1,\"avg_response_gap_seconds\":null,\"very_short_turn_count\":0,\"confidence_band\":\"warming up\",\"filler_count\":0,\"filler_density\":0,\"avg_turn_length\":20}"
+    },
+    {
+      "id": "fluency_speaking_freely_band",
+      "fn": "compute_fluency_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "I woke up this morning with a sharp pain in my chest that spread toward my left shoulder very slowly"
+          },
+          {
+            "role": "user",
+            "text": "The pain got worse when I climbed the stairs and it made me feel short of breath and quite dizzy"
+          },
+          {
+            "role": "user",
+            "text": "I took some water and rested on the sofa for a while but the tight feeling did not go away"
+          },
+          {
+            "role": "user",
+            "text": "Later the pain settled a little but I still felt a heavy pressure right behind my chest bone for hours"
+          },
+          {
+            "role": "user",
+            "text": "I have never had anything similar before and it honestly really scared me enough to come here and get checked"
+          },
+          {
+            "role": "user",
+            "text": "My father had a heart problem at a similar age so I wanted to be careful and not ignore signs"
+          }
+        ]
+      },
+      "output_canon": "{\"user_word_count\":120,\"user_turn_count\":6,\"words_per_minute\":null,\"filler_rate\":0,\"talk_time_ratio\":1,\"avg_response_gap_seconds\":null,\"very_short_turn_count\":0,\"confidence_band\":\"speaking freely\",\"filler_count\":0,\"filler_density\":0,\"avg_turn_length\":20}"
+    }
+  ]
+}

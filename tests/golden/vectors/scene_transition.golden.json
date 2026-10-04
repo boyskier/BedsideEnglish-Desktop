@@ -1,0 +1,1763 @@
+{
+  "python_source": "app/voice/scene_transition.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "provider": "openai",
+        "api_key": "AIzaSyB1234567890abcdefghijklmnopqrstuv",
+        "is_mock": false
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_openai_live",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "provider": "gemini",
+        "api_key": "AIzaSyB1234567890abcdefghijklmnopqrstuv",
+        "is_mock": false
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_gemini_live",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "api_key": "AIzaSyB1234567890abcdefghijklmnopqrstuv",
+        "is_mock": true
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_openai_mock",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "api_key": "",
+        "is_mock": false
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_openai_no_key",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "provider": "openai",
+        "api_key": "   ",
+        "is_mock": false
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_openai_blank_key",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "provider": "  OpenAI  ",
+        "api_key": "AIzaSyB1234567890abcdefghijklmnopqrstuv",
+        "is_mock": false
+      },
+      "fn": "supports_scene_transitions",
+      "project": "",
+      "id": "supports_openai_padded_uppercase",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "move"},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_move",
+      "output_canon": "{\"wire\":\"move\",\"requires_reconnect\":false}"
+    },
+    {
+      "args": {"value": "TIME_SKIP"},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_uppercase",
+      "output_canon": "{\"wire\":\"time_skip\",\"requires_reconnect\":false}"
+    },
+    {
+      "args": {"value": "  new_character  "},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_padded",
+      "output_canon": "{\"wire\":\"new_character\",\"requires_reconnect\":true}"
+    },
+    {
+      "args": {"value": "return_to_previous"},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_return_reconnects",
+      "output_canon": "{\"wire\":\"return_to_previous\",\"requires_reconnect\":true}"
+    },
+    {
+      "args": {"value": "teleport"},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_unknown",
+      "output_canon": "null"
+    },
+    {
+      "args": {"value": ""},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"value": null},
+      "fn": "type_from_wire",
+      "project": "",
+      "id": "wire_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"outcome": "accepted"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_accepted",
+      "output_canon": "{\"wire\":\"accepted\",\"is_accepted\":true,\"note\":\"The user accepted. A [SCENE CHANGE] stage direction follows immediately \u2014 treat it as real and continue in the new scene. Never mention this exchange.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"outcome": "declined_by_user"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_declined_by_user",
+      "output_canon": "{\"wire\":\"declined_by_user\",\"is_accepted\":false,\"note\":\"The user turned this idea down. Let it go, stay where you are, and be very reluctant to suggest another change.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"outcome": "expired_unanswered"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_expired_unanswered",
+      "output_canon": "{\"wire\":\"expired_unanswered\",\"is_accepted\":false,\"note\":\"Nobody refused this \u2014 the user never answered it. Carry on exactly as you are; a genuinely better moment later is still fair game.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"outcome": "rate_limited"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_rate_limited",
+      "output_canon": "{\"wire\":\"rate_limited\",\"is_accepted\":false,\"note\":\"The app blocked this before the user saw it: it came too soon \u2014 either too early in the conversation or too close to the last suggestion. Nobody refused anything, and later suggestions are still welcome. Do not propose another change of your own for at least two minutes. If the user asks for one themselves, call this again straight away with requested_by_user=true.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"outcome": "budget_exhausted"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_budget_exhausted",
+      "output_canon": "{\"wire\":\"budget_exhausted\",\"is_accepted\":false,\"note\":\"This conversation has used up all the scene changes you may suggest on your own. Nobody refused anything, but no further idea of yours can reach the user in this conversation: stop proposing changes and stay in the scene you are in. The one exception is a change the user asks for themselves \u2014 that is still allowed, and still reaches them, so keep calling this with requested_by_user=true when they do.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"outcome": "not_applicable"},
+      "fn": "outcome_detail",
+      "project": "",
+      "id": "outcome_not_applicable",
+      "output_canon": "{\"wire\":\"not_applicable\",\"is_accepted\":false,\"note\":\"This does not fit the scene as it stands, so the user never saw it.\",\"scheduling\":\"SILENT\"}"
+    },
+    {
+      "args": {"non_blocking": true},
+      "fn": "tools_declaration",
+      "project": "",
+      "id": "declaration_non_blocking",
+      "output_canon": "[{\"functionDeclarations\":[{\"behavior\":\"NON_BLOCKING\",\"description\":\"Propose a change of scene when the conversation has reached a point where moving somewhere, skipping ahead in time, bringing in a different person, or sending the other person off on a short errand would happen naturally in real life. The user sees the proposal as a tappable card and decides. Never mention the proposal out loud. Carry on with the conversation immediately after calling this \u2014 the user's answer arrives later, or not at all, and nothing about the scene changes until it does.\",\"name\":\"propose_scene_transition\",\"parameters\":{\"properties\":{\"description\":{\"description\":\"One or two sentences describing the scene after the change, written for the actors in it.\",\"type\":\"STRING\"},\"new_character_role\":{\"description\":\"For type=new_character only: who the new person is, e.g. \\\"front desk staff\\\".\",\"type\":\"STRING\"},\"place\":{\"description\":\"For type=move or type=solo_errand: where the scene moves to, e.g. \\\"the pharmacy counter\\\".\",\"type\":\"STRING\"},\"requested_by_user\":{\"description\":\"True only when the user themselves just asked for this change in the conversation, e.g. \\\"can we go inside?\\\" or \\\"let's come back tomorrow\\\". Their own requests are not rationed. Never set it for an idea of your own.\",\"type\":\"BOOLEAN\"},\"title\":{\"description\":\"A short English phrase shown on the card, e.g. \\\"Walk to the information desk?\\\".\",\"type\":\"STRING\"},\"type\":{\"description\":\"Which kind of scene change this is.\",\"enum\":[\"move\",\"time_skip\",\"new_character\",\"solo_errand\",\"return_to_previous\"],\"type\":\"STRING\"}},\"required\":[\"type\",\"title\",\"description\"],\"type\":\"OBJECT\"}}]}]"
+    },
+    {
+      "args": {"non_blocking": false},
+      "fn": "tools_declaration",
+      "project": "",
+      "id": "declaration_blocking",
+      "output_canon": "[{\"functionDeclarations\":[{\"description\":\"Propose a change of scene when the conversation has reached a point where moving somewhere, skipping ahead in time, bringing in a different person, or sending the other person off on a short errand would happen naturally in real life. The user sees the proposal as a tappable card and decides. Never mention the proposal out loud. Carry on with the conversation immediately after calling this \u2014 the user's answer arrives later, or not at all, and nothing about the scene changes until it does.\",\"name\":\"propose_scene_transition\",\"parameters\":{\"properties\":{\"description\":{\"description\":\"One or two sentences describing the scene after the change, written for the actors in it.\",\"type\":\"STRING\"},\"new_character_role\":{\"description\":\"For type=new_character only: who the new person is, e.g. \\\"front desk staff\\\".\",\"type\":\"STRING\"},\"place\":{\"description\":\"For type=move or type=solo_errand: where the scene moves to, e.g. \\\"the pharmacy counter\\\".\",\"type\":\"STRING\"},\"requested_by_user\":{\"description\":\"True only when the user themselves just asked for this change in the conversation, e.g. \\\"can we go inside?\\\" or \\\"let's come back tomorrow\\\". Their own requests are not rationed. Never set it for an idea of your own.\",\"type\":\"BOOLEAN\"},\"title\":{\"description\":\"A short English phrase shown on the card, e.g. \\\"Walk to the information desk?\\\".\",\"type\":\"STRING\"},\"type\":{\"description\":\"Which kind of scene change this is.\",\"enum\":[\"move\",\"time_skip\",\"new_character\",\"solo_errand\",\"return_to_previous\"],\"type\":\"STRING\"}},\"required\":[\"type\",\"title\",\"description\"],\"type\":\"OBJECT\"}}]}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "description": "It is quieter out there.",
+          "type": "move",
+          "title": "Step outside?"
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_move",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"move\",\"title\":\"Step outside?\",\"description\":\"It is quieter out there.\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":false,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "type": "move",
+          "title": "Step outside?"
+        },
+        "name": "some_other_tool",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_other_tool_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {"type": "move"},
+        "name": "propose_scene_transition"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_missing_id_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "type": "teleport",
+          "title": "Beam out?"
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_unknown_type_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_no_args_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "type": "solo_errand",
+          "title": "   "
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_blank_title_gets_default",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"solo_errand\",\"title\":\"Go and come back?\",\"description\":\"\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":false,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "requested_by_user": true,
+          "type": "move",
+          "title": "Go inside?"
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_requested_by_user",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"move\",\"title\":\"Go inside?\",\"description\":\"\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":true,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "requested_by_user": "true",
+          "type": "move",
+          "title": "Go inside?"
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_requested_as_string",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"move\",\"title\":\"Go inside?\",\"description\":\"\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":true,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "requested_by_user": "yes please",
+          "type": "move",
+          "title": "Go inside?"
+        },
+        "name": "propose_scene_transition",
+        "id": "fc-1"
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_requested_garbage_is_false",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"move\",\"title\":\"Go inside?\",\"description\":\"\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":false,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [{
+        "args": {
+          "description": "  A nurse steps in.  ",
+          "type": "new_character",
+          "title": "  Talk to the nurse?  ",
+          "new_character_role": "  nurse  "
+        },
+        "name": "propose_scene_transition",
+        "id": "  fc-1  "
+      }]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_whitespace_trimmed",
+      "output_canon": "[{\"id\":\"fc-1\",\"type\":\"new_character\",\"title\":\"Talk to the nurse?\",\"description\":\"A nurse steps in.\",\"new_character_role\":\"nurse\",\"place\":\"\",\"requested_by_user\":false,\"name\":\"propose_scene_transition\",\"requires_reconnect\":true}]"
+    },
+    {
+      "args": {"message": {"toolCall": {"functionCalls": [
+        {
+          "args": {
+            "type": "nope",
+            "title": "Bad"
+          },
+          "name": "propose_scene_transition",
+          "id": "fc-1"
+        },
+        {
+          "args": {
+            "type": "time_skip",
+            "title": "Later that day?"
+          },
+          "name": "propose_scene_transition",
+          "id": "fc-2"
+        }
+      ]}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_two_calls_one_valid",
+      "output_canon": "[{\"id\":\"fc-2\",\"type\":\"time_skip\",\"title\":\"Later that day?\",\"description\":\"\",\"new_character_role\":\"\",\"place\":\"\",\"requested_by_user\":false,\"name\":\"propose_scene_transition\",\"requires_reconnect\":false}]"
+    },
+    {
+      "args": {"message": {"serverContent": {"turnComplete": true}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_no_tool_call_key",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCall": {}}},
+      "fn": "parse_tool_call",
+      "project": "",
+      "id": "parse_tool_call_without_calls",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCallCancellation": {"ids": [
+        "fc-1",
+        "fc-2"
+      ]}}},
+      "fn": "parse_tool_call_cancellation",
+      "project": "",
+      "id": "cancel_two_ids",
+      "output_canon": "[\"fc-1\",\"fc-2\"]"
+    },
+    {
+      "args": {"message": {"toolCallCancellation": {"ids": [
+        "fc-1",
+        "   ",
+        "",
+        "  fc-3  "
+      ]}}},
+      "fn": "parse_tool_call_cancellation",
+      "project": "",
+      "id": "cancel_blank_dropped",
+      "output_canon": "[\"fc-1\",\"fc-3\"]"
+    },
+    {
+      "args": {"message": {"toolCall": {}}},
+      "fn": "parse_tool_call_cancellation",
+      "project": "",
+      "id": "cancel_missing_key",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"message": {"toolCallCancellation": {"ids": "fc-1"}}},
+      "fn": "parse_tool_call_cancellation",
+      "project": "",
+      "id": "cancel_ids_not_an_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "note": null,
+        "non_blocking": true,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "accepted"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_accepted_non_blocking",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"The user accepted. A [SCENE CHANGE] stage direction follows immediately \u2014 treat it as real and continue in the new scene. Never mention this exchange.\",\"result\":\"accepted\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "note": null,
+        "non_blocking": false,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "accepted"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_accepted_blocking",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"The user accepted. A [SCENE CHANGE] stage direction follows immediately \u2014 treat it as real and continue in the new scene. Never mention this exchange.\",\"result\":\"accepted\"}}]}}"
+    },
+    {
+      "args": {
+        "note": null,
+        "non_blocking": true,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "rate_limited"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_rate_limited",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"The app blocked this before the user saw it: it came too soon \u2014 either too early in the conversation or too close to the last suggestion. Nobody refused anything, and later suggestions are still welcome. Do not propose another change of your own for at least two minutes. If the user asks for one themselves, call this again straight away with requested_by_user=true.\",\"result\":\"rate_limited\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "note": null,
+        "non_blocking": true,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "budget_exhausted"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_budget_exhausted",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"This conversation has used up all the scene changes you may suggest on your own. Nobody refused anything, but no further idea of yours can reach the user in this conversation: stop proposing changes and stay in the scene you are in. The one exception is a change the user asks for themselves \u2014 that is still allowed, and still reaches them, so keep calling this with requested_by_user=true when they do.\",\"result\":\"budget_exhausted\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "note": "There is nobody to go back to.",
+        "non_blocking": true,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "not_applicable"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_not_applicable_custom_note",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"There is nobody to go back to.\",\"result\":\"not_applicable\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "note": "   ",
+        "non_blocking": true,
+        "name": "propose_scene_transition",
+        "id": "call-1",
+        "outcome": "declined_by_user"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_blank_note_omits_field",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"result\":\"declined_by_user\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "note": null,
+        "non_blocking": true,
+        "name": "  ",
+        "id": "call-1",
+        "outcome": "accepted"
+      },
+      "fn": "build_tool_response",
+      "project": "",
+      "id": "response_blank_name_falls_back",
+      "output_canon": "{\"toolResponse\":{\"functionResponses\":[{\"id\":\"call-1\",\"name\":\"propose_scene_transition\",\"response\":{\"note\":\"The user accepted. A [SCENE CHANGE] stage direction follows immediately \u2014 treat it as real and continue in the new scene. Never mention this exchange.\",\"result\":\"accepted\",\"scheduling\":\"SILENT\"}}]}}"
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "return_to_previous",
+          "title": "",
+          "new_character_role": ""
+        },
+        "is_with_stand_in_character": false
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_return_without_stand_in",
+      "output_canon": "\"There is nobody to go back to \u2014 the user is still with the person this scene started with and has not been handed to anyone else. Only propose return_to_previous once the user is talking to a different person.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "return_to_previous",
+          "title": "",
+          "new_character_role": ""
+        },
+        "is_with_stand_in_character": true
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_return_with_stand_in_ok",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "new_character",
+          "title": "Someone else?",
+          "new_character_role": ""
+        },
+        "is_with_stand_in_character": false
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_new_character_blank_role",
+      "output_canon": "\"A new_character transition needs new_character_role \u2014 who the new person is, for example \\\"front desk staff\\\". Propose it again with that field filled in.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "new_character",
+          "title": "Someone else?",
+          "new_character_role": "   "
+        },
+        "is_with_stand_in_character": false
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_new_character_whitespace_role",
+      "output_canon": "\"A new_character transition needs new_character_role \u2014 who the new person is, for example \\\"front desk staff\\\". Propose it again with that field filled in.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "new_character",
+          "title": "Someone else?",
+          "new_character_role": "front desk staff"
+        },
+        "is_with_stand_in_character": false
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_new_character_with_role",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "You both step outside where it is quieter.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "move",
+          "title": "Step outside?",
+          "new_character_role": ""
+        },
+        "is_with_stand_in_character": false
+      },
+      "fn": "rejection_reason_for",
+      "project": "",
+      "id": "reject_move_always_ok",
+      "output_canon": "null"
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "You both step outside where it is quieter.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "Step outside?",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_move_with_description",
+      "output_canon": "\"[SCENE CHANGE] You both step outside where it is quieter. You are both there now. Continue the conversation naturally in the new scene.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "Step outside?",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_move_title_only",
+      "output_canon": "\"[SCENE CHANGE] Step outside? You are both there now. Continue the conversation naturally in the new scene.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_move_no_text",
+      "output_canon": "\"[SCENE CHANGE] You are both there now. Continue the conversation naturally in the new scene.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "It is now the next morning.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "time_skip",
+        "title": "Later?",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_time_skip",
+      "output_canon": "\"[SCENE CHANGE] It is now the next morning. Time has passed since your last exchange. Continue the conversation naturally in the new moment, as if that time really went by.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "The user goes to ask and comes back.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "the front desk",
+        "type": "solo_errand",
+        "title": "Go and ask?",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_solo_errand_full",
+      "output_canon": "\"[SCENE CHANGE] The user went to the front desk alone and has just returned. They will now report what happened. You were not there \u2014 ask natural follow-up questions and react to their report. The user goes to ask and comes back.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "solo_errand",
+        "title": "",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_solo_errand_no_place_no_scene",
+      "output_canon": "\"[SCENE CHANGE] The user went to the place you suggested alone and has just returned. They will now report what happened. You were not there \u2014 ask natural follow-up questions and react to their report.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "A nurse takes over.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "new_character",
+        "title": "Talk to the nurse?",
+        "new_character_role": "nurse"
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_new_character",
+      "output_canon": "\"[SCENE CHANGE] A nurse takes over. Continue the conversation naturally in the new scene.\""
+    },
+    {
+      "args": {"proposal": {
+        "name": "propose_scene_transition",
+        "description": "You are back with your friend.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "return_to_previous",
+        "title": "Back to your friend?",
+        "new_character_role": ""
+      }},
+      "fn": "stage_direction_for",
+      "project": "",
+      "id": "stage_return_to_previous",
+      "output_canon": "\"[SCENE CHANGE] You are back with your friend. Continue the conversation naturally from here.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "You both step outside where it is quieter.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "move",
+          "title": "Step outside?",
+          "new_character_role": ""
+        },
+        "relay_facts": []
+      },
+      "fn": "transcript_line_for",
+      "project": "",
+      "id": "line_move_with_description",
+      "output_canon": "\"[SCENE CHANGE] Moved \u2014 You both step outside where it is quieter.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "A nurse takes over.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "new_character",
+          "title": "Talk to the nurse?",
+          "new_character_role": "nurse"
+        },
+        "relay_facts": []
+      },
+      "fn": "transcript_line_for",
+      "project": "",
+      "id": "line_new_character_with_role",
+      "output_canon": "\"[SCENE CHANGE] New person (nurse) \u2014 A nurse takes over.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "time_skip",
+          "title": "",
+          "new_character_role": ""
+        },
+        "relay_facts": []
+      },
+      "fn": "transcript_line_for",
+      "project": "",
+      "id": "line_bare",
+      "output_canon": "\"[SCENE CHANGE] Time skip\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "The user goes to ask and comes back.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "the front desk",
+          "type": "solo_errand",
+          "title": "Go and ask?",
+          "new_character_role": ""
+        },
+        "relay_facts": [
+          "The person at the desk was Mia.",
+          "They said to come back at 3pm."
+        ]
+      },
+      "fn": "transcript_line_for",
+      "project": "",
+      "id": "line_solo_errand_with_facts",
+      "output_canon": "\"[SCENE CHANGE] Solo errand \u2014 The user goes to ask and comes back.\\nThe learner was told: The person at the desk was Mia. | They said to come back at 3pm.\""
+    },
+    {
+      "args": {
+        "proposal": {
+          "name": "propose_scene_transition",
+          "description": "You both step outside where it is quieter.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "move",
+          "title": "Step outside?",
+          "new_character_role": ""
+        },
+        "relay_facts": ["A fact."]
+      },
+      "fn": "transcript_line_for",
+      "project": "",
+      "id": "line_facts_on_a_move",
+      "output_canon": "\"[SCENE CHANGE] Moved \u2014 You both step outside where it is quieter.\\nThe learner was told: A fact.\""
+    },
+    {
+      "args": {"proposals": []},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"proposals": [{
+        "name": "propose_scene_transition",
+        "description": "You both step outside where it is quieter.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "Step outside?",
+        "new_character_role": ""
+      }]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_single_move",
+      "output_canon": "\"[SCENE CHANGE] Where the scene stands now, after everything above: You both step outside where it is quieter. Carry on from that point \u2014 do not restart the scene, re-introduce yourself, or go back to where the conversation began.\""
+    },
+    {
+      "args": {"proposals": [
+        {
+          "name": "propose_scene_transition",
+          "description": "You both step outside where it is quieter.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "move",
+          "title": "Step outside?",
+          "new_character_role": ""
+        },
+        {
+          "name": "propose_scene_transition",
+          "description": "It is now the next morning.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "time_skip",
+          "title": "Later?",
+          "new_character_role": ""
+        }
+      ]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_move_and_time_skip",
+      "output_canon": "\"[SCENE CHANGE] Where the scene stands now, after everything above: You both step outside where it is quieter. It is now the next morning. Carry on from that point \u2014 do not restart the scene, re-introduce yourself, or go back to where the conversation began.\""
+    },
+    {
+      "args": {"proposals": [{
+        "name": "propose_scene_transition",
+        "description": "The user goes to ask and comes back.",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "the front desk",
+        "type": "solo_errand",
+        "title": "Go and ask?",
+        "new_character_role": ""
+      }]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_excludes_solo_errand",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"proposals": [
+        {
+          "name": "propose_scene_transition",
+          "description": "A nurse takes over.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "new_character",
+          "title": "Nurse?",
+          "new_character_role": ""
+        },
+        {
+          "name": "propose_scene_transition",
+          "description": "You are back.",
+          "requested_by_user": false,
+          "id": "call-1",
+          "place": "",
+          "type": "return_to_previous",
+          "title": "Back?",
+          "new_character_role": ""
+        }
+      ]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_excludes_reconnecting_types",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"proposals": [{
+        "name": "propose_scene_transition",
+        "description": "",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "Step outside?",
+        "new_character_role": ""
+      }]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_falls_back_to_title",
+      "output_canon": "\"[SCENE CHANGE] Where the scene stands now, after everything above: Step outside? Carry on from that point \u2014 do not restart the scene, re-introduce yourself, or go back to where the conversation began.\""
+    },
+    {
+      "args": {"proposals": [{
+        "name": "propose_scene_transition",
+        "description": "",
+        "requested_by_user": false,
+        "id": "call-1",
+        "place": "",
+        "type": "move",
+        "title": "",
+        "new_character_role": ""
+      }]},
+      "fn": "scene_recap_for",
+      "project": "",
+      "id": "recap_all_blank",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 4,
+        "turns": [
+          [
+            "user",
+            "Hello there."
+          ],
+          [
+            "model",
+            "Hi, how can I help?"
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_shorter_than_verbatim",
+      "output_canon": "[[\"user\",\"Hello there.\"],[\"model\",\"Hi, how can I help?\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 2,
+        "turns": [
+          [
+            "user",
+            "Hello there."
+          ],
+          [
+            "model",
+            "Hi, how can I help?"
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_exactly_verbatim",
+      "output_canon": "[[\"user\",\"Hello there.\"],[\"model\",\"Hi, how can I help?\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": -1,
+        "turns": [
+          [
+            "user",
+            "Hello there."
+          ],
+          [
+            "model",
+            "Hi, how can I help?"
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_negative_verbatim_unchanged",
+      "output_canon": "[[\"user\",\"Hello there.\"],[\"model\",\"Hi, how can I help?\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 0,
+        "turns": [
+          [
+            "user",
+            "Hello there."
+          ],
+          [
+            "model",
+            "Hi, how can I help?"
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_zero_verbatim_digest_only",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: Hello there. You: Hi, how can I help?\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 2,
+        "turns": [
+          [
+            "user",
+            "I need to collect a parcel."
+          ],
+          [
+            "model",
+            "Of course, do you have the slip?"
+          ],
+          [
+            "user",
+            "Yes, here it is."
+          ],
+          [
+            "model",
+            "Thank you, one moment."
+          ],
+          [
+            "user",
+            "No rush."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_head_digested",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: I need to collect a parcel. You: Of course, do you have the slip? The user: Yes, here it is.\"],[\"model\",\"Thank you, one moment.\"],[\"user\",\"No rush.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "Shall we go inside?"
+          ],
+          [
+            "narrator",
+            "[SCENE CHANGE] Moved \u2014 you are both inside now."
+          ],
+          [
+            "model",
+            "It is warmer in here."
+          ],
+          [
+            "user",
+            "Much better."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_keeps_narrator_wording",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: Shall we go inside? [SCENE CHANGE] Moved \u2014 you are both inside now. You: It is warmer in here.\"],[\"user\",\"Much better.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "doctor",
+            "When did the pain start?"
+          ],
+          [
+            "patient",
+            "Three days ago."
+          ],
+          [
+            "doctor",
+            "Any fever?"
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_doctor_is_the_user",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: When did the pain start? You: Three days ago.\"],[\"doctor\",\"Any fever?\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "The other person",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "Hello."
+          ],
+          [
+            "model",
+            "Good morning."
+          ],
+          [
+            "user",
+            "Bye."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_custom_speaker_label",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: Hello. The other person: Good morning.\"],[\"user\",\"Bye.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "   "
+          ],
+          [
+            "model",
+            "Good morning."
+          ],
+          [
+            "user",
+            "Bye."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_blank_turn_skipped",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: You: Good morning.\"],[\"user\",\"Bye.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 40,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "First thing said."
+          ],
+          [
+            "model",
+            "Second thing said."
+          ],
+          [
+            "user",
+            "Third thing said."
+          ],
+          [
+            "model",
+            "Fourth thing said."
+          ],
+          [
+            "user",
+            "Last."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_budget_drops_oldest",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: You: Fourth thing said.\"],[\"user\",\"Last.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 0,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "First thing said."
+          ],
+          [
+            "model",
+            "Second."
+          ],
+          [
+            "user",
+            "Last."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_budget_zero_returns_tail",
+      "output_canon": "[[\"user\",\"Last.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "I went to the pharmacy on the corner and asked about the prescription my doctor sent over yesterday afternoon but they said it had not arrived yet."
+          ],
+          [
+            "model",
+            "That is frustrating."
+          ],
+          [
+            "user",
+            "It is."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_long_turn_condensed",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: I went to the pharmacy on the corner and asked about the prescription my doctor sent over yesterday afternoon\u2026 You: That is frustrating.\"],[\"user\",\"It is.\"]]"
+    },
+    {
+      "args": {
+        "max_digest_chars": 400,
+        "model_speaker_label": "You",
+        "verbatim_turns": 1,
+        "turns": [
+          [
+            "user",
+            "I  went\tto   the\ndesk."
+          ],
+          [
+            "model",
+            "Right."
+          ],
+          [
+            "user",
+            "Yes."
+          ]
+        ]
+      },
+      "fn": "compress_seed_turns",
+      "project": "",
+      "id": "compress_collapses_whitespace",
+      "output_canon": "[[\"narrator\",\"[SCENE CHANGE] What was already said before this point, in brief: The user: I went to the desk. You: Right.\"],[\"user\",\"Yes.\"]]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [
+          {
+            "op": "start",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 10000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 41000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_lead_in_blocks_then_admits",
+      "output_canon": "[null,{\"admission\":\"TOO_SOON\",\"is_admitted\":false,\"refusal\":\"rate_limited\"},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [{
+          "op": "admit",
+          "requested": false,
+          "now": 1000,
+          "type": "move"
+        }],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_unstarted_has_no_lead_in",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [
+          {
+            "op": "start",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "start",
+            "requested": false,
+            "now": 100000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 41000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_start_is_idempotent",
+      "output_canon": "[null,null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [
+          {
+            "op": "start",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 41000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 101000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_cooldown_blocks_then_admits",
+      "output_canon": "[null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"TOO_SOON\",\"is_admitted\":false,\"refusal\":\"rate_limited\"},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 180000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 240000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 300000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_budget_spent_after_five",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [
+          {
+            "op": "start",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 1000,
+            "type": "return_to_previous"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 10000,
+            "type": "return_to_previous"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 16001,
+            "type": "return_to_previous"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_return_exempt_from_budget_and_lead_in",
+      "output_canon": "[null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"TOO_SOON\",\"is_admitted\":false,\"refusal\":\"rate_limited\"},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 40000,
+        "steps": [
+          {
+            "op": "start",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": true,
+            "now": 1000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": true,
+            "now": 5000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": true,
+            "now": 16001,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_requested_exempt_from_lead_in",
+      "output_canon": "[null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"TOO_SOON\",\"is_admitted\":false,\"refusal\":\"rate_limited\"},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 180000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 240000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 300000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": true,
+            "now": 360000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_requested_survives_a_spent_budget",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "refund",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 180000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 2
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_refund_returns_a_slot",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "refund",
+            "requested": false,
+            "now": 0,
+            "type": "return_to_previous"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 2
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_refund_of_return_is_a_noop",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "refund",
+            "requested": true,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 2
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_refund_of_requested_is_a_noop",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 60000,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "refund",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "refund",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 60000,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 120000,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 2
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_refund_never_goes_negative",
+      "output_canon": "[null,null,{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"BUDGET_SPENT\",\"is_admitted\":false,\"refusal\":\"budget_exhausted\"}]"
+    },
+    {
+      "args": {
+        "cooldown_millis": 0,
+        "lead_in_millis": 0,
+        "steps": [
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "move"
+          },
+          {
+            "op": "admit",
+            "requested": false,
+            "now": 0,
+            "type": "return_to_previous"
+          },
+          {
+            "op": "admit",
+            "requested": true,
+            "now": 0,
+            "type": "move"
+          }
+        ],
+        "max_proposals": 5
+      },
+      "fn": "gate_replay",
+      "project": "",
+      "id": "gate_zero_cooldown_caps_the_shorter_ones",
+      "output_canon": "[{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null},{\"admission\":\"ADMITTED\",\"is_admitted\":true,\"refusal\":null}]"
+    }
+  ],
+  "case_count": 97,
+  "module": "scene_transition"
+}

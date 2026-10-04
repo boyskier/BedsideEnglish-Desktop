@@ -1,0 +1,3202 @@
+{
+  "python_source": "app/analysis/coverage.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "transcript": [],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_empty",
+      "output_canon": "{\"covered\":[],\"volunteered\":[],\"resolved\":[],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":0,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"opening\",\"reason\":\"continue\",\"phase\":0,\"questions\":[\"What brings you in today?\",\"How can I help you today?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"location\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]}],\"next_hints\":[{\"domain\":\"opening\",\"reason\":\"continue\",\"phase\":0,\"questions\":[\"What brings you in today?\",\"How can I help you today?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_opening_only",
+      "output_canon": "{\"covered\":[\"opening\"],\"volunteered\":[],\"resolved\":[\"opening\"],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"What brings you in today?\",\"is_met\":true,\"is_confident\":true},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "When did the pain start?"
+          ],
+          [
+            "patient",
+            "It started three days ago."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_learner_strong_then_patient",
+      "output_canon": "{\"covered\":[\"onset_duration\"],\"volunteered\":[],\"resolved\":[\"onset_duration\"],\"furthest_phase\":1,\"last_phase\":1,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"When did the pain start?\",\"is_met\":true,\"is_confident\":true},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "mmm hmm right"
+          ],
+          [
+            "patient",
+            "I take lisinopril every morning."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_patient_rescues_garbled_turn",
+      "output_canon": "{\"covered\":[],\"volunteered\":[\"medications\"],\"resolved\":[\"medications\"],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"PATIENT_VOLUNTEERED\",\"turn_index\":1,\"quote\":\"I take lisinopril every morning.\",\"is_met\":true,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "mmm"
+          ],
+          [
+            "patient",
+            "Yes."
+          ],
+          [
+            "doctor",
+            "hmm"
+          ],
+          [
+            "patient",
+            "Right."
+          ],
+          [
+            "doctor",
+            "uh huh"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_opening_stale_after_three_turns",
+      "output_canon": "{\"covered\":[],\"volunteered\":[],\"resolved\":[],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":3,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "When did the pain start?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_opening_stale_by_phase_jump",
+      "output_canon": "{\"covered\":[\"onset_duration\"],\"volunteered\":[],\"resolved\":[\"onset_duration\"],\"furthest_phase\":1,\"last_phase\":1,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"When did the pain start?\",\"is_met\":true,\"is_confident\":true},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Tell me more."
+          ],
+          [
+            "patient",
+            "I take a tablet every morning, prescribed by my GP."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_cue_biases_next_hint",
+      "output_canon": "{\"covered\":[],\"volunteered\":[\"medications\"],\"resolved\":[\"medications\"],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"PATIENT_VOLUNTEERED\",\"turn_index\":1,\"quote\":\"I take a tablet every morning, prescribed by my GP.\",\"is_met\":true,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Tell me more."
+          ],
+          [
+            "patient",
+            "I take a tablet every morning."
+          ],
+          [
+            "doctor",
+            "I see."
+          ],
+          [
+            "patient",
+            "Yes."
+          ],
+          [
+            "doctor",
+            "Go on."
+          ],
+          [
+            "patient",
+            "Right."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_cue_decays",
+      "output_canon": "{\"covered\":[],\"volunteered\":[\"medications\"],\"resolved\":[\"medications\"],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":3,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"PATIENT_VOLUNTEERED\",\"turn_index\":1,\"quote\":\"I take a tablet every morning.\",\"is_met\":true,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 8,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_hint_rotation_exhausts_and_resets",
+      "output_canon": "{\"covered\":[\"opening\"],\"volunteered\":[],\"resolved\":[\"opening\"],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"What brings you in today?\",\"is_met\":true,\"is_confident\":true},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"ideas\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"What do you think might be causing it?\"]},{\"domain\":\"concerns\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Is there anything particularly worrying you?\"]},{\"domain\":\"expectations\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"What were you hoping we could do today?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {"allergies": true},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_manual_tick_wins_over_nothing",
+      "output_canon": "{\"covered\":[\"opening\"],\"volunteered\":[],\"resolved\":[\"allergies\",\"opening\"],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"MANUAL\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":true,\"is_confident\":true},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"What brings you in today?\",\"is_met\":true,\"is_confident\":true},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Do you have any allergies?"
+          ],
+          [
+            "patient",
+            "No allergies that I know of."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {"allergies": false},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_manual_untick_wins_over_match",
+      "output_canon": "{\"covered\":[\"allergies\"],\"volunteered\":[],\"resolved\":[],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Do you have any allergies?"
+          ],
+          [
+            "patient",
+            "No allergies."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {"allergies": null},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_manual_cleared_returns_to_rules",
+      "output_canon": "{\"covered\":[\"allergies\"],\"volunteered\":[],\"resolved\":[\"allergies\"],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"Do you have any allergies?\",\"is_met\":true,\"is_confident\":true},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "medication"
+          ],
+          [
+            "patient",
+            "Sorry?"
+          ],
+          [
+            "doctor",
+            "Are you taking any medications at the moment?"
+          ],
+          [
+            "patient",
+            "Just the one tablet."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_weak_upgraded_to_strong",
+      "output_canon": "{\"covered\":[\"medications\"],\"volunteered\":[],\"resolved\":[\"medications\"],\"furthest_phase\":3,\"last_phase\":3,\"learner_turns\":2,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":2,\"quote\":\"Are you taking any medications at the moment?\",\"is_met\":true,\"is_confident\":true},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]},{\"domain\":\"onset_duration\",\"reason\":\"catch_up\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}],\"next_hints\":[{\"domain\":\"allergies\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Do you have any allergies?\"]},{\"domain\":\"smoking\",\"reason\":\"continue\",\"phase\":4,\"questions\":[\"Do you smoke?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": {"chief_complaint": "chest pain for two days"}
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_chief_complaint_filters_domains",
+      "output_canon": "{\"covered\":[\"opening\"],\"volunteered\":[],\"resolved\":[\"opening\"],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"What brings you in today?\",\"is_met\":true,\"is_confident\":true},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel chest pain?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did chest pain start?\",\"How long have you had this?\"]},{\"domain\":\"medications\",\"reason\":\"continue\",\"phase\":3,\"questions\":[\"Are you taking any medications at the moment?\"]}],\"next_hints\":[{\"domain\":\"location\",\"reason\":\"follow_up\",\"phase\":1,\"questions\":[\"Where exactly do you feel chest pain?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did chest pain start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "   "
+          ],
+          [
+            "patient",
+            "Yes."
+          ]
+        ],
+        "hint_calls": 2,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "manual_overrides": {},
+        "case": null
+      },
+      "fn": "replay",
+      "project": "",
+      "id": "replay_blank_learner_turn_still_counts",
+      "output_canon": "{\"covered\":[],\"volunteered\":[],\"resolved\":[],\"furthest_phase\":0,\"last_phase\":0,\"learner_turns\":1,\"evidence\":{\"allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"concerns\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"expectations\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"ideas\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"location\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"medications\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"onset_duration\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"opening\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"smoking\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}},\"hint_options\":[{\"domain\":\"opening\",\"reason\":\"continue\",\"phase\":0,\"questions\":[\"What brings you in today?\",\"How can I help you today?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]},{\"domain\":\"location\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"Where exactly do you feel it?\"]}],\"next_hints\":[{\"domain\":\"opening\",\"reason\":\"continue\",\"phase\":0,\"questions\":[\"What brings you in today?\",\"How can I help you today?\"]},{\"domain\":\"onset_duration\",\"reason\":\"continue\",\"phase\":1,\"questions\":[\"When did symptoms start?\",\"How long have you had this?\"]}]}"
+    },
+    {
+      "args": {
+        "phase": 1,
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "resolved_only": false,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "case": null
+      },
+      "fn": "phase_items",
+      "project": "",
+      "id": "phase_items_phase1_all",
+      "output_canon": "[\"location\",\"onset_duration\"]"
+    },
+    {
+      "args": {
+        "phase": 1,
+        "transcript": [
+          [
+            "doctor",
+            "When did the pain start?"
+          ],
+          [
+            "patient",
+            "Three days ago."
+          ]
+        ],
+        "resolved_only": true,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "case": null
+      },
+      "fn": "phase_items",
+      "project": "",
+      "id": "phase_items_phase1_resolved_only",
+      "output_canon": "[\"onset_duration\"]"
+    },
+    {
+      "args": {
+        "phase": 3,
+        "transcript": [
+          [
+            "doctor",
+            "Are you taking any medications?"
+          ],
+          [
+            "patient",
+            "Just paracetamol."
+          ]
+        ],
+        "resolved_only": true,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "case": null
+      },
+      "fn": "phase_items",
+      "project": "",
+      "id": "phase_items_phase3_resolved_only",
+      "output_canon": "[\"medications\"]"
+    },
+    {
+      "args": {
+        "phase": 2,
+        "transcript": [
+          [
+            "doctor",
+            "What brings you in today?"
+          ],
+          [
+            "patient",
+            "I'm here because my chest hurts."
+          ]
+        ],
+        "resolved_only": false,
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "case": null
+      },
+      "fn": "phase_items",
+      "project": "",
+      "id": "phase_items_unused_phase",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"case": {"chief_complaint": "chest pain"}},
+      "fn": "supports_history_coverage",
+      "project": "",
+      "id": "supports_plain_case",
+      "output_canon": "true"
+    },
+    {
+      "args": {"case": {"id": "c1"}},
+      "fn": "supports_history_coverage",
+      "project": "",
+      "id": "supports_no_persona_override_key",
+      "output_canon": "true"
+    },
+    {
+      "args": {"case": {
+        "persona_override": "attending",
+        "chief_complaint": "chest pain"
+      }},
+      "fn": "supports_history_coverage",
+      "project": "",
+      "id": "supports_persona_override_excluded",
+      "output_canon": "false"
+    },
+    {
+      "args": {"case": {
+        "persona_override": "",
+        "chief_complaint": "chest pain"
+      }},
+      "fn": "supports_history_coverage",
+      "project": "",
+      "id": "supports_blank_persona_override_included",
+      "output_canon": "true"
+    },
+    {
+      "args": {"case": null},
+      "fn": "supports_history_coverage",
+      "project": "",
+      "id": "supports_null_case",
+      "output_canon": "false"
+    },
+    {
+      "args": {"domain": {
+        "phase": 2,
+        "key": "medications"
+      }},
+      "fn": "domain_phase",
+      "project": "",
+      "id": "phase_explicit",
+      "output_canon": "2"
+    },
+    {
+      "args": {"domain": {
+        "phase": 9,
+        "key": "medications"
+      }},
+      "fn": "domain_phase",
+      "project": "",
+      "id": "phase_explicit_clamped_high",
+      "output_canon": "4"
+    },
+    {
+      "args": {"domain": {
+        "phase": -3,
+        "key": "medications"
+      }},
+      "fn": "domain_phase",
+      "project": "",
+      "id": "phase_explicit_clamped_low",
+      "output_canon": "0"
+    },
+    {
+      "args": {"domain": {"key": "allergies"}},
+      "fn": "domain_phase",
+      "project": "",
+      "id": "phase_from_key_table",
+      "output_canon": "3"
+    },
+    {
+      "args": {"domain": {"key": "mystery"}},
+      "fn": "domain_phase",
+      "project": "",
+      "id": "phase_unknown_key_defaults_to_one",
+      "output_canon": "1"
+    }
+  ],
+  "case_count": 29,
+  "module": "coverage_tracker"
+}

@@ -1,0 +1,647 @@
+{
+  "python_source": "app/analysis/open_book_engine.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_templated_assessment",
+      "output_canon": "{\"case_id\":\"endo_014\",\"diagnosis\":\"Primary Hypothyroidism\",\"one_liner\":null,\"shortlist\":[\"Primary Hypothyroidism\"],\"must_ask\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"domains\":[],\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"say\":null,\"domains\":[\"onset\",\"duration\"],\"keywords\":[]}],\"red_flags\":[],\"authored\":false,\"has_shortlist\":false,\"has_closing\":true,\"max_level\":4,\"first_level\":2,\"closing\":{\"authored\":false,\"moves\":[\"explain\",\"plan\",\"safety_net\",\"teach_back\"],\"lines\":[{\"move\":\"explain\",\"say\":\"Based on what you've told me, I think this is Primary Hypothyroidism.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"explain\",\"say\":\"In plain words, that means ___.\",\"point\":\"Explain what the diagnosis means in everyday, patient-friendly English.\",\"chart_note\":null,\"has_blank\":true},{\"move\":\"plan\",\"say\":\"The next step is ___, and that will tell us more.\",\"point\":null,\"chart_note\":\"Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks\",\"has_blank\":true},{\"move\":\"plan\",\"say\":\"Does that sound alright to you?\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"safety_net\",\"say\":\"If it gets worse, or anything worries you, come back, or go straight to the emergency department.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"teach_back\",\"say\":\"Just so I know I've explained it clearly \u2014 how would you tell your family what we found today?\",\"point\":null,\"chart_note\":null,\"has_blank\":false}]}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"cardio_001\",\"reference_soap\":{\"assessment\":\"ACS until proven otherwise. DDx: STEMI, NSTEMI, aortic dissection, pericarditis, PE\",\"plan\":\"Aspirin 325 mg chewed right now, serial troponins right now, and ECG every 15 minutes.\"}}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_handwritten_with_ddx",
+      "output_canon": "{\"case_id\":\"cardio_001\",\"diagnosis\":\"ACS until proven otherwise\",\"one_liner\":null,\"shortlist\":[\"STEMI\",\"ACS until proven otherwise\",\"NSTEMI\",\"aortic dissection\"],\"must_ask\":[],\"red_flags\":[],\"authored\":false,\"has_shortlist\":true,\"has_closing\":true,\"max_level\":2,\"first_level\":1,\"closing\":{\"authored\":false,\"moves\":[\"explain\",\"plan\",\"safety_net\",\"teach_back\"],\"lines\":[{\"move\":\"explain\",\"say\":\"Based on what you've told me, I think this is ACS.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"explain\",\"say\":\"In plain words, that means ___.\",\"point\":\"Explain what the diagnosis means in everyday, patient-friendly English.\",\"chart_note\":null,\"has_blank\":true},{\"move\":\"plan\",\"say\":\"The next step is ___, and that will tell us more.\",\"point\":null,\"chart_note\":\"Aspirin 325 mg chewed, serial troponins, and ECG every 15 minutes\",\"has_blank\":true},{\"move\":\"plan\",\"say\":\"Does that sound alright to you?\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"safety_net\",\"say\":\"If it gets worse, or anything worries you, come back, or go straight to the emergency department.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"teach_back\",\"say\":\"Just so I know I've explained it clearly \u2014 how would you tell your family what we found today?\",\"point\":null,\"chart_note\":null,\"has_blank\":false}]}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"gi_007\",\"teaching\":{\"diagnosis\":\"Acute Appendicitis\",\"one_liner\":\"The appendix is inflamed and can burst if it is left.\",\"differentials\":[\"Mesenteric adenitis\",\"Ovarian torsion\"],\"red_flags\":[\"Fever above 38.5 with rigidity \u2014 perforation risk\",\"Sudden relief then worsening pain\"],\"must_ask\":[{\"objective\":\"Migration of pain\",\"say\":\"Did the pain start anywhere else before it settled here?\",\"domains\":[\"hpi_location\"],\"keywords\":[\"move\",\"start\"]}],\"closing\":{\"explain\":{\"say\":\"I think you have appendicitis.\",\"point\":\"Name it plainly.\"},\"plan\":[{\"say\":\"We will get some blood tests and a scan.\",\"chart_note\":\"CBC, CRP, CT abdomen with contrast\"},{\"say\":\"Is that alright?\"}],\"safety_net\":{\"say\":\"If the pain suddenly gets much worse, come straight back.\"},\"teach_back\":{\"say\":\"Can you tell me what you would do tonight if it worsened?\"}}},\"reference_soap\":{\"assessment\":\"Acute Appendicitis\",\"plan\":\"NPO, IV fluids, surgical consult.\"}}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_authored_teaching_block",
+      "output_canon": "{\"case_id\":\"gi_007\",\"diagnosis\":\"Acute Appendicitis\",\"one_liner\":\"The appendix is inflamed and can burst if it is left.\",\"shortlist\":[\"Mesenteric adenitis\",\"Acute Appendicitis\",\"Ovarian torsion\"],\"must_ask\":[{\"objective\":\"Migration of pain\",\"say\":\"Did the pain start anywhere else before it settled here?\",\"domains\":[\"hpi_location\"],\"keywords\":[\"move\",\"start\"]}],\"red_flags\":[\"Fever above 38.5 with rigidity \u2014 perforation risk\",\"Sudden relief then worsening pain\"],\"authored\":true,\"has_shortlist\":true,\"has_closing\":true,\"max_level\":4,\"first_level\":1,\"closing\":{\"authored\":true,\"moves\":[\"explain\",\"plan\",\"safety_net\",\"teach_back\"],\"lines\":[{\"move\":\"explain\",\"say\":\"I think you have appendicitis.\",\"point\":\"Name it plainly.\",\"chart_note\":null,\"has_blank\":false},{\"move\":\"plan\",\"say\":\"We will get some blood tests and a scan.\",\"point\":null,\"chart_note\":\"CBC, CRP, CT abdomen with contrast\",\"has_blank\":false},{\"move\":\"plan\",\"say\":\"Is that alright?\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"safety_net\",\"say\":\"If the pain suddenly gets much worse, come straight back.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"teach_back\",\"say\":\"Can you tell me what you would do tonight if it worsened?\",\"point\":null,\"chart_note\":null,\"has_blank\":false}]}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"cardio_099\",\"reference_soap\":{\"assessment\":\"Condition within cardiology scope.\",\"plan\":\"Refer to specialty team and provide comprehensive patient counseling.\"}}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_placeholder_assessment_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"derm_003\",\"reference_soap\":{\"assessment\":\"Contact Dermatitis\",\"plan\":\"Topical steroid twice daily.\"}}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_no_objective_cues",
+      "output_canon": "{\"case_id\":\"derm_003\",\"diagnosis\":\"Contact Dermatitis\",\"one_liner\":null,\"shortlist\":[\"Contact Dermatitis\"],\"must_ask\":[],\"red_flags\":[],\"authored\":false,\"has_shortlist\":false,\"has_closing\":true,\"max_level\":2,\"first_level\":2,\"closing\":{\"authored\":false,\"moves\":[\"explain\",\"plan\",\"safety_net\",\"teach_back\"],\"lines\":[{\"move\":\"explain\",\"say\":\"Based on what you've told me, I think this is Contact Dermatitis.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"explain\",\"say\":\"In plain words, that means ___.\",\"point\":\"Explain what the diagnosis means in everyday, patient-friendly English.\",\"chart_note\":null,\"has_blank\":true},{\"move\":\"plan\",\"say\":\"The next step is ___, and that will tell us more.\",\"point\":null,\"chart_note\":\"Topical steroid twice daily\",\"has_blank\":true},{\"move\":\"plan\",\"say\":\"Does that sound alright to you?\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"safety_net\",\"say\":\"If it gets worse, or anything worries you, come back, or go straight to the emergency department.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"teach_back\",\"say\":\"Just so I know I've explained it clearly \u2014 how would you tell your family what we found today?\",\"point\":null,\"chart_note\":null,\"has_blank\":false}]}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"pulm_005\",\"reference_soap\":{\"assessment\":\"Community Acquired Pneumonia\",\"plan\":\"Amoxicillin 500 mg three times daily for five days.\"},\"objective_cues\":[{\"objective\":\"Sputum colour\"}]}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_objective_without_say",
+      "output_canon": "{\"case_id\":\"pulm_005\",\"diagnosis\":\"Community Acquired Pneumonia\",\"one_liner\":null,\"shortlist\":[\"Community Acquired Pneumonia\"],\"must_ask\":[{\"objective\":\"Sputum colour\",\"say\":null,\"domains\":[],\"keywords\":[]}],\"red_flags\":[],\"authored\":false,\"has_shortlist\":false,\"has_closing\":true,\"max_level\":3,\"first_level\":2,\"closing\":{\"authored\":false,\"moves\":[\"explain\",\"plan\",\"safety_net\",\"teach_back\"],\"lines\":[{\"move\":\"explain\",\"say\":\"Based on what you've told me, I think this is Community Acquired Pneumonia.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"explain\",\"say\":\"In plain words, that means ___.\",\"point\":\"Explain what the diagnosis means in everyday, patient-friendly English.\",\"chart_note\":null,\"has_blank\":true},{\"move\":\"plan\",\"say\":\"The next step is ___, and that will tell us more.\",\"point\":null,\"chart_note\":\"Amoxicillin 500 mg three times daily for five days\",\"has_blank\":true},{\"move\":\"plan\",\"say\":\"Does that sound alright to you?\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"safety_net\",\"say\":\"If it gets worse, or anything worries you, come back, or go straight to the emergency department.\",\"point\":null,\"chart_note\":null,\"has_blank\":false},{\"move\":\"teach_back\",\"say\":\"Just so I know I've explained it clearly \u2014 how would you tell your family what we found today?\",\"point\":null,\"chart_note\":null,\"has_blank\":false}]}}"
+    },
+    {
+      "args": {"case_json": "{not json"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_malformed_json_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{}"},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_empty_json_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": ""},
+      "fn": "card_for",
+      "project": "",
+      "id": "card_blank_string_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"assessment": "Clinical presentation highly suggestive of Primary Hypothyroidism."},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_templated_lead_in",
+      "output_canon": "\"Primary Hypothyroidism\""
+    },
+    {
+      "args": {"assessment": "Presentation is most consistent with Iron Deficiency Anaemia."},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_consistent_with",
+      "output_canon": "\"Iron Deficiency Anaemia\""
+    },
+    {
+      "args": {"assessment": "Impression: Acute Cholecystitis"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_impression_colon",
+      "output_canon": "\"Acute Cholecystitis\""
+    },
+    {
+      "args": {"assessment": "Most likely diagnosis: Migraine without aura"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_likely_diagnosis_colon",
+      "output_canon": "\"Migraine without aura\""
+    },
+    {
+      "args": {"assessment": "Highly suspicious for Pulmonary Embolism"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_suspicious_for",
+      "output_canon": "\"Pulmonary Embolism\""
+    },
+    {
+      "args": {"assessment": "ACS until proven otherwise. DDx: STEMI, NSTEMI"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_keeps_until_proven_otherwise",
+      "output_canon": "\"ACS until proven otherwise\""
+    },
+    {
+      "args": {"assessment": "Condition within cardiology scope."},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_placeholder_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"assessment": ""},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_empty_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"assessment": "AF"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_too_short_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"assessment": "S. aureus bacteraemia"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_abbreviation_not_a_sentence_end",
+      "output_canon": "\"S. aureus bacteraemia\""
+    },
+    {
+      "args": {"assessment": "Carpal Tunnel Syndrome"},
+      "fn": "extract_diagnosis",
+      "project": "",
+      "id": "dx_bare_name",
+      "output_canon": "\"Carpal Tunnel Syndrome\""
+    },
+    {
+      "args": {"assessment": "ACS until proven otherwise. DDx: STEMI, NSTEMI, PE"},
+      "fn": "extract_differentials",
+      "project": "",
+      "id": "ddx_comma_separated",
+      "output_canon": "[\"STEMI\",\"NSTEMI\"]"
+    },
+    {
+      "args": {"assessment": "X. DDx: alpha; beta; gamma"},
+      "fn": "extract_differentials",
+      "project": "",
+      "id": "ddx_semicolons",
+      "output_canon": "[\"alpha\",\"beta\",\"gamma\"]"
+    },
+    {
+      "args": {"assessment": "X. DDx: a1234, b1234, c1234, d1234, e1234"},
+      "fn": "extract_differentials",
+      "project": "",
+      "id": "ddx_capped_at_four",
+      "output_canon": "[\"a1234\",\"b1234\",\"c1234\",\"d1234\"]"
+    },
+    {
+      "args": {"assessment": "X. DDx: ab, Pericarditis"},
+      "fn": "extract_differentials",
+      "project": "",
+      "id": "ddx_drops_short_items",
+      "output_canon": "[\"Pericarditis\"]"
+    },
+    {
+      "args": {"assessment": "Primary Hypothyroidism."},
+      "fn": "extract_differentials",
+      "project": "",
+      "id": "ddx_none",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "case_id": "cardio_001",
+        "diagnosis": "ACS",
+        "differentials": [
+          "STEMI",
+          "NSTEMI",
+          "PE"
+        ]
+      },
+      "fn": "shortlist_for",
+      "project": "",
+      "id": "shortlist_stable_order",
+      "output_canon": "[\"ACS\",\"PE\",\"STEMI\",\"NSTEMI\"]"
+    },
+    {
+      "args": {
+        "case_id": "cardio_002",
+        "diagnosis": "ACS",
+        "differentials": [
+          "STEMI",
+          "NSTEMI",
+          "PE"
+        ]
+      },
+      "fn": "shortlist_for",
+      "project": "",
+      "id": "shortlist_other_case_id_reorders",
+      "output_canon": "[\"ACS\",\"NSTEMI\",\"PE\",\"STEMI\"]"
+    },
+    {
+      "args": {
+        "case_id": "x",
+        "diagnosis": "ACS",
+        "differentials": []
+      },
+      "fn": "shortlist_for",
+      "project": "",
+      "id": "shortlist_single_candidate_unsorted",
+      "output_canon": "[\"ACS\"]"
+    },
+    {
+      "args": {
+        "case_id": "x",
+        "diagnosis": "ACS",
+        "differentials": [
+          "acs",
+          "STEMI"
+        ]
+      },
+      "fn": "shortlist_for",
+      "project": "",
+      "id": "shortlist_dedupes_case_insensitively",
+      "output_canon": "[\"STEMI\",\"ACS\"]"
+    },
+    {
+      "args": {
+        "case_id": "x",
+        "diagnosis": "A1",
+        "differentials": [
+          "B2",
+          "C3",
+          "D4",
+          "E5"
+        ]
+      },
+      "fn": "shortlist_for",
+      "project": "",
+      "id": "shortlist_caps_at_four",
+      "output_canon": "[\"A1\",\"B2\",\"C3\",\"D4\"]"
+    },
+    {
+      "args": {"plan": "Plan for Carpal Tunnel Syndrome: Night splinting and NSAIDs."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_strips_lead_in",
+      "output_canon": "\"Night splinting and NSAIDs\""
+    },
+    {
+      "args": {"plan": "Evidence-based diagnostic and therapeutic protocol for Facial Nerve Paralysis Reanimation. Start prednisolone within 72 hours."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_header_sentence_walked_past",
+      "output_canon": "\"Start prednisolone within 72 hours\""
+    },
+    {
+      "args": {"plan": "Rest and ice. Consult specialist if symptoms worsen."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_strips_boilerplate",
+      "output_canon": "\"Rest and ice\""
+    },
+    {
+      "args": {"plan": "Give aspirin right now and check troponin right now."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_strips_right_now_filler",
+      "output_canon": "\"Give aspirin and check troponin\""
+    },
+    {
+      "args": {"plan": "Target haemoglobin 2.0 g/dL above baseline before discharge."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_decimal_not_a_sentence_end",
+      "output_canon": "\"Target haemoglobin 2.0 g/dL above baseline before discharge\""
+    },
+    {
+      "args": {"plan": "Begin an extended structured regimen of graded exercise therapy, dietary modification, sleep hygiene counselling, and pharmacological support with careful titration over several weeks of follow-up review appointments."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_truncated_at_cap",
+      "output_canon": "\"Begin an extended structured regimen of graded exercise therapy, dietary modification, sleep hygiene counselling, and pharmacological support with careful titration over several\u2026\""
+    },
+    {
+      "args": {"plan": ""},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_empty_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"plan": "Consult specialist if symptoms worsen."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_only_boilerplate_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"plan": "Rest."},
+      "fn": "chart_plan_note",
+      "project": "",
+      "id": "plan_too_short_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"red_flag": "Muscle weakness or palpitations \u2014 hyperkalemia risk"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_drops_em_dash_rationale",
+      "output_canon": "\"muscle weakness or palpitations\""
+    },
+    {
+      "args": {"red_flag": "Severe chest pain"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_lowercases_ordinary_word",
+      "output_canon": "\"severe chest pain\""
+    },
+    {
+      "args": {"red_flag": "ECG changes"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_keeps_acronym_caps",
+      "output_canon": "\"ECG changes\""
+    },
+    {
+      "args": {"red_flag": "BP over 180"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_keeps_measurement_caps",
+      "output_canon": "\"BP over 180\""
+    },
+    {
+      "args": {"red_flag": "ab"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_too_short_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"red_flag": "\u2014 hyperkalemia risk"},
+      "fn": "spoken_red_flag",
+      "project": "",
+      "id": "flag_rationale_only_falls_back",
+      "output_canon": "\"\u2014 hyperkalemia risk\""
+    },
+    {
+      "args": {
+        "level": 1,
+        "closing_level": 0,
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_at_shortlist_holds",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "level": 3,
+        "closing_level": 0,
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_at_checklist_releases",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "level": 1,
+        "closing_level": 1,
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_releases_once_closing_opens",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "level": 4,
+        "closing_level": 2,
+        "policy": "always"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_always_holds_at_script",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "level": 1,
+        "closing_level": 0,
+        "policy": "never"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_never_releases_at_shortlist",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "level": 1,
+        "closing_level": 0,
+        "policy": "nonsense"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_unknown_policy_defaults_to_reading",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "card_available": true,
+        "has_seed_transcript": false,
+        "already_briefed": false,
+        "uses_live_microphone": true
+      },
+      "fn": "should_gate_briefing",
+      "project": "",
+      "id": "gate_first_live_encounter",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "card_available": true,
+        "has_seed_transcript": false,
+        "already_briefed": true,
+        "uses_live_microphone": true
+      },
+      "fn": "should_gate_briefing",
+      "project": "",
+      "id": "gate_already_briefed",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "card_available": true,
+        "has_seed_transcript": true,
+        "already_briefed": false,
+        "uses_live_microphone": true
+      },
+      "fn": "should_gate_briefing",
+      "project": "",
+      "id": "gate_seeded_transcript",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "card_available": true,
+        "has_seed_transcript": false,
+        "already_briefed": false,
+        "uses_live_microphone": false
+      },
+      "fn": "should_gate_briefing",
+      "project": "",
+      "id": "gate_typed_demo_no_microphone",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "card_available": false,
+        "has_seed_transcript": false,
+        "already_briefed": false,
+        "uses_live_microphone": true
+      },
+      "fn": "should_gate_briefing",
+      "project": "",
+      "id": "gate_no_card",
+      "output_canon": "false"
+    },
+    {
+      "args": {"step": 0},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_zero",
+      "output_canon": "0"
+    },
+    {
+      "args": {"step": 3},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_three",
+      "output_canon": "3"
+    },
+    {
+      "args": {"step": 9},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_above_max",
+      "output_canon": "4"
+    },
+    {
+      "args": {"step": -1},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_negative",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "current": 0,
+        "case_json": "{\"id\":\"cardio_001\",\"reference_soap\":{\"assessment\":\"ACS until proven otherwise. DDx: STEMI, NSTEMI, aortic dissection, pericarditis, PE\",\"plan\":\"Aspirin 325 mg chewed right now, serial troponins right now, and ECG every 15 minutes.\"}}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_hidden_with_shortlist",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "current": 0,
+        "case_json": "{\"id\":\"derm_003\",\"reference_soap\":{\"assessment\":\"Contact Dermatitis\",\"plan\":\"Topical steroid twice daily.\"}}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_hidden_without_shortlist",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "current": 2,
+        "case_json": "{\"id\":\"derm_003\",\"reference_soap\":{\"assessment\":\"Contact Dermatitis\",\"plan\":\"Topical steroid twice daily.\"}}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_stops_at_case_max",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "current": 3,
+        "case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_checklist_to_script",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "current": 4,
+        "case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_script_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "current": 3,
+        "case_json": "{\"id\":\"pulm_005\",\"reference_soap\":{\"assessment\":\"Community Acquired Pneumonia\",\"plan\":\"Amoxicillin 500 mg three times daily for five days.\"},\"objective_cues\":[{\"objective\":\"Sputum colour\"}]}"
+      },
+      "fn": "next_level",
+      "project": "",
+      "id": "next_objective_without_say_stops_at_checklist",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "current": 0,
+        "case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"
+      },
+      "fn": "next_closing_level",
+      "project": "",
+      "id": "closing_from_hidden",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "current": 1,
+        "case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"
+      },
+      "fn": "next_closing_level",
+      "project": "",
+      "id": "closing_from_frame",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "current": 2,
+        "case_json": "{\"id\":\"endo_014\",\"reference_soap\":{\"assessment\":\"Clinical presentation highly suggestive of Primary Hypothyroidism.\",\"plan\":\"Plan for Primary Hypothyroidism: Start levothyroxine 50 mcg daily and recheck TSH in 6 weeks. Consult specialist if symptoms worsen.\"},\"objective_cues\":[{\"objective\":\"Cold intolerance\",\"say\":\"Do you feel the cold more than other people?\",\"keywords\":[\"cold\",\"chilly\"]},{\"objective\":\"Onset and duration\",\"domains\":[\"onset\",\"duration\"]}]}"
+      },
+      "fn": "next_closing_level",
+      "project": "",
+      "id": "closing_from_script_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "previous": 4,
+        "revealed": 1
+      },
+      "fn": "remembered_level_after_reveal",
+      "project": "",
+      "id": "remembered_level_reports_latest_not_deepest",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "mic_muted": true,
+        "held_by_open_book": false
+      },
+      "fn": "should_leave_mic_unmanaged",
+      "project": "",
+      "id": "unmanaged_when_manually_muted",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "mic_muted": true,
+        "held_by_open_book": true
+      },
+      "fn": "should_leave_mic_unmanaged",
+      "project": "",
+      "id": "managed_when_open_book_holds_it",
+      "output_canon": "false"
+    },
+    {
+      "args": {"mode": "encounter"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "supported_mode_encounter",
+      "output_canon": "true"
+    },
+    {
+      "args": {"mode": "survival"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "supported_mode_survival",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 74,
+  "module": "open_book_engine"
+}

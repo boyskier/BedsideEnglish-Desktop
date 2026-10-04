@@ -1,0 +1,98 @@
+{
+  "python_source": "app/analysis/srs_engine.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"item": {"met": true}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_met_true",
+      "output_canon": "true"
+    },
+    {
+      "args": {"item": {"met": false}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_met_false",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {"passed": true}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_passed_true",
+      "output_canon": "true"
+    },
+    {
+      "args": {"item": {"elicited": true}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_elicited_true",
+      "output_canon": "true"
+    },
+    {
+      "args": {"item": {
+        "passed": true,
+        "met": false
+      }},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_met_wins_over_passed",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {
+        "elicited": true,
+        "passed": false
+      }},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_passed_wins_over_elicited",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {"met": "true"}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_string_true",
+      "output_canon": "true"
+    },
+    {
+      "args": {"item": {"met": "false"}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_string_false",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {"met": "yes"}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_string_garbage",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {"item": "asked about onset"}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_absent",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {"met": 1}},
+      "fn": "review_verdict",
+      "project": "",
+      "id": "verdict_number_is_not_boolean",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 12,
+  "module": "srs_engine"
+}

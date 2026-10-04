@@ -68,6 +68,15 @@ def main():
         init_db()
         seed_data_if_needed()
 
+        # A report queued last run may still be waiting if the app closed (or
+        # the network was down) before delivery finished — retry it now rather
+        # than silently abandoning it (UI-13 / INF-06).
+        try:
+            from app.reporting import worker as _report_worker
+            _report_worker.retry_pending_reports_async()
+        except Exception:
+            pass
+
         # Phase 0 — localization + anonymous telemetry. Both are best-effort and
         # must never block startup, so failures here are swallowed and the app
         # proceeds in English with telemetry disabled.
@@ -81,6 +90,13 @@ def main():
             from app import telemetry
             telemetry.init(get_setting, set_setting, dev_mode=dev_mode)
             telemetry.track("app_launch")
+        except Exception:
+            pass
+        try:
+            # Ledger LOG-22. Until this line runs, every provider call outside a
+            # finished session announces itself into a no-op sink.
+            from app.analysis import api_cost_recorder
+            api_cost_recorder.install()
         except Exception:
             pass
 

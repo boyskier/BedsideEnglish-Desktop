@@ -1,0 +1,324 @@
+{
+  "python_source": "app/api/gemini_service.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [{
+          "output": 50,
+          "input": 100,
+          "cached": 0,
+          "finish": "STOP",
+          "text": "{\"overall\":1}"
+        }]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "first_attempt_succeeds",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":100,\"output_tokens\":50,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 10,
+            "input": 100,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 50,
+            "input": 100,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "retry_same_model_then_success",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":200,\"output_tokens\":60,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 10,
+            "input": 100,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 11,
+            "input": 100,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 50,
+            "input": 100,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "falls_through_after_two_breaks",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":300,\"output_tokens\":71,\"cached_tokens\":0,\"model_used\":\"gemini-3.6-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 32768,
+            "input": 100,
+            "finish": "MAX_TOKENS",
+            "text": "{\"overall\":1}"
+          },
+          {
+            "output": 50,
+            "input": 100,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "max_tokens_is_a_problem",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":200,\"output_tokens\":32818,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 5,
+            "input": 100,
+            "finish": "SAFETY",
+            "text": "{\"overall\":1}"
+          },
+          {
+            "output": 50,
+            "input": 100,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "safety_finish_is_a_problem",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":200,\"output_tokens\":55,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {"error": "429 quota"},
+          {
+            "output": 3,
+            "input": 7,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "quota_skips_to_next_model",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":7,\"output_tokens\":3,\"cached_tokens\":0,\"model_used\":\"gemini-3.6-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {"error": "HTTP 404 not found"},
+          {
+            "output": 3,
+            "input": 7,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "missing_model_skips",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":7,\"output_tokens\":3,\"cached_tokens\":0,\"model_used\":\"gemini-3.6-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 1,
+            "input": 10,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 2,
+            "input": 10,
+            "finish": "STOP",
+            "text": "{\"overall\":1,\"corrections\":[{\"orig"
+          },
+          {
+            "output": 3,
+            "input": 10,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 4,
+            "input": 10,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "all_truncated_returns_longest",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1,\\\"corrections\\\":[{\\\"orig\",\"usage\":{\"input_tokens\":40,\"output_tokens\":10,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {
+            "output": 1,
+            "input": 10,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 2,
+            "input": 20,
+            "finish": "STOP",
+            "text": "{\"overall\":1,\"corrections\":[{\"orig"
+          },
+          {
+            "output": 3,
+            "input": 30,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "longer_salvage_replaces_shorter",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":60,\"output_tokens\":6,\"cached_tokens\":0,\"model_used\":\"gemini-3.6-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"},
+          {"error": "429"}
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "every_model_quota_raises",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "model": "gemini-3.5-flash",
+        "script": [{"error": "invalid argument"}]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "non_fallback_error_propagates",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "model": "gemini-2.5-flash",
+        "script": [
+          {
+            "output": 1,
+            "input": 1,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 1,
+            "input": 1,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 5,
+            "input": 5,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "retired_start_model_normalized",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":7,\"output_tokens\":7,\"cached_tokens\":0,\"model_used\":\"gemini-3.6-flash\"}}"
+    },
+    {
+      "args": {
+        "model": "custom-model",
+        "script": [
+          {
+            "output": 1,
+            "input": 1,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 1,
+            "input": 1,
+            "finish": "STOP",
+            "text": "{\"overall\":"
+          },
+          {
+            "output": 5,
+            "input": 5,
+            "cached": 0,
+            "finish": "STOP",
+            "text": "{\"overall\":1}"
+          }
+        ]
+      },
+      "fn": "evaluate_prompts_with_usage",
+      "project": "",
+      "id": "start_model_outside_chain",
+      "output_canon": "{\"text\":\"{\\\"overall\\\":1}\",\"usage\":{\"input_tokens\":7,\"output_tokens\":7,\"cached_tokens\":0,\"model_used\":\"gemini-3.5-flash\"}}"
+    }
+  ],
+  "case_count": 13,
+  "module": "gemini_analysis_walk"
+}

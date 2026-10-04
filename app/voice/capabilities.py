@@ -5,6 +5,7 @@ this registry instead of inferring capability from a backend name.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 
@@ -94,7 +95,22 @@ def plan_playback_speed(backend: str, requested: float) -> SpeedPlan:
     try:
         requested = float(requested)
     except (TypeError, ValueError):
+        # Desktop-local robustness: Kotlin's signature takes a Double so a
+        # non-numeric value cannot reach it. Python's callers read a Tk var.
         requested = 1.0
+    if math.isnan(requested):
+        # Must be caught *before* clamping. `max(0.5, nan)` is 0.5 in Python
+        # (every comparison with NaN is False, so the running max never
+        # advances), which would silently drop a broken slider reading to the
+        # slowest speed instead of the neutral one.
+        return SpeedPlan(
+            requested=1.0,
+            provider_speed=1.0,
+            local_speed=1.0,
+            buffer_full_turn=False,
+            experimental=False,
+            explanation="Default speed due to NaN input",
+        )
     requested = min(2.5, max(0.5, requested))
     experimental = requested > 1.5
     caps = capabilities_for(backend)
@@ -124,6 +140,16 @@ def plan_playback_speed(backend: str, requested: float) -> SpeedPlan:
             buffer_full_turn=False,
             experimental=experimental,
             explanation="Low-latency streaming local speed; Gemini has no native speed field",
+        )
+
+    if backend == "demo":
+        return SpeedPlan(
+            requested=requested,
+            provider_speed=1.0,
+            local_speed=requested,
+            buffer_full_turn=False,
+            experimental=experimental,
+            explanation="Demo backend local speed",
         )
 
     return SpeedPlan(

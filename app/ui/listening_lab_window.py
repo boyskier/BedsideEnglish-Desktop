@@ -25,12 +25,28 @@ from app.analysis.listening_drill import (
     synthesize_listening_audio,
 )
 from app.analysis.prompt_builder import LISTENING_ACCENTS
+from app.voice import voice_catalog
 from app.voice.audio_effects import NOISE_PROFILES, apply_environment, measure_pcm
 
 
-TTS_VOICES = [
-    "Kore", "Puck", "Charon", "Fenrir", "Aoede", "Leda", "Orus", "Zephyr",
-]
+def _migrated_gender_preference() -> str:
+    """This lab used to ask which voice; now it asks which kind of voice.
+
+    A learner who had picked "Leda" was expressing a preference, even if the
+    setting recorded it as a name. Carry that across as the gender of the voice
+    they chose rather than silently resetting them to "Any" — and only once, so
+    a later deliberate choice of "Any" is not overwritten on every open.
+    """
+    stored = get_setting("listening_lab_narrator_gender", None)
+    if stored is not None:
+        return stored
+    legacy = (get_setting("listening_lab_voice", "") or "").strip()
+    gender = next(
+        (v.gender.value for v in voice_catalog.voices_for("gemini") if v.name == legacy),
+        "",
+    )
+    set_setting("listening_lab_narrator_gender", gender)
+    return gender
 
 
 class ListeningLabWindow:
@@ -90,10 +106,12 @@ class ListeningLabWindow:
         saved_accent = get_setting("listening_lab_accent", "random")
         accent_label = next((label for label, code in self._accent_labels.items() if code == saved_accent), next(iter(self._accent_labels)))
         self._accent_var = tk.StringVar(value=accent_label)
-        ttk.Combobox(
+        self._accent_combo = ttk.Combobox(
             settings, textvariable=self._accent_var, state="readonly", width=18,
             values=list(self._accent_labels),
-        ).grid(row=0, column=1, padx=(0, 8), pady=6)
+        )
+        self._accent_combo.grid(row=0, column=1, padx=(0, 8), pady=6)
+        self._accent_combo.bind("<<ComboboxSelected>>", lambda e: self._on_voice_choice_changed())
 
         tk.Label(settings, text=t("listening_lab.pace", "Pace")).grid(row=0, column=2, padx=(4, 2), pady=6)
         self._pace_labels = {
@@ -124,10 +142,21 @@ class ListeningLabWindow:
         ttk.Combobox(settings, textvariable=self._difficulty_var, state="readonly", width=10, values=list(self._difficulty_labels)).grid(
             row=1, column=1, padx=(0, 8), pady=(0, 6), sticky="w")
 
-        tk.Label(settings, text=t("listening_lab.voice", "Voice")).grid(row=1, column=2, padx=(4, 2), pady=(0, 6))
-        self._voice_var = tk.StringVar(value=get_setting("listening_lab_voice", "Kore"))
-        ttk.Combobox(settings, textvariable=self._voice_var, state="readonly", width=12, values=TTS_VOICES).grid(
-            row=1, column=3, padx=(0, 8), pady=(0, 6), sticky="w")
+        tk.Label(settings, text=t("listening_lab.narrator", "Narrator")).grid(row=1, column=2, padx=(4, 2), pady=(0, 6))
+        self._gender_labels = {
+            t("listening_lab.gender_random", "Any"): "",
+            t("listening_lab.gender_female", "Female"): "female",
+            t("listening_lab.gender_male", "Male"): "male",
+        }
+        saved_gender = _migrated_gender_preference()
+        self._gender_var = tk.StringVar(value=next(
+            (k for k, v in self._gender_labels.items() if v == saved_gender),
+            list(self._gender_labels)[0]))
+        self._narrator_combo = ttk.Combobox(
+            settings, textvariable=self._gender_var, state="readonly", width=12,
+            values=list(self._gender_labels))
+        self._narrator_combo.grid(row=1, column=3, padx=(0, 8), pady=(0, 6), sticky="w")
+        self._narrator_combo.bind("<<ComboboxSelected>>", lambda e: self._on_voice_choice_changed())
         ttk.Button(settings, text=t("listening_lab.new", "🎲 New adaptive drill"), command=self._new_drill).grid(
             row=1, column=4, columnspan=2, padx=8, pady=(0, 6), sticky="e")
         settings.columnconfigure(5, weight=1)
@@ -146,7 +175,7 @@ class ListeningLabWindow:
 
         actions = tk.Frame(outer)
         actions.pack(fill=tk.X, pady=(0, 8))
-        self._play_btn = ttk.Button(actions, text=t("listening_lab.play", "▶ Play challenge"), command=lambda: self._play(False))
+        self._play_btn = ttk.Button(actions, text=t("listening_lab.play", "▶ Play challenge"), command=self._toggle_play)
         self._play_btn.pack(side=tk.LEFT, padx=(0, 5))
         self._repeat_btn = ttk.Button(actions, text=t("listening_lab.repeat", "↻ Ask to repeat"), command=self._ask_repeat)
         self._repeat_btn.pack(side=tk.LEFT, padx=5)
@@ -201,7 +230,8 @@ class ListeningLabWindow:
         set_setting("listening_lab_accent", self._accent_labels.get(self._accent_var.get(), "random"))
         set_setting("listening_lab_pace", self._pace_labels.get(self._pace_var.get(), "natural"))
         set_setting("listening_lab_noise", self._noise_labels.get(self._noise_var.get(), "clean"))
-        set_setting("listening_lab_voice", self._voice_var.get())
+        set_setting("listening_lab_narrator_gender",
+                    self._gender_labels.get(self._gender_var.get(), ""))
         set_setting("listening_lab_max_difficulty", self._difficulty_labels.get(self._difficulty_var.get(), "adaptive"))
 
     def _refresh_progress(self) -> None:
@@ -258,11 +288,7 @@ class ListeningLabWindow:
         if not self._current:
             self._status_var.set(t("listening_lab.no_drills", "No listening drills are available."))
             return
-        requested_accent = self._accent_labels.get(self._accent_var.get(), "random")
-        candidates = self._current.get("accent_candidates") or list(LISTENING_ACCENTS)
-        self._accent = random.choice(candidates) if requested_accent == "random" else requested_accent
-        self._clean_pcm = self._challenge_pcm = self._slow_pcm = None
-        self._audio_metadata = {}
+        self._pick_accent(self._current)
         self._replay_count = self._clean_replay_count = self._reveal_count = 0
         self._repairs = []
         self._first_play_at = None
@@ -273,27 +299,85 @@ class ListeningLabWindow:
         self._build_detail_answer_fields()
         self._set_result("")
         self._context_var.set(self._current.get("context", ""))
+        # §진입점/§액션 — a new drill un-freezes the accent/narrator dropdowns
+        # a previous commit may have locked (§핵심 판단: voice choice is
+        # meaningless once the answer is already in, so it's re-enabled only
+        # when there is a fresh, uncommitted drill to apply it to).
+        self._set_voice_controls_locked(False)
+        self._start_generation(self._current)
+
+    def _pick_accent(self, drill: dict) -> None:
+        requested_accent = self._accent_labels.get(self._accent_var.get(), "random")
+        candidates = drill.get("accent_candidates") or list(LISTENING_ACCENTS)
+        self._accent = random.choice(candidates) if requested_accent == "random" else requested_accent
+
+    def _on_voice_choice_changed(self) -> None:
+        """§재생 로직 — accent/voice cache is scoped to (accent, gender): a
+        selection change must invalidate the cached clip and re-synthesize
+        the SAME drill, not roll a new one. Locked out entirely once
+        committed (§액션 — re-voicing a graded answer is meaningless)."""
+        if self._current is None or self._attempt_id is not None or self._loading:
+            return
+        self._pick_accent(self._current)
+        self._start_generation(self._current)
+
+    def _set_voice_controls_locked(self, locked: bool) -> None:
+        state = tk.DISABLED if locked else "readonly"
+        self._accent_combo.config(state=state)
+        self._narrator_combo.config(state=state)
+
+    def _start_generation(self, drill: dict) -> None:
+        """Kick off (re)synthesis for ``drill`` at the current accent/pace/
+        noise/voice settings. Shared by a fresh drill pick and a live accent/
+        voice change on the same drill."""
+        self._clean_pcm = self._challenge_pcm = self._slow_pcm = None
+        self._audio_metadata = {}
         self._meta_var.set(t(
             "listening_lab.meta",
             "Level {level} · skills: {skills} · {accent} · {pace} · {noise}",
-            level=self._current.get("difficulty", 1),
-            skills=", ".join(self._current.get("receptive_tags") or []),
+            level=drill.get("difficulty", 1),
+            skills=", ".join(drill.get("receptive_tags") or []),
             accent=LISTENING_ACCENTS.get(self._accent, (self._accent, ""))[0],
             pace=self._pace_labels.get(self._pace_var.get(), "natural"),
             noise=self._noise_labels.get(self._noise_var.get(), "clean"),
         ))
         self._status_var.set(t("listening_lab.generating", "Generating exact-script Gemini TTS audio…"))
         self._loading = True
-        self._play_btn.config(state=tk.DISABLED)
-        drill = dict(self._current)
+        self._set_playback_controls_enabled(False)
+        self._play_btn.config(text=t("listening_lab.loading", "⏳ Loading…"))
         pace = self._pace_labels.get(self._pace_var.get(), "natural")
-        voice = self._voice_var.get() or "Kore"
+        voice = self._voice_for(drill)
         noise = self._noise_labels.get(self._noise_var.get(), "clean")
         threading.Thread(
             target=self._generate_worker,
-            args=(drill, self._accent, pace, voice, noise),
+            args=(dict(drill), self._accent, pace, voice, noise),
             daemon=True,
         ).start()
+
+    def _set_playback_controls_enabled(self, enabled: bool) -> None:
+        state = tk.NORMAL if enabled else tk.DISABLED
+        self._play_btn.config(state=state)
+        self._repeat_btn.config(state=state)
+        self._slower_btn.config(state=state)
+        self._clean_btn.config(state=state)
+
+    def _gender_preference(self) -> str:
+        return self._gender_labels.get(self._gender_var.get(), "")
+
+    def _voice_for(self, drill: dict) -> str:
+        """Which narrator reads this drill.
+
+        Derived from (drill, accent, gender) rather than chosen from a list, so
+        the learner meets a different narrator on different drills — variety is
+        part of listening practice — while the *same* drill always sounds the
+        same person, however often they replay it. The determinism is not
+        cosmetic: the audio cache is keyed on the voice name, so a re-rolled
+        pick would miss the cache and pay for the same clip again.
+        """
+        gender = self._gender_preference()
+        seed = f"{drill.get('id', '')}|{self._accent}|{gender}"
+        return voice_catalog.voice_for_key(
+            "gemini", seed, voice_catalog.parse_gender(gender)).name
 
     def _generate_worker(
         self, drill: dict, accent: str, pace: str, voice: str, noise: str,
@@ -316,13 +400,30 @@ class ListeningLabWindow:
         self._clean_pcm, self._challenge_pcm, self._sample_rate = clean, challenge, rate
         self._audio_metadata = metadata
         self._loading = False
-        self._play_btn.config(state=tk.NORMAL)
+        self._set_playback_controls_enabled(True)
+        self._update_play_button()
         self._status_var.set(t("listening_lab.ready", "Ready. Play once, then commit the details before using help."))
 
     def _generation_failed(self, error: str) -> None:
         self._loading = False
-        self._play_btn.config(state=tk.NORMAL)
+        self._set_playback_controls_enabled(True)
+        self._update_play_button()
         self._status_var.set(t("listening_lab.generate_failed", "Audio generation failed: {error}", error=error))
+
+    def _toggle_play(self) -> None:
+        """§표시 정보 5 — Play/Stop is one toggle button, not two separate
+        actions: whatever is currently playing (challenge, clean, or slow),
+        a second press stops it in place."""
+        if self._playing:
+            self._stop_playback()
+        else:
+            self._play(False)
+
+    def _update_play_button(self) -> None:
+        self._play_btn.config(
+            text=t("listening_lab.stop", "⏹ Stop") if self._playing
+            else t("listening_lab.play", "▶ Play challenge")
+        )
 
     def _play(self, clean: bool, count_replay: bool = True) -> None:
         pcm = self._clean_pcm if clean else self._challenge_pcm
@@ -349,11 +450,22 @@ class ListeningLabWindow:
         if self._playing:
             return
         self._playing = True
+        self._update_play_button()
         threading.Thread(
             target=self._play_worker,
             args=(pcm, self._sample_rate),
             daemon=True,
         ).start()
+
+    def _stop_playback(self) -> None:
+        try:
+            import sounddevice as sd
+            sd.stop()
+        except Exception:
+            pass
+        self._playing = False
+        self._update_play_button()
+        self._status_var.set("")
 
     def _play_worker(self, pcm: bytes, sample_rate: int) -> None:
         """Play audio in a worker and report completion through the UI queue."""
@@ -405,8 +517,10 @@ class ListeningLabWindow:
                     self._generation_failed(payload)
                 elif kind == "play_done":
                     self._playing = False
+                    self._update_play_button()
                 elif kind == "play_failed":
                     self._playing = False
+                    self._update_play_button()
                     self._status_var.set(t(
                         "listening_lab.play_failed",
                         "Playback failed: {error}",
@@ -414,8 +528,12 @@ class ListeningLabWindow:
                     ))
         except queue.Empty:
             pass
-        if not self._closed:
-            self.win.after(80, self._poll_ui_queue)
+        finally:
+            # Reschedule even if one result's handler raised (the error still
+            # reaches the error dialog); otherwise every later result would be
+            # stranded and the window would sit on "Loading…" for good.
+            if not self._closed:
+                self.win.after(80, self._poll_ui_queue)
 
     def _on_close(self) -> None:
         self._closed = True
@@ -505,7 +623,7 @@ class ListeningLabWindow:
             "accent": self._accent,
             "pace": pace,
             "noise_profile": noise,
-            "voice_name": self._voice_var.get(),
+            "voice_name": self._voice_for(self._current or {}),
             "provider": "gemini_tts",
             "audio_source": self._audio_metadata.get("source"),
             "audio_metadata": self._audio_metadata,
@@ -538,6 +656,10 @@ class ListeningLabWindow:
         self._attempt_id = record_listening_attempt(attempt)
         self._commit_btn.config(state=tk.DISABLED)
         self._reveal_btn.config(state=tk.NORMAL)
+        # §표시 정보 4 — re-voicing a graded answer is meaningless, so the
+        # accent/narrator dropdowns freeze the moment there is a scored
+        # attempt to preserve.
+        self._set_voice_controls_locked(True)
         missed = [item["label"] for item in score["detail_results"] if not item["correct"]]
         result = t(
             "listening_lab.result",

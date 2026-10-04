@@ -1,0 +1,68 @@
+{
+  "module": "presentation_builder",
+  "python_source": "app/analysis/presentation_builder.py",
+  "generated_by": "tools/golden/cases/presentation_builder.py",
+  "case_count": 5,
+  "cases": [
+    {
+      "id": "presentable_true_standard_encounter",
+      "fn": "is_presentable",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"cardio_001\"}",
+          "raw_transcript": "[{\"role\": \"patient\", \"text\": \"my chest hurts\"}]"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "presentable_false_wrong_mode",
+      "fn": "is_presentable",
+      "args": {
+        "session": {
+          "mode": "survival",
+          "raw_case_json": "{\"id\": \"survival_x\"}",
+          "raw_transcript": "[{\"role\": \"patient\", \"text\": \"hi\"}]"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "presentable_false_persona_override_case",
+      "fn": "is_presentable",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"drill_x\", \"persona_override\": \"You are a coach.\"}",
+          "raw_transcript": "[{\"role\": \"patient\", \"text\": \"hi\"}]"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "presentable_false_empty_transcript",
+      "fn": "is_presentable",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"cardio_001\"}",
+          "raw_transcript": "[]"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "presentable_false_no_case_json",
+      "fn": "is_presentable",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{}",
+          "raw_transcript": "[{\"role\": \"patient\", \"text\": \"hi\"}]"
+        }
+      },
+      "output_canon": "false"
+    }
+  ]
+}

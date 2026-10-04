@@ -10,6 +10,10 @@ import config
 from app.db import queries
 from app.i18n import t
 from app.ui.session_base import SessionBase
+from app.ui.presentation_soap_sheet import (
+    has_presentation_soap,
+    show_presentation_soap_sheet,
+)
 from app.analysis.prompt_builder import (
     LISTENING_ACCENTS,
     SPEECH_CLARITY_STYLES,
@@ -21,6 +25,9 @@ from app.analysis.prompt_builder import (
 from app.analysis.coverage import (
     CoverageTracker, build_guided_script, supports_history_coverage,
 )
+from app.analysis import coverage_engine
+from app.ui.live_checklist import LiveChecklistCard
+from app.ui.open_book_session_mixin import OpenBookSessionMixin
 
 
 def _native_language_code() -> str:
@@ -80,15 +87,41 @@ DIFFICULTIES = ["all", "beginner", "intermediate", "advanced"]
 
 
 def _system_display_labels() -> dict[str, str]:
-    """Return learner-facing labels while keeping case-folder keys internal."""
+    """Return learner-facing labels while keeping case-folder keys internal.
+
+    Body-system labels are copied verbatim from the Android upstream
+    (ENCOUNTER_SYSTEM_LABELS) rather than re-worded, so a learner switching
+    devices sees the same catalogue. See PARITY_LEDGER.md CON-01.
+    """
     return {
         "foundations": t("enc.system_foundations", "Beginner foundations"),
         "drills": t("enc.system_drills", "Communication drills"),
         "chart_drills": t("enc.system_chart_drills", "Chart & handover drills"),
-        "cardio": t("enc.system_cardio", "Cardiology"),
-        "gi": t("enc.system_gi", "Gastroenterology"),
-        "pulm": t("enc.system_pulm", "Pulmonology"),
+        "cardio": t("enc.system_cardio", "Cardiovascular"),
+        "gi": t("enc.system_gi", "GI / Abdominal"),
+        "pulm": t("enc.system_pulm", "Pulmonary"),
         "neuro": t("enc.system_neuro", "Neurology"),
+        "endo": t("enc.system_endo", "Endocrinology"),
+        "nephro": t("enc.system_nephro", "Nephrology"),
+        "hemato": t("enc.system_hemato", "Hematology & Oncology"),
+        "rheum": t("enc.system_rheum", "Rheumatology"),
+        "id": t("enc.system_id", "Infectious Disease"),
+        "allergy": t("enc.system_allergy", "Allergy & Immunology"),
+        "em": t("enc.system_em", "Emergency Medicine"),
+        "gs": t("enc.system_gs", "General Surgery"),
+        "ortho": t("enc.system_ortho", "Orthopedic Surgery"),
+        "ns": t("enc.system_ns", "Neurosurgery"),
+        "cs": t("enc.system_cs", "Cardiothoracic Surgery"),
+        "ps": t("enc.system_ps", "Plastic Surgery"),
+        "urology": t("enc.system_urology", "Urology"),
+        "obgyn": t("enc.system_obgyn", "Obstetrics & Gynecology"),
+        "peds": t("enc.system_peds", "Pediatrics"),
+        "psych": t("enc.system_psych", "Psychiatry"),
+        "derm": t("enc.system_derm", "Dermatology"),
+        "opht": t("enc.system_opht", "Ophthalmology"),
+        "ent": t("enc.system_ent", "Otolaryngology (ENT)"),
+        "pmr": t("enc.system_pmr", "Physical Medicine & Rehab"),
+        "fm": t("enc.system_fm", "Family Medicine"),
     }
 
 
@@ -165,7 +198,7 @@ def _has_chart_material(case: Optional[dict]) -> bool:
     return bool(case and (case.get("clinical_chart") or case.get("chart_task")))
 
 
-class EncounterTab(SessionBase):
+class EncounterTab(OpenBookSessionMixin, SessionBase):
     SHOW_PHASE_TRACKER = True
 
     def __init__(self, parent: ttk.Notebook, dev_mode: bool = False):
@@ -174,9 +207,19 @@ class EncounterTab(SessionBase):
         self.mode = "encounter"
         self._all_cases = _load_cases()
         self._tracker = CoverageTracker()
-        self._ob_stage = 0          # how many answer-sheet sections are revealed
+        # UI-18 Live Checklist Card — rules for the current case's
+        # learning_objectives, evaluated against the same tracker the
+        # existing "Stuck? Question idea" hints already keep live.
+        self._objective_rules: list[coverage_engine.ObjectiveRule] = []
+        self._checklist_card: Optional[LiveChecklistCard] = None
         self._gs_steps: list[dict] = []
         self._gs_index = 0
+        # UI-28: search-across-catalog + saved-case tags (favorite/todo/difficult).
+        from app.analysis import encounter_case_tags
+        self._case_tags = encounter_case_tags.load()
+        self._active_tag_filter: Optional[str] = None
+        self._search_index = None  # built lazily on first search
+        self._search_after_id: Optional[str] = None
         self._build_ui()
 
     def _phase_tracker_enabled(self) -> bool:
@@ -192,9 +235,14 @@ class EncounterTab(SessionBase):
         )
 
     def _build_ui(self) -> None:
+        # UI-28: search box + saved-case tag filter chips + result count,
+        # above the System/Case/Difficulty selector it narrows down.
+        self._build_case_browser_row(self.frame)
+
         # Selector row
         selector = tk.Frame(self.frame, bg="#f9fafb", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
         selector.pack(fill=tk.X, padx=6, pady=4)
+        self._selector_frame = selector
 
         tk.Label(selector, text=t("enc.system", "Practice focus:"), bg="#f9fafb", font=("Segoe UI", 10)).grid(row=0, column=0, padx=8, pady=6, sticky="w")
         self._system_labels = _system_display_labels()
@@ -230,6 +278,17 @@ class EncounterTab(SessionBase):
         self._diff_cb.grid(row=0, column=5, padx=4, pady=6)
         self._diff_cb.bind("<<ComboboxSelected>>", self._on_difficulty_change)
 
+        # UI-13 · Content-issue report entry point (also reachable from the
+        # UI-28 search results list's ⋮ context menu, §_build_case_browser_row).
+        ttk.Button(selector, text=t("content_report.entry_btn", "⚑"), width=3,
+                  command=self._report_current_case).grid(row=0, column=6,
+                                                          padx=(0, 8), pady=6)
+
+        # UI-28: tag the *currently selected* case (favorite/do later/difficult).
+        self._tag_row = tk.Frame(selector, bg="#f9fafb")
+        self._tag_row.grid(row=0, column=7, padx=(0, 8), pady=6)
+        self._build_tag_toggle_buttons(self._tag_row)
+
         # Personalised review launcher (uses the user's own past corrections)
         self._review_btn = ttk.Button(
             selector, text=t("enc.my_mistakes", "🎯 My Mistakes"), command=self._start_review
@@ -250,15 +309,17 @@ class EncounterTab(SessionBase):
                                    padx=8, pady=(0, 4))
         opts = self._options_section.body
 
-        # Beginner scaffolds: open-book answer sheet + guided script
+        # Beginner scaffold: guided script. Open Book (UI-02) is no longer a
+        # per-session checkbox here — like Android, it is offered via its own
+        # control-row chip whenever a case has a diagnosis to reveal, gated by
+        # the Preferences default (or by having been briefed pre-visit).
         aids_row = tk.Frame(opts, bg="#f9fafb")
         aids_row.pack(fill=tk.X, anchor="w", pady=(0, 6))
-        self._open_book_var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(
-            aids_row, text=t("enc.open_book", "📖 Open-book — show the case answer sheet while you talk"),
-            variable=self._open_book_var, command=self._refresh_aid_panels,
-        ).pack(side=tk.LEFT, padx=(0, 18))
-        self._guided_var = tk.BooleanVar(value=False)
+        # UI-20 Appendix C: `guided_mode_enabled` seeds this per-session
+        # checkbox's initial state from a Preferences default — the learner
+        # can still flip it off for one session either way.
+        self._guided_var = tk.BooleanVar(
+            value=queries.get_setting("guided_mode_enabled", "false") == "true")
         ttk.Checkbutton(
             aids_row, text=t("enc.guided_script", "🧭 Guided script — read model questions step by step"),
             variable=self._guided_var, command=self._refresh_aid_panels,
@@ -400,12 +461,20 @@ class EncounterTab(SessionBase):
         # Session area
         session_container = tk.Frame(self.frame)
         session_container.pack(fill=tk.BOTH, expand=True)
+        self._session_container = session_container
+
+        # Shown in place of the case browser + selector while a session runs.
+        self._live_header = tk.Frame(self.frame, bg="#f9fafb", highlightbackground="#e5e7eb",
+                                     highlightthickness=1)
+        self._live_header_var = tk.StringVar(value="")
+        tk.Label(self._live_header, textvariable=self._live_header_var,
+                 font=("Segoe UI", 10, "bold"), bg="#f9fafb", fg="#111827",
+                 anchor="w").pack(side=tk.LEFT, fill=tk.X, expand=True, padx=10, pady=6)
         self._build_session_ui(session_container)
         self._build_listening_speed_row()
         # Right column: OB + GS panels (vertical paned, added to _aids_paned when enabled)
         self._right_aids_paned = ttk.PanedWindow(self._aids_paned, orient=tk.VERTICAL)
         self._build_chart_panel()
-        self._build_open_book_panel()
         self._build_guided_panel()
 
         if self._system_cb["values"]:
@@ -417,11 +486,194 @@ class EncounterTab(SessionBase):
         self.refresh_phrase_helper()
         self._sync_warmup_aids_visibility()
 
-    def _on_system_change(self, event=None) -> None:
+        # UI-14's English-first intro used to fire here on tab-open (400ms
+        # after build). UI-18 supersedes that trigger: the intro is now shown
+        # at session-start time, and only when there is no live mic to carry
+        # the Opening Scaffold card's inline framing instead — see
+        # SessionBase._maybe_show_opening_scaffold.
+
+    # ── UI-28: search across the catalog + saved-case tag filters ──────────────
+
+    def _build_case_browser_row(self, parent: tk.Widget) -> None:
+        from app.i18n import t
+        row = tk.Frame(parent, bg="#f9fafb", relief=tk.FLAT, bd=0,
+                        highlightbackground="#e5e7eb", highlightthickness=1)
+        row.pack(fill=tk.X, padx=6, pady=(4, 0))
+        self._case_browser_row = row
+
+        search_row = tk.Frame(row, bg="#f9fafb")
+        search_row.pack(fill=tk.X, padx=8, pady=(6, 2))
+        tk.Label(search_row, text="🔍", bg="#f9fafb", font=("Segoe UI", 10)).pack(side=tk.LEFT)
+        self._search_var = tk.StringVar()
+        search_entry = ttk.Entry(search_row, textvariable=self._search_var)
+        search_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(4, 4))
+        search_entry.bind("<KeyRelease>", self._on_search_key)
+        clear_btn = tk.Label(search_row, text="✕", bg="#f9fafb", fg="#6b7280",
+                              font=("Segoe UI", 9), cursor="hand2")
+        clear_btn.pack(side=tk.LEFT)
+        clear_btn.bind("<Button-1>", lambda _e: self._clear_search())
+
+        self._result_count_var = tk.StringVar(value="")
+        tk.Label(row, textvariable=self._result_count_var, bg="#f9fafb",
+                 font=("Segoe UI", 8), fg="#6b7280", anchor="w").pack(
+            fill=tk.X, padx=8, pady=(0, 2))
+
+        chip_row = tk.Frame(row, bg="#f9fafb")
+        chip_row.pack(fill=tk.X, padx=8, pady=(0, 6))
+        tk.Label(chip_row, text=t("enc.saved_cases", "My saved cases:"), bg="#f9fafb",
+                 font=("Segoe UI", 8, "bold"), fg="#6b7280").pack(side=tk.LEFT, padx=(0, 6))
+        from app.analysis import encounter_case_tags as ect
+        self._tag_filter_chips: dict[Optional[str], tk.Label] = {}
+        for tag, label in [
+            (None, t("enc.tag_filter_all", "All")),
+            (ect.FAVORITE, t("enc.tag_favorite", "★ Favorites")),
+            (ect.TODO, t("enc.tag_todo", "⏰ Do later")),
+            (ect.DIFFICULT, t("enc.tag_difficult", "⚠ Marked difficult")),
+        ]:
+            chip = tk.Label(chip_row, text=label, bg="#e5e7eb", fg="#374151",
+                             font=("Segoe UI", 8), padx=8, pady=2, cursor="hand2")
+            chip.pack(side=tk.LEFT, padx=(0, 4))
+            chip.bind("<Button-1>", lambda _e, tg=tag: self._set_tag_filter(tg))
+            self._tag_filter_chips[tag] = chip
+        self._refresh_tag_filter_chips()
+
+    def _build_tag_toggle_buttons(self, parent: tk.Widget) -> None:
+        from app.i18n import t
+        from app.analysis import encounter_case_tags as ect
+        self._case_tag_buttons: dict[str, tk.Label] = {}
+        for tag, icon in [(ect.FAVORITE, "★"), (ect.TODO, "⏰"), (ect.DIFFICULT, "⚠")]:
+            btn = tk.Label(parent, text=icon, bg="#f9fafb", fg="#9ca3af",
+                            font=("Segoe UI", 12), cursor="hand2", padx=3)
+            btn.pack(side=tk.LEFT)
+            btn.bind("<Button-1>", lambda _e, tg=tag: self._toggle_current_case_tag(tg))
+            self._case_tag_buttons[tag] = btn
+        self._refresh_case_tag_buttons()
+
+    def _refresh_tag_filter_chips(self) -> None:
+        for tag, chip in self._tag_filter_chips.items():
+            active = tag == self._active_tag_filter
+            chip.config(bg="#2563eb" if active else "#e5e7eb",
+                        fg="#ffffff" if active else "#374151")
+
+    def _refresh_case_tag_buttons(self) -> None:
+        if not hasattr(self, "_case_tag_buttons"):
+            return
+        case_id = (self.current_case or {}).get("id") if self.current_case else None
+        active_tags = self._case_tags.get(case_id, set()) if case_id else set()
+        for tag, btn in self._case_tag_buttons.items():
+            btn.config(fg="#f59e0b" if tag in active_tags else "#9ca3af")
+
+    def _toggle_current_case_tag(self, tag: str) -> None:
+        if not self.current_case:
+            return
+        from app.analysis import encounter_case_tags as ect
+        case_id = self.current_case.get("id")
+        if not case_id:
+            return
+        self._case_tags = ect.toggle(self._case_tags, case_id, tag)
+        ect.save(self._case_tags)
+        self._refresh_case_tag_buttons()
+        if self._active_tag_filter is not None:
+            # The current case may have just dropped out of the active filter.
+            self._apply_case_filters()
+        else:
+            self._populate_case_combo(self._current_filtered_cases(), preserve_selection=True)
+
+    def _set_tag_filter(self, tag: Optional[str]) -> None:
+        self._active_tag_filter = None if tag == self._active_tag_filter else tag
+        self._refresh_tag_filter_chips()
+        self._apply_case_filters()
+
+    def _on_search_key(self, event=None) -> None:
+        if self._search_after_id is not None:
+            try:
+                self.frame.after_cancel(self._search_after_id)
+            except Exception:
+                pass
+        self._search_after_id = self.frame.after(200, self._apply_case_filters)
+
+    def _clear_search(self) -> None:
+        self._search_var.set("")
+        self._apply_case_filters()
+
+    def _build_search_index(self):
+        from app.analysis.encounter_case_search import (
+            EncounterCaseSearchIndex, EncounterSearchDocument,
+        )
+        docs = {}
+        for system, cases in self._all_cases.items():
+            for case in cases:
+                case_id = case.get("id")
+                if not case_id:
+                    continue
+                objectives = case.get("learning_objectives")
+                description = " ".join(objectives) if isinstance(objectives, list) else str(objectives or "")
+                docs[case_id] = EncounterSearchDocument(
+                    title=str(case.get("chief_complaint") or ""),
+                    description=description,
+                    diagnosis=str(case.get("chief_complaint") or ""),
+                    keywords="", specialty=system,
+                )
+        return EncounterCaseSearchIndex(docs)
+
+    def _current_filtered_cases(self) -> list[dict]:
+        """The list `_apply_case_filters` would compute right now, without
+        touching any widget — used when a tag toggle needs the list but the
+        active tag filter didn't change (so a full refilter isn't needed)."""
         system = self._selected_system_key()
-        cases = self._all_cases.get(system, [])
-        self._diff_var.set(self._difficulty_labels["all"])
+        cases = list(self._all_cases.get(system, []))
+        diff = self._selected_difficulty_key()
+        if diff != "all":
+            cases = [c for c in cases if c.get("difficulty") == diff]
+        return cases
+
+    def _apply_case_filters(self) -> None:
+        """UI-28's single filter pipeline: search (catalog-wide) OR
+        system+difficulty (existing selector), then the saved-tag chip."""
+        query = self._search_var.get().strip() if hasattr(self, "_search_var") else ""
+        if query:
+            if self._search_index is None:
+                self._search_index = self._build_search_index()
+            scores = self._search_index.scores(query)
+            by_id = {
+                c.get("id"): c
+                for cases in self._all_cases.values() for c in cases
+                if c.get("id")
+            }
+            ordered_ids = sorted(scores, key=lambda cid: -scores[cid])
+            cases = [by_id[cid] for cid in ordered_ids if cid in by_id]
+            total = sum(len(v) for v in self._all_cases.values())
+        else:
+            cases = self._current_filtered_cases()
+            total = len(self._all_cases.get(self._selected_system_key(), []))
+
+        if self._active_tag_filter is not None:
+            cases = [c for c in cases
+                     if self._active_tag_filter in self._case_tags.get(c.get("id"), set())]
+
+        if hasattr(self, "_result_count_var"):
+            self._result_count_var.set(
+                t("enc.result_count", "{visible} of {total} cases",
+                  visible=len(cases), total=total))
         self._populate_case_combo(cases)
+
+    def _case_label_with_tags(self, case: dict) -> str:
+        label = _case_display_label(case)
+        active = self._case_tags.get(case.get("id"), set())
+        if not active:
+            return label
+        from app.analysis import encounter_case_tags as ect
+        icons = "".join(
+            {"favorite": "★", "todo": "⏰", "difficult": "⚠"}[tag]
+            for tag in [ect.FAVORITE, ect.TODO, ect.DIFFICULT] if tag in active
+        )
+        return f"{icons} {label}"
+
+    def _on_system_change(self, event=None) -> None:
+        self._diff_var.set(self._difficulty_labels["all"])
+        if hasattr(self, "_search_var"):
+            self._search_var.set("")  # picking a system leaves catalog-wide search
+        self._apply_case_filters()
         self._sync_advanced_rows()
 
     def _selected_system_key(self) -> str:
@@ -509,6 +761,37 @@ class EncounterTab(SessionBase):
         self._review_btn.config(state=tk.DISABLED if running else tk.NORMAL)
         self._vary_voice_cb.config(state=tk.DISABLED if running else tk.NORMAL)
         self._sync_advanced_rows()
+        self._sync_setup_area(running)
+
+    def _sync_setup_area(self, running: bool) -> None:
+        """Give the live conversation the screen.
+
+        The case search, saved-case chips and selector rows are setup — and
+        they are frozen while a session runs anyway. Left stacked above the
+        transcript they took over half of a laptop screen's height, so during
+        a session they collapse into one "Now practicing" line and come back
+        when it ends.
+        """
+        browser = getattr(self, "_case_browser_row", None)
+        selector = getattr(self, "_selector_frame", None)
+        container = getattr(self, "_session_container", None)
+        header = getattr(self, "_live_header", None)
+        if None in (browser, selector, container, header):
+            return
+        if running:
+            from app.i18n import t
+            case = self.current_case or {}
+            label = _case_display_label(case) if case else ""
+            self._live_header_var.set(
+                t("enc.now_practicing", "Now practicing: {case}", case=label)
+                if label else "")
+            browser.pack_forget()
+            selector.pack_forget()
+            header.pack(fill=tk.X, padx=6, pady=4, before=container)
+        else:
+            header.pack_forget()
+            browser.pack(fill=tk.X, padx=6, pady=(4, 0), before=container)
+            selector.pack(fill=tk.X, padx=6, pady=4, before=container)
 
     def _on_speed_plan_changed(self, plan) -> None:
         if hasattr(self, "_encounter_speed_value_label"):
@@ -538,24 +821,29 @@ class EncounterTab(SessionBase):
         self._listening_status_var.set(note)
 
     def _on_difficulty_change(self, event=None) -> None:
-        system = self._selected_system_key()
-        diff = self._selected_difficulty_key()
-        cases = self._all_cases.get(system, [])
-        if diff != "all":
-            cases = [c for c in cases if c.get("difficulty") == diff]
-        self._populate_case_combo(cases)
+        if hasattr(self, "_search_var"):
+            self._search_var.set("")
+        self._apply_case_filters()
 
-    def _populate_case_combo(self, cases: list[dict]) -> None:
-        labels = [_case_display_label(case) for case in cases]
+    def _populate_case_combo(self, cases: list[dict], preserve_selection: bool = False) -> None:
+        labels = [self._case_label_with_tags(case) for case in cases]
         self._case_cb["values"] = labels
+        previous_id = (self.current_case or {}).get("id") if preserve_selection else None
         self._case_cb_cases = cases
         if labels:
-            self._case_cb.current(0)
+            index = 0
+            if previous_id is not None:
+                for i, case in enumerate(cases):
+                    if case.get("id") == previous_id:
+                        index = i
+                        break
+            self._case_cb.current(index)
             self._on_case_change()
         else:
             self._case_var.set("")
             self.current_case = None
             self.current_eval = None
+            self._refresh_case_tag_buttons()
 
     def _on_case_change(self, event=None) -> None:
         idx = self._case_cb.current()
@@ -564,12 +852,12 @@ class EncounterTab(SessionBase):
         self.current_case = self._case_cb_cases[idx]
         eval_template = self.current_case.get("eval_template", "history_taking")
         self.current_eval = _load_eval(eval_template)
+        self._refresh_case_tag_buttons()
         if hasattr(self, "_chart_var"):
             self._chart_var.set(_has_chart_material(self.current_case))
         self._sync_phase_bar_visibility()
         self.refresh_phrase_helper()
         self._sync_warmup_aids_visibility()
-        self._ob_stage = 0
         self._tracker.reset(self.current_case)
         self._refresh_aid_panels()
         self._update_case_info()
@@ -840,103 +1128,6 @@ class EncounterTab(SessionBase):
             )
         txt.config(state=tk.DISABLED)
 
-    # ── Open-book answer-sheet panel ──────────────────────────────────────────
-
-    def _build_open_book_panel(self) -> None:
-        # Frame is a child of _right_aids_paned but not yet added as a pane;
-        # _refresh_aid_panels adds/removes it dynamically.
-        self._ob_frame = tk.Frame(self._right_aids_paned, bg="#fff7ed", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
-        header = tk.Frame(self._ob_frame, bg="#fff7ed")
-        header.pack(fill=tk.X)
-        tk.Label(header, text=t("enc.ob_header", "📖 Answer Sheet — what this patient really has"),
-                 font=("Segoe UI", 9, "bold"), bg="#fff7ed", anchor="w").pack(
-            side=tk.LEFT, padx=8, pady=2)
-        self._ob_reveal_btn = ttk.Button(header, text=t("enc.ob_reveal_btn", "🔓 Reveal next section"),
-                                         command=self._reveal_next_section)
-        self._ob_reveal_btn.pack(side=tk.RIGHT, padx=8, pady=2)
-
-        self._ob_text = tk.Text(
-            self._ob_frame, wrap=tk.WORD, height=5, font=("Segoe UI", 9),
-            bg="#ffffff", relief=tk.FLAT, padx=8, pady=6, cursor="arrow",
-        )
-        sb = ttk.Scrollbar(self._ob_frame, command=self._ob_text.yview)
-        self._ob_text.configure(yscrollcommand=sb.set)
-        sb.pack(side=tk.RIGHT, fill=tk.Y)
-        self._ob_text.pack(fill=tk.BOTH, expand=True, padx=8, pady=(0, 6))
-        self._ob_text.tag_configure("head", font=("Segoe UI", 9, "bold"), foreground="#b45309", spacing1=6)
-        self._ob_text.tag_configure("body", foreground="#111827", lmargin1=12, lmargin2=12)
-        self._ob_text.tag_configure("done", foreground="#16a34a", lmargin1=12, lmargin2=12)
-        self._ob_text.tag_configure("todo", foreground="#6b7280", lmargin1=12, lmargin2=12)
-        self._ob_text.tag_configure("hint", font=("Segoe UI", 8, "italic"), foreground="#6b7280", spacing1=4)
-
-    def _ob_sections(self, case: dict) -> list[tuple[str, str]]:
-        """The staged-reveal sections present in this case, in reveal order."""
-        ice = "\n".join(
-            f"{label}: {case.get(key)}" for key, label in
-            [("ideas", "Ideas"), ("concerns", "Concerns"), ("expectations", "Expectations")]
-            if case.get(key)
-        )
-        pmh = "\n".join(
-            f"{label}: {case.get(key)}" for key, label in
-            [("pmh", "PMH"), ("medications", "Medications")] if case.get(key)
-        )
-        soap = case.get("reference_soap") or {}
-        model = "\n".join(f"{k.capitalize()}: {v}" for k, v in soap.items() if v)
-        sections = [
-            ("History of presenting illness (HPI)", case.get("hpi_details", "")),
-            ("Patient's ICE — what they think / fear / want", ice),
-            ("Past medical history & medications", pmh),
-            ("Social history", case.get("social_hx", "")),
-            ("Model note (reference SOAP)", model),
-        ]
-        return [(t, b) for t, b in sections if b]
-
-    def _reveal_next_section(self) -> None:
-        case = self.current_case or {}
-        if self._ob_stage < len(self._ob_sections(case)):
-            self._ob_stage += 1
-            aids = case.get("practice_aids")
-            if isinstance(aids, dict):
-                aids["sections_revealed"] = self._ob_stage
-            self._render_open_book()
-
-    def _render_open_book(self) -> None:
-        case = self.current_case or {}
-        txt = self._ob_text
-        txt.config(state=tk.NORMAL)
-        txt.delete("1.0", tk.END)
-        who = " · ".join(str(x) for x in [
-            case.get("patient_name"), case.get("age") and f"{case['age']} y",
-            case.get("gender")] if x)
-        txt.insert(tk.END, f"Patient: {who or 'unknown'}\n", "head")
-        txt.insert(tk.END, f"Chief complaint: {case.get('chief_complaint', '—')}\n", "body")
-
-        txt.insert(tk.END, "What to ask (checks itself off as you ask):\n", "head")
-        for d in self._tracker.domains:
-            if d["key"] in self._tracker.covered:
-                txt.insert(tk.END, f"☑ {d.get('label', d['key'])}\n", "done")
-            elif d["key"] in self._tracker.volunteered:
-                txt.insert(
-                    tk.END,
-                    f"◉ {d.get('label', d['key'])} (patient volunteered this)\n",
-                    "done",
-                )
-            else:
-                txt.insert(tk.END, f"☐ {d.get('label', d['key'])}\n", "todo")
-
-        sections = self._ob_sections(case)
-        for i, (title, body) in enumerate(sections):
-            if i < self._ob_stage:
-                txt.insert(tk.END, f"{title}\n", "head")
-                txt.insert(tk.END, f"{body}\n", "body")
-        remaining = len(sections) - self._ob_stage
-        if remaining > 0:
-            nxt = sections[self._ob_stage][0]
-            txt.insert(tk.END,
-                       f"\n🔒 {remaining} section(s) hidden — next: {nxt}. "
-                       "Try asking first; reveal only when you need it.\n", "hint")
-        txt.config(state=tk.DISABLED)
-
     # ── Guided-script panel ───────────────────────────────────────────────────
 
     def _build_guided_panel(self) -> None:
@@ -993,48 +1184,45 @@ class EncounterTab(SessionBase):
         return supports_history_coverage(self.current_case)
 
     def _refresh_aid_panels(self) -> None:
-        if not hasattr(self, "_ob_frame"):
+        if not hasattr(self, "_chart_frame"):
             return
         supported = self._aids_supported()
         show_chart = bool(self._chart_var.get())
-        show_ob = self._open_book_var.get() and supported
         show_gs = self._guided_var.get() and supported
 
         if show_chart:
             self._render_chart_panel()
-        if show_ob:
-            self._render_open_book()
         if show_gs:
             self._gs_steps = build_guided_script(self.current_case or {})
             self._gs_index = 0
             self._render_guided()
 
-        # Sync OB and GS panes within the right column
+        # Sync chart/GS panes within the right column. The Open Book sheet
+        # (UI-02, OpenBookSessionMixin) manages its own pane membership in
+        # `_right_aids_paned` independently — it opens/closes via its own
+        # control-row chip rather than this checkbox row.
         right = self._right_aids_paned
         current_right = set(right.panes())
         chart_path = str(self._chart_frame)
-        ob_path = str(self._ob_frame)
         gs_path = str(self._gs_frame)
         chart_shown = chart_path in current_right
-        ob_shown = ob_path in current_right
         gs_shown = gs_path in current_right
 
-        if chart_shown != show_chart or ob_shown != show_ob or gs_shown != show_gs:
+        if chart_shown != show_chart or gs_shown != show_gs:
             if chart_shown:
                 right.forget(self._chart_frame)
-            if ob_shown:
-                right.forget(self._ob_frame)
             if gs_shown:
                 right.forget(self._gs_frame)
             if show_chart:
                 right.add(self._chart_frame, weight=1)
-            if show_ob:
-                right.add(self._ob_frame, weight=1)
             if show_gs:
                 right.add(self._gs_frame, weight=1)
 
-        # Show/hide the right column in the horizontal aids split
-        need_right = show_chart or show_ob or show_gs
+        # Show/hide the right column in the horizontal aids split. Checking
+        # `right.panes()` (rather than just show_chart/show_gs) after the
+        # add/forget above also keeps the column visible while only the Open
+        # Book sheet occupies it.
+        need_right = show_chart or show_gs or bool(right.panes())
         right_path = str(right)
         right_in_aids = right_path in set(self._aids_paned.panes())
 
@@ -1043,15 +1231,16 @@ class EncounterTab(SessionBase):
         elif not need_right and right_in_aids:
             self._aids_paned.forget(right)
 
-        if (self._open_book_var.get() or self._guided_var.get()) and not supported:
+        self._refresh_presentation_soap_button()
+
+        if self._guided_var.get() and not supported:
             from tkinter import messagebox
             messagebox.showinfo(
                 "Practice aids",
-                "Open-book and Guided script work with standard patient cases.\n"
+                "Guided script works with standard patient cases.\n"
                 "Skill drills and personalised reviews bring their own scaffolding "
                 "(see the Phrase Helper).",
             )
-            self._open_book_var.set(False)
             self._guided_var.set(False)
 
     # ── Session hooks ─────────────────────────────────────────────────────────
@@ -1069,7 +1258,19 @@ class EncounterTab(SessionBase):
             command=self._on_help_continue,
             state=tk.DISABLED,
         )
+        self._presentation_soap_btn = ttk.Button(
+            ctrl_frame, text=t("presentation_soap.entry_btn", "📄 SOAP"),
+            command=self._open_presentation_soap_sheet,
+        )
+        # Conditionally rendered (§UI-11 진입점): stays unpacked until a
+        # presentation case with a carried-forward SOAP note is loaded — an
+        # entry point to an empty sheet is never built, not just disabled.
         self._help_continue_btn.pack(side=tk.RIGHT, padx=6, pady=6)
+        # UI-02: Open Book sits beside "Help me continue" — they answer the
+        # two different reasons a learner stalls. "Help me continue" is for
+        # not knowing how to phrase the next question; Open Book is for not
+        # knowing what the next question *is* (§액션).
+        self._add_open_book_chip(ctrl_frame)
 
     def _on_help_continue(self) -> None:
         """Give one context-first continuation cue — deterministic, no LLM."""
@@ -1111,14 +1312,45 @@ class EncounterTab(SessionBase):
         if isinstance(aids, dict):
             aids["hints_used"] = aids.get("hints_used", 0) + 1
 
+    def _report_current_case(self) -> None:
+        case = self.current_case or {}
+        content_id = str(case.get("id") or "")
+        if not content_id:
+            return
+        from app.ui.report_dialogs import show_content_issue_report_dialog
+        show_content_issue_report_dialog(
+            self.frame, content_type="patient_case", content_id=content_id,
+            content_title=str(case.get("patient_name") or content_id),
+            surface="practice_case_list",
+        )
+
+    def _refresh_presentation_soap_button(self) -> None:
+        """Show/hide the "SOAP" control-row button (§UI-11 진입점) — appears
+        only for a presentation case that carried forward an AI or student
+        SOAP note, never merely disabled."""
+        if not hasattr(self, "_presentation_soap_btn"):
+            return
+        show = ((self.current_case or {}).get("system") == "presentation"
+                and has_presentation_soap(self.current_case))
+        packed = self._presentation_soap_btn.winfo_manager() == "pack"
+        if show and not packed:
+            self._presentation_soap_btn.pack(side=tk.RIGHT, padx=6, pady=6)
+        elif not show and packed:
+            self._presentation_soap_btn.pack_forget()
+
+    def _open_presentation_soap_sheet(self) -> None:
+        # Never modal (§데스크톱 구현 메모) — a live presentation's microphone
+        # must stay usable while this is open.
+        show_presentation_soap_sheet(self.frame, self.current_case or {})
+
     def _on_user_turn(self, text: str) -> None:
         if not self._running or not self._aids_supported():
             return
         newly = self._tracker.update(text)
+        self._refresh_live_checklist()
+        self.refresh_open_book_usage()
         if not newly:
             return
-        if self._open_book_var.get():
-            self._render_open_book()
         if self._guided_var.get() and self._gs_index < len(self._gs_steps):
             # Auto-advance past every consecutive step the student has now covered.
             while (self._gs_index < len(self._gs_steps)
@@ -1131,20 +1363,67 @@ class EncounterTab(SessionBase):
         if not self._running or not self._aids_supported():
             return
         newly = self._tracker.note_patient_turn(text)
+        self._refresh_live_checklist()
+        self.refresh_open_book_usage()
         if not newly:
             return
-        if self._open_book_var.get():
-            self._render_open_book()
         if self._guided_var.get() and self._gs_index < len(self._gs_steps):
             while (self._gs_index < len(self._gs_steps)
                    and self._gs_steps[self._gs_index]["domain"] in self._tracker.resolved):
                 self._gs_index += 1
             self._render_guided()
 
-    def _on_stop(self) -> None:
-        super()._on_stop()
+    # ── UI-18: Live Checklist Card ──────────────────────────────────────────
+
+    def _after_opening_scaffold_resolved(self) -> None:
+        """Build the checklist once per session, after the Opening Scaffold
+        card (if any) has had its slot — see SessionBase._on_start."""
+        self._setup_open_book()
+        objectives = (self.current_case or {}).get("learning_objectives") or []
+        if not objectives or not self._aids_supported():
+            self._objective_rules = []
+            return
+        case_json = json.dumps(self.current_case or {})
+        self._objective_rules = coverage_engine.rules_for(case_json, objectives)
+        if self._checklist_card is None:
+            self._checklist_card = LiveChecklistCard(
+                self._transcript_container, on_row_tap=self._on_checklist_row_tap)
+        self._checklist_card.pack(fill=tk.X, before=self._transcript_text, pady=(0, 4))
+        self._refresh_live_checklist()
+
+    def _refresh_live_checklist(self) -> None:
+        if self._checklist_card is None or not self._objective_rules:
+            return
+        objectives = [rule.objective for rule in self._objective_rules]
+        evidence = coverage_engine.evaluate(
+            self._objective_rules, self._tracker, self._transcript)
+        rows = coverage_engine.checklist_rows(objectives, evidence)
+        self._checklist_card.set_rows(rows)
+
+    def _on_checklist_row_tap(self, objective: str) -> None:
+        """A learner correction — only propagates for single-domain rules
+        (ObjectiveRule.propagates_manual_tick); a multi-domain or token-only
+        row has no single tracker key an honest tap could flip."""
+        rule = next((r for r in self._objective_rules if r.objective == objective), None)
+        if rule is None or not rule.propagates_manual_tick:
+            return
+        domain = rule.domains[0]
+        current = domain in self._tracker.resolved
+        self._tracker.set_manual_override(domain, not current)
+        self._refresh_live_checklist()
+
+    def _on_stop(self, discard: bool = False) -> None:
+        super()._on_stop(discard=discard)
         if hasattr(self, "_help_continue_btn"):
             self._help_continue_btn.config(state=tk.DISABLED)
+        if self._checklist_card is not None:
+            try:
+                self._checklist_card.destroy()
+            except Exception:
+                pass
+            self._checklist_card = None
+        self._objective_rules = []
+        self._on_stop_open_book()
 
     def _build_system_prompt(self) -> str:
         # Roll the per-session complexity modifier on a copy of the case so the
@@ -1179,23 +1458,23 @@ class EncounterTab(SessionBase):
         )
         self.current_case["vary_voice"] = bool(self._vary_voice_var.get())
 
-        open_book = self._open_book_var.get() and self._aids_supported()
         guided = self._guided_var.get() and self._aids_supported()
-        if open_book or guided:
-            # Beginner scaffolds: no surprise behavioral twist, patient slows
-            # down (coaching mode), and the analysis is told aids were in play.
+        if guided:
+            # Guided script is a beginner scaffold: no surprise behavioral
+            # twist, patient slows down (coaching mode). Open Book (UI-02)
+            # makes no such change — unlike v1, it is a rescue aid available
+            # whenever a case has a diagnosis to reveal, not a mode switch,
+            # matching Android (OpenBookEngine never touches
+            # complexity/coaching_mode; see docs/parity/specs/UI-02.md).
             self.current_case.pop("active_complexity_modifier", None)
             self.current_case["coaching_mode"] = True
             self.current_case["practice_aids"] = {
-                "open_book": open_book,
-                "guided_script": guided,
-                "sections_revealed": 0,
+                "guided_script": True,
                 "hints_used": 0,
             }
 
         # Fresh per-session scaffold state.
         self._tracker.reset(self.current_case)
-        self._ob_stage = 0
         self._refresh_aid_panels()
         if self._aids_supported() and hasattr(self, "_help_continue_btn"):
             self._help_continue_btn.config(state=tk.NORMAL)

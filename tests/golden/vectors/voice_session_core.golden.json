@@ -1,0 +1,899 @@
+{
+  "python_source": "app/voice/session_safety.py + realtime_protocol.py + voice_catalog.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 20
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_first_chunk_only_starts_a_turn",
+      "output_canon": "[\"started\",true,false]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 10
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 20
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 30
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_mic_suppressed_while_ai_speaks",
+      "output_canon": "[\"started\",true,true,false]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "turn_complete",
+          "at_millis": 100
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 200
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 349
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 350
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 400
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_echo_tail_holds_then_releases",
+      "output_canon": "[\"started\",true,3,false,false,true,true]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "interrupted",
+          "at_millis": 100
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 101
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_barge_in_releases_immediately",
+      "output_canon": "[\"started\",true,3,true]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "mic_loud_no_echo_guard",
+          "at_millis": 20
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_echo_guard_off_never_suppresses",
+      "output_canon": "[\"started\",true,true]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "turn_complete",
+          "at_millis": 100
+        },
+        {
+          "op": "can_announce_last",
+          "at_millis": 400
+        },
+        {
+          "op": "can_announce_stale",
+          "at_millis": 400
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_listening_token_rejects_stale_turn",
+      "output_canon": "[\"started\",true,3,true,false]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "turn_complete",
+          "at_millis": 100
+        },
+        {
+          "op": "can_announce_last",
+          "at_millis": 200
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_listening_blocked_during_echo_tail",
+      "output_canon": "[\"started\",true,3,false]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "turn_complete_if_active",
+          "at_millis": 10
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 20
+        },
+        {
+          "op": "turn_complete_if_active",
+          "at_millis": 30
+        },
+        {
+          "op": "turn_complete_if_active",
+          "at_millis": 40
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_complete_if_active_is_null_when_idle",
+      "output_canon": "[\"started\",null,true,3,null]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 20000
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 30
+        },
+        {
+          "op": "peak",
+          "at_millis": 40
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_nothing_happens_before_start",
+      "output_canon": "[false,false,true,0]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "mic_faint",
+          "at_millis": 1000
+        },
+        {
+          "op": "peak",
+          "at_millis": 1100
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 13000
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_faint_voice_still_warns",
+      "output_canon": "[\"started\",true,128,true]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "stop",
+          "at_millis": 20
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 30
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_stopped_session_stops_suppressing",
+      "output_canon": "[\"started\",true,\"stopped\",true]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "mic_quiet",
+          "at_millis": 1000
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 11999
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 12000
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 20000
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_quiet_mic_warns_once_after_the_delay",
+      "output_canon": "[\"started\",true,false,true,false]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 1000
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 20000
+        },
+        {
+          "op": "peak",
+          "at_millis": 20000
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_loud_mic_never_warns",
+      "output_canon": "[\"started\",true,false,16384]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "audio_started",
+          "at_millis": 10
+        },
+        {
+          "op": "mic_loud",
+          "at_millis": 20
+        },
+        {
+          "op": "peak",
+          "at_millis": 30
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_suppressed_chunks_do_not_raise_the_peak",
+      "output_canon": "[\"started\",true,false,0]"
+    },
+    {
+      "args": {"script": [
+        {
+          "op": "start",
+          "at_millis": 0
+        },
+        {
+          "op": "mic_quiet",
+          "at_millis": 100
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 13000
+        },
+        {
+          "op": "start",
+          "at_millis": 14000
+        },
+        {
+          "op": "mic_quiet",
+          "at_millis": 15000
+        },
+        {
+          "op": "mic_warning",
+          "at_millis": 27000
+        }
+      ]},
+      "fn": "safety_timeline",
+      "project": "",
+      "id": "safety_restart_clears_the_warning",
+      "output_canon": "[\"started\",true,true,\"started\",true,true]"
+    },
+    {
+      "args": {"model": ""},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_blank_is_default",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt-realtime-2.1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_keeps_realtime",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "models/gpt-realtime-2"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_strips_models_prefix",
+      "output_canon": "\"gpt-realtime-2\""
+    },
+    {
+      "args": {"model": "gpt-realtime-2.1?key=abc"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_strips_query",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt-4o-mini-tts"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_tts",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt-realtime-tts-1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_realtime_tts_hybrid",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt-realtime-whisper-1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_realtime_whisper_hybrid",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "whisper-realtime-1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_whisper",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "text-embedding-realtime"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_embedding",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "../gpt-realtime-2.1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_traversal",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt-5.1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_rejects_text_model",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": "gpt - realtime - 2.1"},
+      "fn": "normalize_openai_realtime_model",
+      "project": "",
+      "id": "openai_strips_whitespace",
+      "output_canon": "\"gpt-realtime-2.1\""
+    },
+    {
+      "args": {"model": ""},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_blank_is_default",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "gemini-3.1-flash-live-preview"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_keeps_live",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "gemini-2.5-flash-native-audio"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_keeps_native_audio",
+      "output_canon": "\"gemini-2.5-flash-native-audio\""
+    },
+    {
+      "args": {"model": "gemini-bidi-experimental"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_keeps_bidi",
+      "output_canon": "\"gemini-bidi-experimental\""
+    },
+    {
+      "args": {"model": "gemini-3.5-flash"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_rejects_plain_flash",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "gemini-live-embedding"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_rejects_embedding",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "gemini-live-aqa"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_rejects_aqa",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "<gemini-live>"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_rejects_angle_brackets",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {"model": "gemini-3.1-flash-live-preview#note"},
+      "fn": "normalize_gemini_live_model",
+      "project": "",
+      "id": "gemini_strips_fragment",
+      "output_canon": "\"gemini-3.1-flash-live-preview\""
+    },
+    {
+      "args": {
+        "requested": "gemini-2.5-flash-native-audio",
+        "static_chain": [
+          "gemini-3.1-flash-live-preview",
+          "gemini-2.5-flash-native-audio"
+        ],
+        "last_good": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "ordered_gemini_live_candidates",
+      "project": "",
+      "id": "candidates_last_good_leads",
+      "output_canon": "[\"gemini-3.1-flash-live-preview\",\"gemini-2.5-flash-native-audio\"]"
+    },
+    {
+      "args": {
+        "requested": "gemini-2.5-flash-native-audio",
+        "static_chain": [
+          "gemini-3.1-flash-live-preview",
+          "gemini-2.5-flash-native-audio"
+        ],
+        "last_good": null
+      },
+      "fn": "ordered_gemini_live_candidates",
+      "project": "",
+      "id": "candidates_no_last_good",
+      "output_canon": "[\"gemini-2.5-flash-native-audio\",\"gemini-3.1-flash-live-preview\"]"
+    },
+    {
+      "args": {
+        "requested": "GEMINI-3.1-FLASH-LIVE-PREVIEW",
+        "static_chain": [
+          "gemini-3.1-flash-live-preview",
+          "gemini-2.5-flash-native-audio"
+        ],
+        "last_good": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "ordered_gemini_live_candidates",
+      "project": "",
+      "id": "candidates_dedupes_case_insensitively",
+      "output_canon": "[\"gemini-3.1-flash-live-preview\",\"gemini-2.5-flash-native-audio\"]"
+    },
+    {
+      "args": {
+        "requested": "",
+        "static_chain": [
+          "",
+          "a",
+          "  ",
+          "b"
+        ],
+        "last_good": "  "
+      },
+      "fn": "ordered_gemini_live_candidates",
+      "project": "",
+      "id": "candidates_blank_entries_dropped",
+      "output_canon": "[\"a\",\"b\"]"
+    },
+    {
+      "args": {
+        "requested": "",
+        "static_chain": [
+          "gemini-3.1-flash-live-preview",
+          "gemini-2.5-flash-native-audio"
+        ],
+        "last_good": null
+      },
+      "fn": "ordered_gemini_live_candidates",
+      "project": "",
+      "id": "candidates_static_chain_only",
+      "output_canon": "[\"gemini-3.1-flash-live-preview\",\"gemini-2.5-flash-native-audio\"]"
+    },
+    {
+      "args": {
+        "final_text": null,
+        "deltas": [
+          "Hello ",
+          "world"
+        ]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_deltas_only",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello world\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "Hello world",
+        "deltas": [
+          "Hello ",
+          "world"
+        ]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_final_repeats_deltas",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello world\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "Hello world, doctor",
+        "deltas": ["Hello "]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_final_extends_deltas",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello world, doctor\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "Hello",
+        "deltas": ["Hello world"]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_final_is_shorter_prefix",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello world\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "Goodbye",
+        "deltas": ["Hello"]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_final_is_different_text",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello Goodbye\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "Just the final",
+        "deltas": []
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_final_only",
+      "output_canon": "{\"not_empty_before\":false,\"taken\":\"Just the final\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": null,
+        "deltas": []
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_empty",
+      "output_canon": "{\"not_empty_before\":false,\"taken\":\"\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": null,
+        "deltas": [
+          null,
+          "",
+          "kept"
+        ]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_null_and_empty_deltas_ignored",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"kept\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": null,
+        "deltas": ["a\u0000b\u0007c"]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_strips_control_chars",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"abc\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": null,
+        "deltas": ["line1\r\nline2\rline3"]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_normalizes_crlf",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"line1\\nline2line3\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "final_text": "hello world and more",
+        "deltas": ["Hello World"]
+      },
+      "fn": "turn_transcript_buffer",
+      "project": "",
+      "id": "buffer_case_insensitive_prefix_keeps_buffered_casing",
+      "output_canon": "{\"not_empty_before\":true,\"taken\":\"Hello World and more\",\"not_empty_after\":false}"
+    },
+    {
+      "args": {
+        "seed_key": "drill-7|uk|female",
+        "gender": null,
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_stable_gemini",
+      "output_canon": "{\"name\":\"Autonoe\",\"gender\":\"female\"}"
+    },
+    {
+      "args": {
+        "seed_key": "drill-7|uk|female",
+        "gender": "female",
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_female_constraint",
+      "output_canon": "{\"name\":\"Autonoe\",\"gender\":\"female\"}"
+    },
+    {
+      "args": {
+        "seed_key": "drill-7|uk|male",
+        "gender": "m",
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_male_constraint",
+      "output_canon": "{\"name\":\"Achird\",\"gender\":\"male\"}"
+    },
+    {
+      "args": {
+        "seed_key": "drill-7|uk|female",
+        "gender": "female",
+        "provider": "openai"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_openai",
+      "output_canon": "{\"name\":\"shimmer\",\"gender\":\"female\"}"
+    },
+    {
+      "args": {
+        "seed_key": "a-very-long-seed-key-that-overflows-a-32-bit-hash-several-times-over",
+        "gender": null,
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_long_seed_wraps",
+      "output_canon": "{\"name\":\"Sadachbia\",\"gender\":\"male\"}"
+    },
+    {
+      "args": {
+        "seed_key": "",
+        "gender": null,
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_empty_seed",
+      "output_canon": "{\"name\":\"Zephyr\",\"gender\":\"female\"}"
+    },
+    {
+      "args": {
+        "seed_key": "x",
+        "gender": "nonbinary",
+        "provider": "gemini"
+      },
+      "fn": "voice_for_key",
+      "project": "",
+      "id": "voice_key_unknown_gender_is_unconstrained",
+      "output_canon": "{\"name\":\"Zephyr\",\"gender\":\"female\"}"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{\"gender\":\"female\"}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_encounter_female",
+      "output_canon": "\"female\""
+    },
+    {
+      "args": {
+        "mode": "follow_up",
+        "case_json": "{\"gender\":\"M\"}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_follow_up_male",
+      "output_canon": "\"male\""
+    },
+    {
+      "args": {
+        "mode": "survival",
+        "case_json": "{\"voice_gender_preference\":\"female\"}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_survival_preference",
+      "output_canon": "\"female\""
+    },
+    {
+      "args": {
+        "mode": "survival",
+        "case_json": "{\"gender\":\"female\"}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_survival_ignores_patient_gender",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "mode": "interview",
+        "case_json": "{\"gender\":\"female\"}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_interview_unconstrained",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{not json"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_malformed_json",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{}"
+      },
+      "fn": "gender_constraint_for",
+      "project": "",
+      "id": "constraint_missing_field",
+      "output_canon": "null"
+    },
+    {
+      "args": {"provider": "gemini"},
+      "fn": "voices_for",
+      "project": "",
+      "id": "pool_gemini",
+      "output_canon": "[{\"name\":\"Zephyr\",\"gender\":\"female\"},{\"name\":\"Puck\",\"gender\":\"male\"},{\"name\":\"Charon\",\"gender\":\"male\"},{\"name\":\"Kore\",\"gender\":\"female\"},{\"name\":\"Fenrir\",\"gender\":\"male\"},{\"name\":\"Leda\",\"gender\":\"female\"},{\"name\":\"Orus\",\"gender\":\"male\"},{\"name\":\"Aoede\",\"gender\":\"female\"},{\"name\":\"Callirrhoe\",\"gender\":\"female\"},{\"name\":\"Autonoe\",\"gender\":\"female\"},{\"name\":\"Enceladus\",\"gender\":\"male\"},{\"name\":\"Iapetus\",\"gender\":\"male\"},{\"name\":\"Umbriel\",\"gender\":\"male\"},{\"name\":\"Algieba\",\"gender\":\"male\"},{\"name\":\"Despina\",\"gender\":\"female\"},{\"name\":\"Erinome\",\"gender\":\"female\"},{\"name\":\"Algenib\",\"gender\":\"male\"},{\"name\":\"Rasalgethi\",\"gender\":\"male\"},{\"name\":\"Laomedeia\",\"gender\":\"female\"},{\"name\":\"Achernar\",\"gender\":\"female\"},{\"name\":\"Alnilam\",\"gender\":\"male\"},{\"name\":\"Schedar\",\"gender\":\"male\"},{\"name\":\"Gacrux\",\"gender\":\"female\"},{\"name\":\"Pulcherrima\",\"gender\":\"female\"},{\"name\":\"Achird\",\"gender\":\"male\"},{\"name\":\"Zubenelgenubi\",\"gender\":\"male\"},{\"name\":\"Vindemiatrix\",\"gender\":\"female\"},{\"name\":\"Sadachbia\",\"gender\":\"male\"},{\"name\":\"Sadaltager\",\"gender\":\"male\"},{\"name\":\"Sulafat\",\"gender\":\"female\"}]"
+    },
+    {
+      "args": {"provider": "openai"},
+      "fn": "voices_for",
+      "project": "",
+      "id": "pool_openai",
+      "output_canon": "[{\"name\":\"alloy\",\"gender\":\"male\"},{\"name\":\"ash\",\"gender\":\"male\"},{\"name\":\"ballad\",\"gender\":\"male\"},{\"name\":\"cedar\",\"gender\":\"male\"},{\"name\":\"coral\",\"gender\":\"female\"},{\"name\":\"echo\",\"gender\":\"male\"},{\"name\":\"marin\",\"gender\":\"female\"},{\"name\":\"sage\",\"gender\":\"female\"},{\"name\":\"shimmer\",\"gender\":\"female\"},{\"name\":\"verse\",\"gender\":\"male\"}]"
+    },
+    {
+      "args": {"provider": "mock"},
+      "fn": "voices_for",
+      "project": "",
+      "id": "pool_unknown_provider_is_gemini",
+      "output_canon": "[{\"name\":\"Zephyr\",\"gender\":\"female\"},{\"name\":\"Puck\",\"gender\":\"male\"},{\"name\":\"Charon\",\"gender\":\"male\"},{\"name\":\"Kore\",\"gender\":\"female\"},{\"name\":\"Fenrir\",\"gender\":\"male\"},{\"name\":\"Leda\",\"gender\":\"female\"},{\"name\":\"Orus\",\"gender\":\"male\"},{\"name\":\"Aoede\",\"gender\":\"female\"},{\"name\":\"Callirrhoe\",\"gender\":\"female\"},{\"name\":\"Autonoe\",\"gender\":\"female\"},{\"name\":\"Enceladus\",\"gender\":\"male\"},{\"name\":\"Iapetus\",\"gender\":\"male\"},{\"name\":\"Umbriel\",\"gender\":\"male\"},{\"name\":\"Algieba\",\"gender\":\"male\"},{\"name\":\"Despina\",\"gender\":\"female\"},{\"name\":\"Erinome\",\"gender\":\"female\"},{\"name\":\"Algenib\",\"gender\":\"male\"},{\"name\":\"Rasalgethi\",\"gender\":\"male\"},{\"name\":\"Laomedeia\",\"gender\":\"female\"},{\"name\":\"Achernar\",\"gender\":\"female\"},{\"name\":\"Alnilam\",\"gender\":\"male\"},{\"name\":\"Schedar\",\"gender\":\"male\"},{\"name\":\"Gacrux\",\"gender\":\"female\"},{\"name\":\"Pulcherrima\",\"gender\":\"female\"},{\"name\":\"Achird\",\"gender\":\"male\"},{\"name\":\"Zubenelgenubi\",\"gender\":\"male\"},{\"name\":\"Vindemiatrix\",\"gender\":\"female\"},{\"name\":\"Sadachbia\",\"gender\":\"male\"},{\"name\":\"Sadaltager\",\"gender\":\"male\"},{\"name\":\"Sulafat\",\"gender\":\"female\"}]"
+    }
+  ],
+  "case_count": 69,
+  "module": "voice_session_core"
+}

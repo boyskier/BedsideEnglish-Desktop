@@ -1,0 +1,901 @@
+{
+  "python_source": "app/analysis/pronunciation_lab.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": true
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_comfortable_blocks_all",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 5,
+          "confidence": 0.95,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": true
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_comfortable_blocks_even_a_grounded_word",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_grounded_by_uncertain_word",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "warfarin",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_target_not_in_transcript",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "None",
+            "accuracy": 92,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_no_specialist_issue",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "None",
+            "accuracy": 64.9,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_low_accuracy_alone_is_an_issue",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"This word was not reliably caught by the blind listener. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "None",
+            "accuracy": 65,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_accuracy_at_threshold_is_not",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Omission",
+            "accuracy": null,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_null_accuracy_with_error_type",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener missed this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take metoprolol twenty five milligrams daily.",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["nothing"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "daily",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_ungrounded_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_grounded_by_missing_token",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": [],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "take",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_short_token_not_grounded_by_absence",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [
+              {
+                "phoneme": "m",
+                "accuracy": 90
+              },
+              {
+                "phoneme": "ow",
+                "accuracy": 20
+              },
+              {
+                "phoneme": "l",
+                "accuracy": 55
+              }
+            ],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_weakest_phoneme_in_tip",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Keep the /ow/ portion distinct, then say the whole word once at normal speed.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [
+              {
+                "phoneme": "a",
+                "accuracy": 30
+              },
+              {
+                "phoneme": "b",
+                "accuracy": 30
+              }
+            ],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_phoneme_tie_keeps_first",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Keep the /a/ portion distinct, then say the whole word once at normal speed.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [
+              {
+                "phoneme": "m",
+                "accuracy": null
+              },
+              {
+                "phoneme": "ow",
+                "accuracy": null
+              }
+            ],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_unscored_phonemes_ignored",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [{
+              "phoneme": "  ",
+              "accuracy": 10
+            }],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_blank_weakest_phoneme_falls_back",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Omission",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_omission_is_major",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener missed this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Insertion",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_insertion_wording",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"An extra sound or word may have obscured the message. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Whatever",
+            "accuracy": 40,
+            "end_ms": 2000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 1000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_unknown_error_type_wording",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"This word was not reliably caught by the blind listener. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 9000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 0
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_window_too_long_dropped",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": null,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": null
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_window_missing_bounds",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [{
+            "error_type": "Mispronunciation",
+            "accuracy": 40,
+            "end_ms": 1000,
+            "word": "metoprolol",
+            "phonemes": [],
+            "start_ms": 5000
+          }]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_window_inverted",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":null,\"end_ms\":null}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "metoprolol",
+              "phonemes": [],
+              "start_ms": 1000
+            },
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "Metoprolol",
+              "phonemes": [],
+              "start_ms": 1000
+            }
+          ]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_dedupes_same_target",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: metoprolol\",\"corrected\":\"metoprolol\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"major\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "alpha bravo charlie delta echo",
+          "heard_transcript": "x",
+          "comprehensibility": 2,
+          "confidence": 0.5,
+          "turn_index": 1,
+          "uncertain_words": [
+            "alpha",
+            "bravo",
+            "charlie",
+            "delta",
+            "echo"
+          ],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": [
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "alpha",
+              "phonemes": [],
+              "start_ms": 1000
+            },
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "bravo",
+              "phonemes": [],
+              "start_ms": 1000
+            },
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "charlie",
+              "phonemes": [],
+              "start_ms": 1000
+            },
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "delta",
+              "phonemes": [],
+              "start_ms": 1000
+            },
+            {
+              "error_type": "Mispronunciation",
+              "accuracy": 40,
+              "end_ms": 2000,
+              "word": "echo",
+              "phonemes": [],
+              "start_ms": 1000
+            }
+          ]
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "alpha bravo charlie delta echo"
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_caps_at_three",
+      "output_canon": "[{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: alpha\",\"corrected\":\"alpha\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000},{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: bravo\",\"corrected\":\"bravo\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000},{\"turn_index\":1,\"original\":\"Blind listener did not reliably catch: charlie\",\"corrected\":\"charlie\",\"explanation\":\"The blind listener did not reliably identify this word. Tip: Say the word once in a short phrase, keeping every syllable audible.\",\"category\":\"pronunciation\",\"severity\":\"moderate\",\"confidence\":0.8,\"pattern\":\"other\",\"start_ms\":1000,\"end_ms\":2000}]"
+    },
+    {
+      "args": {
+        "blind": {
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        },
+        "evidence": {
+          "recognized_text": "recognized",
+          "words": []
+        },
+        "source": {
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }
+      },
+      "fn": "corrections_from_azure_evidence",
+      "project": "",
+      "id": "azure_no_words",
+      "output_canon": "[]"
+    }
+  ],
+  "case_count": 24,
+  "module": "pronunciation_lab_azure"
+}

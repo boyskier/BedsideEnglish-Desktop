@@ -1,0 +1,581 @@
+{
+  "module": "scoring_calibration",
+  "python_source": "app/analysis/scoring_calibration.py",
+  "generated_by": "tools/golden/cases/scoring_calibration.py",
+  "case_count": 7,
+  "cases": [
+    {
+      "id": "high_confidence_long_transcript_strong_checklist",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {
+            "grammar": 8.0,
+            "fluency": 7.5,
+            "accuracy": 8.5
+          },
+          "checklist_results": [
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "asked about onset"
+            },
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "asked about radiation"
+            },
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "checked red flags"
+            },
+            {
+              "required": true,
+              "passed": false,
+              "evidence": ""
+            }
+          ]
+        },
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          }
+        ]
+      },
+      "output_canon": "{\"confidence\":\"high\",\"avg_score\":8,\"practice_percent\":80,\"practice_band\":\"strong\",\"evidence_rate\":1,\"user_word_count\":209,\"flags\":[],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    },
+    {
+      "id": "medium_confidence_mid_length",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {
+            "grammar": 6.0,
+            "fluency": 6.5
+          },
+          "checklist_results": [
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "x"
+            },
+            {
+              "required": true,
+              "passed": false,
+              "evidence": ""
+            }
+          ]
+        },
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          }
+        ]
+      },
+      "output_canon": "{\"confidence\":\"medium\",\"avg_score\":6.2,\"practice_percent\":62,\"practice_band\":\"borderline\",\"evidence_rate\":1,\"user_word_count\":95,\"flags\":[],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    },
+    {
+      "id": "low_confidence_short_transcript",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {
+            "grammar": 5.0
+          },
+          "checklist_results": [
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "x"
+            }
+          ]
+        },
+        "transcript": [
+          {
+            "role": "user",
+            "text": "just a few words here"
+          }
+        ]
+      },
+      "output_canon": "{\"confidence\":\"low\",\"avg_score\":5,\"practice_percent\":50,\"practice_band\":\"high risk\",\"evidence_rate\":1,\"user_word_count\":5,\"flags\":[\"short_transcript\"],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    },
+    {
+      "id": "missing_scores_forces_low",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {},
+          "checklist_results": []
+        },
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          }
+        ]
+      },
+      "output_canon": "{\"confidence\":\"low\",\"avg_score\":null,\"practice_percent\":null,\"practice_band\":null,\"evidence_rate\":0,\"user_word_count\":209,\"flags\":[\"missing_scores\"],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    },
+    {
+      "id": "exam_mode_adds_not_official_flag",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {
+            "grammar": 7.0,
+            "fluency": 7.0
+          },
+          "checklist_results": [
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "a"
+            },
+            {
+              "required": true,
+              "passed": true,
+              "evidence": "b"
+            }
+          ]
+        },
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          }
+        ],
+        "case_data": {
+          "exam_mode": true
+        }
+      },
+      "output_canon": "{\"confidence\":\"high\",\"avg_score\":7,\"practice_percent\":70,\"practice_band\":\"likely pass range\",\"evidence_rate\":1,\"user_word_count\":209,\"flags\":[\"practice_estimate_not_official\"],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    },
+    {
+      "id": "everyday_case_no_checklist_uses_scores_as_evidence",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {
+          "overall_scores": {
+            "naturalness": 8.0,
+            "interaction": 7.5
+          },
+          "checklist_results": []
+        },
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in today?"
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          },
+          {
+            "role": "user",
+            "text": "word word word word word word word word word word word word word word word word word word word"
+          },
+          {
+            "role": "assistant",
+            "text": "I see, tell me more."
+          }
+        ],
+        "case_data": {
+          "analysis_domain": "everyday"
+        }
+      },
+      "output_canon": "{\"confidence\":\"high\",\"avg_score\":7.8,\"practice_percent\":78,\"practice_band\":\"functional with a clear next step\",\"evidence_rate\":1,\"user_word_count\":209,\"flags\":[],\"notice\":\"Scores are AI-estimated everyday speaking feedback, not a proficiency test. Use the cited turns, unaided listening evidence, and repeated retries to judge progress.\"}"
+    },
+    {
+      "id": "empty_everything",
+      "fn": "build_score_reliability",
+      "args": {
+        "analysis": {},
+        "transcript": []
+      },
+      "output_canon": "{\"confidence\":\"low\",\"avg_score\":null,\"practice_percent\":null,\"practice_band\":null,\"evidence_rate\":0,\"user_word_count\":0,\"flags\":[\"short_transcript\",\"missing_scores\"],\"notice\":\"Scores are AI-estimated practice feedback, not an official OET, OSCE, residency, or institutional result. Use checklist evidence and trend over repeated attempts to judge readiness.\"}"
+    }
+  ]
+}

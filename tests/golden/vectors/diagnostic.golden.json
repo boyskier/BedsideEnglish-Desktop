@@ -1,0 +1,178 @@
+{
+  "module": "diagnostic",
+  "python_source": "app/analysis/diagnostic.py",
+  "generated_by": "tools/golden/cases/diagnostic.py",
+  "case_count": 9,
+  "cases": [
+    {
+      "id": "diagnostic_no_scored_sessions",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": []
+      },
+      "output_canon": "{\"has_profile\":false,\"level\":\"Not diagnosed\",\"summary\":\"Run the 10-minute diagnostic to generate a personal roadmap.\",\"priorities\":[\"Run diagnostic\",\"Complete one patient encounter\",\"Review first corrections\"]}"
+    },
+    {
+      "id": "diagnostic_unscored_sessions_only",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "cardio_001",
+            "created_at": "2026-01-10T09:00:00"
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":false,\"level\":\"Not diagnosed\",\"summary\":\"Run the 10-minute diagnostic to generate a personal roadmap.\",\"priorities\":[\"Run diagnostic\",\"Complete one patient encounter\",\"Review first corrections\"]}"
+    },
+    {
+      "id": "diagnostic_baseline_profile",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026-01-15T10:00:00",
+            "grammar_score": 6,
+            "medical_accuracy_score": 7,
+            "clinical_reasoning_score": 5,
+            "professionalism_score": 8,
+            "fluency_score": 6
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"B1-B2 developing communicator\",\"overall\":6.4,\"averages\":{\"grammar\":6,\"medical vocabulary\":7,\"structure\":5,\"rapport\":8,\"fluency\":6},\"last_diagnostic\":\"2026-01-15\",\"summary\":\"Estimated level: B1-B2 developing communicator. Overall practice score 6.4/10.\",\"priorities\":[\"Raise structure from 5.0/10\",\"Raise grammar from 6.0/10\",\"Raise fluency from 6.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_prefers_baseline_over_recent",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "cardio_001",
+            "created_at": "2026-02-01T10:00:00",
+            "grammar_score": 9,
+            "medical_accuracy_score": 9,
+            "clinical_reasoning_score": 9,
+            "professionalism_score": 9,
+            "fluency_score": 9
+          },
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026-01-15T10:00:00",
+            "grammar_score": 6,
+            "medical_accuracy_score": 7,
+            "clinical_reasoning_score": 5,
+            "professionalism_score": 8,
+            "fluency_score": 6
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"B1-B2 developing communicator\",\"overall\":6.4,\"averages\":{\"grammar\":6,\"medical vocabulary\":7,\"structure\":5,\"rapport\":8,\"fluency\":6},\"last_diagnostic\":\"2026-01-15\",\"summary\":\"Estimated level: B1-B2 developing communicator. Overall practice score 6.4/10.\",\"priorities\":[\"Raise structure from 5.0/10\",\"Raise grammar from 6.0/10\",\"Raise fluency from 6.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_recent_scored_average_no_baseline",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "cardio_001",
+            "created_at": "2026-03-02T10:00:00",
+            "grammar_score": 7,
+            "medical_accuracy_score": 8,
+            "clinical_reasoning_score": 6,
+            "professionalism_score": 7,
+            "fluency_score": 8
+          },
+          {
+            "case_id": "resp_002",
+            "created_at": "2026-03-01T10:00:00",
+            "grammar_score": 9,
+            "medical_accuracy_score": 8,
+            "clinical_reasoning_score": 8,
+            "professionalism_score": 9,
+            "fluency_score": 8
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"B2+ clinical communicator\",\"overall\":7.8,\"averages\":{\"grammar\":8,\"medical vocabulary\":8,\"structure\":7,\"rapport\":8,\"fluency\":8},\"last_diagnostic\":\"2026-03-02\",\"summary\":\"Estimated level: B2+ clinical communicator. Overall practice score 7.8/10.\",\"priorities\":[\"Raise structure from 7.0/10\",\"Raise grammar from 8.0/10\",\"Raise medical vocabulary from 8.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_high_level_c1",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026-01-15T10:00:00",
+            "grammar_score": 9,
+            "medical_accuracy_score": 9,
+            "clinical_reasoning_score": 8,
+            "professionalism_score": 9,
+            "fluency_score": 8
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"C1 clinical communicator\",\"overall\":8.6,\"averages\":{\"grammar\":9,\"medical vocabulary\":9,\"structure\":8,\"rapport\":9,\"fluency\":8},\"last_diagnostic\":\"2026-01-15\",\"summary\":\"Estimated level: C1 clinical communicator. Overall practice score 8.6/10.\",\"priorities\":[\"Raise structure from 8.0/10\",\"Raise fluency from 8.0/10\",\"Raise grammar from 9.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_excludes_everyday_survival_session",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "mode": "survival",
+            "grammar_score": 3,
+            "created_at": "2026-01-20T10:00:00"
+          },
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026-01-15T10:00:00",
+            "grammar_score": 6,
+            "medical_accuracy_score": 7,
+            "clinical_reasoning_score": 5,
+            "professionalism_score": 8,
+            "fluency_score": 6
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"B1-B2 developing communicator\",\"overall\":6.4,\"averages\":{\"grammar\":6,\"medical vocabulary\":7,\"structure\":5,\"rapport\":8,\"fluency\":6},\"last_diagnostic\":\"2026-01-15\",\"summary\":\"Estimated level: B1-B2 developing communicator. Overall practice score 6.4/10.\",\"priorities\":[\"Raise structure from 5.0/10\",\"Raise grammar from 6.0/10\",\"Raise fluency from 6.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_low_level_a2b1",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026-01-15T10:00:00",
+            "grammar_score": 4,
+            "medical_accuracy_score": 5,
+            "clinical_reasoning_score": 4,
+            "professionalism_score": 5,
+            "fluency_score": 4
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"A2-B1 supported communicator\",\"overall\":4.4,\"averages\":{\"grammar\":4,\"medical vocabulary\":5,\"structure\":4,\"rapport\":5,\"fluency\":4},\"last_diagnostic\":\"2026-01-15\",\"summary\":\"Estimated level: A2-B1 supported communicator. Overall practice score 4.4/10.\",\"priorities\":[\"Raise grammar from 4.0/10\",\"Raise structure from 4.0/10\",\"Raise fluency from 4.0/10\"]}"
+    },
+    {
+      "id": "diagnostic_malformed_date_falls_back_to_prefix",
+      "fn": "build_diagnostic_profile",
+      "args": {
+        "sessions": [
+          {
+            "case_id": "diagnostic_english_baseline",
+            "created_at": "2026/07/16 09:30",
+            "grammar_score": 6,
+            "medical_accuracy_score": 7,
+            "clinical_reasoning_score": 5,
+            "professionalism_score": 8,
+            "fluency_score": 6
+          }
+        ]
+      },
+      "output_canon": "{\"has_profile\":true,\"level\":\"B1-B2 developing communicator\",\"overall\":6.4,\"averages\":{\"grammar\":6,\"medical vocabulary\":7,\"structure\":5,\"rapport\":8,\"fluency\":6},\"last_diagnostic\":\"2026/07/16\",\"summary\":\"Estimated level: B1-B2 developing communicator. Overall practice score 6.4/10.\",\"priorities\":[\"Raise structure from 5.0/10\",\"Raise grammar from 6.0/10\",\"Raise fluency from 6.0/10\"]}"
+    }
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "python_source": "app/analysis/say_it.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "phrase": "Hello There",
+        "category": "Greeting"
+      },
+      "fn": "phrase_id",
+      "project": "",
+      "id": "pid_basic",
+      "output_canon": "\"greeting|hello there\""
+    },
+    {
+      "args": {
+        "phrase": "  hello there  ",
+        "category": "  greeting "
+      },
+      "fn": "phrase_id",
+      "project": "",
+      "id": "pid_padded",
+      "output_canon": "\"greeting|hello there\""
+    },
+    {
+      "args": {"raw_json": "{\"a|b\":{\"attempts\":2,\"comfortablePasses\":1,\"consecutivePasses\":1,\n                    \"lastOutcome\":\"COMFORTABLE\",\"focusWords\":[\"dose\",\" \"],\n                    \"nextReviewDate\":\"2026-08-19\",\"mastered\":false}}"},
+      "fn": "read_progress",
+      "project": "",
+      "id": "read_progress_valid",
+      "output_canon": "{\"a|b\":{\"attempts\":2,\"comfortablePasses\":1,\"consecutivePasses\":1,\"lastOutcome\":\"COMFORTABLE\",\"focusWords\":[\"dose\"],\"nextReviewDate\":\"2026-08-19\",\"mastered\":false}}"
+    },
+    {
+      "args": {"raw_json": ""},
+      "fn": "read_progress",
+      "project": "",
+      "id": "read_progress_empty",
+      "output_canon": "{}"
+    },
+    {
+      "args": {"raw_json": "not json"},
+      "fn": "read_progress",
+      "project": "",
+      "id": "read_progress_malformed",
+      "output_canon": "{}"
+    },
+    {
+      "args": {"raw_json": "{\"a|b\":{\"attempts\":-4,\"comfortablePasses\":-1,\"consecutivePasses\":-2}}"},
+      "fn": "read_progress",
+      "project": "",
+      "id": "read_progress_negatives_clamped",
+      "output_canon": "{\"a|b\":{\"attempts\":0,\"comfortablePasses\":0,\"consecutivePasses\":0,\"lastOutcome\":\"\",\"focusWords\":[],\"nextReviewDate\":\"\",\"mastered\":false}}"
+    },
+    {
+      "args": {
+        "focus_words": [],
+        "previous": null,
+        "today": "2026-08-16",
+        "outcome": "comfortable"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_first_pass",
+      "output_canon": "{\"attempts\":1,\"comfortablePasses\":1,\"consecutivePasses\":1,\"lastOutcome\":\"COMFORTABLE\",\"focusWords\":[],\"nextReviewDate\":\"2026-08-19\",\"mastered\":false}"
+    },
+    {
+      "args": {
+        "focus_words": [],
+        "previous": {
+          "nextReviewDate": "2026-08-19",
+          "consecutivePasses": 1,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 1,
+          "focusWords": [],
+          "mastered": false,
+          "attempts": 1
+        },
+        "today": "2026-08-16",
+        "outcome": "comfortable"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_second_pass_masters",
+      "output_canon": "{\"attempts\":2,\"comfortablePasses\":2,\"consecutivePasses\":2,\"lastOutcome\":\"COMFORTABLE\",\"focusWords\":[],\"nextReviewDate\":\"2026-08-30\",\"mastered\":true}"
+    },
+    {
+      "args": {
+        "focus_words": [
+          "lisinopril",
+          "fifteen"
+        ],
+        "previous": {
+          "nextReviewDate": "2026-08-19",
+          "consecutivePasses": 1,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 1,
+          "focusWords": [],
+          "mastered": false,
+          "attempts": 1
+        },
+        "today": "2026-08-16",
+        "outcome": "effortful"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_failure_resets_streak",
+      "output_canon": "{\"attempts\":2,\"comfortablePasses\":1,\"consecutivePasses\":0,\"lastOutcome\":\"EFFORTFUL\",\"focusWords\":[\"lisinopril\",\"fifteen\"],\"nextReviewDate\":\"2026-08-16\",\"mastered\":false}"
+    },
+    {
+      "args": {
+        "focus_words": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "previous": null,
+        "today": "2026-08-16",
+        "outcome": "effortful"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_focus_words_capped",
+      "output_canon": "{\"attempts\":1,\"comfortablePasses\":0,\"consecutivePasses\":0,\"lastOutcome\":\"EFFORTFUL\",\"focusWords\":[\"a\",\"b\",\"c\"],\"nextReviewDate\":\"2026-08-16\",\"mastered\":false}"
+    },
+    {
+      "args": {
+        "focus_words": ["fifty"],
+        "previous": {
+          "nextReviewDate": "2026-08-19",
+          "consecutivePasses": 1,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 1,
+          "focusWords": [],
+          "mastered": false,
+          "attempts": 1
+        },
+        "today": "2026-08-16",
+        "outcome": "critical_mismatch"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_critical_mismatch",
+      "output_canon": "{\"attempts\":2,\"comfortablePasses\":1,\"consecutivePasses\":0,\"lastOutcome\":\"CRITICAL_MISMATCH\",\"focusWords\":[\"fifty\"],\"nextReviewDate\":\"2026-08-16\",\"mastered\":false}"
+    },
+    {
+      "args": {
+        "focus_words": [],
+        "previous": {
+          "nextReviewDate": "2026-08-19",
+          "consecutivePasses": 1,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 1,
+          "focusWords": [],
+          "mastered": false,
+          "attempts": 1
+        },
+        "today": "2026-08-16",
+        "outcome": "could_not_assess"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_could_not_assess_is_noop",
+      "output_canon": "{\"attempts\":1,\"comfortablePasses\":1,\"consecutivePasses\":1,\"lastOutcome\":\"COMFORTABLE\",\"focusWords\":[],\"nextReviewDate\":\"2026-08-19\",\"mastered\":false}"
+    },
+    {
+      "args": {
+        "focus_words": [],
+        "previous": null,
+        "today": "2026-08-16",
+        "outcome": "could_not_assess"
+      },
+      "fn": "record_attempt",
+      "project": "",
+      "id": "record_could_not_assess_on_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "today": "2026-08-16",
+        "progress": null
+      },
+      "fn": "priority",
+      "project": "",
+      "id": "priority_never_attempted",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "today": "2026-08-16",
+        "progress": {"attempts": 0}
+      },
+      "fn": "priority",
+      "project": "",
+      "id": "priority_zero_attempts",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "today": "2026-08-16",
+        "progress": {
+          "nextReviewDate": "2026-08-10",
+          "consecutivePasses": 0,
+          "lastOutcome": "EFFORTFUL",
+          "comfortablePasses": 0,
+          "focusWords": ["lisinopril"],
+          "mastered": false,
+          "attempts": 2
+        }
+      },
+      "fn": "priority",
+      "project": "",
+      "id": "priority_due_now",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "today": "2026-08-16",
+        "progress": {
+          "nextReviewDate": "2026-08-19",
+          "consecutivePasses": 1,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 1,
+          "focusWords": [],
+          "mastered": false,
+          "attempts": 1
+        }
+      },
+      "fn": "priority",
+      "project": "",
+      "id": "priority_not_yet_due",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "today": "2026-08-16",
+        "progress": {
+          "nextReviewDate": "2026-08-30",
+          "consecutivePasses": 2,
+          "lastOutcome": "COMFORTABLE",
+          "comfortablePasses": 3,
+          "focusWords": [],
+          "mastered": true,
+          "attempts": 3
+        }
+      },
+      "fn": "priority",
+      "project": "",
+      "id": "priority_mastered_last",
+      "output_canon": "3"
+    },
+    {
+      "args": {"raw_json": "{\"a|b\":[{\"path\":\"p/1.m4a\",\"durationMs\":900,\"recordedAt\":100,\"outcome\":\"COMFORTABLE\"},\n                    {\"path\":\"p/2.m4a\",\"recordedAt\":300}]}"},
+      "fn": "read_takes",
+      "project": "",
+      "id": "read_takes_valid",
+      "output_canon": "{\"a|b\":[{\"path\":\"p/2.m4a\",\"durationMs\":0,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"p/1.m4a\",\"durationMs\":900,\"recordedAt\":100,\"outcome\":\"COMFORTABLE\"}]}"
+    },
+    {
+      "args": {"raw_json": "{\"a|b\":[{\"durationMs\":900,\"recordedAt\":100}]}"},
+      "fn": "read_takes",
+      "project": "",
+      "id": "read_takes_drops_pathless",
+      "output_canon": "{}"
+    },
+    {
+      "args": {"raw_json": ""},
+      "fn": "read_takes",
+      "project": "",
+      "id": "read_takes_empty",
+      "output_canon": "{}"
+    },
+    {
+      "args": {"raw_json": "not json"},
+      "fn": "read_takes",
+      "project": "",
+      "id": "read_takes_malformed",
+      "output_canon": "{}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "a/4.m4a",
+          "recordedAt": 400,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_newest_first",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/4.m4a\",\"durationMs\":1000,\"recordedAt\":400,\"outcome\":\"\"},{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"}]},\"evicted\":[{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "a/4.m4a",
+          "recordedAt": 400,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_evicts_over_per_phrase_cap",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/4.m4a\",\"durationMs\":1000,\"recordedAt\":400,\"outcome\":\"\"},{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"}]},\"evicted\":[{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "a/2.m4a",
+          "recordedAt": 400,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_replaces_same_path",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":400,\"outcome\":\"\"},{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]},\"evicted\":[]}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "c/1.m4a",
+          "recordedAt": 500,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "new|phrase"
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_new_phrase",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}],\"new|phrase\":[{\"path\":\"c/1.m4a\",\"durationMs\":1000,\"recordedAt\":500,\"outcome\":\"\"}]},\"evicted\":[]}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "c/1.m4a",
+          "recordedAt": 500,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "  "
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_blank_phrase_ignored",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]},\"evicted\":[]}"
+    },
+    {
+      "args": {
+        "take": {
+          "path": "",
+          "recordedAt": 500,
+          "durationMs": 1000,
+          "outcome": ""
+        },
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "add_take",
+      "project": "",
+      "id": "add_blank_path_ignored",
+      "output_canon": "{\"log\":{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]},\"evicted\":[]}"
+    },
+    {
+      "args": {
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there",
+        "outcome": "COMFORTABLE"
+      },
+      "fn": "tag_latest",
+      "project": "",
+      "id": "tag_newest",
+      "output_canon": "{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"COMFORTABLE\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "nope|nope",
+        "outcome": "COMFORTABLE"
+      },
+      "fn": "tag_latest",
+      "project": "",
+      "id": "tag_missing_phrase",
+      "output_canon": "{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "path": "a/2.m4a",
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "remove_take",
+      "project": "",
+      "id": "remove_one",
+      "output_canon": "{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "path": "b/1.m4a",
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "closing|see you"
+      },
+      "fn": "remove_take",
+      "project": "",
+      "id": "remove_last_drops_key",
+      "output_canon": "{\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    },
+    {
+      "args": {
+        "path": "zzz.m4a",
+        "log": {
+          "greeting|hello there": [
+            {
+              "path": "a/3.m4a",
+              "recordedAt": 300,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/2.m4a",
+              "recordedAt": 200,
+              "durationMs": 1000,
+              "outcome": ""
+            },
+            {
+              "path": "a/1.m4a",
+              "recordedAt": 100,
+              "durationMs": 1000,
+              "outcome": ""
+            }
+          ],
+          "closing|see you": [{
+            "path": "b/1.m4a",
+            "recordedAt": 150,
+            "durationMs": 1000,
+            "outcome": ""
+          }]
+        },
+        "phrase_id_value": "greeting|hello there"
+      },
+      "fn": "remove_take",
+      "project": "",
+      "id": "remove_unknown_path",
+      "output_canon": "{\"closing|see you\":[{\"path\":\"b/1.m4a\",\"durationMs\":1000,\"recordedAt\":150,\"outcome\":\"\"}],\"greeting|hello there\":[{\"path\":\"a/3.m4a\",\"durationMs\":1000,\"recordedAt\":300,\"outcome\":\"\"},{\"path\":\"a/2.m4a\",\"durationMs\":1000,\"recordedAt\":200,\"outcome\":\"\"},{\"path\":\"a/1.m4a\",\"durationMs\":1000,\"recordedAt\":100,\"outcome\":\"\"}]}"
+    }
+  ],
+  "case_count": 33,
+  "module": "say_it"
+}

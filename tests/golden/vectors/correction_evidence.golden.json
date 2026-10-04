@@ -1,0 +1,887 @@
+{
+  "python_source": "app/analysis/correction_evidence.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"value": "I have a headache"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_plain",
+      "output_canon": "\"i have a headache\""
+    },
+    {
+      "args": {"value": "Doctor, I have -- a headache!"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_punctuation",
+      "output_canon": "\"doctor i have a headache\""
+    },
+    {
+      "args": {"value": "I don't have pain"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_apostrophe_kept",
+      "output_canon": "\"i don't have pain\""
+    },
+    {
+      "args": {"value": "2 tablets a day"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_digits_kept",
+      "output_canon": "\"2 tablets a day\""
+    },
+    {
+      "args": {"value": "  I   have \t headache \n"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_collapses_whitespace",
+      "output_canon": "\"i have headache\""
+    },
+    {
+      "args": {"value": ""},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"value": "!!! ???"},
+      "fn": "normalize_for_evidence",
+      "project": "",
+      "id": "norm_only_punctuation",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"role": "user"},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_user",
+      "output_canon": "true"
+    },
+    {
+      "args": {"role": "Doctor"},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_doctor",
+      "output_canon": "true"
+    },
+    {
+      "args": {"role": "  learner "},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_learner",
+      "output_canon": "true"
+    },
+    {
+      "args": {"role": "assistant"},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_assistant",
+      "output_canon": "false"
+    },
+    {
+      "args": {"role": "patient"},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_patient",
+      "output_canon": "false"
+    },
+    {
+      "args": {"role": ""},
+      "fn": "is_learner_role",
+      "project": "",
+      "id": "role_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"raw": "articles"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_canonical",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {"raw": "article"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_alias_singular_article",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {"raw": "tense"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_alias_tense",
+      "output_canon": "\"verb_tense\""
+    },
+    {
+      "args": {"raw": "vocabulary"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_alias_vocabulary",
+      "output_canon": "\"word_choice\""
+    },
+    {
+      "args": {"raw": "word-order"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_alias_hyphen",
+      "output_canon": "\"word_order\""
+    },
+    {
+      "args": {"raw": "word choice"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_alias_space",
+      "output_canon": "\"word_choice\""
+    },
+    {
+      "args": {"raw": "pronunciation"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_pronunciation_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "pronunciation_stress"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_pronunciation_prefix_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "gibberish"},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_unknown_becomes_other",
+      "output_canon": "\"other\""
+    },
+    {
+      "args": {"raw": ""},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_empty_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": null},
+      "fn": "sanitize_text_category",
+      "project": "",
+      "id": "cat_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "style"},
+      "fn": "sanitize_feedback_type",
+      "project": "",
+      "id": "ftype_style",
+      "output_canon": "\"style\""
+    },
+    {
+      "args": {"raw": "  STYLE "},
+      "fn": "sanitize_feedback_type",
+      "project": "",
+      "id": "ftype_style_padded",
+      "output_canon": "\"style\""
+    },
+    {
+      "args": {"raw": "error"},
+      "fn": "sanitize_feedback_type",
+      "project": "",
+      "id": "ftype_error",
+      "output_canon": "\"error\""
+    },
+    {
+      "args": {"raw": "whatever"},
+      "fn": "sanitize_feedback_type",
+      "project": "",
+      "id": "ftype_unknown_is_error",
+      "output_canon": "\"error\""
+    },
+    {
+      "args": {"raw": null},
+      "fn": "sanitize_feedback_type",
+      "project": "",
+      "id": "ftype_null_is_error",
+      "output_canon": "\"error\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "corrected": "I have a headache"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_article_insert",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "original": "allergic with penicillin",
+        "corrected": "allergic to penicillin"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_preposition_swap",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "original": "same text",
+        "corrected": "same text"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_identical_rejected",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "original": "",
+        "corrected": "something"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_empty_before",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "original": "something",
+        "corrected": ""
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_empty_after",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "original": "pain",
+        "corrected": "the patient reports severe crushing substernal chest pain radiating"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_length_gap_too_wide",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "original": "he no have fever and cough bad since yesterday morning",
+        "corrected": "she denies fever but reports a worsening cough since last night"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_full_rewrite_rejected",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "original": "a b c",
+        "corrected": "x y z"
+      },
+      "fn": "is_atomic_minimal_edit",
+      "project": "",
+      "id": "atomic_short_pair_allowance",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": 1
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_index_confirmed",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": 2
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_index_wrong_turn_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "brings you in",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": 0
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_index_non_learner_rejected",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "describe the pain",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": 3
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_doctor_role_accepted",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": 9
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_index_out_of_range",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": null
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_recovered_when_unique",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "transcript": [
+          [
+            "user",
+            "I have headache"
+          ],
+          [
+            "user",
+            "I have headache"
+          ]
+        ],
+        "requested_turn_index": null
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_ambiguous_not_recovered",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "appendicitis",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": null
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_not_found",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "   ",
+        "transcript": [
+          [
+            "assistant",
+            "What brings you in today?"
+          ],
+          [
+            "user",
+            "I have headache since two day."
+          ],
+          [
+            "assistant",
+            "How severe is it?"
+          ],
+          [
+            "doctor",
+            "Can you describe the pain, please?"
+          ],
+          [
+            "user",
+            "It is very bad, doctor."
+          ]
+        ],
+        "requested_turn_index": null
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_blank_needle",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "day",
+        "transcript": [[
+          "user",
+          "See you today"
+        ]],
+        "requested_turn_index": null
+      },
+      "fn": "grounded_turn_index",
+      "project": "",
+      "id": "ground_token_boundary",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "prepositions.with_to_to",
+        "category": "prepositions"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_ok",
+      "output_canon": "\"prepositions.with_to_to\""
+    },
+    {
+      "args": {
+        "raw": "articles.missing_definite",
+        "category": "prepositions"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_family_mismatch",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "articles-missing_definite",
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_hyphen_normalized",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "articles.missing definite",
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_spaces_normalized",
+      "output_canon": "\"articles.missing_definite\""
+    },
+    {
+      "args": {
+        "raw": "articles",
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_too_shallow",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "a.b.c.d.e",
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_too_deep",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "1rticles.missing",
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_leading_digit",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": "articles.missing",
+        "category": ""
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_blank_category",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": null,
+        "category": "articles"
+      },
+      "fn": "sanitize_pattern_id",
+      "project": "",
+      "id": "sanitize_id_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "x",
+        "raw": "articles.missing_definite",
+        "category": "articles",
+        "corrected": "y"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_uses_valid_raw",
+      "output_canon": "\"articles.missing_definite\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "raw": "BOGUS ID",
+        "category": "articles",
+        "corrected": "I have a headache"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_ignores_invalid_raw",
+      "output_canon": "\"articles.missing_indefinite\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "raw": null,
+        "category": "articles",
+        "corrected": "I have a headache"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_articles_indefinite",
+      "output_canon": "\"articles.missing_indefinite\""
+    },
+    {
+      "args": {
+        "original": "Pain is in chest",
+        "raw": null,
+        "category": "articles",
+        "corrected": "The pain is in chest"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_articles_definite",
+      "output_canon": "\"articles.missing_definite\""
+    },
+    {
+      "args": {
+        "original": "I have a fever",
+        "raw": null,
+        "category": "articles",
+        "corrected": "I have fever"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_articles_unnecessary",
+      "output_canon": "\"articles.unnecessary\""
+    },
+    {
+      "args": {
+        "original": "I have a fever",
+        "raw": null,
+        "category": "articles",
+        "corrected": "I have the fever"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_articles_choice",
+      "output_canon": "\"articles.choice\""
+    },
+    {
+      "args": {
+        "original": "two tablet",
+        "raw": null,
+        "category": "plurals",
+        "corrected": "two tablets"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_plurals_missing",
+      "output_canon": "\"plurals.missing_plural\""
+    },
+    {
+      "args": {
+        "original": "many informations",
+        "raw": null,
+        "category": "plurals",
+        "corrected": "much information"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_plurals_countability",
+      "output_canon": "\"plurals.countability\""
+    },
+    {
+      "args": {
+        "original": "When the pain start",
+        "raw": null,
+        "category": "verb_tense",
+        "corrected": "When did the pain start"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_tense_auxiliary",
+      "output_canon": "\"verb_tense.missing_auxiliary\""
+    },
+    {
+      "args": {
+        "original": "I go yesterday",
+        "raw": null,
+        "category": "verb_tense",
+        "corrected": "I went yesterday"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_tense_aspect",
+      "output_canon": "\"verb_tense.tense_aspect\""
+    },
+    {
+      "args": {
+        "original": "allergic with penicillin",
+        "raw": null,
+        "category": "prepositions",
+        "corrected": "allergic to penicillin"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_preposition_pair",
+      "output_canon": "\"prepositions.with_to_to\""
+    },
+    {
+      "args": {
+        "original": "allergic penicillin",
+        "raw": null,
+        "category": "prepositions",
+        "corrected": "allergic to penicillin"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_preposition_selection",
+      "output_canon": "\"prepositions.selection\""
+    },
+    {
+      "args": {
+        "original": "you are taking",
+        "raw": null,
+        "category": "word_order",
+        "corrected": "are you taking"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_word_order",
+      "output_canon": "\"word_order.question_or_clause\""
+    },
+    {
+      "args": {
+        "original": "eat medicine",
+        "raw": null,
+        "category": "word_choice",
+        "corrected": "take medicine"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_word_choice",
+      "output_canon": "\"word_choice.collocation\""
+    },
+    {
+      "args": {
+        "original": "remove the gips",
+        "raw": null,
+        "category": "konglish",
+        "corrected": "remove the cast"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_konglish",
+      "output_canon": "\"konglish.contextual_lexeme\""
+    },
+    {
+      "args": {
+        "original": "Sit here",
+        "raw": null,
+        "category": "register",
+        "corrected": "Could you have a seat"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_register",
+      "output_canon": "\"register.pragmatic_softening\""
+    },
+    {
+      "args": {
+        "original": "abc",
+        "raw": null,
+        "category": "gibberish",
+        "corrected": "the patient seems quite stable today"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_other_surface",
+      "output_canon": "\"other.surface_the_patient_seems_quite\""
+    },
+    {
+      "args": {
+        "original": "abc",
+        "raw": null,
+        "category": "gibberish",
+        "corrected": "!!!"
+      },
+      "fn": "derive_pattern_id",
+      "project": "",
+      "id": "derive_other_surface_blank",
+      "output_canon": "\"other.surface_unclassified\""
+    }
+  ],
+  "case_count": 74,
+  "module": "correction_evidence"
+}

@@ -127,8 +127,8 @@ class TeachbackTab(SessionBase):
                     transcript, t("teachback.transcript_fetched", "Transcript fetched — condense it before starting."),
                     self._yt_btn, "🎬 Fetch YT transcript"))
             except Exception as e:
-                self.parent_frame.after(0, lambda: self._on_ingest_error(
-                    str(e), self._yt_btn, "🎬 Fetch YT transcript"))
+                self.parent_frame.after(0, lambda msg=str(e): self._on_ingest_error(
+                    msg, self._yt_btn, "🎬 Fetch YT transcript"))
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -152,8 +152,8 @@ class TeachbackTab(SessionBase):
                 self.parent_frame.after(0, lambda: self._on_ingest_done(
                     outline, note, self._condense_btn, "✨ Condense (my API key)"))
             except Exception as e:
-                self.parent_frame.after(0, lambda: self._on_ingest_error(
-                    str(e), self._condense_btn, "✨ Condense (my API key)"))
+                self.parent_frame.after(0, lambda msg=str(e): self._on_ingest_error(
+                    msg, self._condense_btn, "✨ Condense (my API key)"))
 
         threading.Thread(target=worker, daemon=True).start()
 

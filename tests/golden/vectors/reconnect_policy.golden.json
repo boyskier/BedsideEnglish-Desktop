@@ -1,0 +1,158 @@
+{
+  "python_source": "app/voice/reconnect_policy.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {},
+      "fn": "backoff_schedule",
+      "project": "",
+      "id": "schedule",
+      "output_canon": "[1000,2000,4000,8000,16000]"
+    },
+    {
+      "args": {"attempt": 1},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_first_attempt",
+      "output_canon": "1000"
+    },
+    {
+      "args": {"attempt": 2},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_second_attempt",
+      "output_canon": "2000"
+    },
+    {
+      "args": {"attempt": 3},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_third_attempt",
+      "output_canon": "4000"
+    },
+    {
+      "args": {"attempt": 4},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_fourth_attempt",
+      "output_canon": "8000"
+    },
+    {
+      "args": {"attempt": 5},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_fifth_attempt_is_the_ceiling",
+      "output_canon": "16000"
+    },
+    {
+      "args": {"attempt": 9},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_beyond_the_schedule_holds_at_the_ceiling",
+      "output_canon": "16000"
+    },
+    {
+      "args": {"attempt": 0},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_for_attempt_zero_is_the_base",
+      "output_canon": "1000"
+    },
+    {
+      "args": {"attempt": -3},
+      "fn": "delay_before_attempt",
+      "project": "",
+      "id": "delay_for_a_negative_attempt_is_the_base",
+      "output_canon": "1000"
+    },
+    {
+      "args": {"attempt": 1},
+      "fn": "attempt_status",
+      "project": "",
+      "id": "status_first_attempt",
+      "output_canon": "\"Connection lost \u2014 your transcript is safe. Retrying\u2026 (attempt 1 of 5)\""
+    },
+    {
+      "args": {"attempt": 5},
+      "fn": "attempt_status",
+      "project": "",
+      "id": "status_last_attempt",
+      "output_canon": "\"Connection lost \u2014 your transcript is safe. Retrying\u2026 (attempt 5 of 5)\""
+    },
+    {
+      "args": {},
+      "fn": "exhausted_status",
+      "project": "",
+      "id": "exhausted_status",
+      "output_canon": "\"Couldn't reconnect after 5 attempts. Your transcript is saved \u2014 end the session to analyze what you have.\""
+    },
+    {
+      "args": {
+        "running": true,
+        "normal_closure": false,
+        "attempt": 4
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "retry_before_the_last_attempt",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "running": true,
+        "normal_closure": false,
+        "attempt": 5
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "retry_stops_at_the_last_attempt",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "running": true,
+        "normal_closure": false,
+        "attempt": 6
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "retry_stops_past_the_last_attempt",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "running": true,
+        "normal_closure": true,
+        "attempt": 1
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "a_closure_we_asked_for_is_not_a_failure",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "running": false,
+        "normal_closure": false,
+        "attempt": 1
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "a_stopped_session_is_not_retried",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "running": true,
+        "normal_closure": false,
+        "attempt": 0
+      },
+      "fn": "should_retry",
+      "project": "",
+      "id": "retry_from_zero",
+      "output_canon": "true"
+    }
+  ],
+  "case_count": 18,
+  "module": "reconnect_policy"
+}

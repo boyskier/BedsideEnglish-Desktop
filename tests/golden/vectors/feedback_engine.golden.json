@@ -1,0 +1,128 @@
+{
+  "module": "feedback_engine",
+  "python_source": "app/analysis/feedback_engine.py",
+  "generated_by": "tools/golden/cases/feedback_engine.py",
+  "case_count": 9,
+  "cases": [
+    {
+      "id": "both_metrics_present_straightforward",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": 8.0,
+          "accuracy": 7.0
+        },
+        "self_scores": {
+          "grammar": 6.0,
+          "accuracy": 7.5
+        }
+      },
+      "output_canon": "{\"grammar\":2,\"accuracy\":-0.5}"
+    },
+    {
+      "id": "fluency_falls_back_to_communication_fluency",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "fluency": 7.0
+        },
+        "self_scores": {
+          "communication_fluency": 5.0
+        }
+      },
+      "output_canon": "{\"fluency\":2}"
+    },
+    {
+      "id": "communication_fluency_falls_back_to_fluency",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "communication_fluency": 6.5
+        },
+        "self_scores": {
+          "fluency": 8.0
+        }
+      },
+      "output_canon": "{\"communication_fluency\":-1.5}"
+    },
+    {
+      "id": "missing_self_key_is_skipped",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": 8.0,
+          "empathy": 7.0
+        },
+        "self_scores": {
+          "grammar": 6.0
+        }
+      },
+      "output_canon": "{\"grammar\":2}"
+    },
+    {
+      "id": "non_numeric_values_are_skipped_both_sides",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": "n/a",
+          "accuracy": 7.0,
+          "fluency": 6.0
+        },
+        "self_scores": {
+          "grammar": 5.0,
+          "accuracy": "skip",
+          "fluency": 4.0
+        }
+      },
+      "output_canon": "{\"fluency\":2}"
+    },
+    {
+      "id": "half_to_even_tie_rounds_down",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": 8.5
+        },
+        "self_scores": {
+          "grammar": 6.25
+        }
+      },
+      "output_canon": "{\"grammar\":2.2}"
+    },
+    {
+      "id": "negative_delta",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": 6.0
+        },
+        "self_scores": {
+          "grammar": 6.5
+        }
+      },
+      "output_canon": "{\"grammar\":-0.5}"
+    },
+    {
+      "id": "empty_inputs",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {},
+        "self_scores": {}
+      },
+      "output_canon": "{}"
+    },
+    {
+      "id": "string_numeric_values_are_coerced",
+      "fn": "_compute_self_delta",
+      "args": {
+        "ai_scores": {
+          "grammar": "8.0"
+        },
+        "self_scores": {
+          "grammar": "6.0"
+        }
+      },
+      "output_canon": "{\"grammar\":2}"
+    }
+  ]
+}

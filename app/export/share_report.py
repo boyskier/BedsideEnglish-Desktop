@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from datetime import datetime, date
 
+from app.analysis import score_scale
+
 
 def _analysis(session: dict) -> dict:
     raw = session.get("raw_claude_response")
@@ -49,7 +51,7 @@ def build_share_card(session: dict) -> str:
         f"Mode: {str(session.get('mode') or 'session').title()}",
     ]
     if avg is not None:
-        lines.append(f"Average practice score: {avg:.1f}/10")
+        lines.append(f"Average practice score: {score_scale.to_ten(avg):.1f}/10")
     if reliability.get("confidence"):
         lines.append(f"Score confidence: {reliability['confidence']} (AI-estimated practice feedback)")
     if fluency.get("wpm"):

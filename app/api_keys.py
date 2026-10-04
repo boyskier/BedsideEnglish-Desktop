@@ -150,16 +150,65 @@ def voice_key_missing(backend: str) -> bool:
     return not active_key(provider)
 
 
-def looks_like_gemini_key(value: str) -> bool:
+_PASTE_PREFIXES = ("GEMINI_API_KEY=", "GOOGLE_API_KEY=")
+
+
+def normalize_pasted_gemini_key(value: str | None) -> str:
+    """Strip the wrappers a copied key commonly arrives in.
+
+    Clipboard contents often include an environment-variable prefix or the
+    quotes around it, copied straight out of setup documentation. Those are
+    harmless packaging, not part of the token, and rejecting them told the
+    learner their perfectly good key was invalid.
+
+    Internal whitespace is deliberately preserved so validation can still reject
+    a genuinely mangled paste. Ported from the Android upstream (ledger LOG-28).
+    """
+    normalized = (value or "").strip()
+    for prefix in _PASTE_PREFIXES:
+        if normalized[:len(prefix)].upper() == prefix:
+            normalized = normalized[len(prefix):].strip()
+            break
+    if len(normalized) >= 2 and normalized[0] == normalized[-1] and normalized[0] in "\"'":
+        normalized = normalized[1:-1].strip()
+    return normalized
+
+
+def looks_like_gemini_key(value: str | None) -> bool:
     """Cheap offline format check (no network) for live onboarding feedback.
 
     Google AI Studio keys currently look like ``AIza...`` and are ~39 chars. We
-    accept that, or any reasonably long space-free token, so the check stays
+    accept that, or any reasonably long whitespace-free token, so the check stays
     permissive if Google's format shifts.
     """
-    v = (value or "").strip()
-    if not v or " " in v:
+    v = normalize_pasted_gemini_key(value)
+    if not v or any(ch.isspace() for ch in v):
         return False
     if v.startswith("AIza") and len(v) >= 30:
+        return True
+    return len(v) >= 30
+
+
+def looks_like_openai_key(value: str | None) -> bool:
+    """Same cheap offline check as :func:`looks_like_gemini_key`, for OpenAI.
+
+    Current OpenAI keys start with ``sk-`` (project keys look like
+    ``sk-proj-...``); any long whitespace-free token is also accepted so this
+    does not break if the format shifts.
+    """
+    v = (value or "").strip()
+    if not v or any(ch.isspace() for ch in v):
+        return False
+    if v.startswith("sk-") and len(v) >= 20:
+        return True
+    return len(v) >= 30
+
+
+def looks_like_claude_key(value: str | None) -> bool:
+    """Same cheap offline check, for Claude/Anthropic (``sk-ant-api03-...``)."""
+    v = (value or "").strip()
+    if not v or any(ch.isspace() for ch in v):
+        return False
+    if v.startswith("sk-ant-") and len(v) >= 20:
         return True
     return len(v) >= 30

@@ -1,0 +1,848 @@
+{
+  "python_source": "app/analysis/redo_transfer.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "I go hospital",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "I went to the hospital yesterday"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_single",
+      "output_canon": "[{\"original\":\"I go hospital\",\"corrected\":\"I went to the hospital yesterday\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [
+          {
+            "original": "a one",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "alpha one"
+          },
+          {
+            "original": "b two",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "bravo two"
+          },
+          {
+            "original": "c three",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "charlie three"
+          }
+        ]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_keeps_analysis_order",
+      "output_canon": "[{\"original\":\"a one\",\"corrected\":\"alpha one\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"b two\",\"corrected\":\"bravo two\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"c three\",\"corrected\":\"charlie three\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [
+          {
+            "original": "a one",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "alpha one"
+          },
+          {
+            "original": "b two",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "bravo two"
+          },
+          {
+            "original": "c three",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "charlie three"
+          },
+          {
+            "original": "d four",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "delta four"
+          }
+        ]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_caps_at_max",
+      "output_canon": "[{\"original\":\"a one\",\"corrected\":\"alpha one\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"b two\",\"corrected\":\"bravo two\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"c three\",\"corrected\":\"charlie three\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 1,
+        "candidates": [
+          {
+            "original": "a one",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "alpha one"
+          },
+          {
+            "original": "b two",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "bravo two"
+          }
+        ]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_max_one",
+      "output_canon": "[{\"original\":\"a one\",\"corrected\":\"alpha one\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 0,
+        "candidates": [{
+          "original": "a one",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "alpha one"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_max_zero",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": -1,
+        "candidates": [{
+          "original": "a one",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "alpha one"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_max_negative",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": []
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_empty_input",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"candidates": [
+        {
+          "original": "origin 1",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 1"
+        },
+        {
+          "original": "origin 2",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 2"
+        },
+        {
+          "original": "origin 3",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 3"
+        },
+        {
+          "original": "origin 4",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 4"
+        },
+        {
+          "original": "origin 5",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 5"
+        },
+        {
+          "original": "origin 6",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "corrected number 6"
+        }
+      ]},
+      "fn": "select_redo_targets_default",
+      "project": "",
+      "id": "redo_default_cap",
+      "output_canon": "[{\"original\":\"origin 1\",\"corrected\":\"corrected number 1\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"origin 2\",\"corrected\":\"corrected number 2\",\"explanation\":\"why\",\"category\":\"grammar\"},{\"original\":\"origin 3\",\"corrected\":\"corrected number 3\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "   ",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "I went to the hospital yesterday"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_blank_original_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "I go hospital",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "  "
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_blank_corrected_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "  I go hospital  ",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "  I went to the hospital yesterday  "
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_trims_both_sides",
+      "output_canon": "[{\"original\":\"I go hospital\",\"corrected\":\"I went to the hospital yesterday\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "Same thing!",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "same thing"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_noop_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "Take it now",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "Take it now."
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_punctuation_only_change_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "take it now",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "TAKE IT NOW"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_case_only_change_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [
+          {
+            "original": "a one",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "alpha one"
+          },
+          {
+            "original": "different origin",
+            "explanation": "why",
+            "category": "grammar",
+            "corrected": "Alpha  one!"
+          }
+        ]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_dedupes_same_corrected",
+      "output_canon": "[{\"original\":\"a one\",\"corrected\":\"alpha one\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "short",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_corrected_too_long_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "short",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_corrected_at_word_limit_kept",
+      "output_canon": "[{\"original\":\"short\",\"corrected\":\"word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24\",\"explanation\":\"why\",\"category\":\"grammar\"}]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "real",
+          "explanation": "why",
+          "category": "grammar",
+          "corrected": "!!!"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_normalizes_to_nothing_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "max_targets": 3,
+        "candidates": [{
+          "original": "I go hospital",
+          "explanation": "past tense",
+          "category": "grammar:tense",
+          "corrected": "I went to the hospital yesterday"
+        }]
+      },
+      "fn": "select_redo_targets",
+      "project": "",
+      "id": "redo_preserves_explanation_and_category",
+      "output_canon": "[{\"original\":\"I go hospital\",\"corrected\":\"I went to the hospital yesterday\",\"explanation\":\"past tense\",\"category\":\"grammar:tense\"}]"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_statement_clinical",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Are you taking any other medications?"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_question_clinical",
+      "output_canon": "{\"frame_id\":\"clinical_history_gap\",\"scenario\":\"A patient is in front of you and this information is still missing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Are you taking any other medications?\\\"\",\"target_phrase\":\"Are you taking any other medications?\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Please take one tablet every morning."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_instruction_clinical",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Please take one tablet every morning.\\\"\",\"target_phrase\":\"Please take one tablet every morning.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I understand this must be difficult for you."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_empathy_clinical",
+      "output_canon": "{\"frame_id\":\"clinical_empathy\",\"scenario\":\"The patient has just expressed fear or frustration. Respond before continuing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I understand this must be difficult for you.\\\"\",\"target_phrase\":\"I understand this must be difficult for you.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "everyday",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_statement_everyday",
+      "output_canon": "{\"frame_id\":\"neighbor_hallway\",\"scenario\":\"Your neighbor stops you in the hallway for a quick chat.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "everyday",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Are you taking any other medications?"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_question_everyday",
+      "output_canon": "{\"frame_id\":\"everyday_information_gap\",\"scenario\":\"You need this exact information to continue the conversation.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Are you taking any other medications?\\\"\",\"target_phrase\":\"Are you taking any other medications?\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "everyday",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Please take one tablet every morning."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_instruction_everyday",
+      "output_canon": "{\"frame_id\":\"everyday_request\",\"scenario\":\"The other person needs one clear request or next step.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Please take one tablet every morning.\\\"\",\"target_phrase\":\"Please take one tablet every morning.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "everyday",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I understand this must be difficult for you."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_empathy_everyday",
+      "output_canon": "{\"frame_id\":\"everyday_support\",\"scenario\":\"A friend has just shared a concern and waits for your response.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I understand this must be difficult for you.\\\"\",\"target_phrase\":\"I understand this must be difficult for you.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "survival",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_survival_stays_clinical",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "  EveryDay  ",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_domain_cased",
+      "output_canon": "{\"frame_id\":\"neighbor_hallway\",\"scenario\":\"Your neighbor stops you in the hallway for a quick chat.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "oet",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_unknown_domain",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Are you worried about this?"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_question_beats_empathy",
+      "output_canon": "{\"frame_id\":\"clinical_history_gap\",\"scenario\":\"A patient is in front of you and this information is still missing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Are you worried about this?\\\"\",\"target_phrase\":\"Are you worried about this?\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Please tell me if you are worried."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_instruction_beats_empathy",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Please tell me if you are worried.\\\"\",\"target_phrase\":\"Please tell me if you are worried.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Don't take this with food."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_dont_apostrophe",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Don't take this with food.\\\"\",\"target_phrase\":\"Don't take this with food.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Do not take this with food."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_do_not_spelled_out",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Do not take this with food.\\\"\",\"target_phrase\":\"Do not take this with food.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "You should rest for two days."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_you_should",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"You should rest for two days.\\\"\",\"target_phrase\":\"You should rest for two days.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "You need to come back on Friday."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_you_need",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"You need to come back on Friday.\\\"\",\"target_phrase\":\"You need to come back on Friday.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Take one tablet every morning."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_take_prefix",
+      "output_canon": "{\"frame_id\":\"clinical_next_step\",\"scenario\":\"The patient needs one unambiguous next step before leaving.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Take one tablet every morning.\\\"\",\"target_phrase\":\"Take one tablet every morning.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Sorry to keep you waiting."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_empathy_sorry",
+      "output_canon": "{\"frame_id\":\"clinical_empathy\",\"scenario\":\"The patient has just expressed fear or frustration. Respond before continuing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Sorry to keep you waiting.\\\"\",\"target_phrase\":\"Sorry to keep you waiting.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "Your concern makes sense."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_empathy_concern",
+      "output_canon": "{\"frame_id\":\"clinical_empathy\",\"scenario\":\"The patient has just expressed fear or frustration. Respond before continuing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"Your concern makes sense.\\\"\",\"target_phrase\":\"Your concern makes sense.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "This is a misunderstanding."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_marker_inside_word_still_matches",
+      "output_canon": "{\"frame_id\":\"clinical_empathy\",\"scenario\":\"The patient has just expressed fear or frustration. Respond before continuing.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"This is a misunderstanding.\\\"\",\"target_phrase\":\"This is a misunderstanding.\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_0",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 1,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_1",
+      "output_canon": "{\"frame_id\":\"didnt_understand\",\"scenario\":\"Your patient says: \\\"Sorry doctor, I didn't understand \u2014 could you say that again?\\\"\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 9,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_9",
+      "output_canon": "{\"frame_id\":\"osce_examiner\",\"scenario\":\"An OSCE examiner watches silently as the simulated patient waits for you to speak.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 10,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_wraps",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": -1,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_negative",
+      "output_canon": "{\"frame_id\":\"osce_examiner\",\"scenario\":\"An OSCE examiner watches silently as the simulated patient waits for you to speak.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": -13,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_negative_large",
+      "output_canon": "{\"frame_id\":\"anxious_call\",\"scenario\":\"A patient calls the clinic after hours, clearly anxious, and asks you what to do.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "everyday",
+        "category": "",
+        "variant_index": 7,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_variant_everyday_wraps",
+      "output_canon": "{\"frame_id\":\"coworker_lunch\",\"scenario\":\"A coworker at lunch asks what you were just talking about.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "past_simple",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_pattern_cue",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\" (focus: past_simple)\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "grammar:tense",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_category_cue",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\" (focus: grammar:tense)\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "past_simple",
+        "domain": "clinical",
+        "category": "grammar:tense",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_pattern_beats_category",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\" (focus: past_simple)\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "   ",
+        "domain": "clinical",
+        "category": "grammar:tense",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_blank_pattern_falls_back",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\" (focus: grammar:tense)\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "  ",
+        "domain": "clinical",
+        "category": "  ",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_both_blank_no_cue",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": " past_simple ",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "I went to the hospital yesterday"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_padded_pattern_kept_raw",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\" (focus:  past_simple )\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "   I went to the hospital yesterday   "
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_trims_target",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"I went to the hospital yesterday\\\"\",\"target_phrase\":\"I went to the hospital yesterday\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": ""
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_empty_target",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"\\\"\",\"target_phrase\":\"\"}"
+    },
+    {
+      "args": {
+        "pattern_id": "",
+        "domain": "clinical",
+        "category": "",
+        "variant_index": 0,
+        "corrected": "   "
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_blank_target",
+      "output_canon": "{\"frame_id\":\"worried_patient\",\"scenario\":\"A worried patient looks at you and asks what is going on.\",\"instruction\":\"Respond out loud in this situation. Preserve the reusable form: \\\"\\\"\",\"target_phrase\":\"\"}"
+    }
+  ],
+  "case_count": 56,
+  "module": "redo_transfer"
+}

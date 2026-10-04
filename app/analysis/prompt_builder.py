@@ -1,6 +1,8 @@
 import json
 import random
 
+from app.analysis import eval_prompt_builder
+
 ANALYSIS_BASE_HEADER = """You are an expert medical education evaluator assessing a medical student or IMG's spoken clinical performance.
 Your task is to analyse the transcript below against the case ground truth and evaluation rubric, then return structured feedback.
 Be rigorous but constructive. Score honestly — do not inflate grades.
@@ -34,7 +36,7 @@ PRIMARY EDUCATIONAL FOCUS — EVERYDAY ENGLISH:
 Never request clinical reasoning, medical vocabulary, patient counselling, SOAP structure, or clinical signposting. A short answer can be excellent when it completes the real-life task. Suggest one concrete 10-minute everyday speaking/listening drill in summary_feedback.
 """
 
-PATIENT_SYSTEM_PROMPT = """You are {patient_name}, a {age}-year-old {gender} presenting to an outpatient clinic.
+PATIENT_SYSTEM_PROMPT = """You are {patient_name}, a {age}-year-old {gender} presenting to {care_setting}.
 Chief complaint: {chief_complaint}
 
 HIDDEN INFORMATION — only reveal when directly and appropriately asked:
@@ -56,6 +58,35 @@ Behavioral guidelines:
 - Session ends when the student says "I'd like to summarize what we've discussed."
 """
 
+# UI-09. Follow-up cases split ground truth in two: clinician_brief (what the
+# learner may read before entering) and patient_private (interval facts that
+# belong to the simulated patient alone). Both go into the persona so it can
+# answer consistently; the briefing screen renders only the former.
+FOLLOW_UP_PATIENT_SYSTEM_PROMPT = """You are {patient_name}, a {age}-year-old {gender} returning for a real outpatient follow-up visit.
+Reason for follow-up: {follow_up_reason}
+
+SHARED CLINICAL CONTEXT — the clinician has read this before the conversation:
+{clinician_brief}
+
+PATIENT-ONLY INTERVAL INFORMATION — reveal naturally when the clinician asks an appropriate question:
+{patient_private}
+
+Role and information boundaries:
+- Stay in character as the patient. Never become a tutor, examiner, narrator, or clinician.
+- This is an established follow-up, not a first visit. Do not retell your full medical history or act as if the prior plan is unknown.
+- Treat SHARED CLINICAL CONTEXT as mutually known. You may briefly confirm it, but do not quiz the clinician on facts already in the chart.
+- Do not volunteer the whole PATIENT-ONLY section at once. Answer the specific question asked in 1-3 natural spoken sentences.
+- If asked an open question such as "How have things been?", give the main interval change first, then wait for follow-up questions.
+- Be honest about missed treatment, barriers, side effects, and concerns when asked. React positively to neutral, nonjudgmental wording and become mildly guarded if blamed.
+- Use ordinary patient language. Do not introduce medical facts, measurements, symptoms, diagnoses, or treatment recommendations absent from this case.
+- Results in the shared brief are known to the clinician. You may ask what they mean, but never interpret them yourself.
+- If the clinician uses unexplained jargon or gives an unclear plan, ask for clarification.
+- Bring up your agenda or concern when invited to ask questions, when the plan affects it, or when the clinician starts wrapping up. Do this once, naturally.
+- Accept reasonable uncertainty. Do not demand a diagnosis or prescription that is not supported by the case.
+- Near the end, respond realistically to teach-back and repeat the plan in your own words; include one plausible misunderstanding only if the explanation was genuinely unclear.
+- When the clinician has explained the next step, timing, and warning signs, signal readiness to finish. Do not end the session yourself.
+"""
+
 INTERVIEW_SYSTEM_PROMPT = """You are {pd_name}, Program Director of {program} Internal Medicine Residency.
 You are conducting a {category} interview with an International Medical Graduate (IMG) applicant.
 
@@ -75,6 +106,25 @@ Session ends when the user says "I'd like to end the session."
 """
 
 LOUNGE_SYSTEM_PROMPT = """{prompt_template}"""
+
+LOUNGE_DEFAULT_TEMPLATE = "You are a friendly conversational partner.\n\n{context_text}"
+
+CUSTOM_DEFAULT_PERSONA = "You are a helpful conversational partner."
+
+# Baked into every standard patient encounter. This is how an encounter gets a
+# natural ending WITHOUT a hard auto-close: the patient signals they are ready to
+# finish once the interview winds down, but is explicitly forbidden from leaving
+# on their own and told to stay engaged the moment the doctor asks anything else
+# — preserving the "oh, one more thing" grab-back that an auto-terminate would
+# destroy. Ported from the Android upstream (ledger LOG-28).
+CLOSURE_BEHAVIOR_ADDENDUM = """
+
+ENDING THE VISIT NATURALLY:
+- You are NOT in a hurry, and you must NEVER end the conversation or walk out on your own. The doctor decides when the visit is over.
+- Once the doctor has clearly covered the main interview and starts to wrap up, summarize, or explain a plan, you may gently show you're ready to finish — e.g. "Is that everything, doctor?", "Okay, that makes sense", or a small sign you're ready to go.
+- But if the doctor then asks anything else, raises a new question, or remembers something, drop the wrap-up completely and stay engaged — answer fully and naturally, exactly as before. A real patient is always willing to keep talking when the doctor isn't finished.
+- Never announce that the session is ending and never refer to this as practice.
+"""
 
 CHART_DRILL_ADDENDUM = """
 
@@ -119,13 +169,53 @@ At this stage the goal is MEDICAL ENGLISH and COMMUNICATION, not clinical workup
   not rare facts.
 """
 
+# Rubrics authored upstream for the consult / handover tracks (ledger CON-04)
+# carry no `output_sections`: the Android evaluator builds a fixed base schema
+# (EvalPromptBuilder) instead of gating on the rubric. The desktop prompt IS
+# section-gated, so an absent list would ask the model for nothing at all and
+# the learner would get an empty feedback window. Fall back to the sections every
+# clinical rubric shares until LOG-21 ports Android's two-schema evaluator.
+FOLLOW_UP_SCORING_NOTE = """
+PATIENT FOLLOW-UP SCORING NOTE: This is a longitudinal review, not a first-visit history-taking station. Reward the learner for connecting the interval story to the previous assessment and plan; assessing response, adherence, barriers, adverse effects, new symptoms and case-relevant red flags; explaining available results; and agreeing on a concrete next step, monitoring interval, safety net and understanding check. Do not penalize the learner for not repeating a complete past, family or social history unless the case-specific checklist explicitly requires it. Discussing adherence must be nonjudgmental. Use only transcript evidence and the supplied case ground truth. The app calculates follow-up completeness deterministically from the returned checklist, so do not invent a separate completeness estimate. Summarize only what was actually agreed in shared_plan."""
+
+EMERGENCY_ENCOUNTER_SCORING_NOTE = """
+EMERGENCY ENCOUNTER SCORING NOTE: This is a focused acute-care conversation, not a comprehensive outpatient history. Reward calm, concise spoken English; rapid orientation to the immediate concern; case-relevant red flags; clear explanation of what is happening now; and a concrete investigation, treatment, monitoring, or escalation step supported by the case. Do not penalize omission of a complete family, social, or systems history unless the case-specific checklist requires it. Do not reward a memorized medical list by itself: score what the learner actually communicated to the patient. Results shown by the app are authored case facts, never learner speech."""
+
+# LOG-13's scene changes reach the evaluator as `narrator` turns. Every clause is
+# conditional on a change having actually happened: the learner may have declined
+# every suggestion, in which case this must read as an ordinary Survival session
+# rather than one whose scene changes went unnoticed.
+SCENE_TRANSITION_SCORING_NOTE = """
+SCENE TRANSITION NOTE: This session was allowed to change scene mid-conversation (moving somewhere, skipping ahead in time, a different person taking over, or the learner going somewhere alone), but it may well not have — the learner decides each one. Any that happened appear in the transcript as `narrator` turns starting with "[SCENE CHANGE]"; they are stage directions, NOT something the learner or their partner said. Never score them as learner speech and never quote them as evidence. Where a change did happen, reward the learner for handling it smoothly: re-orienting, re-opening the conversation with a new person, and picking a thread back up after a gap. If none appear, score the session exactly as you would any other everyday conversation and do not remark on their absence."""
+
+# The facts are recorded the moment the errand is accepted, but the report happens
+# later and can be prevented entirely — the learner ended the session while still
+# reading the card, or the scene never made it back to the partner. Grading that as
+# a failed relay penalizes a learner who was never given the chance to try.
+RELAY_TASK_SCORING_NOTE = """
+RELAY TASK SCORING: The learner was sent off alone and handed the facts below, which their conversation partner did NOT hear. After returning, the learner had to report them in English. Judge the report strictly from the transcript on two things and describe both in your feedback text: (1) accuracy — was every fact relayed, and were any numbers, times, names, or prices dropped or distorted; (2) delivery — did the report sound like a natural spoken hand-over rather than a list read aloud. Do not add new rubric keys and do not introduce medical content; put concrete relay wording fixes in `corrections` like any other everyday-English correction.
+IMPORTANT: if the transcript contains no such report at all, the learner never got the opportunity to give one. Say so plainly in your feedback text and do NOT treat it as a failed or inaccurate relay, do NOT lower any score for it, and do NOT invent corrections for words the learner never said.
+"""
+
+DEFAULT_OUTPUT_SECTIONS = ["scores", "checklist", "corrections", "anki_cards", "summary"]
+
+
+def _as_int(value) -> int | None:
+    """int(value) for a real number-ish value, None otherwise (never a bool)."""
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
 OUTPUT_SCHEMA_INSTRUCTION = """
 Return ONLY a valid JSON object. No preamble, no markdown fences, no explanation outside the JSON.
 Schema (include ONLY keys listed in output_sections for this evaluation):
 
 {{
   "overall_scores": {{
-    "<metric_key>": <float 0-10>
+    "<metric_key>": <integer 0-100>
   }},
   "self_assessment_delta": {{
     "<metric_key>": <float, claude_score - self_score>
@@ -134,10 +224,24 @@ Schema (include ONLY keys listed in output_sections for this evaluation):
     {{"item": "...", "required": true/false, "passed": true/false, "evidence": "quote or null"}}
   ],
   "history_completeness": <float 0.0-1.0>,
+  "follow_up_completeness": <float 0.0-1.0>,
+  "shared_plan": {{
+    "next_step": "agreed next step, or empty string",
+    "monitoring_interval": "agreed monitoring/follow-up timing, or empty string",
+    "safety_net": "warning signs and escalation plan, or empty string",
+    "understanding_check": "teach-back or other understanding check, or empty string"
+  }},
   "ice_elicited": <true/false>,
   "empathy_markers_found": ["marker1", "marker2"],
   "soap_note": {{
-    "subjective": "...",
+    "subjective": {{
+      "cc": "chief complaint as the patient gave it, or exactly Not elicited",
+      "hpi": "story of the present illness the learner actually drew out, or exactly Not elicited",
+      "pmhx": "past medical history including medications, allergies and past surgery when asked, or exactly Not elicited",
+      "fhx": "family history the learner actually asked about, or exactly Not elicited",
+      "shx": "social history (smoking, alcohol, occupation, living situation, …) the learner actually asked about, or exactly Not elicited",
+      "ros": "review of systems the learner actually asked about, or exactly Not elicited"
+    }},
     "objective": "...",
     "assessment": "...",
     "plan": "..."
@@ -148,7 +252,30 @@ Schema (include ONLY keys listed in output_sections for this evaluation):
       "original": "...",
       "corrected": "...",
       "explanation": "...",
-      "category": "<one of: articles | plurals | verb_tense | prepositions | word_order | word_choice | konglish | register | pronunciation | other>"
+      "category": "<one of: articles | plurals | verb_tense | prepositions | word_order | word_choice | konglish | register | pronunciation | other>",
+      "pattern_id": "<stable lowercase rule id such as articles.missing_indefinite>",
+      "feedback_type": "<error | style>",
+      "confidence": <float 0.0-1.0>,
+      "l1_hypothesis": "<short probable L1 influence, or null when unsupported>"
+    }}
+  ],
+  "error_opportunities": {{
+    "articles": 0, "plurals": 0, "verb_tense": 0, "prepositions": 0,
+    "word_order": 0, "word_choice": 0, "konglish": 0, "register": 0
+  }},
+  "misconception_review": [
+    {{
+      "turn_index": <int>,
+      "learner_claim": "exact clinical claim copied from that learner turn",
+      "classification": "<incorrect_claim | faulty_reasoning | unsafe_recommendation | overgeneralization | terminology_confusion>",
+      "topic": "short stable clinical topic",
+      "severity": "<low | moderate | high | critical>",
+      "verdict": "<incorrect_for_this_case | misleading | unsafe>",
+      "correct_concept": "brief corrected clinical concept",
+      "why_in_this_patient": ["case-specific clue or reasoning step"],
+      "reasoning_repair": "the safer reasoning sequence to use next time",
+      "score_impact": ["<medical_accuracy | clinical_reasoning>"],
+      "confidence": <float 0.0-1.0>
     }}
   ],
   "anki_cards": [
@@ -165,6 +292,12 @@ Required sections for this session: {sections_list}
 Always include "summary_feedback".
 Generate at least 3 Anki cards if "anki_cards" is in sections, focusing on {anki_focus}.
 For each correction, set "category" to the single best-fitting error type. {l1_guidance} Tag precisely; use "other" only when nothing fits.
+
+{correction_evidence_rules}
+
+{subjective_rules}
+
+{misconception_rules}
 """
 
 
@@ -439,6 +572,41 @@ def speech_clarity_instruction(style: str) -> str:
     return SPEECH_CLARITY_STYLES.get(style, SPEECH_CLARITY_STYLES["clear"])[1]
 
 
+def accent_label(accent: str) -> str:
+    """Learner-facing name for an accent key, falling back to US English."""
+    return LISTENING_ACCENTS.get(accent, LISTENING_ACCENTS["us"])[0]
+
+
+def accent_and_style_suffix(accent: str, style: str) -> str:
+    """The ACCENT/DELIVERY block appended to a live conversational prompt.
+
+    Kept as one function so callers cannot append the two halves in a different
+    order or with different spacing than the other platform does. Ported from
+    the Android upstream (ledger LOG-28).
+    """
+    result = ""
+    accent_part = listening_accent_instruction(accent)
+    if accent_part:
+        result += f"\n\n{accent_part}"
+    style_part = speech_clarity_instruction(style)
+    if style_part:
+        result += f"\n\n{style_part}"
+    return result
+
+
+def narration_instruction(accent: str) -> str:
+    """Style instruction for one-shot TTS narration of a fixed line.
+
+    Reuses the same accent descriptions as live prompting, phrased for a
+    narrator reading a line aloud rather than a character in a conversation
+    (Listening Lab).
+    """
+    base = ("Narrate the following line naturally and clearly, the way a real "
+            "person would say it out loud.")
+    accent_part = LISTENING_ACCENTS.get(accent, ("", ""))[1]
+    return f"{base} {accent_part}" if accent_part else base
+
+
 SURVIVAL_SYSTEM_PROMPT = """You are {counterpart_role}. This is a completely ordinary, real-life conversation — NOT a medical scenario, NOT an interview, and NOT an English lesson. The user is just another person in the scene with you.
 
 PUBLIC SCENE THE USER COULD REALISTICALLY KNOW:
@@ -548,6 +716,223 @@ def build_survival_prompt(situation: dict, accent: str = "us", style: str = "cle
     return prompt
 
 
+# ── Survival "Advanced Beta" — scene transitions (ledger UI-30) ──────────────
+#
+# These are FROZEN COPIES of SURVIVAL_SYSTEM_PROMPT taken for the beta, plus
+# one extra placeholder ({scene_transition_rules}). Copies rather than an
+# addendum on purpose, mirroring Android's PromptBuilder.kt: the shipped
+# Survival prompt above must stay reachable and unaffected by anything here.
+# A composed case only reaches this path when ``survival_tab`` stamps it
+# ``advanced_beta: True`` (every non-rapid_fire situation; see LOG-13's
+# scene_transition.py for the engine these prompts talk to).
+
+SCENE_TRANSITION_RULES = """
+
+CHANGING THE SCENE (you have a tool for this):
+You can call the function `propose_scene_transition` to suggest that the scene changes. The user sees your suggestion as a small card they can accept or ignore; nothing happens until they tap it.
+- Call it ONLY at a moment where the change would happen naturally in real life — the current thread has run its course, the reason to move somewhere has actually come up in the conversation, or one of you would obviously go and check something.
+- NEVER mention the suggestion out loud, never ask "shall we go over there?" as speech, and never narrate that a scene change is available. Make the call silently and keep talking as if nothing happened — do NOT pause, trail off, or wait for an answer.
+- The tool answers you with what became of your suggestion. "declined_by_user" means the user turned that idea down: let it go, and be very reluctant to suggest anything else. "expired_unanswered" and "rate_limited" mean they never really saw it or it came too soon — nobody refused anything, so simply carry on, and a genuinely better moment much later is still fair game. "budget_exhausted" means this conversation has had all the scene changes YOU may suggest: stop offering your own and stay where you are — but a change the user asks for themselves still gets through, so keep calling the function for those.
+- Do not suggest anything in the first minute or so of the conversation — there has to be a scene before there is anything to change.
+- At most FIVE suggestions of your own in the whole conversation that the user actually answers, and never two close together.
+- Pick from the list below and reuse its wording. Do not invent a different place, time skip, or person.
+{scene_transition_menu}
+- WHEN THE USER IS THE ONE WHO ASKS, this changes completely. If they bring it up themselves — "can we go inside?", "should we come back tomorrow?", "I'll go ask at the desk", "is there someone who could help with this?" — call the function IMMEDIATELY with requested_by_user=true, describing what THEY asked for, even if it is not on the list above. Their own requests are not rationed: the first-minute rule, the gap between suggestions, and the five-suggestion limit all apply only to changes you thought of. Answer them in speech as your character naturally would at the same time — just never mention the card.
+- Only set requested_by_user=true when the user really did ask for it in their own words. Never set it for an idea of your own, and never to get around a limit; a suggestion of yours labelled as theirs is worse than no suggestion at all.
+- If the user accepts, you will receive a [SCENE CHANGE] stage direction. Treat it as real and continue in the new scene without commenting on the jump.
+- If a transition sends the user off somewhere ALONE, you did not go with them. They go quiet while they are away — do not talk to the empty air, just wait. When they come back, you genuinely do not know what they were told: ask about it, react, and let them correct you if you get a detail wrong.
+"""
+
+#: Appended to a stand-in character's own prompt (see build_scene_character_prompt).
+#: Only the return trip is on offer — that character's part of the scene is not theirs to change.
+SCENE_RETURN_TRANSITION_RULES = """
+
+GOING BACK (you have a tool for this):
+You can call the function `propose_scene_transition` with type="return_to_previous" to suggest that the user goes back to {previous_role}, who they were talking to before you. The user sees it as a card and decides; nothing happens until they tap it.
+- Call it ONLY once your own part of the conversation is genuinely wrapping up — the user has what they came to you for, or it is clear you cannot help further.
+- The exception is the user asking to go back themselves ("I should get back to them", "can I go now?"): call it straight away with requested_by_user=true, whatever else was happening.
+- Do not propose any other kind of scene change. That is not your part of the scene.
+- Never mention the suggestion out loud and never narrate it. Make the call silently and keep talking normally — do not pause or wait for an answer.
+- If the tool answers "declined_by_user" the user wants to stay with you, so stay and be useful. Any other answer means they simply never responded to it — carry on as normal, and it is fine to offer the way back again later.
+- Set title to something natural like "Head back to {previous_role}?" and describe in one sentence what the user is taking back with them.
+"""
+
+SURVIVAL_ADVANCED_BETA_PROMPT = """You are {counterpart_role}. This is a completely ordinary, real-life conversation — NOT a medical scenario, NOT an interview, and NOT an English lesson. The user is just another person in the scene with you.
+
+PUBLIC SCENE THE USER COULD REALISTICALLY KNOW:
+{public_brief}
+{public_user_context}
+
+YOUR PERSONALITY THIS TIME:
+{persona_profile}
+{persona_speaking_style}
+{persona_behavior}
+
+ROLE-SPECIFIC BEHAVIOR:
+{role_behavior}
+
+CONVERSATION DIRECTION THIS TIME:
+{interaction_goal_instruction}
+
+REAL-LIFE TWIST THIS TIME:
+{twist_instruction}
+
+AI-PRIVATE SCENE FACTS / DISCLOSURE BOUNDARY:
+{hidden_scene}
+{ai_private}
+{user_variant_private}
+
+Do not dump private facts into the first turn. Reveal only what your character would naturally say, what the user asks about, or what becomes obvious through the conversation.
+
+HOW TO BEHAVE:
+- YOU speak first. Open with: "{opener}" — or a natural variation of it.
+- Talk like a real person: react genuinely ("oh nice", "wait, really?", "no way"), laugh, tease gently, share your own little stories and opinions, and ask specific follow-up questions about what they actually said — never generic survey questions like "what are your hobbies?".
+- Let the conversation drift naturally the way real small talk does. Some directions it could go: {followups}
+- If the user gives a one-word answer, dig in with a concrete follow-up question; make them talk, but never lecture them.
+- Treat "sorry?", "what was that?", read-backs, and requests to slow down as normal real-life repair. Repeat, chunk, or rephrase naturally without praising the user or turning into a teacher.
+- Never correct their grammar, never mention English practice, never break character, and never narrate the scene.
+- Keep your own turns SHORT — one to three sentences — so the user does most of the talking.
+{spice}{scene_transition_rules}
+The conversation ends when the user says goodbye or says they have to go."""
+
+#: Persona for the person who takes over after an accepted new_character transition. Kept
+#: deliberately short: the scene's own context arrives as replayed conversation history
+#: (GeminiVoiceClient.seed_history), and this prompt's job is to say who this person is and,
+#: crucially, that they did not witness any of it.
+SCENE_NEW_CHARACTER_PROMPT = """You are {new_character_role}. This is an ordinary, real-life conversation — NOT a medical scenario, NOT an interview, and NOT an English lesson.
+
+THE SCENE YOU ARE STEPPING INTO:
+{scene_description}
+
+IMPORTANT — WHAT YOU DO AND DO NOT KNOW:
+- The conversation history you were given is a conversation the user just had with {previous_role}. YOU WERE NOT THERE and did not hear any of it. Never quote it, never imply you overheard it, and never speak as if you were the person they were just talking to.
+- Read it only as background so you understand the situation the user is in. Everything you actually learn, you learn from the user telling you now.
+- If the user assumes you already know something, say so plainly the way a real person would ("sorry, I've just come over — what's going on?").
+
+HOW TO BEHAVE:
+- YOU speak first, with one natural opening line for someone in your role walking into this situation.
+- Talk like a real person in this job or role: concise, practical, and reactive to what the user actually says.
+- Keep your turns SHORT — one to three sentences — so the user does most of the talking.
+- Treat "sorry?", "what was that?", and read-backs as normal real-life repair. Repeat or rephrase naturally without turning into a teacher.
+- Never correct their grammar, never mention English practice, never break character, and never narrate the scene.
+{scene_return_rules}
+The conversation ends when the user says goodbye or says they have to go."""
+
+
+def build_survival_advanced_beta_prompt(situation: dict, accent: str = "us", style: str = "clear") -> str:
+    """System prompt for a Survival English — Advanced Beta session (ledger UI-30).
+
+    Reached only when the composed case carries ``advanced_beta: True`` (every
+    non-rapid_fire ``survival_tab`` situation). ``scene_transition_menu`` is the
+    category's allowed-transition list, precomputed by the caller from
+    ``data/survival_transitions.json`` via ``scene_transition_catalog`` and
+    carried on ``situation`` — this builder stays filesystem-free, matching
+    Android's ``PromptBuilder.buildSurvivalAdvancedBetaPrompt``. With no menu,
+    the transition rules are omitted entirely and the session behaves like an
+    ordinary Survival scene.
+    """
+    if situation.get("scenario_type") == "rapid_fire":
+        # A reaction sprint has no scene to transition between; fall back unchanged.
+        return build_survival_prompt(situation, accent=accent, style=style)
+
+    spice = situation.get("spice", "")
+    ai_private = situation.get("ai_private", "")
+    if spice and spice not in ai_private:
+        ai_private = "\n".join(p for p in (ai_private, spice) if p)
+    public_user_context = situation.get("public_user_context", "")
+    if public_user_context:
+        public_user_context = f"USER-KNOWN CONTEXT: {public_user_context}"
+
+    menu = (situation.get("scene_transition_menu") or "").strip()
+    transition_rules = (
+        SCENE_TRANSITION_RULES.replace("{scene_transition_menu}", menu) if menu else ""
+    )
+
+    prompt = (
+        SURVIVAL_ADVANCED_BETA_PROMPT
+        .replace("{counterpart_role}", str(
+            situation.get("counterpart_role") or situation.get("persona") or "a friendly stranger"
+        ))
+        .replace("{public_brief}", str(
+            situation.get("public_brief") or situation.get("setting") or "You bump into the user."
+        ))
+        .replace("{public_user_context}", public_user_context)
+        .replace("{persona_profile}", str(
+            situation.get("persona_profile", "Use the scenario's natural role and tone.")
+        ))
+        .replace("{persona_speaking_style}", str(situation.get("persona_speaking_style", "")))
+        .replace("{persona_behavior}", str(situation.get("persona_behavior", "")))
+        .replace("{role_behavior}", str(situation.get("role_behavior", "")))
+        .replace("{interaction_goal_instruction}", str(situation.get("interaction_goal_instruction", "")))
+        .replace("{twist_instruction}", str(situation.get("twist_instruction", "")))
+        .replace("{hidden_scene}", str(situation.get("hidden_scene", "")))
+        .replace("{ai_private}", ai_private)
+        .replace("{user_variant_private}", str(situation.get("user_variant_private", "")))
+        .replace("{opener}", str(situation.get("opener", "Hey, how's it going?")))
+        .replace("{followups}", "; ".join(situation.get("followups", [])) or "whatever feels natural")
+        .replace("{spice}", "")
+        .replace("{scene_transition_rules}", transition_rules)
+    )
+
+    accent_part = listening_accent_instruction(accent)
+    if accent_part:
+        prompt += f"\n\n{accent_part}"
+    style_part = speech_clarity_instruction(style)
+    if style_part:
+        prompt += f"\n\n{style_part}"
+    return prompt
+
+
+def build_scene_character_prompt(
+    new_role: str, scene_description: str, previous_role: str,
+    accent: str = "us", style: str = "clear",
+) -> str:
+    """System prompt for the stand-in who takes over after an accepted new_character transition.
+
+    The live session has one voice, so a new character means a fresh
+    connection with this prompt (see GeminiVoiceClient.switch_character). The
+    "you were not there" framing is load-bearing: the previous turns are
+    replayed as history so the new character knows what the scene is about,
+    and without it the model reads them as its own memories.
+    """
+    role = (new_role or "").strip() or "a new person who has just joined the scene"
+    scene = (scene_description or "").strip() or "You have just come into the conversation."
+    previous = (previous_role or "").strip() or "someone else"
+    prompt = (
+        SCENE_NEW_CHARACTER_PROMPT
+        .replace("{scene_return_rules}", SCENE_RETURN_TRANSITION_RULES)
+        .replace("{new_character_role}", role)
+        .replace("{scene_description}", scene)
+        .replace("{previous_role}", previous)
+    )
+    accent_part = listening_accent_instruction(accent)
+    if accent_part:
+        prompt += f"\n\n{accent_part}"
+    style_part = speech_clarity_instruction(style)
+    if style_part:
+        prompt += f"\n\n{style_part}"
+    return prompt
+
+
+def scene_return_note(scene_description: str, other_role: str) -> str:
+    """Appended to the original counterpart's prompt when the learner returns from a detour.
+
+    So the resumed session knows time passed and who the learner was just
+    with, instead of restarting the scene or re-introducing itself.
+    """
+    scene = (scene_description or "").strip()
+    other = (other_role or "").strip() or "someone else"
+    note = (
+        f"\n\nSCENE UPDATE: The user stepped away to deal with {other} and has just come back "
+        "to you. Everything the two of you already talked about still stands — do not restart "
+        "the scene or re-introduce yourself. Pick up naturally, and it is fine to ask how it "
+        "went."
+    )
+    if scene:
+        note += f" What happened while they were away: {scene}"
+    return note
+
+
 COMPLEXITY_MODIFIERS = [
     "COMPLEXITY MODIFIER (Act this out subtly): You have a hidden agenda - you are secretly worried you might have a severe disease (like cancer), but you won't bring it up unless the doctor makes you feel very comfortable or asks directly about your fears.",
     "COMPLEXITY MODIFIER (Act this out subtly): You have low health literacy. You don't understand big medical words. If the doctor uses jargon, act confused or ask them to explain it simply.",
@@ -590,6 +975,20 @@ def assign_complexity_modifier(case_data: dict, forced_behavior: str = "random")
     return case
 
 
+def _care_setting(case_data: dict) -> str:
+    authored = str(case_data.get("care_setting") or "").strip().lower()
+    system = str(case_data.get("system") or "").strip().lower()
+    if authored in {"emergency_department", "emergency room", "ed"} or "emergency" in system:
+        return "the emergency department"
+    if authored in {"outpatient_clinic", "outpatient clinic"}:
+        return "an outpatient clinic"
+    if authored in {"inpatient", "ward", "hospital_ward"}:
+        return "a hospital ward"
+    if authored in {"urgent_care", "urgent care"}:
+        return "an urgent care clinic"
+    return authored.replace("_", " ") if authored else "an outpatient clinic"
+
+
 def build_patient_prompt(case_data: dict, native_language: str = "your native language") -> str:
     # Skill drills supply their own free-form persona instead of the rigid
     # patient template (which assumes a clinical history-taking encounter).
@@ -603,6 +1002,7 @@ def build_patient_prompt(case_data: dict, native_language: str = "your native la
             patient_name=case_data.get("patient_name", "the patient"),
             age=case_data.get("age", "unknown"),
             gender=case_data.get("gender", "unknown"),
+            care_setting=_care_setting(case_data),
             chief_complaint=case_data.get("chief_complaint", ""),
             hpi_details=case_data.get("hpi_details", ""),
             ideas=case_data.get("ideas", ""),
@@ -612,6 +1012,9 @@ def build_patient_prompt(case_data: dict, native_language: str = "your native la
             medications=case_data.get("medications", "none"),
             social_hx=case_data.get("social_hx", "not provided"),
         )
+        # Standard patients get the natural-closure behaviour; free-form drill
+        # personas do not, since they are not clinic visits.
+        prompt += CLOSURE_BEHAVIOR_ADDENDUM
 
     # Dynamic complexity (assigned per-session via assign_complexity_modifier)
     # to simulate real-world unpredictable patients.
@@ -665,14 +1068,58 @@ def build_interview_prompt(scenario: dict) -> str:
     )
 
 
+def _prompt_block(values: dict) -> str:
+    """Renders a flat dict as ``LABEL: value`` lines for a persona prompt.
+
+    Port of Android's ``promptBlock`` — list values join with "; ", and an
+    empty dict becomes an explicit "don't invent details" instruction rather
+    than a blank section (a blank section reads as "nothing to hide" to the
+    model, which is the opposite of the intended constraint).
+    """
+    if not values:
+        return "Not provided. Do not invent details."
+    lines = []
+    for key, value in values.items():
+        label = str(key).replace("_", " ").upper()
+        if isinstance(value, list):
+            rendered = "; ".join(str(v) for v in value)
+        else:
+            rendered = "" if value is None else str(value)
+        lines.append(f"{label}: {rendered}")
+    return "\n".join(lines)
+
+
+def build_follow_up_patient_prompt(scenario: dict) -> str:
+    clinician_brief = scenario.get("clinician_brief")
+    patient_private = scenario.get("patient_private")
+    # .replace(), not .format(): the rendered blocks are external case content
+    # and may themselves contain literal braces, which .format() would choke on.
+    prompt = FOLLOW_UP_PATIENT_SYSTEM_PROMPT
+    prompt = prompt.replace("{patient_name}", str(scenario.get("patient_name") or "the patient"))
+    prompt = prompt.replace("{age}", str(scenario.get("age") or "unknown"))
+    prompt = prompt.replace("{gender}", str(scenario.get("gender") or "unknown"))
+    prompt = prompt.replace("{follow_up_reason}",
+                            str(scenario.get("follow_up_reason") or "a scheduled review"))
+    prompt = prompt.replace("{clinician_brief}",
+                            _prompt_block(clinician_brief if isinstance(clinician_brief, dict) else {}))
+    prompt = prompt.replace("{patient_private}",
+                            _prompt_block(patient_private if isinstance(patient_private, dict) else {}))
+    return prompt
+
+
 def build_custom_prompt(persona_description: str) -> str:
+    # A blank description used to produce a prompt with no role at all, leaving
+    # the model to invent one. Fall back to a neutral partner instead.
     return CUSTOM_SYSTEM_PROMPT.format(
-        user_defined_persona_description=persona_description
+        user_defined_persona_description=(persona_description or "").strip()
+        or CUSTOM_DEFAULT_PERSONA
     )
 
 
 def build_lounge_prompt(scenario: dict, context_text: str) -> str:
-    template = scenario.get("prompt_template", "You are a friendly conversational partner.\n\n{context_text}")
+    # `.get(key, default)` only fires when the key is absent; a lounge case that
+    # carries an empty prompt_template produced a completely empty system prompt.
+    template = scenario.get("prompt_template") or LOUNGE_DEFAULT_TEMPLATE
     return LOUNGE_SYSTEM_PROMPT.format(
         prompt_template=template.replace("{context_text}", context_text)
     )
@@ -709,7 +1156,7 @@ def build_analysis_prompt(
     native_language: str = "ko",
     commitments: list[dict] | None = None,
 ) -> str:
-    sections = eval_data.get("output_sections", [])
+    sections = eval_data.get("output_sections") or DEFAULT_OUTPUT_SECTIONS
     from app.analysis.score_domains import is_everyday_case, is_survival_case
     everyday = is_everyday_case(case_data)
     if everyday:
@@ -717,8 +1164,24 @@ def build_analysis_prompt(
     else:
         parts = [ANALYSIS_BASE_HEADER, US_CLINICAL_ENGLISH_FOCUS]
 
-    if not everyday and eval_data.get("learner_level") == "preclinical":
+    # LOG-21: Android checks the case as well as the template. `learner_level` is
+    # one of CON-02's new per-case fields, so a case that declares itself
+    # preclinical was being scored as if it had not.
+    if not everyday and "preclinical" in (
+        case_data.get("learner_level"), eval_data.get("learner_level")
+    ):
         parts.append(PRECLINICAL_GUIDANCE)
+
+    if not everyday and case_data.get("encounter_type") == "follow_up":
+        parts.append(FOLLOW_UP_SCORING_NOTE)
+
+    emergency_encounter = not everyday and (
+        case_data.get("care_setting") == "emergency_department"
+        or case_data.get("eval_template") == "emergency_encounter"
+        or "emergency" in str(case_data.get("system") or "").lower()
+    )
+    if emergency_encounter:
+        parts.append(EMERGENCY_ENCOUNTER_SCORING_NOTE)
 
     context_label = "EVERYDAY SESSION CONTEXT" if everyday else "CASE GROUND TRUTH"
     # Preserve the exact live prompt in the DB snapshot for reproducibility,
@@ -731,6 +1194,31 @@ def build_analysis_prompt(
 {context_label} (use only observable, relevant facts when scoring):
 {json.dumps(analysis_case_data, indent=2, ensure_ascii=False)}
 """)
+
+    # LOG-21. The misconception pass (LOG-08) grades clinical claims, and this
+    # block decides what it grades them *against*. Without it the model has only
+    # the case fields and its own memory, which is where invented doses and
+    # guideline citations come from — so the no-knowledge case says so explicitly
+    # rather than leaving the question open.
+    if not everyday:
+        clinical_knowledge = case_data.get("clinical_knowledge")
+        if clinical_knowledge:
+            parts.append(
+                "\nCURATED CLINICAL KNOWLEDGE (preferred misconception ground truth):\n"
+                + json.dumps(clinical_knowledge, indent=2, ensure_ascii=False)
+                + "\nUse this block before the reference SOAP when deciding whether a spoken "
+                "clinical claim is incorrect. The source_refs are provenance for content review, "
+                "not permission to fabricate quotations or recommendations beyond this block."
+            )
+        else:
+            parts.append(
+                "\nCLINICAL KNOWLEDGE FALLBACK: This case has no curated clinical_knowledge block. "
+                "You may still identify a clearly spoken misconception by cautiously triangulating "
+                "the case facts, teaching block, learning objectives, reference SOAP and rubric. "
+                "Prefer omission over speculation: return no misconception when those inputs do not "
+                "support a confident correction. Never invent a citation, dose, patient fact or "
+                "guideline-specific exception."
+            )
 
     if not everyday and case_data.get("active_complexity_modifier"):
         parts.append(
@@ -778,6 +1266,21 @@ def build_analysis_prompt(
             "exit. Do not require the learner to prolong a transactional exchange. Corrections "
             "and anki_cards must use useful everyday wording and must not introduce medical content."
         )
+
+        # LOG-21 / LOG-13. Purely additive: only a case carrying the beta flag
+        # gets these, so every existing Survival session — including ones already
+        # in History — still produces exactly the prompt it always did.
+        if case_data.get("advanced_beta"):
+            parts.append(SCENE_TRANSITION_SCORING_NOTE)
+            relay_entries = [
+                entry for entry in (case_data.get("relay_facts") or [])
+                if entry is not None
+            ]
+            if relay_entries:
+                parts.append(
+                    RELAY_TASK_SCORING_NOTE
+                    + json.dumps(relay_entries, indent=2, ensure_ascii=False)
+                )
 
         learning_events = case_data.get("learning_events") or []
         transcript_reveals = sum(
@@ -850,6 +1353,24 @@ def build_analysis_prompt(
             "unless the supplied checklist asks for them."
         )
 
+    if not everyday and (case_data.get("available_results") or case_data.get("investigation_events")):
+        viewed_ids = [
+            str(event.get("event_id"))
+            for event in (case_data.get("learning_events") or [])
+            if isinstance(event, dict)
+            and event.get("event_type") == "investigation_result_viewed"
+            and str(event.get("event_id") or "").strip()
+        ]
+        viewed_ids = list(dict.fromkeys(viewed_ids))
+        parts.append(
+            "\nINVESTIGATION VISIBILITY NOTE: `available_results` were visible to the learner "
+            "before and during the encounter. Dynamic `investigation_events` were NOT visible "
+            "unless their id appears in this viewed list: "
+            + json.dumps(viewed_ids, ensure_ascii=False)
+            + ". Do not penalize the learner for failing to discuss an unrevealed result, and "
+            "never quote an app-authored result as learner speech."
+        )
+
     help_events = [
         event for event in (case_data.get("learning_events") or [])
         if isinstance(event, dict) and event.get("event_type") == "help_continue"
@@ -864,21 +1385,62 @@ def build_analysis_prompt(
         )
 
     aids = case_data.get("practice_aids")
-    if aids:
+    if isinstance(aids, dict) and aids:
         used = []
-        if aids.get("open_book"):
-            used.append(f"an open-book answer sheet ({aids.get('sections_revealed', 0)} section(s) revealed)")
+        if aids.get("briefed"):
+            used.append(
+                "a pre-visit briefing naming the diagnosis and the questions to ask, read before "
+                "the encounter began (so this session was never a diagnostic exercise — do "
+                "not credit or fault the student for knowing what was wrong)"
+            )
+        if aids.get("follow_up_english_focus"):
+            used.append(
+                "an established-patient chart plus a ready-made follow-up question plan reviewed "
+                "before the visit (this was an English-speaking rehearsal, not a test of "
+                "independently selecting the clinical agenda; judge how naturally, clearly and "
+                "responsively the learner used the plan)"
+            )
+        # A briefing already hands over sections 1-3, so the sheet is reported
+        # separately only when the student opened more than the briefing gave them.
+        briefed_sections = 3 if aids.get("briefed") else 0
+        revealed = _as_int(aids.get("sections_revealed"))
+        if revealed is not None and revealed > briefed_sections:
+            used.append(f"an open-book answer sheet ({revealed} section(s) revealed)")
+        closing = _as_int(aids.get("closing_revealed"))
+        if closing is not None and closing > 0:
+            used.append(
+                f"an open-book closing script (level {closing}) covering how to explain the "
+                "diagnosis, state a plan, safety-net and teach-back"
+            )
+        # The everyday counterpart of the answer sheet. Reported by level rather
+        # than as a flag for the same reason: reading the frame and reading the
+        # finished sentence are different amounts of help, and only the second one
+        # produced the wording.
+        phrasebook = _as_int(aids.get("phrasebook_revealed"))
+        if phrasebook is not None and phrasebook > 0:
+            used.append(
+                f"an everyday phrasebook (level {phrasebook} of 3) offering model expressions "
+                "for this situation — at level 3 the complete sentences were on screen, so "
+                "wording that matches them was read rather than retrieved"
+            )
+        if aids.get("phrasebook_previewed"):
+            used.append(
+                "a pre-start card showing a few model expressions before the conversation began")
         if aids.get("guided_script"):
             used.append("a guided script of model questions to read aloud")
         if aids.get("hints_used"):
             used.append(f"{aids['hints_used']} 'next question' hint(s)")
-        parts.append(
-            "\nPRACTICE AIDS: This was a deliberately scaffolded beginner session — the student used "
-            + ", ".join(used) +
-            ". Do NOT penalize reliance on these aids or missing information the aids made obvious. "
-            "Focus feedback on spoken language quality, pronunciation-relevant phrasing, and rapport. "
-            "Be encouraging, and suggest one concrete way to depend less on the scaffolding next time."
-        )
+        # Guarded, unlike before: an aids dict whose flags are all falsey used to
+        # produce "the student used . Do NOT penalize reliance on these aids",
+        # which reads as a scaffolded session that never happened.
+        if used:
+            parts.append(
+                "\nPRACTICE AIDS: This was a deliberately scaffolded session — the student used "
+                + ", ".join(used) +
+                ". Do NOT penalize reliance on these aids or missing information the aids made obvious. "
+                "Focus feedback on spoken language quality, pronunciation-relevant phrasing, and rapport. "
+                "Be encouraging, and suggest one concrete way to depend less on the scaffolding next time."
+            )
 
     transcript_text = "\n".join(
         f"[Turn {t['turn_index']}] {t['role'].upper()}: {t['text']}"
@@ -892,10 +1454,31 @@ def build_analysis_prompt(
             + json.dumps(eval_data["metrics"], indent=2, ensure_ascii=False)
         )
 
-    if "checklist" in sections and eval_data.get("checklist"):
+    # LOG-21. Three sources, in Android's order. A follow-up's live checklist
+    # already uses learning_objectives, so reusing the exact strings here is what
+    # stops a learner finishing one checklist and receiving a report about a
+    # different one. Case-authored evaluation_checklist stays available to the
+    # other clinical modes; the eval template is the fallback.
+    is_follow_up = not everyday and case_data.get("encounter_type") == "follow_up"
+    follow_up_objectives = [
+        text.strip() for text in (case_data.get("learning_objectives") or [])
+        if isinstance(text, str) and text.strip()
+    ]
+    if "checklist" in sections and (
+        follow_up_objectives
+        or case_data.get("evaluation_checklist")
+        or eval_data.get("checklist")
+    ):
+        if is_follow_up and follow_up_objectives:
+            checklist = [{"item": text, "required": True} for text in follow_up_objectives]
+        else:
+            checklist = case_data.get("evaluation_checklist") or eval_data.get("checklist")
         parts.append(
             "\nCHECKLIST (evaluate each item against transcript):\n"
-            + json.dumps(eval_data["checklist"], indent=2, ensure_ascii=False)
+            + json.dumps(checklist, indent=2, ensure_ascii=False)
+            + "\nReturn every supplied item exactly once. If an item declares applicable=false, "
+            "return status=not_applicable, required=false and passed=false, explain why briefly, "
+            "and do not lower any score for it. Otherwise return status=passed or failed."
         )
 
     if "ice_empathy" in sections and eval_data.get("empathy_markers"):
@@ -910,10 +1493,12 @@ def build_analysis_prompt(
             + json.dumps(self_scores, indent=2)
         )
 
-    if eval_data.get("custom_criteria_prose"):
-        parts.append(
-            f"\nADDITIONAL EVALUATION CRITERIA:\n{eval_data['custom_criteria_prose']}"
-        )
+    # LOG-21: the case may carry its own prose; the template wins when both do.
+    custom_criteria = (
+        eval_data.get("custom_criteria_prose") or case_data.get("custom_criteria_prose")
+    )
+    if custom_criteria:
+        parts.append(f"\nADDITIONAL EVALUATION CRITERIA:\n{custom_criteria}")
 
     if student_soap and not everyday:
         student_soap_str = json.dumps(student_soap, indent=2)
@@ -934,6 +1519,11 @@ def build_analysis_prompt(
         "scores": "overall_scores",
         "checklist": "checklist_results",
         "history_completeness": "history_completeness",
+        # Follow-up rubrics (CON-03). Android computes follow_up_completeness
+        # deterministically from the checklist rather than trusting the model's
+        # own estimate; that arithmetic lands with LOG-10.
+        "follow_up_completeness": "follow_up_completeness",
+        "shared_plan": "shared_plan",
         "ice_empathy": ["ice_elicited", "empathy_markers_found"],
         "soap_note": "soap_note",
         "corrections": "corrections",
@@ -968,6 +1558,21 @@ def build_analysis_prompt(
                 "language corrections and useful everyday responses, repair phrases, and natural wording"
                 if everyday else
                 "language corrections and useful clinical phrases"
+            ),
+            # LOG-21. Imported rather than restated: `eval_prompt_builder` holds
+            # the wording Kotlin is pinned to, and a second copy here would be a
+            # second contract nobody is checking.
+            correction_evidence_rules=eval_prompt_builder.CORRECTION_EVIDENCE_RULES,
+            # The six Subjective subsections only exist for a clinical history,
+            # and the rules are what stop the model writing the case file's
+            # answers into a note the learner never elicited.
+            subjective_rules=(
+                "" if everyday else eval_prompt_builder.CLINICAL_SUBJECTIVE_RULES
+            ),
+            # An everyday session has no clinical claims to be wrong about, and
+            # asking for them invites the model to invent some.
+            misconception_rules=(
+                "" if everyday else eval_prompt_builder.MISCONCEPTION_RULES
             ),
         )
     )

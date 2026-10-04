@@ -16,6 +16,9 @@ so the cost tracker never needs provider-specific branches at the call site.
 import json
 import os
 
+from app.api.errors import all_models_unavailable
+from app.api.gemini_service import is_gemini_analysis_fallback_error
+
 CLINICAL_ANALYSIS_SYSTEM_PROMPT = (
     "You are a precise medical education evaluator. "
     "Always return valid JSON exactly matching the requested schema."
@@ -39,13 +42,23 @@ ANALYSIS_MODELS = {
     "openai": "gpt-5.1",               # flagship; reasoning model (see _call_openai)
 }
 
-# The fallback order for Gemini analysis when encountering rate limits
+# The fallback order for Gemini analysis when encountering rate limits. The
+# free tier tracks requests-per-day PER MODEL, so each entry here is its own
+# separate daily allowance — falling through this list on a 429 genuinely buys
+# a fresh bucket rather than retrying an already-exhausted one. Spans every
+# model family/tier the free tier currently offers (3.6 and 3.5 Flash, 3.1 and
+# 2.5 Pro, 3.1/3.5/2.5 Flash-Lite). gemini-2.5-flash is deliberately excluded
+# (retired/no longer available) — its Flash-Lite and Pro siblings still are.
+# Keep in sync with GEMINI_FREE_TIER_MODEL_CHAIN in the Android app's
+# GeminiService.kt.
 GEMINI_ANALYSIS_FALLBACKS = [
     "gemini-3.5-flash",
+    "gemini-3.6-flash",
+    "gemini-3.1-pro",
+    "gemini-2.5-pro",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2-flash",
-    "gemini-2-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
 ]
 
 # Output token ceilings, per provider. OpenAI/Gemini reasoning models spend
@@ -73,14 +86,19 @@ def call_analysis(
     backend: str,
     prompt: str,
     domain: str = "clinical",
+    system_prompt: str | None = None,
 ) -> tuple[str, dict]:
     """Dispatch the analysis call to the selected backend.
 
     Returns ``(raw_text, usage)``. Raises ``ValueError`` for a missing API key
     or missing SDK so the UI can show an actionable message; other exceptions
     (network, rate limit) propagate as-is.
+
+    ``system_prompt`` overrides the domain-derived default — used by one-off
+    calls (e.g. the misconception deep-review teaching pass, UI-29 #4) whose
+    system prompt is not one of the two fixed analysis prompts.
     """
-    system_prompt = analysis_system_prompt(domain)
+    system_prompt = system_prompt if system_prompt is not None else analysis_system_prompt(domain)
     if backend == "gemini":
         return _call_gemini(prompt, system_prompt=system_prompt)
     if backend == "openai":
@@ -231,10 +249,13 @@ def _call_gemini(
                 break  # two broken responses from this model — try the next one
 
             except Exception as exc:
-                msg = str(exc).lower()
-                if "429" in msg or "resourceexhausted" in msg or "quota" in msg:
+                # Quota *and* a withdrawn model both mean "this model is done,
+                # try the next one" (ledger LOG-31). Testing only for quota left
+                # a retired model id raising out of the loop with six untried
+                # models still in the chain.
+                if is_gemini_analysis_fallback_error(exc):
                     last_exc = exc
-                    break  # don't retry a rate-limited model; try the next one
+                    break  # don't retry an exhausted model; try the next one
                 raise  # Other errors (e.g. invalid key) should propagate immediately
 
     if best_raw:
@@ -243,7 +264,9 @@ def _call_gemini(
         # beats discarding the session's feedback outright.
         return best_raw, best_usage or _empty_usage()
     if last_exc:
-        raise ValueError(f"All Gemini fallback models failed due to rate limits. Last error: {last_exc}")
+        # The SDK's exception text is a provider response body; interpolating it
+        # into a user-facing message is exactly what ApiError exists to prevent.
+        raise all_models_unavailable()
     raise ValueError("Gemini fallback list is empty.")
 
 

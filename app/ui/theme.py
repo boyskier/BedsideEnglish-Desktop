@@ -29,7 +29,7 @@ from tkinter import ttk
 # The values live in ``app.brand`` (tkinter-free) so headless code like the PNG
 # share-card renderer can use them too; this re-export keeps ``theme.PALETTE``
 # the canonical spelling for UI call sites.
-from app.brand import PALETTE
+from app.brand import PALETTE, DARK_PALETTE
 
 # ttk style names exposed so call sites get a colored button without re-deriving
 # the palette: ttk.Button(parent, text="Go", style=theme.PRIMARY_BUTTON).
@@ -61,6 +61,52 @@ def font(size: int, weight: str | None = None) -> tuple:
     return (fam, size, weight) if weight else (fam, size)
 
 
+# ── Type scale (UI-25 / DESIGN_TOKENS.md §2) ────────────────────────────────────
+# Android's Compose type scale (`ui/theme/Type.kt`), re-derived for tkinter at 96
+# DPI rather than copied at face value — Compose `sp` assumes a 160 dpi baseline,
+# so lifting the numbers verbatim would render everything oversized. These name
+# the same *roles* Android uses; call sites pick by role, not by raw point size,
+# so a future re-tuning only touches this one table.
+def font_display_large() -> tuple:
+    """Android displayLarge (32sp/ExtraBold) — big hero numbers (e.g. score/100)."""
+    return font(20, "bold")
+
+
+def font_headline_medium() -> tuple:
+    """Android headlineMedium (24sp/Bold) — section headlines."""
+    return font(15, "bold")
+
+
+def font_title_large() -> tuple:
+    """Android titleLarge (20sp/SemiBold) — card/dialog titles."""
+    return font(13, "bold")
+
+
+def font_title_medium() -> tuple:
+    """Android titleMedium (16sp/Medium) — subsection titles."""
+    return font(11, "bold")
+
+
+def font_body_large() -> tuple:
+    """Android bodyLarge (16sp) — emphasized body text."""
+    return font(11)
+
+
+def font_body_medium() -> tuple:
+    """Android bodyMedium (14sp) — default body text (matches the existing ``base`` ttk size)."""
+    return font(10)
+
+
+def font_label_large() -> tuple:
+    """Android labelLarge (14sp/Medium) — prominent button/chip labels."""
+    return font(10, "bold")
+
+
+def font_label_small() -> tuple:
+    """Android labelSmall (11sp/Medium) — captions, badges (matches the existing ``small`` ttk size)."""
+    return font(9)
+
+
 def _pick_base_theme(style: ttk.Style) -> None:
     """Prefer the flat, fully-stylable ``clam`` theme; fall back if absent."""
     available = style.theme_names()
@@ -73,12 +119,16 @@ def _pick_base_theme(style: ttk.Style) -> None:
             return
 
 
-def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> ttk.Style:
+def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False,
+          dark_mode: bool = False) -> ttk.Style:
     """Configure ttk styles + base fonts on ``root`` and return the Style.
 
     ``scale`` is the user's font-scale preference (0.85–1.35); ``high_contrast``
-    swaps to a black-on-white palette for low-vision users. Safe to call again
-    after either preference changes.
+    swaps to a black-on-white (or white-on-black, under ``dark_mode``) palette for
+    low-vision users; ``dark_mode`` swaps the brand palette for its dark surfaces
+    (UI-25). The two are independent accessibility preferences, not substitutes for
+    each other (low-vision vs. night use), so both can be on at once. Safe to call
+    again after any preference changes.
     """
     style = ttk.Style(root)
     _pick_base_theme(style)
@@ -100,7 +150,17 @@ def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> 
     # Default font for raw tk widgets created without an explicit font.
     root.option_add("*Font", (fam, base))
 
-    p = PALETTE
+    p = DARK_PALETTE if dark_mode else PALETTE
+    # Raw tk containers/labels created without an explicit colour used to land
+    # on the platform-default #d9d9d9 grey — the dated grey bands behind popup
+    # headers and dialogs. Make the app surface the default instead (explicit
+    # bg= arguments still win). Light mode only: most raw widgets hard-code
+    # light backgrounds with the default dark text, so a dark default text
+    # colour would turn those labels invisible under dark mode.
+    if not dark_mode:
+        for widget_class in ("Toplevel", "Frame", "Label", "LabelFrame", "Canvas",
+                             "Checkbutton", "Radiobutton", "Scale", "PanedWindow"):
+            root.option_add(f"*{widget_class}.background", p["surface"])
     style.configure(".", font=(fam, base))
     style.configure("TFrame", background=p["bg"])
     style.configure("Card.TFrame", background=p["surface"])
@@ -115,7 +175,7 @@ def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> 
                     background=p["surface"], fieldbackground=p["surface"],
                     foreground=p["text"], borderwidth=0)
     style.configure("Treeview.Heading", font=(fam, small, "bold"),
-                    background="#f3f4f6", foreground=p["text_muted"],
+                    background=p["surface_alt"], foreground=p["text_muted"],
                     relief="flat", padding=[8, 6])
     style.map("Treeview.Heading", background=[("active", p["border"])])
     style.map("Treeview",
@@ -145,7 +205,7 @@ def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> 
                     focuscolor=p["primary_bright"])
     style.map("TButton",
               background=[("disabled", p["bg"]), ("pressed", p["border"]),
-                          ("active", "#f3f4f6")],
+                          ("active", p["surface_alt"])],
               foreground=[("disabled", p["text_subtle"])],
               bordercolor=[("active", "#9ca3af")],
               relief=[("pressed", "flat"), ("!pressed", "flat")])
@@ -171,10 +231,10 @@ def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> 
 
     # Slim, flat scrollbars.
     for sb in ("Vertical.TScrollbar", "Horizontal.TScrollbar"):
-        style.configure(sb, background="#cbd5e1", troughcolor=p["bg"],
+        style.configure(sb, background=p["scrollbar"], troughcolor=p["bg"],
                         bordercolor=p["bg"], arrowcolor=p["text_muted"],
-                        lightcolor="#cbd5e1", darkcolor="#cbd5e1", relief="flat")
-        style.map(sb, background=[("active", "#94a3b8")])
+                        lightcolor=p["scrollbar"], darkcolor=p["scrollbar"], relief="flat")
+        style.map(sb, background=[("active", p["scrollbar_hover"])])
 
     # Flat, grip-less paned-window sashes: the clam default draws a dotted
     # 3D grip that reads as 1990s chrome between the modern flat panels.
@@ -210,27 +270,42 @@ def apply(root: tk.Misc, *, scale: float = 1.0, high_contrast: bool = False) -> 
                   relief=[("pressed", "flat"), ("!pressed", "flat")])
 
     style.configure("TCheckbutton", background=p["bg"], font=(fam, base))
-    # Checkbutton that sits on the light-gray popup action bar (app.ui.dialogs).
-    style.configure("Bar.TCheckbutton", background="#f3f4f6", font=(fam, base))
-    style.map("Bar.TCheckbutton", background=[("active", "#f3f4f6")])
+    # Checkbutton that sits on the popup action bar (app.ui.dialogs) — a raised
+    # neutral strip, not the plain window background.
+    style.configure("Bar.TCheckbutton", background=p["surface_alt"], font=(fam, base))
+    style.map("Bar.TCheckbutton", background=[("active", p["surface_alt"])])
     style.configure("TRadiobutton", background=p["bg"], font=(fam, base))
     style.configure("TProgressbar", background=p["primary_bright"],
                     troughcolor=p["border"])
 
     if high_contrast:
-        _apply_high_contrast(style, fam, base)
+        _apply_high_contrast(style, fam, base, dark=dark_mode)
 
     return style
 
 
-def _apply_high_contrast(style: ttk.Style, fam: str, base: int) -> None:
-    """Black-on-white overrides for low-vision users (was in MainWindow)."""
-    style.configure("Treeview", background="#ffffff", foreground="#000000",
-                    fieldbackground="#ffffff")
-    style.configure("Treeview.Heading", background="#000000", foreground="#ffffff")
+def _apply_high_contrast(style: ttk.Style, fam: str, base: int, *, dark: bool = False) -> None:
+    """Maximum-contrast overrides for low-vision users (was in MainWindow).
+
+    Independent of ``dark_mode`` (DESIGN_TOKENS.md §5): a low-vision preference and
+    a night-use preference can both be on, so this picks the polarity that keeps
+    maximum contrast for whichever surface is currently active rather than always
+    forcing black-on-white (which would fight ``dark_mode`` instead of composing
+    with it).
+    """
+    bg, fg = ("#000000", "#ffffff") if dark else ("#ffffff", "#000000")
+    style.configure("Treeview", background=bg, foreground=fg, fieldbackground=bg)
+    style.configure("Treeview.Heading", background=fg, foreground=bg)
+    # The tab strip is a single-color strip (both states share one polarity, only
+    # the shade differs) rather than swapping bg/fg per tab — this mirrors it for
+    # dark mode instead of collapsing to a bg/fg toggle, which would leave the
+    # unselected tab's text unreadable against its own background.
+    tab_selected, tab_unselected, tab_text = (
+        ("#ffffff", "#e5e5e5", "#000000") if dark else ("#000000", "#111827", "#ffffff")
+    )
     style.map("TNotebook.Tab",
-              background=[("selected", "#000000"), ("!selected", "#111827")],
-              foreground=[("selected", "#ffffff"), ("!selected", "#ffffff")])
-    style.configure("TLabel", foreground="#000000", background="#ffffff")
-    style.configure("TFrame", background="#ffffff")
-    style.configure("TButton", foreground="#000000")
+              background=[("selected", tab_selected), ("!selected", tab_unselected)],
+              foreground=[("selected", tab_text), ("!selected", tab_text)])
+    style.configure("TLabel", foreground=fg, background=bg)
+    style.configure("TFrame", background=bg)
+    style.configure("TButton", foreground=fg)

@@ -93,7 +93,9 @@ Check this [Google Link](https://google.com) and an internal [Anchor](#h1-header
         # Perform search
         window.search_entry.delete(0, tk.END)
         window.search_entry.insert(0, "fruit")
-        window._on_search_changed()
+        # §UI-07: _on_search_changed now only schedules a debounced scan;
+        # _run_search is the synchronous scan itself.
+        window._run_search()
         
         # Verify search matches
         self.assertEqual(len(window.search_matches), 2)

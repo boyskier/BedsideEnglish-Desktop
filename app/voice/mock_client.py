@@ -8,6 +8,15 @@ from typing import Optional
 from app.i18n import t
 from app.voice.base_client import VoiceClient
 
+# pyttsx3's Windows driver generates and disk-caches a comtypes wrapper module
+# for SAPI5 the first time anything in the process calls pyttsx3.init() — that
+# generation step is not documented as safe for two threads to enter at once,
+# and multiple interactive mock sessions can each spawn their own TTS thread
+# in quick succession. Serializing init() process-wide is cheap (it only ever
+# blocks the rare case of two _speak_line calls truly overlapping) and turns
+# a native access violation into, at worst, a few milliseconds of queuing.
+_PYTTSX3_INIT_LOCK = threading.Lock()
+
 # Warmup conversation — friendly peer, not a patient examiner.
 MOCK_WARMUP_PARTNER_LINES = [
     "Hey! Really glad you're here. I remember how nerve-wracking those first US rotations felt — the English wasn't the problem, getting the words *out* under pressure was. So let's just chat. What brought you into medicine in the first place?",
@@ -153,6 +162,161 @@ DEMO_CASES = [
 ]
 
 
+# ── Script selection (ledger LOG-29f) ────────────────────────────────────────
+# Pure mirrors of MockVoiceClient.kt's companion object. Module-level and free of
+# instance state on purpose: Kotlin's `pickScript` is a pure function, and the
+# instance-state version this replaced could keep a previous connect()'s warm-up
+# lines alive across a second connect() on the same object.
+
+SURVIVAL_FALLBACK_RAPID = [
+    "Quick question: what are you doing right after this?",
+    "What is the last thing you bought that was actually worth it?",
+    "Coffee, tea, or neither today?",
+]
+SURVIVAL_FALLBACK_OPENER = (
+    "Hey, sorry to bother you for a second—could you help me with something?"
+)
+SURVIVAL_FALLBACK_FOLLOWUPS = [
+    "Oh, really? What happened after that?",
+    "Wait, could you walk me through what you mean?",
+    "Got it. So what do you want to do next?",
+]
+
+
+
+# The demo table's real-case column, so the client can recover the id Kotlin is
+# given. Imported lazily inside a function would run on every construction; the
+# table is three fixed rows.
+def _demo_real_ids() -> dict:
+    from app.analysis.demo_tour import DEMO_CASE_PATIENT_FILE
+
+    return {demo: real for demo, (_folder, real) in DEMO_CASE_PATIENT_FILE.items()}
+
+
+class _LazyRealIds(dict):
+    def get(self, key, default=None):
+        if not self:
+            self.update(_demo_real_ids())
+        return dict.get(self, key, default)
+
+
+DEMO_CASE_PATIENT_FILE_REAL_ID = _LazyRealIds()
+
+
+def prompt_opener(system_prompt: str) -> str:
+    match = re.search(r'Open with:\s*"([^"]+)"', system_prompt or "", re.IGNORECASE)
+    return match.group(1).strip() if match else ""
+
+
+def prompt_rapid_questions(system_prompt: str) -> list[str]:
+    return [
+        text.strip()
+        for text in re.findall(r'^\s*-\s*"([^"]+)"', system_prompt or "", re.MULTILINE)
+        if text.strip()
+    ]
+
+
+def _json_string_list(case: dict, key: str) -> list[str]:
+    return [
+        str(value).strip()
+        for value in (case.get(key) or [])
+        if str(value).strip()
+    ]
+
+
+def survival_script(case: dict, system_prompt: str = "") -> list[str]:
+    """The Survival partner's scripted lines for one case."""
+    case = case or {}
+    rapid = case.get("scenario_type") == "rapid_fire"
+    samples = _json_string_list(case, "question_samples")
+    if rapid and not samples:
+        samples = prompt_rapid_questions(system_prompt)
+    if rapid:
+        return samples[:5] or list(SURVIVAL_FALLBACK_RAPID)
+    # `.strip()` before the fallback test, not after choosing: a whitespace-only
+    # `opener` is an absent opener, and Python's `or` would otherwise accept it
+    # as present and skip the system prompt's own opener entirely.
+    opener = str(case.get("opener") or "").strip() or prompt_opener(system_prompt)
+    lines = [opener or SURVIVAL_FALLBACK_OPENER]
+    lines.extend(
+        topic if topic.endswith(("?", ".", "!")) else f"What about {topic}?"
+        for topic in _json_string_list(case, "followups")[:3]
+    )
+    lines.extend(SURVIVAL_FALLBACK_FOLLOWUPS)
+    return lines
+
+
+def lounge_script(case: dict) -> list[str]:
+    """The Lounge partner's scripted lines, by scenario type."""
+    scenario_type = (case or {}).get("scenario_type", "casual")
+    if scenario_type == "debate":
+        return [
+            "All right, I’ll take the other side. What is your strongest reason for your view?",
+            "But does that still hold if the situation affects people very differently?",
+            "What evidence would actually make you change your mind?",
+        ]
+    if scenario_type == "article":
+        return [
+            "So, what stood out to you most in what you just read or watched?",
+            "Was there any claim you found convincing—or hard to believe?",
+            "Why do you think that part matters in real life?",
+        ]
+    if scenario_type == "conflict":
+        return [
+            "Can we talk for a minute? I’m frustrated about how that situation was handled.",
+            "I needed a clearer update earlier. What happened from your side?",
+            "Okay, what can we agree to do differently next time?",
+        ]
+    return [
+        "Hey, perfect timing—I needed a quick break. How’s your day been so far?",
+        "No way. What was the most unexpected part?",
+        "So what are you doing once you’re done here today?",
+    ]
+
+
+def is_warmup_prompt(mode: str, system_prompt: str) -> bool:
+    """The warm-up peer ("Alex") is detected from the resolved system prompt."""
+    lowered = (system_prompt or "").lower()
+    return mode == "encounter" and (
+        "warmup" in lowered or "warm-up" in lowered
+        or "alex" in lowered or "warm," in lowered
+    )
+
+
+def lines_for_case_id(case_id: str) -> list[str]:
+    """The scripted patient for one *real* case id, chest pain when unknown.
+
+    Same two-step resolution as Kotlin: real case id → demo case id → lines.
+    An id that is not one of the three scripted demos falls back to chest pain
+    rather than to silence, because the keyless demo has to say something.
+    """
+    from app.analysis.demo_tour import demo_case_id_for_real_case_id
+
+    demo_id = demo_case_id_for_real_case_id(case_id or "") or "chest_pain"
+    demo = next((c for c in DEMO_CASES if c["id"] == demo_id), DEMO_CASES[0])
+    return list(demo["patient_lines"])
+
+
+def pick_script(
+    mode: str, case_id: str, case: dict, system_prompt: str = "",
+) -> list[str]:
+    """Which scripted lines this session gets. Mirror of Kotlin's `pickScript`.
+
+    `case_id` is the **real** case id the session is running, exactly as in
+    Kotlin — not the demo case id. The two are different keys (`cardio_001` vs
+    `chest_pain`) and only the real one is available at both call sites.
+    """
+    if is_warmup_prompt(mode, system_prompt):
+        return list(MOCK_WARMUP_PARTNER_LINES)
+    if mode == "interview":
+        return list(MOCK_INTERVIEW_LINES)
+    if mode == "survival":
+        return survival_script(case, system_prompt)
+    if mode == "lounge":
+        return lounge_script(case)
+    return lines_for_case_id(case_id)
+
+
 class MockVoiceClient(VoiceClient):
     def __init__(
         self,
@@ -176,19 +340,21 @@ class MockVoiceClient(VoiceClient):
         self._tts_thread: Optional[threading.Thread] = None
         self.session_case = copy.deepcopy(session_case or {})
 
-        if mode == "interview":
-            self._lines = MOCK_INTERVIEW_LINES
-            self._user_lines = MOCK_INTERVIEW_USER_LINES
-        elif mode == "survival":
-            self._lines, self._user_lines = self._survival_script(self.session_case)
-        elif mode == "lounge":
-            self._lines, self._user_lines = self._lounge_script(self.session_case)
-        else:
-            case_data = next(
-                (c for c in DEMO_CASES if c["id"] == demo_case), DEMO_CASES[0]
-            )
-            self._lines = case_data["patient_lines"]
-            self._user_lines = case_data["user_lines"]
+        self._demo_case = demo_case
+        # Kotlin's mock is handed the real case id and resolves the demo case
+        # itself. The desktop factory is handed the `demo_case_id` setting, so
+        # the real id is recovered here — from the live session case where there
+        # is one, otherwise from the demo table — and everything downstream
+        # takes the same input Kotlin takes.
+        self._case_id = (
+            str(self.session_case.get("id") or "")
+            or DEMO_CASE_PATIENT_FILE_REAL_ID.get(demo_case, "")
+        )
+        # The partner's lines are chosen by the pure `pick_script`; the learner's
+        # side is the desktop-only auto-played movie (--dev and the unit tests),
+        # which Android has no harness for and marks N/A.
+        self._lines = pick_script(mode, self._case_id, self.session_case)
+        self._user_lines = self._auto_user_lines(mode, demo_case)
 
     @staticmethod
     def _prompt_opener(system_prompt: str) -> str:
@@ -276,20 +442,16 @@ class MockVoiceClient(VoiceClient):
         self._running = True
         self._turn_index = 0
         self._resp_idx = 0
-        # Detect warm-up persona from system_prompt to use the right dialogue
-        sp_lower = (system_prompt or "").lower()
-        if (self.mode == "encounter"
-                and ("warmup" in sp_lower or "warm-up" in sp_lower
-                     or "alex" in sp_lower or "warm," in sp_lower)):
-            self._warmup_mode = True
-            self._lines = MOCK_WARMUP_PARTNER_LINES
-            self._user_lines = MOCK_WARMUP_USER_LINES
-        elif self.mode == "survival":
-            self._lines, self._user_lines = self._survival_script(
-                self.session_case, system_prompt
-            )
-        elif self.mode == "lounge":
-            self._lines, self._user_lines = self._lounge_script(self.session_case)
+        # The warm-up persona and the Survival opener are only knowable once the
+        # system prompt is resolved, so the script is chosen here, not in
+        # __init__ — and chosen outright rather than patched, so a second
+        # connect() on the same object cannot inherit the previous script.
+        self._warmup_mode = is_warmup_prompt(self.mode, system_prompt)
+        self._lines = pick_script(
+            self.mode, self._case_id, self.session_case, system_prompt
+        )
+        if self._warmup_mode:
+            self._user_lines = list(MOCK_WARMUP_USER_LINES)
         if self.interactive:
             # Typed demo: voice only the scripted opening line, then wait for the
             # user to type. submit_user_text() drives each subsequent exchange.
@@ -337,8 +499,30 @@ class MockVoiceClient(VoiceClient):
             await asyncio.sleep(2.0)
             self.emit({"type": "session_end"})
 
+    @staticmethod
+    def _auto_user_lines(mode: str, demo_case: str) -> list[str]:
+        """The learner's scripted half of the auto-played movie (desktop-only)."""
+        if mode == "interview":
+            return list(MOCK_INTERVIEW_USER_LINES)
+        if mode == "survival":
+            return list(MOCK_SURVIVAL_USER_LINES)
+        if mode == "lounge":
+            return list(MOCK_LOUNGE_USER_LINES)
+        demo = next((c for c in DEMO_CASES if c["id"] == demo_case), DEMO_CASES[0])
+        return list(demo["user_lines"])
+
     async def send_audio_chunk(self, chunk: bytes) -> None:
         pass
+
+    async def send_text(self, text: str) -> None:
+        """The contract's typed-turn entry point (Kotlin `sendText`).
+
+        The tk main thread already has a synchronous path into this client, so
+        this defers to it rather than duplicating the logic: what the contract
+        needs is that *every* backend answers `send_text`, not that they all
+        reach the transport the same way.
+        """
+        self.submit_user_text(text)
 
     async def close(self) -> None:
         self._running = False
@@ -393,9 +577,21 @@ class MockVoiceClient(VoiceClient):
         if self._tts_thread and self._tts_thread.is_alive():
             return  # previous line still playing — skip rather than overlap
         def _run() -> None:
+            # pyttsx3's Windows driver talks to SAPI5 through comtypes, and
+            # every thread that touches a COM object must initialize its own
+            # apartment first — without this, comtypes can garbage-collect a
+            # COM object from a thread that never joined an apartment at all,
+            # which segfaults the interpreter (an intermittent native access
+            # violation, not a catchable Python exception) rather than raising.
+            try:
+                import comtypes
+                comtypes.CoInitialize()
+            except Exception:
+                pass
             try:
                 import pyttsx3
-                engine = pyttsx3.init()
+                with _PYTTSX3_INIT_LOCK:
+                    engine = pyttsx3.init()
                 engine.setProperty("rate", 158)
                 voices = engine.getProperty("voices")
                 # Try a female voice for variety — on Windows SAPI5, index 1 is
@@ -407,6 +603,12 @@ class MockVoiceClient(VoiceClient):
                 engine.stop()
             except Exception:
                 pass
+            finally:
+                try:
+                    import comtypes
+                    comtypes.CoUninitialize()
+                except Exception:
+                    pass
         self._tts_thread = threading.Thread(target=_run, daemon=True)
         self._tts_thread.start()
 
@@ -426,11 +628,13 @@ class MockVoiceClient(VoiceClient):
 
 
 MOCK_ANALYSIS_RESULT = {
+    # 0-100, like the real analysis schema (LOG-32) — a 0-10 mock rendered
+    # as "7/100" in --dev and hid scale bugs instead of exposing them.
     "overall_scores": {
-        "grammar": 7.5,
-        "medical_accuracy": 8.0,
-        "clinical_reasoning": 7.0,
-        "communication_fluency": 6.5,
+        "grammar": 75.0,
+        "medical_accuracy": 80.0,
+        "clinical_reasoning": 70.0,
+        "communication_fluency": 65.0,
     },
     "checklist_results": [
         {"item": "onset and duration elicited", "required": True, "passed": True, "evidence": "asked about when it started"},
@@ -449,7 +653,18 @@ MOCK_ANALYSIS_RESULT = {
         "used patient's name at least once",
     ],
     "soap_note": {
-        "subjective": "58M with 2hr substernal chest pain 7/10, non-radiating, onset at rest, no relief with antacids. Hx: HTN, T2DM, 20 pack-yr smoker. FHx: father MI at 62.",
+        # The six history-taking subsections, with two areas deliberately left
+        # unasked: --dev has to show what the "Not elicited" marker actually
+        # looks like, and a mock where the learner covered everything would
+        # hide the one distinction the note exists to make.
+        "subjective": {
+            "cc": "Chest pain for 2 hours.",
+            "hpi": "58M with substernal chest pain 7/10, non-radiating, onset at rest, no relief with antacids.",
+            "pmhx": "HTN, T2DM; remainder not elicited",
+            "fhx": "Father had an MI at 62.",
+            "shx": "20 pack-year smoker; denies alcohol use",
+            "ros": "",
+        },
         "objective": "Pending examination and investigations (ECG, troponins, CXR).",
         "assessment": "ACS until proven otherwise. DDx: STEMI/NSTEMI, unstable angina, aortic dissection.",
         "plan": "ECG, troponin x2, aspirin 325mg, IV access, cardiology consult, NPO.",

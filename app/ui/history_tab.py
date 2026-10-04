@@ -8,6 +8,25 @@ from app.db import queries
 from app.i18n import t
 from app.ui import theme
 
+# UI-19 HistoryFilterBar mode chips. Keys are the raw `sessions.mode` values
+# (list_sessions_by_mode matches these exactly, case-insensitively); values
+# are the combobox's display labels. "Presentation" (Android's 10th chip) has
+# no distinct desktop `mode` — a presentation is an `encounter`-mode session
+# with a different case snapshot — so it stays folded into Encounter rather
+# than requiring a JSON-field reclassification query (deliberate simplification,
+# see docs/parity/PARITY_LEDGER.md §UI-19).
+_MODE_FILTER_LABELS = {
+    "encounter": "Encounter",
+    "follow_up": "Follow-up",
+    "team_communication": "Team Communication",
+    "exam": "Exam",
+    "survival": "Survival",
+    "interview": "Interview",
+    "teachback": "Teachback",
+    "lounge": "Lounge",
+    "custom": "Custom",
+}
+
 
 class HistoryTab:
     def __init__(self, parent: ttk.Notebook, on_present=None):
@@ -34,10 +53,16 @@ class HistoryTab:
         search_entry.pack(side=tk.LEFT, pady=4)
         tk.Label(filter_frame, text=t("history.mode_label", "Mode:"), bg="#f9fafb",
                  font=("Segoe UI", 10)).pack(side=tk.LEFT, padx=(12, 4))
-        self._mode_var = tk.StringVar(value="All")
-        mode_cb = ttk.Combobox(filter_frame, textvariable=self._mode_var,
-                               values=["All", "Encounter", "Interview", "Custom", "Survival", "Lounge", "Teachback"],
-                               state="readonly", width=12)
+        mode_all_label = t("history.mode_all", "All")
+        self._mode_all_label = mode_all_label
+        self._mode_var = tk.StringVar(value=mode_all_label)
+        self._mode_label_to_key = {
+            t(f"history.mode_{key}", label): key for key, label in _MODE_FILTER_LABELS.items()
+        }
+        mode_cb = ttk.Combobox(
+            filter_frame, textvariable=self._mode_var,
+            values=[mode_all_label] + list(self._mode_label_to_key.keys()),
+            state="readonly", width=16)
         mode_cb.pack(side=tk.LEFT, pady=4)
         mode_cb.bind("<<ComboboxSelected>>", lambda *_: self._apply_filter())
         ttk.Button(filter_frame, text=t("history.clear_btn", "Clear"), command=self._clear_filter).pack(
@@ -85,17 +110,54 @@ class HistoryTab:
         self._btn_frame = tk.Frame(self.frame, bg="#f3f4f6", relief=tk.FLAT, bd=0,
                                    highlightbackground="#e5e7eb", highlightthickness=1)
         self._btn_frame.pack(fill=tk.X, padx=6, pady=2)
+        # A compact desktop toolbar: the everyday actions stay as buttons, the
+        # file exports and rarely used tools fold into menus (eleven buttons in
+        # one row ran off the right edge at a normal window width). Every action
+        # is also on the row's right-click menu, and double-click / Enter opens
+        # the feedback.
         ttk.Button(self._btn_frame, text=t("history.view_feedback_btn", "View Feedback"), command=self._view_feedback).pack(side=tk.LEFT, padx=6, pady=6)
+        # UI-19 §핵심 판단: an unanalyzed session is never a dead end — this
+        # button is always present, not just conditionally shown, so it's
+        # discoverable even before a learner has selected an unanalyzed row.
+        ttk.Button(self._btn_frame, text=t("history.retry_analysis_btn", "🔁 Retry Analysis"), command=self._retry_analysis).pack(side=tk.LEFT, padx=4, pady=6)
         ttk.Button(self._btn_frame, text=t("history.present_case_btn", "📋 Present Case"), command=self._present_case).pack(side=tk.LEFT, padx=4, pady=6)
-        ttk.Button(self._btn_frame, text=t("history.export_docx_btn", "Export Docx"), command=self._export_docx).pack(side=tk.LEFT, padx=4, pady=6)
-        ttk.Button(self._btn_frame, text=t("history.export_anki_btn", "Export Anki"), command=self._export_anki).pack(side=tk.LEFT, padx=4, pady=6)
-        ttk.Button(self._btn_frame, text=t("history.share_card_btn", "Copy Share Card"), command=self._copy_share_card).pack(side=tk.LEFT, padx=4, pady=6)
-        ttk.Button(self._btn_frame, text=t("history.share_image_btn", "Save Card Image"), command=self._save_share_card_image).pack(side=tk.LEFT, padx=4, pady=6)
+
+        export_items = [
+            (t("history.export_docx_btn", "Export Docx"), self._export_docx),
+            (t("history.export_anki_btn", "Export Anki"), self._export_anki),
+            (t("history.share_card_btn", "Copy Share Card"), self._copy_share_card),
+            (t("history.share_image_btn", "Save Card Image"), self._save_share_card_image),
+        ]
+        more_items = [
+            (t("history.error_tracker_btn", "🎯 Error Tracker"), self._open_error_tracker),
+            (t("history.api_cost_btn", "💰 API Cost"), self._open_api_cost_analytics),
+            (t("history.view_trash_btn", "🗑 View Trash"), self._toggle_trash_view),
+        ]
+        self._menu_button(self._btn_frame, t("history.export_menu", "Export ▾"),
+                          export_items).pack(side=tk.LEFT, padx=4, pady=6)
         ttk.Button(self._btn_frame, text=t("history.trash_btn", "🗑 Move to Trash"), command=self._soft_delete_session).pack(side=tk.LEFT, padx=4, pady=6)
-        ttk.Button(self._btn_frame, text=t("history.error_tracker_btn", "🎯 Error Tracker"), command=self._open_error_tracker).pack(side=tk.LEFT, padx=4, pady=6)
-        self._trash_toggle_btn = ttk.Button(self._btn_frame, text=t("history.view_trash_btn", "🗑 View Trash"), command=self._toggle_trash_view)
-        self._trash_toggle_btn.pack(side=tk.LEFT, padx=4, pady=6)
         ttk.Button(self._btn_frame, text=t("history.refresh_btn", "Refresh"), command=self.refresh).pack(side=tk.RIGHT, padx=6, pady=6)
+        self._menu_button(self._btn_frame, t("history.more_menu", "More ▾"),
+                          more_items).pack(side=tk.RIGHT, padx=4, pady=6)
+
+        self._row_menu = tk.Menu(self.frame, tearoff=0)
+        for label, command in [
+            (t("history.view_feedback_btn", "View Feedback"), self._view_feedback),
+            (t("history.retry_analysis_btn", "🔁 Retry Analysis"), self._retry_analysis),
+            (t("history.present_case_btn", "📋 Present Case"), self._present_case),
+        ]:
+            self._row_menu.add_command(label=label, command=command)
+        self._row_menu.add_separator()
+        for label, command in export_items:
+            self._row_menu.add_command(label=label, command=command)
+        self._row_menu.add_separator()
+        self._row_menu.add_command(label=t("history.trash_btn", "🗑 Move to Trash"),
+                                   command=self._soft_delete_session)
+        self._tree.bind("<Double-1>", self._on_row_double_click)
+        self._tree.bind("<Return>", lambda _e: self._view_feedback())
+        self._tree.bind("<Button-3>", self._on_row_context_menu)
+        # macOS reports the secondary click as Button-2.
+        self._tree.bind("<Button-2>", self._on_row_context_menu)
 
         # Action buttons (trash view) — hidden until user switches to Trash
         self._trash_btn_frame = tk.Frame(self.frame, bg="#fee2e2", relief=tk.FLAT, bd=0,
@@ -130,8 +192,41 @@ class HistoryTab:
         self._chart_built = False
         self._chart_available = False
 
+    @staticmethod
+    def _menu_button(parent: tk.Widget, text: str, items) -> ttk.Menubutton:
+        button = ttk.Menubutton(parent, text=text)
+        menu = tk.Menu(button, tearoff=0)
+        for label, command in items:
+            menu.add_command(label=label, command=command)
+        button["menu"] = menu
+        return button
+
+    def _on_row_double_click(self, event) -> None:
+        # Only a double-click on a row opens it (not on the column headings).
+        if self._tree.identify_row(event.y):
+            self._view_feedback()
+
+    def _on_row_context_menu(self, event) -> None:
+        row = self._tree.identify_row(event.y)
+        if not row or self._in_trash_view:
+            return
+        if row not in self._tree.selection():
+            self._tree.selection_set(row)
+            self._on_select()
+        try:
+            self._row_menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            self._row_menu.grab_release()
+
     def activate(self) -> None:
         """Materialize the expensive chart only when History is actually seen."""
+        # Re-read the list each time the tab is shown: a session finished (or
+        # analysed in the background) since the last visit must appear even if
+        # its Feedback window was never closed through the normal path.
+        try:
+            self.refresh()
+        except Exception:
+            pass
         if not self._all_sessions:
             self._chart_frame.pack_forget()
             return
@@ -172,23 +267,25 @@ class HistoryTab:
         self._in_trash_view = not self._in_trash_view
         if self._in_trash_view:
             self._btn_frame.pack_forget()
-            self._trash_btn_frame.pack(fill=tk.X, padx=6, pady=2)
-            self._trash_toggle_btn.config(text=t("history.back_btn", "← Back to Sessions"))
+            # ``after=`` keeps the toolbar under the list; a plain re-pack
+            # would append it below the chart at the bottom of the tab.
+            self._trash_btn_frame.pack(fill=tk.X, padx=6, pady=2, after=self._list_frame)
         else:
             self._trash_btn_frame.pack_forget()
-            self._btn_frame.pack(fill=tk.X, padx=6, pady=2)
-            self._trash_toggle_btn.config(text=t("history.view_trash_btn", "🗑 View Trash"))
+            self._btn_frame.pack(fill=tk.X, padx=6, pady=2, after=self._list_frame)
         self.refresh()
 
     def _apply_filter(self) -> None:
         query = self._search_var.get().lower().strip()
-        mode_filter = self._mode_var.get()
+        # Combobox shows a translated label; the actual filter is the raw
+        # `sessions.mode` value it maps to (see _MODE_FILTER_LABELS).
+        mode_filter = self._mode_label_to_key.get(self._mode_var.get())
         filtered = []
         source = self._all_sessions
-        if mode_filter != "All" and not self._in_trash_view:
+        if mode_filter and not self._in_trash_view:
             source = queries.list_sessions_by_mode(mode_filter, limit=200)
         for s in source:
-            if mode_filter != "All" and s.get("mode", "").lower() != mode_filter.lower():
+            if mode_filter and s.get("mode", "").lower() != mode_filter.lower():
                 continue
             if query and query not in (s.get("case_name") or "").lower():
                 continue
@@ -197,7 +294,7 @@ class HistoryTab:
 
     def _clear_filter(self) -> None:
         self._search_var.set("")
-        self._mode_var.set("All")
+        self._mode_var.set(self._mode_all_label)
         self._populate_tree(self._all_sessions)
 
     def refresh(self) -> None:
@@ -209,11 +306,17 @@ class HistoryTab:
         self._apply_filter()
 
     def _populate_tree(self, sessions: list) -> None:
+        from app.analysis.retry_analysis import is_unanalyzed
         self._displayed_sessions = list(sessions)
         self._tree.delete(*self._tree.get_children())
+        self._tree.tag_configure("unanalyzed", foreground="#b91c1c")
         for s in sessions:
+            unanalyzed = is_unanalyzed(s)
             avg = self._avg_score(s)
-            score_str = f"{avg:.1f}" if avg is not None else "—"
+            if unanalyzed:
+                score_str = t("history.unanalyzed_badge", "⚠ Unanalyzed")
+            else:
+                score_str = f"{avg:.1f}" if avg is not None else "—"
             dur = s.get("duration_seconds") or 0
             dur_str = f"{dur // 60}m {dur % 60}s"
             try:
@@ -224,13 +327,16 @@ class HistoryTab:
                 date_str = dt.astimezone().strftime("%Y-%m-%d %H:%M")
             except Exception:
                 date_str = s.get("created_at", "")[:16]
-            self._tree.insert("", tk.END, iid=str(s["id"]), values=(
-                date_str,
-                s.get("mode", "").capitalize(),
-                s.get("case_name", ""),
-                score_str,
-                dur_str,
-            ))
+            self._tree.insert(
+                "", tk.END, iid=str(s["id"]), values=(
+                    date_str,
+                    s.get("mode", "").capitalize(),
+                    s.get("case_name", ""),
+                    score_str,
+                    dur_str,
+                ),
+                tags=("unanalyzed",) if unanalyzed else (),
+            )
         # Empty state: overlay the friendly note when there are genuinely no
         # sessions (not merely a filter that matched nothing), and only outside
         # the Trash view.
@@ -264,8 +370,12 @@ class HistoryTab:
             self._mastery_var.set("")
 
     def _open_error_tracker(self) -> None:
-        from app.ui.error_tracker_window import ErrorTrackerWindow
-        ErrorTrackerWindow(self.frame)
+        from app.ui.srs_screen import SrsWindow
+        SrsWindow(self.frame)
+
+    def _open_api_cost_analytics(self) -> None:
+        from app.ui.api_cost_analytics_window import ApiCostAnalyticsWindow
+        ApiCostAnalyticsWindow(self.frame)
 
     def _avg_score(self, s: dict) -> Optional[float]:
         from app.analysis.score_domains import is_everyday_session, normalize_survival_scores
@@ -298,7 +408,22 @@ class HistoryTab:
         if not case_id:
             self._compare_var.set("")
             return
-        prior = queries.get_sessions_for_case(case_id)
+        all_attempts = queries.get_sessions_for_case(case_id)
+        # UI-19 SessionComparisonSummary: "attempt n of total" — all_attempts
+        # is newest-first, so this session's 1-based rank from the end is its
+        # chronological attempt number.
+        self._attempt_label = ""
+        if len(all_attempts) > 1:
+            ids_desc = [a["id"] for a in all_attempts]
+            try:
+                rank_from_newest = ids_desc.index(session["id"])
+                attempt_n = len(all_attempts) - rank_from_newest
+                self._attempt_label = t(
+                    "history.attempt_number", "Attempt {n} of {total}",
+                    n=attempt_n, total=len(all_attempts)) + " — "
+            except ValueError:
+                pass
+        prior = all_attempts
         # Compare against the most recent attempt that came BEFORE this one
         # (the list is ordered most-recent-first).
         current_ts = session.get("created_at", "")
@@ -340,7 +465,8 @@ class HistoryTab:
                     arrow = "▲" if diff > 0 else ("▼" if diff < 0 else "—")
                     parts.append(f"{label} {arrow}{abs(diff):.1f}")
             if parts:
-                self._compare_var.set("vs. your last attempt: " + " | ".join(parts))
+                self._compare_var.set(
+                    self._attempt_label + "vs. your last attempt: " + " | ".join(parts))
             return
         for metric, col in [
             ("Grammar", "grammar_score"),
@@ -356,12 +482,14 @@ class HistoryTab:
                 arrow = "▲" if diff > 0 else ("▼" if diff < 0 else "—")
                 parts.append(f"{metric} {arrow}{abs(diff):.1f}")
         if parts:
-            self._compare_var.set("vs. your last attempt: " + " | ".join(parts))
+            self._compare_var.set(
+                self._attempt_label + "vs. your last attempt: " + " | ".join(parts))
 
     def _update_chart(self) -> None:
         if not self._chart_available:
             return
         from app.analysis.score_domains import clinical_sessions
+        from app.analysis.score_scale import to_ten
         chart_rows = (
             self._all_sessions
             if self._in_trash_view else queries.list_clinical_sessions(limit=10)
@@ -378,11 +506,12 @@ class HistoryTab:
                 dates.append(dt.astimezone().strftime("%m/%d"))
             except Exception:
                 dates.append("")
-            grammar.append(s.get("grammar_score"))
-            accuracy.append(s.get("medical_accuracy_score"))
-            reasoning.append(s.get("clinical_reasoning_score"))
-            professionalism.append(s.get("professionalism_score"))
-            fluency.append(s.get("fluency_score"))
+            # Stored 0-100 (LOG-32); the chart's axis is the 0-10 readout.
+            grammar.append(to_ten(s.get("grammar_score")))
+            accuracy.append(to_ten(s.get("medical_accuracy_score")))
+            reasoning.append(to_ten(s.get("clinical_reasoning_score")))
+            professionalism.append(to_ten(s.get("professionalism_score")))
+            fluency.append(to_ten(s.get("fluency_score")))
 
         from app.ui import theme
         p = theme.PALETTE
@@ -421,6 +550,31 @@ class HistoryTab:
         if plotted_any:
             self._ax.legend(loc="upper left", fontsize=7, ncol=5, frameon=False,
                             labelcolor=p["text_muted"], handlelength=1.4)
+
+        # UI-19 ScoreTrendChart corner delta: average of the most recent half
+        # vs. the earlier half of what's plotted (needs >=2 sessions with an
+        # overall average on each side to mean anything).
+        def _overall(idx: int) -> Optional[float]:
+            vals = [series[idx] for series in (grammar, accuracy, reasoning, professionalism, fluency)
+                    if idx < len(series) and series[idx] is not None]
+            return sum(vals) / len(vals) if vals else None
+
+        overalls = [v for v in (_overall(i) for i in range(len(sessions))) if v is not None]
+        if len(overalls) >= 2:
+            mid = len(overalls) // 2
+            earlier = overalls[:mid] or overalls[:1]
+            recent = overalls[mid:]
+            earlier_avg = sum(earlier) / len(earlier)
+            recent_avg = sum(recent) / len(recent)
+            delta = recent_avg - earlier_avg
+            arrow = "▲" if delta > 0 else ("▼" if delta < 0 else "—")
+            color = p["primary"] if delta >= 0 else p["danger"]
+            self._ax.text(
+                0.99, 1.14, t("history.trend_delta", "{arrow} {delta:+.1f} vs. earlier sessions",
+                              arrow=arrow, delta=delta),
+                transform=self._ax.transAxes, ha="right", va="top",
+                fontsize=8, color=color, fontweight="bold",
+            )
         self._fig.tight_layout(pad=1.0)
         self._canvas.draw()
 
@@ -462,10 +616,76 @@ class HistoryTab:
             except Exception:
                 pass
         if not analysis:
+            # No provider blob — analysed under a backend that never kept one,
+            # recovered after a crash, or saved before the column existed. The
+            # session's own columns still hold the report, so rebuild it from
+            # those rather than telling the learner their practice is gone.
+            from app.analysis.session_evaluation_mapper import to_analysis_dict
+            try:
+                analysis = to_analysis_dict(session)
+            except Exception:
+                analysis = {}
+        if not analysis:
             messagebox.showinfo(t("history.view_feedback_title", "View Feedback"), t("history.no_analysis", "No analysis data for this session."))
             return
         from app.ui.feedback_window import FeedbackWindow
         FeedbackWindow(self.frame, session=session, analysis=analysis)
+
+    def _retry_analysis(self) -> None:
+        if not self._selected_sessions:
+            messagebox.showinfo(
+                t("history.retry_analysis_btn", "🔁 Retry Analysis"),
+                t("common.select_session_first", "Select a session first."))
+            return
+        from app.analysis.retry_analysis import is_unanalyzed
+        session = self._selected_sessions[0]
+        if not is_unanalyzed(session):
+            messagebox.showinfo(
+                t("history.retry_analysis_btn", "🔁 Retry Analysis"),
+                t("history.already_analyzed",
+                  "This session already has a scored result — open View Feedback instead."))
+            return
+
+        dlg = tk.Toplevel(self.frame)
+        dlg.title(t("history.retry_analysis_btn", "🔁 Retry Analysis"))
+        dlg.resizable(False, False)
+        dlg.grab_set()
+        tk.Label(dlg, text=t("history.retry_analysis_progress", "Scoring this session…"),
+                 font=("Segoe UI", 10)).pack(padx=24, pady=(18, 8))
+        bar = ttk.Progressbar(dlg, mode="indeterminate", length=260)
+        bar.pack(padx=24, pady=(0, 18))
+        bar.start(12)
+        from app.ui import dialogs
+        dialogs.place_window(dlg, self.frame)
+
+        session_id = session["id"]
+
+        def worker():
+            try:
+                from app.analysis.retry_analysis import retry_session_analysis
+                result = retry_session_analysis(session_id)
+                self.frame.after(0, lambda: on_done(result, None))
+            except Exception as exc:
+                self.frame.after(0, lambda err=exc: on_done(None, err))
+
+        def on_done(result, error):
+            try:
+                dlg.destroy()
+            except Exception:
+                pass
+            self.refresh()
+            if error is not None:
+                messagebox.showerror(
+                    t("history.retry_analysis_btn", "🔁 Retry Analysis"),
+                    t("history.retry_analysis_failed",
+                      "Analysis failed: {error}", error=str(error)))
+                return
+            fresh = queries.get_session(session_id) or session
+            from app.ui.feedback_window import FeedbackWindow
+            FeedbackWindow(self.frame, session=fresh, analysis=result)
+
+        import threading
+        threading.Thread(target=worker, daemon=True).start()
 
     def _export_docx(self) -> None:
         if not self._selected_sessions:

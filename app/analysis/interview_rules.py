@@ -8,8 +8,22 @@ from patient-answer matching.  No network or model calls are made here.
 from __future__ import annotations
 
 from difflib import SequenceMatcher
+from enum import IntEnum
 import re
 import unicodedata
+
+
+class MatchStrength(IntEnum):
+    """How firmly a learner turn matched a domain. Ordered weakest to strongest.
+
+    ``student_domain_hit`` collapses this to a bool and is what the older callers
+    use; the coverage signal layer reads the strength itself so the checklist can
+    distinguish "you asked this" from "possibly asked".
+    """
+
+    NONE = 0
+    WEAK = 1
+    STRONG = 2
 
 
 _NEGATION_RE = re.compile(
@@ -284,25 +298,32 @@ FUZZY_TERMS: dict[str, tuple[str, ...]] = {
 }
 
 
-def student_domain_hit(key: str, text: str, keywords: list[str] | tuple[str, ...] = ()) -> bool:
-    """Return whether a learner turn confidently covers one history domain."""
+def student_domain_strength(
+    key: str, text: str, keywords: list[str] | tuple[str, ...] = ()
+) -> MatchStrength:
+    """Grade how firmly a learner turn covers one history domain.
+
+    STRONG means a full question-intent pattern fired — the learner demonstrably
+    asked. WEAK means only a bare keyword or an ASR-tolerant fuzzy term matched,
+    which is suggestive but not proof of a well-formed question.
+    """
     value = normalize_transcript(text)
     if not value:
-        return False
+        return MatchStrength.NONE
 
     # Collision guards for common everyday uses of clinical anchor words.
     if key == "alcohol" and re.search(r"\b(?:coffee|tea|water|juice)\b", value) \
             and not re.search(r"\b(?:alcohol|beer|wine|spirits?)\b", value):
-        return False
+        return MatchStrength.NONE
     if key == "medications" and re.search(r"\b(?:reactions?|allerg\w*|sensitive|sensitivity)\b", value) \
             and not re.search(r"\b(?:take|taking|use|using|on|regular|current)\b", value):
-        return False
+        return MatchStrength.NONE
     if key == "character" and re.search(r"\bpressure\s+at\s+work\b", value) \
             and not re.search(r"\b(?:pain|chest|symptom|discomfort)\b", value):
-        return False
+        return MatchStrength.NONE
     if key == "pmh" and re.search(r"\b(?:explain|discuss)\s+(?:the\s+)?diagnosis\b", value) \
             and not re.search(r"\b(?:you|your|ever|history)\b", value):
-        return False
+        return MatchStrength.NONE
 
     pattern = DOMAIN_PATTERNS.get(key)
     if pattern and pattern.search(value):
@@ -310,14 +331,20 @@ def student_domain_hit(key: str, text: str, keywords: list[str] | tuple[str, ...
         # A declarative role-play statement about self/the patient does not;
         # patient facts are handled separately by patient_domain_evidence().
         if _looks_like_student_question(value) or not _NEGATION_RE.search(value):
-            return True
+            return MatchStrength.STRONG
     if any(student_keyword_hit(value, normalize_transcript(keyword)) for keyword in keywords if keyword):
-        return True
-    return bool(
+        return MatchStrength.WEAK
+    fuzzy = (
         _looks_like_student_question(value)
         and key in FUZZY_TERMS
         and _near_term(value, FUZZY_TERMS[key])
     )
+    return MatchStrength.WEAK if fuzzy else MatchStrength.NONE
+
+
+def student_domain_hit(key: str, text: str, keywords: list[str] | tuple[str, ...] = ()) -> bool:
+    """Return whether a learner turn confidently covers one history domain."""
+    return student_domain_strength(key, text, keywords) is not MatchStrength.NONE
 
 
 # A patient can provide strong evidence even when the learner's ASR transcript

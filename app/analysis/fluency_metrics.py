@@ -34,6 +34,22 @@ _FILLER_RE = re.compile(
 )
 
 
+def _is_partner_turn(turn: dict) -> bool:
+    """A turn the conversation's *other side* actually said.
+
+    "Not the learner" is not the same as "the partner". A Survival scene-change
+    transcript also carries ``narrator`` turns — the app's own "[SCENE CHANGE]"
+    stage directions, spoken by nobody. Counting those as partner speech inflates
+    the AI word total, so a learner's talk-time ratio would fall *because* they
+    accepted a scene change. Mirrors `FluencyMetrics.isPartnerTurn` on Android
+    (ledger LOG-27 finding 17, prerequisite of LOG-13).
+    """
+    from app.analysis.session_mapper import NARRATOR_ROLE
+
+    role = turn.get("role")
+    return role != "user" and role != NARRATOR_ROLE
+
+
 def compute_fluency_metrics(transcript: list[dict]) -> dict:
     """Confidence/fluency signals from the user's turns only.
     Rule-based, no LLM. Returns {} for empty/no-user transcripts."""
@@ -57,7 +73,7 @@ def compute_fluency_metrics(transcript: list[dict]) -> dict:
     ai_words = sum(
         len(t.get("text", "").split())
         for t in all_turns
-        if t.get("role") not in ("user",)
+        if _is_partner_turn(t)
     )
     talk_time_ratio = round(word_count / max(word_count + ai_words, 1), 2)
 
@@ -69,7 +85,7 @@ def compute_fluency_metrics(transcript: list[dict]) -> dict:
     words_per_minute = None
     avg_response_gap_seconds = None
 
-    ai_role_turns = [t for t in all_turns if t.get("role") not in ("user",) and t.get("ts")]
+    ai_role_turns = [t for t in all_turns if _is_partner_turn(t) and t.get("ts")]
     user_ts_turns = [t for t in user_turns if t.get("ts")]
 
     if user_ts_turns:

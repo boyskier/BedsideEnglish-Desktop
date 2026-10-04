@@ -29,9 +29,13 @@ import config
 from app.i18n import t
 from app.db import queries
 from app.ui.session_base import SessionBase
+from app.ui.phrasebook_session_mixin import PhrasebookSessionMixin
 from app.analysis.prompt_builder import (
-    LISTENING_ACCENTS, SPEECH_CLARITY_STYLES, build_survival_prompt,
+    LISTENING_ACCENTS, SPEECH_CLARITY_STYLES, build_survival_advanced_beta_prompt,
+    build_survival_prompt,
 )
+from app.analysis import scene_transition_catalog
+from app.voice.scene_transition import NARRATOR_ROLE, supports_scene_transitions
 from app.analysis.survival_composer import (
     choose_novel_situation,
     compose_novel_survival_situation,
@@ -52,7 +56,7 @@ BACKEND_VOICES = {
 }
 
 
-class SurvivalTab(SessionBase):
+class SurvivalTab(PhrasebookSessionMixin, SessionBase):
     def __init__(self, parent: ttk.Notebook, dev_mode: bool = False):
         self.frame = tk.Frame(parent, bg=theme.PALETTE["bg"])
         super().__init__(self.frame, dev_mode=dev_mode)
@@ -479,6 +483,7 @@ class SurvivalTab(SessionBase):
                 "survival.surprise_desc",
                 "🙈 Surprise mode — a random situation will start when the AI speaks. Just react, like in real life."))
             self.current_case = {"id": "survival_surprise", "survival_mode": True}
+            self.refresh_phrasebook_preview()
             return
 
         title = self._situation_var.get()
@@ -492,12 +497,14 @@ class SurvivalTab(SessionBase):
                 "survival_mode": True,
                 "scenario_type": "rapid_fire",
             }
+            self.refresh_phrasebook_preview()
             return
 
         situation = self._find_situation(title)
         if not situation:
             self.current_case = None
             self._desc_var.set("")
+            self.refresh_phrasebook_preview()
             return
         self._desc_var.set("📍 " + public_brief_for(situation))
         self.current_case = {
@@ -506,6 +513,7 @@ class SurvivalTab(SessionBase):
             "survival_mode": True,
             "scenario_type": "situation",
         }
+        self.refresh_phrasebook_preview()
 
     # ── Session hooks ─────────────────────────────────────────────────────────
 
@@ -547,6 +555,19 @@ class SurvivalTab(SessionBase):
             text=t("survival.listening_lab", "🎧 Listening Lab"),
             command=self._open_listening_lab,
         ).pack(side=tk.LEFT, padx=4, pady=6)
+        self._add_phrasebook_chip(ctrl_frame)
+
+    def _after_opening_scaffold_resolved(self) -> None:
+        super()._after_opening_scaffold_resolved()
+        self._setup_phrasebook()
+
+    def _on_user_turn(self, text: str) -> None:
+        super()._on_user_turn(text)
+        self.refresh_phrasebook_usage()
+
+    def _on_stop(self, discard: bool = False) -> None:
+        super()._on_stop(discard=discard)
+        self._on_stop_phrasebook()
 
     def _open_listening_lab(self) -> None:
         from app.ui.listening_lab_window import ListeningLabWindow
@@ -618,6 +639,30 @@ class SurvivalTab(SessionBase):
                 seen_variant_keys=seen_variant_keys,
             )
 
+        # Survival "Advanced Beta" (ledger UI-30): every non-rapid_fire situation
+        # is stamped advanced_beta, matching Android's applyAdvancedBetaOptions —
+        # a reaction sprint has no scene to transition between, so it is the one
+        # exclusion. The menu is precomputed here (filesystem access stays out of
+        # prompt_builder, mirroring PromptBuilder.buildSurvivalAdvancedBetaPrompt).
+        #
+        # A backend without the tool declared (OpenAI Realtime) would have the
+        # model ask "shall we go over there?" out loud instead of calling it
+        # silently — the feature's anti-goal — so the menu is left empty for
+        # one, which makes the beta prompt render byte-for-byte as the plain
+        # one (the `advanced_beta` flag itself stays, so the saved session
+        # still records where it came from; matches MainViewModel's
+        # sceneTransitionsSupported guard).
+        advanced_beta = situation.get("scenario_type") != "rapid_fire"
+        if advanced_beta:
+            from app import api_keys
+            backend = queries.get_setting("voice_backend", "gemini")
+            supported = supports_scene_transitions(
+                backend, self.dev_mode, api_keys.active_key("gemini"))
+            situation["scene_transition_menu"] = (
+                scene_transition_catalog.load().prompt_block_for(situation.get("category"))
+                if supported else ""
+            )
+
         accent = self._resolve_accent()
         style = self._style_labels.get(self._style_var.get(), "natural")
         self._pace_override = self._pace_labels.get(self._pace_var.get())
@@ -629,6 +674,7 @@ class SurvivalTab(SessionBase):
             "id": situation.get("id", RAPID_FIRE_ID),
             "patient_name": situation.get("title") or t("survival.rapid_fire_name", "Everyday Reaction Sprint"),
             "survival_mode": True,
+            "advanced_beta": advanced_beta,
             "scenario_type": situation.get("scenario_type", "situation"),
             "category": situation.get("category"),
             "setting": public_brief_for(situation),
@@ -691,6 +737,8 @@ class SurvivalTab(SessionBase):
             if user_context:
                 shown = f"{shown} Context: {user_context}"
             self._desc_var.set("📍 " + shown)
+        if advanced_beta:
+            return build_survival_advanced_beta_prompt(situation, accent=accent, style=style)
         return build_survival_prompt(situation, accent=accent, style=style)
 
     def _extra_voice_config(self) -> dict:
@@ -706,7 +754,11 @@ class SurvivalTab(SessionBase):
         # Dev/keyless demo has no playable AI audio; hiding its text would make
         # the session impossible rather than creating a listening challenge.
         typed_only = self.dev_mode or queries.get_setting("voice_backend", "gemini") == "demo"
-        if role == "user" or typed_only or not self._ear_only_var.get():
+        # [SCENE CHANGE] stage directions (ledger UI-30) are never ear-hidden —
+        # they are not something the partner said, so there is nothing to
+        # listen for (matches Android excluding NARRATOR_ROLE from the
+        # ear-only reveal / is_partner_turn).
+        if role == "user" or role == NARRATOR_ROLE or typed_only or not self._ear_only_var.get():
             return True
         self._last_hidden_ai_turn = (turn_index, text)
         if hasattr(self, "_reveal_last_btn") and getattr(self, "_running", False):

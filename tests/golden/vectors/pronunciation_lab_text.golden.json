@@ -1,0 +1,508 @@
+{
+  "python_source": "app/analysis/pronunciation_lab.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"l1_lang": "ko"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_ko",
+      "output_canon": "\"Korean\""
+    },
+    {
+      "args": {"l1_lang": "zh"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_zh",
+      "output_canon": "\"Mandarin Chinese\""
+    },
+    {
+      "args": {"l1_lang": "es"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_es",
+      "output_canon": "\"Spanish\""
+    },
+    {
+      "args": {"l1_lang": "ar"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_ar",
+      "output_canon": "\"Arabic\""
+    },
+    {
+      "args": {"l1_lang": "hi"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_hi",
+      "output_canon": "\"Hindi\""
+    },
+    {
+      "args": {"l1_lang": "tl"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_tl",
+      "output_canon": "\"Tagalog/Filipino\""
+    },
+    {
+      "args": {"l1_lang": "de"},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_unknown",
+      "output_canon": "\"unknown\""
+    },
+    {
+      "args": {"l1_lang": ""},
+      "fn": "l1_name",
+      "project": "",
+      "id": "l1_empty",
+      "output_canon": "\"unknown\""
+    },
+    {
+      "args": {"explanation_language": "Korean"},
+      "fn": "coaching_language_note",
+      "project": "",
+      "id": "note_language",
+      "output_canon": "\"\\n- Write the issue and coaching_tip text in the learner's native language (Korean). Keep target, heard_as, and pattern in English.\""
+    },
+    {
+      "args": {"explanation_language": ""},
+      "fn": "coaching_language_note",
+      "project": "",
+      "id": "note_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"explanation_language": "   "},
+      "fn": "coaching_language_note",
+      "project": "",
+      "id": "note_blank",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"transcript": [
+        {
+          "role": "model",
+          "text": "Hello."
+        },
+        {
+          "role": "user",
+          "text": "I take metoprolol."
+        },
+        {
+          "role": "model",
+          "text": "I see."
+        },
+        {
+          "role": "user",
+          "text": "Daily."
+        }
+      ]},
+      "fn": "build_indexed_user_transcript",
+      "project": "",
+      "id": "indexed_mixed_roles",
+      "output_canon": "\"[turn 1] I take metoprolol.\\n[turn 3] Daily.\""
+    },
+    {
+      "args": {"transcript": [
+        {
+          "role": "model",
+          "text": "a"
+        },
+        {
+          "role": "model",
+          "text": "b"
+        }
+      ]},
+      "fn": "build_indexed_user_transcript",
+      "project": "",
+      "id": "indexed_no_user_turns",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"transcript": []},
+      "fn": "build_indexed_user_transcript",
+      "project": "",
+      "id": "indexed_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"transcript": [
+        {
+          "role": "model",
+          "text": "a"
+        },
+        {"role": "user"}
+      ]},
+      "fn": "build_indexed_user_transcript",
+      "project": "",
+      "id": "indexed_null_text",
+      "output_canon": "\"[turn 1] \""
+    },
+    {
+      "args": {
+        "item": {"turn_index": 1},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_valid_user",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "item": {"turn_index": 0},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_points_at_model",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "item": {"turn_index": 99},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_out_of_range",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "item": {"turn_index": -1},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_negative",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "item": {"other": 1},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_missing_key",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "item": {"turn_index": null},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_explicit_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "item": {"turn_index": "abc"},
+        "transcript": [
+          {
+            "role": "model",
+            "text": "Hello."
+          },
+          {
+            "role": "user",
+            "text": "I take metoprolol."
+          },
+          {
+            "role": "model",
+            "text": "I see."
+          },
+          {
+            "role": "user",
+            "text": "Daily."
+          }
+        ]
+      },
+      "fn": "parse_turn_index",
+      "project": "",
+      "id": "turn_not_a_number",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.95
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_top",
+      "output_canon": "5"
+    },
+    {
+      "args": {
+        "uncertain_count": 1,
+        "confidence": 0.95
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_top_but_uncertain",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "uncertain_count": 1,
+        "confidence": 0.75
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_four",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "uncertain_count": 1,
+        "confidence": 0.72
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_four_boundary",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "uncertain_count": 2,
+        "confidence": 0.75
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_four_too_many_uncertain",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "uncertain_count": 5,
+        "confidence": 0.6
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_three",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.55
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_three_boundary",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.1
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_two",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_one_zero_confidence",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": -0.5
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_one_negative",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.88
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_boundary_088",
+      "output_canon": "5"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.8
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_between_072_and_088",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.71
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_just_under_072",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.87
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_just_under_088",
+      "output_canon": "4"
+    },
+    {
+      "args": {
+        "uncertain_count": 0,
+        "confidence": 0.54
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_just_under_055",
+      "output_canon": "2"
+    },
+    {
+      "args": {
+        "uncertain_count": 3,
+        "confidence": 0.56
+      },
+      "fn": "azure_comprehensibility",
+      "project": "",
+      "id": "comp_just_over_055",
+      "output_canon": "3"
+    },
+    {
+      "args": {"which": "blind"},
+      "fn": "schema",
+      "project": "",
+      "id": "schema_blind",
+      "output_canon": "{\"items\":{\"properties\":{\"comprehensibility\":{\"maximum\":5,\"minimum\":1,\"type\":\"INTEGER\"},\"confidence\":{\"maximum\":1,\"minimum\":0,\"type\":\"NUMBER\"},\"critical_items_clear\":{\"type\":\"BOOLEAN\"},\"heard_transcript\":{\"type\":\"STRING\"},\"turn_index\":{\"type\":\"INTEGER\"},\"uncertain_words\":{\"items\":{\"type\":\"STRING\"},\"type\":\"ARRAY\"}},\"required\":[\"turn_index\",\"heard_transcript\",\"uncertain_words\",\"comprehensibility\",\"critical_items_clear\",\"confidence\"],\"type\":\"OBJECT\"},\"maxItems\":12,\"type\":\"ARRAY\"}"
+    },
+    {
+      "args": {"which": "diagnostic"},
+      "fn": "schema",
+      "project": "",
+      "id": "schema_diagnostic",
+      "output_canon": "{\"items\":{\"properties\":{\"coaching_tip\":{\"type\":\"STRING\"},\"confidence\":{\"maximum\":1,\"minimum\":0,\"type\":\"NUMBER\"},\"end_ms\":{\"minimum\":0,\"type\":\"INTEGER\"},\"heard_as\":{\"type\":\"STRING\"},\"issue\":{\"type\":\"STRING\"},\"pattern\":{\"enum\":[\"r_l\",\"f_p\",\"th\",\"final_consonant\",\"consonant_cluster\",\"word_stress\",\"sentence_stress\",\"rhythm\",\"intonation\",\"linking_reduction\",\"inserted_vowel\",\"vowel\",\"other\"],\"type\":\"STRING\"},\"severity\":{\"enum\":[\"moderate\",\"major\"],\"type\":\"STRING\"},\"start_ms\":{\"minimum\":0,\"type\":\"INTEGER\"},\"target\":{\"type\":\"STRING\"},\"turn_index\":{\"type\":\"INTEGER\"}},\"required\":[\"turn_index\",\"target\",\"heard_as\",\"issue\",\"coaching_tip\",\"severity\",\"confidence\",\"pattern\",\"start_ms\",\"end_ms\"],\"type\":\"OBJECT\"},\"maxItems\":3,\"type\":\"ARRAY\"}"
+    }
+  ],
+  "case_count": 40,
+  "module": "pronunciation_lab_text"
+}

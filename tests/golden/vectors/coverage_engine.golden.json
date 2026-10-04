@@ -1,0 +1,2163 @@
+{
+  "python_source": "app/analysis/coverage_engine.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"text": "Elicit the patient's allergies appropriately"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_basic",
+      "output_canon": "[\"allergy\"]"
+    },
+    {
+      "args": {"text": "allergies worries injuries"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_stems_plural_y",
+      "output_canon": "[\"allergy\",\"worry\",\"injury\"]"
+    },
+    {
+      "args": {"text": "asking smoking drinking"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_stems_ing",
+      "output_canon": "[\"smok\",\"drink\"]"
+    },
+    {
+      "args": {"text": "prescribed reviewed"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_stems_ed",
+      "output_canon": "[\"prescrib\",\"review\"]"
+    },
+    {
+      "args": {"text": "distress diabetes serious"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_keeps_ss_and_us",
+      "output_canon": "[\"distress\",\"diabete\",\"serious\"]"
+    },
+    {
+      "args": {"text": "an in on of a to"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_drops_short_words",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "pain pain pains"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_distinct",
+      "output_canon": "[\"pain\"]"
+    },
+    {
+      "args": {"text": "elicit the patient history appropriately"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_stopwords_only",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "score 3 out of 10 severity"},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_digits_kept",
+      "output_canon": "[\"score\",\"out\",\"severity\"]"
+    },
+    {
+      "args": {"text": ""},
+      "fn": "content_tokens",
+      "project": "",
+      "id": "tokens_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Elicit the pain history using SOCRATES"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_socrates",
+      "output_canon": "{\"objective\":\"Elicit the pain history using SOCRATES\",\"domains\":[\"onset_duration\",\"location\",\"character\",\"severity\",\"radiation\",\"aggravating\",\"relieving\",\"progression\"],\"min_domains\":4,\"tokens\":[\"pain\",\"socrate\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Take a structured HPI"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_hpi",
+      "output_canon": "{\"objective\":\"Take a structured HPI\",\"domains\":[\"onset_duration\",\"location\",\"character\",\"severity\",\"radiation\",\"aggravating\",\"relieving\",\"progression\"],\"min_domains\":4,\"tokens\":[\"structur\",\"hpi\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Address the patient's ICE"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_ice",
+      "output_canon": "{\"objective\":\"Address the patient's ICE\",\"domains\":[\"ideas\",\"concerns\",\"expectations\"],\"min_domains\":2,\"tokens\":[\"ice\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Explore cardiac risk factors"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_risk_factors",
+      "output_canon": "{\"objective\":\"Explore cardiac risk factors\",\"domains\":[\"smoking\",\"alcohol\",\"family_hx\",\"pmh\"],\"min_domains\":2,\"tokens\":[\"cardiac\",\"risk\",\"factor\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Check for allergies"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_allergies",
+      "output_canon": "{\"objective\":\"Check for allergies\",\"domains\":[\"allergies\"],\"min_domains\":1,\"tokens\":[\"allergy\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":true}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Introduce yourself and open the consultation"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_opening",
+      "output_canon": "{\"objective\":\"Introduce yourself and open the consultation\",\"domains\":[\"opening\"],\"min_domains\":1,\"tokens\":[\"introduce\",\"yourself\",\"open\",\"consultation\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":true}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Summarise and safety-net before closing"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_closing",
+      "output_canon": "{\"objective\":\"Summarise and safety-net before closing\",\"domains\":[\"summary_closing\"],\"min_domains\":1,\"tokens\":[\"summarise\",\"safety\",\"net\",\"before\",\"clos\"],\"min_tokens\":3,\"authored\":false,\"propagates_manual_tick\":true}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Explore the social history and family history"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_multiple_concepts",
+      "output_canon": "{\"objective\":\"Explore the social history and family history\",\"domains\":[\"smoking\",\"alcohol\",\"living_work\",\"family_hx\"],\"min_domains\":2,\"tokens\":[\"social\",\"family\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Practise everyday symptom vocabulary: runny nose, sore throat, cough"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_free_text_fallback",
+      "output_canon": "{\"objective\":\"Practise everyday symptom vocabulary: runny nose, sore throat, cough\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"symptom\",\"vocabulary\",\"runny\",\"nose\",\"sore\",\"throat\",\"cough\"],\"min_tokens\":4,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": null,
+        "objective": "Discuss vaccination"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_short_free_text",
+      "output_canon": "{\"objective\":\"Discuss vaccination\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"vaccination\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {"domains": [
+          "expectations",
+          "summary_closing"
+        ]},
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_domains_only",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[\"expectations\",\"summary_closing\"],\"min_domains\":2,\"tokens\":[\"plan\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {
+          "domains": [
+            "expectations",
+            "summary_closing"
+          ],
+          "min_domains": 1
+        },
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_min_domains",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[\"expectations\",\"summary_closing\"],\"min_domains\":1,\"tokens\":[\"plan\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {
+          "domains": ["expectations"],
+          "min_domains": 9
+        },
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_min_domains_clamped_high",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[\"expectations\"],\"min_domains\":1,\"tokens\":[\"plan\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":true}"
+    },
+    {
+      "args": {
+        "authored": {
+          "domains": [
+            "expectations",
+            "pmh"
+          ],
+          "min_domains": 0
+        },
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_min_domains_clamped_low",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[\"expectations\",\"pmh\"],\"min_domains\":1,\"tokens\":[\"plan\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {"keywords": [
+          "increase the dose",
+          "follow up in two weeks"
+        ]},
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_keywords",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"increase\",\"dose\",\"follow\",\"week\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {
+          "keywords": [
+            "increase the dose",
+            "follow up"
+          ],
+          "min_keywords": 1
+        },
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_min_keywords",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"increase\",\"dose\",\"follow\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {},
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_empty_spec_keeps_objective_tokens",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"plan\"],\"min_tokens\":1,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "authored": {"keywords": [
+          "",
+          "   ",
+          "increase the dose"
+        ]},
+        "objective": "Confirm the plan"
+      },
+      "fn": "rule_for",
+      "project": "",
+      "id": "rule_authored_blank_keywords_dropped",
+      "output_canon": "{\"objective\":\"Confirm the plan\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"increase\",\"dose\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false}"
+    },
+    {
+      "args": {
+        "objectives": [
+          "Check for allergies",
+          "Address the patient's ICE"
+        ],
+        "case_json": "{}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_for_plain",
+      "output_canon": "[{\"objective\":\"Check for allergies\",\"domains\":[\"allergies\"],\"min_domains\":1,\"tokens\":[\"allergy\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":true},{\"objective\":\"Address the patient's ICE\",\"domains\":[\"ideas\",\"concerns\",\"expectations\"],\"min_domains\":2,\"tokens\":[\"ice\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":false}]"
+    },
+    {
+      "args": {
+        "objectives": [
+          "Confirm the treatment plan",
+          "Check for allergies"
+        ],
+        "case_json": "{\"objective_rules\":[\n  {\"objective\":\"Confirm the treatment plan\",\n   \"keywords\":[\"increase the dose\",\"follow up in two weeks\"],\"min_keywords\":2}\n]}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_for_authored_override",
+      "output_canon": "[{\"objective\":\"Confirm the treatment plan\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"increase\",\"dose\",\"follow\",\"week\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false},{\"objective\":\"Check for allergies\",\"domains\":[\"allergies\"],\"min_domains\":1,\"tokens\":[\"allergy\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":true}]"
+    },
+    {
+      "args": {
+        "objectives": ["Check for allergies"],
+        "case_json": "not json"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_for_malformed_case",
+      "output_canon": "[{\"objective\":\"Check for allergies\",\"domains\":[\"allergies\"],\"min_domains\":1,\"tokens\":[\"allergy\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":true}]"
+    },
+    {
+      "args": {
+        "objectives": [],
+        "case_json": "{}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_for_empty_objectives",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "objectives": ["Check for allergies"],
+        "case_json": "{\"objective_rules\":[{\"keywords\":[\"x\"]}]}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_for_authored_entry_without_objective_key",
+      "output_canon": "[{\"objective\":\"Check for allergies\",\"domains\":[\"allergies\"],\"min_domains\":1,\"tokens\":[\"allergy\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":true}]"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Do you have any allergies?"
+          ],
+          [
+            "patient",
+            "No allergies that I know of."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Check for allergies"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_domain_path_met",
+      "output_canon": "{\"Check for allergies\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"Do you have any allergies?\",\"is_met\":true,\"is_confident\":true}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Where does it hurt?"
+          ],
+          [
+            "patient",
+            "In my chest."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Check for allergies"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_domain_path_unmet",
+      "output_canon": "{\"Check for allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "What do you think is going on?"
+          ],
+          [
+            "patient",
+            "I googled it and got worried."
+          ],
+          [
+            "doctor",
+            "Is there anything worrying you?"
+          ],
+          [
+            "patient",
+            "Is it serious, doctor?"
+          ],
+          [
+            "doctor",
+            "What were you hoping we could do today?"
+          ],
+          [
+            "patient",
+            "I just wanted a check-up."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Address the patient's ICE"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_domain_floor_is_weakest",
+      "output_canon": "{\"Address the patient's ICE\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":4,\"quote\":\"What were you hoping we could do today?\",\"is_met\":true,\"is_confident\":true}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "When did it start?"
+          ],
+          [
+            "patient",
+            "Three days ago."
+          ],
+          [
+            "doctor",
+            "Where exactly is the pain?"
+          ],
+          [
+            "patient",
+            "In my chest."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Elicit the pain history using SOCRATES"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_broad_objective_needs_half",
+      "output_canon": "{\"Elicit the pain history using SOCRATES\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Do you have a runny nose or a sore throat?"
+          ],
+          [
+            "patient",
+            "Both, actually."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Practise everyday vocabulary: runny nose, sore throat"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_token_path_weak",
+      "output_canon": "{\"Practise everyday vocabulary: runny nose, sore throat\":{\"source\":\"LEARNER_WEAK\",\"turn_index\":0,\"quote\":\"Do you have a runny nose or a sore throat?\",\"is_met\":true,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Any runny nose?"
+          ],
+          [
+            "patient",
+            "Yes."
+          ],
+          [
+            "doctor",
+            "And a sore throat?"
+          ],
+          [
+            "patient",
+            "That too."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Practise everyday vocabulary: runny nose, sore throat"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_token_path_accumulates_across_turns",
+      "output_canon": "{\"Practise everyday vocabulary: runny nose, sore throat\":{\"source\":\"LEARNER_WEAK\",\"turn_index\":2,\"quote\":\"And a sore throat?\",\"is_met\":true,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "I'd like to increase the dose and follow up in two weeks."
+          ],
+          [
+            "patient",
+            "That sounds fine."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Confirm the treatment plan"],
+        "case_json": "{\"objective_rules\":[\n  {\"objective\":\"Confirm the treatment plan\",\n   \"keywords\":[\"increase the dose\",\"follow up in two weeks\"],\"min_keywords\":2}\n]}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_authored_same_turn_is_strong",
+      "output_canon": "{\"Confirm the treatment plan\":{\"source\":\"LEARNER_STRONG\",\"turn_index\":0,\"quote\":\"I'd like to increase the dose and follow up in two weeks.\",\"is_met\":true,\"is_confident\":true}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "I would not increase the dose, but let's follow up in two weeks."
+          ],
+          [
+            "patient",
+            "Alright."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Confirm the treatment plan"],
+        "case_json": "{\"objective_rules\":[\n  {\"objective\":\"Confirm the treatment plan\",\n   \"keywords\":[\"increase the dose\",\"follow up in two weeks\"],\"min_keywords\":2}\n]}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_authored_negated_stays_weak",
+      "output_canon": "{\"Confirm the treatment plan\":{\"source\":\"LEARNER_WEAK\",\"turn_index\":0,\"quote\":\"I would not increase the dose, but let's follow up in two weeks.\",\"is_met\":true,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [[
+          "doctor",
+          "Any runny nose or sore throat?"
+        ]],
+        "domains": [],
+        "objectives": [
+          "Check for allergies",
+          "Practise vocabulary: runny nose, sore throat"
+        ],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_no_tracker_uses_tokens_only",
+      "output_canon": "{\"Check for allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false},\"Practise vocabulary: runny nose, sore throat\":{\"source\":\"LEARNER_WEAK\",\"turn_index\":0,\"quote\":\"Any runny nose or sore throat?\",\"is_met\":true,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [[
+          "doctor",
+          "Hello."
+        ]],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": [],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_empty_rules",
+      "output_canon": "{}"
+    },
+    {
+      "args": {
+        "transcript": [],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Check for allergies"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_empty_transcript",
+      "output_canon": "{\"Check for allergies\":{\"source\":\"NONE\",\"turn_index\":-1,\"quote\":\"\",\"is_met\":false,\"is_confident\":false}}"
+    },
+    {
+      "args": {
+        "transcript": [
+          [
+            "doctor",
+            "Tell me more."
+          ],
+          [
+            "patient",
+            "No allergies that I know of."
+          ]
+        ],
+        "domains": [
+          {
+            "phase": 0,
+            "keywords": [
+              "brings you in",
+              "how can i help"
+            ],
+            "questions": [
+              "What brings you in today?",
+              "How can I help you today?"
+            ],
+            "label": "Open the consultation",
+            "follow_cues": [],
+            "key": "opening"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "when did",
+              "how long",
+              "did it start"
+            ],
+            "questions": [
+              "When did symptoms start?",
+              "How long have you had this?"
+            ],
+            "label": "Onset & duration",
+            "follow_cues": [
+              "started",
+              "began",
+              "this morning",
+              "few days"
+            ],
+            "key": "onset_duration"
+          },
+          {
+            "phase": 1,
+            "keywords": [
+              "where",
+              "point to"
+            ],
+            "chief_terms": [
+              "pain",
+              "ache"
+            ],
+            "questions": ["Where exactly do you feel it?"],
+            "label": "Location",
+            "follow_cues": [
+              "here",
+              "my chest"
+            ],
+            "key": "location"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "medication",
+              "tablets",
+              "taking any"
+            ],
+            "questions": ["Are you taking any medications at the moment?"],
+            "label": "Medications",
+            "follow_cues": [
+              "tablet",
+              "medication",
+              "i take",
+              "prescribed"
+            ],
+            "key": "medications"
+          },
+          {
+            "phase": 3,
+            "keywords": [
+              "allergic",
+              "allergies"
+            ],
+            "questions": ["Do you have any allergies?"],
+            "label": "Allergies",
+            "follow_cues": [
+              "rash",
+              "reaction"
+            ],
+            "key": "allergies"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "smoke",
+              "cigarettes"
+            ],
+            "questions": ["Do you smoke?"],
+            "label": "Smoking",
+            "follow_cues": [
+              "cigarette",
+              "packet"
+            ],
+            "key": "smoking"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "what do you think",
+              "any thoughts"
+            ],
+            "questions": ["What do you think might be causing it?"],
+            "label": "Ideas",
+            "follow_cues": [
+              "i thought",
+              "i reckon"
+            ],
+            "key": "ideas"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "worried",
+              "concerns"
+            ],
+            "questions": ["Is there anything particularly worrying you?"],
+            "label": "Concerns",
+            "follow_cues": [
+              "worried",
+              "scared"
+            ],
+            "key": "concerns"
+          },
+          {
+            "phase": 4,
+            "keywords": [
+              "hoping",
+              "what were you expecting"
+            ],
+            "questions": ["What were you hoping we could do today?"],
+            "label": "Expectations",
+            "follow_cues": [
+              "i wanted",
+              "i was hoping"
+            ],
+            "key": "expectations"
+          }
+        ],
+        "objectives": ["Check for allergies"],
+        "case_json": "{}",
+        "case": null
+      },
+      "fn": "evaluate_transcript",
+      "project": "",
+      "id": "eval_patient_volunteered_only",
+      "output_canon": "{\"Check for allergies\":{\"source\":\"PATIENT_VOLUNTEERED\",\"turn_index\":1,\"quote\":\"No allergies that I know of.\",\"is_met\":true,\"is_confident\":false}}"
+    }
+  ],
+  "case_count": 45,
+  "module": "coverage_engine"
+}

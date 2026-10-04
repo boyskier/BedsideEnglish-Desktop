@@ -1,0 +1,275 @@
+{
+  "python_source": "app/analysis/follow_up_flow.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 0
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "nothing_covered_yet",
+      "output_canon": "{\"primary\":{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},\"options\":[{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},{\"category\":\"Safety\",\"question\":\"Since the last visit, have you had a severe attack?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Red flags\"},{\"category\":\"Adherence\",\"question\":\"How often do you miss or delay a dose?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Adherence\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {"Interval symptoms": "NONE"},
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "explicit_none_counts_as_open",
+      "output_canon": "{\"primary\":{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},\"options\":[{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},{\"category\":\"Safety\",\"question\":\"Since the last visit, have you had a severe attack?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Red flags\"},{\"category\":\"Adherence\",\"question\":\"How often do you miss or delay a dose?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Adherence\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "PATIENT_VOLUNTEERED",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_WEAK"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 3
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "open_before_uncertain",
+      "output_canon": "{\"primary\":{\"category\":\"Technique & tolerance\",\"question\":\"Could you show me how you use the inhaler?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Technique\"},\"options\":[{\"category\":\"Technique & tolerance\",\"question\":\"Could you show me how you use the inhaler?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Technique\"},{\"category\":\"Shared plan\",\"question\":\"What would you like the plan to be until we next meet?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Shared plan\"},{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Interval symptoms\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 1
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "cap_of_three",
+      "output_canon": "{\"primary\":{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},\"options\":[{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Interval symptoms\"},{\"category\":\"Safety\",\"question\":\"Since the last visit, have you had a severe attack?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Red flags\"},{\"category\":\"Adherence\",\"question\":\"How often do you miss or delay a dose?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Adherence\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Red flags": "PATIENT_VOLUNTEERED",
+          "Interval symptoms": "LEARNER_WEAK",
+          "Shared plan": "LEARNER_STRONG",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 6
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "only_uncertain_left",
+      "output_canon": "{\"primary\":{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Interval symptoms\"},\"options\":[{\"category\":\"Interval change\",\"question\":\"How often are symptoms affecting you day to day?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Interval symptoms\"},{\"category\":\"Safety\",\"question\":\"Since the last visit, have you had a severe attack?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Red flags\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_STRONG",
+          "Shared plan": "LEARNER_STRONG",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 3
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "all_strong_but_too_few_turns",
+      "output_canon": "{\"primary\":null,\"options\":[],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_STRONG",
+          "Shared plan": "LEARNER_STRONG",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 4
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "all_strong_at_turn_threshold",
+      "output_canon": "{\"primary\":{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"},\"options\":[{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"}],\"wrap_up_suggested\":true}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "MANUAL",
+          "Red flags": "MANUAL",
+          "Interval symptoms": "MANUAL",
+          "Shared plan": "MANUAL",
+          "Technique": "MANUAL"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 5
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "manual_confirmation_also_unlocks_wrap_up",
+      "output_canon": "{\"primary\":{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"},\"options\":[{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"}],\"wrap_up_suggested\":true}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_STRONG",
+          "Shared plan": "LEARNER_WEAK",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 9
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "weak_evidence_does_not_unlock_wrap_up",
+      "output_canon": "{\"primary\":{\"category\":\"Shared plan\",\"question\":\"What would you like the plan to be until we next meet?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Shared plan\"},\"options\":[{\"category\":\"Shared plan\",\"question\":\"What would you like the plan to be until we next meet?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Shared plan\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_STRONG",
+          "Shared plan": "PATIENT_VOLUNTEERED",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 9
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "patient_volunteered_does_not_unlock_wrap_up",
+      "output_canon": "{\"primary\":{\"category\":\"Shared plan\",\"question\":\"What would you like the plan to be until we next meet?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Shared plan\"},\"options\":[{\"category\":\"Shared plan\",\"question\":\"What would you like the plan to be until we next meet?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Shared plan\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Adherence": "LEARNER_STRONG",
+          "Not a step": "LEARNER_STRONG",
+          "Red flags": "LEARNER_STRONG",
+          "Interval symptoms": "LEARNER_STRONG",
+          "Shared plan": "LEARNER_STRONG",
+          "Technique": "LEARNER_STRONG"
+        },
+        "case_json": "{\"encounter_type\":\"follow_up\",\"follow_up_hints\":[\n  {\"objective\":\"Interval symptoms\",\"category\":\"Interval change\",\n   \"question\":\"How often are symptoms affecting you day to day?\"},\n  {\"objective\":\"Red flags\",\"category\":\"Safety\",\n   \"question\":\"Since the last visit, have you had a severe attack?\"},\n  {\"objective\":\"Adherence\",\"category\":\"Adherence\",\n   \"question\":\"How often do you miss or delay a dose?\"},\n  {\"objective\":\"Technique\",\"category\":\"Technique & tolerance\",\n   \"question\":\"Could you show me how you use the inhaler?\"},\n  {\"objective\":\"Shared plan\",\"category\":\"Shared plan\",\n   \"question\":\"What would you like the plan to be until we next meet?\"}\n]}",
+        "learner_turn_count": 5
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "unknown_objective_in_coverage_is_ignored",
+      "output_canon": "{\"primary\":{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"},\"options\":[{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"}],\"wrap_up_suggested\":true}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"encounter_type\":\"follow_up\"}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "no_hints_array",
+      "output_canon": "{\"primary\":null,\"options\":[],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"follow_up_hints\":[]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "empty_hints_array",
+      "output_canon": "{\"primary\":null,\"options\":[],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "not json",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "malformed_case_json",
+      "output_canon": "{\"primary\":null,\"options\":[],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "blank_case_json",
+      "output_canon": "{\"primary\":null,\"options\":[],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"follow_up_hints\":[\n  {\"objective\":\"\",\"category\":\"Safety\",\"question\":\"Q?\"},\n  {\"objective\":\"A\",\"category\":\"\",\"question\":\"Q?\"},\n  {\"objective\":\"B\",\"category\":\"Safety\",\"question\":\"\"},\n  {\"objective\":\"  \",\"category\":\"  \",\"question\":\"  \"},\n  {\"objective\":\"Good\",\"category\":\"Safety\",\"question\":\"Q?\"}\n]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "incomplete_hints_dropped",
+      "output_canon": "{\"primary\":{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Good\"},\"options\":[{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Good\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"follow_up_hints\":[\"just a string\",{\"objective\":\"Good\",\"category\":\"Safety\",\"question\":\"Q?\"},42]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "non_object_entries_skipped",
+      "output_canon": "{\"primary\":{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Good\"},\"options\":[{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Good\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_json": "{\"follow_up_hints\":[{\"objective\":\"  Padded  \",\"category\":\"  Safety  \",\"question\":\"  Q?  \"}]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "hints_are_trimmed",
+      "output_canon": "{\"primary\":{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Padded\"},\"options\":[{\"category\":\"Safety\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Padded\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {"Same": "LEARNER_WEAK"},
+        "case_json": "{\"follow_up_hints\":[\n  {\"objective\":\"Same\",\"category\":\"Safety\",\"question\":\"First phrasing?\"},\n  {\"objective\":\"Same\",\"category\":\"Adherence\",\"question\":\"Second phrasing?\"},\n  {\"objective\":\"Other\",\"category\":\"Shared plan\",\"question\":\"Q?\"}\n]}",
+        "learner_turn_count": 2
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "duplicate_objectives_deduped",
+      "output_canon": "{\"primary\":{\"category\":\"Shared plan\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Other\"},\"options\":[{\"category\":\"Shared plan\",\"question\":\"Q?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::Other\"},{\"category\":\"Safety\",\"question\":\"First phrasing?\",\"reason\":\"catch_up\",\"domain_key\":\"follow_up::Same\"}],\"wrap_up_suggested\":false}"
+    },
+    {
+      "args": {
+        "coverage": {"Only": "LEARNER_STRONG"},
+        "case_json": "{\"follow_up_hints\":[{\"objective\":\"Only\",\"category\":\"Safety\",\"question\":\"Q?\"}]}",
+        "learner_turn_count": 4
+      },
+      "fn": "derive",
+      "project": "",
+      "id": "single_hint_all_strong_wraps",
+      "output_canon": "{\"primary\":{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"},\"options\":[{\"category\":\"Wrap up\",\"question\":\"Before we finish, could you tell me in your own words what the plan is and when you would seek help?\",\"reason\":\"continue\",\"domain_key\":\"follow_up::wrap_up\"}],\"wrap_up_suggested\":true}"
+    }
+  ],
+  "case_count": 20,
+  "module": "follow_up_flow"
+}

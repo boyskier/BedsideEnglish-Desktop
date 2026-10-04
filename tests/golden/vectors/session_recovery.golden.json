@@ -1,0 +1,246 @@
+{
+  "python_source": "app/db/session_recovery.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "fresh_in_progress_is_recoverable",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "analysis_failed",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "analysis_failed_is_recoverable",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "discarded",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "discarded_is_not",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "kept_unanalyzed",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "kept_unanalyzed_is_not",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "completed",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "completed_is_not",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": "Nice history taking.",
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "with_feedback_is_not",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": "   ",
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "blank_feedback_still_recoverable",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": "2026-08-16T11:30:00"
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "deleted_is_not",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 3,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "too_few_turns",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T11:00:00",
+          "id": 1,
+          "learner_turn_count": 4,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "turn_threshold_exactly_met",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-15T12:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "exactly_24h_old",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-15T11:59:59",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "just_over_24h_old",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "2026-08-16T13:00:00",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "future_timestamp_treated_as_fresh",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "session": {
+          "summary_feedback": null,
+          "end_reason": "in_progress",
+          "created_at": "not a timestamp",
+          "id": 1,
+          "learner_turn_count": 8,
+          "deleted_at": null
+        },
+        "now": "2026-08-16T12:00:00"
+      },
+      "fn": "is_recoverable",
+      "project": "",
+      "id": "unparseable_timestamp",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 14,
+  "module": "session_recovery"
+}
