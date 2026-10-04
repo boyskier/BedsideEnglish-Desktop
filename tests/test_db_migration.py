@@ -57,6 +57,10 @@ CREATE TABLE error_items (
 """
 
 
+@unittest.skipUnless(
+    os.path.isfile(parity_check_schema.ANDROID_ENTITIES),
+    "Android checkout not present beside this repo",
+)
 class TestSchemaMatchesAndroid(unittest.TestCase):
     """Machine comparison against Android's Entities.kt — the ledger's INF-01 gate."""
 

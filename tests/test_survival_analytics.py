@@ -90,9 +90,14 @@ def test_lounge_analysis_prompt_uses_everyday_domain():
 
 
 def test_survival_scores_cannot_change_clinical_daily_mission():
+    from datetime import date
+
     from app.analysis.daily_mission import build_daily_mission
 
-    mission = build_daily_mission([_survival_row(), _clinical_row()], due_count=0)
+    # Pinned date: the fallback rotation is keyed on the calendar day, and one
+    # slot in five is the plain-language drill for reasons unrelated to scores.
+    mission = build_daily_mission([_survival_row(), _clinical_row()], due_count=0,
+                                  today=date(2026, 10, 1))
     assert mission.get("weakest_metric") not in {"medical_accuracy", "clinical_reasoning"}
     assert mission.get("route", {}).get("case_id") not in {
         "drill_plain_language", "drill_register_switching"
