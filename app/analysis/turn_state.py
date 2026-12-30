@@ -52,6 +52,29 @@ BADGES: dict[str, TurnBadge] = {
 }
 
 
+#: Modes whose other voice is not a patient (Android ``MainActivity``'s
+#: ``partnerIsPatient``, commit 2c391462): the badge must not announce "Patient
+#: speaking" while an interviewer, a colleague or a chat partner is talking.
+NON_PATIENT_PARTNER_MODES = frozenset({
+    "interview", "teachback", "survival", "listening", "lounge",
+    "presentation", "team_communication", "nursing",
+})
+
+PARTNER_SPEAKING_BADGE = TurnBadge(
+    "🔵", "turnstate.partner_speaking", "Partner speaking", "#2563eb")
+
+
+def badge_for(state: str, mode: str = "") -> TurnBadge:
+    """The badge to draw for ``state`` in a session of ``mode``.
+
+    Identical to ``BADGES[state]`` except that the AI's turn reads "Partner
+    speaking" in the modes where the counterpart is not a patient.
+    """
+    if state == PATIENT_SPEAKING and str(mode or "").lower() in NON_PATIENT_PARTNER_MODES:
+        return PARTNER_SPEAKING_BADGE
+    return BADGES[state]
+
+
 def derive_turn_state(
     *,
     running: bool,

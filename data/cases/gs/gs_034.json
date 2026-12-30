@@ -7,47 +7,48 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "difficulty swallowing and weight loss with thyroid lump",
-  "hpi_details": "A 44-year-old female presents to the clinic with difficulty swallowing and weight loss with thyroid lump. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to goiter",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 44-year-old female presents to the clinic with a painless, bumpy lump in the front of the neck, first felt 3 months ago and larger over the past few weeks. Solid food sticks on the way down. She has lost 4 kg in 2 months despite a bigger appetite, and has heat intolerance, sweating, palpitations, a hand tremor, fatigue, and more frequent stools. No breathing difficulty, hoarseness, neck pain, eye symptoms, or neck radiation. Her mother had a benign goiter.",
+  "ideas": "She thinks her swollen neck gland and swallowing trouble are due to severe stress and burnout from her demanding job.",
+  "concerns": "She is worried that the lump is throat cancer and that it will eventually choke her or stop her from eating entirely.",
+  "expectations": "She hopes to have an ultrasound of her neck today and get medication to shrink the swelling so she can swallow normally.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
-    "topic": "Toxic Multinodular Goiter evaluation and management",
+    "topic": "Suspected Toxic Multinodular Goiter evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Toxic Multinodular Goiter is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Toxic Multinodular Goiter emphasizes thyroid ultrasound, FNA of dominant nodules, and thyroidectomy when indicated, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "In toxic multinodular goiter several nodules make thyroid hormone without control from TSH. It causes weight loss with good appetite, tremor, palpitations, and heat intolerance.",
+      "Order TSH and free thyroid hormones first. If TSH is low, a radionuclide scan comes next and tells hot nodules from cold ones.",
+      "Hot nodules rarely contain cancer. Biopsy is for cold or suspicious nodules.",
+      "Definitive treatment is radioactive iodine or thyroidectomy once thyroid levels are normal. Surgery is preferred when the goiter presses on the esophagus or airway."
     ],
     "diagnostic_clues": [
       "Chief Complaint: difficulty swallowing and weight loss with thyroid lump",
-      "Key HPI features: A 44-year-old female presents to the clinic with difficulty swallowing and weight loss with thyroid lump. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Toxic Multinodular Goiter.",
+      "Key HPI features: A 44-year-old female presents to the clinic with a painless, bumpy lump in the front of the neck, first felt 3 months ago and larger over the past few weeks. Solid food sticks on the way down. She has lost 4 kg in 2 months despite a bigger appetite, and has heat intolerance, sweating, palpitations, a hand tremor, fatigue, and more frequent stools. No breathing difficulty, hoarseness, neck pain, eye symptoms, or neck radiation. Her mother had a benign goiter.",
+      "Objective/Exam findings: Vitals: Temp 36.8 C, HR 96, BP 128/76, RR 16, SpO2 99%. Mildly anxious; visible fullness in the lower neck, no stridor. Enlarged thyroid with several firm, non-tender, mobile nodules that rise on swallowing; no retrosternal dullness or bruit. No neck nodes. No exophthalmos, lid lag, or lid retraction. Regular fast rhythm, no murmur. Fine tremor, warm moist skin, brisk reflexes.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Toxic Multinodular Goiter.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Graves' disease without completing a comprehensive diagnostic workup."
+      "\"Every large thyroid nodule needs a biopsy.\" Check TSH first; a hot nodule usually does not.",
+      "\"Hyperthyroidism is always Graves disease.\" Graves causes a smooth goiter and often eye signs. Hers is nodular and her eyes are normal.",
+      "\"Methimazole will cure a toxic nodular goiter.\" It controls the hormone level; the nodules stay active after it is stopped."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rapidly enlarging or hard, fixed nodule — raises concern for malignancy."
+      "Giving iodinated CT contrast without thinking about the thyroid.",
+      "Operating before thyroid levels are normal, which can cause thyroid storm.",
+      "Starting methimazole without warning about fever and sore throat.",
+      "Missing atrial fibrillation or stridor."
     ],
     "management_principles": [
-      "Plan for Toxic Multinodular Goiter: Thyroid ultrasound, FNA of dominant nodules, thyroidectomy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "TSH, free T4, T3, and ECG today; ultrasound this week; radionuclide scan if TSH is low.",
+      "Propranolol 10-40 mg every 8 hours for symptoms if she has no asthma.",
+      "Methimazole after the scan, with baseline CBC and liver tests and clear stop rules.",
+      "Total thyroidectomy once thyroid levels are normal, because of the swallowing symptoms; radioactive iodine is the alternative."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Radioactive iodine must not be given in pregnancy or breastfeeding.",
+      "In the first trimester of pregnancy propylthiouracil is used instead of methimazole.",
+      "Older patients may show only weight loss, weakness, or atrial fibrillation."
     ],
     "source_refs": [
       {
@@ -57,18 +58,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of difficulty swallowing and weight loss with thyroid lump, gradually worsening with associated fatigue, consistent with multinodular thyroid hyperplasia.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Toxic Multinodular Goiter.",
-    "assessment": "Assessment consistent with Toxic Multinodular Goiter.",
-    "plan": "Measure TSH and free thyroid hormones, obtain ultrasound, and perform radionuclide scanning when TSH is suppressed. Do not routinely biopsy a hyperfunctioning nodule; use FNA only for nodules with appropriate suspicious ultrasound/scintigraphy characteristics. Refer for endocrine/surgical management of compressive symptoms or confirmed toxic multinodular goiter."
+    "subjective": "44F accountant with a painless, bumpy lump in the front of the neck for 3 months, larger in recent weeks, moving with swallowing. Solid food sticks on the way down; no choking, breathlessness, or hoarseness. Lost 4 kg in 2 months with increased appetite. Hot, sweating, palpitations, fine tremor, tired, bowels open 2-3 times a day. No eye symptoms, fever, or neck pain. No neck radiation. No medicines, supplements, or allergies. Mother had a benign goiter; no thyroid cancer in the family. Last period two weeks ago, barrier contraception. She blames stress and fears throat cancer and choking.",
+    "objective": "Vitals: Temp 36.8 C, HR 96, BP 128/76, RR 16, SpO2 99%. Mildly anxious; visible fullness in the lower neck, no stridor. Enlarged thyroid with several firm, non-tender, mobile nodules that rise on swallowing; no retrosternal dullness or bruit. No neck nodes. No exophthalmos, lid lag, or lid retraction. Regular fast rhythm, no murmur. Fine tremor, warm moist skin, brisk reflexes.",
+    "assessment": "Multinodular goiter with clinical signs of hyperthyroidism, most likely toxic multinodular goiter, with difficulty swallowing from possible esophageal compression. Not yet confirmed by thyroid tests or a scan. No eye signs or bruit to suggest Graves disease. Cancer is less likely but must be excluded in any nodule that does not take up tracer or looks suspicious on ultrasound.",
+    "plan": "1. Today: TSH, free T4, total T3, TSH receptor antibodies, CBC with differential, liver tests, calcium, and pregnancy test. ECG now, because palpitations can be atrial fibrillation. 2. Neck ultrasound this week, which she asked for. It maps the nodules and looks for suspicious features and nodes. 3. If TSH is low, order a radionuclide thyroid scan with uptake before any biopsy. Nodules that take up tracer (hot) rarely contain cancer and are not biopsied. Fine-needle aspiration is for the other nodules (cold or warm) that are suspicious on ultrasound. 4. Propranolol 10-40 mg by mouth every 8 hours, starting low, for tremor and palpitations. First confirm that she has no asthma. She should not stop it suddenly. 5. Avoid iodinated contrast and kelp or iodine supplements, which can make the hyperthyroidism much worse. If compression must be measured, use neck and chest CT without contrast. Order a barium swallow or endoscopy if the swallowing problem is not explained by the goiter. 6. Refer to endocrinology within 1-2 weeks. After the scan and confirmed hyperthyroidism, start methimazole, usually 10-20 mg daily according to free T4. It can harm a fetus early in pregnancy, so she needs reliable contraception. 7. Methimazole safety: stop it and get tests the same day: a blood count for fever or sore throat (agranulocytosis), or liver tests for yellow eyes or dark urine (liver injury). 8. Definitive treatment: total thyroidectomy by an experienced thyroid surgeon is preferred because the goiter affects swallowing. She must first have normal thyroid levels. Consent covers voice nerve injury, low calcium, bleeding, and lifelong levothyroxine. Radioactive iodine is the alternative, but it shrinks a large goiter slowly. 9. Go to the emergency department for noisy breathing, choking, fast irregular heartbeat, chest pain, or high fever with confusion. 10. Repeat free T4 and T3 four weeks after starting methimazole. Clinic call within 3 days with the first results. Explain that no tablet shrinks this goiter quickly, and suggest soft food in small bites."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Toxic Multinodular Goiter",
-    "Select appropriate diagnostic workup for Toxic Multinodular Goiter",
-    "Implement evidence-based management plan: Thyroid ultrasound, FNA of dominant nodules, thyroidectomy"
+    "Recognize hyperthyroid and compression symptoms in a patient with a neck lump, and examine the thyroid, eyes, pulse, and hands",
+    "Explain why TSH comes first and a radionuclide scan is done before biopsy when TSH is low",
+    "Plan a beta-blocker, methimazole with safety advice, and thyroidectomy for compression, and respond to her fear of throat cancer"
   ],
   "teaching": {
-    "diagnosis": "Toxic Multinodular Goiter",
+    "diagnosis": "Suspected Toxic Multinodular Goiter",
     "one_liner": "Multiple autonomously functioning thyroid nodules causing gland enlargement that can compress the esophagus, along with hyperthyroid symptoms and weight loss.",
     "differentials": [
       "Graves' disease",
@@ -129,6 +130,220 @@
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/76",
+      "hr": 96,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I noticed a lump in the front of my neck recently, and lately it has felt difficult to swallow food.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I first felt the bump about three months ago, and it has gradually become bigger over the past few weeks.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It is located in the lower front part of my neck, mostly centered and spreading across both sides.",
+        "topic": "Location of neck lump"
+      },
+      {
+        "answer": "It feels like several bumpy lumps together about the size of a golf ball, and I have not felt any lumps in my armpits or groin.",
+        "topic": "Size and number of lumps"
+      },
+      {
+        "answer": "No, it does not hurt at all, even when I press directly on it.",
+        "topic": "Pain or tenderness"
+      },
+      {
+        "answer": "Yes, whenever I swallow water, I can feel and see the lump move upward in the mirror.",
+        "topic": "Movement with swallowing"
+      },
+      {
+        "answer": "No, sticking out my tongue does not make the lump move at all.",
+        "topic": "Movement with tongue protrusion"
+      },
+      {
+        "answer": "No, it does not swell up or become painful while I am eating meals.",
+        "topic": "Symptoms during meals"
+      },
+      {
+        "answer": "No, I have not had a cold, sore throat, dental problem, or skin infection recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I have not had any fevers, chills, or night sweats.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "I have lost around 4 kilograms over the past two months, even though my appetite has actually increased.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "Solid foods feel like they catch or get stuck on the way down, but I have not had difficulty breathing or choking.",
+        "topic": "Swallowing and breathing difficulty"
+      },
+      {
+        "answer": "No, my voice sounds completely normal and has not become hoarse.",
+        "topic": "Voice changes"
+      },
+      {
+        "answer": "No, I do not have ear pain, nosebleeds, nasal blockage, or pain when I swallow.",
+        "topic": "Ear nose and throat symptoms"
+      },
+      {
+        "answer": "Yes, I feel hot all the time lately and sweat heavily even in air-conditioned rooms.",
+        "topic": "Heat tolerance and sweating"
+      },
+      {
+        "answer": "My heart often feels like it is pounding or fluttering in my chest, and my fingers have a slight tremor.",
+        "topic": "Palpitations and hand tremor"
+      },
+      {
+        "answer": "I have been feeling constantly exhausted and weak, no matter how much I sleep.",
+        "topic": "Generalized fatigue"
+      },
+      {
+        "answer": "No, my eyes look completely normal to me, with no bulging, redness, or double vision.",
+        "topic": "Eye symptoms"
+      },
+      {
+        "answer": "My bowels have been moving more frequently, around two to three times a day, but I do not have diarrhea.",
+        "topic": "Bowel habits"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and have never been around anyone sick with it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "No, I never received any radiation treatments to my head or neck as a child.",
+        "topic": "Head and neck radiation exposure"
+      },
+      {
+        "answer": "No, I do not own pets and have not been scratched or bitten by cats or any other animals.",
+        "topic": "Animal contact"
+      },
+      {
+        "answer": "I thought maybe my throat was tightening up and my glands swelled because of extreme stress and exhaustion at work.",
+        "topic": "Ideas about the cause"
+      },
+      {
+        "answer": "I'm terrified that this swelling might be throat cancer and that it's going to end up choking me or blocking my food completely.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can scan my neck today and give me some medication to bring down the swelling so I can swallow easily again.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have never been diagnosed with any chronic health conditions like hypertension or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription drugs, over-the-counter medicines, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of beer on rare social occasions, maybe a few times a year.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an office accountant and live at home with my husband and two teenage daughters.",
+        "topic": "Occupation and social situation"
+      },
+      {
+        "answer": "My mother had an enlarged non-cancerous goiter years ago, but nobody in my family has had thyroid cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started two weeks ago on my usual regular monthly cycle, we use barrier contraception, and there is no chance I am pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/76 mmHg, heart rate 96 beats per minute, respiratory rate 16 breaths per minute, body temperature 36.8°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and mildly anxious-appearing female with visible fullness in the anterior lower neck; no respiratory distress or audible stridor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal visual acuity and extraocular movements without exophthalmos, lid lag, lid retraction, or scleral icterus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal oral mucosa and dentition without tonsillar swelling, pharyngeal erythema, or mucosal lesions.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, submental, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Enlarged multinodular thyroid gland with several firm, non-tender, mobile nodules that ascend on swallowing; no retrosternal dullness or overlying vascular bruit.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No axillary lymphadenopathy or palpable axillary masses bilaterally.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No inguinal lymphadenopathy or palpable groin hernia bilaterally.",
+        "maneuver": "hernia_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no heart murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Fine postural tremor observed in both outstretched hands.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm, smooth, and mildly diaphoretic without pretibial myxedema or rash.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Brisk symmetrical deep tendon reflexes throughout without clonus; normal plantar reflex.",
+        "maneuver": "reflexes",
+        "response": "none"
       }
     ]
   }

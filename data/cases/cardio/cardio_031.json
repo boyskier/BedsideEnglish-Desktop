@@ -7,10 +7,10 @@
   "age": 35,
   "gender": "male",
   "chief_complaint": "sudden racing heartbeat, dizziness, and throat tightness for 15 minutes",
-  "hpi_details": "A 35-year-old male presents to the clinic with sudden racing heartbeat, dizziness, and throat tightness for 15 minutes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to psvt",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 35-year-old male presents to the clinic with a racing heartbeat that began suddenly 15 minutes ago while he was sitting at his desk, and has not stopped since. It is fast and completely regular, with pounding and tightness in his throat and lightheadedness. He has not fainted and has no chest pain. He had two similar episodes some months ago that stopped by themselves after about a minute.",
+  "ideas": "He thinks he is having an acute allergic reaction to something he ate for lunch because his throat feels tight and his heart is pounding.",
+  "concerns": "He is terrified that his racing heart is going to suddenly give out and trigger a fatal cardiac arrest.",
+  "expectations": "He hopes to receive a quick injection or medication to slow his heart rate back down to normal.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -36,37 +36,40 @@
   "clinical_knowledge": {
     "topic": "Paroxysmal Supraventricular Tachycardia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Paroxysmal Supraventricular Tachycardia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Management begins with ECG assessment and haemodynamic stability; stable regular narrow-complex SVT may be treated with vagal manoeuvres then monitored IV adenosine, while unstable tachyarrhythmia requires synchronized cardioversion.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A re-entry circuit switches on and off suddenly. Abrupt onset, a very fast regular pulse and pounding in the neck point to PSVT.",
+      "First decide whether he is stable. Then decide from the ECG whether the rhythm is regular and the QRS narrow.",
+      "Vagal maneuvers and adenosine block the AV node briefly. This stops a circuit that uses the node, and unmasks atrial flutter or atrial tachycardia.",
+      "The ECG after conversion matters as much as the first one, because a delta wave shows an accessory pathway."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden racing heartbeat, dizziness, and throat tightness for 15 minutes",
-      "Key HPI features: A 35-year-old male presents to the clinic with sudden racing heartbeat, dizziness, and throat tightness for 15 minutes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Paroxysmal SVT.",
+      "Key HPI features: A 35-year-old male presents to the clinic with a racing heartbeat that began suddenly 15 minutes ago while he was sitting at his desk, and has not stopped since. It is fast and completely regular, with pounding and tightness in his throat and lightheadedness. He has not fainted and has no chest pain. He had two similar episodes some months ago that stopped by themselves after about a minute.",
+      "Objective/Exam findings: BP 114/74, HR 186 and regular, RR 18, SpO2 98%, temperature 36.6°C. Anxious and slightly sweaty, alert. No murmur. Lungs clear, no wheeze. JVP normal with rapid pulsations. No pallor, goiter, exophthalmos, tremor or edema. 12-lead ECG: regular narrow-complex tachycardia at 186 bpm, QRS 84 ms, no visible P waves.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Paroxysmal Supraventricular Tachycardia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Atrial fibrillation without completing a comprehensive diagnostic workup."
+      "\"A tight throat and a racing heart after lunch mean an allergy.\" He has no rash, wheeze, swelling or low blood pressure, and the ECG shows SVT.",
+      "\"It is a panic attack.\" Panic causes sinus tachycardia that builds up gradually, rarely as fast as 186 beats per minute.",
+      "\"Adenosine can be given slowly through a small hand vein.\" It is broken down within seconds, so it needs a rapid push and flush into a large vein.",
+      "\"When it stops, nothing more is needed.\" He needs an ECG in sinus rhythm and an offer of ablation."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Episodes with chest pain, syncope, or breathlessness at rest."
+      "Giving adrenaline for a presumed allergic reaction, which can drive the tachycardia faster.",
+      "Giving adenosine without ECG monitoring and a defibrillator ready, or to a patient with asthma.",
+      "Giving verapamil, diltiazem, a beta-blocker or adenosine for an irregular wide-complex tachycardia, which may be pre-excited atrial fibrillation.",
+      "Continuing with maneuvers and drugs in a hypotensive or drowsy patient instead of synchronized cardioversion."
     ],
     "management_principles": [
-      "Obtain ECG and assess haemodynamic stability; for stable regular narrow-complex SVT, use vagal manoeuvres then monitored IV adenosine, while unstable tachyarrhythmia requires synchronized cardioversion",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Monitor, IV access, defibrillator and a 12-lead ECG at once; check hemodynamic stability.",
+      "If stable: modified Valsalva, then adenosine 6 mg as a rapid IV push with a flush, then 12 mg if needed.",
+      "If that fails: IV verapamil, diltiazem or a beta-blocker, provided there is no heart failure or pre-excitation.",
+      "If unstable, or if drugs fail: synchronized cardioversion.",
+      "ECG after conversion, teaching of the Valsalva maneuver, and referral for catheter ablation."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A wide QRS tachycardia is ventricular tachycardia until proved otherwise.",
+      "Avoid adenosine in asthma with bronchospasm; use verapamil or diltiazem instead if left ventricular function is normal.",
+      "Do not perform carotid sinus massage in a patient with a carotid bruit or a recent stroke."
     ],
     "source_refs": [
       {
@@ -76,10 +79,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of sudden racing heartbeat, dizziness, and throat tightness for 15 minutes. HPI: re-entrant conduction pathway.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Paroxysmal SVT.",
-    "assessment": "Condition highly suspicious for Paroxysmal SVT.",
-    "plan": "Obtain ECG and assess haemodynamic stability. For stable regular narrow-complex SVT, use vagal manoeuvres then monitored IV adenosine; treat unstable tachyarrhythmia with synchronized cardioversion. Arrange cardiology follow-up."
+    "subjective": "35M with a sudden, regular racing heartbeat for 15 minutes that started at his desk. Pounding and tightness in the throat, lightheadedness, no fainting and no chest pain. Two similar one-minute episodes some months ago. No heart or thyroid disease, no medication, no family history of rhythm problems. He thinks it is an allergic reaction to his lunch and fears a cardiac arrest.",
+    "objective": "BP 114/74, HR 186 and regular, RR 18, SpO2 98%, temperature 36.6°C. Anxious and slightly sweaty, alert. No murmur. Lungs clear, no wheeze. JVP normal with rapid pulsations. No pallor, goiter, exophthalmos, tremor or edema. 12-lead ECG: regular narrow-complex tachycardia at 186 bpm, QRS 84 ms, no visible P waves.",
+    "assessment": "Paroxysmal supraventricular tachycardia, most likely AV nodal re-entry (abrupt onset, regular narrow complexes at 186 bpm, no visible P waves, pounding in the neck). Hemodynamically stable now. Atrial fibrillation is irregular; sinus tachycardia and panic build up gradually; atrial flutter with 2:1 conduction is still possible. Anaphylaxis does not fit: no rash, wheeze, swelling or low blood pressure.",
+    "plan": "1. Resuscitation area now: continuous ECG, blood pressure and oxygen monitoring, IV access in a large arm vein, defibrillator beside him. Record a 12-lead ECG before and during treatment. 2. He is stable, so start with a modified Valsalva maneuver: a strong 15-second blow while half sitting, then lie him flat with his legs raised. 3. If it fails: adenosine 6 mg as a rapid IV push with a saline flush, then 12 mg if needed. Ask about asthma first, and warn him of a few seconds of flushing, chest tightness and a feeling of doom. 4. If adenosine fails: IV verapamil or diltiazem, or a beta-blocker, only if there is no heart failure, low blood pressure or pre-excitation. Do not combine them. 5. Immediate synchronized cardioversion, with sedation if possible, for low blood pressure, chest pain from ischemia, heart failure, reduced consciousness, or if drugs fail. 6. After conversion: a new 12-lead ECG for a delta wave (Wolff-Parkinson-White), electrolytes, TSH, blood count and an echocardiogram. 7. Explain that this is an electrical short circuit and not an allergy, and that it is very rarely fatal in a normal heart. Do not give adrenaline. 8. Teach the Valsalva maneuver for later attacks. Refer to cardiology or electrophysiology within weeks, and offer catheter ablation, which cures most patients. Limit caffeine and avoid decongestants. 9. He should not drive during an attack, and should call emergency services for fainting, chest pain, breathlessness or an attack that does not stop."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Paroxysmal SVT",
@@ -176,6 +179,182 @@
           "progression",
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "114/74",
+      "hr": 186,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My heart suddenly started racing about fifteen minutes ago, and I feel dizzy and tight in my throat.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My heart feels like it is running away at an extremely fast, constant speed. It doesn't skip beats or jump around, it just beats furiously fast.",
+        "topic": "Palpitation character"
+      },
+      {
+        "answer": "I can tap it out like this—it is completely regular, like a very rapid machine gun tapping without any pauses.",
+        "topic": "Rhythm tapping and regularity"
+      },
+      {
+        "answer": "It started abruptly out of nowhere while I was sitting down, like flipping a light switch on. It hasn't stopped yet.",
+        "topic": "Onset and termination"
+      },
+      {
+        "answer": "I feel an intense fluttering and pounding sensation right at the base of my throat, which makes it feel tight.",
+        "topic": "Throat pounding and tightness"
+      },
+      {
+        "answer": "This episode has lasted fifteen minutes so far. I had a couple of brief racing flutters a few months ago, but they only lasted a minute and stopped on their own.",
+        "topic": "Duration and previous episodes"
+      },
+      {
+        "answer": "I was just sitting at my desk working when it kicked in. I haven't exercised, changed positions quickly, or had any major emotional stress today.",
+        "topic": "Triggering factors"
+      },
+      {
+        "answer": "I tried drinking cold water and taking deep breaths to calm down, but it didn't change anything. I haven't tried bearing down or holding my breath yet.",
+        "topic": "Relieving factors and vagal maneuvers"
+      },
+      {
+        "answer": "I feel quite lightheaded and woozy since it started, but I haven't passed out or lost consciousness.",
+        "topic": "Lightheadedness and near syncope"
+      },
+      {
+        "answer": "I don't have any sharp or squeezing chest pain, just that uncomfortable fullness in my chest and throat. My breathing feels a bit shallow because of how fast it's beating, but I'm not gasping for air.",
+        "topic": "Chest pain and breathlessness"
+      },
+      {
+        "answer": "No, I haven't had trouble with the heat, increased sweating, weight loss, or hand shaking before today.",
+        "topic": "Heat intolerance and thyroid symptoms"
+      },
+      {
+        "answer": "I do feel generally tired and washed out right now. But I haven't had black or bloody stools, unusual bruising, or chronic fatigue before this.",
+        "topic": "Fatigue and bleeding signs"
+      },
+      {
+        "answer": "No, I don't have a severe headache or profuse sweating, and I haven't had episodes where I suddenly turn pale with a racing heart.",
+        "topic": "Headache, sweating, and pallor"
+      },
+      {
+        "answer": "I felt startled and anxious when my heart suddenly took off, but I didn't have sudden overwhelming dread, tingling in my fingers, or a panic attack before it started.",
+        "topic": "Panic symptoms and numbness"
+      },
+      {
+        "answer": "No, I haven't had a cold, sore throat, cough, or any fever recently.",
+        "topic": "Recent infection and fever"
+      },
+      {
+        "answer": "I had one cup of regular coffee this morning around 8 AM, which is my usual routine. I don't drink energy drinks.",
+        "topic": "Caffeine and energy drinks"
+      },
+      {
+        "answer": "I thought maybe I was having a severe food allergy reaction from lunch, since my throat feels tight and my heart suddenly took off.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that my heart is beating so fast it's going to suddenly give out on me.",
+        "topic": "Patient's main concerns"
+      },
+      {
+        "answer": "I just want you to give me something right away to slow my heart back down to a normal pace.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have no history of high blood pressure, diabetes, heart disease, or any thyroid trouble. Aside from those brief flutters, I've always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries and I've never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications, over-the-counter cold drugs, diet pills, or herbal supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any known allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers on the weekend with friends, and I haven't had any alcohol in the past few days.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office clerk, and I live with my wife in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had sudden unexplained death, early heart attacks, or known heart rhythm problems.",
+        "topic": "Family history of heart disease"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 114/74 mmHg, pulse is 186 beats per minute and regular, respiratory rate is 18 breaths per minute, oxygen saturation is 98% on room air, and temperature is 36.6°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient is alert, visibly anxious, mildly diaphoretic, and resting in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Radial and carotid pulses are extremely rapid, regular, and symmetric, with no pulse deficit.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Regular tachycardia at approximately 186 beats per minute with normal S1 and S2; no murmurs, rubs, or gallops are heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear vesicular breath sounds throughout both lung fields without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulse shows rapid undulations without frank distension; jugular venous pressure is within normal limits.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No exophthalmos, lid lag, or conjunctival injection noted; pupils are equal, round, and reactive to light.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "The thyroid gland is normal in size and texture, without palpable nodules, tenderness, or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No fine postural tremor is observed when arms are extended.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in the lower extremities; distal extremities are warm and well perfused.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

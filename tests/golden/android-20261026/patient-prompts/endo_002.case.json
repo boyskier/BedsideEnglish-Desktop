@@ -1,0 +1,1245 @@
+{
+  "hpi_details": "68F with type 2 diabetes brought in by family due to progressive confusion, lethargy, and extreme thirst over 7 days. No abdominal pain or vomiting. Blood glucose on arrival is 920 mg/dL without significant ketonuria.",
+  "gender": "female",
+  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is <3.5 mEq/L, replace potassium and hold insulin until it is corrected.",
+  "eval_template": "history_taking",
+  "ideas": "family thinks she had a small stroke because she is so lethargic",
+  "pmh": "Type 2 Diabetes, Hypertension, Mild cognitive impairment",
+  "teaching": {
+    "red_flags": ["Severe altered mental status \u2014 reflects extreme hyperosmolality and dehydration"],
+    "must_ask": [
+      {
+        "keywords": [
+          "days",
+          "week"
+        ],
+        "domains": ["onset_duration"],
+        "say": "How many days has she been getting more confused and lethargic?",
+        "objective": "Onset over days"
+      },
+      {
+        "keywords": ["thirst"],
+        "domains": ["associated_symptoms"],
+        "say": "Has she been extremely thirsty, and has she been able to drink enough?",
+        "objective": "Thirst and fluid intake"
+      },
+      {
+        "domains": ["associated_symptoms"],
+        "say": "Has she had any vomiting or belly pain?",
+        "objective": "Absence of abdominal pain/vomiting"
+      },
+      {
+        "domains": ["pmh"],
+        "say": "How long has she had diabetes, and how is it usually controlled?",
+        "objective": "Diabetes history"
+      },
+      {
+        "domains": ["pmh"],
+        "say": "How does her confusion now compare to her usual memory?",
+        "objective": "Baseline cognitive status"
+      }
+    ],
+    "one_liner": "In Type 2 diabetes, extremely high blood glucose over days causes profound dehydration and confusion without significant ketones \u2014 distinct from DKA, and requiring careful fluid resuscitation to avoid cerebral edema.",
+    "diagnosis": "Hyperosmolar Hyperglycemic State (HHS)",
+    "differentials": [
+      "Stroke",
+      "Diabetic ketoacidosis",
+      "Sepsis with delirium"
+    ]
+  },
+  "kmle_cpx": {
+    "presentation": {
+      "grader_notes": [
+        "의식 변화 환자는 기도·호흡·순환과 활력징후를 먼저 확인하고 즉시 손끝 혈당을 재며, 저혈당이면 바로 포도당을 투여한다.",
+        "알코올 사용이나 영양 불량이 의심되면 포도당과 함께 티아민을 투여하되, 티아민 때문에 포도당 투여를 늦추지 않는다.",
+        "기본 검사는 전해질(나트륨, 칼슘), 혈당, 신장·간 기능, 혈구검사, 소변검사, 산소포화도·동맥혈가스이며, 필요하면 약물·알코올 농도, 혈액배양, 일산화탄소헤모글로빈을 확인한다.",
+        "머리 외상, 항응고제 복용, 국소 신경학적 이상, 원인 모를 의식 저하가 있으면 즉시 뇌 CT를 찍고, 발열과 목 경직이 있으면 혈액배양 후 경험적 항생제를 늦추지 않고 요추천자를 고려한다.",
+        "섬망은 급성 발병, 하루 중 변동, 주의력 저하가 특징으로 원인 치료와 비약물적 재지남이 우선이며, 항정신병약은 위험한 초조에만 짧게 쓰고 벤조디아제핀은 알코올 금단이 아니면 피한다."
+      ],
+      "education": [
+        {
+          "say": "정신이 흐려지는 건 원인을 빨리 찾아야 하는 상황이라 검사를 하면서 입원해서 지켜봐야 합니다.",
+          "id": "urgency",
+          "text": "의식 변화는 원인을 빨리 찾아야 하는 응급 상황이라 검사와 입원 관찰이 필요함을 설명"
+        },
+        {
+          "conditional": true,
+          "say": "가족분이 곁에 계시면서 날짜와 장소를 자주 알려 주시고, 안경이나 보청기는 꼭 쓰게 해 주세요.",
+          "id": "delirium_care",
+          "text": "가족이 곁에 있기, 시계·달력으로 날짜 알려 주기, 안경·보청기 착용, 낮에는 밝게 밤에는 어둡게"
+        },
+        {
+          "say": "넘어지지 않게 옆에서 살펴 주시고, 다시 정신이 흐려지거나 깨우기 어려우면 바로 119를 부르세요.",
+          "id": "safety_return",
+          "text": "낙상 예방과 혈당·약 관리, 다시 나빠지면 즉시 응급실로 오도록 안내"
+        }
+      ],
+      "case_ids": [],
+      "kmle_item": "의식장애",
+      "door_complaint": "정신이 흐려졌다고",
+      "id": "confusion",
+      "history": [
+        {
+          "say": "평소에는 환자분이 어떠셨어요? 혼자 식사하고 대화하는 데 문제가 없으셨나요?",
+          "id": "baseline",
+          "text": "평소 인지 기능과 일상생활 수준(원래 치매가 있었는지)",
+          "tags": ["other"]
+        },
+        {
+          "say": "언제부터 이러셨어요? 갑자기 그러셨나요, 서서히 그러셨나요? 하루 중에도 좋았다 나빴다 하나요?",
+          "id": "onset_course",
+          "text": "시작 시점과 속도(갑자기, 며칠, 몇 주), 하루 중 좋아졌다 나빠졌다 하는지",
+          "tags": [
+            "structural",
+            "metabolic",
+            "infection"
+          ]
+        },
+        {
+          "say": "계속 주무시려고 하거나 불러도 반응이 늦으세요? 사람이나 장소를 못 알아보거나 헛것을 보시나요?",
+          "id": "consciousness_attention",
+          "text": "의식 수준(계속 졸림, 불러도 반응 늦음), 주의력·지남력, 헛것을 봄",
+          "tags": [
+            "infection",
+            "metabolic",
+            "toxic"
+          ]
+        },
+        {
+          "say": "최근 몇 주 사이에 넘어지거나 머리를 부딪친 적이 있나요? 피를 묽게 하는 약을 드세요?",
+          "id": "head_trauma",
+          "text": "최근 넘어짐이나 머리 외상(몇 주 전 포함), 항응고제·항혈소판제 복용",
+          "key": true,
+          "tags": ["structural"]
+        },
+        {
+          "say": "한쪽 팔다리에 힘이 빠지거나 말이 어눌해지고 얼굴이 비뚤어지지는 않았나요?",
+          "id": "focal_deficit",
+          "text": "한쪽 마비, 말 어눌함, 얼굴 비뚤어짐, 걸음 이상",
+          "key": true,
+          "tags": ["structural"]
+        },
+        {
+          "say": "머리가 아프다고 하시거나 토하셨나요?",
+          "id": "headache_vomiting",
+          "text": "두통, 구토",
+          "tags": [
+            "structural",
+            "infection"
+          ]
+        },
+        {
+          "say": "몸을 떨거나 경련을 하신 적이 있나요? 혀를 깨물거나 소변을 지리셨나요?",
+          "id": "seizure_features",
+          "text": "경련, 혀 깨물기, 소변 실수, 멍하게 반응 없는 시간",
+          "tags": ["other"]
+        },
+        {
+          "say": "열이 나거나 기침을 하셨나요? 소변 볼 때 아파하거나 소변 냄새가 심하지는 않았어요?",
+          "id": "infection_symptoms",
+          "text": "발열, 기침·가래, 배뇨 증상이나 소변 냄새·색 변화",
+          "key": true,
+          "tags": ["infection"]
+        },
+        {
+          "say": "목이 뻣뻣하다고 하시거나 불빛을 싫어하셨나요? 피부에 붉은 점이 생기지는 않았어요?",
+          "id": "meningism",
+          "text": "목이 뻣뻣함, 빛을 싫어함, 피부의 붉은 점",
+          "tags": [
+            "infection",
+            "other"
+          ]
+        },
+        {
+          "say": "당뇨가 있으세요? 인슐린이나 당뇨약을 쓰시는데 식사를 거르지는 않으셨어요? 물을 많이 드셨나요?",
+          "id": "diabetes_glucose",
+          "text": "당뇨병 치료 여부, 저혈당 위험(식사 거름, 인슐린·설폰요소제), 갈증·다뇨",
+          "key": true,
+          "tags": ["metabolic"]
+        },
+        {
+          "say": "요즘 식사나 물은 잘 드셨어요? 설사나 구토를 하셨거나 소변이 줄지는 않았어요?",
+          "id": "intake_fluid",
+          "text": "음식·물 섭취, 구토·설사, 소변량 감소",
+          "tags": ["metabolic"]
+        },
+        {
+          "say": "최근에 새로 드시거나 바꾼 약이 있나요? 약을 한꺼번에 많이 드셨을 가능성은요?",
+          "id": "new_medications",
+          "text": "최근 새로 시작하거나 바꾼 약(수면제, 진통제, 항콜린제, 항정신병약, 이뇨제), 약 복용 실수",
+          "tags": [
+            "toxic",
+            "metabolic"
+          ]
+        },
+        {
+          "say": "환자분이 술을 얼마나 드세요? 마지막으로 드신 게 언제예요? 주변에 빈 약통 같은 건 없었나요?",
+          "id": "alcohol_drugs",
+          "text": "음주량과 마지막 음주 시점, 약물 과다복용 가능성(빈 약통)",
+          "tags": ["toxic"]
+        },
+        {
+          "say": "최근에 식사를 거의 못 하셨나요? 비틀거리거나 물건이 둘로 보인다고 하시지는 않았어요?",
+          "id": "nutrition_ataxia",
+          "text": "영양 불량, 비틀거림, 물체가 겹쳐 보임",
+          "tags": ["toxic"]
+        },
+        {
+          "say": "집에서 연탄이나 가스 난로를 쓰세요? 같이 계신 분들도 머리가 아프거나 어지럽다고 하나요?",
+          "id": "environmental_exposure",
+          "text": "난방기구·가스 노출과 함께 사는 사람의 비슷한 증상, 농약, 더운 환경",
+          "tags": ["toxic"]
+        },
+        {
+          "say": "간이나 콩팥이 안 좋다는 말을 들으신 적이 있나요? 눈이 노래지거나 배가 불러오지는 않았어요?",
+          "id": "organ_disease",
+          "text": "간질환·콩팥병 병력, 눈이나 피부가 노래짐, 배가 불러옴",
+          "tags": ["metabolic"]
+        },
+        {
+          "say": "전에도 이런 적이 있었나요? 정신건강의학과 치료를 받으신 적은요?",
+          "id": "psychiatric_history",
+          "text": "이전 정신과 병력과 비슷한 일이 있었는지",
+          "tags": ["other"]
+        }
+      ],
+      "physical_exam": [
+        {
+          "say": "혈압, 맥박, 체온, 산소포화도를 재고 손끝에서 바로 혈당을 확인하겠습니다.",
+          "id": "vitals_glucose",
+          "text": "활력징후와 산소포화도를 확인하고 즉시 손끝 혈당 측정",
+          "key": true
+        },
+        {
+          "say": "성함이 어떻게 되세요? 여기가 어디인지, 오늘이 며칠인지 말씀해 보시겠어요?",
+          "id": "consciousness_level",
+          "text": "의식 수준(GCS)과 지남력·주의력 평가"
+        },
+        {
+          "say": "눈에 불빛을 비춰 보고, 제 손가락을 따라 보시고, 양손을 꽉 쥐어 보세요.",
+          "id": "neuro_exam",
+          "text": "동공 크기·대광반사, 안구운동, 사지 근력과 편측 마비 확인"
+        },
+        {
+          "conditional": true,
+          "say": "고개를 앞으로 숙여 보겠습니다. 목이 당기면 말씀하세요.",
+          "id": "meningeal_signs",
+          "text": "목 경직 등 수막자극징후 확인"
+        },
+        {
+          "say": "머리에 다친 곳이 있는지 살펴보고 입안도 보겠습니다.",
+          "id": "trauma_inspection",
+          "text": "머리 외상 흔적, 혀 깨문 자국 확인"
+        },
+        {
+          "conditional": true,
+          "say": "혀가 말랐는지 보고, 팔을 앞으로 뻗어 손을 젖혀 보시겠어요?",
+          "id": "general_signs",
+          "text": "탈수(혀 마름), 황달, 입 냄새(알코올·케톤), 손 떨림(고정자세 불능)"
+        }
+      ],
+      "title": "정신이 흐려졌어요",
+      "category": "신경",
+      "english_title": "Confusion / altered mental status",
+      "differential_groups": [
+        {
+          "examples": [
+            "뇌경색",
+            "뇌출혈",
+            "만성 경막하혈종",
+            "경막외혈종",
+            "미만성 축삭손상",
+            "뇌종양"
+          ],
+          "label": "구조적 뇌질환",
+          "key": "structural"
+        },
+        {
+          "examples": [
+            "저혈당",
+            "고혈당 고삼투압 상태",
+            "저나트륨혈증",
+            "고칼슘혈증",
+            "간성뇌증",
+            "요독증"
+          ],
+          "label": "대사·내분비",
+          "key": "metabolic"
+        },
+        {
+          "examples": [
+            "요로감염·폐렴에 의한 섬망",
+            "패혈증",
+            "세균성 수막염",
+            "뇌염"
+          ],
+          "label": "감염",
+          "key": "infection"
+        },
+        {
+          "examples": [
+            "베르니케뇌병증",
+            "알코올 중독·금단 섬망",
+            "진정제·항콜린제",
+            "일산화탄소 중독"
+          ],
+          "label": "약물·알코올·중독",
+          "key": "toxic"
+        },
+        {
+          "examples": [
+            "발작 후 상태",
+            "비경련성 뇌전증 지속상태",
+            "치매에 겹친 섬망",
+            "혈전미세혈관병증"
+          ],
+          "label": "발작·기타",
+          "key": "other"
+        }
+      ]
+    },
+    "common": {
+      "patient_names": {
+        "surnames": [
+          "김",
+          "김",
+          "김",
+          "김",
+          "이",
+          "이",
+          "이",
+          "박",
+          "박",
+          "최",
+          "정",
+          "강",
+          "조",
+          "윤",
+          "장",
+          "임",
+          "한",
+          "오",
+          "서",
+          "신",
+          "권",
+          "황",
+          "안",
+          "송",
+          "류",
+          "홍",
+          "전",
+          "고",
+          "문",
+          "양",
+          "손",
+          "배",
+          "백",
+          "허",
+          "남",
+          "심",
+          "노",
+          "하"
+        ],
+        "female": {
+          "middle": [
+            "미경",
+            "경희",
+            "은숙",
+            "미숙",
+            "정희",
+            "현숙",
+            "영미",
+            "선영",
+            "미영",
+            "은희",
+            "혜경",
+            "정미"
+          ],
+          "elder": [
+            "순자",
+            "영자",
+            "정자",
+            "영숙",
+            "옥순",
+            "말순",
+            "춘자",
+            "명자",
+            "정숙",
+            "영순",
+            "순옥",
+            "복순"
+          ],
+          "teen": [
+            "서연",
+            "민서",
+            "지민",
+            "수빈",
+            "예은",
+            "하은",
+            "윤서",
+            "지우",
+            "채원",
+            "서현",
+            "유나",
+            "가은"
+          ],
+          "adult": [
+            "지영",
+            "수진",
+            "은지",
+            "혜진",
+            "민정",
+            "지현",
+            "유진",
+            "소연",
+            "지은",
+            "수정",
+            "은영",
+            "예진"
+          ],
+          "child": [
+            "서윤",
+            "하윤",
+            "지아",
+            "서아",
+            "하린",
+            "아린",
+            "지유",
+            "이서",
+            "채아",
+            "수아",
+            "윤슬",
+            "다인"
+          ]
+        },
+        "male": {
+          "middle": [
+            "성호",
+            "정훈",
+            "상훈",
+            "성민",
+            "재훈",
+            "동욱",
+            "준호",
+            "영민",
+            "성진",
+            "태호",
+            "창민",
+            "민철"
+          ],
+          "elder": [
+            "영수",
+            "영호",
+            "영철",
+            "상철",
+            "정수",
+            "종수",
+            "병철",
+            "만수",
+            "용수",
+            "광수",
+            "성수",
+            "기철"
+          ],
+          "teen": [
+            "민준",
+            "서준",
+            "예준",
+            "주원",
+            "지호",
+            "준서",
+            "건우",
+            "현준",
+            "유찬",
+            "태민",
+            "승우",
+            "시후"
+          ],
+          "adult": [
+            "민수",
+            "지훈",
+            "현우",
+            "동현",
+            "준영",
+            "성현",
+            "재현",
+            "우진",
+            "상민",
+            "진호",
+            "승현",
+            "민재"
+          ],
+          "child": [
+            "도윤",
+            "이안",
+            "하준",
+            "시우",
+            "은우",
+            "선우",
+            "유준",
+            "로운",
+            "서진",
+            "도하",
+            "이준",
+            "지안"
+          ]
+        }
+      },
+      "door_card": {
+        "places": {
+          "emergency": "응급실",
+          "ward": "병동",
+          "outpatient": "외래"
+        },
+        "notes": [
+          "환자가 호소하는 증상은 하나일 수도, 여러 개일 수도 있습니다.",
+          "문제를 읽는 시간도 제한시간에 포함됩니다.",
+          "활력징후는 문제에 적힌 값을 사용합니다."
+        ],
+        "title": "문제 (제한시간 {minutes}분)",
+        "task_intro": "응시자는 이 환자에게",
+        "task_stems": {
+          "education": "추정진단과 향후 계획을 환자와 논의하",
+          "history": "증상과 관련한 병력을 청취하",
+          "physical_exam": "증상과 관련한 신체진찰을 시행하"
+        }
+      },
+      "education": [
+        {
+          "say": "혹시 걱정되는 병이 있으세요?",
+          "id": "ice_check",
+          "text": "환자가 걱정하는 병이나 생각(ICE)을 확인한다"
+        },
+        {
+          "say": "지금 소변볼 때 불편하신 건 ~일 가능성이 가장 높습니다. 왜냐하면 ~",
+          "id": "explain_likely_dx",
+          "text": "가장 가능성이 높은 진단을 환자의 소견과 연결해 쉬운 말로 설명한다"
+        },
+        {
+          "say": "걱정하신 ~은 지금 소견으로 볼 때 가능성이 낮습니다.",
+          "id": "explain_ddx",
+          "text": "감별해야 할 다른 질환과 가능성을 설명하고, 환자의 걱정에 답한다"
+        },
+        {
+          "say": "우선 ~ 검사를 해서 어느 쪽에 가까운지 확인하겠습니다.",
+          "id": "explain_tests",
+          "text": "필요한 검사와 그 목적을 설명한다"
+        },
+        {
+          "say": "우선 필요한 치료는 ~입니다. 왜냐하면 ~",
+          "id": "explain_treatment",
+          "text": "치료 계획과 그 이유를 설명한다"
+        },
+        {
+          "say": "~한 증상이 생기면 바로 다시 오세요.",
+          "id": "self_care",
+          "text": "생활습관 교육과 다시 와야 하는 경고 증상을 알려 준다"
+        },
+        {
+          "say": "말씀드린 검사나 치료가 지금 가능하신가요?",
+          "id": "feasibility",
+          "text": "제안한 검사나 치료가 지금 가능한지 환자의 상황을 확인한다"
+        },
+        {
+          "say": "궁금하신 점 있으면 물어보세요.",
+          "id": "questions",
+          "text": "궁금한 점을 물어볼 기회를 준다"
+        },
+        {
+          "say": "그럼 검사 결과를 보고 다시 설명드리겠습니다.",
+          "id": "closing",
+          "text": "진료를 정리하고 다음 단계(검사, 재방문)를 안내하며 마무리한다"
+        }
+      ],
+      "history_before": [
+        {
+          "say": "어디가 불편해서 오셨어요?",
+          "id": "open_question",
+          "text": "개방형 질문으로 방문 이유를 묻는다"
+        },
+        {
+          "say": "그 밖에 또 불편하신 데는 없으세요?",
+          "id": "agenda",
+          "text": "다른 불편한 점이 있는지 확인하고 오늘 다룰 문제를 정한다"
+        }
+      ],
+      "physical_exam_before": [
+        {
+          "say": "지금부터 진찰을 하려고 합니다. 괜찮으시겠어요?",
+          "id": "pe_consent",
+          "text": "진찰할 부위와 방법을 설명하고 동의를 구한다"
+        },
+        {
+          "say": "손을 먼저 씻겠습니다.",
+          "id": "hand_hygiene",
+          "text": "진찰 전에 손을 씻는다(손 위생을 말로 알린다)"
+        },
+        {
+          "say": "필요한 부위만 보고 바로 가려 드릴게요.",
+          "id": "privacy",
+          "text": "노출 부위를 최소화하고 가려 주는 등 사생활을 배려한다"
+        }
+      ],
+      "physical_exam_after": [{
+        "say": "진찰해 보니 ~ 부위에 누를 때 통증이 있었습니다.",
+        "id": "pe_summary",
+        "text": "신체진찰 결과를 환자에게 요약해 설명한다"
+      }],
+      "ppi": [
+        {
+          "description": "열린 질문과 닫힌 질문을 알맞게 쓰고, 한 번에 하나씩 묻고, 대답할 시간을 주며 호응하고 확인하면서 들었다. 쉬운 말로 물었고 오늘 다룰 문제를 함께 정했다.",
+          "id": "efficient_listening",
+          "text": "효율적으로 묻고 잘 들어 주었다"
+        },
+        {
+          "description": "환자가 무엇 때문이라고 생각하는지, 무엇이 걱정인지, 무엇을 바라는지, 증상이 일상에 주는 영향과 감정을 물어서 알아냈다.",
+          "id": "patient_perspective",
+          "text": "환자의 생각과 배경을 알아냈다"
+        },
+        {
+          "description": "쉬운 말로 꼭 필요한 정보를 설명하고, 의견과 선택지를 말하고, 이해했는지 확인하며 질문할 기회를 주었다.",
+          "id": "clear_explanation",
+          "text": "이해하기 쉽게 설명했다",
+          "requires": "education"
+        },
+        {
+          "description": "편안하게 시작하고, 공감과 지지를 말로 표현하고, 판단하지 않고 존중하는 태도로 신뢰를 주었다. 민감한 질문 전에는 양해를 구했다.",
+          "id": "rapport",
+          "text": "좋은 유대관계를 만들려고 했다"
+        },
+        {
+          "description": "논리적인 순서로 진행하고 시간을 관리했으며, 중간중간 요약하고 다음에 할 일을 미리 알려 주었다.",
+          "id": "structure",
+          "text": "면담을 체계적으로 이끌었다"
+        },
+        {
+          "description": "진찰 전 손 위생과 설명·동의, 노출 최소화와 가림, 진찰 중 환자의 안전과 편안함을 챙겼다.",
+          "id": "exam_attitude",
+          "text": "신체진찰 태도가 좋았다",
+          "requires": "physical_exam"
+        }
+      ],
+      "clinical_content": [
+        {
+          "description": "학생이 환자에게 말한 가장 가능성 높은 진단이 증례의 실제 진단과 맞는가.",
+          "id": "diagnosis",
+          "text": "추정진단"
+        },
+        {
+          "description": "증상에 맞는 중요한 감별진단을 떠올리고, 놓치면 위험한 질환을 배제하려 했는가.",
+          "id": "differential",
+          "text": "감별진단"
+        },
+        {
+          "description": "진단과 감별에 필요한 검사를 적절히 제시했는가(불필요하거나 해로운 검사 없이).",
+          "id": "workup",
+          "text": "검사 계획"
+        },
+        {
+          "description": "초기 치료, 생활 교육, 추적·의뢰 계획이 현재 표준 진료에 맞는가.",
+          "id": "treatment",
+          "text": "치료 계획"
+        }
+      ],
+      "ppi_levels": [
+        "미흡",
+        "보통",
+        "우수",
+        "아주 우수"
+      ],
+      "title": "CPX 공통 채점 항목",
+      "weights": {
+        "education": 15,
+        "clinical_content": 20,
+        "ppi": 15,
+        "history": 30,
+        "physical_exam": 15,
+        "opening": 5
+      },
+      "section_order": [
+        "opening",
+        "history",
+        "physical_exam",
+        "education",
+        "clinical_content",
+        "ppi"
+      ],
+      "section_labels": {
+        "education": "환자교육·마무리",
+        "clinical_content": "진단·계획 (의학 내용)",
+        "ppi": "환자-의사 관계 (PPI)",
+        "history": "병력청취",
+        "physical_exam": "신체진찰",
+        "opening": "면담 시작"
+      },
+      "opening": [
+        {
+          "say": "안녕하세요? 성함이 어떻게 되세요?",
+          "id": "greet_identify",
+          "text": "인사하고 환자 이름을 확인한다"
+        },
+        {
+          "say": "저는 학생의사 OOO입니다. 지금부터 진료를 해도 괜찮으시겠어요?",
+          "id": "self_intro_consent",
+          "text": "학생의사라고 자기소개하고 진료에 동의를 구한다"
+        },
+        {
+          "say": "불편하시면 언제든 바로 말씀해 주세요.",
+          "id": "comfort",
+          "text": "편안한 분위기를 만들고, 불편하면 바로 말하도록 안내한다"
+        }
+      ],
+      "schema_version": 2,
+      "history_after": [
+        {
+          "say": "정리해 보면, ~ 때문에 오셨고 ~ 하시다는 거죠?",
+          "id": "mid_summary",
+          "text": "주 증상을 중간 요약해 환자에게 확인받는다"
+        },
+        {
+          "say": "이전에 진단받거나 치료받은 병이 있으세요? 수술받으신 적은요?",
+          "id": "pmh",
+          "text": "과거력(진단받은 병, 입원·수술 경험)을 묻는다"
+        },
+        {
+          "say": "지금 드시는 약이나 영양제가 있으세요?",
+          "id": "medication",
+          "text": "현재 복용 중인 약(처방약, 일반약, 건강보조식품)을 묻는다"
+        },
+        {
+          "say": "술이나 담배는 하세요? 하시는 일은요?",
+          "id": "social",
+          "text": "관련 사회력(음주, 흡연, 직업, 생활습관)을 묻는다"
+        },
+        {
+          "say": "가족 중에 비슷한 병을 앓은 분이 있으세요?",
+          "id": "family",
+          "text": "관련 가족력을 묻는다"
+        },
+        {
+          "applies": "female_reproductive_age",
+          "say": "마지막 생리는 언제였어요? 혹시 임신 가능성이 있으세요?",
+          "id": "womens_history",
+          "text": "마지막 월경일과 임신 가능성을 확인한다"
+        }
+      ],
+      "ppi_scale": 4,
+      "disclaimer": "이 채점표는 앱이 자체적으로 만든 연습용 기준입니다. 한국보건의료인국가시험원의 공식 채점표(비공개)가 아니며, 공개된 시험 안내(문제 양식, 환자-의사관계 평가 영역)를 참고해 구성했습니다. 학교나 실제 시험과 다를 수 있습니다.",
+      "station_minutes": 12
+    },
+    "speaker": "guardian",
+    "scope": "full",
+    "patient_name": "손정자",
+    "door_complaint": "며칠째 기운이 없고 정신이 흐리다고",
+    "maneuvers": [
+      {
+        "ko": "활력징후 측정",
+        "en": "Vital signs",
+        "triggers_en": [
+          "vital signs",
+          "blood pressure",
+          "check your pulse",
+          "temperature",
+          "oxygen saturation"
+        ],
+        "id": "vital_signs",
+        "triggers_ko": [
+          "활력징후",
+          "혈압",
+          "맥박",
+          "체온",
+          "호흡수",
+          "산소포화도"
+        ]
+      },
+      {
+        "ko": "눈 진찰 (시력·동공·안구운동·안저)",
+        "en": "Eye examination (acuity, pupils, movements, fundus)",
+        "triggers_en": [
+          "visual acuity",
+          "pupil",
+          "follow my finger",
+          "fundus",
+          "ophthalmoscope",
+          "eye chart"
+        ],
+        "id": "eye_exam",
+        "triggers_ko": [
+          "시력",
+          "동공",
+          "빛을 비",
+          "안구 운동",
+          "손가락을 따라",
+          "눈으로 따라",
+          "안저",
+          "시야"
+        ]
+      },
+      {
+        "ko": "코·입·인두 진찰",
+        "en": "Nose, mouth and throat examination",
+        "triggers_en": [
+          "open your mouth",
+          "say ah",
+          "look in your throat",
+          "tonsil",
+          "look in your nose"
+        ],
+        "id": "nose_throat_exam",
+        "triggers_ko": [
+          "입을 벌",
+          "아 해",
+          "아- 해",
+          "목젖",
+          "편도",
+          "인두",
+          "목구멍",
+          "콧속",
+          "코 안",
+          "구강"
+        ]
+      },
+      {
+        "ko": "폐 청진",
+        "en": "Lung auscultation",
+        "triggers_en": [
+          "listen to your lungs",
+          "breathe in deeply",
+          "breath sounds",
+          "listen to your chest"
+        ],
+        "id": "lung_auscultation",
+        "triggers_ko": [
+          "숨소리",
+          "폐 소리",
+          "호흡음",
+          "폐 청진",
+          "숨을 크게",
+          "숨 크게"
+        ]
+      },
+      {
+        "ko": "심장 청진",
+        "en": "Heart auscultation",
+        "triggers_en": [
+          "listen to your heart",
+          "heart sounds",
+          "murmur"
+        ],
+        "id": "heart_auscultation",
+        "triggers_ko": [
+          "심장 소리",
+          "심음",
+          "심장 청진",
+          "심잡음",
+          "잡음"
+        ]
+      },
+      {
+        "ko": "복부 촉진",
+        "en": "Abdominal palpation",
+        "triggers_en": [
+          "press on your abdomen",
+          "feel your abdomen",
+          "press on your belly",
+          "feel your tummy"
+        ],
+        "id": "abdominal_palpation",
+        "triggers_ko": [
+          "배를 만",
+          "배를 눌",
+          "배를 좀 누르",
+          "배를 좀 만",
+          "복부 촉진",
+          "아랫배를 누르",
+          "아랫배를 만",
+          "명치를 누르",
+          "명치를 만",
+          "윗배를 누르"
+        ]
+      },
+      {
+        "ko": "피부 진찰",
+        "en": "Skin examination",
+        "triggers_en": [
+          "look at the rash",
+          "look at your skin",
+          "look at the lesion",
+          "look at the mole"
+        ],
+        "id": "skin_exam",
+        "triggers_ko": [
+          "피부",
+          "발진",
+          "병변",
+          "점을 보",
+          "상처를 보",
+          "두드러기를 보",
+          "부위를 보"
+        ]
+      },
+      {
+        "ko": "의식·지남력·인지 평가",
+        "en": "Mental status and orientation",
+        "triggers_en": [
+          "what day is it",
+          "where are you now",
+          "remember these words",
+          "count backwards",
+          "serial seven"
+        ],
+        "id": "mental_status",
+        "triggers_ko": [
+          "지남력",
+          "오늘 날짜",
+          "여기가 어디",
+          "기억해 보세요",
+          "단어를 기억",
+          "100에서 7",
+          "거꾸로 세"
+        ]
+      },
+      {
+        "ko": "뇌신경 검사",
+        "en": "Cranial nerve examination",
+        "triggers_en": [
+          "cranial nerve",
+          "raise your eyebrows",
+          "screw your eyes shut",
+          "puff out your cheeks",
+          "stick out your tongue",
+          "smile for me"
+        ],
+        "id": "cranial_nerves",
+        "triggers_ko": [
+          "뇌신경",
+          "이마에 주름",
+          "눈썹을 올",
+          "눈을 꼭 감",
+          "볼을 부풀",
+          "혀를 내",
+          "이를 보이",
+          "웃어 보세요"
+        ]
+      },
+      {
+        "ko": "근력 검사",
+        "en": "Motor strength",
+        "triggers_en": [
+          "strength",
+          "push against my hand",
+          "squeeze my fingers"
+        ],
+        "id": "motor_exam",
+        "triggers_ko": [
+          "근력",
+          "힘을 주",
+          "밀어 보",
+          "당겨 보",
+          "꽉 쥐",
+          "버텨 보"
+        ]
+      },
+      {
+        "ko": "수막자극징후 (목 경직·케르니그·브루진스키)",
+        "en": "Meningeal signs (neck stiffness, Kernig, Brudzinski)",
+        "triggers_en": [
+          "neck stiffness",
+          "kernig",
+          "brudzinski",
+          "chin to your chest"
+        ],
+        "id": "meningeal_signs",
+        "triggers_ko": [
+          "목 경직",
+          "경부 강직",
+          "목이 뻣뻣",
+          "턱을 가슴",
+          "고개를 숙여",
+          "케르니그",
+          "브루진스키"
+        ]
+      },
+      {
+        "ko": "떨림·운동 관찰",
+        "en": "Tremor and movement observation",
+        "triggers_en": [
+          "hold your arms out",
+          "tremor"
+        ],
+        "id": "tremor_observation",
+        "triggers_ko": [
+          "팔을 앞으로 뻗",
+          "손을 앞으로 뻗",
+          "떨림을 보",
+          "팔을 뻗어"
+        ]
+      }
+    ],
+    "sheet_results": [
+      {
+        "unit": "mg/dL",
+        "flag": "critical",
+        "test": "Point-of-care glucose",
+        "specimen": "Capillary blood",
+        "reference_range": "70-140",
+        "id": "triage_glucose",
+        "value": "920",
+        "collected_at": "At triage"
+      },
+      {
+        "flag": "high",
+        "test": "Urine ketones",
+        "specimen": "Urine",
+        "reference_range": "Negative",
+        "id": "triage_urine_ketones",
+        "value": "Trace",
+        "collected_at": "At triage"
+      }
+    ]
+  },
+  "concerns": "family is alarmed by her severe weakness and dry tongue",
+  "difficulty": "advanced",
+  "clinical_knowledge": {
+    "core_concepts": [
+      "Prompt recognition and structured assessment of Hyperosmolar Hyperglycemic State (HHS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
+      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Standard management emphasizes vigorous IV fluid replacement and low-dose IV insulin infusion, adapted to individual patient risk factors and clinical severity.",
+      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+    ],
+    "common_misconceptions": [
+      "Assuming that an atypical or mild presentation rules out Hyperosmolar Hyperglycemic State (HHS).",
+      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
+      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
+      "Misattributing symptoms exclusively to Stroke without completing a comprehensive diagnostic workup."
+    ],
+    "source_refs": [{
+      "title": "American Diabetes Association (ADA) Standards of Care in Diabetes 2026",
+      "url": "https://diabetesjournals.org/care/issue/49/Supplement_1"
+    }],
+    "topic": "Hyperosmolar Hyperglycemic State (HHS) evaluation and management",
+    "management_principles": ["Vigorous IV fluid replacement (0.9% NaCl initially, transitioning to 0.45% NaCl based on corrected sodium), low-dose IV insulin infusion (0.05-0.1 units/kg/hr), close neurological monitoring for cerebral edema during rehydration."],
+    "dangerous_errors": [
+      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
+      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
+      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
+      "Ignoring critical warning signs such as: Severe altered mental status \u2014 reflects extreme hyperosmolality and dehydration."
+    ],
+    "diagnostic_clues": [
+      "Chief Complaint: profound lethargy, confusion, and extreme dehydration over one week",
+      "Key HPI features: 68F with type 2 diabetes brought in by family due to progressive confusion, lethargy, and extreme thirst over 7 days. No abdominal pain or vomiting. Blood glucose on arrival is 920 mg/dL without significant ketonuria.",
+      "Objective/Exam findings: Vitals: HR 115, BP 88/54, Temp 36.8C. Severe skin tenting, dry mucous membranes. Bloods: Glucose 920 mg/dL, Serum osmolality 368 mOsm/kg, pH 7.34, HCO3 20 mEq/L, Ketones trace, Na 152 mEq/L.",
+      "Relevant background/PMH: Type 2 Diabetes, Hypertension, Mild cognitive impairment",
+      "Current medications: Metformin 1000mg BID, Glipizide 10mg OD, Lisinopril 20mg OD"
+    ],
+    "boundaries_and_exceptions": [
+      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
+      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+    ]
+  },
+  "system": "endocrinology",
+  "chief_complaint": "profound lethargy, confusion, and extreme dehydration over one week",
+  "medications": "Metformin 1000mg BID, Glipizide 10mg OD, Lisinopril 20mg OD",
+  "patient_name": "Mrs. Baker",
+  "session_mode": "kmle_cpx",
+  "sp_script": {
+    "exam": [
+      {
+        "response": "none",
+        "finding": "Blood pressure is 88/54 mmHg, heart rate is 115 beats per minute, respiratory rate is 18 breaths per minute, body temperature is 36.8 degrees Celsius, and oxygen saturation is 98% on room air.",
+        "maneuver": "vital_signs"
+      },
+      {
+        "response": "none",
+        "finding": "Patient is somnolent and lethargic, rousable to verbal stimuli but disoriented to time and location with severely impaired attention.",
+        "maneuver": "mental_status"
+      },
+      {
+        "response": "none",
+        "finding": "Pupils are equal, round, and reactive to light bilaterally; extraocular movements appear intact with no nystagmus.",
+        "maneuver": "eye_exam"
+      },
+      {
+        "response": "none",
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial expression and no facial asymmetry.",
+        "maneuver": "cranial_nerves"
+      },
+      {
+        "response": "none",
+        "finding": "Oral mucosa is severely parched and tongue is deeply furrowed with no bite marks or fruity ketone odor.",
+        "maneuver": "nose_throat_exam"
+      },
+      {
+        "response": "none",
+        "finding": "Marked loss of skin turgor with severe skin tenting; no rashes, bruises, or external signs of head trauma.",
+        "maneuver": "skin_exam"
+      },
+      {
+        "response": "none",
+        "finding": "Neck is supple with smooth passive flexion; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs"
+      },
+      {
+        "response": "none",
+        "finding": "Generalized, symmetric weakness with 4 out of 5 muscle strength in all four extremities and no focal limb drift.",
+        "maneuver": "motor_exam"
+      },
+      {
+        "response": "none",
+        "finding": "Tachycardic rhythm with regular heart sounds; no murmurs, gallops, or friction rubs are heard.",
+        "maneuver": "heart_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Breath sounds are clear bilaterally with no crackles, wheezes, or deep Kussmaul respirations.",
+        "maneuver": "lung_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Abdomen is soft, flat, and non-tender throughout with normal active bowel sounds and no guarding.",
+        "maneuver": "abdominal_palpation"
+      },
+      {
+        "response": "none",
+        "finding": "No asterixis, flapping tremors, or involuntary twitching movements are observed in the outstretched hands.",
+        "maneuver": "tremor_observation"
+      }
+    ],
+    "history": [
+      {
+        "answer": "My mother has become severely exhausted, confused, and barely responsive over the past week.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "She has had mild memory lapses for a year, but she was always alert and could manage her daily activities around the house.",
+        "topic": "Baseline cognitive function"
+      },
+      {
+        "answer": "It started about seven days ago and has gotten steadily worse every day, without any temporary improvements.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "She is extremely drowsy and drifts off right away, but she has not talked to anyone who is not there or seen hallucinations.",
+        "topic": "Alertness and hallucinations"
+      },
+      {
+        "answer": "No, she has not fallen, hit her head, or had any accidents recently, and she is not taking blood thinners.",
+        "topic": "Head trauma and falls"
+      },
+      {
+        "answer": "No, her face looks symmetric and she does not have weakness on one side, but she is too weak all over to walk.",
+        "topic": "Focal weakness and speech"
+      },
+      {
+        "answer": "She has not thrown up at all, and before she became too sleepy she never mentioned having a headache.",
+        "topic": "Headache and nausea"
+      },
+      {
+        "answer": "No, she has not had any seizures, body stiffening, eye rolling, or biting of her tongue.",
+        "topic": "Seizures and abnormal movements"
+      },
+      {
+        "answer": "She has not had any fever, chills, cough, or foul-smelling urine.",
+        "topic": "Fever and infection signs"
+      },
+      {
+        "answer": "No, her neck moves freely without stiffness, bright light does not bother her, and she has no red spots on her skin.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "She has had type 2 diabetes for years, and over this past week she has been constantly parched and drinking large pitchers of water.",
+        "topic": "Diabetes and extreme thirst"
+      },
+      {
+        "answer": "She was drinking and peeing constantly earlier in the week, but over the last two days her urine output drastically slowed down as she stopped drinking.",
+        "topic": "Fluid intake and urination"
+      },
+      {
+        "answer": "No new medications were started, though since she became so lethargic two days ago she may have missed some of her regular pills.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "She never drinks alcohol, and all of her prescription bottles are accounted for with no sign of an overdose.",
+        "topic": "Alcohol and overdose risk"
+      },
+      {
+        "answer": "She usually eats a balanced diet, has not complained of double vision, and only stumbles because she has no energy.",
+        "topic": "Nutrition and gait stability"
+      },
+      {
+        "answer": "No, our home heating is normal, nobody else is sick, and there was no chemical or extreme heat exposure.",
+        "topic": "Carbon monoxide and toxin exposure"
+      },
+      {
+        "answer": "She has never had any liver or kidney problems, and her eyes and skin are not yellow.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "No, she has never had depression or any psychiatric illness in the past.",
+        "topic": "Past psychiatric history"
+      },
+      {
+        "answer": "No, she has had no stomach ache at all, and she does not pull away when I touch her belly.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "Seeing her so terribly weak and confused made us terrified that she might have had a small stroke.",
+        "topic": "Family idea about cause"
+      },
+      {
+        "answer": "We are extremely frightened by her profound weakness and how completely dry and shriveled her tongue looks.",
+        "topic": "Family main concerns"
+      },
+      {
+        "answer": "We want you to check her thoroughly and get her admitted to the hospital right away so she can recover.",
+        "topic": "Family expectations"
+      },
+      {
+        "answer": "She has type 2 diabetes, high blood pressure, and mild cognitive impairment.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She had an uncomplicated appendectomy about twenty years ago, but no other operations or hospital stays.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "She takes metformin 1000 milligrams twice daily, glipizide 10 milligrams once daily, and lisinopril 20 milligrams once daily.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "She has no known allergies to any medicines or foods.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "She has never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She is a retired homemaker and lives at home with me, her daughter.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "Her mother had type 2 diabetes and high blood pressure, but there is no family history of early stroke or kidney failure.",
+        "topic": "Family history"
+      }
+    ],
+    "vitals": {
+      "rr": 18,
+      "spo2": 98,
+      "hr": 115,
+      "temp_c": 36.8,
+      "bp": "88/54"
+    }
+  },
+  "id": "endo_002",
+  "expectations": "wants her checked thoroughly and admitted",
+  "social_hx": "Lives with daughter, non-smoker",
+  "age": 68,
+  "station_minutes": 12,
+  "reference_soap": {
+    "assessment": "Hyperosmolar Hyperglycemic State (HHS) with severe dehydration and hyperosmolality.",
+    "subjective": "68F with type 2 diabetes brought in by family due to progressive confusion, lethargy, and extreme thirst over 7 days. No abdominal pain or vomiting. Blood glucose on arrival is 920 mg/dL without significant ketonuria.",
+    "plan": "Vigorous IV fluid replacement (0.9% NaCl initially, transitioning to 0.45% NaCl based on corrected sodium), low-dose IV insulin infusion (0.05-0.1 units/kg/hr), close neurological monitoring for cerebral edema during rehydration.",
+    "objective": "Vitals: HR 115, BP 88/54, Temp 36.8C. Severe skin tenting, dry mucous membranes. Bloods: Glucose 920 mg/dL, Serum osmolality 368 mOsm/kg, pH 7.34, HCO3 20 mEq/L, Ketones trace, Na 152 mEq/L."
+  }
+}

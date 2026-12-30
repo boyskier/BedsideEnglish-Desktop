@@ -56,10 +56,10 @@ class HelpWikiWindow:
             self.user_scale = 1.0
             
         # Default native names for languages in dropdown. Matches Android's
-        # GUIDE_LANG_NAMES (WikiScreen.kt) exactly, gaps included: bn/it/th
-        # have no entry there either, so they fall back to "CODE (code)"
-        # below — that fallback IS the spec (§UI-07 언어 폴백 규칙), not a
-        # placeholder to fill in.
+        # GUIDE_LANG_NAMES (WikiScreen.kt): every bundled guide has a native
+        # name (bn/it/th/tr were added upstream in 8d2af47a — before that
+        # they showed as "BN (bn)"). A guide for any other code still falls
+        # back to "CODE (code)" below (§UI-07 언어 폴백 규칙).
         self.lang_names = {
             "en": "English (en)",
             "ko": "한국어 (ko)",
@@ -75,6 +75,10 @@ class HelpWikiWindow:
             "id": "Bahasa Indonesia (id)",
             "vi": "Tiếng Việt (vi)",
             "ru": "Русский (ru)",
+            "bn": "বাংলা (bn)",
+            "it": "Italiano (it)",
+            "th": "ไทย (th)",
+            "tr": "Türkçe (tr)",
         }
         self.selected_lang = get_language() or "en"
         
@@ -630,6 +634,13 @@ class HelpWikiWindow:
         one scan per pause, not one per keystroke."""
         if self._search_after_id is not None:
             self.win.after_cancel(self._search_after_id)
+        # Android 8d2af47a (`searchPending`): while a typed query waits out the
+        # debounce, the status line must not keep showing the previous query's
+        # count — or a red "No results" for a search that has not run yet.
+        try:
+            self.search_status.config(text="")
+        except (AttributeError, tk.TclError):
+            pass
         self._search_after_id = self.win.after(180, self._run_search)
 
     def _run_search(self) -> None:

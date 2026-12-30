@@ -6,49 +6,50 @@
   "patient_name": "Ms. Moore",
   "age": 38,
   "gender": "female",
-  "chief_complaint": "abnormal 1-hour glucose tolerance test at 24 weeks",
-  "hpi_details": "A 38-year-old pregnant patient presents after an abnormal 1-hour glucose screening test at 24 weeks. She reports generalized fatigue but no acute symptoms.",
-  "ideas": "thinks she may have gestational diabetes",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker; no alcohol or recreational drug use during pregnancy",
+  "chief_complaint": "abnormal 1-hour sugar test at 24 weeks of pregnancy",
+  "hpi_details": "38F G2P1 at 24 weeks, called back because her 1-hour 50 g glucose screen was 156 mg/dL (normal below 140). She has been unusually tired for 2 to 3 weeks. When asked, she says that her mouth is dry, she drinks much more water, passes urine constantly, and is a little hungrier. She has gained 7 kg in this pregnancy and craves white rice, pastries, and juice. The baby moves every day. No bleeding, fluid leak, contractions, headache, visual change, sudden swelling, or fever.",
+  "ideas": "She thinks the abnormal result may mean that she has gestational diabetes.",
+  "concerns": "She is worried that high blood sugar will cause her baby to grow abnormally large and lead to serious birth complications or an emergency C-section.",
+  "expectations": "She hopes she can repeat the test on a strictly empty stomach and manage her levels purely through diet rather than needing daily insulin injections.",
+  "pmh": "One uncomplicated vaginal birth 4 years ago at 39 weeks (3.4 kg); no chronic disease or surgery",
+  "medications": "Prenatal multivitamin with iron and a folic acid supplement daily",
+  "social_hx": "Office accountant, lives with her husband and 4-year-old daughter. Never smoked; no alcohol or drugs during pregnancy",
   "available_results": [{"id": "one_hour_glucose_screen", "test": "1-hour 50 g glucose challenge test", "value": "156", "unit": "mg/dL", "reference_range": "<140", "flag": "high", "collected_at": "Before today's encounter", "note": "A positive screening test requires diagnostic oral glucose-tolerance testing."}],
   "clinical_knowledge": {
-    "topic": "Gestational diabetes mellitus (GDM) evaluation and management",
+    "topic": "Suspected gestational diabetes mellitus (GDM) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Gestational diabetes mellitus (GDM) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Gestational Diabetes GDM: Dietary modifications, blood glucose monitoring, insulin if needed, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Screening at 24 to 28 weeks uses a 50 g drink without fasting. A high value (at or above 130 to 140 mg/dL, depending on the clinic) leads to a diagnostic test and is not a diagnosis.",
+      "Gestational diabetes usually has no symptoms. Marked thirst and frequent urination should prompt a glucose check the same day.",
+      "Treatment starts with food choices, activity, and glucose checks. Insulin is added when the targets are not met."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: abnormal 1-hour glucose tolerance test at 24 weeks",
-      "Key HPI features: A 38-year-old pregnant patient presents after an abnormal 1-hour glucose screening test at 24 weeks and reports generalized fatigue without acute symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Gestational Diabetes GDM.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: abnormal 1-hour sugar test at 24 weeks of pregnancy",
+      "Key HPI features: 38F G2P1 at 24 weeks, called back because her 1-hour 50 g glucose screen was 156 mg/dL (normal below 140). She has been unusually tired for 2 to 3 weeks. When asked, she says that her mouth is dry, she drinks much more water, passes urine constantly, and is a little hungrier. She has gained 7 kg in this pregnancy and craves white rice, pastries, and juice. The baby moves every day. No bleeding, fluid leak, contractions, headache, visual change, sudden swelling, or fever.",
+      "Objective/Exam findings: Vitals: BP 118/74, HR 76, RR 16, temperature 36.6 C, SpO2 99%. Comfortable, conjunctivae pink, heart and lungs normal. Uterus soft and non-tender, fundal height 24 cm, fetal heart rate 144. Cervix closed, no blood or fluid. Trace ankle edema, reflexes 2+, no clonus. 1-hour 50 g glucose challenge 156 mg/dL. No diagnostic glucose test yet.",
+      "Relevant background/PMH: One uncomplicated vaginal birth 4 years ago at 39 weeks (3.4 kg); no chronic disease or surgery"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Gestational diabetes mellitus (GDM).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pre-existing (pregestational) diabetes without completing a comprehensive diagnostic workup."
+      "\"My 1-hour test was wrong because I had eaten.\" This screen does not need fasting.",
+      "\"Insulin means that I failed.\" The placenta makes the body resist insulin, and some women need it in spite of a good diet.",
+      "\"Diabetes in pregnancy means a C-section.\" With good control most women can plan a vaginal birth."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Failed screening test requiring confirmatory 3-hour GTT."
+      "Telling her that she has gestational diabetes from a screen of 156 mg/dL alone.",
+      "Dismissing thirst and frequent urination as normal pregnancy without checking glucose and urine.",
+      "Advising a very low carbohydrate diet or fasting, which can cause ketosis.",
+      "Losing her after birth, so that later type 2 diabetes is missed."
     ],
     "management_principles": [
-      "Plan for Gestational Diabetes GDM: Dietary modifications, blood glucose monitoring, insulin if needed",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Today, because of the thirst and frequent urination: check a fingerstick glucose and send a plasma glucose and HbA1c, urinalysis with ketones, urine culture, and CBC. A random glucose of 200 mg/dL or more with these symptoms means overt diabetes: call Obstetrics the same day and skip the glucose drink.",
+      "If today's glucose is not in that range, book a 100 g 3-hour oral glucose tolerance test within a few days. She eats normally beforehand and then fasts overnight. Limits are fasting 95, 1 hour 180, 2 hours 155, and 3 hours 140 mg/dL; two or more high values make the diagnosis.",
+      "If the test confirms diabetes: see a dietitian and check glucose four times a day. Targets are below 95 mg/dL fasting, and below 140 at 1 hour or below 120 at 2 hours after meals. Most women reach them without medicine.",
+      "If the values stay above target after 1 to 2 weeks, start insulin, which is the first choice because it does not cross the placenta in a meaningful amount. Metformin is an option if she cannot or will not use insulin; it does cross the placenta. Teach her how to treat low glucose.",
+      "Tell her that good control clearly lowers the chance of a large baby. After a confirmed diagnosis she needs a 75 g 2-hour test 4 to 12 weeks after birth and then a diabetes test every 1 to 3 years."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Some clinics use a one-step 75 g fasting test, where one high value is enough for the diagnosis.",
+      "ACOG allows clinicians to consider one high value on the 3-hour test as enough in selected patients.",
+      "When insulin or metformin is needed and control is good, delivery is planned at 39 weeks; poor control needs an individual, sometimes earlier, date."
     ],
     "source_refs": [
       {
@@ -58,25 +59,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of abnormal 1-hour glucose tolerance test at 24 weeks. HPI: gestational diabetes.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Gestational Diabetes GDM.",
-    "assessment": "Condition highly suspicious for Gestational Diabetes GDM.",
-    "plan": "Plan for Gestational Diabetes GDM: Dietary modifications, blood glucose monitoring, insulin if needed. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "38F G2P1 at 24 weeks, called back because her 1-hour 50 g glucose screen was 156 mg/dL (normal below 140). She has been unusually tired for 2 to 3 weeks. When asked, she says that her mouth is dry, she drinks much more water, passes urine constantly, and is a little hungrier. She has gained 7 kg in this pregnancy and craves white rice, pastries, and juice. The baby moves every day. No bleeding, fluid leak, contractions, headache, visual change, sudden swelling, or fever. Earlier blood tests and blood pressures were normal, blood type A positive, and the 20-week scan was normal. First child born vaginally at 39 weeks, 3.4 kg, without complications or diabetes. Healthy weight before pregnancy. Her mother developed type 2 diabetes in her late fifties. She walks 20 minutes a couple of times a week. She hopes to repeat the test fasting and to avoid insulin.",
+    "objective": "Vitals: BP 118/74, HR 76, RR 16, temperature 36.6 C, SpO2 99%. Comfortable, conjunctivae pink, heart and lungs normal. Uterus soft and non-tender, fundal height 24 cm, fetal heart rate 144. Cervix closed, no blood or fluid. Trace ankle edema, reflexes 2+, no clonus. 1-hour 50 g glucose challenge 156 mg/dL. No diagnostic glucose test yet.",
+    "assessment": "Positive 1-hour screen at 24 weeks in a 38-year-old whose mother has type 2 diabetes. A value of 156 is a screening result and does not prove gestational diabetes; a 3-hour test is needed. Her thirst and frequent urination can be normal in pregnancy, but gestational diabetes usually has no symptoms, so she needs a glucose check today to exclude diabetes that was there before pregnancy, and a urine test for infection. Mother and baby are well today, and there are no signs of preeclampsia.",
+    "plan": "1. Today, because of the thirst and frequent urination: check a fingerstick glucose and send a plasma glucose and HbA1c, urinalysis with ketones, urine culture, and CBC. A random glucose of 200 mg/dL or more with these symptoms means overt diabetes: call Obstetrics the same day and skip the glucose drink. 2. If today's glucose is not in that range, book a 100 g 3-hour oral glucose tolerance test within a few days. She eats normally beforehand and then fasts overnight. Limits are fasting 95, 1 hour 180, 2 hours 155, and 3 hours 140 mg/dL; two or more high values make the diagnosis. 3. Explain that the 1-hour screen does not require fasting, so repeating it fasting would not help. The next test is the fasting test that she is hoping for. 4. Until the result: replace juice with water, eat smaller portions of white rice and pastries with protein and vegetables, and walk for 10 to 15 minutes after meals. She should not skip meals or cut out all carbohydrates. 5. If the test confirms diabetes: see a dietitian and check glucose four times a day. Targets are below 95 mg/dL fasting, and below 140 at 1 hour or below 120 at 2 hours after meals. Most women reach them without medicine. 6. If the values stay above target after 1 to 2 weeks, start insulin, which is the first choice because it does not cross the placenta in a meaningful amount. Metformin is an option if she cannot or will not use insulin; it does cross the placenta. Teach her how to treat low glucose. 7. With confirmed diabetes, plan a growth ultrasound in the third trimester and watch the blood pressure. If diet controls it, delivery is planned between 39 weeks 0 days and 40 weeks 6 days. Diabetes alone is not a reason for a C-section. 8. Tell her that good control clearly lowers the chance of a large baby. After a confirmed diagnosis she needs a 75 g 2-hour test 4 to 12 weeks after birth and then a diabetes test every 1 to 3 years. 9. Phone her with today's results and see her within a week of the 3-hour test. She should call at once for vomiting with great thirst, burning urine or fever, fewer baby movements, bleeding, fluid leak, severe headache, or visual change."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Gestational Diabetes GDM",
-    "Select appropriate diagnostic workup for Gestational Diabetes GDM",
-    "Implement evidence-based management plan: Dietary modifications, blood glucose monitoring, insulin if needed"
+    "Explain that a positive 1-hour screen is not a diagnosis, and ask about thirst and frequent urination",
+    "Order the fasting 3-hour test and check today's glucose to exclude diabetes from before pregnancy",
+    "Describe diet, glucose targets, insulin, delivery timing, and testing after birth in plain words"
   ],
   "teaching": {
-    "diagnosis": "Gestational diabetes mellitus (GDM)",
-    "one_liner": "Pregnant patient with an abnormal 1-hour glucose tolerance test at 24 weeks.",
+    "diagnosis": "Suspected gestational diabetes mellitus (GDM)",
+    "one_liner": "38-year-old G2P1 at 24 weeks with a 1-hour glucose screen of 156 mg/dL, fatigue, thirst, and frequent urination.",
     "differentials": [
-      "Pre-existing (pregestational) diabetes",
-      "Impaired glucose tolerance"
+      "Diabetes from before pregnancy: thirst and frequent urination; check glucose and HbA1c today",
+      "Positive screen with a normal 3-hour test: common, and it does not mean gestational diabetes",
+      "Urinary tract infection: another cause of frequent urination; send a culture",
+      "Anemia: another cause of fatigue; CBC"
     ],
     "red_flags": [
-      "Failed screening test requiring confirmatory 3-hour GTT"
+      "Thirst and frequent urination — glucose may be much higher than the screen suggests; check today",
+      "Random glucose of 200 mg/dL or more with symptoms — overt diabetes",
+      "Vomiting with thirst or ketones in the urine — possible ketoacidosis, an emergency in pregnancy",
+      "Fewer baby movements — needs same-day assessment"
     ],
     "must_ask": [
       {
@@ -114,7 +120,7 @@
       },
       {
         "objective": "Explain the confirmatory 3-hour glucose test",
-        "say": "Because your 1-hour test was abnormal, we need a follow-up 3-hour test to confirm the diagnosis.",
+        "say": "Your 1-hour test was only a screening test. We need a fasting 3-hour test to find out if you really have gestational diabetes.",
         "domains": [
           "expectations"
         ],
@@ -124,7 +130,7 @@
       },
       {
         "objective": "Explain monitoring and treatment plan",
-        "say": "We'll teach you to monitor your blood sugar, and start insulin if diet alone isn't enough.",
+        "say": "If the test confirms it, we'll start with food changes and home sugar checks, and add insulin only if your numbers stay high.",
         "domains": [
           "expectations"
         ],
@@ -132,6 +138,194 @@
           "blood glucose monitoring",
           "insulin"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My doctor's clinic called me two days ago and said my routine pregnancy sugar test came back abnormal, so I came in to find out what that means.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I am 24 weeks along today, and my due date is mid-October. I haven't missed any of my prenatal visits so far.",
+        "topic": "Gestational age and prenatal care"
+      },
+      {
+        "answer": "I have been feeling unusually wiped out and tired over the past two or three weeks, but I haven't had any injuries, falls, or strenuous physical strain.",
+        "topic": "Onset of fatigue"
+      },
+      {
+        "answer": "No, I have not seen any vaginal spotting, bleeding, or blood clots at all.",
+        "topic": "Vaginal bleeding"
+      },
+      {
+        "answer": "No, I don't have any belly pain, menstrual-like cramps, or tightening feelings.",
+        "topic": "Abdominal pain or contractions"
+      },
+      {
+        "answer": "No, there has been no leaking fluid, sudden gush of water, or unusual watery discharge.",
+        "topic": "Fluid leakage"
+      },
+      {
+        "answer": "Yes, I've been feeling the baby kick daily since week 20, and the movements feel completely active and normal today.",
+        "topic": "Fetal movement"
+      },
+      {
+        "answer": "No, I have not had severe headaches, blurry vision, blind spots, or pain in my upper right abdomen.",
+        "topic": "Headache or visual changes"
+      },
+      {
+        "answer": "My ankles get slightly puffy in the evening after standing, but I haven't had any sudden swelling in my hands or face.",
+        "topic": "Swelling in face or hands"
+      },
+      {
+        "answer": "No, I haven't experienced any lightheadedness, fainting, racing heart, or shortness of breath.",
+        "topic": "Dizziness or palpitations"
+      },
+      {
+        "answer": "No, I have had no fever, chills, or smelly discharge from below.",
+        "topic": "Fever or abnormal discharge"
+      },
+      {
+        "answer": "My 20-week anatomy ultrasound was completely normal; they said the baby was growing on schedule and the placenta was positioned high and clear.",
+        "topic": "Prior ultrasound findings"
+      },
+      {
+        "answer": "All my earlier lab tests and blood pressures were normal, and my blood type is A positive. Only this one-hour sugar screening came back flagged high.",
+        "topic": "Prenatal lab results"
+      },
+      {
+        "answer": "Now that you mention it, I have been drinking a lot more water because my mouth feels dry, and I am running to the bathroom constantly.",
+        "topic": "Increased thirst and urination"
+      },
+      {
+        "answer": "My appetite has been fairly good, maybe a little hungrier between meals, and I have gained about 7 kilograms since the start of my pregnancy.",
+        "topic": "Appetite and weight gain"
+      },
+      {
+        "answer": "I eat three regular meals, but I have had strong cravings for white rice, pastries, and fruit juices over the last month.",
+        "topic": "Dietary habits"
+      },
+      {
+        "answer": "I try to take a 20-minute walk after dinner a couple of times a week, but between my desk job and feeling tired, I haven't exercised consistently.",
+        "topic": "Exercise and physical activity"
+      },
+      {
+        "answer": "I know being 38 puts me at higher risk, but I was at a healthy weight before getting pregnant and I never had blood sugar problems before.",
+        "topic": "Risk factors for diabetes"
+      },
+      {
+        "answer": "This is my second baby. My first child was born four years ago at 39 weeks by normal vaginal delivery, weighed 3.4 kilograms, and we had no complications.",
+        "topic": "Past obstetric history"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions, high blood pressure, or kidney disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I haven't had any surgeries or hospital stays other than giving birth to my first daughter.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I only take a daily prenatal multivitamin with iron and a folic acid supplement.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "My mother was diagnosed with type 2 diabetes when she was in her late fifties, but no one else in my immediate family has it.",
+        "topic": "Family history of diabetes"
+      },
+      {
+        "answer": "I have never smoked cigarettes, and I haven't had any alcohol or used any drugs during this pregnancy.",
+        "topic": "Smoking and alcohol use"
+      },
+      {
+        "answer": "I work as an office accountant and live with my husband and our four-year-old daughter.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last period was about 24 weeks ago; my cycles were always regular at 28 days before I became pregnant.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I read online about abnormal screening results, and I'm wondering if this means I have gestational diabetes.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I am terrified that having high sugar will make my baby grow too large and lead to a dangerous delivery or an emergency surgery.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I am hoping I can just retake the test while fasting properly and handle this through simple diet changes instead of having to inject insulin.",
+        "topic": "Patient's expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable-appearing pregnant woman sitting in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 76 beats/min, respiratory rate 16 breaths/min, temperature 36.6 C, SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae pink without pallor; sclerae white and non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Regular heart rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezes, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Gravid abdomen symmetric and consistent with a 24-week gestation; no scars, striae distensae noted, no visible lesions.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Fundal height measures 24 centimeters; uterus is soft, nontender, and relaxed without palpable contractions.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular fetal heart rate auscultated at 144 beats per minute in the lower abdomen; normoactive bowel sounds present.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Speculum examination demonstrates a closed cervical os with no active bleeding, pooling of amniotic fluid, or abnormal discharge.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Trace non-pitting edema over bilateral medial malleoli and feet; no calves erythema or cord tenderness.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Patellar and biceps deep tendon reflexes are 2+ bilaterally and symmetric, with no clonus.",
+        "maneuver": "reflexes",
+        "response": "none"
       }
     ]
   }

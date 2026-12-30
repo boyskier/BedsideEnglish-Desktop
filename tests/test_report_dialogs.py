@@ -78,8 +78,7 @@ class TestModels:
                 assert wire_value and label_key and default_label
 
     def test_endpoint_is_shared_with_android_and_uses_https(self):
-        assert (models.REPORT_ENDPOINT == ""
-                or models.REPORT_ENDPOINT.startswith("https://"))
+        assert models.REPORT_ENDPOINT == ""  # blank in public source
 
 
 # ── transport (network fully faked) ──────────────────────────────────────

@@ -7,13 +7,13 @@
   "age": 42,
   "gender": "male",
   "chief_complaint": "confusion, fever, and a purple rash",
-  "hpi_details": "42M brought in by his wife for acute confusion, fever, and extreme weakness over 2 days. He has a purpuric rash on his legs. Labs done in triage show severe anemia, thrombocytopenia, and elevated creatinine.",
+  "hpi_details": "42M brought in by his wife, who gives the history because he is confused. Two days of fever to 38.3C with shaking chills and extreme weakness. Fluctuating confusion and forgetfulness since yesterday morning, with a dull headache. Dark purple spots on both shins and brief gum bleeding since yesterday, and barely any urine today, dark like tea. No diarrhea, vomiting, neck stiffness, cough, tick bite, travel, or new drugs. Triage labs show severe anemia, very low platelets, and raised creatinine.",
   "ideas": "wife thinks he has meningitis",
-  "concerns": "terrified for his life",
-  "expectations": "wants ICU admission",
+  "concerns": "wife is terrified that he will die",
+  "expectations": "wife wants a fast answer and ICU admission",
   "pmh": "None",
   "medications": "None",
-  "social_hx": "None",
+  "social_hx": "Office accountant, lives with his wife; never smoked, drinks an occasional beer",
   "available_results": [
     {
       "id": "hemoglobin",
@@ -55,26 +55,35 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Thrombotic Thrombocytopenic Purpura (TTP)",
+    "topic": "Suspected Thrombotic Thrombocytopenic Purpura (TTP) evaluation and management",
     "core_concepts": [
-      "Classic pentad: Microangiopathic hemolytic anemia (MAHA), thrombocytopenia, neurologic symptoms, renal failure, fever.",
-      "Caused by ADAMTS13 deficiency leading to massive microthrombi."
+      "Schistocytes, anemia, and low platelets with no other cause are treated as TTP at once. The full set of five signs is uncommon.",
+      "Severe ADAMTS13 deficiency, usually below 10%, leaves very large von Willebrand factor strings that clump platelets in small vessels of the brain, heart, and kidney.",
+      "PT, aPTT, and fibrinogen are usually normal in TTP and abnormal in DIC."
     ],
     "diagnostic_clues": [
       "Neurologic symptoms + thrombocytopenia + MAHA"
     ],
     "common_misconceptions": [
-      "Waiting for all 5 symptoms of the pentad (often only MAHA and thrombocytopenia are present initially)."
+      "\"All five features are needed.\" Anemia with schistocytes and low platelets are enough to start.",
+      "\"Kidney failure is typical of TTP.\" Creatinine above 2.0 mg/dL lowers the likelihood and should prompt a search for hemolytic uremic syndrome.",
+      "\"Platelets of 15,000/uL need a transfusion.\" Give platelets only for life-threatening bleeding."
     ],
     "dangerous_errors": [
-      "Transfusing platelets in TTP, which 'adds fuel to the fire' and worsens thrombosis."
+      "Waiting for the ADAMTS13 result before plasma exchange.",
+      "Taking the ADAMTS13 sample after plasma, which can give a false result.",
+      "Doing a lumbar puncture with platelets of 15,000/uL.",
+      "Assuming TTP and not covering meningococcal sepsis in a febrile, confused patient with purpura."
     ],
     "management_principles": [
-      "STAT plasma exchange (plasmapheresis) is lifesaving."
+      "ADAMTS13 sample, then plasma exchange within hours; plasma infusion if exchange is delayed.",
+      "Methylprednisolone, caplacizumab, and rituximab with hematology.",
+      "Cultures and empiric ceftriaxone plus vancomycin until infection is excluded.",
+      "Intensive care, head CT, troponin, and early nephrology."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Bloody diarrhea with kidney failure suggests Shiga toxin disease; send a stool test.",
+      "If ADAMTS13 is not severely low and kidney failure dominates, discuss a complement inhibitor with nephrology and hematology."
     ],
     "source_refs": [
       {
@@ -84,19 +93,19 @@
     ]
   },
   "reference_soap": {
-    "subjective": "42M presenting with acute encephalopathy, fever, and purpura.",
-    "objective": "Confused. Petechiae/purpura. Labs: Hgb 7.0, Platelets 15k, Cr 2.2, Schistocytes on smear.",
-    "assessment": "Thrombotic Thrombocytopenic Purpura (TTP).",
-    "plan": "STAT Hematology consult for emergency Plasma Exchange. DO NOT transfuse platelets."
+    "subjective": "42M; history from his wife because he is confused. Two days of fever with chills and weakness, fluctuating confusion since yesterday, dull headache, purple spots on both shins, brief gum bleeding, and very little tea-colored urine today. No diarrhea, neck stiffness, new drugs, or travel. Previously healthy. Wife fears meningitis.",
+    "objective": "Temp 38.3C, HR 106, BP 124/78, RR 20, SpO2 98%. Acutely ill, pale, fluctuating attention, disoriented to day and date. Mild scleral icterus. No neck stiffness; Kernig and Brudzinski negative. Petechiae and purpura on both lower legs. Hemoglobin 7.0 g/dL, platelets 15,000/uL, creatinine 2.2 mg/dL, numerous schistocytes on smear.",
+    "assessment": "Suspected thrombotic thrombocytopenic purpura: microangiopathic hemolytic anemia and severe thrombocytopenia with acute confusion, fever, and kidney injury. Treat now without waiting for ADAMTS13. Creatinine 2.2 mg/dL and near-absent urine are more than usual for TTP, so hemolytic uremic syndrome, DIC, and sepsis including meningococcal disease must be tested for at the same time.",
+    "plan": "1. Life-threatening emergency: resuscitation area, continuous monitoring, and calls to hematology, the apheresis team, intensive care, and nephrology now. 2. Before any plasma, draw ADAMTS13 activity and inhibitor. Also PT, aPTT, fibrinogen, LDH, haptoglobin, bilirubin, reticulocytes, direct antiglobulin test, potassium, troponin, blood group, HIV, hepatitis B and C, ANA, complement C3 and C4, and blood cultures. ECG now. 3. Plasma exchange within hours, then daily. If it is delayed or he must be transferred, give plasma infusion meanwhile and watch for overload, because he makes little urine. 4. Methylprednisolone 1 g IV daily for up to 3 days, then prednisone 1 mg/kg/day. With hematology, caplacizumab 11 mg IV at least 15 minutes before the first exchange, then 11 mg SC daily, and early rituximab after the hepatitis B result. 5. Because fever, confusion, and purpura can be meningococcal sepsis, take cultures and give ceftriaxone 2 g IV every 12 hours plus vancomycin now, with vancomycin adjusted to kidney function, until infection is excluded. No lumbar puncture with platelets of 15,000/uL. 6. No platelet transfusion unless bleeding is life-threatening. Transfuse red cells for hemoglobin 7.0 g/dL with symptoms, one unit at a time. Folic acid 1 mg daily. 7. Non-contrast head CT today, neurological checks every hour, and seizure precautions. Seizure, a new deficit, chest pain, or raised troponin needs the intensivist and hematologist at once. 8. Bladder scan and hourly urine output. Dialysis for high potassium, overload, or no urine. No NSAIDs and avoid IV contrast. 9. If ADAMTS13 activity is above 20%, stop caplacizumab and look for complement-mediated hemolytic uremic syndrome, DIC, infection, or malignant hypertension. From 10% to 20% is borderline: decide with hematology. If confirmed, continue exchange until platelets stay above 150,000/uL for at least 2 days. 10. He cannot decide safely now: ask his wife as surrogate, and proceed as an emergency if she is not available. Tell her that this is probably a clotting disease of the small vessels rather than meningitis, that both are being treated, and that treatment is started within hours."
   },
   "learning_objectives": [
-    "Recognize the deadly presentation of TTP and the contraindication to platelet transfusion."
+    "Recognize likely TTP, start plasma exchange before the ADAMTS13 result, and explain why platelets are kept for life-threatening bleeding only."
   ],
   "teaching": {
-    "diagnosis": "Thrombotic Thrombocytopenic Purpura (TTP)",
+    "diagnosis": "Suspected Thrombotic Thrombocytopenic Purpura (TTP)",
     "one_liner": "Acute presentation of MAHA, thrombocytopenia, and neurologic changes requiring emergency plasma exchange.",
     "differentials": [
-      "DIC",
+      "Sepsis with DIC, including meningococcal disease",
       "HUS"
     ],
     "red_flags": [
@@ -106,7 +115,7 @@
     "must_ask": [
       {
         "objective": "Neurological symptom timeline",
-        "say": "When did the confusion start, and how has it changed over the past day?",
+        "say": "When did his confusion start, and how has it changed over the past day?",
         "domains": [
           "onset_duration"
         ],
@@ -131,7 +140,7 @@
       },
       {
         "objective": "Fever pattern",
-        "say": "How high has your fever been, and when did it start?",
+        "say": "How high has his fever been, and when did it start?",
         "domains": [
           "character"
         ],
@@ -142,7 +151,7 @@
       },
       {
         "objective": "Urine output",
-        "say": "Have you noticed any change in how much urine you are passing, or its color?",
+        "say": "Have you noticed any change in how much urine he is passing, or its color?",
         "domains": [
           "associated_symptoms"
         ],
@@ -153,7 +162,7 @@
       },
       {
         "objective": "Recent illness or diarrhea",
-        "say": "Have you had any recent bloody diarrhea or infection?",
+        "say": "Has he had any recent bloody diarrhea or infection?",
         "domains": [
           "pmh"
         ],
@@ -161,6 +170,211 @@
           "diarrhea",
           "infection"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 106,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 38.3
+    },
+    "history": [
+      {
+        "answer": "I'm his wife. I brought him in because he has a fever, he's confused, and these purple spots came up on his legs.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever and weakness started about two days ago, and he's been getting worse ever since.",
+        "topic": "Onset and duration of fever"
+      },
+      {
+        "answer": "It was around 38.3 at home, and he was shaking with chills. It never really goes away.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I gave him two acetaminophen pills yesterday, but the fever barely came down and he was still foggy.",
+        "topic": "Antipyretic use"
+      },
+      {
+        "answer": "It began yesterday morning. He kept forgetting things, and since then he drifts in and out. Some moments he makes sense, and then he's lost again.",
+        "topic": "Neurological symptom timeline"
+      },
+      {
+        "answer": "He's been holding his head and says it's a dull ache all over. He hasn't complained about his neck, and he can move it.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "I saw dark purple spots and patches on both his shins yesterday. They don't fade when I press on them.",
+        "topic": "Bleeding and rash character"
+      },
+      {
+        "answer": "His gums bled a little when he brushed his teeth yesterday morning. No nosebleeds, and he hasn't mentioned black stools or coughing up blood.",
+        "topic": "Other bleeding signs"
+      },
+      {
+        "answer": "He's hardly passed any urine today, and the little bit I saw was very dark, almost like tea.",
+        "topic": "Urine output and color"
+      },
+      {
+        "answer": "No, he had no stomach bug, vomiting, or diarrhea before this.",
+        "topic": "Recent illness or diarrhea"
+      },
+      {
+        "answer": "He says he feels sick to his stomach, but he hasn't thrown up, and he hasn't complained of belly pain.",
+        "topic": "Abdominal pain and vomiting"
+      },
+      {
+        "answer": "No cough, no sore throat, and he isn't short of breath as far as I can see.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "He never said it burns or hurts when he goes, and he hasn't complained about his back or sides.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "I haven't seen any tick or insect bites or scabs on him, and he hasn't said that his joints hurt.",
+        "topic": "Insect bites and joint pain"
+      },
+      {
+        "answer": "No, no night sweats and no weight loss. He was fine until two days ago.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't noticed any swollen glands, and he never mentioned any lumps.",
+        "topic": "Lymph node swelling"
+      },
+      {
+        "answer": "No, we haven't traveled, and he hasn't been hiking or near farm animals.",
+        "topic": "Travel and outdoor activities"
+      },
+      {
+        "answer": "No, nobody at home or in the family is sick, and he didn't mention anyone at his office.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, he's never had chemotherapy, steroids, or anything that weakens the immune system.",
+        "topic": "Immunosuppressant use"
+      },
+      {
+        "answer": "No, he has no heart problems, and he hasn't been to the dentist lately.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, nothing new. No prescriptions, no store-bought medicine except the acetaminophen, and no health tonics.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "We've been married for fifteen years, and there's nobody else. He's never used drugs.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "With the fever, the confusion, and that rash, I'm really scared it's meningitis.",
+        "topic": "Patient ideas and wife concern"
+      },
+      {
+        "answer": "He told me he feels like he's dying, and I'm terrified I'm going to lose him.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Please find out what's wrong right away. I want him in intensive care if that's what he needs.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "He's always been completely healthy. No high blood pressure, diabetes, or kidney trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No, he's never had surgery or stayed in a hospital.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "No, he takes nothing every day, not even vitamins or herbs.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, he isn't allergic to anything that we know of.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, he's never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Maybe one beer on a weekend. He doesn't really drink.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "He's an accountant in an office, and it's the two of us in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No, nobody in his family has had blood problems, bleeding, kidney failure, or autoimmune disease that I know of.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, heart rate 106 beats per minute, respiratory rate 20 breaths per minute, body temperature 38.3 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Appears acutely ill, markedly pale, fatigued, and noticeably confused.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Fluctuating attention, disoriented to day and date, with slow cognitive processing.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent conjunctival pallor and mild scleral icterus present.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Pale oral mucosa with trace dried blood along the gingival line, but posterior pharynx is clear without erythema or exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical lymphadenopathy palpable in anterior or posterior chains.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Full passive cervical range of motion without neck stiffness; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally on auscultation without wheezes, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2; faint grade II systolic flow murmur without rubs or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, non-distended, with no guarding, rebound, or palpable organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Multiple non-blanching petechiae and purple purpuric macules scattered over both lower legs, with no eschar or ulceration.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

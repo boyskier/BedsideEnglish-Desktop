@@ -7,11 +7,11 @@
   "age": 50,
   "gender": "female",
   "chief_complaint": "recurrent kidney stones, bone pain, and high calcium",
-  "hpi_details": "A 50-year-old female presents to the clinic with recurrent kidney stones, bone pain, and high calcium. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to hyperparathyroidism",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "hpi_details": "A 50-year-old postmenopausal woman presents to the clinic with two kidney stones in three years, two months of slowly worsening deep bone pain and tiredness, and a high calcium found on blood work a few weeks ago.",
+  "ideas": "She thinks her recurring kidney stones and aching bones are caused by drinking hard tap water or getting too much calcium in her diet.",
+  "concerns": "She is worried that another excruciating kidney stone attack will strike right during her daughter's upcoming wedding.",
+  "expectations": "She hopes to get strong pain medication to keep on hand and clear dietary guidance to prevent new stones from forming.",
+  "pmh": "Two kidney stones in the past three years, the last one four months ago. No other illness and no surgery.",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "available_results": [
@@ -28,37 +28,40 @@
   "clinical_knowledge": {
     "topic": "Primary Hyperparathyroidism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Primary Hyperparathyroidism is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "A high or normal PTH with high calcium points to primary hyperparathyroidism. In most other causes PTH is low.",
+      "Measure calcium and PTH in the same sample before any neck scan. The diagnosis is made in the blood, not by imaging.",
       "Confirm PTH-dependent hypercalcemia and assess renal and skeletal involvement before localization studies; recurrent stones are a standard indication to refer for parathyroidectomy after diagnosis is established.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Stones, bone pain, constipation, thirst and low mood can all come from the same high calcium."
     ],
     "diagnostic_clues": [
       "Chief Complaint: recurrent kidney stones, bone pain, and high calcium",
-      "Key HPI features: A 50-year-old female presents to the clinic with recurrent kidney stones, bone pain, and high calcium. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Primary Hyperparathyroidism.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: A 50-year-old postmenopausal woman presents to the clinic with two kidney stones in three years, two months of slowly worsening deep bone pain and tiredness, and a high calcium found on blood work a few weeks ago.",
+      "Objective/Exam findings: BP 128/82 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.7°C. Mildly tired, oriented, slightly slow to answer. No neck mass or enlarged nodes. Mild tenderness over the lumbar spine, femur and tibia, no joint swelling. Mild diffuse abdominal discomfort, no guarding. No costovertebral angle tenderness. Normal heart sounds. Total calcium 11.6 mg/dL (8.6-10.2).",
+      "Relevant background/PMH: Two kidney stones in the past three years, the last one four months ago. No other illness and no surgery."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Primary Hyperparathyroidism.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Malignancy-associated hypercalcemia without completing a comprehensive diagnostic workup."
+      "\"Hard water or dairy food causes the stones.\" In primary hyperparathyroidism extra PTH takes calcium from bone and raises urine calcium.",
+      "\"She should avoid calcium in food.\" A low-calcium diet can raise PTH and oxalate absorption. A normal intake is advised.",
+      "\"A normal PTH excludes the disease.\" PTH should be low when calcium is 11.6 mg/dL, so a normal value is abnormal here.",
+      "\"A negative sestamibi scan means no surgery.\" Scans only help the surgeon plan."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: severe hypercalcaemia (>14 mg/dL) or symptoms of hypercalcaemic crisis (confusion, severe dehydration, arrhythmia), significantly elevated PTH with very high calcium, pathological fractures, significant bone loss, or nephrocalcinosis/renal impairment."
+      "Treating only the stones and never measuring PTH.",
+      "Giving a thiazide diuretic to prevent stones before the high calcium is explained. It raises calcium further.",
+      "Missing hypercalcemic crisis: calcium above 14 mg/dL, confusion, dehydration or arrhythmia.",
+      "Sending a patient with fever and a blocking stone home with pain tablets. This is an infected obstructed kidney until excluded."
     ],
     "management_principles": [
-      "Confirm PTH-dependent hypercalcemia, assess renal and skeletal involvement, then refer for parathyroidectomy when surgical criteria are met",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Repeat calcium with albumin and measure PTH, creatinine, phosphate and vitamin D together.",
+      "Check 24-hour urine calcium, kidney imaging and DXA including the distal forearm.",
+      "Refer for parathyroidectomy when confirmed, because she has stones and symptoms.",
+      "Good fluid intake, normal dietary calcium, and no thiazide, lithium or calcium pills.",
+      "Give a safe pain plan for stone attacks and clear reasons to go to the emergency department."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Familial hypocalciuric hypercalcemia looks similar but has low urine calcium and is not cured by surgery.",
+      "Very high calcium with very high PTH or a neck mass raises concern for parathyroid carcinoma.",
+      "Thiazides and lithium can cause this picture. Repeat the tests after stopping them if it is safe."
     ],
     "source_refs": [
       {
@@ -68,10 +71,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of recurrent kidney stones, bone pain, and high calcium. HPI: parathyroid adenoma.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Primary Hyperparathyroidism.",
-    "assessment": "Condition highly suspicious for Primary Hyperparathyroidism.",
-    "plan": "Confirm PTH-dependent hypercalcemia and assess renal and skeletal involvement. Recurrent kidney stones warrant referral for parathyroidectomy once the diagnosis is established."
+    "subjective": "50-year-old woman with two kidney stones in three years, the last passed four months ago, and two months of constant dull bone pain in the lower back, hips, thighs and shins (4/10) with tiredness. Also constipation, mild nausea, thirst, passing urine at night, low mood and poor concentration. High calcium on blood work a few weeks ago. No fever, weight loss, fracture or palpitations. No calcium, vitamin D or other medications. Menopause two years ago. No family history of calcium problems.",
+    "objective": "BP 128/82 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.7°C. Mildly tired, oriented, slightly slow to answer. No neck mass or enlarged nodes. Mild tenderness over the lumbar spine, femur and tibia, no joint swelling. Mild diffuse abdominal discomfort, no guarding. No costovertebral angle tenderness. Normal heart sounds. Total calcium 11.6 mg/dL (8.6-10.2).",
+    "assessment": "Symptomatic hypercalcemia (11.6 mg/dL) with recurrent kidney stones and bone pain. Primary hyperparathyroidism is most likely, because the course is long and she has no weight loss or calcium pills, but PTH has not been measured yet. Cancer, vitamin D excess, granulomatous disease and familial hypocalciuric hypercalcemia must be excluded. No sign of hypercalcemic crisis or current kidney blockage. If confirmed, her stones are an indication for surgery.",
+    "plan": "1. This week: repeat calcium with albumin (or ionized calcium) together with intact PTH, plus phosphate, magnesium, creatinine and eGFR, 25-hydroxyvitamin D and alkaline phosphatase. 2. If PTH is high or not suppressed, collect 24-hour urine calcium and creatinine to exclude familial hypocalciuric hypercalcemia. If PTH is low, look for cancer and vitamin D excess without delay. 3. Kidney ultrasound or low-dose CT for remaining stones. DXA of spine, hip and distal forearm, and spine X-ray because the lumbar spine is tender. 4. Once confirmed, refer to an experienced parathyroid surgeon. Surgery is the only cure, and kidney stones and symptoms are reasons to operate. Neck ultrasound and sestamibi or 4D-CT only guide the surgeon. A negative scan does not exclude the disease. 5. Until then: drink enough to keep the urine pale, stay active, eat a normal amount of calcium, and take no calcium pills, thiazide diuretic or lithium. Replace low vitamin D with a modest dose under blood test control. 6. Pain plan before the wedding: if kidney function is normal, a short supply of ibuprofen 400 mg every 6 to 8 hours with food for stone pain, with acetaminophen as an alternative. Treat constipation with a laxative. 7. Emergency department for fever with flank pain, uncontrolled pain, vomiting, no urine, confusion, marked weakness or palpitations. Calcium above 14 mg/dL, or severe symptoms at a lower level, needs admission for IV isotonic saline, calcitonin and zoledronic acid. 8. Review results within 1 to 2 weeks. If she cannot have surgery, discuss cinacalcet for calcium and a bone drug for low density. Tell her that tap water and food are not the cause, and that a low-calcium diet can increase stone risk."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Primary Hyperparathyroidism",
@@ -124,6 +127,209 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I have been passing kidney stones again, and lately my bones have been aching all over.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The deep bone aches and heavy tiredness started about two months ago, and they have been gradually getting worse.",
+        "topic": "Timing of onset"
+      },
+      {
+        "answer": "The aching is mostly in my lower back, hips, and shins, without shooting down my legs.",
+        "topic": "Location and radiation of pain"
+      },
+      {
+        "answer": "It feels like a constant, dull, deep ache inside my bones that I would rate around a four out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "The aching and fatigue have been steady and slowly worsening over the past couple of months.",
+        "topic": "Course and progression"
+      },
+      {
+        "answer": "Walking or standing for long periods makes the aches worse, while resting in bed takes the edge off.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes, I feel completely drained and exhausted all day even after a full night of sleep.",
+        "topic": "General fatigue"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or night sweats.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my weight has been completely steady and my appetite is normal.",
+        "topic": "Weight changes"
+      },
+      {
+        "answer": "I have had two kidney stones over the past three years, with the last one passed about four months ago.",
+        "topic": "Previous kidney stone episodes"
+      },
+      {
+        "answer": "A few weeks ago, my regular doctor did blood work and told me my calcium level was abnormally high.",
+        "topic": "Previous high calcium results"
+      },
+      {
+        "answer": "I tried taking over-the-counter acetaminophen for the bone aches, but it barely helped at all.",
+        "topic": "Remedies and pain relievers"
+      },
+      {
+        "answer": "I do not take any calcium or vitamin D supplements, and I try to drink plenty of water every day.",
+        "topic": "Diet and calcium intake"
+      },
+      {
+        "answer": "The exhaustion and aching make it really difficult to get through my workday and manage household chores.",
+        "topic": "Impact on daily life"
+      },
+      {
+        "answer": "The ache is mainly deep inside my thighs, shins, and lower spine, with no swelling in my joints.",
+        "topic": "Specific bone pain locations"
+      },
+      {
+        "answer": "I have noticed some mild nausea and persistent constipation over the last month, which is unusual for me.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I have been feeling unusually irritable, down, and foggy-headed, finding it hard to concentrate.",
+        "topic": "Mood and concentration"
+      },
+      {
+        "answer": "I find myself drinking a lot more water than usual and waking up several times at night to urinate.",
+        "topic": "Urinary symptoms and thirst"
+      },
+      {
+        "answer": "I feel mentally sluggish and slightly forgetful, but I have not had any severe confusion.",
+        "topic": "Confusion or memory problems"
+      },
+      {
+        "answer": "No, I have never broken any bones or had a fracture.",
+        "topic": "History of bone fractures"
+      },
+      {
+        "answer": "No, I have not had any headaches, vision changes, or neck stiffness.",
+        "topic": "Headache or vision changes"
+      },
+      {
+        "answer": "No, my chest feels fine, with no palpitations or shortness of breath.",
+        "topic": "Heart palpitations or chest pain"
+      },
+      {
+        "answer": "I wondered if the kidney stones and aching bones are because of the hard tap water I drink, or too much calcium in my diet, since I don't take any calcium pills.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm so worried that another agonizing kidney stone will hit right in the middle of my daughter's wedding next month.",
+        "topic": "Patient main concerns"
+      },
+      {
+        "answer": "I'm hoping for a prescription for emergency pain medicine and a diet plan that stops these stones from coming back.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Aside from the two kidney stone episodes, I have had no other medical conditions or chronic illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not currently taking any prescription medications, over-the-counter pills, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having about one glass of wine on the weekend.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office administrator and live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of kidney stones, calcium disorders, or endocrine problems.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My periods stopped two years ago, so I have already gone through menopause.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "No, there is no chance of pregnancy since I am postmenopausal.",
+        "topic": "Pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.7 degrees Celsius, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, mildly fatigued-appearing woman in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size and non-tender, with no palpable nodules or thyromegaly.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mild diffuse tenderness on palpation over the lumbar spine without focal step-off; straight leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Full range of motion in all peripheral joints with mild aching on palpation of the tibia and femur, without joint swelling, warmth, or erythema.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, with mild diffuse non-localized discomfort on deep palpation, and no guarding, rigidity, or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal heart sounds S1 and S2, without murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, oriented to person, place, and time, with mildly slowed response time but clear speech and intact cognition.",
+        "maneuver": "mental_status",
+        "response": "none"
       }
     ]
   }

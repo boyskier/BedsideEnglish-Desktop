@@ -7,7 +7,7 @@
   "age": 28,
   "gender": "female",
   "chief_complaint": "high fever, muscle aches, and a rash after a hiking trip",
-  "hpi_details": "28F presents with 4 days of high fever, severe myalgias, and a headache. Yesterday, she developed a pink macular rash starting on her wrists and ankles, which has now spread to her trunk. She returned from a camping trip in North Carolina a week ago.",
+  "hpi_details": "28F with 4 days of constant high fever (39.2°C at home), shaking chills, severe headache behind the eyes, muscle aches worst in the thighs and calves, and mild nausea. Yesterday small pink spots came up on the wrists and ankles; they have spread to the palms, soles, and trunk. One week ago she returned from 5 days of camping in North Carolina, where she hiked through tall brush. She does not remember a tick. No confusion, vomiting, or neck stiffness. Copper IUD; last period 2 weeks ago.",
   "ideas": "thinks she got a bad bug bite",
   "concerns": "worried about Lyme disease",
   "expectations": "wants a blood test",
@@ -15,28 +15,42 @@
   "medications": "None",
   "social_hx": "Avid hiker",
   "clinical_knowledge": {
-    "topic": "Rocky Mountain Spotted Fever (RMSF)",
+    "topic": "Suspected Rocky Mountain Spotted Fever (RMSF) evaluation and management",
     "core_concepts": [
-      "Tick-borne illness caused by Rickettsia rickettsii.",
-      "Classic rash starts on extremities (wrists/ankles) and spreads centrally, often involving palms and soles."
+      "RMSF is caused by Rickettsia rickettsii, spread by dog and wood ticks. Illness usually starts 3-12 days after the bite.",
+      "The early rash is pink and fades with pressure. Petechiae appear around day 5 or 6 and mean severe disease.",
+      "Vessel leak causes low sodium, low platelets, and then kidney, lung, and brain damage.",
+      "In the first days blood tests can be almost normal, and antibody tests are usually negative."
     ],
     "diagnostic_clues": [
-      "Tick exposure in endemic area",
+      "Hiking in tick habitat in an endemic state (North Carolina), no tick seen",
       "Fever + headache",
       "Rash starting on wrists/ankles"
     ],
     "common_misconceptions": [
-      "Waiting for a positive serology before treating (treatment must be empiric and immediate as it can be fatal)."
+      "\"The rash must be petechial.\" At that stage treatment is already late.",
+      "\"A rash after a tick bite is Lyme disease.\" Lyme disease usually makes one large expanding patch, not many small spots on palms and soles.",
+      "\"A blood test must confirm it first.\" The test needs a second sample weeks later.",
+      "\"She saw no tick, so it cannot be RMSF.\" Many patients never notice the bite."
     ],
     "dangerous_errors": [
-      "Delaying Doxycycline therapy. Doxycycline is the drug of choice for all ages (even children) for RMSF."
+      "Sending her home to wait for a Lyme or Rickettsia test.",
+      "Giving amoxicillin or a cephalosporin alone, which does not treat rickettsiae.",
+      "Delaying doxycycline for a pregnancy test.",
+      "Sending her home without a recheck within 24-48 hours.",
+      "Not thinking of meningococcal infection."
     ],
     "management_principles": [
-      "Start Doxycycline IMMEDIATELY if clinically suspected."
+      "Doxycycline 100 mg every 12 hours, first dose in the clinic.",
+      "Blood tests and cultures the same day; ceftriaxone 2 g IV while meningococcal infection is possible.",
+      "Admission for low platelets, organ damage, vomiting, or confusion.",
+      "At least 5-7 days and at least 3 days after the fever has gone.",
+      "Daily contact at first, and a second antibody sample after 2-10 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Doxycycline is the drug of choice at every age; short courses have not been shown to stain children's teeth.",
+      "In pregnancy, discuss the risks and use doxycycline when RMSF is suspected, because the disease can kill mother and baby.",
+      "No preventive antibiotic is given after a tick bite without symptoms."
     ],
     "source_refs": [
       {
@@ -46,24 +60,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "28F with fever, headache, myalgias, and a centripetally spreading rash after camping in NC.",
-    "objective": "T 39.2C. Blanching erythematous macules on wrists, ankles, palms, soles, and trunk.",
-    "assessment": "Suspected Rocky Mountain Spotted Fever.",
-    "plan": "Start oral Doxycycline STAT. Draw Rickettsia serologies but do not delay treatment. CBC, CMP."
+    "subjective": "28F with 4 days of constant high fever, shaking chills, severe headache behind the eyes, severe muscle aches, and mild nausea. Since yesterday pink spots that began on the wrists and ankles and spread to the palms, soles, and trunk. Back one week from 5 days of camping in North Carolina; hiked in tall brush, no tick seen. No vomiting, confusion, cough, or drop in urine. Acetaminophen and ibuprofen hardly helped. Healthy, no medicines or allergies. Copper IUD, last period 2 weeks ago. Friends from the trip are well. Fears Lyme disease and wants a blood test and treatment today.",
+    "objective": "Temperature 39.2°C, HR 104, BP 115/75, RR 18, SpO2 98%. Pink macules that fade with pressure on the wrists, ankles, palms, soles, and trunk; no eschar. Neck supple, Kernig and Brudzinski signs negative. Throat, ears, nodes, lungs, heart, and abdomen normal; no enlarged liver or spleen. No blood tests yet.",
+    "assessment": "Suspected Rocky Mountain spotted fever, day 4 of illness: fever, severe headache, muscle aches, and a rash that began on the wrists and ankles after camping in tick habitat. She is alert with stable blood pressure and no petechiae, so this is the best time to treat, before vessel damage begins. Early meningococcal infection can also start with a pink rash and must be considered today. DDx: meningococcemia, ehrlichiosis, secondary syphilis, viral rash, acute HIV. Lyme disease is unlikely: its rash is usually one large expanding ring or patch.",
+    "plan": "1. Doxycycline 100 mg by mouth now, in the clinic, then every 12 hours. Do not wait for any test. Do a urine pregnancy test today, but do not delay the first dose for it; suspected RMSF is treated with doxycycline in pregnancy too. 2. Send her to the emergency department today for CBC, sodium, creatinine, liver tests, clotting tests, lactate, two sets of blood cultures, and a full skin check. 3. Because early meningococcal infection cannot be excluded, give ceftriaxone 2 g IV after the blood cultures and use droplet precautions until a senior doctor judges it unlikely. 4. Admit if any of these is present: low platelets, sodium below 130 mEq/L, raised creatinine, petechiae, vomiting, confusion, low BP, or fast breathing. Then give doxycycline 100 mg IV every 12 hours; ICU for shock, seizure, or breathing trouble. 5. If the tests are normal, she can drink and keep tablets down, and her partner can stay with her: home on doxycycline with a visit or call every day and repeat CBC, sodium, and creatinine in 24-48 hours. Follow the blood cultures. 6. Explain the blood test she wants: \"I will take your blood today, but this test is often negative in the first week. That is why we treat first.\" Rickettsia IgG today and again after 2-10 weeks, plus PCR on whole blood or a skin biopsy. Add HIV and syphilis tests because of the palms and soles. 7. Treat for at least 5-7 days and at least 3 days after the fever has gone. Fever usually falls within 24-48 hours; if it does not, admit her and look for another cause. Doxycycline also treats early Lyme disease. 8. Tablets with a full glass of water, sitting up for 30 minutes; keep dairy and iron 2 hours apart; avoid strong sun. Acetaminophen 650 mg every 6 hours; stop ibuprofen until platelets and kidney function are known. 9. Come back at once, day or night, for confusion, a stiff neck, purple spots, vomiting of tablets, short breath, fainting, or little urine. Report to the health department. The friends from the trip need a doctor the same day for any fever within 2 weeks. Clinic visit at 1 week."
   },
   "learning_objectives": [
-    "Recognize the clinical presentation and immediate Doxycycline requirement for RMSF."
+    "Recognize early RMSF before petechiae appear",
+    "Start doxycycline at the first visit and explain why a blood test cannot decide",
+    "Judge who can be treated at home and who must be admitted",
+    "Keep meningococcal infection in mind when fever and rash appear together"
   ],
   "teaching": {
-    "diagnosis": "Rocky Mountain Spotted Fever (RMSF)",
-    "one_liner": "Fever, headache, and a rash starting on wrists/ankles following tick exposure, requiring immediate empiric Doxycycline.",
+    "diagnosis": "Suspected Rocky Mountain Spotted Fever (RMSF)",
+    "one_liner": "Fever, headache, and a rash that starts on the wrists and ankles after time in tick habitat: treat with doxycycline the same day, even if no tick was seen.",
     "differentials": [
       "Meningococcemia",
       "Secondary Syphilis"
     ],
     "red_flags": [
-      "Neurologic symptoms",
-      "Renal failure"
+      "Confusion, seizure, or stiff neck — brain involvement or meningitis",
+      "Petechiae or purple spots — severe vessel damage, or meningococcal infection",
+      "Little urine, fast breathing, or low blood pressure — organ failure; ICU",
+      "Fever still present after 48 hours of doxycycline — wrong diagnosis or complication"
     ],
     "must_ask": [
       {
@@ -126,6 +145,206 @@
           "decreased urination",
           "renal"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "115/75",
+      "hr": 104,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 39.2
+    },
+    "history": [
+      {
+        "answer": "I've had a really high fever, and my whole body hurts. Now I've got this rash too.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started four days ago and has not let up since.",
+        "topic": "Onset and duration of fever"
+      },
+      {
+        "answer": "My temperature reached 39.2 degrees at home, and I have had severe shaking chills and heavy sweating.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I took acetaminophen and ibuprofen yesterday, but they barely brought the fever down at all.",
+        "topic": "Fever medications taken"
+      },
+      {
+        "answer": "My muscles ache terribly all over, especially in my thighs and calves, making it painful even to walk.",
+        "topic": "Muscle aches"
+      },
+      {
+        "answer": "I have had a severe throbbing headache across my forehead and behind my eyes for the past four days.",
+        "topic": "Headache severity"
+      },
+      {
+        "answer": "Little pink spots showed up on my wrists and ankles yesterday. Now they're on my palms, the soles of my feet, and my belly and back too.",
+        "topic": "Rash spread and appearance"
+      },
+      {
+        "answer": "I hiked through a lot of tall brush in North Carolina. I didn't see a tick on me, and I haven't found any black scab.",
+        "topic": "Tick and insect bite history"
+      },
+      {
+        "answer": "No, I'm thinking clearly. And I'm peeing a normal amount. It isn't dark.",
+        "topic": "Neurologic and urinary warning signs"
+      },
+      {
+        "answer": "No, I have not had any cough, runny nose, sore throat, or shortness of breath.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "No burning when I urinate, no frequent urination, and no flank pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "I felt mild nausea with the high fever, but I have not had any vomiting, abdominal pain, or diarrhea.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I sweat heavily when my fever spikes, but I have not experienced unexplained weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I have not noticed any swollen lumps in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "I returned from a five-day camping and hiking trip in North Carolina one week ago, but I have not traveled internationally.",
+        "topic": "Outdoor activities and travel"
+      },
+      {
+        "answer": "None of the friends who camped with me are sick, and no one around me at work has a fever.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I have never had cancer, chemotherapy, or taken any steroid or immunosuppressive drugs.",
+        "topic": "Immunosuppression and chemotherapy"
+      },
+      {
+        "answer": "I have no history of heart murmur or valve problems, and I have not had any dental work done recently.",
+        "topic": "Heart conditions and dental work"
+      },
+      {
+        "answer": "No, I have not started any new prescription medications or over-the-counter pills recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I've been with the same partner for a while, nobody new. And I've never used drugs.",
+        "topic": "Sexual contacts and illicit drugs"
+      },
+      {
+        "answer": "I do not have any chronic medical illnesses like diabetes, hypertension, or asthma.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgery and hospitalizations"
+      },
+      {
+        "answer": "I do not take any daily prescription medications, vitamins, or herbal supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or environmental triggers.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink one or two glasses of wine socially on weekends, but nothing heavy.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office graphic designer and live in an apartment with my partner.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents are healthy, and there is no family history of autoimmune or chronic diseases.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last menstrual period began two weeks ago, and my cycles are always regular every 28 days.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "I have a copper IUD, so I really don't think I'm pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      },
+      {
+        "answer": "I think something bit me in the woods, a bug or maybe a tick.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am worried this might be Lyme disease or another dangerous infection that could get worse.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I would like to get a blood test to identify what infection this is and start the right treatment today.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 115/75 mmHg, pulse 104 beats/min, respiratory rate 18 breaths/min, temperature 39.2 C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior oropharynx is clear without erythema, exudate, or petechiae.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are clear, intact, and translucent without erythema or effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy noted.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular tachycardic rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and flat abdomen with no tenderness, rigidity, or guarding in any quadrant.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly appreciated on deep palpation.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Blanching erythematous macules distributed over wrists, ankles, palms, soles, and trunk without central eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple without nuchal rigidity; Kernig and Brudzinski signs are both negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

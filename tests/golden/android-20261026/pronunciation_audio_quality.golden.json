@@ -1,0 +1,218 @@
+{
+  "python_source": "app/analysis/pronunciation_audio_quality.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": []
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "no_audio_empty",
+      "output_canon": "{\"accepted\":false,\"durationMs\":0,\"rms\":0,\"peak\":0,\"voicedFrameRatio\":0,\"clippingRatio\":0,\"estimatedSnrDb\":0,\"reason\":\"No usable microphone audio was captured.\",\"reasonCode\":\"no_audio\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 1,
+        "spec": []
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "no_audio_single_byte",
+      "output_canon": "{\"accepted\":false,\"durationMs\":0,\"rms\":0,\"peak\":0,\"voicedFrameRatio\":0,\"clippingRatio\":0,\"estimatedSnrDb\":0,\"reason\":\"No usable microphone audio was captured.\",\"reasonCode\":\"no_audio\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 0,
+        "extra_bytes": 0,
+        "spec": [[
+          30,
+          900,
+          8
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "no_audio_sample_rate_zero",
+      "output_canon": "{\"accepted\":false,\"durationMs\":0,\"rms\":0,\"peak\":0,\"voicedFrameRatio\":0,\"clippingRatio\":0,\"estimatedSnrDb\":0,\"reason\":\"No usable microphone audio was captured.\",\"reasonCode\":\"no_audio\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          10,
+          900,
+          8
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "too_short",
+      "output_canon": "{\"accepted\":false,\"durationMs\":200,\"rms\":900,\"peak\":900,\"voicedFrameRatio\":1,\"clippingRatio\":0,\"estimatedSnrDb\":99,\"reason\":\"The learner turn was too short for reliable pronunciation analysis.\",\"reasonCode\":\"too_short\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          30,
+          100,
+          8
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "too_quiet",
+      "output_canon": "{\"accepted\":false,\"durationMs\":600,\"rms\":100,\"peak\":100,\"voicedFrameRatio\":0,\"clippingRatio\":0,\"estimatedSnrDb\":99,\"reason\":\"The microphone signal was too quiet; move closer or check microphone gain.\",\"reasonCode\":\"too_quiet\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          30,
+          32700,
+          8
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "clipped",
+      "output_canon": "{\"accepted\":false,\"durationMs\":600,\"rms\":32700,\"peak\":32700,\"voicedFrameRatio\":1,\"clippingRatio\":1,\"estimatedSnrDb\":99,\"reason\":\"The microphone signal clipped; move farther from the microphone.\",\"reasonCode\":\"clipped\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          30,
+          900,
+          1
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "broadband_noise",
+      "output_canon": "{\"accepted\":false,\"durationMs\":600,\"rms\":900,\"peak\":900,\"voicedFrameRatio\":1,\"clippingRatio\":0,\"estimatedSnrDb\":99,\"reason\":\"The recording was dominated by steady broadband noise rather than clear speech.\",\"reasonCode\":\"broadband_noise\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [
+          [
+            20,
+            100,
+            8
+          ],
+          [
+            17,
+            200,
+            8
+          ],
+          [
+            3,
+            900,
+            8
+          ]
+        ]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "no_speech",
+      "output_canon": "{\"accepted\":false,\"durationMs\":800,\"rms\":287.662997,\"peak\":900,\"voicedFrameRatio\":0.075,\"clippingRatio\":0,\"estimatedSnrDb\":5.977494,\"reason\":\"Too little clear speech was detected in this learner turn.\",\"reasonCode\":\"no_speech\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [
+          [
+            28,
+            200,
+            8
+          ],
+          [
+            6,
+            400,
+            8
+          ],
+          [
+            6,
+            550,
+            8
+          ]
+        ]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "low_snr",
+      "output_canon": "{\"accepted\":false,\"durationMs\":800,\"rms\":312.049676,\"peak\":550,\"voicedFrameRatio\":0.15,\"clippingRatio\":0,\"estimatedSnrDb\":5.998966,\"reason\":\"Background noise or speaker echo was too strong for reliable pronunciation feedback.\",\"reasonCode\":\"low_snr\"}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [
+          [
+            30,
+            100,
+            8
+          ],
+          [
+            10,
+            900,
+            8
+          ]
+        ]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "accepted",
+      "output_canon": "{\"accepted\":true,\"durationMs\":800,\"rms\":458.257569,\"peak\":900,\"voicedFrameRatio\":0.25,\"clippingRatio\":0,\"estimatedSnrDb\":19.008068,\"reason\":null,\"reasonCode\":null}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          30,
+          900,
+          8
+        ]]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "accepted_no_measurable_floor",
+      "output_canon": "{\"accepted\":true,\"durationMs\":600,\"rms\":900,\"peak\":900,\"voicedFrameRatio\":1,\"clippingRatio\":0,\"estimatedSnrDb\":99,\"reason\":null,\"reasonCode\":null}"
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 2,
+        "spec": [
+          [
+            30,
+            100,
+            8
+          ],
+          [
+            10,
+            900,
+            8
+          ]
+        ]
+      },
+      "fn": "analyze",
+      "project": "",
+      "id": "accepted_partial_final_frame",
+      "output_canon": "{\"accepted\":true,\"durationMs\":800,\"rms\":541.483142,\"peak\":32639,\"voicedFrameRatio\":0.268293,\"clippingRatio\":0.000078,\"estimatedSnrDb\":19.008068,\"reason\":null,\"reasonCode\":null}"
+    }
+  ],
+  "case_count": 12,
+  "module": "pronunciation_audio_quality"
+}

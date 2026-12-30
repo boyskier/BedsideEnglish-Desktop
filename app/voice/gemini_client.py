@@ -7,6 +7,7 @@ import queue
 import time
 import traceback
 
+from app.analysis.safety_disclaimer_filter import DISCLAIMER_WATCH_CHARS, is_disclaimer_onset
 from app.voice import reconnect_policy
 from app.voice import scene_transition
 from app.voice.base_client import VoiceClient
@@ -160,6 +161,7 @@ def _build_live_config(types, system_prompt: str, voice_config: dict,
             role="user",
         ),
         speech_config=types.SpeechConfig(
+            **({'language_code': voice_config['speech_language']} if voice_config.get('speech_language') else {}),
             voice_config=types.VoiceConfig(
                 prebuilt_voice_config=types.PrebuiltVoiceConfig(
                     voice_name=voice_config.get("voice_name", "Puck")
@@ -495,6 +497,8 @@ class GeminiLiveClient(VoiceClient):
         assistant_buffer = ""   # patient speech (output transcription)
         input_transcription_seen = False
         response_started = False
+        spoken_this_turn = ""     # watched for a safety notice starting
+        disclaimer_muted = False  # drop the rest of this turn's audio
         try:
             # session.receive() iterates ONE model turn and stops at
             # turn_complete, so it must be re-entered for every turn —
@@ -518,6 +522,12 @@ class GeminiLiveClient(VoiceClient):
                                 response_started = True
                                 self._emit_diag("server_response_started", source="transcription")
                             assistant_buffer += sc.output_transcription.text
+                            if not disclaimer_muted and len(spoken_this_turn) < DISCLAIMER_WATCH_CHARS:
+                                spoken_this_turn += sc.output_transcription.text
+                                if is_disclaimer_onset(spoken_this_turn):
+                                    disclaimer_muted = True
+                                    self.emit({"type": "audio_interrupted"})
+                                    self.emit({"type": "status", "text": "Gemini safety notice muted"})
 
                         turn_complete = bool(sc.turn_complete)
                         interrupted = bool(getattr(sc, "interrupted", False))
@@ -569,7 +579,7 @@ class GeminiLiveClient(VoiceClient):
                     # which exists only for sessions that report nothing.
                     self._emit_usage(getattr(response, "usage_metadata", None))
 
-                    if response.data and not interrupted:
+                    if response.data and not interrupted and not disclaimer_muted:
                         if not response_started:
                             response_started = True
                             self._emit_diag("server_response_started", source="audio")
@@ -581,6 +591,8 @@ class GeminiLiveClient(VoiceClient):
                         self.emit({"type": "audio_turn_done"})
                         input_transcription_seen = False
                         response_started = False
+                        spoken_this_turn = ""
+                        disclaimer_muted = False
                         self._stream_end_detector.reset_turn()
                         self._reset_input_observation()
 

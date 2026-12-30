@@ -1,0 +1,297 @@
+{
+  "python_source": "app/analysis/encounter_case_search.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"value": "Chest Pain"},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_plain",
+      "output_canon": "\"chest pain\""
+    },
+    {
+      "args": {"value": "Céphalée aiguë"},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_accents_stripped",
+      "output_canon": "\"cephalee aigue\""
+    },
+    {
+      "args": {"value": "chest-pain, acute!"},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_punctuation_to_space",
+      "output_canon": "\"chest pain acute\""
+    },
+    {
+      "args": {"value": "  chest   pain  "},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_collapses_whitespace",
+      "output_canon": "\"chest pain\""
+    },
+    {
+      "args": {"value": "chest_pain_case"},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_underscores",
+      "output_canon": "\"chest pain case\""
+    },
+    {
+      "args": {"value": "COVID-19 pneumonia"},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_digits_kept",
+      "output_canon": "\"covid 19 pneumonia\""
+    },
+    {
+      "args": {"value": ""},
+      "fn": "normalize_encounter_search_text",
+      "project": "",
+      "id": "norm_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "stable angina"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "exact_diagnosis",
+      "output_canon": "1320"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "stable"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "diagnosis_prefix",
+      "output_canon": "960"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "angina"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "diagnosis_substring",
+      "output_canon": "810"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "exertion"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "title_substring",
+      "output_canon": "525"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "pressure"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "description_only",
+      "output_canon": "220"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "cardiology"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "keywords_only",
+      "output_canon": "145"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "chest pain"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "multiword_all_present",
+      "output_canon": "790"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "chest fracture"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "multiword_one_missing",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "appendicitis"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "no_match_returns_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "   "
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "blank_query_scores_zero",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "STABLE ANGINA"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "case_insensitive",
+      "output_canon": "1320"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "neuro",
+          "keywords": "neuro",
+          "description": "Sudden severe headache",
+          "diagnosis": "Migraine",
+          "title": "Céphalée aiguë"
+        },
+        "query": "cephalee"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "accent_insensitive",
+      "output_canon": "600"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "obgyn",
+          "keywords": "obgyn",
+          "description": "Frothy discharge with odour",
+          "diagnosis": "Trichomoniasis",
+          "title": "Vaginal discharge"
+        },
+        "query": "trichomonas"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "stem_match_long_token",
+      "output_canon": "160"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "obgyn",
+          "keywords": "obgyn",
+          "description": "Frothy discharge with odour",
+          "diagnosis": "Trichomoniasis",
+          "title": "Vaginal discharge"
+        },
+        "query": "tricho"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "short_token_no_stem_rule",
+      "output_canon": "960"
+    },
+    {
+      "args": {
+        "document": {
+          "specialty": "cardio",
+          "keywords": "cardiology chest pain exertional",
+          "description": "A 58-year-old man with pressure-like chest discomfort",
+          "diagnosis": "Stable angina",
+          "title": "Chest pain after exertion"
+        },
+        "query": "chest chest"
+      },
+      "fn": "encounter_search_score",
+      "project": "",
+      "id": "duplicate_tokens_counted_once",
+      "output_canon": "165"
+    }
+  ],
+  "case_count": 22,
+  "module": "encounter_case_search"
+}

@@ -86,37 +86,41 @@
   "clinical_knowledge": {
     "topic": "Acute Ascending Cholangitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Ascending Cholangitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Medical/surgical emergency: Sepsis 6 resuscitation (IV crystalloids, high-flow O2 if hypoxic, blood cultures prior to antibiotics, broad-spectrum IV antibiotics e.g., piperacillin-tazobactam or meropenem, monitor lactate/urine output), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Pus under pressure behind a blocked bile duct pushes bacteria into the blood. Drainage is the treatment that saves life.",
+      "Pain, fever, and jaundice together point to cholangitis. Confusion and low BP added to these mean severe disease.",
+      "Dark urine and pale stool show that bile does not reach the bowel.",
+      "A raised alkaline phosphatase with a wide duct on ultrasound fits blockage, not hepatitis."
     ],
     "diagnostic_clues": [
       "Chief Complaint: shivering chills, yellow skin, and right upper side stomach pain for 24 hours",
       "Key HPI features: Presents to ER with acute 24-hour history of severe right upper quadrant abdominal pain accompanied by high spiking fevers, violent rigors/shivering, and rapidly developing jaundice. Patient appears unwell, drowsy, and slightly confused according to his son. Has a known history of gallstones but declined elective surgery 2 years ago.",
-      "Objective/Exam findings: Vitals: temperature 39.1°C, HR 114, BP 92/58, RR 24. Abdominal exam: tender RUQ with guarding. Scleral icterus visible. Bloods: FBC (neutrophilia), blood cultures x2 sets, LFTs (obstructive pattern: raised bilirubin and ALP > ALT), CRP, urea/creatinine, lactate. Urgent abdominal ultrasound or CT abdomen, progressing to ERCP.",
+      "Objective/Exam findings: Ill, sweating, lethargic, mildly confused. Temperature 39.1°C, HR 114, BP 92/58, RR 24, SpO2 95%. Deep jaundice, dry mouth. Marked right upper abdominal tenderness with guarding, positive Murphy's sign, tender liver edge 2 cm below the ribs. Neck supple, lungs clear. Results: WBC 19.6 x10^3/mcL, bilirubin 7.8 mg/dL, alkaline phosphatase 486 U/L, lactate 4.1 mmol/L. Ultrasound: common bile duct 12 mm with an obstructing distal stone, dilated ducts in the liver, gallstones.",
       "Relevant background/PMH: cholelithiasis diagnosed on ultrasound 2 years ago, type 2 diabetes mellitus, hypertension",
       "Current medications: metformin 850mg BD, ramipril 5mg OD"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Ascending Cholangitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute suppurative cholecystitis without completing a comprehensive diagnostic workup."
+      "\"Antibiotics first, ERCP if he does not improve.\" In septic shock, both start now.",
+      "\"All three signs must be present.\" Many patients, above all older ones, have only two.",
+      "\"Confusion is only from the fever.\" Here it is a sign of organ failure. Low glucose must be excluded too.",
+      "\"The ultrasound must show a stone.\" Ultrasound often misses duct stones. A wide duct with fever and jaundice is enough to act."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Confusion or drowsiness with fever and jaundice — suggests progression to septic shock (Reynolds pentad)."
+      "Delaying drainage until the next working day.",
+      "Continuing metformin with a high lactate, or ramipril with low BP.",
+      "Not checking glucose in a drowsy patient with diabetes.",
+      "Sending him for a long scan before resuscitation, when ultrasound already shows the cause."
     ],
     "management_principles": [
-      "Medical/surgical emergency: Sepsis 6 resuscitation (IV crystalloids, high-flow O2 if hypoxic, blood cultures prior to antibiotics, broad-spectrum IV antibiotics e.g., piperacillin-tazobactam or meropenem, monitor lactate/urine output)",
-      "Urgent gastroenterology/surgical consult for emergency biliary decompression via Endoscopic Retrograde Cholangiopancreatography (ERCP) with sphincterotomy/stenting within 24 hours"
+      "Cultures and piperacillin-tazobactam 4.5 g IV within 1 hour.",
+      "Crystalloid 30 mL/kg, then norepinephrine for a mean BP of at least 65 mmHg.",
+      "ERCP drainage as soon as possible, within 12 hours.",
+      "Hold metformin and ramipril; check glucose, INR, and kidney function.",
+      "Antibiotics 4-7 days after drainage, then gallbladder removal."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Moderate cholangitis without organ failure can be drained within 48-72 hours. Mild disease may settle on antibiotics first.",
+      "If he takes a blood thinner or has a high INR, place a stent without cutting the sphincter.",
+      "If the anatomy prevents ERCP, such as after gastric bypass, use drainage through the skin."
     ],
     "source_refs": [
       {
@@ -126,16 +130,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "66M with known gallstones presents with Charcot's triad (RUQ pain, fever/rigors, jaundice) progressing toward Reynolds' pentad (plus confusion and hypotension).",
-    "objective": "Vitals: temperature 39.1°C, HR 114, BP 92/58, RR 24. Abdominal exam: tender RUQ with guarding. Scleral icterus visible. Bloods: FBC (neutrophilia), blood cultures x2 sets, LFTs (obstructive pattern: raised bilirubin and ALP > ALT), CRP, urea/creatinine, lactate. Urgent abdominal ultrasound or CT abdomen, progressing to ERCP.",
-    "assessment": "Acute ascending cholangitis (biliary sepsis) likely secondary to choledocholithiasis. DDx: acute suppurative cholecystitis, liver abscess, severe viral/drug hepatitis, mirizzi syndrome.",
-    "plan": "Medical/surgical emergency: Sepsis 6 resuscitation (IV crystalloids, high-flow O2 if hypoxic, blood cultures prior to antibiotics, broad-spectrum IV antibiotics e.g., piperacillin-tazobactam or meropenem, monitor lactate/urine output). Urgent gastroenterology/surgical consult for emergency biliary decompression via Endoscopic Retrograde Cholangiopancreatography (ERCP) with sphincterotomy/stenting within 24 hours."
+    "subjective": "66M with known gallstones, who declined surgery 2 years ago. 24 hours of constant right upper abdominal pain, fever over 39°C with violent rigors, jaundice, dark urine, and pale stool. Vomited once. Drowsy and slightly confused today according to his son. Type 2 diabetes and hypertension. Takes metformin and ramipril. Two acetaminophen tablets today. No allergies.",
+    "objective": "Ill, sweating, lethargic, mildly confused. Temperature 39.1°C, HR 114, BP 92/58, RR 24, SpO2 95%. Deep jaundice, dry mouth. Marked right upper abdominal tenderness with guarding, positive Murphy's sign, tender liver edge 2 cm below the ribs. Neck supple, lungs clear. Results: WBC 19.6 x10^3/mcL, bilirubin 7.8 mg/dL, alkaline phosphatase 486 U/L, lactate 4.1 mmol/L. Ultrasound: common bile duct 12 mm with an obstructing distal stone, dilated ducts in the liver, gallstones.",
+    "assessment": "Severe acute cholangitis (Tokyo grade III) with sepsis, from a stone blocking the common bile duct. Pain, fever, jaundice, confusion, and low BP are all present (Reynolds' pentad). Lactate 4.1 and BP 92/58 mean possible septic shock. The gallbladder may be inflamed too, because Murphy's sign is positive. DDx: acute cholecystitis with Mirizzi syndrome, liver abscess, acute hepatitis.",
+    "plan": "1. Resuscitation area now. Call ICU and the ERCP team at the same time, not after the first treatment. Check bedside glucose at once, because he is a drowsy patient with diabetes. 2. Two sets of blood cultures, then piperacillin-tazobactam 4.5 g IV within 1 hour. Do not delay the antibiotic if cultures are difficult. Use meropenem if he has had resistant bacteria or recent hospital treatment. 3. Balanced crystalloid 30 mL/kg within 3 hours, given in boluses, with BP, breathing, and lungs checked after each. Start norepinephrine early if mean BP falls below 65 mmHg. Repeat lactate in 2 hours. Urinary catheter: aim for at least 0.5 mL/kg/h. 4. Send creatinine, electrolytes, INR, platelets, ALT, lipase, and type and screen. Correct a high INR with vitamin K, plus plasma if needed, but do not let this delay drainage. 5. ERCP to drain the duct as soon as possible, and within 12 hours. If he is too unstable, place a stent only and remove the stone later. If ERCP fails or is not available, use drainage through the skin or transfer him now. 6. Nothing by mouth. Hold metformin because lactate is 4.1, and hold ramipril because of low BP and kidney risk. Treat high glucose with insulin. IV acetaminophen or a small dose of IV opioid for pain. No NSAIDs. 7. Antibiotics for 4-7 days after the duct is drained, adjusted to culture results; longer if blood cultures grow gram-positive bacteria. 8. Consent: check whether he can understand and decide. If not, act in his best interest and involve his wife and son. Do not delay life-saving drainage. 9. Tell him and his son: \"A stone is blocking the bile duct, and the infection has reached the blood. Antibiotics alone are not enough. We need to open the duct today.\" 10. Remove the gallbladder during this admission if he recovers well, or within 2-4 weeks. Talk about why he declined before, and explain that this can happen again."
   },
   "learning_objectives": [
     "Identify Charcot's triad (RUQ pain, fever, jaundice) and Reynolds' pentad indicating life-threatening ascending cholangitis",
     "Recognise the obstructive LFT profile (predominant alkaline phosphatase and conjugated bilirubin elevation)",
     "Execute immediate sepsis resuscitation and blood culture acquisition before antibiotic initiation",
-    "Explain the urgent necessity of mechanical biliary decompression via ERCP alongside antibiotic therapy"
+    "Explain why the bile duct must be opened by ERCP within hours, because antibiotics alone are not enough"
   ],
   "teaching": {
     "diagnosis": "Acute Ascending Cholangitis",
@@ -164,7 +168,7 @@
       },
       {
         "objective": "Confusion or drowsiness",
-        "say": "Has your father seemed confused or unusually drowsy?",
+        "say": "Have you or your son noticed that you are confused or unusually sleepy?",
         "domains": [
           "associated_symptoms"
         ],
@@ -177,7 +181,7 @@
       },
       {
         "objective": "Known gallstones",
-        "say": "Has he been told before that he has gallstones?",
+        "say": "Have you been told before that you have gallstones?",
         "domains": [
           "pmh"
         ],
@@ -189,7 +193,7 @@
       },
       {
         "objective": "Prior surgery declined",
-        "say": "Did he ever have an operation offered for the gallstones, and why wasn't it done?",
+        "say": "Were you ever offered an operation for the gallstones, and why was it not done?",
         "domains": [
           "pmh"
         ],
@@ -202,7 +206,7 @@
       },
       {
         "objective": "Urine and stool colour",
-        "say": "Has his urine gone darker, or his stools become pale?",
+        "say": "Has your urine gone darker, or have your stools become pale?",
         "domains": [
           "associated_symptoms"
         ],
@@ -215,7 +219,7 @@
       },
       {
         "objective": "Rigors severity",
-        "say": "Did he have violent shaking or shivering with the fever?",
+        "say": "Did you have violent shaking or shivering with the fever?",
         "domains": [
           "associated_symptoms"
         ],
@@ -225,6 +229,218 @@
           "rigors",
           "chills"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "92/58",
+      "hr": 114,
+      "rr": 24,
+      "spo2": 95,
+      "temp_c": 39.1
+    },
+    "history": [
+      {
+        "answer": "I'm burning up and shaking. My right side hurts badly. My son says I turned yellow.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Yesterday morning. It hasn't gone down since.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "Over 39. I shook so hard that my teeth chattered.",
+        "topic": "Fever pattern and rigors"
+      },
+      {
+        "answer": "My son gave me two acetaminophen tablets earlier today, but they barely brought the fever down at all.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "No cough. No sore throat. I can breathe fine.",
+        "topic": "Cough or chest symptoms"
+      },
+      {
+        "answer": "No burning. No pain in my sides. But my urine is very dark, like tea.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "Yesterday it was pale, like clay. No diarrhea.",
+        "topic": "Stool color and bowel movements"
+      },
+      {
+        "answer": "Here, top right. It's constant, like squeezing. It keeps getting worse.",
+        "topic": "Abdominal pain character"
+      },
+      {
+        "answer": "I feel sick. I threw up once last night. No blood.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My head aches. My neck is fine.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "So sleepy. My son says I was talking strangely and forgetting things.",
+        "topic": "Drowsiness and confusion"
+      },
+      {
+        "answer": "No rash. No bites.",
+        "topic": "Skin rash and insect bites"
+      },
+      {
+        "answer": "No, my joints are fine.",
+        "topic": "Joint pain"
+      },
+      {
+        "answer": "No. No night sweats before this. My weight is the same.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No lumps that I know of.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No travel. No hiking or animals.",
+        "topic": "Travel and outdoor activities"
+      },
+      {
+        "answer": "No, nobody else is sick.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, never. No steroids either.",
+        "topic": "Immunosuppressive medications"
+      },
+      {
+        "answer": "No heart valve problem. No dental work.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "Nothing new. Only the two acetaminophen tablets from my son today.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "Just my wife. I never injected drugs.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "High blood pressure and diabetes. About ten years.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "They found gallstones on an ultrasound two years ago. I had stomach cramps then.",
+        "topic": "History of gallstones"
+      },
+      {
+        "answer": "No surgery. They wanted to take out my gallbladder two years ago. I felt better, so I said no.",
+        "topic": "Prior surgeries and hospital stays"
+      },
+      {
+        "answer": "Metformin, twice a day. And ramipril, once a day. My son has the boxes: metformin 850, ramipril 5.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Hardly ever. Maybe half a beer once or twice a year.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I'm retired. I had a shop. I live with my wife and my son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure. No liver or gallbladder trouble.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My son thinks a stone is blocking the bile pipe and poisoning my blood. He's very scared.",
+        "topic": "Ideas and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Ill-appearing, flushed, diaphoretic, lethargic, and mildly confused.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Temperature 39.1°C, heart rate 114 bpm, blood pressure 92/58 mmHg, respiratory rate 24 breaths/min, SpO2 95% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked scleral icterus bilaterally with normal pink conjunctivae.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Mucous membranes are dry; pharynx and tonsils are clear without erythema or exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No anterior or posterior cervical lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear vesicular breath sounds bilaterally with no crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with distinct S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Flat abdomen with noticeable cutaneous jaundice; no distension, caput medusae, or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hypoactive bowel sounds audible throughout all four quadrants.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tenderness and involuntary guarding in the right upper quadrant; remainder of abdomen is soft.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Sharp arrest of inspiration upon palpation beneath the right costal margin.",
+        "maneuver": "murphy_sign",
+        "response": "pain"
+      },
+      {
+        "finding": "Liver edge is palpable two centimeters below the costal margin and tender; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on gentle percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Deep jaundice across the torso and limbs with no petechiae, purpura, rash, or eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive flexion; Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

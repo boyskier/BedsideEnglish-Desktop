@@ -6,14 +6,14 @@
   "patient_name": "Ms. Mitchell",
   "age": 32,
   "gender": "female",
-  "chief_complaint": "sudden slurred speech, facial droop, and hemiplegia",
-  "hpi_details": "A 32-year-old female presents to the clinic with sudden slurred speech, facial droop, and hemiplegia. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to stroke",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "sudden slurred speech, right facial droop, and right-sided weakness for 2 hours",
+  "hpi_details": "Sudden slurred speech, right facial droop, and weakness with some numbness of the right arm and leg at about 9:30 AM today, 2 hours ago. She was completely normal just before. It got a little worse over the next half hour and has not improved. She dropped her coffee cup and cannot walk without holding the wall. No neck pain, vision change, vertigo, or trouble swallowing. For some time she has had brief episodes of irregular, racing heartbeat that were never checked. No blood thinners and no birth control pills; last period 2 weeks ago.",
+  "ideas": "She thinks extreme workplace stress and lack of sleep triggered a sudden episode of Bell's palsy that froze up half of her body.",
+  "concerns": "She is worried that the paralysis will be permanent and leave her unable to hold and care for her two-year-old son.",
+  "expectations": "She hopes to receive an urgent head scan and an immediate medication that can reverse the facial droop and weakness right away.",
+  "pmh": "No diagnosed illness; brief irregular, racing heartbeats never checked; one normal delivery 2 years ago; no surgery",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Administrative office worker, lives with her husband and 2-year-old son; never smoked; a glass of wine once or twice a month",
   "investigation_events": [
     {
       "id": "stat_acute_stroke_imaging",
@@ -29,37 +29,41 @@
   "clinical_knowledge": {
     "topic": "Ischemic Stroke evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Ischemic Stroke is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Ischemic Stroke: Urgent head CT, IV thrombolysis, mechanical thrombectomy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Last known well, not the time of arrival, starts the clock. Hers is 9:30 AM.",
+      "Glucose and a non-contrast CT are enough to start thrombolysis; CT angiography finds the blocked large artery for thrombectomy. The steps run in parallel.",
+      "A drooping lower face with a working forehead, plus arm and leg weakness, is a stroke, not Bell palsy.",
+      "New atrial fibrillation in a 32-year-old needs a search for mitral stenosis, cardiomyopathy, and thyroid disease."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden slurred speech, facial droop, and hemiplegia",
-      "Key HPI features: A 32-year-old female presents to the clinic with sudden slurred speech, facial droop, and hemiplegia. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Ischemic Stroke.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: sudden slurred speech, right facial droop, and right-sided weakness for 2 hours",
+      "Key HPI features: Sudden slurred speech, right facial droop, and weakness with some numbness of the right arm and leg at about 9:30 AM today, 2 hours ago. She was completely normal just before. It got a little worse over the next half hour and has not improved. She dropped her coffee cup and cannot walk without holding the wall. No neck pain, vision change, vertigo, or trouble swallowing. For some time she has had brief episodes of irregular, racing heartbeat that were never checked. No blood thinners and no birth control pills; last period 2 weeks ago.",
+      "Objective/Exam findings: BP 138/86, HR 88 irregularly irregular, RR 16, Temp 36.7C, SpO2 99%, glucose 108 mg/dL. Alert and oriented; dysarthric, comprehension and repetition intact. Right lower facial weakness with the forehead spared; visual fields full. Right arm 2/5, right leg 3/5; reduced sensation on the right; brisk right reflexes, right Babinski sign. No murmur. Neck supple. CT head: no hemorrhage, early ischemic change in the left insula, ASPECTS 9. CT angiography: left M1 middle cerebral artery occlusion.",
+      "Relevant background/PMH: No diagnosed illness; brief irregular, racing heartbeats never checked; one normal delivery 2 years ago; no surgery"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Ischemic Stroke.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Hypoglycemia without completing a comprehensive diagnostic workup."
+      "\"She is too young for a stroke.\" Age delays recognition, not the disease.",
+      "\"Give thrombolysis and see whether she improves before thrombectomy.\" With an M1 occlusion, waiting loses brain tissue.",
+      "\"Atrial fibrillation was found, so start an anticoagulant now.\" Within 24 hours of thrombolysis it can cause a brain hemorrhage.",
+      "\"High blood pressure must be normalized at once.\" Lowering pressure too far reduces flow to the threatened brain."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Exact time of onset critical."
+      "Calling this Bell palsy or stress and delaying the CT.",
+      "Giving aspirin or heparin within 24 hours of thrombolysis.",
+      "Giving food, water, or tablets before a swallow test.",
+      "Waiting for routine blood tests, MRI, or a family discussion while the 4.5-hour window runs out.",
+      "Prescribing estrogen contraception after this stroke."
     ],
     "management_principles": [
-      "Plan for Ischemic Stroke: Urgent head CT, IV thrombolysis, mechanical thrombectomy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Stroke code on arrival: last known well, NIHSS, glucose, CT, and CT angiography.",
+      "Tenecteplase 0.25 mg/kg (maximum 25 mg) or alteplase within 4.5 hours, plus immediate thrombectomy for the M1 occlusion.",
+      "BP below 185/110 before and below 180/105 for 24 hours after thrombolysis.",
+      "Nothing by mouth until a swallow test; no antithrombotic drug for 24 hours and until a repeat CT is clear.",
+      "Confirm atrial fibrillation, find its cause, then start an anticoagulant at a time set by infarct size."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Thrombectomy can be considered up to 24 hours after last known well in selected patients with a large-vessel occlusion.",
+      "If onset is unknown or on waking, MRI or perfusion imaging can still identify candidates for thrombolysis.",
+      "Pregnancy is not an absolute bar to thrombolysis or thrombectomy; involve obstetrics without delay."
     ],
     "source_refs": [
       {
@@ -69,24 +73,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of sudden slurred speech, facial droop, and hemiplegia. HPI: AF, thromboembolism.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Ischemic Stroke.",
-    "assessment": "Condition highly suspicious for Ischemic Stroke.",
-    "plan": "Activate the emergency stroke pathway immediately. Obtain noncontrast head CT (and vascular imaging when indicated) without delaying treatment, determine last-known-well time and thrombolysis eligibility, and give IV thrombolysis only when eligible after hemorrhage is excluded. Evaluate for mechanical thrombectomy when a treatable large-vessel occlusion and appropriate imaging/time criteria are present."
+    "subjective": "32F with sudden slurred speech, right facial droop, and right arm and leg weakness and numbness since 9:30 AM (2 hours ago), last known well just before. Cannot walk unaided. Brief irregular racing heartbeats in the past, never diagnosed. No blood thinners, birth control pills, surgery, or recent infection. Last period 2 weeks ago, not pregnant. She thinks it is Bell palsy from stress and fears she will not be able to hold her 2-year-old son. Asks for an urgent scan and treatment.",
+    "objective": "BP 138/86, HR 88 irregularly irregular, RR 16, Temp 36.7C, SpO2 99%, glucose 108 mg/dL. Alert and oriented; dysarthric, comprehension and repetition intact. Right lower facial weakness with the forehead spared; visual fields full. Right arm 2/5, right leg 3/5; reduced sensation on the right; brisk right reflexes, right Babinski sign. No murmur. Neck supple. CT head: no hemorrhage, early ischemic change in the left insula, ASPECTS 9. CT angiography: left M1 middle cerebral artery occlusion.",
+    "assessment": "Acute ischemic stroke from a left M1 middle cerebral artery occlusion, 2 hours after last known well, with disabling weakness. Bell palsy does not weaken an arm and leg, and her forehead is spared. The irregularly irregular pulse and past palpitations suggest atrial fibrillation as the source; an ECG must confirm it. Glucose is normal and CT shows no bleeding. On the information so far she is a candidate for both thrombolysis and thrombectomy. Atrial fibrillation at 32 needs an explanation (mitral stenosis, cardiomyopathy, thyroid disease).",
+    "plan": "1. Activate the stroke code now: stroke neurology, neurointerventional team, and anesthesia. If this hospital has no thrombectomy, start thrombolysis here and transfer immediately. Two IV lines, telemetry, exact weight, NIHSS. 2. Check exclusions in minutes: any bleeding, head injury, stroke or brain surgery in the past 3 months, major surgery, blood thinner use, and signs of aortic dissection. Send CBC, INR, creatinine, troponin, and pregnancy test, but do not wait for them unless a bleeding disorder or anticoagulant is suspected. 3. Thrombolysis: she is inside the 4.5-hour window, which closes at 2:00 PM. Tenecteplase 0.25 mg/kg as a single IV bolus (maximum 25 mg), or alteplase 0.9 mg/kg (maximum 90 mg), 10% as a bolus and the rest over 60 minutes. Keep BP below 185/110 before and below 180/105 for 24 hours after; hers is 138/86, so do not lower it. 4. Mechanical thrombectomy for the left M1 occlusion at once. Do not wait to see whether thrombolysis works. 5. Consent: tell her and her husband together, in short sentences: 'A clot is blocking an artery in your brain. The medicine and the procedure can open it. The main risk is bleeding in the brain.' She understands speech, so check her own decision first. 6. Stroke unit or ICU: BP and neurologic checks every 15 minutes for 2 hours, every 30 minutes for 6 hours, then hourly until 24 hours. For severe headache, vomiting, a BP surge, or worsening: stop alteplase if running and repeat CT immediately. 7. Nothing by mouth until a swallow test is passed. Keep SpO2 above 94%, treat fever, and keep glucose 140-180 mg/dL if it rises. 8. No aspirin, heparin, or anticoagulant for 24 hours after thrombolysis, and only after a repeat CT without bleeding. Use leg compression devices meanwhile. 9. ECG now. If atrial fibrillation is confirmed: echocardiogram for mitral stenosis, cardiomyopathy, and clot; TSH. Neurology chooses when to start an anticoagulant from infarct size, often within 48 hours for a small or moderate infarct and about day 6-7 for a large one. A direct oral anticoagulant is usual; use warfarin if mitral stenosis is moderate or severe. 10. Before discharge: no estrogen contraception, and an effective progestin-only method or copper IUD while on an anticoagulant, because warfarin and direct oral anticoagulants are unsafe in pregnancy. Physical, occupational, and speech therapy from day 1, depression screen, help with child care, no driving until cleared. Stroke clinic in 1-2 weeks and cardiology within 2-4 weeks."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Ischemic Stroke",
-    "Select appropriate diagnostic workup for Ischemic Stroke",
-    "Implement evidence-based management plan: Urgent head CT, IV thrombolysis, mechanical thrombectomy"
+    "Establish last known well and recognize a left middle cerebral artery stroke in a young woman",
+    "Separate a stroke from Bell palsy by the forehead and the limb signs",
+    "Give thrombolysis and arrange thrombectomy within the time, dose, and blood pressure limits",
+    "Plan the first 24 hours and the later anticoagulant for atrial fibrillation"
   ],
   "teaching": {
     "diagnosis": "Ischemic Stroke",
-    "one_liner": "Sudden slurred speech, facial droop, and one-sided weakness from a blocked brain artery, often from atrial fibrillation, needing urgent thrombolysis evaluation.",
+    "one_liner": "Sudden right facial droop, slurred speech, and right-sided weakness 2 hours ago from a left M1 occlusion, probably due to undiagnosed atrial fibrillation. Thrombolysis and thrombectomy now; anticoagulant later.",
     "differentials": [
-      "Hypoglycemia"
+      "Intracerebral hemorrhage (excluded by CT)",
+      "Hypoglycemia (excluded, glucose 108)",
+      "Hemiplegic migraine",
+      "Seizure with weakness afterward",
+      "Carotid artery dissection",
+      "Bell palsy (forehead weak, limbs normal)"
     ],
     "red_flags": [
-      "Exact time of onset critical"
+      "Last known well within 4.5 hours — thrombolysis window still open",
+      "Large-vessel occlusion on CT angiography — immediate thrombectomy",
+      "Severe headache, vomiting, or falling alertness after thrombolysis — brain hemorrhage; stop the drug and repeat CT",
+      "Irregularly irregular pulse — atrial fibrillation as the source of the clot"
     ],
     "must_ask": [
       {
@@ -105,7 +118,7 @@
       },
       {
         "objective": "Atrial fibrillation",
-        "say": "Do you have an irregular heartbeat?",
+        "say": "Do you ever feel your heart race or beat irregularly?",
         "domains": [
           "pmh"
         ]
@@ -123,6 +136,194 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/86",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My speech... it's slurred. The right side of my face and body... just went weak. All of a sudden.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It's weak. My right arm and leg... like dead weights. A bit numb, too.",
+        "topic": "Nature of symptoms"
+      },
+      {
+        "answer": "It involves the right side of my face, my right arm, and my right leg.",
+        "topic": "Site and distribution"
+      },
+      {
+        "answer": "It happened out of nowhere about two hours ago, around 9:30 this morning; I was completely fine and normal right before that.",
+        "topic": "Onset and last known well"
+      },
+      {
+        "answer": "It hit me all at once, two hours ago. Then it got a bit weaker over half an hour. I feel worn out.",
+        "topic": "Course and progression"
+      },
+      {
+        "answer": "I dropped my coffee cup. My hand just gave out. I can't walk... I had to hold the wall.",
+        "topic": "Functional impairment"
+      },
+      {
+        "answer": "Nothing makes it better or worse. It isn't going away.",
+        "topic": "Aggravating or relieving factors"
+      },
+      {
+        "answer": "No, I have no neck pain, back pain, or shooting pains down my arms or legs.",
+        "topic": "Neck or back pain"
+      },
+      {
+        "answer": "Yes, my words are slurred. My husband said the right side of my mouth was hanging down. My vision is fine. No spinning, no trouble swallowing.",
+        "topic": "Speech, face, and cranial symptoms"
+      },
+      {
+        "answer": "No, my bladder and bowel control are completely normal, and I have normal feeling around my groin.",
+        "topic": "Bowel and bladder function"
+      },
+      {
+        "answer": "No, I have not had shortness of breath, chewing problems, drooping eyelids, or double vision.",
+        "topic": "Bulbar and respiratory symptoms"
+      },
+      {
+        "answer": "No, I have not noticed any muscle twitching, jumping, or shrinking in my limbs.",
+        "topic": "Muscle twitching or wasting"
+      },
+      {
+        "answer": "No, I haven't had a cold, fever, cough, stomach bug, or diarrhea recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "Sometimes my heart flutters or races for a few minutes. Not regular. I never had it checked. No high blood pressure, no diabetes.",
+        "topic": "Atrial fibrillation and heart palpitations"
+      },
+      {
+        "answer": "No, I have never been prescribed any blood thinners or anticoagulants.",
+        "topic": "Anticoagulation use"
+      },
+      {
+        "answer": "No, my diet is regular, I've never had stomach surgery, and I don't follow a strict vegan diet.",
+        "topic": "Dietary and nutritional history"
+      },
+      {
+        "answer": "No, I don't take any water pills, steroid medications, or chemotherapy.",
+        "topic": "Medications affecting muscles or nerves"
+      },
+      {
+        "answer": "No, I work at an office desk; I don't do repetitive heavy wrist straining, deep squatting, or lean on my elbows.",
+        "topic": "Occupational and postural strain"
+      },
+      {
+        "answer": "I thought maybe severe burnout and stress caused a sudden case of Bell's palsy that paralyzed my face and side.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I'm scared this won't go away. I won't be able to hold my little boy.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Please scan my brain. Give me whatever can bring my arm and face back.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have always been healthy with no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and the only time I stayed in a hospital was two years ago when I had my son, which was a normal delivery.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine socially once or twice a month, and nothing excessive.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work as an administrative office worker and live at home with my husband and our two-year-old son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no history of early stroke, aneurysms, or blood clotting disorders in my family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started two weeks ago, my cycles are regular every 28 days, I do not take oral contraceptive pills, and I'm not pregnant.",
+        "topic": "Menstrual and reproductive history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert young woman who appears anxious and speaks with noticeable dysarthria, with visible right facial droop and right arm weakness.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 138/86 mmHg, pulse 88 bpm and irregularly irregular, respiratory rate 16 breaths/min, temperature 36.7°C, oxygen saturation 99% on room air, and fingerstick blood glucose 108 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Irregularly irregular heart rhythm with variable S1 intensity; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person, place, and time; speech is dysarthric and hesitant, but comprehension and repetition are intact.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Right lower facial weakness with flattened nasolabial fold and mouth droop, with preserved forehead wrinkling; visual fields intact without hemianopia, pupils equal and reactive, and extraocular movements full.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Right upper extremity strength grade 2/5 and right lower extremity grade 3/5 with pronator drift; left extremities demonstrate normal 5/5 strength without atrophy or fasciculations.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased sensation to light touch and pinprick throughout the right arm and leg; intact on the left side.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperreflexia (3+) in right biceps, triceps, and patellar reflexes, with positive right Babinski sign (extensor plantar response); left reflexes 2+ with down-going toes.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Unable to perform rapid alternating movements or finger-to-nose testing on the right due to motor weakness; left cerebellar testing is normal, and gait cannot be safely assessed due to hemiplegia.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with no nuchal rigidity, and negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No spinal tenderness, negative Spurling test, and bilateral straight-leg raise tests are negative.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

@@ -6,8 +6,8 @@
   "patient_name": "Mrs. Son",
   "age": 72,
   "gender": "female",
-  "chief_complaint": "progressive fatigue, itchy skin, and metallic taste in mouth on routine lab check",
-  "hpi_details": "72F with long-standing hypertension presents with 3 months of progressive fatigue, dry and intensely itchy skin (pruritus), loss of appetite, and a strange metallic taste in her mouth when eating.",
+  "chief_complaint": "3 months of worsening fatigue, itchy skin, and a metallic taste; here to review routine blood tests",
+  "hpi_details": "72F with 15 years of hypertension has 3 months of worsening fatigue and intense itching all over that wakes her at night, with 2 months of poor appetite, a metallic taste when eating, and 2 kg of weight loss. She is lightheaded if she stands quickly. Urine is unchanged, with no foam or blood. No swelling, severe breathlessness, bleeding, black stools, fever, or numbness. She takes no pain relievers or herbal remedies.",
   "ideas": "thinks it is just skin aging and normal fatigue",
   "concerns": "worried about blood poisoning",
   "expectations": "wants blood test review",
@@ -15,7 +15,7 @@
   "medications": "Losartan 50mg daily, Atorvastatin 20mg daily",
   "social_hx": "Retired, non-smoker",
   "available_results": [
-    {"id": "egfr", "test": "Estimated glomerular filtration rate", "value": "22", "unit": "mL/min/1.73m2", "reference_range": ">=60", "flag": "low"},
+    {"id": "egfr", "test": "Estimated glomerular filtration rate", "value": "17", "unit": "mL/min/1.73m2", "reference_range": ">=60", "flag": "low"},
     {"id": "creatinine", "test": "Serum creatinine", "value": "2.9", "unit": "mg/dL", "reference_range": "0.6-1.1", "flag": "high"},
     {"id": "bun", "test": "Blood urea nitrogen", "value": "68", "unit": "mg/dL", "reference_range": "7-20", "flag": "high"},
     {"id": "potassium", "test": "Serum potassium", "value": "5.2", "unit": "mEq/L", "reference_range": "3.5-5.0", "flag": "high"},
@@ -27,38 +27,39 @@
   "clinical_knowledge": {
     "topic": "Chronic Kidney Disease Stage 4 (uremic symptoms) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Chronic Kidney Disease Stage 4 (uremic symptoms) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for CKD stage 4 focuses on slowing progression (blood pressure and RAAS blockade, used cautiously given the risk of hyperkalemia), correcting complications (renal anemia, secondary hyperparathyroidism), and early nephrology referral to plan for dialysis access or transplant before stage 5.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fatigue, itching, metallic taste, and poor appetite are early uremic symptoms. Most patients feel nothing until eGFR falls below about 30, so blood tests find the disease.",
+      "An eGFR of 15-29 is stage 4. It must have lasted 3 months or more, or be supported by signs of long-standing disease, such as her anemia and raised PTH.",
+      "Dialysis starts for symptoms and complications (pericarditis, encephalopathy, resistant high potassium, acidosis, or fluid overload), not at one eGFR number."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: progressive fatigue, itchy skin, and metallic taste in mouth on routine lab check",
-      "Key HPI features: 72F with long-standing hypertension presents with 3 months of progressive fatigue, dry and intensely itchy skin (pruritus), loss of appetite, and a strange metallic taste in her mouth when eating.",
-      "Objective/Exam findings: Vitals: BP 148/86, HR 76, afebrile. Pale conjunctivae, diffuse skin excoriations from scratching, no peripheral edema. Labs: eGFR 22 mL/min/1.73m2, Creatinine 2.9 mg/dL, BUN 68 mg/dL, Potassium 5.2 mEq/L, Hemoglobin 9.8 g/dL, Calcium 8.1 mg/dL, Phosphorus 5.8 mg/dL, PTH elevated.",
+      "Chief Complaint: 3 months of worsening fatigue, itchy skin, and a metallic taste; here to review routine blood tests",
+      "Key HPI features: 72F with 15 years of hypertension has 3 months of worsening fatigue and intense itching all over that wakes her at night, with 2 months of poor appetite, a metallic taste when eating, and 2 kg of weight loss. She is lightheaded if she stands quickly. Urine is unchanged, with no foam or blood. No swelling, severe breathlessness, bleeding, black stools, fever, or numbness. She takes no pain relievers or herbal remedies.",
+      "Objective/Exam findings: BP 148/86, HR 76, RR 16, Temp 36.6C, SpO2 98%. Pale conjunctivae, dry skin with scratch marks on arms and trunk, no edema, clear lungs, no pericardial rub, thyroid normal. eGFR 17 mL/min/1.73m2, creatinine 2.9 mg/dL, BUN 68 mg/dL, potassium 5.2 mEq/L, hemoglobin 9.8 g/dL, calcium 8.1 mg/dL, phosphorus 5.8 mg/dL, intact PTH 186 pg/mL.",
       "Relevant background/PMH: Hypertension, Dyslipidemia",
       "Current medications: Losartan 50mg daily, Atorvastatin 20mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Chronic Kidney Disease Stage 4 (uremic symptoms).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Anemia of another cause without completing a comprehensive diagnostic workup."
+      "\"Itching and tiredness are just aging skin and age.\" With pale conjunctivae and creatinine 2.9 mg/dL they are signs of kidney failure and anemia.",
+      "\"Losartan harms weak kidneys, so stop it.\" It protects them; mild high potassium is managed first with diet and monitoring.",
+      "\"Stage 4 means dialysis now.\" She has no emergency reason, but planning must start now."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Significant breathlessness or chest pain — could indicate uremic pericarditis or fluid overload as function worsens further."
+      "Missing uremic emergencies: confusion, hand flapping, or a pericardial rub needs same-day hospital care.",
+      "Giving NSAIDs, magnesium or phosphate enemas, or a potassium salt substitute.",
+      "Starting an erythropoiesis-stimulating agent without checking iron and controlling BP, or aiming for a normal hemoglobin.",
+      "Using arm veins or a PICC line that she may need for a fistula, or referring only when eGFR is below 15."
     ],
     "management_principles": [
-      "Monitor potassium closely given continued Losartan (ARB) use in stage 4 CKD, given the risk of hyperkalemia",
-      "Check renal panel (eGFR, BUN, creatinine), electrolytes, calcium, phosphorus, PTH, and CBC for renal anemia",
-      "Refer to nephrology for CKD stage 4 management, treatment of anemia/secondary hyperparathyroidism, and early dialysis-access or transplant planning"
+      "Confirm that the disease is chronic and look for a reversible cause: old values, urine albumin, and ultrasound.",
+      "Continue losartan with potassium and creatinine checks; add amlodipine for BP.",
+      "Iron first, then an erythropoiesis-stimulating agent if symptoms remain, with hemoglobin below 11.5 g/dL.",
+      "Dietitian, phosphate control, vitamin D replacement, and emollient with low-dose gabapentin for itching.",
+      "Nephrology within 1-2 weeks to plan dialysis, transplant, or conservative care, with vein protection."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "An SGLT2 inhibitor is started only at eGFR 20 or higher, so not for her now. A patient who already takes one can continue below 20, but holds it while not eating.",
+      "Finerenone is not an option for her: she has no type 2 diabetes, her eGFR is below 25, and her potassium is high.",
+      "Metformin is contraindicated below eGFR 30 if diabetes is ever found."
     ],
     "source_refs": [
       {
@@ -68,16 +69,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Chronic Kidney Disease (CKD) Stage 4, presenting with early uremic symptoms. progressive fatigue, itchy skin, and metallic taste in mouth on routine lab check. 72F with long-standing hypertension presents with 3 months of progressive fatigue, dry and intensely itchy skin (pruritus), loss of appetite, and a strange metallic taste in her mouth when eating.",
-    "objective": "Vitals: BP 148/86, HR 76, afebrile. Pale conjunctivae, diffuse skin excoriations from scratching, no peripheral edema. Labs: eGFR 22 mL/min/1.73m2, Creatinine 2.9 mg/dL, BUN 68 mg/dL, Potassium 5.2 mEq/L, Hemoglobin 9.8 g/dL, Calcium 8.1 mg/dL, Phosphorus 5.8 mg/dL, PTH elevated.",
-    "assessment": "Chronic kidney disease stage 4 (eGFR 22) in a patient with long-standing hypertension, now with early uremic symptoms (pruritus, metallic taste, fatigue) and biochemical evidence of renal anemia and secondary hyperparathyroidism.",
-    "plan": "1. Confirm CKD stage with a repeat eGFR/creatinine trend over ≥3 months if not already established. 2. Check electrolytes (especially potassium, given ARB therapy), calcium, phosphorus, PTH, and CBC for renal anemia. 3. Continue Losartan for renoprotection with close potassium monitoring; avoid nephrotoxic agents (NSAIDs, contrast) and adjust renally-cleared medications. 4. Address complications: iron or an erythropoiesis-stimulating agent for anemia, phosphate binder and vitamin D analog for secondary hyperparathyroidism if indicated. 5. Refer to nephrology for CKD stage 4 management and early dialysis-access/transplant planning."
+    "subjective": "72F with 15 years of hypertension and high cholesterol has 3 months of worsening fatigue and generalized itching that wakes her, and 2 months of poor appetite, metallic taste, and 2 kg of weight loss. Lightheaded on standing quickly. No swelling, change in urine, black stools, or numbness. Takes losartan 50 mg and atorvastatin 20 mg daily, no NSAIDs or herbal remedies. Father had hypertension; no family history of kidney disease. Thought it was aging and is worried about poison building up in her blood.",
+    "objective": "BP 148/86, HR 76, RR 16, Temp 36.6C, SpO2 98%. Pale conjunctivae, dry skin with scratch marks on arms and trunk, no edema, clear lungs, no pericardial rub, thyroid normal. eGFR 17 mL/min/1.73m2, creatinine 2.9 mg/dL, BUN 68 mg/dL, potassium 5.2 mEq/L, hemoglobin 9.8 g/dL, calcium 8.1 mg/dL, phosphorus 5.8 mg/dL, intact PTH 186 pg/mL.",
+    "assessment": "Chronic kidney disease stage 4 (eGFR 17), most likely from long-standing hypertension, with early uremic symptoms, anemia (hemoglobin 9.8), high phosphorus, low calcium, raised PTH, and mild hyperkalemia (5.2) on losartan. The anemia and raised PTH fit long-standing disease, but earlier creatinine values, urine albumin, and an ultrasound are needed to exclude a recent or reversible fall, as she has been eating poorly. She has no confusion, pericardial rub, or fluid overload, so dialysis is not needed today.",
+    "plan": "1. Get earlier creatinine values this week. Check standing BP and hydration, and repeat creatinine, potassium, and bicarbonate within 1 week. Add urine albumin-to-creatinine ratio, urinalysis with microscopy, albumin (to correct calcium), and a renal ultrasound for obstruction and kidney size. Protein with anemia at her age also needs serum protein electrophoresis and free light chains. 2. Refer to nephrology now, to be seen within 1-2 weeks because she already has symptoms. Send her to the emergency department the same day for confusion, drowsiness, hand flapping, chest pain or a pericardial rub, persistent vomiting, breathlessness, or potassium of 6.0 mEq/L or more. These can mean urgent dialysis. 3. Continue losartan 50 mg daily. Potassium of 5.2 is not a reason to stop it: reduce potassium from processed foods and salt substitutes, correct low bicarbonate, and consider a potassium binder. Reduce or pause it for potassium above 5.5, low BP, or acute kidney injury, and stop it during vomiting, diarrhea, or poor intake. 4. If standing BP is safe, add amlodipine 5 mg by mouth daily, aiming below 130/80 and lower if she tolerates it without dizziness. Sodium under 2 g/day. 5. Do not start an SGLT2 inhibitor now: her eGFR of 17 is below the starting limit of 20, and she is eating poorly. Ask nephrology again if a reversible cause is treated and eGFR rises to 20 or more. 6. Anemia: CBC with reticulocytes, ferritin, transferrin saturation, B12, and folate. Give iron first if ferritin is under 100 ng/mL with transferrin saturation under 40%, or ferritin is 100-300 ng/mL with saturation under 25%. Consider an erythropoiesis-stimulating agent for symptoms after iron is corrected and BP is controlled, keeping hemoglobin below 11.5 g/dL. 7. Phosphorus and PTH: a renal dietitian to limit phosphate additives while protecting protein and calories, because she is losing weight. Add a binder with meals if phosphorus stays high. Check 25-hydroxyvitamin D and replace it if low; leave calcitriol to nephrology for severe or progressive hyperparathyroidism. 8. Itching: thick emollient several times a day, lukewarm showers, short nails. If it still wakes her, gabapentin 100 mg by mouth at night, watching for drowsiness and falls. Avoid sedating antihistamines such as diphenhydramine at 72. 9. Avoid NSAIDs and magnesium- or phosphate-containing laxatives and enemas. Check every new drug dose against her eGFR. Continue atorvastatin 20 mg. 10. Start planning now: explain hemodialysis, peritoneal dialysis, transplant (age alone does not exclude it), and conservative care. Protect the arm veins, with blood draws from the back of the hand and no PICC line. Give hepatitis B, influenza, and pneumococcal vaccines. 11. Tell her that this is kidney disease and not normal aging, that waste is building up but she does not need dialysis today, and that her BP tablets protect the kidney. Clinic visit in 1 week with blood results and BP, then follow-up at least every 3 months with nephrology."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Chronic Kidney Disease (CKD) Stage 4, presenting with early uremic symptoms.",
-    "Formulate prioritized differential diagnosis for progressive fatigue, itchy skin, and metallic taste in mouth on routine lab check",
-    "Select appropriate laboratory and imaging studies for nephrology",
-    "Implement evidence-based acute and long-term management strategies for Chronic Kidney Disease (CKD) Stage 4, presenting with early uremic symptoms."
+    "Recognize early uremic symptoms and stage 4 chronic kidney disease from the blood results",
+    "Tell chronic kidney disease apart from other causes of fatigue and itching, and look for a reversible fall in kidney function",
+    "Interpret potassium, anemia, calcium, phosphorus, and PTH results in advanced kidney disease",
+    "Name the emergency reasons for dialysis and start planning for dialysis or transplant, with vein protection and safe drug choices"
   ],
   "teaching": {
     "diagnosis": "Chronic Kidney Disease Stage 4 (uremic symptoms)",
@@ -88,7 +89,10 @@
       "Primary skin condition (for the itching)"
     ],
     "red_flags": [
-      "Significant breathlessness or chest pain — could indicate uremic pericarditis or fluid overload as function worsens further"
+      "Chest pain or a pericardial rub — uremic pericarditis",
+      "Confusion, drowsiness, or hand flapping — uremic encephalopathy",
+      "Breathlessness or new swelling — fluid overload",
+      "Weakness or palpitations with rising potassium — risk of arrhythmia on losartan"
     ],
     "must_ask": [
       {
@@ -138,6 +142,201 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "148/86",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I have been feeling completely worn out for the past few months, and my skin has been terribly itchy all over.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a deep exhaustion and total lack of energy, rather than just feeling sleepy or drowsy.",
+        "topic": "Meaning of fatigue"
+      },
+      {
+        "answer": "It started gradually about three months ago and has been steadily getting worse without any clear trigger.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It is hard to keep up with my housework, and even after resting on the couch, the tiredness does not go away.",
+        "topic": "Daily impact and rest relief"
+      },
+      {
+        "answer": "I feel drained throughout the entire day, from the moment I wake up until evening.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "I sleep about seven hours a night, but the itching wakes me up sometimes; my husband says I do not snore or stop breathing.",
+        "topic": "Sleep quality and snoring"
+      },
+      {
+        "answer": "I feel frustrated because I have no stamina, but I do not feel depressed or have thoughts of giving up on life.",
+        "topic": "Mood and depressive symptoms"
+      },
+      {
+        "answer": "I feel slightly lightheaded if I stand up too fast, but I have not had spinning sensations or severe shortness of breath.",
+        "topic": "Dizziness and breathing"
+      },
+      {
+        "answer": "No, my bowel movements are normal brown, and I have never seen black tarry stools or blood.",
+        "topic": "Gastrointestinal bleeding"
+      },
+      {
+        "answer": "I went through menopause more than twenty years ago, and I have not had any bleeding or spotting since.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "No, I have not noticed unusual bruising on my body or bleeding when I brush my teeth.",
+        "topic": "Easy bruising and bleeding"
+      },
+      {
+        "answer": "I do not have any numbness, tingling, or burning sensations in my fingers or toes.",
+        "topic": "Numbness and tingling"
+      },
+      {
+        "answer": "My skin is quite dry, but I am not unusually sensitive to the cold, and my bowels move regularly.",
+        "topic": "Cold intolerance and bowel habits"
+      },
+      {
+        "answer": "No, I am not drinking excessive amounts of water or feeling abnormally thirsty.",
+        "topic": "Thirst and fluid intake"
+      },
+      {
+        "answer": "My appetite has dropped quite a bit over the last two months, and I have lost about two kilograms without trying.",
+        "topic": "Appetite and weight changes"
+      },
+      {
+        "answer": "The itching is very intense all over my body, especially on my arms and back, and it makes me scratch constantly.",
+        "topic": "Skin itching and severity"
+      },
+      {
+        "answer": "Yes, whenever I eat, I get this unpleasant metallic, bitter taste in my mouth that ruins the flavor of food.",
+        "topic": "Metallic taste in mouth"
+      },
+      {
+        "answer": "My urine looks normal in color, and I have not noticed any foaming, blood, or changes in how much comes out.",
+        "topic": "Urine volume and appearance"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or drenching night sweats.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "I have not seen any swelling in my feet or ankles, and I can lie flat comfortably at night without coughing.",
+        "topic": "Leg swelling and orthopnea"
+      },
+      {
+        "answer": "I do not have any major stress, and I only drink one cup of green tea in the morning without any other caffeine.",
+        "topic": "Stress and caffeine"
+      },
+      {
+        "answer": "I wondered if the tiredness and dry skin were just normal parts of getting older.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am worried that my kidneys might be failing or that some kind of waste or poison is building up in my blood.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I had routine blood tests done recently at my local clinic, and I was hoping you could review the results with me.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high blood pressure and high cholesterol for about fifteen years.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had a bunion removed from my foot ten years ago, but I have never had any major surgeries or hospitalizations.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take losartan fifty milligrams and atorvastatin twenty milligrams once every morning.",
+        "topic": "Current prescription medications"
+      },
+      {
+        "answer": "I put on a basic unscented moisturizing cream for the dry skin, but I do not take pain relievers, vitamins, or herbal remedies.",
+        "topic": "Over the counter medications"
+      },
+      {
+        "answer": "No, I have no known allergies to any medications or foods.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink any alcohol.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired school teacher and currently live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure, but no one in my family had kidney disease, required dialysis, or had autoimmune illnesses.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 148/86 mmHg, heart rate 76 beats per minute, respiratory rate 16 breaths per minute, body temperature 36.6°C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pale bilaterally; sclerae are non-icteric without injection.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size and texture, non-tender, with no palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No lymphadenopathy palpable in the cervical, supraclavicular, or axillary chains.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Heart sounds are regular with normal S1 and S2; no murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear and symmetric bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender without guarding, rigidity, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema noted over the pretibial regions or ankles bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is diffusely dry with multiple linear excoriations from scratching over the arms and trunk; no rashes, jaundice, or petechiae.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

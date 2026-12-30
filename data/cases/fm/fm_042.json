@@ -7,46 +7,49 @@
   "age": 68,
   "gender": "female",
   "chief_complaint": "seeking weight loss support, BMI 31.5",
-  "hpi_details": "A 68-year-old female presents to the clinic with seeking weight loss support, bmi 31.5. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to obesity_lifestyle",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 68-year-old retired teacher asks for help with weight loss. She has slowly gained about 20 pounds in 5 years, mostly since she retired. Her BMI is 31.5. She eats white rice, sweet pastries, and coffee with sugar, and walks for 20 minutes twice a week. Cutting carbohydrates and skipping dinner did not work for long. She feels tired.",
+  "ideas": "She thinks her slowing metabolism after turning sixty-five and reduced activity from stiff knees are causing the weight to creep on.",
+  "concerns": "She is worried she will end up developing diabetes like her older sister and eventually lose her mobility.",
+  "expectations": "She hopes to receive a realistic diet and exercise plan suited for her age and perhaps a referral to a dietitian.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Obesity (lifestyle management) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Obesity (lifestyle management) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes reviewing food logs, prescribing a structured physical activity plan, and discussing GLP-1 agonist options when appropriate, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Slow weight gain after retirement usually has several causes: less activity, less muscle, snacks, and poor sleep. Look for drugs, thyroid disease, Cushing syndrome, and low mood before you settle on lifestyle.",
+      "Older adults lose muscle and bone together with fat. Enough protein and strength training reduce this loss.",
+      "A loss of 5-7% of body weight already lowers the risk of diabetes."
     ],
     "diagnostic_clues": [
       "Chief Complaint: seeking weight loss support, BMI 31.5",
-      "Key HPI features: A 68-year-old female presents to the clinic with seeking weight loss support, bmi 31.5. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: BMI 31.5, blood pressure and vital signs within normal range, no Cushingoid features or thyromegaly noted.",
+      "Key HPI features: A 68-year-old retired teacher asks for help with weight loss. She has slowly gained about 20 pounds in 5 years, mostly since she retired. Her BMI is 31.5. She eats white rice, sweet pastries, and coffee with sugar, and walks for 20 minutes twice a week. Cutting carbohydrates and skipping dinner did not work for long. She feels tired.",
+      "Objective/Exam findings: BP 124/78, HR 72, BMI 31.5, waist 88 cm. Thyroid normal. No moon face, purple stretch marks, or bruising. Heart, lungs, and abdomen normal. Knees move fully without swelling or tenderness.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Obesity (lifestyle management).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation."
+      "\"A slow metabolism makes weight loss impossible after 65.\" Energy use falls a little with age, but food, activity, and muscle still decide the result.",
+      "\"Skipping dinner is the fastest way.\" It often leads to snacking and too little protein, and the weight comes back.",
+      "\"Weight loss injections replace diet and exercise.\" They work together with them, and most people regain weight after stopping.",
+      "\"Walking alone protects muscle.\" Only strength training does this well."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe dyspnea, orthopnea, or witnessed apneas — needs evaluation for cardiopulmonary compromise or sleep apnea."
+      "Advising a very low calorie diet for a 68-year-old woman without protein and strength training, which can cause muscle loss, falls, and fractures.",
+      "Prescribing a GLP-1 drug without asking about pancreatitis, gallstones, and medullary thyroid cancer or MEN 2.",
+      "Blaming tiredness and snoring on weight and not looking for sleep apnea, anemia, or thyroid disease.",
+      "Not testing A1c although she has obesity and a sister with diabetes."
     ],
     "management_principles": [
-      "Plan for Obesity lifestyle plan: Review food logs, prescribe physical exercise, discuss GLP-1",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "A1c, lipids, creatinine, liver enzymes, and TSH; bone density scan if not done.",
+      "Dietitian: about 500 kcal less per day with 1.0-1.2 g/kg of protein.",
+      "Walking 30 minutes on 5 days plus strength training on 2 days.",
+      "GLP-1 drug as a shared decision after the A1c result and a check of coverage.",
+      "Monthly review at first, with weight, strength, and mood."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Weight loss without trying at this age is a warning sign and needs a search for cancer, thyroid disease, or depression.",
+      "With insulin or a sulfonylurea, reduce the dose when a GLP-1 drug is started, to prevent low blood sugar.",
+      "With frailty or very low muscle mass, build strength first and set a smaller weight goal."
     ],
     "source_refs": [
       {
@@ -56,15 +59,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of seeking weight loss support, BMI 31.5. HPI: Gradual weight gain over time, now seeking structured support; no dyspnea, orthopnea, or witnessed apneas reported.",
-    "objective": "BMI 31.5, blood pressure and vital signs within normal range, no Cushingoid features or thyromegaly noted.",
-    "assessment": "Obesity (class I), appropriate for a structured lifestyle-management plan after screening out secondary causes.",
-    "plan": "Plan for Obesity lifestyle plan: Review food logs, prescribe physical exercise, discuss GLP-1. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "68-year-old woman who gained about 20 pounds in 5 years after retiring. Diet high in white rice and sweet snacks, and little exercise. Two earlier attempts failed. Mild knee stiffness after long walks and light snoring, without pauses in breathing. No binge eating or low mood, no weight-gaining medicines, no cold intolerance, bruising, or thirst. Her older sister has severe diabetes. She fears diabetes and loss of independence, wants an eating plan and a dietitian, and is open to injections.",
+    "objective": "BP 124/78, HR 72, BMI 31.5, waist 88 cm. Thyroid normal. No moon face, purple stretch marks, or bruising. Heart, lungs, and abdomen normal. Knees move fully without swelling or tenderness.",
+    "assessment": "Class I obesity (BMI 31.5), due to diet and low activity after retirement. No sign of thyroid disease or Cushing syndrome. High risk of type 2 diabetes because of her weight and her sister. At 68, the plan must protect muscle and bone during weight loss.",
+    "plan": "1. Praise her for coming, and agree on a first goal: 5% of her body weight in 6 months. 2. Test A1c today, because of her weight and her sister's diabetes. Add lipids, creatinine, liver enzymes, and TSH for her tiredness. Ask when she last had a bone density scan. Women from 65 should have one. 3. Refer her to a dietitian. Aim for about 500 kcal less per day, with at least 1.0-1.2 g of protein per kg of body weight daily, spread over three meals. Do not skip dinner. First swaps: half the white rice for vegetables or beans, fruit in place of pastries, and coffee without sugar. 4. Exercise: build up walking to 30 minutes on 5 days a week. Add strength training on 2 days and balance exercises to protect muscle, bones, and independence. Cycling or water exercise is kind to her knees. 5. Medicine: semaglutide or tirzepatide is an option at a BMI of 30 or more, added to diet and exercise. Explain nausea, constipation, gallstones, muscle loss, and regain after stopping. First ask about pancreatitis and about medullary thyroid cancer or MEN 2 in the family. 6. Cost: Medicare's temporary GLP-1 program does not cover a BMI of 31.5 alone. It may cover her if the A1c shows prediabetes, so decide after the result. 7. Screen for sleep apnea with a short questionnaire, because she snores and is tired. 8. Review in 4 weeks, then every month at first, with weight, strength, and mood. If A1c is 5.7-6.4%, enroll her in a Diabetes Prevention Program. 9. She should call for weight loss without trying, falls, severe abdominal pain, chest pain, or breathlessness at rest."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Obesity lifestyle plan",
-    "Select appropriate diagnostic workup for Obesity lifestyle plan",
-    "Implement evidence-based management plan: Review food logs, prescribe physical exercise, discuss GLP-1"
+    "Take a weight history that covers timeline, diet, activity, mood, sleep, medicines, and secondary causes",
+    "Explore her fear of diabetes and loss of independence, and agree on one realistic first goal",
+    "Plan safe weight loss at 68 with protein, strength training, an A1c test, and an honest talk about GLP-1 drugs"
   ],
   "teaching": {
     "diagnosis": "Obesity (lifestyle management)",
@@ -114,6 +117,202 @@
         "domains": [
           "expectations"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because I've gained quite a bit of weight over the years, and I'd really like some professional help and a structured plan to lose it.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Lately I've been feeling generally tired and sluggish, but I don't have any pain or acute illness.",
+        "topic": "Current symptoms and fatigue"
+      },
+      {
+        "answer": "I'm hoping you can set me up with a clear eating plan that's safe for someone my age and maybe connect me with a nutritionist.",
+        "topic": "Weight loss goals and motivation"
+      },
+      {
+        "answer": "I have steadily gained about twenty pounds over the last five years, especially after retiring and spending more time at home.",
+        "topic": "Weight history and progression"
+      },
+      {
+        "answer": "I tried cutting down on carbohydrates and skipping dinner a few times last year, but I always gained the weight back within a few months.",
+        "topic": "Prior weight loss attempts"
+      },
+      {
+        "answer": "I eat three meals a day, mostly white rice with soup and side dishes, but I tend to snack on sweet pastries and coffee with sugar in the afternoons.",
+        "topic": "Daily diet and meals"
+      },
+      {
+        "answer": "I don't do much structured exercise, mostly just light housework and a leisurely twenty-minute walk twice a week.",
+        "topic": "Physical activity level"
+      },
+      {
+        "answer": "I have heard people talking about those new weekly weight loss injections like GLP-1 shots, and I'm open to discussing if they could help me.",
+        "topic": "Interest in weight loss medications"
+      },
+      {
+        "answer": "No, I tolerate cold weather normally and my bowel movements are regular every day.",
+        "topic": "Cold intolerance and constipation"
+      },
+      {
+        "answer": "No, my face hasn't become rounder, I don't bruise easily, and I haven't noticed any purple stretch marks on my stomach.",
+        "topic": "Facial changes and bruising"
+      },
+      {
+        "answer": "My husband says I snore lightly sometimes, but he has never seen me stop breathing or gasp during my sleep.",
+        "topic": "Snoring and witnessed apneas"
+      },
+      {
+        "answer": "I do not have any trouble breathing while resting or lying down flat, just a little winded if I climb up a steep hill.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "My knees feel a little stiff after a long walk, but I don't have persistent joint pain, swelling, or redness.",
+        "topic": "Joint and knee pain"
+      },
+      {
+        "answer": "No, I haven't been unusually thirsty and I'm not urinating more frequently than usual.",
+        "topic": "Thirst and urination"
+      },
+      {
+        "answer": "I have never experienced chest tightness, palpitations, severe shortness of breath, or lightheadedness when I exert myself.",
+        "topic": "Exercise associated symptoms"
+      },
+      {
+        "answer": "No, I have never had a concussion, major bone fracture, or exercise-induced asthma.",
+        "topic": "Prior injuries and asthma"
+      },
+      {
+        "answer": "I had my regular comprehensive screening about two years ago, and my stomach endoscopy, colonoscopy, and mammogram were all clear.",
+        "topic": "Health checkup and cancer screening"
+      },
+      {
+        "answer": "I get my flu shot every autumn, and I completed my pneumococcal and shingles vaccines a couple of years ago.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "I went through menopause naturally around age fifty-one, and I haven't had hot flashes, night sweats, or mood changes in many years.",
+        "topic": "Menopause and vasomotor symptoms"
+      },
+      {
+        "answer": "No, I have never had any vaginal bleeding or spotting since going through menopause.",
+        "topic": "Postmenopausal bleeding"
+      },
+      {
+        "answer": "I have never had any blood clots in my legs or lungs, breast cancer, or migraines.",
+        "topic": "Estrogen contraindications"
+      },
+      {
+        "answer": "My mood is fine most days. I do nibble when I'm bored, but I don't have times when I can't stop eating, and I've never made myself vomit.",
+        "topic": "Mood and eating habits"
+      },
+      {
+        "answer": "I have never been diagnosed with high blood pressure, diabetes, thyroid trouble, or any other chronic condition.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I've never been hospitalized other than for childbirth.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter pain relievers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a small glass of wine or beer on special occasions, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired elementary school teacher and I live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had high blood pressure in her seventies, and my older sister has diabetes, but there is no family history of cancer or kidney disease.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "No one in my family has ever died suddenly or had heart disease before age fifty.",
+        "topic": "Family history of sudden death"
+      },
+      {
+        "answer": "I think my metabolism has just completely ground to a halt with age, and because my knees ache when I walk, the pounds just keep piling on. My older sister developed severe diabetes around my age, and I'm terrified I'm heading down the exact same path and won't be able to stay independent.",
+        "topic": "Ideas and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, heart rate 72 bpm, respiratory rate 16 breaths/min, body temperature 36.6 C, BMI 31.5 kg/m2, and waist circumference 88 cm.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable, well-nourished woman with no moon facies, no buffalo hump, and no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal thyroid size with no palpable enlargement, nodules, or tenderness.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, and no murmurs auscultated in both supine and standing positions.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral femoral, popliteal, and dorsalis pedis pulses are intact, symmetric, and 2+.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No purple abdominal striae, no abnormal bruising, and no skin atrophy.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, mildly adiposed abdomen, non-tender to light and deep palpation, without hepatosplenomegaly or masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or pedal pitting edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both knees and hips exhibit full active range of motion without effusion, erythema, tenderness, or crepitus.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature, no midline or paraspinal tenderness, and full range of motion.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

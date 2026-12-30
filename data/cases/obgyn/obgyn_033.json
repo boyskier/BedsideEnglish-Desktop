@@ -6,14 +6,14 @@
   "patient_name": "Ms. Hernandez",
   "age": 31,
   "gender": "female",
-  "chief_complaint": "blood pressure 146/94 and proteinuria after 20 weeks",
-  "hpi_details": "31-year-old female, G1P0 at 34 weeks gestation, presents for a routine prenatal visit. She has no complaints, no headache, and no visual changes. However, her blood pressure today is 148/96 mmHg, and a urine dipstick shows 2+ proteinuria.",
-  "ideas": "thinks it might be related to preeclampsia",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker; no alcohol or recreational drug use during pregnancy",
+  "chief_complaint": "high blood pressure and protein in the urine found at a 34-week prenatal visit",
+  "hpi_details": "31F G1P0 at 34 weeks, found at a routine prenatal visit to have a blood pressure of 148/96 mmHg and 2+ protein on urine dipstick. She feels well. No headache, visual change, upper abdominal pain, breathlessness, or chest pain. Her feet and ankles swell a little by evening, but not her face or hands. The baby moves normally. No bleeding, fluid leak, or contractions. Her blood pressure was about 110/70 before and earlier in this pregnancy. She rushed up the stairs just before the visit.",
+  "ideas": "She thinks her blood pressure spiked only because she rushed up two flights of stairs in a panic after getting stuck in traffic.",
+  "concerns": "She is worried that her doctor will admit her to the hospital or place her on strict bed rest today, preventing her from completing her final week at work before maternity leave.",
+  "expectations": "She hopes to rest quietly in the exam room so her blood pressure can be rechecked and confirmed normal before going home.",
+  "pmh": "No high blood pressure, kidney disease, or diabetes; no surgery; first pregnancy",
+  "medications": "Prenatal multivitamin with iron daily",
+  "social_hx": "Accountant, lives with her husband. Never smoked; no alcohol or drugs",
   "available_results": [{"id": "urine_dipstick_protein", "test": "Urine dipstick protein", "value": "2+", "reference_range": "Negative", "flag": "high", "collected_at": "At prenatal triage before clinician assessment"}],
   "investigation_events": [{
     "id": "same_day_preeclampsia_labs",
@@ -29,39 +29,40 @@
     ]
   }],
   "clinical_knowledge": {
-    "topic": "Preeclampsia (mild/without severe features) evaluation and management",
+    "topic": "Preeclampsia without severe features evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Preeclampsia (mild/without severe features) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Pre-eclampsia mild: Close monitoring of BP and fetal growth, deliver at 37 weeks, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Preeclampsia is new blood pressure of 140/90 or higher, twice at least 4 hours apart after 20 weeks, with proteinuria or organ involvement. Many women feel well, as she does.",
+      "Severe features are 160/110 or higher, platelets below 100,000, creatinine above 1.1 mg/dL or doubled, liver enzymes twice normal, severe upper abdominal pain, lung edema, new headache that does not go away, or visual change. The word \"mild\" is no longer used.",
+      "Without severe features, watch closely and deliver at 37 weeks. With severe features, deliver from 34 weeks."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: blood pressure 146/94 and proteinuria after 20 weeks",
-      "Key HPI features: 31-year-old G1P0 at 34 weeks gestation with confirmed blood pressure of 148/96 mmHg and 2+ proteinuria; she denies headache and visual changes.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Pre-eclampsia mild.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: high blood pressure and protein in the urine found at a 34-week prenatal visit",
+      "Key HPI features: 31F G1P0 at 34 weeks, found at a routine prenatal visit to have a blood pressure of 148/96 mmHg and 2+ protein on urine dipstick. She feels well. No headache, visual change, upper abdominal pain, breathlessness, or chest pain. Her feet and ankles swell a little by evening, but not her face or hands. The baby moves normally. No bleeding, fluid leak, or contractions. Her blood pressure was about 110/70 before and earlier in this pregnancy. She rushed up the stairs just before the visit.",
+      "Objective/Exam findings: Vitals: BP 148/96, confirmed on a repeat 4 hours later; HR 78, RR 16, temperature 36.8 C, SpO2 99%. Well, visual fields full, optic discs normal, lungs clear. Uterus soft, fundal height 34 cm, fetal heart rate 145, reactive nonstress test. No right upper quadrant or epigastric tenderness. Leg edema 1+, reflexes 2+, no clonus. Cervix closed, no blood or fluid. Urine dipstick protein 2+. Same-day tests when ordered: urine protein-to-creatinine ratio 0.62, platelets 186,000/uL, creatinine 0.7 mg/dL, AST 24, ALT 20.",
+      "Relevant background/PMH: No high blood pressure, kidney disease, or diabetes; no surgery; first pregnancy"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Preeclampsia (mild/without severe features).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Chronic hypertension without completing a comprehensive diagnostic workup."
+      "\"It is only high because I ran up the stairs.\" Exertion raises blood pressure for minutes, not for 4 hours, and it does not cause a protein ratio of 0.62.",
+      "\"Strict bed rest will treat it.\" It does not improve the outcome and raises the risk of clots.",
+      "\"I feel fine, so it is not serious.\" Preeclampsia can become severe within days without warning."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring warning signs of progression to severe features in new hypertension after 20 weeks with proteinuria."
+      "Sending her home after one lower reading without blood tests and fetal testing.",
+      "Leaving a pressure of 160/110 untreated for more than 60 minutes.",
+      "Continuing past 37 weeks, or past 34 weeks once severe features appear.",
+      "Prescribing an ACE inhibitor or ARB, which harms the baby's kidneys."
     ],
     "management_principles": [
-      "Plan for Pre-eclampsia mild: Close monitoring of BP and fetal growth, deliver at 37 weeks",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Keep her today for a full first assessment under Obstetrics: repeat blood pressures, CBC with platelets, creatinine, AST and ALT, urine protein-to-creatinine ratio, a nonstress test, and an ultrasound for growth and amniotic fluid.",
+      "If the pressures stay below 160/110, the tests are normal, and the baby is well, decide with her between hospital care and close outpatient care. Outpatient care is safe only if she can measure her pressure at home, keep every visit, and reach the hospital quickly.",
+      "Follow-up until birth: blood pressure at home every day and in clinic at least once a week, blood tests every week, a nonstress test once or twice a week with a weekly fluid check, and a growth ultrasound every 3 to 4 weeks. Do not repeat the urine protein, because its amount does not change the plan.",
+      "Plan delivery at 37 weeks 0 days, which is 3 weeks from now. Vaginal birth is the aim; preeclampsia alone is not a reason for a C-section. If delivery looks likely before 37 weeks, discuss betamethasone for the baby's lungs with Obstetrics.",
+      "She does not need a blood pressure tablet at 148/96. A pressure of 160/110 or higher that lasts 15 minutes is an emergency: give IV labetalol, IV hydralazine, or oral immediate-release nifedipine within 30 to 60 minutes. Avoid labetalol if she has asthma."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "High blood pressure without protein can still be preeclampsia if platelets, liver, kidneys, lungs, or brain are affected.",
+      "If the pressure had been high before 20 weeks, chronic hypertension would be more likely.",
+      "Betamethasone at 34 to 36 weeks is only for women likely to deliver within a week, and not if they have already had a course."
     ],
     "source_refs": [
       {
@@ -71,26 +72,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: blood pressure 146/94 and proteinuria after 20 weeks\n\n31-year-old female, G1P0 at 34 weeks gestation, presents for a routine prenatal visit. She has no complaints, no headache, and no visual changes. However, her blood pressure today is 148/96 mmHg, and a urine dipstick shows 2+ proteinuria.",
-    "objective": "BP 148/96 (repeated and confirmed 4 hours later). Fundal height 34 cm. Fetal heart rate 145 bpm, reactive non-stress test. Urine dipstick 2+ protein. Edema 1+ in bilateral lower extremities. No RUQ tenderness.",
-    "assessment": "Preeclampsia without severe features.",
-    "plan": "Admit to obstetrics for maternal and fetal monitoring. Obtain comprehensive preeclampsia labs (CBC, AST/ALT, Creatinine, 24-hour urine protein or Spot UPC ratio). Plan for delivery at 37 weeks unless severe features develop."
+    "subjective": "31F G1P0 at 34 weeks, found at a routine prenatal visit to have a blood pressure of 148/96 mmHg and 2+ protein on urine dipstick. She feels well. No headache, visual change, upper abdominal pain, breathlessness, or chest pain. Her feet and ankles swell a little by evening, but not her face or hands. The baby moves normally. No bleeding, fluid leak, or contractions. Her blood pressure was about 110/70 before and earlier in this pregnancy. She rushed up the stairs just before the visit. Normal ultrasounds, blood tests, and 1-hour glucose screen. First pregnancy. No high blood pressure, kidney disease, or diabetes. Prenatal vitamin with iron only, no allergies. Her mother developed mild high blood pressure in her late fifties. She wants to finish her last week at work and fears hospital admission or bed rest.",
+    "objective": "Vitals: BP 148/96, confirmed on a repeat 4 hours later; HR 78, RR 16, temperature 36.8 C, SpO2 99%. Well, visual fields full, optic discs normal, lungs clear. Uterus soft, fundal height 34 cm, fetal heart rate 145, reactive nonstress test. No right upper quadrant or epigastric tenderness. Leg edema 1+, reflexes 2+, no clonus. Cervix closed, no blood or fluid. Urine dipstick protein 2+. Same-day tests when ordered: urine protein-to-creatinine ratio 0.62, platelets 186,000/uL, creatinine 0.7 mg/dL, AST 24, ALT 20.",
+    "assessment": "Preeclampsia without severe features at 34 weeks. Two readings of 140/90 or higher at least 4 hours apart after 20 weeks, with a protein-to-creatinine ratio of 0.3 or more, make the diagnosis. Rushing up the stairs does not explain a reading that is still high 4 hours later. No reading reaches 160/110, she has no headache, visual change, or upper abdominal pain, and platelets, creatinine, and liver enzymes are normal, so there are no severe features today. This can change within days. Her earlier normal pressures argue against chronic hypertension.",
+    "plan": "1. Keep her today for a full first assessment under Obstetrics: repeat blood pressures, CBC with platelets, creatinine, AST and ALT, urine protein-to-creatinine ratio, a nonstress test, and an ultrasound for growth and amniotic fluid. 2. If the pressures stay below 160/110, the tests are normal, and the baby is well, decide with her between hospital care and close outpatient care. Outpatient care is safe only if she can measure her pressure at home, keep every visit, and reach the hospital quickly. 3. Follow-up until birth: blood pressure at home every day and in clinic at least once a week, blood tests every week, a nonstress test once or twice a week with a weekly fluid check, and a growth ultrasound every 3 to 4 weeks. Do not repeat the urine protein, because its amount does not change the plan. 4. Plan delivery at 37 weeks 0 days, which is 3 weeks from now. Vaginal birth is the aim; preeclampsia alone is not a reason for a C-section. If delivery looks likely before 37 weeks, discuss betamethasone for the baby's lungs with Obstetrics. 5. She does not need a blood pressure tablet at 148/96. A pressure of 160/110 or higher that lasts 15 minutes is an emergency: give IV labetalol, IV hydralazine, or oral immediate-release nifedipine within 30 to 60 minutes. Avoid labetalol if she has asthma. 6. If severe features appear, admit her, give magnesium sulfate to prevent seizures, and deliver without waiting for 37 weeks, because she is already at 34 weeks. Magnesium is not needed now. 7. Strict bed rest does not help and raises the risk of blood clots. Suggest starting leave now or working from home, because of the frequent checks, and write the work note. 8. She must call and come in at once for a reading of 160/110, severe headache, visual change, pain under the ribs, breathlessness, face or hand swelling, bleeding, contractions, or fewer baby movements. She should avoid NSAIDs before the birth. 9. Preeclampsia can start or get worse after birth. Check her pressure within 72 hours and again 7 to 10 days after birth. In the next pregnancy, start aspirin 81 mg daily between 12 and 28 weeks, best before 16 weeks. Tell her primary care doctor, because the risk of later high blood pressure and heart disease is higher."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Pre-eclampsia mild",
-    "Select appropriate diagnostic workup for Pre-eclampsia mild",
-    "Implement evidence-based management plan: Close monitoring of BP and fetal growth, deliver at 37 weeks"
+    "Diagnose preeclampsia with two readings 4 hours apart plus proteinuria, and list the severe features to look for",
+    "Assess mother and baby the same day, and plan weekly blood tests, fetal testing, and delivery at 37 weeks",
+    "Explain to a patient who feels well why she needs close follow-up, and which signs mean she must come in at once"
   ],
   "teaching": {
-    "diagnosis": "Preeclampsia (mild/without severe features)",
-    "one_liner": "Pregnant patient at 34 weeks with confirmed blood pressure of 148/96 mmHg and proteinuria.",
+    "diagnosis": "Preeclampsia without severe features",
+    "one_liner": "31-year-old G1P0 at 34 weeks who feels well, with BP 148/96 confirmed 4 hours later and a urine protein-to-creatinine ratio of 0.62, without severe features.",
     "differentials": [
-      "Chronic hypertension",
-      "Gestational hypertension",
-      "Renal disease"
+      "Gestational hypertension: the same blood pressure but no proteinuria or organ involvement",
+      "Chronic hypertension: high before 20 weeks; hers was about 110/70",
+      "White coat or exertion effect: does not last 4 hours or cause proteinuria",
+      "Kidney disease: proteinuria earlier in pregnancy, blood in the urine, or high creatinine"
     ],
     "red_flags": [
-      "New hypertension after 20 weeks with proteinuria; assess urgently for progression to severe features"
+      "BP of 160/110 or higher — treat within 30 to 60 minutes",
+      "New headache or visual change — risk of seizure or stroke",
+      "Pain under the right ribs — liver involvement or HELLP syndrome",
+      "Platelets below 100,000 or rising liver enzymes — severe features",
+      "Fewer baby movements, bleeding, or contractions — fetal distress or placental abruption"
     ],
     "must_ask": [
       {
@@ -137,7 +143,7 @@
       },
       {
         "objective": "Explain monitoring plan and delivery timing",
-        "say": "We'll monitor your blood pressure and the baby's growth closely, and plan delivery around 37 weeks.",
+        "say": "We'll check your blood pressure, blood tests, and the baby very closely, and plan the birth at 37 weeks, or sooner if things get worse.",
         "domains": [
           "expectations"
         ],
@@ -145,6 +151,203 @@
           "close monitoring",
           "delivery timing"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "148/96",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in for my regular prenatal checkup, but the nurse told me my blood pressure was 148 over 96 and they found protein in my urine.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I am exactly 34 weeks pregnant today, and my due date is six weeks from now.",
+        "topic": "Gestational age and due date"
+      },
+      {
+        "answer": "I have attended every scheduled prenatal checkup on time, and all my visits up until today were completely normal.",
+        "topic": "Prenatal care history"
+      },
+      {
+        "answer": "I have not had any falls, abdominal trauma, recent sex, or strenuous physical exertion.",
+        "topic": "Precipitating events or trauma"
+      },
+      {
+        "answer": "No, I have not noticed any vaginal bleeding, spotting, or blood clots.",
+        "topic": "Vaginal bleeding"
+      },
+      {
+        "answer": "No, my belly feels soft and relaxed, with no painful cramps or tightening contractions.",
+        "topic": "Abdominal pain or contractions"
+      },
+      {
+        "answer": "No, I have not had any fluid or water leaking from my vagina.",
+        "topic": "Vaginal fluid leakage"
+      },
+      {
+        "answer": "Yes, the baby has been moving around normally and actively today, just like usual.",
+        "topic": "Fetal movement"
+      },
+      {
+        "answer": "No, I have not had any headaches at all.",
+        "topic": "Headache"
+      },
+      {
+        "answer": "No, my vision has been completely clear with no blurriness, dark spots, or flashes of light.",
+        "topic": "Vision changes"
+      },
+      {
+        "answer": "No, I do not have any pain under my ribs, in my stomach, or on my right side.",
+        "topic": "Epigastric or right upper quadrant pain"
+      },
+      {
+        "answer": "My feet and ankles swell up a little bit by the end of the day, but my face and hands have not felt puffy.",
+        "topic": "Swelling in legs or face"
+      },
+      {
+        "answer": "No, I have not had any shortness of breath, chest tightness, or racing heartbeats.",
+        "topic": "Shortness of breath or chest pain"
+      },
+      {
+        "answer": "No, I have not felt dizzy, lightheaded, or faint.",
+        "topic": "Dizziness or syncope"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or foul-smelling vaginal discharge.",
+        "topic": "Fever or unusual discharge"
+      },
+      {
+        "answer": "All my ultrasounds have been normal; at 20 weeks the baby was growing well and the placenta was in a safe location.",
+        "topic": "Prior ultrasound results"
+      },
+      {
+        "answer": "Before this pregnancy and during my earlier visits, my blood pressure was always around 110 over 70.",
+        "topic": "Baseline blood pressure history"
+      },
+      {
+        "answer": "All my earlier blood tests and my one-hour glucose screening for gestational diabetes came back normal.",
+        "topic": "Prenatal lab screening results"
+      },
+      {
+        "answer": "No, I haven't had excessive thirst or frequent urination, and I've gained about 22 pounds steadily so far.",
+        "topic": "Thirst and gestational weight gain"
+      },
+      {
+        "answer": "This is my very first pregnancy; I have never been pregnant before and have had no miscarriages.",
+        "topic": "Past obstetric history"
+      },
+      {
+        "answer": "I have never had high blood pressure, diabetes, kidney disease, or any chronic health conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I only take a daily prenatal multivitamin with iron; I don't take any prescription or over-the-counter medicines.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol and have never used any recreational drugs.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "I work as an accountant at an office and live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother developed mild high blood pressure in her late fifties, but no one in my family had hypertension during pregnancy.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I had to sprint up the stairs because I was running late from heavy traffic, so I figured my pressure was temporarily high from all that rushing.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am worried you are going to admit me or put me on strict bed rest today, right when I have one final week left at work to finish my projects.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I am hoping that if I sit quietly for a few minutes we can take my blood pressure again and I will be cleared to go home.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, well-appearing pregnant female sitting comfortably in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 148/96 mmHg, heart rate 78 beats/min, respiratory rate 16 breaths/min, temperature 36.8°C, oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Visual fields full to confrontation; fundoscopy shows sharp optic disc margins with no papilledema, hemorrhages, or exudates.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with normal vesicular breath sounds and no crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Gravid abdomen consistent with a third-trimester gestation; fundal height measures 34 cm.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Fetal heart rate is 145 beats/min with regular rhythm; normal active bowel sounds heard throughout maternal abdomen.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Uterus is soft and non-tender with no contractions; abdomen is soft without right upper quadrant or epigastric tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "1+ pitting edema noted over the bilateral lower legs and ankles; no calves tenderness or erythema.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Patellar and Achilles deep tendon reflexes are 2+ bilaterally with no inducible clonus.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Sterile speculum exam shows a closed cervix with no vaginal bleeding, fluid pooling, or discharge.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
       }
     ]
   }

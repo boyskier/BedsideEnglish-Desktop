@@ -7,13 +7,13 @@
   "age": 45,
   "gender": "male",
   "chief_complaint": "chronic cough, night sweats, and weight loss",
-  "hpi_details": "45M presents with a 4-week history of a productive cough (sometimes with blood streaks), drenching night sweats, fatigue, and a 10-pound weight loss. He recently emigrated from Southeast Asia.",
+  "hpi_details": "45M presents with a 4-week history of a cough that is getting worse, with a spoonful or two of thick yellowish phlegm a day. For the past week the phlegm has had streaks of bright red blood, never a large amount. He feels feverish most afternoons, has had drenching night sweats for 3 weeks, and has lost 10 pounds in a month with poor appetite. He is tired, gets winded more easily, and his right chest is sore when he coughs. He moved from Southeast Asia 6 months ago and has never been treated for tuberculosis. Some of his roommates also have a lingering cough.",
   "ideas": "thinks he has lung cancer",
   "concerns": "worried about infecting his family",
   "expectations": "wants a chest X-ray",
-  "pmh": "None",
+  "pmh": "No chronic illness, surgery, or hospital stay. Never diagnosed with or treated for tuberculosis. No known allergies.",
   "medications": "None",
-  "social_hx": "Recent immigrant, living in a crowded apartment",
+  "social_hx": "Moved from Southeast Asia 6 months ago. Shares a crowded two-bedroom apartment with 4 other adults, some of whom cough. Warehouse and maintenance worker. Smoked half a pack a day for about 10 years, quit 5 years ago. One or two beers a month, no drug use.",
   "investigation_events": [
     {
       "id": "urgent_chest_xray",
@@ -38,9 +38,12 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Active Pulmonary Tuberculosis (TB)",
+    "topic": "Suspected Active Pulmonary Tuberculosis evaluation and management",
     "core_concepts": [
-      "Classic symptoms: chronic cough (>2-3 weeks), hemoptysis, weight loss, fever, night sweats."
+      "Pulmonary TB typically causes weeks of cough, fever, night sweats, and weight loss. Blood streaks often come from inflamed or cavitary lung.",
+      "TB spreads through the air. A cavity holds many bacteria, so this patient is probably very contagious.",
+      "Many people who moved from high-incidence countries fall ill when an old silent infection reactivates, often within the first years after arrival.",
+      "NAAT gives an answer within hours to days, while culture takes weeks but is needed for drug susceptibility."
     ],
     "diagnostic_clues": [
       "Hemoptysis",
@@ -48,17 +51,29 @@
       "Endemic area origin"
     ],
     "common_misconceptions": [
-      "Assuming a negative PPD or IGRA rules out active TB in a severely ill or immunocompromised patient."
+      "\"A negative skin test or IGRA rules out active TB.\" Both can be negative in active disease, especially with malnutrition or HIV.",
+      "\"A negative smear means it is not TB.\" Many culture-positive patients have a negative smear.",
+      "\"A standard mask protects staff.\" Staff need an N95 or higher; the surgical mask is for the patient.",
+      "\"Treatment must wait for the culture.\" When suspicion is high, it starts after samples are taken."
     ],
     "dangerous_errors": [
-      "Failing to place the patient in airborne isolation (negative pressure room) immediately upon suspicion."
+      "Leaving him in the waiting room or a shared room without a mask.",
+      "Giving a fluoroquinolone for \"pneumonia\", which can hide TB and lead to resistance.",
+      "Starting a single TB drug, which quickly selects resistant bacteria.",
+      "Sending him back to the crowded apartment without the health department.",
+      "Skipping the HIV test or the baseline liver and vision checks."
     ],
     "management_principles": [
-      "Airborne isolation, Chest X-ray, Sputum AFB smears and cultures, GeneXpert."
+      "Airborne isolation first, then three sputum samples with NAAT.",
+      "HIV test, liver tests, creatinine, and vision check before or with the first dose.",
+      "Isoniazid, rifampin, pyrazinamide, and ethambutol for 2 months, then isoniazid and rifampin for at least 4 months, with pyridoxine.",
+      "Directly observed therapy, same-day report, and contact testing.",
+      "Monthly checks for liver injury, vision change, and sputum response."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A 4-month course with rifapentine and moxifloxacin is an alternative for some adults with drug-susceptible TB.",
+      "With HIV, the timing of antiretroviral treatment and the rifampin interactions need a specialist.",
+      "Lung cancer and TB can occur together, so a shadow that does not clear needs CT and biopsy."
     ],
     "source_refs": [
       {
@@ -68,23 +83,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "45M with a chronic productive cough, hemoptysis, night sweats, and weight loss. Recent immigrant.",
-    "objective": "Thin, cachectic appearing. Bronchial breath sounds and crackles in the right upper lobe.",
-    "assessment": "Suspected Active Pulmonary Tuberculosis.",
-    "plan": "Immediate airborne isolation. STAT Chest X-ray. Order 3 sputum AFB smears/cultures and NAAT. Notify public health."
+    "subjective": "45M with 4 weeks of worsening cough with yellowish phlegm, one week of blood streaks, afternoon fevers, 3 weeks of drenching night sweats, and a 10-pound weight loss in a month. More tired and winded, right chest sore with coughing. No large bleed. Moved from Southeast Asia 6 months ago; shares a two-bedroom apartment with 4 adults, some of whom cough. Never treated for TB. Ex-smoker (half a pack a day for 10 years, quit 5 years ago). No medicines or allergies. Fears lung cancer and infecting others; wants a chest X-ray.",
+    "objective": "Temperature 37.8°C, HR 88, BP 118/76, RR 18, SpO2 97% on room air. Thin and cachectic, not in distress. Mild conjunctival pallor. No enlarged neck nodes, no clubbing. Right upper lung: dull to percussion, bronchial breath sounds, coarse crackles. Chest X-ray: right upper-lobe cavity with patchy infiltrate around it. Sputum AFB smear, culture, and NAAT pending.",
+    "assessment": "Suspected active pulmonary tuberculosis, not yet confirmed: weeks of cough with blood streaks, night sweats, and weight loss, recent arrival from a high-incidence area, and a right upper-lobe cavity. A cavity means he is probably very contagious, and 4 adults share his apartment. Suspicion is high enough to start treatment once sputum has been collected. Oxygen level is normal and bleeding is small. DDx: lung cancer (ex-smoker, age 45), lung abscess, nontuberculous mycobacteria, fungal infection such as histoplasmosis. HIV status is unknown.",
+    "plan": "1. Now: surgical mask on him, airborne infection isolation (negative-pressure) room with the door closed, and N95 or higher respirators for all staff. Do not wait for sputum results. 2. Admit: he shares a crowded apartment and cannot isolate there. 3. Before the first TB dose, collect 3 sputum samples at least 8 hours apart, one of them early in the morning, for AFB smear and culture. Send NAAT with rifampin-resistance testing on the first. 4. Same day: HIV test, CBC (he looks pale), liver tests, creatinine, glucose and HbA1c, hepatitis B and C tests. Record his weight, visual acuity, and red-green color vision. 5. Start four drugs once samples are collected, if the TB specialist agrees; a negative smear does not exclude TB. Once a day by weight: isoniazid 5 mg/kg (max 300 mg); rifampin 10 mg/kg (max 600 mg); pyrazinamide 1,000 mg if under 56 kg or 1,500 mg if 56-75 kg; ethambutol 800 mg or 1,200 mg for the same weights. Add pyridoxine 25-50 mg a day because he is malnourished. 6. Usual course: four drugs for 2 months, then isoniazid and rifampin for 4 months; 7 months if the cavity was present and the 2-month culture is still positive. Stop ethambutol only when the germ is known to be sensitive. If rifampin resistance is found, call a TB expert before changing drugs. 7. Report to the health department today and arrange directly observed therapy. Ask them to test the 4 roommates, close family, and close coworkers now and, if negative, again 8-10 weeks after the last contact. Small children and people with weak immunity come first. The coughing roommates need a chest X-ray and sputum tests now. 8. Safety: monthly visits with weight, vision check, and sputum culture; liver tests again if the first are abnormal or symptoms appear. He must stop the tablets and call the same day for vomiting, yellow eyes, dark urine, belly pain, or a change in vision. No alcohol. Orange urine and tears are harmless. Check every new medicine against rifampin. 9. If he coughs up more than streaks: call the senior doctor at once, lay him on his right side, give oxygen, cross-match blood, and call ICU and interventional radiology. 10. Tell him: \"Your X-ray shows a hollow area in the lung. Tuberculosis is the most likely cause, and it can be cured. I can't rule out cancer yet, so we will keep checking.\" If sputum tests are negative or the shadow does not shrink: chest CT and bronchoscopy. 11. Discharge only with the health department's agreement: safe place to stay, treatment tolerated for at least 5 days, clinical improvement, and drug supply arranged. No work or visitors until they clear him. TB clinic within 1 week."
   },
   "learning_objectives": [
-    "Identify classic symptoms of active TB and implement prompt infection control."
+    "Recognize possible TB and start airborne isolation before any test result",
+    "Collect three sputum samples with NAAT, and test for HIV",
+    "Start and monitor weight-based four-drug treatment",
+    "Explain contact testing and isolation without blame"
   ],
   "teaching": {
-    "diagnosis": "Active Pulmonary Tuberculosis",
-    "one_liner": "Chronic cough with hemoptysis, night sweats, and weight loss in a patient from an endemic area.",
+    "diagnosis": "Suspected Active Pulmonary Tuberculosis",
+    "one_liner": "Weeks of cough with blood streaks, night sweats, weight loss, and an upper-lobe cavity in a man from a high-incidence area: isolate first, then test and treat.",
     "differentials": [
       "Lung cancer",
       "Histoplasmosis"
     ],
     "red_flags": [
-      "Massive hemoptysis"
+      "Coughing up more than streaks of blood — a vessel in the cavity may be eroded; airway emergency",
+      "Fast breathing or falling oxygen — widespread TB, collapsed lung, or large bleed",
+      "Severe headache, stiff neck, or confusion — TB meningitis",
+      "Yellow eyes, vomiting, or dark urine on treatment — liver injury from TB drugs"
     ],
     "must_ask": [
       {
@@ -143,6 +164,189 @@
           "massive hemoptysis",
           "large amount blood"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 88,
+      "rr": 18,
+      "spo2": 97,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "I've had this persistent cough for about four weeks now, and I've been losing weight without trying.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The cough started about a month ago and has gradually become more frequent and heavier.",
+        "topic": "Cough onset and duration"
+      },
+      {
+        "answer": "It didn't start after a cold or the flu, and I've never had a cough last this long before.",
+        "topic": "Onset trigger and prior episodes"
+      },
+      {
+        "answer": "I bring up a spoonful or two of thick yellowish phlegm every day. It doesn't smell bad.",
+        "topic": "Sputum character and volume"
+      },
+      {
+        "answer": "Over the past week I've noticed streaks of bright red blood mixed in the mucus, but never mouthfuls or cups of blood.",
+        "topic": "Blood in phlegm"
+      },
+      {
+        "answer": "I cough throughout the entire day and night, and lying down flat doesn't seem to make it worse.",
+        "topic": "Diurnal pattern and posture"
+      },
+      {
+        "answer": "No, I don't have coughing fits I can't stop, and I don't throw up after coughing.",
+        "topic": "Paroxysmal cough and whooping"
+      },
+      {
+        "answer": "Dusty places make me clear my throat, but cold air, exercise, and pets don't set it off.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "I haven't heard any whistling or wheezing sounds, though I get tired and winded more easily lately.",
+        "topic": "Wheezing and shortness of breath"
+      },
+      {
+        "answer": "I haven't checked with a thermometer, but I feel flushed and feverish almost every late afternoon.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "Yes, almost every night for the past three weeks I wake up drenched in sweat and need to change my clothes and sheets.",
+        "topic": "Night sweats"
+      },
+      {
+        "answer": "I have lost about ten pounds over the past month because my appetite has completely dropped off.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "My chest feels somewhat sore and achy on the right side when I cough hard, but there is no sharp stabbing pain when I breathe in.",
+        "topic": "Chest pain with breathing"
+      },
+      {
+        "answer": "No, my nose isn't runny or stuffy, and nothing drips down the back of my throat.",
+        "topic": "Post-nasal drip symptoms"
+      },
+      {
+        "answer": "No heartburn, no sour taste coming up, and no lump in my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I can sleep comfortably on one pillow, and my feet and legs have not become swollen.",
+        "topic": "Orthopnea and leg swelling"
+      },
+      {
+        "answer": "No, I don't take anything for blood pressure. I don't take any regular medicine.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "I have never been diagnosed with or treated for tuberculosis, but it was common where I grew up in Southeast Asia.",
+        "topic": "Tuberculosis history and exposure"
+      },
+      {
+        "answer": "A couple of roommates in my apartment have had lingering coughs, though none have mentioned a specific medical diagnosis.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I do maintenance and warehouse work. I'm not around a lot of stone dust, chemicals, birds, or mold.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I've never had asthma, hay fever, or eczema.",
+        "topic": "Allergic disease history"
+      },
+      {
+        "answer": "I've always been healthy. No doctor has ever told me I have a long-term illness.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had surgery, and I've never stayed in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter cough syrups, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I used to smoke about half a pack a day for roughly ten years, but I completely quit five years ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional beer once or twice a month, and I have never used illicit drugs.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "I moved here from Southeast Asia about six months ago and currently live in a crowded two-bedroom apartment with four other adults.",
+        "topic": "Living situation and immigration"
+      },
+      {
+        "answer": "Both of my parents are alive in their seventies with high blood pressure, and there is no family history of lung disease or cancer.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "With the blood and the weight loss, I'm terrified it's lung cancer. And I'm scared I could give something to my roommates and my family. I'd really like a chest X-ray.",
+        "topic": "Patient ideas, concerns, and expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Thin, cachectic-appearing male who looks fatigued but is in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/76 mmHg, heart rate 88 beats per minute, respiratory rate 18 breaths per minute, temperature 37.8°C, and oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor without scleral icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa pink without discharge; posterior pharynx clear without erythema, cobblestoning, or post-nasal drainage.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical or supraclavicular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrical chest wall expansion; increased tactile fremitus over the right upper lung field without chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion over the right upper lung zone; resonant across all other lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Bronchial breath sounds and coarse crackles over the right upper lobe; normal vesicular breath sounds without wheezes in all other fields.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, or peripheral pitting edema in the lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

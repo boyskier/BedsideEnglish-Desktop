@@ -179,6 +179,13 @@ def test_a_derived_closing_leaves_the_clinical_content_blank():
                for line in plan_lines)
 
 
+def test_a_suspected_diagnosis_is_spoken_without_the_label():
+    built = card(teaching={"diagnosis": "Suspected Biliary Colic"})
+    explain = built.closing.lines_for(ob.ClosingMove.EXPLAIN)[0]
+    assert explain.say == "Based on what you've told me, I think this is Biliary Colic."
+    assert built.diagnosis == "Suspected Biliary Colic"
+
+
 def test_a_derived_closing_always_makes_all_four_moves():
     built = card(reference_soap={"assessment": "Contact Dermatitis"})
     assert built.closing.moves == list(ob.ClosingMove)

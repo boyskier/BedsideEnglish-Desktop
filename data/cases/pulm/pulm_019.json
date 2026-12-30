@@ -6,50 +6,53 @@
   "patient_name": "Mr. Campbell",
   "age": 67,
   "gender": "male",
-  "chief_complaint": "severe shortness of breath, coughing up pink frothy fluid, and choking 2 hours after waking up",
-  "hpi_details": "Presents via emergency ambulance in severe acute respiratory distress, sitting upright leaning forward, unable to speak in full sentences. His frightened wife reports he went to bed feeling entirely well, but woke up abruptly 2 hours ago gasping for air, coughing violently, and producing copious amounts of pink, frothy, blood-tinged liquid from his mouth. Complains of intense pressure across his chest and feeling completely suffocated. Has a history of anterior myocardial infarction 6 years ago and poorly controlled hypertension.",
-  "ideas": "thinks his heart pump has failed completely causing fluid to back up and drown his lungs from the inside",
-  "concerns": "terrified he is drowning in his own fluids and will die within minutes without emergency help",
-  "expectations": "wants emergency IV water pills, high-pressure oxygen, and immediate relief",
-  "pmh": "previous anterior myocardial infarction 6 years ago, hypertension, chronic kidney disease stage 3",
-  "medications": "ramipril 10mg OD, bisoprolol 5mg OD, furosemide 40mg OD",
-  "social_hx": "ex-smoker, zero alcohol, retired bus driver, lives with wife",
-  "investigation_events": [{"id":"acute_pulmonary_edema_workup","title":"STAT acute pulmonary oedema results","order_terms":["chest x ray","chest x-ray","cxr","ecg","ekg","abg","arterial blood gas","nt-probnp","bnp","troponin"],"availability_message":"The STAT cardiopulmonary results are now available; ventilatory support and treatment of severe hypertension should not be delayed.","results":[{"id":"chest_xray","test":"Portable chest radiograph","value":"Bilateral perihilar bat-wing air-space opacities, Kerley B lines, cardiomegaly, and small bilateral pleural effusions","flag":"critical","collected_at":"At emergency presentation"},{"id":"ecg","test":"12-lead ECG","value":"Sinus tachycardia with old anterior Q waves and new lateral ST-segment depression","flag":"critical","collected_at":"At emergency presentation"},{"id":"arterial_blood_gas","test":"Arterial blood gas on room air","value":"pH 7.28; PaO2 48 mmHg; lactate 4.1 mmol/L","flag":"critical","specimen":"Arterial blood","collected_at":"At emergency presentation"},{"id":"nt_probnp","test":"NT-proBNP","value":"6,420","unit":"pg/mL","reference_range":"<125","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"}]}],
+  "chief_complaint": "severe shortness of breath and coughing up pink frothy fluid since he woke up 2 hours ago",
+  "hpi_details": "Brought by ambulance in severe respiratory distress, sitting upright and able to say only a few words at a time. His frightened wife reports that he had no trouble breathing at bedtime, but woke up suddenly 2 hours ago gasping, coughing violently, and bringing up large amounts of pink, frothy fluid. Crushing pressure across the chest, pounding heart, lightheaded, cannot lie flat. For 1 week both ankles have been swollen, with 3 kg (about 7 lb) weight gain; less urine for 2 days. Salty soup and a lot of water yesterday. No fever, fainting, one-sided leg swelling, or painkillers.",
+  "ideas": "thinks his heart has failed and fluid is backing up and drowning his lungs",
+  "concerns": "terrified he will suffocate within minutes without emergency help",
+  "expectations": "wants IV water pills, high-pressure oxygen, and immediate relief",
+  "pmh": "Anterior heart attack with stents 6 years ago, poorly controlled hypertension, chronic kidney disease stage 3. No asthma or COPD. No drug allergies.",
+  "medications": "Ramipril 10 mg, bisoprolol 5 mg, and furosemide 40 mg, each once every morning",
+  "social_hx": "Smoked 1 pack a day for 25 years, stopped 6 years ago. No alcohol. Retired bus driver, lives with his wife. Father died of a heart attack in his sixties.",
+  "investigation_events": [{"id":"acute_pulmonary_edema_workup","title":"STAT acute pulmonary edema results","order_terms":["chest x ray","chest x-ray","cxr","ecg","ekg","abg","arterial blood gas","nt-probnp","bnp","troponin"],"availability_message":"The STAT cardiopulmonary results are now available; ventilatory support and treatment of severe hypertension should not be delayed.","results":[{"id":"chest_xray","test":"Portable chest radiograph","value":"Bilateral perihilar bat-wing air-space opacities, Kerley B lines, cardiomegaly, and small bilateral pleural effusions","flag":"critical","collected_at":"At emergency presentation"},{"id":"ecg","test":"12-lead ECG","value":"Sinus tachycardia with old anterior Q waves and new lateral ST-segment depression","flag":"critical","collected_at":"At emergency presentation"},{"id":"arterial_blood_gas","test":"Arterial blood gas on room air","value":"pH 7.28; PaO2 48 mmHg; lactate 4.1 mmol/L","flag":"critical","specimen":"Arterial blood","collected_at":"At emergency presentation"},{"id":"nt_probnp","test":"NT-proBNP","value":"6,420","unit":"pg/mL","reference_range":"<125","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"}]}],
   "clinical_knowledge": {
-    "topic": "Acute Cardiogenic Pulmonary Oedema evaluation and management",
+    "topic": "Acute Cardiogenic Pulmonary Edema evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Cardiogenic Pulmonary Oedema is essential for appropriate diagnostic workup and treatment.",
-      "Clinical history, severity assessment, and targeted testing must be interpreted together rather than relying on one symptom alone.",
-      "Provide immediate upright positioning, oxygen only when hypoxaemic, and ventilatory support when needed.",
-      "Management should follow local pathways and account for patient-specific comorbidity and clinical severity."
+      "High pressure in the left heart pushes fluid into the air spaces. In severe hypertension the main problem is resistance in the arteries, so nitroglycerin and ventilation help fastest.",
+      "Pink frothy sputum, S3, raised neck veins, and crackles in all zones indicate the heart as the cause.",
+      "Always look for the trigger: heart attack, rhythm problem, valve failure, severe hypertension, salt, missed medicine, or kidney failure.",
+      "NT-proBNP supports the diagnosis but is also raised by kidney disease and age."
     ],
     "diagnostic_clues": [
-      "Chief complaint: severe shortness of breath, coughing up pink frothy fluid, and choking 2 hours after waking up",
-      "Key HPI features: Presents via emergency ambulance in severe acute respiratory distress, sitting upright leaning forward, unable to speak in full sentences. His frightened wife reports he went to bed feeling entirely well, but woke up abruptly 2 hours ago gasping for air, coughing violently, and producing copious amounts of pink, frothy, blood-tinged liquid from his mouth. Complains of intense pressure across his chest and feeling completely suffocated. Has a history of anterior myocardial infarction 6 years ago and poorly controlled hypertension.",
-      "Objective/examination findings: Perform focused examination, vital-sign assessment, and diagnosis-specific investigations.",
-      "Relevant background/PMH: previous anterior myocardial infarction 6 years ago, hypertension, chronic kidney disease stage 3",
-      "Current medications: ramipril 10mg OD, bisoprolol 5mg OD, furosemide 40mg OD"
+      "Chief complaint: severe shortness of breath and coughing up pink frothy fluid since he woke up 2 hours ago",
+      "Key HPI features: Brought by ambulance in severe respiratory distress, sitting upright and able to say only a few words at a time. His frightened wife reports that he had no trouble breathing at bedtime, but woke up suddenly 2 hours ago gasping, coughing violently, and bringing up large amounts of pink, frothy fluid. Crushing pressure across the chest, pounding heart, lightheaded, cannot lie flat. For 1 week both ankles have been swollen, with 3 kg (about 7 lb) weight gain; less urine for 2 days. Salty soup and a lot of water yesterday. No fever, fainting, one-sided leg swelling, or painkillers.",
+      "Objective/examination findings: BP 195/110, HR 122, RR 34, SpO2 81% on room air, Temp 36.5°C. Sitting bolt upright, cold, sweating, central and peripheral cyanosis, using accessory muscles. Neck veins 6 cm above the sternal angle. Loud S3, no murmur. Coarse bubbling crackles in all lung zones with wheeze, dull lung bases. Pitting edema to the mid-shins on both sides, calves equal and not tender.",
+      "Relevant background/PMH: Anterior heart attack with stents 6 years ago, poorly controlled hypertension, chronic kidney disease stage 3. No asthma or COPD. No drug allergies.",
+      "Current medications: Ramipril 10 mg, bisoprolol 5 mg, and furosemide 40 mg, each once every morning"
     ],
     "common_misconceptions": [
-      "Assuming a mild or atypical presentation rules out Acute Cardiogenic Pulmonary Oedema.",
-      "Relying on a single normal test result to prematurely exclude serious pathology.",
-      "Equating transient symptom improvement with resolution of the underlying condition.",
-      "Failing to consider clinically important alternative diagnoses."
+      "\"Furosemide is the first and most important drug.\" At 195/110 ventilation and nitroglycerin act faster.",
+      "\"Wheezing means asthma.\" Edema in the airways also causes wheeze; he has no asthma.",
+      "\"Morphine calms and helps.\" It can stop his breathing and is no longer routine.",
+      "\"He was well at bedtime, so it came from nowhere.\" Ankle swelling and 3 kg in a week were the warning."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation.",
-      "Prematurely discharging or reassuring the patient before appropriate assessment.",
-      "Starting treatment without considering contraindications, interactions, or organ function.",
-      "Ignoring critical warning signs: Severe respiratory distress or hypoxaemia."
+      "Laying him flat for an X-ray or a line.",
+      "Waiting for blood results before mask ventilation and nitroglycerin.",
+      "Giving nitroglycerin without asking about sildenafil or with low blood pressure.",
+      "Treating only the lungs and missing a heart attack on the ECG."
     ],
     "management_principles": [
-      "Provide immediate upright positioning, oxygen only when hypoxaemic, and ventilatory support when needed.",
-      "Treat congestion and the precipitant with urgent senior assessment, diuretics, and vasodilators when clinically appropriate.",
-      "Evaluate for acute coronary syndrome, arrhythmia, hypertensive emergency, and renal dysfunction."
+      "Upright, oxygen, and CPAP or bilevel ventilation within minutes.",
+      "Nitroglycerin under the tongue, then IV, with blood pressure limits.",
+      "Furosemide 80 mg IV, urine measured every hour.",
+      "ECG, troponin, aspirin, and cardiologist for the possible heart attack.",
+      "Prevention: triggers, heart failure medicine, daily weight, visit within 7 days."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With low blood pressure, nitroglycerin is dangerous; treat as cardiogenic shock.",
+      "New murmur with sudden edema suggests torn mitral valve support and needs a surgeon.",
+      "A dialysis patient without urine output needs urgent dialysis, not more furosemide."
     ],
     "source_refs": [
       {
@@ -59,28 +62,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "67M with prior MI and HTN presents with acute-onset severe nocturnal dyspnoea, pink frothy expectoration, orthopnoea, and acute respiratory distress.",
-    "objective": "Vitals: severe tachypnoea RR 34, tachycardia HR 122, severe hypoxaemia O2 sat 81% on room air, severe acute hypertension BP 195/110 mmHg (sympathetic surge). Physical exam: patient sitting bolt upright, cold clammy diaphoretic skin, marked peripheral cyanosis. Cardiovascular exam: JVP markedly elevated (+6 cm H2O), loud S3 gallop rhythm heard at apex. Respiratory auscultation: loud, coarse, bubbling inspiratory and expiratory crackles heard throughout all lung fields ('wet lungs' from apex to base), plus cardiac wheeze ('cardiac asthma'). Erect Chest X-ray (or portable): demonstrates classical Acute Pulmonary Oedema / Congestive Heart Failure signs ('ABCDE' -> Alveolar bat-wing/butterfly perihilar shadowing, Kerley B lines in costophrenic angles, Cardiomegaly, Dilated upper lobe pulmonary vessels / upper lobe diversion, and pleural Effusions). 12-lead ECG: sinus tachycardia, broad Q waves anteriorly, and acute ST-segment depressions in lateral leads (subendocardial ischemia). Bloods: NT-proBNP markedly elevated (>5000 pg/mL confirming acute cardiogenic pulmonary oedema), urgent troponin, U&Es, ABG (severe hypoxaemia with metabolic lactic acidosis).",
-    "assessment": "Acute Cardiogenic Pulmonary Oedema (Acute Decompensated Heart Failure triggered by hypertensive emergency / acute ischemia). DDx: Acute Respiratory Distress Syndrome (ARDS -> non-cardiogenic pulmonary oedema with normal PCWP and absent S3/JVP), severe COPD/asthma exacerbation (ruled out by pink frothy sputum and bat-wing CXR), acute bilateral pneumonia.",
-    "plan": "This is a medical emergency requiring immediate senior/emergency-team management. Keep the patient upright, continuously monitor oxygenation, ventilation, ECG, blood pressure, and renal function, and evaluate urgently for acute coronary syndrome, arrhythmia, hypertensive emergency, and other precipitants. Clinicians may provide oxygen for hypoxaemia and select non-invasive ventilation, diuretics, or vasodilators only after assessment of oxygenation, blood pressure, contraindications, renal function, and response. Escalate to critical care if respiratory failure, altered consciousness, shock, or failure of initial support develops."
+    "subjective": "67M with an earlier anterior heart attack, hypertension, and stage 3 kidney disease, woke 2 hours ago with extreme breathlessness, pink frothy sputum, and crushing chest pressure. One week of ankle swelling, 3 kg weight gain, less urine for 2 days, and salty food yesterday. Taking his medicines. Believes he is drowning.",
+    "objective": "BP 195/110, HR 122, RR 34, SpO2 81% on room air, Temp 36.5°C. Sitting bolt upright, cold, sweating, central and peripheral cyanosis, using accessory muscles. Neck veins 6 cm above the sternal angle. Loud S3, no murmur. Coarse bubbling crackles in all lung zones with wheeze, dull lung bases. Pitting edema to the mid-shins on both sides, calves equal and not tender. When requested: chest X-ray with bat-wing opacities, Kerley B lines, large heart, and small effusions; ECG with sinus tachycardia, old anterior Q waves, and new lateral ST depression; blood gas on room air pH 7.28, PaO2 48 mmHg, lactate 4.1 mmol/L (PaCO2 not reported); NT-proBNP 6,420 pg/mL. Troponin, creatinine, potassium, and echocardiogram not available yet.",
+    "assessment": "Acute cardiogenic pulmonary edema with respiratory failure and severe hypertension, on the basis of an old heart attack. Likely triggers: salt and fluid load with a week of fluid retention, and a possible new heart attack, because he has crushing chest pressure and new ST depression. High lactate comes from low oxygen and poor circulation; he is not in shock with this blood pressure, but this can change quickly. ARDS, pneumonia, and COPD do not explain the raised neck veins, S3, and edema. Acute aortic dissection and sudden mitral regurgitation must be considered; there is no murmur now.",
+    "plan": "1. Emergency team now, treat before X-ray and laboratory results. Sit him upright with legs down, monitor, defibrillator nearby, IV access. Oxygen at once, target SpO2 92-96%. 2. Noninvasive ventilation within minutes: CPAP 5-10 cm H2O, or bilevel 10-15 over 5 cm H2O if he tires or PaCO2 is high. Intubate if he becomes drowsy, stops breathing effectively, vomits repeatedly, or does not improve. 3. Nitroglycerin 0.4 mg under the tongue now, repeat every 5 minutes up to 3 doses until the IV runs; then IV from 50 mcg/min, raised every few minutes to 200 mcg/min under close blood pressure control. First goal: easier breathing and about 25% lower pressure, not a normal value. 4. Before nitroglycerin ask him or his wife about sildenafil or tadalafil. Do not give it with these drugs, with systolic pressure below 90, right ventricular infarction, or severe aortic stenosis. 5. Furosemide 80 mg IV slowly (he takes 40 mg daily and has kidney disease). Measure urine every hour; if it stays below 100 mL/hour, double the dose. It works more slowly than nitroglycerin and ventilation. 6. 12-lead ECG within 10 minutes and again after 15-30 minutes, troponin now and in 1-3 hours. Crushing pressure with new ST depression: aspirin 325 mg chewed, cardiologist now, and urgent coronary angiography if pain, heart failure, or ECG changes continue. Compare pulses and ask about tearing back pain before heparin. 7. Bedside echocardiogram: pumping function, valves, right heart, fluid around the heart. Creatinine, potassium, CBC, blood sugar, and a repeat blood gas with PaCO2 after 30-60 minutes. 8. No routine morphine: it can depress breathing and is linked to more intubation. Hold ramipril until kidney function and potassium are known. Do not start or increase a beta-blocker now; pause bisoprolol if he goes into shock. 9. Shock (systolic below 90, cold, confused): stop nitroglycerin, no fluid load, norepinephrine, shock team, and cardiac intensive care. 10. Speak in short sentences and ask yes-or-no questions: 'You are in the right place. This mask pushes the water out of your lungs. Nod if it is too tight.' Take the rest of the history from his wife. Ask her what he would want about intubation. 11. Cardiac intensive care, daily weight, kidney function, and potassium. Once stable, base treatment on ejection fraction: beta-blocker, an SGLT2 inhibitor if eGFR allows, spironolactone if potassium is normal, and ramipril or a change to sacubitril-valsartan (36 hours after the last ramipril). 12. Before he goes home with his wife: weigh every morning, call for a gain of 2-3 lb in a day or 5 lb in a week, avoid salty food such as canned soup, no NSAIDs, vaccines, cardiac rehabilitation. Visit within 7 days with kidney function and potassium. Call 911 for breathlessness lying down or chest pressure."
   },
   "learning_objectives": [
-    "Identify classical physical and radiographic signs of acute cardiogenic pulmonary oedema: pink frothy sputum, S3 gallop, and bat-wing CXR",
-    "Recognize the need for immediate clinician-led ventilatory and circulatory support in severe pulmonary oedema",
-    "Explain why diuretics and vasodilators require haemodynamic, renal, and contraindication assessment",
-    "Differentiate cardiogenic pulmonary oedema (high NT-proBNP, elevated JVP) from non-cardiogenic ARDS"
+    "Recognize cardiogenic pulmonary edema from pink froth, raised neck veins, S3, and crackles in all zones",
+    "Take a history from a patient who can say only a few words, using yes-or-no questions and his wife",
+    "Start ventilation, nitroglycerin, and furosemide with doses and blood pressure limits",
+    "Look for the trigger, first of all a heart attack, and explain differences from ARDS"
   ],
   "teaching": {
-    "diagnosis": "Acute Cardiogenic Pulmonary Oedema",
-    "one_liner": "Acute left-sided heart failure causing pulmonary fluid accumulation, severe dyspnoea, and pink frothy sputum.",
+    "diagnosis": "Acute Cardiogenic Pulmonary Edema",
+    "one_liner": "Sudden left heart failure that fills the lungs with fluid and causes extreme breathlessness and pink frothy sputum.",
     "differentials": [
-      "Acute coronary syndrome",
-      "ARDS",
-      "Severe asthma or COPD exacerbation"
+      "Acute coronary syndrome as the trigger",
+      "ARDS or severe pneumonia",
+      "Severe asthma or COPD exacerbation",
+      "Pulmonary embolism"
     ],
     "red_flags": [
-      "Severe respiratory distress or hypoxaemia",
-      "Hypotension, altered consciousness, or ongoing chest pain"
+      "Drowsiness or slower breathing without relief — exhaustion, intubation needed",
+      "Systolic pressure below 90 or cold and confused — cardiogenic shock",
+      "Continuing chest pressure or ST changes — heart attack",
+      "New murmur — acute valve failure",
+      "Little urine after furosemide — kidney failure or low output"
     ],
     "must_ask": [
       {
@@ -157,6 +164,184 @@
           "fluid overload",
           "urine output"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "195/110",
+      "hr": 122,
+      "rr": 34,
+      "spo2": 81,
+      "temp_c": 36.5
+    },
+    "history": [
+      {
+        "answer": "Can't... breathe. Woke up... choking. Pink foam...",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Two hours ago... woke me up.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "Even... sitting still. I'm... suffocating.",
+        "topic": "Severity of breathlessness"
+      },
+      {
+        "answer": "Getting worse. Never... this bad.",
+        "topic": "Course and previous episodes"
+      },
+      {
+        "answer": "Can't... lie down. I'd... drown.",
+        "topic": "Orthopnea and nocturnal dyspnea"
+      },
+      {
+        "answer": "Lying down. And... talking.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "Yes. Bubbling... wheezing.",
+        "topic": "Wheezing sounds"
+      },
+      {
+        "answer": "Coughing... nonstop. No fever.",
+        "topic": "Cough and fever"
+      },
+      {
+        "answer": "Crushing... whole chest.",
+        "topic": "Chest tightness and pain"
+      },
+      {
+        "answer": "Heart's... pounding. Dizzy. Didn't... pass out.",
+        "topic": "Palpitations and lightheadedness"
+      },
+      {
+        "answer": "Pink... foamy. A lot. Not... pure blood.",
+        "topic": "Pink frothy sputum"
+      },
+      {
+        "answer": "Ankles... swollen. A week. Gained... seven pounds.",
+        "topic": "Leg swelling and weight gain"
+      },
+      {
+        "answer": "No. Both legs... the same. No surgery... no flights.",
+        "topic": "Unilateral leg swelling and clot risks"
+      },
+      {
+        "answer": "Tired... lately. No bleeding.",
+        "topic": "Fatigue and bleeding signs"
+      },
+      {
+        "answer": "Scared. No... tingling.",
+        "topic": "Anxiety and numbness"
+      },
+      {
+        "answer": "Heart attack... six years ago. No asthma.",
+        "topic": "Previous heart or lung conditions"
+      },
+      {
+        "answer": "Took... my pills. Salty soup... yesterday. Lots of water.",
+        "topic": "Diet and fluid intake"
+      },
+      {
+        "answer": "Bad kidneys... stage three. Less urine... two days.",
+        "topic": "Kidney disease and urine output"
+      },
+      {
+        "answer": "No painkillers. Just... my pills.",
+        "topic": "Triggering medications"
+      },
+      {
+        "answer": "My heart... it's failing. Lungs... full of water.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm... going to die.",
+        "topic": "Fears and concerns"
+      },
+      {
+        "answer": "Oxygen... please. Water pill... in the vein.",
+        "topic": "Expectations for care"
+      },
+      {
+        "answer": "Heart attack. Blood pressure. Kidneys.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Stents... six years ago. Nothing else.",
+        "topic": "Past surgery and hospitalizations"
+      },
+      {
+        "answer": "Ramipril... ten. Bisoprolol... five. Furosemide... forty. Every morning.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No... allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Quit... six years ago. A pack a day... twenty-five years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No... alcohol.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "Retired. Bus driver. Live with... my wife.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "Dad... heart attack. In his sixties.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 195/110 mmHg, heart rate is 122 beats per minute, respiratory rate is 34 breaths per minute, oxygen saturation is 81% on room air, and body temperature is 36.5°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is sitting bolt upright and leaning forward in severe respiratory distress, with cold, clammy diaphoresis and marked central and peripheral cyanosis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent use of accessory respiratory muscles with suprasternal and intercostal retractions, without chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulsation is markedly elevated at approximately 6 cm above the sternal angle.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion at bilateral lung bases with resonant percussion elsewhere.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Loud, coarse, bubbling inspiratory and expiratory crackles throughout all lung zones bilaterally along with diffuse expiratory wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with a loud S3 gallop audible at the cardiac apex and no audible murmurs or pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral symmetrical two-plus pitting pretibial edema extending to the mid-shins.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are symmetric and soft without erythema, warmth, or tenderness on palpation.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

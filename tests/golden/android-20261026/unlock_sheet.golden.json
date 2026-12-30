@@ -1,0 +1,225 @@
+{
+  "python_source": "app/ui/unlock_sheet.py + app/api_keys.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"value": "AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_plain",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "   AIzaSyB1234567890abcdefghijklmnopqrstuv  "},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_surrounding_whitespace",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "GEMINI_API_KEY=AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_env_prefix_gemini",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "GOOGLE_API_KEY=AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_env_prefix_google",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "gemini_api_key=AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_env_prefix_case_insensitive",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "GEMINI_API_KEY=   AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_env_prefix_then_spaces",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_double_quotes",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "'AIzaSyB1234567890abcdefghijklmnopqrstuv'"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_single_quotes",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "GEMINI_API_KEY=\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_env_prefix_and_quotes",
+      "output_canon": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""
+    },
+    {
+      "args": {"value": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv'"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_mismatched_quotes_left_alone",
+      "output_canon": "\"\\\"AIzaSyB1234567890abcdefghijklmnopqrstuv'\""
+    },
+    {
+      "args": {"value": null},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_null",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"value": ""},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"value": "AIza with space"},
+      "fn": "normalize_pasted_gemini_key",
+      "project": "",
+      "id": "normalize_internal_space_preserved",
+      "output_canon": "\"AIza with space\""
+    },
+    {
+      "args": {"value": "AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_valid_aiza",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "GEMINI_API_KEY=AIzaSyB1234567890abcdefghijklmnopqrstuv"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_valid_after_env_prefix",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "\"AIzaSyB1234567890abcdefghijklmnopqrstuv\""},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_valid_after_quotes",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_long_token_without_aiza",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "AIzaShort"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_too_short",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "AIza 1234567890abcdefghijklmnopqrstuv"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_internal_space_rejected",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "AIza\t1234567890abcdefghijklmnopqrstuv"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_internal_tab_rejected",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "AIza\n1234567890abcdefghijklmnopqrstuv"},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_internal_newline_rejected",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": null},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": ""},
+      "fn": "looks_like_gemini_key",
+      "project": "",
+      "id": "gemini_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "sk-proj-abcdefghijklmnop"},
+      "fn": "looks_like_openai_key",
+      "project": "",
+      "id": "openai_valid_sk",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "sk-short"},
+      "fn": "looks_like_openai_key",
+      "project": "",
+      "id": "openai_sk_too_short",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"},
+      "fn": "looks_like_openai_key",
+      "project": "",
+      "id": "openai_long_token_without_sk",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": null},
+      "fn": "looks_like_openai_key",
+      "project": "",
+      "id": "openai_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "sk-ant-api03-abcdefghij"},
+      "fn": "looks_like_claude_key",
+      "project": "",
+      "id": "claude_valid_sk_ant",
+      "output_canon": "true"
+    },
+    {
+      "args": {"value": "sk-ant-x"},
+      "fn": "looks_like_claude_key",
+      "project": "",
+      "id": "claude_sk_ant_too_short",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": "sk-abcdefghij"},
+      "fn": "looks_like_claude_key",
+      "project": "",
+      "id": "claude_plain_sk_not_special_cased",
+      "output_canon": "false"
+    },
+    {
+      "args": {"value": null},
+      "fn": "looks_like_claude_key",
+      "project": "",
+      "id": "claude_null",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 31,
+  "module": "unlock_sheet"
+}

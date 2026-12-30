@@ -8,19 +8,19 @@
   "gender": "male",
   "chief_complaint": "dull upper stomach pain and feeling bloated after eating greasy food",
   "hpi_details": "23-year-old male presents with recurrent episodes of dull right upper quadrant abdominal pain and bloating that typically occur 30 to 60 minutes after consuming fatty meals. The episodes last for a few hours before gradually subsiding. Denies fever, chills, or jaundice.",
-  "ideas": "thinks it might be related to biliary colic",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "He thinks he has bad indigestion or food poisoning triggered by grease from fast food he eats after late shifts.",
+  "concerns": "He is worried that an attack will strike while he is on duty at work or that it could be his appendix about to burst.",
+  "expectations": "He hopes to have an ultrasound of his abdomen and walk away with medication to settle his stomach after meals.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
-    "topic": "Biliary Colic evaluation and management",
+    "topic": "Suspected Biliary Colic evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Biliary Colic is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes ordering an abdominal ultrasound, advising a low-fat diet, and consulting general surgery, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Biliary colic is steady pain in the right upper abdomen or epigastrium after a stone briefly blocks the cystic duct. It lasts from about 1 to 5 hours and then settles fully.",
+      "Fever, pain beyond 5 hours, or a positive Murphy's sign points to cholecystitis. Jaundice points to a duct stone.",
+      "Ultrasound is the first test. Blood tests are usually normal in simple colic.",
+      "Gallstones in a young man should prompt questions about family history and hemolytic anemia."
     ],
     "diagnostic_clues": [
       "Chief Complaint: dull upper stomach pain and feeling bloated after eating greasy food",
@@ -29,25 +29,26 @@
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Biliary Colic.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute cholecystitis without completing a comprehensive diagnostic workup."
+      "\"It comes with greasy food, so it is indigestion.\" Repeated right-sided pain lasting hours and reaching the shoulder blade is biliary until shown otherwise.",
+      "\"Young men do not get gallstones.\" They are less common, but a mother with gallstones and typical attacks justify an ultrasound.",
+      "\"A low-fat diet will dissolve the stones.\" It may only reduce attacks; surgery is the lasting treatment.",
+      "\"Colic means the pain comes in waves.\" Biliary colic is usually constant."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever or pain that doesn't settle after several hours — would suggest cholecystitis."
+      "Sending him home during an attack with fever, a positive Murphy's sign, or pain beyond 5 hours as simple colic.",
+      "Missing cholangitis when fever and jaundice appear.",
+      "Prescribing repeated antacids without an ultrasound.",
+      "Giving ibuprofen without asking about ulcers, black stool, or kidney disease."
     ],
     "management_principles": [
-      "Order right upper quadrant abdominal ultrasound to identify gallstones.",
-      "Advise a strict low-fat diet to prevent further symptomatic episodes.",
-      "Refer for elective outpatient general surgery consultation for consideration of cholecystectomy."
+      "Fasting abdominal ultrasound with CBC, liver tests, and lipase.",
+      "Ibuprofen for attacks if there is no contraindication, and smaller, less fatty meals.",
+      "Planned laparoscopic cholecystectomy if stones are confirmed.",
+      "Clear return advice for fever, jaundice, vomiting, or pain beyond 5 hours."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Gallstones found by chance without symptoms usually need no surgery.",
+      "Raised bilirubin or a wide bile duct needs MRCP or endoscopic ultrasound before surgery."
     ],
     "source_refs": [
       {
@@ -57,10 +58,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "23-year-old male presents with recurrent episodes of dull right upper quadrant abdominal pain and bloating that typically occur 30 to 60 minutes after consuming fatty meals. The episodes last for a few hours before gradually subsiding. Denies fever, chills, or jaundice.",
+    "subjective": "23M with 1 month of repeated dull RUQ pain and bloating, 30-60 minutes after fatty meals, lasting 2-4 hours, sometimes spreading to the right flank and shoulder blade. Nausea, no vomiting. No fever, jaundice, dark urine, weight loss, heartburn, or black stool. Not exertional. Acetaminophen did not help. No NSAIDs or regular drugs. Mother had a cholecystectomy for gallstones. Student with a new part-time job on late shifts. Fears appendicitis or an attack at work.",
     "objective": "Vitals: HR 76, BP 120/80, Temp 37.0C, SpO2 99%. Abdomen: Soft, non-distended. Mild tenderness to deep palpation in the right upper quadrant. Negative Murphy's sign. No rebound or guarding. No scleral icterus or jaundice.",
-    "assessment": "Biliary Colic.",
-    "plan": "1. Order RUQ abdominal ultrasound to confirm cholelithiasis. 2. Educate patient on a strict low-fat diet. 3. Refer to general surgery for elective cholecystectomy evaluation. 4. Return precautions for fever, intractable vomiting, or unremitting pain."
+    "assessment": "Probable biliary colic from gallstones, not yet confirmed by ultrasound. No fever, jaundice, guarding, or Murphy's sign, so there is no sign of cholecystitis, cholangitis, or appendicitis now. Gallstones are less common in a young man, so ask about blood disorders. DDx: acute cholecystitis, peptic ulcer disease, functional dyspepsia, pancreatitis, hepatitis.",
+    "plan": "1. Abdominal ultrasound this week, after fasting, to look for stones, gallbladder wall thickening, and bile duct width. 2. Blood tests: CBC, bilirubin, ALT, AST, alkaline phosphatase, and lipase. If stones are found, anemia or raised unconjugated bilirubin at his age suggests hemolysis, such as hereditary spherocytosis. 3. For an attack: ibuprofen 400 mg with food, no more than three times a day, if he has no ulcer, kidney disease, or NSAID allergy. NSAIDs relieve biliary pain well. 4. Avoid large, fatty meals before a shift. Eat smaller regular meals and avoid crash diets. Diet may reduce attacks but does not remove stones. 5. If stones are confirmed, refer to General Surgery for planned laparoscopic cholecystectomy, because attacks usually return and complications can follow. Refer urgently to hospital if bilirubin is raised or the bile duct is wide. 6. If ultrasound is normal, repeat it if attacks continue, and consider H. pylori testing and Gastroenterology review for an ulcer or gallbladder movement disorder. 7. Go to the emergency department for pain lasting more than 5 hours, fever or chills, yellow eyes, dark urine, repeated vomiting, or pain that moves to the lower right side. 8. Tell him: this pattern does not fit appendicitis or food poisoning, and he can keep working between attacks. Offer a work note. Review in 1 to 2 weeks with results."
   },
   "learning_objectives": [
     "Recognize the classic presentation of Biliary Colic (postprandial RUQ pain, absence of fever/jaundice).",
@@ -68,7 +69,7 @@
     "Implement an evidence-based management plan including ultrasound, dietary modification, and surgical referral."
   ],
   "teaching": {
-    "diagnosis": "Biliary Colic",
+    "diagnosis": "Suspected Biliary Colic",
     "one_liner": "A gallstone temporarily blocks the gallbladder outlet after fatty food, causing dull right-upper-quadrant pain and bloating that eventually settles.",
     "differentials": [
       "Acute cholecystitis",
@@ -151,6 +152,188 @@
           "gallbladder",
           "diagnosed"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/80",
+      "hr": 76,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 37
+    },
+    "history": [
+      {
+        "answer": "I've been having this dull upper stomach pain and feeling really bloated whenever I eat greasy food.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a dull, heavy ache combined with tight bloating and fullness.",
+        "topic": "Nature of discomfort"
+      },
+      {
+        "answer": "It's mainly in my upper right abdomen, right under the rib cage on that side.",
+        "topic": "Location of the pain"
+      },
+      {
+        "answer": "Sometimes the dull ache spreads around toward my right flank and up into my right shoulder blade.",
+        "topic": "Radiation to shoulder or back"
+      },
+      {
+        "answer": "The attacks started about a month ago. Each episode begins roughly thirty to sixty minutes after eating and lasts two to four hours before gradually fading.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It definitely acts up after fatty or oily meals, like fried chicken, pork belly, or cheeseburgers.",
+        "topic": "Relation to fatty meals"
+      },
+      {
+        "answer": "If I eat late at night, the ache keeps me awake for a few hours, but it doesn't wake me from sleep on an empty stomach.",
+        "topic": "Nighttime waking from pain"
+      },
+      {
+        "answer": "No, I don't get a burning sensation behind my breastbone or sour fluid coming up into my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "I get bloated after eating, but I can finish a regular meal without feeling full after only a couple of bites.",
+        "topic": "Early satiety"
+      },
+      {
+        "answer": "No, swallowing food and drinks is completely normal and painless.",
+        "topic": "Difficulty or pain swallowing"
+      },
+      {
+        "answer": "I feel nauseated during the peak of the discomfort, but I haven't thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My appetite is normal, though I try to steer clear of fried foods now, and my weight has stayed the same.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No, I haven't thrown up blood, and my bowel movements are normal brown with no black or tarry stools.",
+        "topic": "Blood in vomit or stool"
+      },
+      {
+        "answer": "No, I haven't had any lightheadedness, dizziness, or unusual exhaustion.",
+        "topic": "Dizziness and fatigue"
+      },
+      {
+        "answer": "No, walking, climbing stairs, or exercising doesn't trigger or worsen the pain.",
+        "topic": "Pain with exertion"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats at all.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my skin and eyes look completely normal, and my urine hasn't turned dark.",
+        "topic": "Yellowing of eyes or skin"
+      },
+      {
+        "answer": "I've never been told I have gallstones, and I have never had an ultrasound done on my belly.",
+        "topic": "History of gallstones"
+      },
+      {
+        "answer": "I don't take aspirin or anti-inflammatory drugs like ibuprofen. I tried acetaminophen once, but it didn't make much difference.",
+        "topic": "Pain relievers or aspirin"
+      },
+      {
+        "answer": "I eat fried or heavy foods a few times a week and have one cup of coffee daily, but my stress levels are manageable.",
+        "topic": "Dietary habits and caffeine"
+      },
+      {
+        "answer": "No, I've never had an upper endoscopy or any testing or treatment for stomach bacteria.",
+        "topic": "Prior endoscopy"
+      },
+      {
+        "answer": "I thought it was just really bad indigestion or mild food poisoning from eating too much greasy fast food on late shifts.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I'm worried this might be my appendix getting ready to burst, or that an attack will hit during my new job's probationary period and cost me my shift.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses like high blood pressure, diabetes, or liver problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I'm not currently taking any prescription medications, over-the-counter drugs, or nutritional supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having one or two beers maybe a couple of times a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I'm a university student, and I just started a part-time job with late shifts. I live in a rented studio near my campus.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had her gallbladder removed due to gallstones, but nobody in my family has stomach cancer or liver disease.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/80 mmHg, pulse 76 beats/min, respiratory rate 14 breaths/min, body temperature 37.0 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-developed young male appearing comfortable at rest with no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are clear without icterus or jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable left supraclavicular lymphadenopathy or cervical lymph node enlargement.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and non-distended with no surgical scars or visible pulsations.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds heard across all four quadrants with no vascular bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft with mild tenderness on deep palpation in the right upper quadrant, with no palpable mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness or involuntary abdominal wall guarding.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy's sign with no sharp arrest of inspiration on deep palpation beneath the right costal margin.",
+        "maneuver": "murphy_sign",
+        "response": "none"
       }
     ]
   }

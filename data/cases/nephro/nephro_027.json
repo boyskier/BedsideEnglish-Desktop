@@ -7,10 +7,10 @@
   "age": 23,
   "gender": "male",
   "chief_complaint": "progressive fatigue and elevated creatinine on routine lab",
-  "hpi_details": "A 23-year-old male with no prior diagnosis of diabetes or hypertension presents after an elevated creatinine was found on routine bloodwork for a pre-employment physical. He reports feeling mildly more fatigued than usual over the past few months but otherwise feels well, denying edema, foamy urine, or gross hematuria.",
-  "ideas": "thinks it might be related to ckd",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 23-year-old male with no known diabetes or hypertension presents after a pre-employment blood test 2 weeks ago showed creatinine 2.1 mg/dL. Blood and urine tests were normal 4 years ago. He has felt more tired and sluggish than usual over the past couple of months but otherwise feels well. He has been lifting heavy weights and drinking high-protein shakes. He denies edema, foamy or bloody urine, flank pain, urinary infections, fever, NSAID use, or a family history of kidney disease.",
+  "ideas": "He thinks his elevated kidney level is simply from pushing himself too hard during heavy weightlifting workouts and consuming protein shakes.",
+  "concerns": "He is worried that this abnormal test result will disqualify him from passing his medical screening and cause his employer to revoke his job offer.",
+  "expectations": "He hopes to repeat the blood test after hydrating and resting so the doctor can sign his employment clearance form today.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -26,39 +26,40 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Chronic Kidney Disease evaluation and management",
+    "topic": "Suspected Chronic Kidney Disease evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Chronic Kidney Disease is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management includes optimizing blood pressure control and starting an ACEi/ARB for proteinuria, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Chronic kidney disease means kidney damage or eGFR below 60 for at least 3 months. One abnormal creatinine cannot tell acute from chronic disease.",
+      "Creatinine 2.1 mg/dL in a man of 23 means an eGFR of about 44, even though he feels nearly well.",
+      "In young adults diabetes and long-standing hypertension are unusual causes. Glomerular, congenital, and hereditary diseases are more likely.",
+      "High muscle mass and creatine supplements can raise creatinine without kidney damage. Cystatin C helps, and protein in the urine points to true disease."
     ],
     "diagnostic_clues": [
       "Chief Complaint: progressive fatigue and elevated creatinine on routine lab",
-      "Key HPI features: A 23-year-old male with no prior diagnosis of diabetes or hypertension presents after an elevated creatinine was found on routine bloodwork for a pre-employment physical. He reports feeling mildly more fatigued than usual over the past few months but otherwise feels well, denying edema, foamy urine, or gross hematuria.",
-      "Objective/Exam findings: Vitals: BP 148/92, HR 76, afebrile, BMI 27. No peripheral edema, no pallor. Labs: Creatinine 2.1 mg/dL, eGFR 38 mL/min/1.73m2, urinalysis with 1+ protein, no hematuria. Repeat creatinine one week later remains elevated (2.0 mg/dL), confirming the abnormality is real rather than a transient laboratory error; chronicity is NOT yet established, because CKD requires kidney damage or reduced GFR persisting for at least 3 months, so prior records and repeat testing at 3 months are needed to separate CKD from acute kidney disease.",
+      "Key HPI features: A 23-year-old male with no known diabetes or hypertension presents after a pre-employment blood test 2 weeks ago showed creatinine 2.1 mg/dL. Blood and urine tests were normal 4 years ago. He has felt more tired and sluggish than usual over the past couple of months but otherwise feels well. He has been lifting heavy weights and drinking high-protein shakes. He denies edema, foamy or bloody urine, flank pain, urinary infections, fever, NSAID use, or a family history of kidney disease.",
+      "Objective/Exam findings: Vitals: BP 148/92, HR 76, RR 14, SpO2 99%, afebrile, BMI 27. No edema, pallor, or enlarged lymph nodes. Normal heart sounds without a rub, clear lungs, no renal bruit, no abdominal mass, no costovertebral angle tenderness. Pre-employment creatinine 2.1 mg/dL (eGFR about 44 mL/min/1.73m2). Urinalysis: 1+ protein, no hematuria.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Chronic Kidney Disease.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute kidney injury without completing a comprehensive diagnostic workup."
+      "\"It is only from the gym and protein shakes.\" Exercise may raise creatinine a little, but proteinuria and BP 148/92 need a kidney work-up.",
+      "\"Drinking water before the repeat test will fix it.\" Hydration corrects only dehydration, and he drank plenty of water before the first test.",
+      "\"High blood pressure caused the kidney disease.\" At 23, kidney disease is often the cause of the high BP."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Significant swelling, breathlessness, or confusion — suggests advanced disease."
+      "Signing the clearance form as normal kidney function without repeating the test.",
+      "Calling it chronic and booking a test in 3 months without excluding an acute, treatable disease now.",
+      "Starting an ACE inhibitor or ARB before creatinine is shown to be stable and potassium is known.",
+      "Recommending ibuprofen for muscle soreness after training."
     ],
     "management_principles": [
-      "Optimize blood pressure control and start an ACEi/ARB for proteinuria",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Repeat creatinine and potassium today, with CK and cystatin C.",
+      "Urine albumin-to-creatinine ratio, microscopy, and kidney ultrasound, then blood tests for the cause.",
+      "Nephrology within 2 weeks; same day if creatinine rises, potassium is 6.0 mEq/L or higher, or there is blood in the urine.",
+      "Losartan for proteinuria and BP once function is stable, with creatinine and potassium at 2-4 weeks.",
+      "Repeat at 3 months to confirm chronicity."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If cystatin C, urine albumin, and ultrasound are all normal, muscle mass or creatine supplements may explain the creatinine.",
+      "Red cell casts with a rising creatinine mean rapidly progressive glomerulonephritis and need hospital care the same day."
     ],
     "source_refs": [
       {
@@ -68,30 +69,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "23M with no prior diagnosis of diabetes or hypertension presents after an elevated creatinine was found on routine bloodwork for a pre-employment physical. He reports feeling mildly more fatigued than usual over the past few months but otherwise feels well, denying edema, foamy urine, or gross hematuria.",
-    "objective": "Vitals: BP 148/92, HR 76, afebrile, BMI 27. No peripheral edema, no pallor. Labs: Creatinine 2.1 mg/dL, eGFR 38 mL/min/1.73m2, urinalysis with 1+ protein, no hematuria. Repeat creatinine one week later remains elevated (2.0 mg/dL), confirming the abnormality is real rather than a transient laboratory error; chronicity is NOT yet established, because CKD requires kidney damage or reduced GFR persisting for at least 3 months, so prior records and repeat testing at 3 months are needed to separate CKD from acute kidney disease.",
-    "assessment": "Elevated creatinine requires evaluation; chronic kidney disease is defined by persistent kidney abnormality for at least 3 months and cannot be confirmed from a single routine laboratory result.",
-    "plan": "Repeat kidney-function testing and obtain urinalysis/urine albumin-creatinine ratio to distinguish acute kidney injury from chronic kidney disease and establish chronicity. Optimize blood pressure control and use ACE inhibitor/ARB for albuminuria when indicated, with creatinine and potassium monitoring. Refer promptly for significant proteinuria, rapidly changing kidney function, or advanced disease."
+    "subjective": "23M referred after a pre-employment blood test 2 weeks ago showed creatinine 2.1 mg/dL. Tests were normal 4 years ago. Tired and sluggish for a couple of months, otherwise well: no edema, foamy or bloody urine, flank pain, or fever. Heavy weightlifting and protein shakes, no NSAIDs, no regular medicines. No family history of kidney disease, high blood pressure, or diabetes. Never measured his BP at home. Thinks exercise caused the result, fears losing his job offer, and wants a repeat test and a signed clearance form today.",
+    "objective": "Vitals: BP 148/92, HR 76, RR 14, SpO2 99%, afebrile, BMI 27. No edema, pallor, or enlarged lymph nodes. Normal heart sounds without a rub, clear lungs, no renal bruit, no abdominal mass, no costovertebral angle tenderness. Pre-employment creatinine 2.1 mg/dL (eGFR about 44 mL/min/1.73m2). Urinalysis: 1+ protein, no hematuria.",
+    "assessment": "Reduced kidney function of unknown duration with BP 148/92 and proteinuria in a 23-year-old. Creatinine 2.1 mg/dL gives an eGFR of about 44, which muscle mass and protein shakes alone are unlikely to explain when the urine also contains protein. Chronic disease is suspected but not proven: it needs 3 months of abnormality, and an acute or subacute disease must be excluded first. In a man of this age think of IgA nephropathy, FSGS, reflux or other congenital disease, and hereditary kidney disease. High BP may be the result of the kidney disease rather than its cause.",
+    "plan": "1. Repeat creatinine, potassium, bicarbonate, BUN, glucose, and CBC today. If creatinine has risen, or potassium is 6.0 mEq/L or higher, send him to hospital the same day. 2. Add CK and cystatin C, because muscle mass, heavy lifting, and supplements can raise creatinine. Ask whether his shakes contain creatine. Stop creatine, protein supplements, and heavy lifting until the result is explained. 3. Urine albumin-to-creatinine ratio and urine microscopy for red cells and casts. Kidney ultrasound for size, scarring, cysts, and obstruction; small kidneys support chronic disease. 4. Look for a cause: HbA1c, C3 and C4, ANA, hepatitis B and C, and HIV. Add ANCA and anti-GBM the same day if there is blood in the urine or creatinine is rising. Get the results from 4 years ago. 5. Repeat BP today with a correct cuff size and arrange home BP readings for 1 week. Refer to nephrology now, to be seen within 2 weeks, because of eGFR about 44 with protein in the urine and high BP at age 23. Tell him a kidney biopsy may be needed. 6. Once creatinine is shown to be stable and potassium is known, start losartan 50 mg by mouth once daily for BP and proteinuria. Check creatinine and potassium 2-4 weeks later; continue if the creatinine rise is under 30%. Aim for BP under 130/80, and lower if he tolerates it. 7. No ibuprofen or naproxen. Keep sodium under 2 g/day and protein around 0.8 g/kg/day. 8. Repeat eGFR and urine albumin at 3 months to prove or exclude chronic kidney disease. 9. Tell him honestly that the form cannot state normal kidney function today. Offer a note, with his consent, that says he is under evaluation and is fit for office work if today's tests are safe. Reduced kidney function by itself does not usually prevent office work. 10. Urgent review for much less urine, dark or bloody urine, swelling, breathlessness, severe headache, vomiting, or confusion."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Chronic Kidney Disease",
-    "Select appropriate diagnostic workup for Chronic Kidney Disease",
-    "Implement evidence-based management plan: Optimize blood pressure control, ACEi/ARB for proteinuria"
+    "Explain why a single raised creatinine does not prove chronic kidney disease, and what does",
+    "Plan the tests that separate acute from chronic disease and look for a cause in a young adult",
+    "Give honest advice about his job form, his supplements, and when an ARB is safe to start"
   ],
   "teaching": {
-    "diagnosis": "Chronic Kidney Disease",
-    "one_liner": "Progressive, often silent, decline in kidney function usually from long-standing hypertension or diabetes causing glomerular injury.",
+    "diagnosis": "Suspected Chronic Kidney Disease",
+    "one_liner": "Kidney function can fall silently in a young adult; the abnormality must last 3 months to be called chronic, and an acute or treatable cause must be excluded first.",
     "differentials": [
-      "Acute kidney injury",
-      "Diabetic nephropathy specifically"
+      "Acute or subacute kidney injury, including glomerulonephritis",
+      "IgA nephropathy or focal segmental glomerulosclerosis",
+      "Raised creatinine from high muscle mass or creatine supplements"
     ],
     "red_flags": [
-      "Significant swelling, breathlessness, or confusion — suggests advanced disease"
+      "Rising creatinine, dark urine, or falling urine output — rapidly progressive kidney disease",
+      "Significant swelling, breathlessness, or confusion — advanced kidney failure or fluid overload",
+      "Severe headache or blurred vision with very high blood pressure — hypertensive emergency"
     ],
     "must_ask": [
       {
         "objective": "Underlying conditions",
-        "say": "How long have you had diabetes or high blood pressure?",
+        "say": "Have you ever been told you have high blood pressure, diabetes, or a kidney problem?",
         "domains": [
           "pmh"
         ]
@@ -123,6 +127,197 @@
         "domains": [
           "character"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "148/92",
+      "hr": 76,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in because they told me my kidney function number was high on my pre-employment health screening, and I've also been feeling more tired lately.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I did a pre-employment blood test about two weeks ago, and the clinic called to tell me that my kidney marker was higher than normal.",
+        "topic": "Screening test result details"
+      },
+      {
+        "answer": "I had a health checkup four years ago before entering college, and all my blood and urine tests were completely normal back then.",
+        "topic": "Prior health screening results"
+      },
+      {
+        "answer": "I fasted for twelve hours overnight, drank plenty of water, and didn't have any coffee, tobacco, or heavy exercise before the test.",
+        "topic": "Circumstances during the screening"
+      },
+      {
+        "answer": "I have never checked my blood pressure or blood sugar at home because I didn't think I had any health problems.",
+        "topic": "Home blood pressure or glucose"
+      },
+      {
+        "answer": "I've been feeling unusually tired and sluggish over the past couple of months, but I haven't had headaches, extreme thirst, or frequent urination.",
+        "topic": "Fatigue and systemic symptoms"
+      },
+      {
+        "answer": "I haven't had any chest pain, shortness of breath, blurred vision, or weakness or numbness on either side.",
+        "topic": "Cardiovascular and neurologic symptoms"
+      },
+      {
+        "answer": "My urine looks clear yellow without any blood or foam, and I don't have any pain in my sides or lower back.",
+        "topic": "Urine changes and flank pain"
+      },
+      {
+        "answer": "I haven't noticed any swelling in my legs, ankles, or around my eyes, and my weight has stayed the same.",
+        "topic": "Swelling and weight changes"
+      },
+      {
+        "answer": "No fevers, night sweats, unexpected weight loss, swollen glands, or coughing up blood at all.",
+        "topic": "Fever and constitutional symptoms"
+      },
+      {
+        "answer": "I don't have any pain or burning when I pee, no urinary hesitancy, and I haven't had prostate trouble, urinary infections, or recent bike rides.",
+        "topic": "Urinary symptoms and male factors"
+      },
+      {
+        "answer": "I haven't had muscle cramps, severe weakness, heart racing, excessive sweating, or loud snoring at night.",
+        "topic": "Secondary hypertension clues"
+      },
+      {
+        "answer": "I don't take pain medications like ibuprofen, steroid pills, decongestants, or any herbal supplements.",
+        "topic": "Medications and nephrotoxic exposures"
+      },
+      {
+        "answer": "I eat regular home-cooked meals with occasional takeout. I lift heavy weights at the gym, have a protein shake afterward, and go for light jogs on the weekend.",
+        "topic": "Diet and exercise habits"
+      },
+      {
+        "answer": "I have never broken any bones, haven't gotten shorter, and have never taken steroid medications.",
+        "topic": "Bone health and fracture history"
+      },
+      {
+        "answer": "I've never had tuberculosis, haven't been around anyone sick with it, and have no immune system disorders.",
+        "topic": "Tuberculosis and infection history"
+      },
+      {
+        "answer": "I thought the high kidney number was just because I've been working out really heavy at the gym and drinking high-protein shakes lately.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm really worried that this test result is going to disqualify me and make the company pull back my job offer.",
+        "topic": "Patient main concern"
+      },
+      {
+        "answer": "I was hoping we could just re-run the blood test after I drink some water so you can sign off on my employment clearance form today.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have never been diagnosed with high blood pressure, diabetes, kidney trouble, or any other medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any operations and I have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I'm not taking any prescription drugs, over-the-counter medicines, or vitamins right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else that I know of.",
+        "topic": "Drug and other allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used e-cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, usually just one or two beers once or twice a month with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I recently graduated from university, live with my parents, and I'm preparing to start an office job.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has kidney disease, early heart attacks, stroke, high blood pressure, or diabetes.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 148/92 mmHg, pulse 76 beats per minute, afebrile, respirations 14 breaths per minute, BMI 27 kg/m2.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished young male in no acute distress; slightly overweight.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size and texture, with no nodules, tenderness, or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear and equal bilaterally without crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds; no abdominal aorta or renal artery bruits heard.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender; no hepatomegaly, splenomegaly, or abnormal masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, and dorsalis pedis pulses are intact, 2+, and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature without kyphosis; no tenderness along the thoracic or lumbar spine.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or pedal pitting edema on either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; prostate is smooth, non-tender, and normal in size without nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

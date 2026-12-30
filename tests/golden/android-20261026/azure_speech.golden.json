@@ -1,0 +1,370 @@
+{
+  "python_source": "app/api/azure_speech.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"region": "eastus"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_plain",
+      "output_canon": "\"eastus\""
+    },
+    {
+      "args": {"region": "  eastus2  "},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_padded",
+      "output_canon": "\"eastus2\""
+    },
+    {
+      "args": {"region": "EastUS2"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_uppercased",
+      "output_canon": "\"eastus2\""
+    },
+    {
+      "args": {"region": "east-us-2"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_with_hyphen",
+      "output_canon": "\"east-us-2\""
+    },
+    {
+      "args": {"region": "ab"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_too_short",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"region": "abc"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_min_length",
+      "output_canon": "\"abc\""
+    },
+    {
+      "args": {"region": "-eastus"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_leading_hyphen",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"region": "eastus-"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_trailing_hyphen",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"region": ""},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_empty",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"region": "eastus/../evil"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_with_slash",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"region": "east.us"},
+      "fn": "normalize_region",
+      "project": "",
+      "id": "region_with_dot",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "language": "en-US",
+        "region": "eastus"
+      },
+      "fn": "endpoint",
+      "project": "",
+      "id": "endpoint_default",
+      "output_canon": "\"https://eastus.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed\""
+    },
+    {
+      "args": {
+        "language": "en-GB",
+        "region": "westeurope"
+      },
+      "fn": "endpoint",
+      "project": "",
+      "id": "endpoint_other_language",
+      "output_canon": "\"https://westeurope.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-GB&format=detailed\""
+    },
+    {
+      "args": {
+        "language": "en US",
+        "region": "eastus"
+      },
+      "fn": "endpoint",
+      "project": "",
+      "id": "endpoint_language_with_space",
+      "output_canon": "\"https://eastus.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en+US&format=detailed\""
+    },
+    {
+      "args": {
+        "language": "",
+        "region": "eastus"
+      },
+      "fn": "endpoint",
+      "project": "",
+      "id": "endpoint_language_empty",
+      "output_canon": "\"https://eastus.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=&format=detailed\""
+    },
+    {
+      "args": {"reference_text": "The patient has chest pain."},
+      "fn": "assessment_config",
+      "project": "",
+      "id": "config_plain",
+      "output_canon": "{\"Dimension\":\"Comprehensive\",\"EnableMiscue\":true,\"EnableProsodyAssessment\":false,\"GradingSystem\":\"HundredMark\",\"Granularity\":\"Phoneme\",\"NBestPhonemeCount\":3,\"PhonemeAlphabet\":\"IPA\",\"ReferenceText\":\"The patient has chest pain.\"}"
+    },
+    {
+      "args": {"reference_text": ""},
+      "fn": "assessment_config",
+      "project": "",
+      "id": "config_empty",
+      "output_canon": "{\"Dimension\":\"Comprehensive\",\"EnableMiscue\":true,\"EnableProsodyAssessment\":false,\"GradingSystem\":\"HundredMark\",\"Granularity\":\"Phoneme\",\"NBestPhonemeCount\":3,\"PhonemeAlphabet\":\"IPA\",\"ReferenceText\":\"\"}"
+    },
+    {
+      "args": {"reference_text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+      "fn": "assessment_config",
+      "project": "",
+      "id": "config_truncated",
+      "output_canon": "{\"Dimension\":\"Comprehensive\",\"EnableMiscue\":true,\"EnableProsodyAssessment\":false,\"GradingSystem\":\"HundredMark\",\"Granularity\":\"Phoneme\",\"NBestPhonemeCount\":3,\"PhonemeAlphabet\":\"IPA\",\"ReferenceText\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"the patient has chest pain\",\"Confidence\":0.92}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_success",
+      "output_canon": "{\"text\":\"the patient has chest pain\",\"confidence\":0.92,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"low\",\"Confidence\":0.4},{\"Display\":\"high\",\"Confidence\":0.9}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_picks_highest_confidence",
+      "output_canon": "{\"text\":\"high\",\"confidence\":0.9,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"first\",\"Confidence\":0.5},{\"Display\":\"second\",\"Confidence\":0.5}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_confidence_tie_keeps_first",
+      "output_canon": "{\"text\":\"first\",\"confidence\":0.5,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"   \",\"Lexical\":\"lexical text\",\"Confidence\":0.7}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_falls_back_to_lexical",
+      "output_canon": "{\"text\":\"lexical text\",\"confidence\":0.7,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"DisplayText\":\"root level\",\"NBest\":[{\"Confidence\":0.7}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_falls_back_to_display_text",
+      "output_canon": "{\"text\":\"root level\",\"confidence\":0.7,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"DisplayText\":\"root only\"}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_no_nbest_uses_display_text",
+      "output_canon": "{\"text\":\"root only\",\"confidence\":0,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"t\",\"Confidence\":1.4}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_confidence_out_of_range_zeroed",
+      "output_canon": "{\"text\":\"t\",\"confidence\":0,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"t\",\"Confidence\":-0.2}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_negative_confidence_zeroed",
+      "output_canon": "{\"text\":\"t\",\"confidence\":0,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"a b c\",\"Confidence\":0.8,\"Words\":[{\"Word\":\"alpha\",\"Confidence\":0.64},{\"Word\":\"beta\",\"Confidence\":0.65},{\"Word\":\"gamma\",\"Confidence\":0.1},{\"Word\":\"delta\"}]}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_uncertain_words",
+      "output_canon": "{\"text\":\"a b c\",\"confidence\":0.8,\"uncertain_words\":[\"alpha\",\"gamma\"]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"a\",\"Confidence\":0.8,\"Words\":[{\"Word\":\"same\",\"Confidence\":0.1},{\"Word\":\"same\",\"Confidence\":0.2}]}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_uncertain_words_deduped",
+      "output_canon": "{\"text\":\"a\",\"confidence\":0.8,\"uncertain_words\":[\"same\"]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"a\",\"Confidence\":0.8,\"Words\":[{\"Word\":\"w1\",\"Confidence\":0.1},{\"Word\":\"w2\",\"Confidence\":0.1},{\"Word\":\"w3\",\"Confidence\":0.1},{\"Word\":\"w4\",\"Confidence\":0.1},{\"Word\":\"w5\",\"Confidence\":0.1},{\"Word\":\"w6\",\"Confidence\":0.1},{\"Word\":\"w7\",\"Confidence\":0.1},{\"Word\":\"w8\",\"Confidence\":0.1},{\"Word\":\"w9\",\"Confidence\":0.1},{\"Word\":\"w10\",\"Confidence\":0.1},{\"Word\":\"w11\",\"Confidence\":0.1},{\"Word\":\"w12\",\"Confidence\":0.1}]}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_uncertain_words_capped_at_8",
+      "output_canon": "{\"text\":\"a\",\"confidence\":0.8,\"uncertain_words\":[\"w1\",\"w2\",\"w3\",\"w4\",\"w5\",\"w6\",\"w7\",\"w8\"]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"a\",\"Confidence\":0.8,\"Words\":[{\"Word\":\"   \",\"Confidence\":0.1},{\"Word\":\" real \",\"Confidence\":0.1}]}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_blank_words_dropped",
+      "output_canon": "{\"text\":\"a\",\"confidence\":0.8,\"uncertain_words\":[\"real\"]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"NoMatch\",\"DisplayText\":\"x\"}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_status_no_match",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"  \"}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_blank_text",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"NBest\":[{\"Display\":\"t\",\"Confidence\":0.5}]}"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_missing_status_defaults_success",
+      "output_canon": "{\"text\":\"t\",\"confidence\":0.5,\"uncertain_words\":[]}"
+    },
+    {
+      "args": {"raw": "not json at all"},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_malformed",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": ""},
+      "fn": "parse_blind_response",
+      "project": "",
+      "id": "blind_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"metoprolol\",\"Words\":[{\"Word\":\"metoprolol\",\"Offset\":1000000,\"Duration\":5000000,\"PronunciationAssessment\":{\"AccuracyScore\":62.5,\"ErrorType\":\"Mispronunciation\"},\"Phonemes\":[{\"Phoneme\":\"m\",\"PronunciationAssessment\":{\"AccuracyScore\":90.0}},{\"Phoneme\":\"ɛ\",\"PronunciationAssessment\":{\"AccuracyScore\":40.0}}]}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_success",
+      "output_canon": "{\"recognized_text\":\"metoprolol\",\"words\":[{\"word\":\"metoprolol\",\"accuracy\":62.5,\"error_type\":\"Mispronunciation\",\"start_ms\":100,\"end_ms\":600,\"phonemes\":[{\"phoneme\":\"m\",\"accuracy\":90},{\"phoneme\":\"ɛ\",\"accuracy\":40}]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"first\",\"Confidence\":0.1},{\"Display\":\"second\",\"Confidence\":0.9}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_uses_first_nbest_not_best_confidence",
+      "output_canon": "{\"recognized_text\":\"first\",\"words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"AccuracyScore\":70.0}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_score_falls_back_to_direct",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":70,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"AccuracyScore\":140.0}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_score_out_of_range_dropped",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"AccuracyScore\":-3.0}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_negative_score_dropped",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\"}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_missing_offsets_null_timings",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"Offset\":20000}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_offset_without_duration",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":2,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"  \"},{\"Word\":\"kept\"}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_blank_word_dropped",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"kept\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"Phonemes\":[{\"Phoneme\":\"  \"},{\"Phoneme\":\"k\"}]}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_blank_phoneme_dropped",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[{\"phoneme\":\"k\",\"accuracy\":null}]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\"}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_error_type_defaults_none",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"NBest\":[{\"Display\":\"x\",\"Words\":[{\"Word\":\"x\",\"ErrorType\":\"  \"}]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_blank_error_type_becomes_none",
+      "output_canon": "{\"recognized_text\":\"x\",\"words\":[{\"word\":\"x\",\"accuracy\":null,\"error_type\":\"None\",\"start_ms\":null,\"end_ms\":null,\"phonemes\":[]}]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"DisplayText\":\"root\",\"NBest\":[{\"Words\":[]}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_recognized_falls_back_to_display_text",
+      "output_canon": "{\"recognized_text\":\"root\",\"words\":[]}"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"Success\",\"DisplayText\":\"x\"}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_no_nbest",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{\"RecognitionStatus\":\"NoMatch\",\"NBest\":[{\"Display\":\"x\"}]}"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_status_no_match",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": "{{{"},
+      "fn": "parse_pronunciation_response",
+      "project": "",
+      "id": "pron_malformed",
+      "output_canon": "null"
+    }
+  ],
+  "case_count": 50,
+  "module": "azure_speech"
+}

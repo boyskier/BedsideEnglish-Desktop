@@ -7,13 +7,13 @@
   "age": 56,
   "gender": "male",
   "chief_complaint": "persistent high spiking fevers, throbbing rectal pain, and acute retention despite 5 days of antibiotics for prostatitis",
-  "hpi_details": "56M diabetic with acute bacterial prostatitis failing ciprofloxacin, presenting with high rigors, fluctuating exquisitely tender swelling on DRE, and transrectal ultrasound demonstrating a 3 cm multiloculated prostatic abscess requiring transperineal aspiration/drainage.",
-  "ideas": "thinks this is related to prostate abscess bacterial complication",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "Type 2 diabetes, hypertension, mild dyslipidemia",
-  "medications": "Lisinopril 10mg daily",
-  "social_hx": "Non-smoker, active lifestyle",
+  "hpi_details": "56-year-old man with type 2 diabetes for 8 years. Fever for about a week, above 39°C every afternoon with violent chills, worse over the last 5 days although he took all of his ciprofloxacin for a prostate infection. Severe throbbing pressure in the rectum; sitting is agony. Burning and constant urge to urinate for days; since this morning he cannot pass a drop, and his lower belly is tight. Exhausted, heart pounding, lightheaded on standing. Blood sugar above 300. No flank pain, vomiting, cough, rash, or confusion. Transrectal ultrasound before referral showed a 3 cm prostatic abscess with several pockets.",
+  "ideas": "He thinks the bacterial infection completely overpowered the oral antibiotics and formed a deep collection of pus down below.",
+  "concerns": "He is terrified that the infection will enter his bloodstream and trigger life-threatening sepsis.",
+  "expectations": "He hopes to receive immediate drainage or stronger IV antibiotics today to relieve the severe pressure so he can pass urine.",
+  "pmh": "Type 2 diabetes for 8 years, hypertension, mild high cholesterol. No surgery or hospital stay. No immune-suppressing treatment. No drug allergies.",
+  "medications": "Lisinopril 10 mg daily; a diabetes pill (name not known); ciprofloxacin for 5 days, finished; acetaminophen every 6 hours",
+  "social_hx": "Accountant, lives with his wife of 25 years in an apartment. Never smoked; wine only on holidays. No injected drugs.",
   "available_results": [
     {"id": "prostatic_abscess_ultrasound", "test": "Transrectal ultrasound", "value": "3.0 cm multiloculated fluid collection within the prostate, consistent with abscess", "flag": "abnormal", "collected_at": "Before emergency referral"}
   ],
@@ -43,39 +43,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Prostatic abscess with sepsis and urinary-retention risk",
+    "topic": "Prostatic abscess with sepsis and acute urinary retention evaluation and management",
     "core_concepts": [
-      "A prostatic abscess is an uncommon complication of acute bacterial prostatitis, more likely with diabetes, immunocompromise, instrumentation, or failure to improve on appropriate therapy.",
-      "Persistent fever or rigors, severe perineal or rectal pain, urinary retention, and a fluctuant tender prostate should prompt urgent imaging and sepsis management.",
-      "Obtain urine and blood cultures before antibiotics when this does not delay treatment, then use IV therapy guided by severity, prior exposure, local resistance, renal function, and culture results.",
-      "A multiloculated or clinically significant abscess generally needs urgent urology source-control assessment; drainage approach is individualized rather than automatic."
+      "A prostatic abscess is a rare result of acute prostatitis. Diabetes, HIV, a catheter, or a recent prostate procedure raises the risk.",
+      "Fever that lasts more than 36 hours on the right antibiotic needs imaging: transrectal ultrasound, CT, or MRI.",
+      "An abscess larger than about 1 cm, or with several pockets, usually needs drainage.",
+      "A high lactate and creatinine with infection mean sepsis even when the blood pressure is still above 100."
     ],
     "diagnostic_clues": [
       "Chief Complaint: persistent high spiking fevers, throbbing rectal pain, and acute retention despite 5 days of antibiotics for prostatitis",
       "Diabetes, fever despite ciprofloxacin, rigors, rectal pain, retention, and a 3-cm multiloculated collection strongly suggest prostatic abscess.",
       "Assess vitals, perfusion, urine output, glucose, abdomen and perineum; minimize repeated vigorous prostatic manipulation in acute infection.",
-      "Relevant background/PMH: Hypertension, mild dyslipidemia",
-      "Current medications: Lisinopril 10mg daily"
+      "Relevant background/PMH: Type 2 diabetes for 8 years, hypertension, mild high cholesterol. No surgery or hospital stay. No immune-suppressing treatment. No drug allergies.",
+      "Current medications: Lisinopril 10 mg daily; a diabetes pill (name not known); ciprofloxacin for 5 days, finished; acetaminophen every 6 hours"
     ],
     "common_misconceptions": [
-      "Assuming antibiotic failure is simply resistance without imaging for an abscess.",
-      "Giving the same oral antibiotic again without cultures, assessment of adherence/exposure, renal dosing, or source control.",
-      "Treating a tender prostate with retention as uncomplicated cystitis."
+      "'The antibiotic failed, so just change the tablet.' First look for pus.",
+      "'Massage of the prostate helps to get a sample.' It can push bacteria into the blood.",
+      "'His pressure is 104, so he is stable.' He usually has hypertension, and his lactate is 3.8."
     ],
     "dangerous_errors": [
-      "Delaying emergency sepsis resuscitation, cultures, IV antimicrobials, and urology consultation.",
-      "Missing Fournier gangrene signs such as rapidly progressive perineal pain, skin discoloration, crepitus, or toxicity.",
-      "Attempting repeated traumatic urethral catheterization in retention; coordinate urinary drainage with urology."
+      "Waiting for scans or culture results before antibiotics and fluids.",
+      "Forcing a urethral catheter past an infected prostate again and again.",
+      "Missing Fournier gangrene: pain beyond the skin signs, dark skin, or crackling.",
+      "Continuing metformin, an SGLT2 inhibitor, or lisinopril during sepsis."
     ],
     "management_principles": [
-      "Send to the emergency department/admit, monitor for sepsis, obtain CBC, creatinine/eGFR, electrolytes, lactate, glucose, urinalysis, urine culture, and blood cultures when febrile.",
-      "Obtain urgent pelvic imaging and consult urology for drainage planning and follow-up imaging.",
-      "Start renal-adjusted empiric IV antibiotics after cultures when feasible, then narrow and set duration according to cultures, drainage, and specialist advice.",
-      "Control glucose and provide analgesia and fluids as clinically indicated; reassess urine output and retention."
+      "Cultures, then meropenem 1 g IV within 1 hour, with the later doses by kidney function.",
+      "30 mL/kg fluids, norepinephrine for a mean pressure below 65, repeat lactate.",
+      "Suprapubic catheter for the blocked bladder.",
+      "Drainage by urology the same day, with pus culture.",
+      "Insulin, about 4 weeks of antibiotics in total, and follow-up imaging."
     ],
     "boundaries_and_exceptions": [
-      "Antibiotic selection must account for prior fluoroquinolone exposure, allergy, culture susceptibilities, renal function, and local resistance; antibiotics do not replace drainage when source control is needed.",
-      "Anticoagulant use, thrombocytopenia, and hemodynamic instability affect procedural planning and should be communicated to urology."
+      "Single abscess under 1 cm in a stable patient: IV antibiotics with repeat imaging can be enough.",
+      "Blood thinners or low platelets: tell urology before a suprapubic catheter or drainage.",
+      "Severe penicillin allergy: meropenem can usually be given under observation; he has no allergy."
     ],
     "source_refs": [
       {
@@ -85,28 +88,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: persistent high spiking fevers, throbbing rectal pain, and acute retention despite 5 days of antibiotics for prostatitis\n\n56M diabetic with acute bacterial prostatitis failing ciprofloxacin, presenting with high rigors, fluctuating exquisitely tender swelling on DRE, and transrectal ultrasound demonstrating a 3 cm multiloculated prostatic abscess requiring transperineal aspiration/drainage.",
-    "objective": "Complete vital signs and focused physical examination. Evaluate for pertinent signs.",
-    "assessment": "Prostatic abscess with treatment failure and high risk of urosepsis and obstructive complications.",
-    "plan": "Emergency admission, sepsis care, renal-adjusted IV antibiotics guided by cultures, urgent urology consultation for individualized drainage and safe urinary decompression."
+    "subjective": "56-year-old man with diabetes, high fever, and shaking chills despite 5 days of ciprofloxacin, severe rectal pain, and no urine since this morning. Weak and lightheaded on standing; blood sugar above 300. He thinks a pocket of infection has formed, fears septic shock, and wants it drained and strong IV antibiotics so that he can pass urine.",
+    "objective": "BP 104/64, HR 110, RR 22, Temp 39.2°C, SpO2 98%. Acutely ill, sweating, alert. Tense, very tender bladder up to the umbilicus. No flank tenderness. Genital skin normal, no swelling or color change. Gentle rectal exam: very tender, uneven prostate with a soft fluctuant swelling in the right lobe. Transrectal ultrasound: 3.0 cm multiloculated prostatic abscess. WBC 21.4, creatinine 1.7 (eGFR 47), lactate 3.8, glucose 326; urine nitrite positive, leukocyte esterase 3+. Cultures pending.",
+    "assessment": "Prostatic abscess, 3 cm with several pockets, after failed ciprofloxacin, with sepsis (fever, fast pulse, lactate 3.8, creatinine 1.7) and acute urinary retention. Poorly controlled diabetes raised the risk. The bacteria are probably resistant to ciprofloxacin, or the drug could not work without drainage. The raised creatinine comes from sepsis, the blocked bladder, or both. No sign of Fournier gangrene now.",
+    "plan": "1. Emergency department, monitored bed, sepsis team, and urology called now. ICU if the systolic pressure stays below 90, the lactate rises, or he becomes confused. 2. Two sets of blood cultures and a urine culture, then antibiotics at once, within 1 hour. CBC, creatinine, electrolytes, lactate, glucose, ketones, clotting tests, and blood type. Offer an HIV test, with his consent. 3. Meropenem 1 g IV now, then every 8 hours; it covers bacteria that resist ciprofloxacin. If the creatinine clearance is 26-50 mL/min, give 1 g every 12 hours; if it is lower, reduce the dose further by the label. Add vancomycin, dosed by weight and levels, if MRSA is possible or gram-positive cocci grow. Do not go back to ciprofloxacin. 4. Fluids: 30 mL/kg balanced crystalloid IV within 3 hours, with checks of breathing and pressure. Norepinephrine if the mean pressure stays below 65. Repeat the lactate in 2 hours and measure the urine every hour. 5. Empty the bladder now: a suprapubic catheter by urology under ultrasound is preferred, because a tube through the infected prostate can spread the infection. If this would cause delay, one gentle try with a thin urethral catheter by urology; no force. Watch for much urine and low pressure afterward. 6. Drain the abscess the same day, as soon as he is stable enough: at 3 cm with several pockets, antibiotics alone will not do. Urology chooses opening from inside the urethra, or an ultrasound-guided needle or drain. Send pus for culture. No prostate massage and no repeat rectal exams. 7. CT of the pelvis with contrast if spread beyond the prostate is suspected or the drainage needs planning. Creatinine 1.7 is not a reason to delay it. 8. Consent in short, plain words: bleeding, more infection, dry orgasm, leakage, and a possible second drainage. 9. Glucose: insulin by hospital protocol, target 140-180 mg/dL. Stop lisinopril. Find out which diabetes pill he takes, and stop it now: metformin is unsafe with a high lactate, and an SGLT2 inhibitor can cause ketoacidosis. Acetaminophen 1 g IV and small doses of IV morphine for pain; no NSAIDs. 10. By culture, change to an oral drug that enters the prostate, such as trimethoprim-sulfamethoxazole if sensitive and kidney function and potassium allow. About 4 weeks in total. New ultrasound or CT if the fever lasts more than 48 hours after drainage, and before the antibiotics end. 11. Urology visit 1-2 weeks after discharge: catheter trial and ultrasound. HbA1c and a new diabetes plan. PSA only after 2-3 months. Tell him and his wife: 'There is a pocket of pus in the prostate. We will first empty your bladder, give strong antibiotics, and then drain it today. You were right to come.' Return for fever, chills, no urine, or dark or very painful skin between the legs."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Prostate Abscess Bacterial Complication",
-    "Formulate prioritized differential diagnosis for persistent high spiking fevers, throbbing rectal pain, and acute retention despite 5 days of antibiotics for prostatitis",
-    "Select appropriate laboratory and imaging studies for urology",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize a prostatic abscess when fever and rectal pain go on despite antibiotics",
+    "Recognize sepsis in a man whose blood pressure still looks acceptable, and start treatment within an hour",
+    "Explain safe bladder drainage and same-day abscess drainage to a frightened patient in short sentences",
+    "Adjust drugs for kidney injury, high lactate, and high glucose"
   ],
   "teaching": {
-    "diagnosis": "Prostatic abscess",
-    "one_liner": "A diabetic man with persistent fever, rigors, rectal pain, retention, and a multiloculated prostatic collection despite antibiotics requires emergency source-control assessment.",
+    "diagnosis": "Prostatic abscess with sepsis and acute urinary retention",
+    "one_liner": "Diabetes, fever and rectal pain despite ciprofloxacin, and no urine since this morning. This is a prostatic abscess with sepsis: IV antibiotics, fluids, a suprapubic catheter, and drainage today.",
     "differentials": [
-      "Treatment-refractory acute bacterial prostatitis",
-      "Perirectal or ischiorectal abscess",
-      "Prostate cancer with local infection"
+      "Acute bacterial prostatitis with resistant bacteria, without abscess",
+      "Perirectal abscess",
+      "Fournier gangrene",
+      "Pyelonephritis with obstruction",
+      "Prostate cancer with infection"
     ],
     "red_flags": [
-      "Acute total urinary retention",
-      "Urosepsis with high fever"
+      "Systolic pressure below 90, confusion, or rising lactate — septic shock",
+      "Bladder that cannot empty — urgent drainage; back pressure harms the kidneys",
+      "Dark skin, crackling, or pain beyond the visible area — Fournier gangrene; surgery at once",
+      "Fever more than 48 hours after drainage — pus left behind or wrong antibiotic"
     ],
     "must_ask": [
       {
@@ -152,7 +159,7 @@
       },
       {
         "objective": "Diabetes and immunosuppression risk factors",
-        "say": "Do you have diabetes, and how well controlled has your blood sugar been?",
+        "say": "Do you have diabetes, and what has your blood sugar been? Do you have any illness or take any medicine that weakens your immune system?",
         "domains": [
           "pmh"
         ],
@@ -176,6 +183,211 @@
           "sepsis",
           "ongoing"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "104/64",
+      "hr": 110,
+      "rr": 22,
+      "spo2": 98,
+      "temp_c": 39.2
+    },
+    "history": [
+      {
+        "answer": "High fevers... they won't go down. Terrible pain near my rectum. And since this morning, I can't pee.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Fever, about a week. Last five days, much worse... even with antibiotics.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "Over thirty-nine, every afternoon. Then violent chills. My teeth chatter.",
+        "topic": "Fever pattern and shaking chills"
+      },
+      {
+        "answer": "Acetaminophen, every six hours. Helps for an hour... then it's back.",
+        "topic": "Antipyretic medications and relief"
+      },
+      {
+        "answer": "No. No cough, no sore throat. Breathing is okay.",
+        "topic": "Cough and respiratory symptoms"
+      },
+      {
+        "answer": "It burned, and I had to go constantly... for days. No pain in my sides or back.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "My lower belly is tight. Swollen. No vomiting, no diarrhea.",
+        "topic": "Abdominal and digestive symptoms"
+      },
+      {
+        "answer": "No bad headache. No stiff neck. My head is clear.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "No rash. No bites. Joints are fine.",
+        "topic": "Skin rash and insect bites"
+      },
+      {
+        "answer": "I soak the sheets when the fever breaks. Not before this, though. No weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No. No lumps.",
+        "topic": "Swollen glands or lumps"
+      },
+      {
+        "answer": "No travel. No camping, no stray animals.",
+        "topic": "Travel and outdoor activities"
+      },
+      {
+        "answer": "No. Nobody's sick.",
+        "topic": "Contact with sick individuals"
+      },
+      {
+        "answer": "No. No chemo, no steroids. Nothing like that.",
+        "topic": "Chemotherapy and immunosuppressive drugs"
+      },
+      {
+        "answer": "No heart valve problem. No dental work lately.",
+        "topic": "Heart conditions and dental work"
+      },
+      {
+        "answer": "Ciprofloxacin. Five days ago, for a prostate infection. Didn't help at all.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "Just my wife. Twenty-five years. No drugs, no needles.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "I took every pill, all five days. Fever got worse. The pain... unbearable.",
+        "topic": "Response to prior antibiotics"
+      },
+      {
+        "answer": "Deep, throbbing pressure... right inside my rectum. Sitting is agony.",
+        "topic": "Rectal pain and sitting difficulty"
+      },
+      {
+        "answer": "It's ready to burst. I can't push out a single drop.",
+        "topic": "Urinary retention symptoms"
+      },
+      {
+        "answer": "Type 2 diabetes, eight years. Over three hundred since I got sick.",
+        "topic": "Diabetes management and control"
+      },
+      {
+        "answer": "Exhausted. My heart's pounding. I get lightheaded when I stand.",
+        "topic": "Fatigue and systemic symptoms"
+      },
+      {
+        "answer": "The pills failed. I think there's a pocket of pus, deep inside.",
+        "topic": "Thoughts on the cause"
+      },
+      {
+        "answer": "I'm scared it's getting into my blood. These chills... could I go into septic shock?",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Please, drain it. Or strong IV antibiotics. I just need to pee.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "Diabetes, type 2. High blood pressure. A little high cholesterol.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No operations. Never been in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "Lisinopril, ten milligrams a day. And a diabetes pill... I can't remember the name.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Just a glass of wine on holidays.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "Accountant. I live with my wife, in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure. No kidney trouble, no prostate cancer.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient appears acutely ill, diaphoretic, flushed, and visibly uncomfortable while sitting.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 104/64 mmHg, heart rate 110 beats/min, respiratory rate 22 breaths/min, temperature 39.2°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Oropharynx is clear without mucosal erythema, tonsillar enlargement, or exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft abdomen with marked distension and exquisite tenderness over the suprapubic area; a tense urinary bladder is palpable up to the umbilicus.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal circumcised penis and scrotum without erythema, swelling, or urethral discharge.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and diaphoretic without rash, petechiae, purpura, or eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Exquisitely tender, asymmetric prostate with a fluctuant focal swelling in the right lobe; examination is limited due to severe pain.",
+        "maneuver": "digital_rectal_exam",
+        "response": "pain"
       }
     ]
   }

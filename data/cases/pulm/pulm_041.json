@@ -6,49 +6,52 @@
   "patient_name": "Ms. Sanchez",
   "age": 28,
   "gender": "female",
-  "chief_complaint": "persistent dry cough worst at night, spirometry normal",
-  "hpi_details": "28-year-old female presents with a persistent dry cough for the past 2 months. The cough is remarkably worse at night, often waking her from sleep, and is triggered by cold air and exercise. Denies heartburn, post-nasal drip, or fever. Spirometry in clinic today is normal.",
-  "ideas": "thinks it might be related to cough_variant_asthma",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "dry cough for 2 months, worst at night",
+  "hpi_details": "28F with a dry cough for 2 months that began gradually without a cold. Much worse late at night and wakes her every night; triggered by cold air and outdoor exercise. Chest feels a little tight during coughing fits, and she is briefly winded then. No wheeze, phlegm, blood, fever, weight loss, night sweats, heartburn, or nasal drip. Itchy eyes in pollen season some years ago; mother has seasonal allergies. Never tried an inhaler. Spirometry today is normal.",
+  "ideas": "She thinks it is a stubborn chest cold that never cleared up, or perhaps an allergy to dust in her apartment.",
+  "concerns": "She is worried that the nightly coughing spells will keep exhausting her right when she needs to perform well for a major project deadline at work.",
+  "expectations": "She hopes to receive a prescription for a strong cough syrup or an inhaler so that she can finally sleep through the night.",
+  "pmh": "No chronic disease, childhood asthma, or eczema. Mild seasonal eye itching a couple of years ago. No surgery or hospital stay. No drug allergies. Last period 2 weeks ago, regular; no chance of pregnancy.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Accountant in an office. Never smoked or vaped. A glass of wine once or twice a month. No pets or mold at home.",
   "available_results": [{"id":"spirometry","test":"Office spirometry","value":"FEV1 3.02 L (96% predicted), FVC 3.65 L (98% predicted), FEV1/FVC 0.83","flag":"normal","collected_at":"Earlier today before the current assessment"}],
   "clinical_knowledge": {
-    "topic": "Bronchial Asthma evaluation and management",
+    "topic": "Suspected Cough-Variant Asthma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Bronchial Asthma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Cough-Variant Asthma: Trial of inhaled corticosteroid (ICS) and albuterol, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Asthma can show only as a dry cough at night, in cold air, or after exercise.",
+      "Normal spirometry between attacks does not exclude it; a challenge test, FeNO, or peak flow diary helps.",
+      "Treatment always contains an inhaled steroid. Albuterol alone is not safe.",
+      "A good response supports the diagnosis; no response means that it must be questioned."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: persistent dry cough worst at night, spirometry normal",
-      "Key HPI features: A 28-year-old female has two months of dry nocturnal cough triggered by cold air and exercise, with normal clinic spirometry and no fever, reflux, or post-nasal drip symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Cough-Variant Asthma.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: dry cough for 2 months, worst at night",
+      "Key HPI features: 28F with a dry cough for 2 months that began gradually without a cold. Much worse late at night and wakes her every night; triggered by cold air and outdoor exercise. Chest feels a little tight during coughing fits, and she is briefly winded then. No wheeze, phlegm, blood, fever, weight loss, night sweats, heartburn, or nasal drip. Itchy eyes in pollen season some years ago; mother has seasonal allergies. Never tried an inhaler. Spirometry today is normal.",
+      "Objective/Exam findings: BP 118/76, HR 72, RR 14, Temp 36.6°C, SpO2 99% on room air. Comfortable, full sentences. Nose and throat normal, no cobblestoning. No enlarged nodes. Lungs clear with good air entry, no wheeze. Heart normal. No clubbing or edema. Spirometry: FEV1 3.02 L (96%), FVC 3.65 L (98%), FEV1/FVC 0.83. No chest X-ray or FeNO yet.",
+      "Relevant background/PMH: No chronic disease, childhood asthma, or eczema. Mild seasonal eye itching a couple of years ago. No surgery or hospital stay. No drug allergies. Last period 2 weeks ago, regular; no chance of pregnancy."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Bronchial Asthma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Vocal cord dysfunction without completing a comprehensive diagnostic workup."
+      "\"No wheeze means no asthma.\" In cough-variant asthma cough is the main symptom.",
+      "\"Normal spirometry excludes asthma.\" Airflow varies and can be normal between attacks.",
+      "\"A strong cough syrup treats the cause.\" It hides the symptom while the airways stay inflamed.",
+      "\"The inhaler can stop once the cough is gone.\" The dose is lowered slowly after 2-3 good months."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Silent chest (absent breath sounds during severe attack)."
+      "Giving albuterol alone without an inhaled steroid.",
+      "Prescribing codeine for a cough that may be asthma.",
+      "Continuing asthma treatment for months without proof or response.",
+      "Missing a severe attack: a silent chest, single words, or drowsiness means emergency care at once."
     ],
     "management_principles": [
-      "Confirm variable airflow limitation or bronchial hyperresponsiveness when possible and evaluate alternative chronic-cough causes.",
-      "If an inhaled treatment trial is clinically appropriate, prescribe it with inhaler teaching, a written action plan, and response review.",
-      "Seek emergency care for severe breathlessness, inability to speak full sentences, cyanosis, drowsiness, or a silent chest."
+      "Show variable airflow with a bronchodilator test, FeNO, challenge test, or peak flow diary.",
+      "Start a low-dose inhaled steroid with formoterol now, daily and for relief.",
+      "Chest X-ray once; check for reflux, nasal disease, and drugs.",
+      "Inhaler training and a written action plan.",
+      "Review at 4 weeks and question the diagnosis if she is not better."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "ACE inhibitor use: stop the drug first and wait up to 3 months.",
+      "Cough that is better on weekends or vacation: look for a cause at work.",
+      "Blood, weight loss, or fever: CT and tuberculosis tests before an inhaler trial."
     ],
     "source_refs": [
       {
@@ -58,27 +61,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: persistent dry cough worst at night, spirometry normal\n\n28-year-old female presents with a persistent dry cough for the past 2 months. The cough is remarkably worse at night, often waking her from sleep, and is triggered by cold air and exercise. Denies heartburn, post-nasal drip, or fever. Spirometry in clinic today is normal.",
-    "objective": "Vitals normal. Lungs are clear to auscultation bilaterally with good air entry and no active wheezing. Oropharynx is clear.",
-    "assessment": "Cough-Variant Asthma.",
-    "plan": "Consider confirmation with appropriate testing and assess alternative chronic-cough causes. If an inhaled treatment trial is clinically appropriate, prescribe it with inhaler teaching, a written action plan, and response review. Seek emergency care for severe breathlessness, cyanosis, drowsiness, inability to speak full sentences, or a silent chest."
+    "subjective": "28F with 2 months of dry cough, worst at night, waking her every night, triggered by cold air and exercise, with slight chest tightness. No wheeze, blood, fever, weight loss, reflux, or nasal drip. Takes no medicines, no ACE inhibitor. Never smoked. Mother has seasonal allergies. Thinks of a cold or dust allergy; fears poor sleep before a work deadline; asks for a strong cough syrup or an inhaler.",
+    "objective": "BP 118/76, HR 72, RR 14, Temp 36.6°C, SpO2 99% on room air. Comfortable, full sentences. Nose and throat normal, no cobblestoning. No enlarged nodes. Lungs clear with good air entry, no wheeze. Heart normal. No clubbing or edema. Spirometry: FEV1 3.02 L (96%), FVC 3.65 L (98%), FEV1/FVC 0.83. No chest X-ray or FeNO yet.",
+    "assessment": "Suspected cough-variant asthma: dry night cough, cold air and exercise as triggers, slight tightness, and an allergic background. Normal spirometry between attacks does not exclude asthma, and it does not prove it. She wakes every night, so she needs daily treatment. Less likely: upper airway cough syndrome (no drip), reflux (no heartburn, though it can be silent), eosinophilic bronchitis without asthma, inducible laryngeal obstruction, pertussis (no whoop or vomiting), and tuberculosis (no contact, fever, or weight loss). Signs of a severe attack are absent.",
+    "plan": "1. Show variable airflow before regular treatment if this is possible within a week: FEV1 before and after albuterol, exhaled nitric oxide (FeNO), or a methacholine challenge. Otherwise home peak flow twice daily for 2 weeks; an average daily variation above 10% supports asthma. 2. One chest X-ray because the cough has lasted 2 months. CBC with eosinophils if blood is taken. 3. Do not wait weeks for tests, because she wakes every night. Start budesonide-formoterol 160/4.5 mcg, 1 inhalation twice daily plus 1 when she coughs or feels tight, and 1 before outdoor exercise. More than 12 inhalations in one day: medical care the same day. 4. Use for relief is off-label in the US. If insurance refuses: a daily low-dose steroid inhaler plus albuterol-budesonide or albuterol as needed. Never albuterol alone. 5. Show the technique and watch her do it. Rinse the mouth and spit after the daily doses. The steroid needs days to weeks for its full effect. 6. No codeine or other strong cough syrup: it hides the cough and does not treat the airways. Explain this, because she asked for it. 7. Warm up before running and cover the mouth in cold air; keep exercising. Wash bedding hot if dust mites are likely; allergy test later if the history suggests it. 8. Pregnancy: none possible now. Tell her that inhaled steroids are safe in pregnancy and must not be stopped if she plans one. 9. Written action plan: more night cough or more reliever for 2-3 days means a visit that day or the next. Call 911 if she cannot finish a sentence, has blue lips, becomes drowsy, or gets no relief from the inhaler. 10. Review at 4 weeks: night waking, technique, peak flow diary, X-ray. Cough gone with treatment supports asthma, but so does eosinophilic bronchitis, so confirm by a challenge test. If well for 2-3 months, step down slowly; do not stop the steroid. 11. No improvement after 4-8 weeks of correct use: stop calling it asthma, look for reflux, upper airway or laryngeal causes, and refer to a pulmonologist. 12. Tell her: 'A normal breathing test on a good day does not exclude asthma. The inhaler should help you sleep within one to two weeks, before your deadline if we start today.' Influenza and COVID-19 vaccines each year."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Cough-Variant Asthma",
-    "Select appropriate diagnostic workup for Cough-Variant Asthma",
-    "Describe diagnostic confirmation, safety-netting, and clinician-directed treatment for cough-variant asthma"
+    "Recognize asthma that shows mainly as a night cough",
+    "Explain why normal spirometry does not end the search",
+    "Start an inhaler with a steroid and teach the technique",
+    "Decline a strong cough syrup politely and give a reason"
   ],
   "teaching": {
-    "diagnosis": "Bronchial Asthma",
-    "one_liner": "Chronic inflammatory airway disease characterized by variable expiratory airflow limitation and bronchial hyperresponsiveness.",
+    "diagnosis": "Suspected Cough-Variant Asthma",
+    "one_liner": "A form of asthma in which a dry cough, often at night or in cold air, is the main symptom; spirometry can be normal between attacks.",
     "differentials": [
-      "Vocal cord dysfunction",
-      "Acute bronchitis",
-      "Congestive heart failure (cardiac asthma)"
+      "Upper airway cough syndrome",
+      "Gastroesophageal reflux disease",
+      "Nonasthmatic eosinophilic bronchitis",
+      "Cough after an infection, including pertussis",
+      "Inducible laryngeal obstruction (vocal cord dysfunction)"
     ],
     "red_flags": [
-      "Silent chest (absent breath sounds during severe attack)",
-      "Pulsus paradoxus"
+      "Silent chest or single words — life-threatening attack, call 911",
+      "SpO2 below 92% or blue lips — oxygen and emergency care",
+      "Blood, weight loss, or fever — not asthma, image the chest",
+      "Reliever needed more than 12 inhalations a day — failing control, care the same day"
     ],
     "must_ask": [
       {
@@ -148,10 +156,196 @@
         "keywords": [
           "inhaler",
           "rescue",
-          "blue",
+          "spray",
           "relief",
           "opens"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've had this persistent dry cough for the past two months, and it gets especially bad at night.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The cough has been going on continuously for about two months now.",
+        "topic": "Cough duration"
+      },
+      {
+        "answer": "It started gradually about two months ago without any clear cold or fever, and I have never had a lingering cough like this before.",
+        "topic": "Onset and previous episodes"
+      },
+      {
+        "answer": "No, it's completely dry. I haven't coughed up any phlegm or mucus at all.",
+        "topic": "Sputum or phlegm"
+      },
+      {
+        "answer": "It is remarkably worse late at night, and it often wakes me up from sleep coughing.",
+        "topic": "Timing and nighttime worsening"
+      },
+      {
+        "answer": "I have bouts of coughing, but there is no whooping gasp when breathing in, and I have never thrown up from coughing.",
+        "topic": "Cough paroxysms and vomiting"
+      },
+      {
+        "answer": "Cold air and jogging or working out outdoors definitely trigger severe coughing fits.",
+        "topic": "Cough triggers"
+      },
+      {
+        "answer": "I haven't noticed any whistling or wheezing sounds, but my chest feels a bit tight during coughing spells.",
+        "topic": "Wheezing and chest tightness"
+      },
+      {
+        "answer": "I don't feel breathless when resting, only briefly winded when I have a bad coughing fit.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or sweating.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, there has never been any blood when I cough.",
+        "topic": "Coughing up blood"
+      },
+      {
+        "answer": "No, my weight has been completely steady and I don't have night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "No chest pain when breathing or coughing, just slight soreness from coughing repeatedly.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No runny nose, congestion, sneezing, or feeling of mucus dripping down the back of my throat.",
+        "topic": "Nasal symptoms and drip"
+      },
+      {
+        "answer": "No heartburn, sour liquid backing up into my mouth, or frequent throat clearing.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No trouble breathing when lying flat, and my legs have not swollen at all.",
+        "topic": "Orthopnea and leg swelling"
+      },
+      {
+        "answer": "I don't take any blood pressure medicines or other prescription drugs.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and haven't had any contact with anyone who has it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "No one around me at home or work has been sick or coughing.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I have never tried an asthma inhaler or any breathing spray for this cough.",
+        "topic": "Reliever inhaler use"
+      },
+      {
+        "answer": "I had mild seasonal eye itching during pollen season a couple of years ago, but no eczema or childhood asthma.",
+        "topic": "Allergic conditions and eczema"
+      },
+      {
+        "answer": "I thought this might just be a stubborn chest cold that never cleared up, or maybe an allergy to dust in my apartment.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm really worried because the coughing wakes me up every night, and I can't afford to be sleep-deprived with a major deadline coming up at work.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I don't have any chronic illnesses or ongoing medical problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never stayed in a hospital.",
+        "topic": "Surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications, over-the-counter pills, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known allergies to medicines or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of wine socially once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work indoors as an accountant in an office, and my home is clean with no pets, birds, or mold.",
+        "topic": "Occupation and environment"
+      },
+      {
+        "answer": "My mother has mild seasonal allergies, but no one in my family has asthma, chronic lung disease, or lung cancer.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last period was two weeks ago, my cycles are regular, and there is no chance of pregnancy.",
+        "topic": "Menstrual history and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable, and in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 72 beats/min, respiratory rate 14 breaths/min, temperature 36.6 C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa is pink without swelling; oropharynx is clear without erythema or cobblestoning.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical or supraclavicular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest wall expansion without retractions or localized tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resonance on percussion across all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with good air entry and no wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal heart sounds and no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, or peripheral edema in the lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

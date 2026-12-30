@@ -6,13 +6,13 @@
   "patient_name": "Mr. Lewis",
   "age": 47,
   "gender": "male",
-  "chief_complaint": "chronic bone pain, elevated calcium, and renal dysfunction",
-  "hpi_details": "A 47-year-old male presents to the clinic with chronic bone pain, elevated calcium, and renal dysfunction. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to multiple_myeloma",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "constant aching in the lower back and ribs for 2 months, with exhaustion",
+  "hpi_details": "A 47-year-old male presents with 2 months of constant, deep, worsening bone pain in his lower back and ribs, 5 to 6 out of 10. It is worse with movement and wakes him at night. Over the past month he has been exhausted and has lost 3 kg without trying. He is very thirsty, mildly nauseated, and constipated, and his urine looks foamy. A health screening 2 weeks ago showed high calcium and abnormal kidney tests. He has been taking ibuprofen and acetaminophen. No leg weakness, numbness, loss of bladder or bowel control, or fever.",
+  "ideas": "He thinks his deep back and bone pain is just severe arthritis or a slipped disc from moving heavy furniture.",
+  "concerns": "He is worried that his abnormal kidney numbers mean he will end up permanently on dialysis and unable to support his family.",
+  "expectations": "He hopes to get an MRI of his spine and stronger prescription painkillers so he can walk without agony.",
   "pmh": "Unremarkable",
-  "medications": "None",
+  "medications": "Over-the-counter ibuprofen and acetaminophen recently for pain (doses not known). No regular prescriptions.",
   "social_hx": "Non-smoker, social drinker",
   "available_results": [
     {
@@ -35,39 +35,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Multiple Myeloma evaluation and management",
+    "topic": "Suspected Multiple Myeloma with Hypercalcemia and Kidney Injury evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Multiple Myeloma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Multiple Myeloma emphasizes serum protein electrophoresis, bone marrow biopsy, and chemotherapy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "CRAB signs are high Calcium, Renal injury, Anemia, and Bone lesions. He already has two of them, plus bone pain and pallor.",
+      "High calcium makes the kidneys lose water. Dehydration, light chains, and ibuprofen then injure them together.",
+      "Diagnosis needs clonal plasma cells of 10% or more in marrow, or a proven plasmacytoma, plus organ damage or a myeloma-defining marker.",
+      "Bone pain at night with weight loss is a warning sign at any age."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: chronic bone pain, elevated calcium, and renal dysfunction",
-      "Key HPI features: A 47-year-old male presents to the clinic with chronic bone pain, elevated calcium, and renal dysfunction. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Multiple Myeloma.",
+      "Chief Complaint: constant aching in the lower back and ribs for 2 months, with exhaustion",
+      "Key HPI features: A 47-year-old male presents with 2 months of constant, deep, worsening bone pain in his lower back and ribs, 5 to 6 out of 10. It is worse with movement and wakes him at night. Over the past month he has been exhausted and has lost 3 kg without trying. He is very thirsty, mildly nauseated, and constipated, and his urine looks foamy. A health screening 2 weeks ago showed high calcium and abnormal kidney tests. He has been taking ibuprofen and acetaminophen. No leg weakness, numbness, loss of bladder or bowel control, or fever.",
+      "Objective/Exam findings: BP 128/82, HR 76, RR 16, SpO2 98%, temperature 36.7°C. Tired, alert, moves carefully because of pain. Mild pallor. Tender over the lumbar spine; straight leg raise negative. Leg strength 5/5, sensation and reflexes normal, plantar responses down-going. Normal anal tone and perianal sensation. Abdomen normal, no flank tenderness. Labs: calcium 12.1 mg/dL (critical), creatinine 2.0 mg/dL (high).",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Multiple Myeloma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bone metastases without completing a comprehensive diagnostic workup."
+      "\"It is arthritis or a pulled back.\" Constant bone pain at rest with a calcium of 12.1 mg/dL needs a workup for cancer.",
+      "\"A urine dipstick without much protein excludes kidney disease.\" It detects albumin, not light chains.",
+      "\"A normal bone scan excludes myeloma.\" Bone scans miss its lesions; use low-dose CT, PET-CT, or MRI.",
+      "\"Give furosemide first for high calcium.\" Fluids come first; it can worsen dehydration."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute confusion or severe hypercalcemia symptoms."
+      "Continuing ibuprofen or prescribing a stronger NSAID.",
+      "Sending him home with a routine referral.",
+      "Giving zoledronic acid without checking kidney function.",
+      "Missing spinal cord compression by not asking about legs, bladder, and bowels."
     ],
     "management_principles": [
-      "Plan for Multiple Myeloma: Serum protein electrophoresis, bone marrow biopsy, chemotherapy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Admit, IV saline, and same-day Hematology and Nephrology calls.",
+      "Denosumab, or zoledronic acid if kidney function allows.",
+      "Stop NSAIDs and avoid nephrotoxic drugs.",
+      "Protein electrophoresis, free light chains, spine MRI, and marrow biopsy.",
+      "Safe pain control and clear signs for emergency MRI."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "High or normal-high PTH points to primary hyperparathyroidism.",
+      "MGUS and smoldering myeloma have no organ damage and are not treated like this.",
+      "In heart failure or low urine output, give fluids more slowly and consider dialysis for severe hypercalcemia."
     ],
     "source_refs": [
       {
@@ -77,18 +80,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of chronic bone pain, elevated calcium, and renal dysfunction. A 47-year-old male presents to the clinic with chronic bone pain, elevated calcium, and renal dysfunction. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Multiple Myeloma.",
-    "assessment": "Condition highly suspicious for Multiple Myeloma.",
-    "plan": "Plan for Multiple Myeloma: Serum protein electrophoresis, bone marrow biopsy, chemotherapy. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "47M with 2 months of constant, deep, worsening pain in the lower back and ribs, 5-6/10, worse with movement, waking him at night. Exhausted for a month, 3 kg unintentional weight loss. Very thirsty, mild nausea, constipation. Foamy urine. High calcium and abnormal kidney tests at a screening 2 weeks ago. Ibuprofen and acetaminophen helped little. No leg weakness, numbness, loss of bladder or bowel control, fever, night sweats, or known cancer. No other illness, no allergies, never smoked. Lives with his wife and teenage son. Blames arthritis or moving furniture, fears dialysis and losing his work, hopes for a spine MRI and stronger painkillers.",
+    "objective": "BP 128/82, HR 76, RR 16, SpO2 98%, temperature 36.7°C. Tired, alert, moves carefully because of pain. Mild pallor. Tender over the lumbar spine; straight leg raise negative. Leg strength 5/5, sensation and reflexes normal, plantar responses down-going. Normal anal tone and perianal sensation. Abdomen normal, no flank tenderness. Labs: calcium 12.1 mg/dL (critical), creatinine 2.0 mg/dL (high).",
+    "assessment": "Suspected multiple myeloma: bone pain, high calcium (12.1 mg/dL), kidney injury (creatinine 2.0 mg/dL), pallor, foamy urine, and weight loss at age 47. Symptomatic hypercalcemia with kidney injury, probably made worse by dehydration and ibuprofen, needs hospital care today. No signs of spinal cord compression now, but a spinal fracture or tumor is possible. DDx: bone metastases from another cancer, primary hyperparathyroidism, sarcoidosis, lymphoma. MGUS does not cause high calcium, kidney injury, or bone lesions by itself.",
+    "plan": "1. Admit to the hospital today and call Hematology now. Call Nephrology because creatinine is 2.0 mg/dL. 2. High calcium: 0.9% saline IV, 1 to 2 L first if he is dehydrated and has no heart failure, then adjusted to a urine output of about 100 to 150 mL/h. Check for fluid overload; use furosemide only for overload. Calcium, creatinine, potassium, magnesium, and phosphate every 6 to 12 hours. ECG now. Stop any calcium, vitamin D, or thiazide. 3. After fluids start, lower calcium for longer with one drug, chosen with Hematology and Nephrology. Denosumab 120 mg under the skin is preferred if the kidney function stays poor; check vitamin D first, because low calcium can follow. Zoledronic acid 4 mg IV over at least 15 minutes is the alternative; for myeloma bone disease the dose is lower when creatinine clearance is 60 mL/min or less, and it is not recommended below 30. Dental check first if time allows, because both can damage the jaw bone. Calcitonin 4 units/kg under the skin every 12 hours, for 48 hours at most, if calcium rises above 14 mg/dL or he becomes confused. 4. Protect the kidneys: stop ibuprofen today and explain why. No NSAIDs, aminoglycosides, or avoidable IV contrast. Hematology may start dexamethasone-based treatment quickly if light chains are damaging the kidneys. 5. Tests today: CBC with smear, albumin and ionized calcium, creatinine, urea, uric acid, LDH, beta-2 microglobulin, total protein, serum protein electrophoresis with immunofixation, serum free light chains, IgG, IgA, and IgM, 24-hour urine protein with electrophoresis, PTH, and vitamin D. Then bone marrow biopsy with cytogenetics by Hematology. 6. Imaging: MRI of the whole spine without contrast within 24 hours, which he also hopes for, and whole-body low-dose CT or PET-CT for bone lesions. 7. Pain: acetaminophen, plus a low-dose opioid that is safer in kidney injury, such as hydromorphone or fentanyl, with a laxative. Avoid morphine and codeine because their products build up. Radiotherapy or Orthopedics if a fracture or a painful bone lesion is found. No lifting or bending until the spine is imaged. 8. Leg weakness, numbness, trouble walking, or loss of bladder or bowel control: emergency MRI, dexamethasone, and calls to Neurosurgery and Radiation Oncology within the hour. Fever: cultures and antibiotics at once. 9. Tell him honestly that a bone marrow cancer is the main concern but is not proven, and that kidney injury from myeloma often improves with early treatment; do not promise it. If confirmed, treatment combines several drugs, often followed by a stem cell transplant at his age. Offer sperm banking before treatment, clot and shingles prevention during it, and support for his family and work. Hematology follow-up within 1 week of discharge."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Multiple Myeloma",
-    "Select appropriate diagnostic workup for Multiple Myeloma",
-    "Implement evidence-based management plan: Serum protein electrophoresis, bone marrow biopsy, chemotherapy"
+    "Recognize bone pain, thirst, constipation, and foamy urine as high calcium and kidney injury from possible myeloma",
+    "Treat hypercalcemia and protect the kidneys the same day",
+    "Order protein electrophoresis, free light chains, spine MRI, and marrow biopsy before naming myeloma"
   ],
   "teaching": {
-    "diagnosis": "Multiple Myeloma",
+    "diagnosis": "Suspected Multiple Myeloma with Hypercalcemia and Kidney Injury",
     "one_liner": "Clonal proliferation of plasma cells in the bone marrow causing bone destruction, elevated calcium, and kidney impairment — remembered by the CRAB criteria.",
     "differentials": [
       "Bone metastases",
@@ -96,8 +99,10 @@
       "Primary hyperparathyroidism"
     ],
     "red_flags": [
-      "Acute confusion or severe hypercalcemia symptoms",
-      "Signs of spinal cord compression (weakness, numbness)"
+      "Confusion, sleepiness, vomiting, or calcium above 14 mg/dL — severe hypercalcemia",
+      "Leg weakness, numbness, or loss of bladder or bowel control — spinal cord compression",
+      "Falling urine output or rising creatinine — kidney failure from light chains",
+      "Fever — serious infection, a common cause of death in myeloma"
     ],
     "must_ask": [
       {
@@ -140,6 +145,197 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My lower back and ribs have been aching constantly for the past two months, and lately I have been feeling completely exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The deep aching is mostly across my lower back and ribcage, but it doesn't shoot down past my knees or into my legs.",
+        "topic": "Pain location and radiation"
+      },
+      {
+        "answer": "It started about two months ago and has been gradually getting worse. I did move some heavy furniture around then, but there was no fall or sudden injury.",
+        "topic": "Onset and trigger"
+      },
+      {
+        "answer": "It feels like a constant, deep, gnawing ache in my bones, around a 5 or 6 out of 10 in severity.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Moving around, walking, or bending makes the ache noticeably worse, and while lying completely still helps slightly, it never fully goes away.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes, even when I lie down to rest, the dull ache lingers, and it frequently wakes me up in the middle of the night.",
+        "topic": "Rest and nocturnal pain"
+      },
+      {
+        "answer": "I feel a bit stiff when I first get out of bed, but it only lasts about ten minutes and doesn't get better with exercise.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "No, I haven't noticed any numbness, tingling, or weakness in my legs or feet.",
+        "topic": "Leg numbness and weakness"
+      },
+      {
+        "answer": "No, I haven't lost control of my bladder or bowels, just some constipation, and I have no numbness around my groin or buttocks.",
+        "topic": "Bowel and bladder control"
+      },
+      {
+        "answer": "No, my legs don't cramp or feel numb when I walk, and bending forward doesn't bring relief.",
+        "topic": "Neurogenic claudication"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or drenching night sweats.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "I have been overwhelmingly fatigued over the past month, and I've unintentionally lost about three kilograms.",
+        "topic": "Fatigue and weight loss"
+      },
+      {
+        "answer": "I've been feeling unusually thirsty and drinking a lot of water lately, along with mild nausea and constipation.",
+        "topic": "Hypercalcemia symptoms"
+      },
+      {
+        "answer": "I haven't noticed blood in my urine or burning, but I did notice my urine looks a bit foamy recently.",
+        "topic": "Urinary and kidney symptoms"
+      },
+      {
+        "answer": "No, I have never been diagnosed with any type of cancer.",
+        "topic": "History of cancer"
+      },
+      {
+        "answer": "No, I haven't had any recent infections, spinal injections, or procedures, and I don't use injectable drugs.",
+        "topic": "Recent infections or spinal procedures"
+      },
+      {
+        "answer": "No, I've never been told I have weak bones, and I've never taken steroids.",
+        "topic": "Osteoporosis and steroid use"
+      },
+      {
+        "answer": "No, I don't have any stomach pain, and I haven't felt any throbbing or pulsing in my belly.",
+        "topic": "Abdominal pain or pulsation"
+      },
+      {
+        "answer": "No, my eyes aren't red or painful, and I don't have heel pain, psoriasis, or chronic diarrhea.",
+        "topic": "Extraspinal inflammatory symptoms"
+      },
+      {
+        "answer": "I tried taking over-the-counter acetaminophen and ibuprofen, but they barely took the edge off the pain.",
+        "topic": "Pain medications tried"
+      },
+      {
+        "answer": "At a routine health screening two weeks ago, the doctor said my calcium was high and my kidney numbers were abnormal, which worried me.",
+        "topic": "Screening test findings"
+      },
+      {
+        "answer": "I assumed my aching bones were just bad arthritis or that I threw my back out moving heavy furniture.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "When they mentioned my kidneys are failing, I panicked that I'll end up stuck on dialysis machines and unable to work.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping you could order an MRI to see what's wrong with my back and give me something stronger for the pain.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I've generally been healthy my entire life, with no chronic conditions like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries, and I've never been admitted to a hospital.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular prescription medications or supplements, aside from the pain pills I tried recently.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one bottle of beer once or twice a month at dinner.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in an office doing administrative computer work, and I live with my wife and teenage son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of bone disease, blood cancer, kidney failure, or other major hereditary conditions.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient appears fatigued and moves cautiously due to back discomfort, but is alert and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 128/82 mmHg, heart rate 76 beats per minute, respiratory rate 16 breaths per minute, temperature 36.7 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor noted bilaterally; sclerae are non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse bony tenderness to percussion and palpation over the lumbar spine with mildly restricted flexion; bilateral straight leg raise tests are negative.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Muscle strength is 5/5 across all major muscle groups in both lower extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and pinprick sensation throughout the L1 to S1 dermatomes bilaterally.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Patellar and Achilles deep tendon reflexes are 2+ and symmetric bilaterally, with down-going plantar responses.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender, with no palpable pulsatile abdominal aortic mass or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness upon bilateral costovertebral angle percussion.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resting anal sphincter tone with intact perianal sensation, and no masses or blood palpated.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

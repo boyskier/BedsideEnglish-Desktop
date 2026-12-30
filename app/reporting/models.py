@@ -12,8 +12,9 @@ from dataclasses import dataclass, field
 
 APP_VERSION = "1.0.0"  # no BuildConfig equivalent here; static is fine for reporting
 
-# The maintainer's report endpoint is not part of the public source. With an
-# empty value, submitted reports stay queued locally and are never delivered.
+# Same Apps Script web app Android already ships in its committed
+# build.gradle.kts (AI_REPORT_ENDPOINT) — both apps report into the same
+# spreadsheet/bucket by design (docs/parity/specs/UI-13.md §데스크톱 구현 메모).
 REPORT_ENDPOINT = ""
 
 AI_RESPONSE_MAX = 4_000

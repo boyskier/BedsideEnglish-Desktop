@@ -35,20 +35,28 @@ OPENAI_MODELS_URL = "https://api.openai.com/v1/models"
 CLAUDE_MODELS_URL = "https://api.anthropic.com/v1/models"
 
 #: Models this app is tuned for. Always offered, whatever the account's index says.
+# Android bfbc553f (2026-10-01): newest Flash first; `gemini-3.1-pro-preview`
+# replaces the `gemini-3.5-pro` / `gemini-3.1-pro` entries. The analysis
+# *fallback chain* (gemini_service.GEMINI_FREE_TIER_MODEL_CHAIN) did not change.
 GEMINI_ANALYSIS_PRESETS = [
-    "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-pro", "gemini-3.1-pro",
-    "gemini-2.5-pro", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
+    "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
+    "gemini-3.1-pro-preview", "gemini-2.5-pro", "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite", "gemini-2.5-flash-lite",
 ]
 OPENAI_ANALYSIS_PRESETS = ["gpt-5.1", "gpt-5.6-sol", "gpt-5.6-luna"]
 CLAUDE_ANALYSIS_PRESETS = ["claude-sonnet-5", "claude-opus-4-8", "claude-haiku-4-5"]
 
-GEMINI_LIVE_PRESETS = ["gemini-3.1-flash-live-preview", "gemini-2.0-flash-exp"]
+GEMINI_LIVE_PRESETS = [
+    "gemini-3.8-live", "gemini-3.8-live-extended-thinking", "gemini-3.1-flash-live-preview",
+]
 OPENAI_LIVE_PRESETS = ["gpt-realtime-2.1", "gpt-4o-realtime-preview"]
 
 _GEMINI_ANALYSIS_EXCLUDE = (
     "embedding", "aqa", "imagen", "veo", "realtime", "live", "tts", "audio",
+    "image", "transcribe", "omni",
 )
+# The whole 2.0 family is retired; an account's index can still list it.
+_GEMINI_RETIRED_PREFIX = "gemini-2.0-"
 _GEMINI_ANALYSIS_REQUIRE_ANY = ("gemini", "gemma")
 
 _OPENAI_ANALYSIS_EXCLUDE = (
@@ -57,6 +65,8 @@ _OPENAI_ANALYSIS_EXCLUDE = (
 _OPENAI_ANALYSIS_PREFIXES = ("gpt-", "o1", "o3", "chatgpt-")
 
 _GEMINI_LIVE_MARKERS = ("live", "native-audio", "bidi", "realtime")
+# Live-adjacent models that cannot hold a conversation (translation, STT, TTS).
+_GEMINI_LIVE_EXCLUDE = ("translate", "transcribe", "tts")
 _OPENAI_LIVE_MARKERS = ("realtime", "voice")
 
 
@@ -155,6 +165,7 @@ def filter_analysis_models(provider: str, all_models: list[str]) -> list[str]:
         filtered = [
             m for m in all_models
             if not any(bad in m.lower() for bad in _GEMINI_ANALYSIS_EXCLUDE)
+            and not m.lower().startswith(_GEMINI_RETIRED_PREFIX)
             and any(good in m.lower() for good in _GEMINI_ANALYSIS_REQUIRE_ANY)
         ]
         return _distinct(GEMINI_ANALYSIS_PRESETS + filtered)
@@ -183,6 +194,8 @@ def filter_live_voice_models(provider: str, all_models: list[str]) -> list[str]:
         filtered = [
             m for m in all_models
             if any(marker in m.lower() for marker in _GEMINI_LIVE_MARKERS)
+            and not any(bad in m.lower() for bad in _GEMINI_LIVE_EXCLUDE)
+            and not m.lower().startswith(_GEMINI_RETIRED_PREFIX)
         ]
         return _distinct(GEMINI_LIVE_PRESETS + filtered)
     if name == "openai":

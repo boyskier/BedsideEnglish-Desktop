@@ -7,48 +7,49 @@
   "age": 32,
   "gender": "female",
   "chief_complaint": "cough lasting 2 weeks following cold, clear chest X-ray",
-  "hpi_details": "A 32-year-old female presents to the clinic with cough lasting 2 weeks following cold, clear chest x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to bronchitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "hpi_details": "32F with a cough for 2 weeks after a cold. The runny nose, sore throat, and 2 days of mild fever cleared within 4-5 days; the cough stayed and is a little more troublesome in the last few days. First dry, now small amounts of thin white phlegm. Worse at night on lying down and in cold or dry air; it wakes her and makes her tired. Chest muscles sore from coughing. A chest X-ray 2 days ago was clear. No fever since then, breathlessness, wheeze, hemoptysis, sharp chest pain, coughing fits with whoop or vomiting, heartburn, or weight loss.",
+  "ideas": "She thinks the cold she caught two weeks ago never fully cleared up and left her windpipe raw and irritated.",
+  "concerns": "She is worried that a cough lasting this long means she is developing chronic asthma or permanent damage in her airways.",
+  "expectations": "She hopes to hear reassuring confirmation that her lungs are clear and receive medicine to stop the nighttime coughing so she can sleep.",
+  "pmh": "No chronic disease. No asthma, allergic rhinitis, or eczema. No surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago; uses condoms.",
+  "medications": "None now (over-the-counter cold medicine in the first few days)",
+  "social_hx": "Office administrative assistant, lives in an apartment with her husband. Never smoked or vaped. One or two beers once a month.",
   "available_results": [{"id":"recent_chest_xray","test":"Recent chest radiograph","value":"Clear lungs without focal air-space opacity, pleural effusion, or pneumothorax","flag":"normal","collected_at":"Before the current assessment"}],
   "clinical_knowledge": {
     "topic": "Acute Bronchitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Bronchitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Most uncomplicated acute bronchitis is self-limited; management emphasizes symptom support, clear safety-netting, and avoiding unnecessary antibiotics.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Acute bronchitis is a cough after a respiratory infection with normal vital signs and no signs of pneumonia. It is a clinical diagnosis.",
+      "The cough lasts 2-3 weeks on average. Telling the patient this at the first visit prevents antibiotics and repeat visits.",
+      "Pneumonia becomes likely with fever of 38°C or higher, pulse above 100, breathing rate above 24, or crackles in one area; only then is an X-ray needed.",
+      "The color of the phlegm does not separate viral from bacterial infection."
     ],
     "diagnostic_clues": [
       "Chief Complaint: cough lasting 2 weeks following cold, clear chest X-ray",
-      "Key HPI features: A 32-year-old female presents to the clinic with cough lasting 2 weeks following cold, clear chest x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Acute Bronchitis.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 32F with a cough for 2 weeks after a cold. The runny nose, sore throat, and 2 days of mild fever cleared within 4-5 days; the cough stayed and is a little more troublesome in the last few days. First dry, now small amounts of thin white phlegm. Worse at night on lying down and in cold or dry air; it wakes her and makes her tired. Chest muscles sore from coughing. A chest X-ray 2 days ago was clear. No fever since then, breathlessness, wheeze, hemoptysis, sharp chest pain, coughing fits with whoop or vomiting, heartburn, or weight loss.",
+      "Objective/Exam findings: BP 118/74, HR 72, RR 16, Temp 36.8°C, SpO2 99% on room air. Comfortable, coughs now and then. Throat mildly red, nose clear, sinuses not tender, no enlarged nodes. Lungs resonant and clear, no wheeze or crackles. Heart normal, no edema or clubbing. Chest X-ray 2 days ago: clear lungs, no effusion or pneumothorax.",
+      "Relevant background/PMH: No chronic disease. No asthma, allergic rhinitis, or eczema. No surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago; uses condoms."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bronchitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pneumonia without completing a comprehensive diagnostic workup."
+      "\"Two weeks of cough means that the infection needs an antibiotic.\" Two weeks is the normal course of a viral bronchitis.",
+      "\"Yellow or green phlegm proves a bacterial infection.\" The color comes from white blood cells and is common in viral illness.",
+      "\"A cough at night is asthma.\" It can be, but without wheeze, attacks, or allergy, time and spirometry later decide.",
+      "\"A clear X-ray must be repeated because she still coughs.\" Without new signs it adds nothing."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe hypoxemia (SpO2 < 90%)."
+      "Prescribing azithromycin 'to be safe', with side effects and resistance and no benefit.",
+      "Prescribing codeine syrup or giving benzonatate without the warning about children and chewing.",
+      "Calling a third or fourth visit bronchitis again without thinking of pertussis, asthma, or tuberculosis."
     ],
     "management_principles": [
-      "Rule out pneumonia or other serious illness using vital signs and examination, then provide symptom support and avoid routine antibiotics",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Exclude pneumonia with vital signs and examination; her X-ray is already clear.",
+      "No antibiotic; explain a normal course of 2-3 weeks.",
+      "Honey, dextromethorphan, or a short course of benzonatate so that she can sleep.",
+      "Pertussis PCR and spirometry if the cough lasts beyond 3 weeks or changes."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Chronic lung disease, heart failure, weak immunity, or age over 65 changes the risk and the threshold for tests.",
+      "Pertussis contact, coughing fits with vomiting, or a baby at home: test and treat early with azithromycin.",
+      "Wheeze on examination: an albuterol inhaler can help for some days."
     ],
     "source_refs": [
       {
@@ -58,27 +59,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient has a 2-week cough after a cold, with a reported clear chest X-ray and fatigue. A viral trigger is plausible but not proven.",
-    "objective": "Obtain full vital signs including oxygen saturation and a focused respiratory examination; reassess for pneumonia if there are abnormal vital signs or focal lung findings.",
-    "assessment": "Acute cough illness, most consistent with uncomplicated acute bronchitis after assessment excludes pneumonia and other important alternatives.",
-    "plan": "Explain that post-viral cough can persist for several weeks. Encourage fluids and discuss limited-evidence symptomatic options after checking contraindications; do not routinely prescribe antibiotics. Give explicit return precautions for hypoxaemia, significant dyspnoea, chest pain, confusion, persistent high fever, haemoptysis, or deterioration. Re-evaluate a prolonged or worsening cough for pneumonia, asthma, pertussis when clinically suggested, or other causes."
+    "subjective": "32F with 2 weeks of cough after a cold that otherwise cleared; now thin white phlegm, worse at night. No fever since the first days, breathlessness, wheeze, blood, reflux, or coughing fits with whoop or vomiting. Never smoked, no asthma, no ACE inhibitor. Afraid of asthma or lasting damage; wants to sleep.",
+    "objective": "BP 118/74, HR 72, RR 16, Temp 36.8°C, SpO2 99% on room air. Comfortable, coughs now and then. Throat mildly red, nose clear, sinuses not tender, no enlarged nodes. Lungs resonant and clear, no wheeze or crackles. Heart normal, no edema or clubbing. Chest X-ray 2 days ago: clear lungs, no effusion or pneumothorax.",
+    "assessment": "Uncomplicated acute bronchitis after a viral cold. Normal vital signs, clear lungs, and a clear X-ray make pneumonia very unlikely. The cough of bronchitis usually lasts 2-3 weeks, so 2 weeks is still the normal course. Pertussis is less likely (no coughing fits, whoop, vomiting, or known contact) but must be considered if the cough passes 3 weeks. Asthma is less likely (no wheeze, no previous attacks, no allergy); it is tested if the cough stays. Upper airway cough syndrome and reflux do not fit her symptoms, and she takes no ACE inhibitor.",
+    "plan": "1. No antibiotic. Explain why: this is almost always viral, an antibiotic does not shorten it, and it can cause diarrhea, rash, and resistance. White or even yellow phlegm does not change this. 2. No further tests today. Do not repeat the X-ray. Ask whether her Tdap vaccine is up to date and whether anyone near her has whooping cough; if yes, send a nasopharyngeal pertussis PCR. 3. For the night cough: 1-2 teaspoons of honey or a warm drink before bed, humid air, and a raised head. Dextromethorphan at bedtime as on the package for up to 1 week; not with an SSRI or an MAO inhibitor (she takes no medicines). 4. If that is not enough: benzonatate 100 mg up to three times daily for up to 1 week. Swallow the capsule whole, never chew it, and keep it away from children. No codeine or other opioid cough syrup, and no albuterol, because she does not wheeze. 5. Acetaminophen 500-1,000 mg as needed for sore chest muscles, at most 3 g a day. 6. Offer a pregnancy test only if her next period, due in about 2 weeks, is late; at that time stop the cough medicines until she has asked. 7. Tell her: 'Your lungs are clear. The airway lining is healing and stays irritable for some weeks. This is not asthma and leaves no damage.' She can work and exercise as she feels able. 8. Come back if the cough lasts longer than 3 weeks in all, comes in fits with vomiting, or wakes her with wheeze: pertussis test and spirometry. After 8 weeks it is a chronic cough and needs a full work-up. 9. Same-day visit for new fever, breathlessness, sharp chest pain, or any blood; emergency care for breathlessness at rest, confusion, or blue lips. Influenza and COVID-19 vaccines each year."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Bronchitis",
-    "Select appropriate diagnostic workup for Acute Bronchitis",
-    "Implement evidence-based management plan: Reassurance, hydration, avoid unnecessary antibiotics"
+    "Separate acute bronchitis from pneumonia, pertussis, and asthma by history and examination",
+    "Explain a clear chest X-ray and the normal length of a cough",
+    "Decline an antibiotic kindly and offer useful symptom relief",
+    "Give clear times and signs for a return visit"
   ],
   "teaching": {
     "diagnosis": "Acute Bronchitis",
-    "one_liner": "Pulmonology case presenting with cough lasting 2 weeks following cold, clear chest X-ray.",
+    "one_liner": "Inflammation of the large airways, usually after a viral cold, with a cough that lasts 2-3 weeks, normal vital signs, and clear lungs.",
     "differentials": [
       "Pneumonia",
-      "Influenza tracheobronchitis",
-      "Asthma exacerbation"
+      "Pertussis",
+      "Asthma",
+      "Upper airway cough syndrome",
+      "Influenza or COVID-19"
     ],
     "red_flags": [
-      "Severe hypoxemia (SpO2 < 90%)",
-      "Massive hemoptysis"
+      "Fever, fast pulse, or crackles in one area — pneumonia",
+      "Coughing fits with whoop or vomiting — pertussis",
+      "Hemoptysis or weight loss — tuberculosis or cancer until excluded",
+      "Breathlessness at rest or SpO2 of 92% or lower — not simple bronchitis"
     ],
     "must_ask": [
       {
@@ -97,14 +103,14 @@
       },
       {
         "objective": "Sputum character versus dry cough",
-        "say": "Are you coughing up any phlegm, and if so what colour is it?",
+        "say": "Are you coughing up any phlegm, and if so what color is it?",
         "domains": [
           "character"
         ],
         "keywords": [
           "sputum",
           "phlegm",
-          "colour",
+          "color",
           "productive",
           "dry"
         ]
@@ -151,6 +157,209 @@
           "reactive airway",
           "risk"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I caught a cold about two weeks ago, and while the other cold symptoms went away, this hacking cough just won't stop.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It has been going on for exactly two weeks now, and it has actually felt a bit more nagging over the last few days.",
+        "topic": "Duration of cough"
+      },
+      {
+        "answer": "It started with a runny nose, mild sore throat, and feeling run-down two weeks ago. Those symptoms resolved within four or five days, but the cough remained.",
+        "topic": "Onset and preceding cold"
+      },
+      {
+        "answer": "It was mostly dry at first, but lately I cough up small amounts of thin, whitish phlegm. There is no foul smell or thick yellowish-green mucus.",
+        "topic": "Sputum character and color"
+      },
+      {
+        "answer": "I cough throughout the day, but it tends to get worse at night when I lie down to sleep. Lying flat doesn't suffocate me, but my throat tickles more.",
+        "topic": "Diurnal variation and posture"
+      },
+      {
+        "answer": "No, I don't have severe coughing fits that make me gasp for air with a whoop, and I haven't vomited from coughing.",
+        "topic": "Paroxysms and posttussive vomiting"
+      },
+      {
+        "answer": "Cold outdoor air and dry rooms definitely trigger the coughing tickle. Drinking warm water seems to soothe my throat temporarily.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I haven't heard any whistling or wheezing in my chest, and I don't get out of breath walking up stairs.",
+        "topic": "Wheezing and shortness of breath"
+      },
+      {
+        "answer": "I had a mild fever for the first couple of days of the cold, but I have not had any fever or chills since then.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I feel worn out and tired, but I think that's mostly because the cough keeps waking me up at night.",
+        "topic": "Fatigue and general weakness"
+      },
+      {
+        "answer": "No, I have never seen any blood or pink streaks in my phlegm.",
+        "topic": "Hemoptysis or blood in sputum"
+      },
+      {
+        "answer": "No, my weight has been completely steady and I haven't had any drenching night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "I feel some mild muscle soreness across the center of my chest from coughing so hard, but no sharp stabbing pain when I breathe in.",
+        "topic": "Chest pain with breathing"
+      },
+      {
+        "answer": "My runny nose and stuffiness cleared up about ten days ago. I don't feel mucus dripping down the back of my throat anymore.",
+        "topic": "Nasal symptoms and postnasal drip"
+      },
+      {
+        "answer": "No, I don't experience heartburn, acid regurgitation, or sour fluid backing up into my mouth.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I can sleep flat without needing extra pillows, and my legs and ankles haven't swollen.",
+        "topic": "Orthopnea and leg swelling"
+      },
+      {
+        "answer": "No, I do not take any blood pressure pills, ACE inhibitors, or regular medications.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "No, I have never had tuberculosis, and to my knowledge, I haven't had contact with anyone who had it.",
+        "topic": "Tuberculosis history and exposure"
+      },
+      {
+        "answer": "A couple of my coworkers had mild colds around the time mine started, but nobody had a severe or persistent lung infection.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I work in a standard office setting, so I'm not exposed to chemical fumes, industrial dust, birds, or mold.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "No, I don't have a history of asthma, allergic rhinitis, or eczema, and I didn't wheeze as a child.",
+        "topic": "Allergic diseases and asthma history"
+      },
+      {
+        "answer": "I had a chest X-ray taken at a clinic two days ago, and the doctor told me that my lungs looked completely clear.",
+        "topic": "Recent chest radiograph result"
+      },
+      {
+        "answer": "I thought the head cold I had two weeks ago just lingered and left my bronchial tubes raw and irritated.",
+        "topic": "Patient's ideas on cause"
+      },
+      {
+        "answer": "I'm worried that having this cough linger for two whole weeks means I'm developing asthma or permanent lung damage.",
+        "topic": "Patient's main concern"
+      },
+      {
+        "answer": "I'm hoping to hear that my lungs sound clear and get something to stop the coughing at night so I can finally sleep.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "I have no chronic medical conditions such as diabetes, high blood pressure, or heart trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I took some over-the-counter cold medicine during the first few days, but I am not taking anything right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or environmental triggers.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink alcohol socially, perhaps one or two glasses of beer once a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office administrative assistant and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of chronic cough, asthma, or lung malignancies.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last menstrual period started exactly two weeks ago, and my menstrual cycles are regular every 28 days.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "We use condoms consistently for contraception, and there is no chance that I could be pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable at rest, coughing intermittently, in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/74 mmHg, heart rate 72 beats/min, respiratory rate 16 breaths/min, body temperature 36.8°C, oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild pharyngeal erythema without exudate; nasal mucosa pink without purulent drainage or cobblestoning.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness on palpation or percussion over the frontal and maxillary sinuses bilaterally.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with equal tactile fremitus bilaterally and no chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant percussion notes throughout all lung fields bilaterally with no areas of dullness.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear vesicular breath sounds throughout bilateral lung fields with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial pitting edema bilaterally, and no digital clubbing or cyanosis.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

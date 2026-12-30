@@ -8,9 +8,9 @@
   "gender": "male",
   "chief_complaint": "rapid weight loss, extreme thirst, and polyuria",
   "hpi_details": "A 23-year-old male presents to the clinic with rapid weight loss, extreme thirst, and polyuria. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to t1dm",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "He thinks his rapid weight loss and severe thirst are due to an intestinal parasite or stomach bug he picked up recently.",
+  "concerns": "He is worried that losing so much weight so quickly means he has an aggressive hidden cancer.",
+  "expectations": "He hopes to get routine blood work done today and receive a prescription for vitamins or supplements to regain his strength.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -88,38 +88,39 @@
   "clinical_knowledge": {
     "topic": "Type 1 Diabetes Mellitus evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Type 1 Diabetes Mellitus is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes urgently excluding diabetic ketoacidosis before initiating an outpatient basal-bolus insulin regimen with glucose monitoring, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Weight loss despite eating more, with thirst and polyuria in a thin young adult, means insulin deficiency until proven otherwise.",
+      "Ketoacidosis needs three things: diabetes or high glucose, beta-hydroxybutyrate of 3.0 mmol/L or more, and acidosis. He has ketosis without acidosis.",
+      "Insulin is started the same day on clinical grounds. Antibodies and C-peptide confirm the type later.",
+      "Type 1 diabetes needs both long-acting and mealtime insulin for life."
     ],
     "diagnostic_clues": [
       "Chief Complaint: rapid weight loss, extreme thirst, and polyuria",
       "Key HPI features: A 23-year-old male presents to the clinic with rapid weight loss, extreme thirst, and polyuria. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Type 1 Diabetes Mellitus.",
+      "Objective/Exam findings: BP 118/76 mmHg, HR 88 bpm, RR 16/min, temperature 36.8°C, BMI 20.1 kg/m². Thin, alert, mildly dry mouth and slightly reduced skin turgor. No goiter, tremor, lymph nodes or acanthosis. Chest and abdomen normal. Glucose 412 mg/dL, beta-hydroxybutyrate 1.2 mmol/L, venous pH 7.36, bicarbonate 21 mEq/L, potassium 4.6 mEq/L.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Type 1 Diabetes Mellitus.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Type 2 diabetes without completing a comprehensive diagnostic workup."
+      "\"No abdominal pain or vomiting means he can wait for a routine appointment.\" Mild ketosis can become ketoacidosis within a day.",
+      "\"He is an adult, so it is type 2 and metformin comes first.\" About half of type 1 diabetes starts in adulthood. He is thin, losing weight and has ketones.",
+      "\"Wait for antibody results before insulin.\" Results take days, and the delay is dangerous."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Signs of ketoacidosis."
+      "Sending him home with metformin, vitamins or a routine referral instead of insulin today.",
+      "Giving an SGLT2 inhibitor, which can cause ketoacidosis.",
+      "Calling the ketosis harmless and not repeating ketones before discharge.",
+      "Sending him home on insulin without teaching about low glucose and sick days."
     ],
     "management_principles": [
-      "Urgently assess glucose, ketones, electrolytes, venous pH/bicarbonate, and clinical status to exclude diabetic ketoacidosis before initiating an outpatient insulin regimen",
-      "If DKA is confirmed, monitor potassium closely and hold insulin if K+ is <3.5 mEq/L until potassium is corrected, to avoid precipitating life-threatening hypokalemia",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Check glucose, ketones, venous pH, bicarbonate and potassium at once. His results show ketosis without ketoacidosis.",
+      "Start basal-bolus insulin today at about 0.5 units/kg/day with endocrinology advice.",
+      "Hydrate, repeat ketones, potassium and glucose, and admit if ketones do not fall or teaching cannot be done safely.",
+      "Send islet antibodies, C-peptide, HbA1c, TSH and celiac antibodies.",
+      "Teach injections, low glucose treatment, glucagon and sick-day rules. Contact him the next day."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If ketoacidosis develops, use the acute protocol: fluids first, and hold insulin while potassium is below 3.5 mEq/L.",
+      "After starting insulin, needs may drop for months (the honeymoon phase). The dose is lowered, but insulin is not stopped.",
+      "Immune checkpoint inhibitor drugs and pancreatic disease can also cause sudden insulin deficiency. He takes no drugs and has no abdominal symptoms."
     ],
     "source_refs": [
       {
@@ -129,10 +130,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of rapid weight loss, extreme thirst, and polyuria. HPI: autoimmune beta cell destruction.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Type 1 Diabetes Mellitus.",
-    "assessment": "Type 1 Diabetes Mellitus, new-onset, given the rapid weight loss, extreme thirst, and polyuria in a young adult — pending exclusion of diabetic ketoacidosis.",
-    "plan": "Urgently assess glucose, ketones, electrolytes, venous pH/bicarbonate, and clinical status to exclude diabetic ketoacidosis. If DKA is present, manage in an acute-care setting with protocolized fluids, potassium, and insulin; monitor potassium closely and hold insulin if K+ is <3.5 mEq/L until potassium is corrected. If clinically stable without DKA, initiate insulin with same-day diabetes education, glucose/ketone monitoring, sick-day guidance, and prompt Endocrinology follow-up."
+    "subjective": "23-year-old man with unintentional loss of 6 kg in four weeks despite a larger appetite, intense thirst, urination every one to two hours, waking three to four times a night to urinate, and fatigue. No abdominal pain, nausea, vomiting, breathlessness, fever, cough or bowel change. No past illness or medications. No family history of diabetes or autoimmune disease.",
+    "objective": "BP 118/76 mmHg, HR 88 bpm, RR 16/min, temperature 36.8°C, BMI 20.1 kg/m². Thin, alert, mildly dry mouth and slightly reduced skin turgor. No goiter, tremor, lymph nodes or acanthosis. Chest and abdomen normal. Glucose 412 mg/dL, beta-hydroxybutyrate 1.2 mmol/L, venous pH 7.36, bicarbonate 21 mEq/L, potassium 4.6 mEq/L.",
+    "assessment": "New type 1 diabetes is the likely diagnosis: fast weight loss, thirst and polyuria in a thin 23-year-old with glucose of 412 mg/dL and mild ketosis. He does not have diabetic ketoacidosis now, because venous pH is 7.36 and beta-hydroxybutyrate is below 3.0 mmol/L. Ketosis can progress within a day without insulin, so treatment starts today.",
+    "plan": "1. The STAT results exclude ketoacidosis now, but beta-hydroxybutyrate of 1.2 mmol/L means he needs insulin today, not next week. Call endocrinology now. Observe him in the emergency department or a day unit, or admit him if he cannot be taught and reached safely. 2. Start insulin today: about 0.5 units/kg/day in total, half as long-acting insulin once daily and half as rapid-acting insulin split over meals. Use his measured weight. 3. Give oral fluids, or IV isotonic saline if he cannot drink enough. Repeat glucose, ketones and potassium in a few hours. He goes home only when ketones are falling and he is eating and drinking. 4. Send HbA1c, GAD and other islet antibodies, C-peptide with glucose, creatinine, TSH and celiac antibodies. Do not wait for them to start insulin. 5. Do not use metformin alone or an SGLT2 inhibitor. 6. Same-day teaching: injections, glucose checks before meals and at bedtime (or a continuous sensor), treating low glucose with 15 g of sugar, a glucagon kit, no driving when low, and sick-day rules. Never stop the long-acting insulin, even when not eating. 7. Phone contact the next day, and an endocrinology and diabetes educator visit within a few days. 8. If ketones reach 3.0 mmol/L with acidosis, treat as ketoacidosis in acute care: IV fluids, insulin infusion, and potassium first if it is below 3.5 mEq/L. He must go to the emergency department for vomiting, abdominal pain, deep breathing, drowsiness or rising ketones. Explain that this is not cancer or a parasite and that weight returns with insulin. Vitamins will not help."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Type 1 Diabetes Mellitus",
@@ -183,6 +184,204 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I've lost a lot of weight really fast over the past month, and I can't stop drinking water and using the bathroom.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I have lost about 6 kilograms over the past four weeks, and my pants have become loose around my waist.",
+        "topic": "Amount of weight lost"
+      },
+      {
+        "answer": "No, I haven't been dieting or exercising to lose weight; it just happened on its own.",
+        "topic": "Intentional weight loss"
+      },
+      {
+        "answer": "My appetite has actually gone up significantly. I'm constantly hungry and eating larger portions than usual, but the weight keeps falling off.",
+        "topic": "Appetite and food intake"
+      },
+      {
+        "answer": "I am intensely thirsty all day long. I drink multiple large bottles of cold water every day, but my mouth still feels dry.",
+        "topic": "Extreme thirst and fluid intake"
+      },
+      {
+        "answer": "I have to pee every hour or two during the day, and I'm waking up three to four times each night just to use the bathroom.",
+        "topic": "Frequent urination"
+      },
+      {
+        "answer": "I feel constantly exhausted and low on energy, even when I get what should be plenty of rest.",
+        "topic": "Generalized fatigue"
+      },
+      {
+        "answer": "No, I have no problem swallowing food or liquids, and there is no pain when I swallow.",
+        "topic": "Difficulty swallowing"
+      },
+      {
+        "answer": "No heartburn, acid reflux, or feeling full after only a few bites.",
+        "topic": "Heartburn and early satiety"
+      },
+      {
+        "answer": "No, I have not had any stomach pain, nausea, or vomiting.",
+        "topic": "Abdominal pain and nausea"
+      },
+      {
+        "answer": "No, I haven't felt short of breath, and my breathing feels completely normal.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "My bowel movements are regular once a day, with no diarrhea, constipation, or blood in my stool.",
+        "topic": "Bowel habits and stool appearance"
+      },
+      {
+        "answer": "No heart palpitations, feeling uncomfortably hot, or shaking in my hands.",
+        "topic": "Heat intolerance and tremors"
+      },
+      {
+        "answer": "No fever, chills, or waking up drenched in sweat at night.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "No cough, phlegm, coughing up blood, or chest pain.",
+        "topic": "Cough or chest symptoms"
+      },
+      {
+        "answer": "No, I haven't felt any lumps in my neck, armpits, groin, or anywhere else.",
+        "topic": "Palpable lumps"
+      },
+      {
+        "answer": "My mood is okay, though I'm frustrated by how tired I feel; my sleep is only disturbed because I keep waking up to urinate.",
+        "topic": "Mood and sleep changes"
+      },
+      {
+        "answer": "No, I am not trying to be thin, I don't fear gaining weight, and I've never made myself throw up.",
+        "topic": "Eating behaviors and body image"
+      },
+      {
+        "answer": "I live with a roommate, can easily prepare and buy regular meals, and have no dental or chewing problems.",
+        "topic": "Living situation and meals"
+      },
+      {
+        "answer": "I had a general checkup for work about a year ago that was normal, and I've never had an endoscopy or colonoscopy.",
+        "topic": "Health checkup and endoscopies"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and have never been around anyone sick with it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "I thought I might have caught an intestinal parasite or some strange bug that's draining all my fluids and calories.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I'm really scared that dropping this much weight without even trying means I might have cancer.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "I've always been completely healthy with no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or been hospitalized before.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medications, over-the-counter drugs, or nutritional supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "No, I don't have any known allergies to medications, foods, or environmental triggers.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any nicotine products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe a beer or two once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "There is no family history of diabetes, thyroid problems, autoimmune diseases, or cancer.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, heart rate 88 beats/min, respiratory rate 16 breaths/min, body temperature 36.8°C; BMI 20.1 kg/m² with a documented 6 kg drop from baseline.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Young male who appears thin and mildly fatigued, but alert, oriented, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae pink without pallor; sclerae anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa appears mildly dry; teeth intact without caries, and no mucosal ulcerations or thrush.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender, with no palpable nodules or bruit.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No exophthalmos or lid lag; extraocular movements intact; pupils equal, round, and reactive to light.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tremor observed in outstretched hands or at rest.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally on auscultation; no wheezing, rhonchi, crackles, or tachypnea.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat, soft, non-distended, and non-tender throughout; no guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly appreciated; no palpable abdominal masses.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Skin turgor is slightly reduced; no rashes, excoriations, or acanthosis nigricans.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

@@ -89,6 +89,9 @@ class MainWindow:
 
     def _on_experience_prompt_closed(self) -> None:
         self._experience_prompt_dismissed = True
+        # The prompt may have just changed the track (it offers all three).
+        if getattr(self, "_ui_built", False):
+            self._apply_experience_choice()
 
     def _maybe_show_home_tour(self) -> None:
         from app.ui.first_run_tutorial import (
@@ -228,7 +231,31 @@ class MainWindow:
         self.team_communication_tab = TeamCommunicationTab(self.notebook, dev_mode=self.dev_mode)
         self.import_transcript_tab = ImportTranscriptTab(self.notebook, dev_mode=self.dev_mode)
         self.follow_up_tab = FollowUpTab(self.notebook, dev_mode=self.dev_mode)
+        # Nursing track (Beta): built only when the feature flag is on, and
+        # registered through the same _tab_specs/_nav_sections lists as every
+        # other practice mode so any experience-based tab filtering covers it.
+        from app.analysis import nursing_track
+        self.nursing_tab = None
+        if nursing_track.is_enabled():
+            from app.ui.nursing_tab import NursingTab
+            self.nursing_tab = NursingTab(self.notebook, dev_mode=self.dev_mode)
         self.history_tab = HistoryTab(self.notebook, on_present=self._start_presentation)
+        # 한국 의사국시 CPX (PracticeExperience.KOREAN_CPX): its own home (스테이션)
+        # and its own score history (기록). Always built, like every other tab;
+        # which set is on screen is decided in _tab_visible.
+        from app.ui.kmle_history_tab import KmleHistoryTab
+        from app.ui.kmle_home_tab import KmleHomeTab
+        self.kmle_history_tab = KmleHistoryTab(
+            self.notebook, dev_mode=self.dev_mode,
+            on_records_changed=lambda: self.kmle_home_tab.mark_stale())
+        self.kmle_home_tab = KmleHomeTab(
+            self.notebook, dev_mode=self.dev_mode,
+            on_open_history=lambda: self._select_tab_by_frame(self.kmle_history_tab.frame),
+            on_open_settings=self._show_preferences,
+            on_records_changed=lambda: self.kmle_history_tab.refresh(),
+            on_change_experience=self._open_change_experience_dialog,
+        )
+        self._kmle_frames = (self.kmle_home_tab.frame, self.kmle_history_tab.frame)
 
         # Inject history refresh callback into all session tabs so the History
         # tab updates automatically whenever a Feedback window is closed. We also
@@ -239,8 +266,13 @@ class MainWindow:
             self.custom_tab, self.team_communication_tab,
             self.import_transcript_tab, self.follow_up_tab,
         )
+        if self.nursing_tab is not None:
+            self._all_session_tabs += (self.nursing_tab,)
         for tab in self._all_session_tabs:
             tab._on_feedback_close = self._after_session_analyzed
+        # Not an English session tab (no feedback window), but _on_quit must
+        # still ask before closing over a station that is being graded.
+        self._all_session_tabs += (self.kmle_home_tab.station,)
         self.dashboard_tab = DashboardTab(
             self.notebook,
             on_start_review=self._launch_review_from_dashboard,
@@ -291,6 +323,18 @@ class MainWindow:
             (self.follow_up_tab.frame, t("tab.follow_up", "Follow-up Visit"), False),
             (self.history_tab.frame, t("tab.history", "Session History"), True),
         ]
+        if self.nursing_tab is not None:
+            # Deliberately last among the practice modes (Android: last in the
+            # enum and last on the grid), carrying its Beta marker.
+            from app.ui.nursing_tab import tab_label as _nursing_tab_label
+            self._tab_specs.insert(
+                len(self._tab_specs) - 1,
+                (self.nursing_tab.frame, _nursing_tab_label(), False))
+        # The Korean CPX track's two tabs, labelled in Korean as on Android.
+        self._tab_specs += [
+            (self.kmle_home_tab.frame, "스테이션", True),
+            (self.kmle_history_tab.frame, "기록", True),
+        ]
         # Sidebar grouping: Home on top, then practice modes (encounter first —
         # it's the primary surface), then review/history. Visibility per item
         # still follows the core/unlocked flags in _tab_specs. Icons must stay
@@ -310,8 +354,9 @@ class MainWindow:
                 self.team_communication_tab.frame,
                 self.import_transcript_tab.frame,
                 self.follow_up_tab.frame,
-            ]),
+            ] + ([self.nursing_tab.frame] if self.nursing_tab is not None else [])),
             (t("nav.progress", "PROGRESS"), [self.history_tab.frame]),
+            (None, [self.kmle_home_tab.frame, self.kmle_history_tab.frame]),
         ]
         self._nav_icons = {
             str(self.dashboard_tab.frame): "⌂",
@@ -327,13 +372,25 @@ class MainWindow:
             str(self.import_transcript_tab.frame): "⇩",
             str(self.follow_up_tab.frame): "↻",
             str(self.history_tab.frame): "▤",
+            str(self.kmle_home_tab.frame): "⚕",
+            str(self.kmle_history_tab.frame): "▤",
         }
+        if self.nursing_tab is not None:
+            self._nav_icons[str(self.nursing_tab.frame)] = "♥"
         from app.db.queries import get_total_sessions_analyzed
         self._advanced_unlocked = (
             get_setting("modes_unlocked", "false") == "true"
             or get_total_sessions_analyzed() > 0
         )
+        from app.practice_experience import is_korean_cpx
+        self._korean_cpx = is_korean_cpx()
+        self._apply_brand_tagline()
         self._render_tabs()
+        if self._korean_cpx:
+            self._select_tab_by_frame(self.kmle_home_tab.frame)
+            # The track's Korean first run, once the window has a position to
+            # centre it over (a no-op after the first time).
+            self.root.after(900, self._maybe_show_kmle_onboarding)
 
     def _render_tabs(self) -> None:
         """Show core tabs always and advanced tabs once unlocked, each in its
@@ -348,7 +405,7 @@ class MainWindow:
         visible_index = 0
         existing = set(self.notebook.tabs())
         for frame, label, core in self._tab_specs:
-            show = core or self._advanced_unlocked
+            show = self._tab_visible(frame, core)
             present = str(frame) in existing
             if show:
                 if not present:
@@ -363,6 +420,21 @@ class MainWindow:
             elif present:
                 self.notebook.forget(frame)
         self._rebuild_sidebar_nav()
+
+    def _tab_visible(self, frame, core: bool) -> bool:
+        """Whether a tab belongs on screen for the current practice experience.
+
+        The Korean CPX track shows only its own two tabs (스테이션 · 기록); every
+        other experience shows everything except those two. Nothing is deleted
+        either way — a hidden tab stays built and returns when the learner
+        switches back.
+        """
+        is_kmle = any(frame is f for f in getattr(self, "_kmle_frames", ()))
+        if getattr(self, "_korean_cpx", False):
+            return is_kmle
+        if is_kmle:
+            return False
+        return core or self._advanced_unlocked
 
     # ── Sidebar navigation ─────────────────────────────────────────────────────
 
@@ -391,7 +463,8 @@ class MainWindow:
             for frame in section_frames:
                 self._add_nav_item(str(frame), labels.get(str(frame), "?"))
 
-        if not self._advanced_unlocked:
+        korean_cpx = getattr(self, "_korean_cpx", False)
+        if not self._advanced_unlocked and not korean_cpx:
             more = tk.Label(self._nav_footer,
                             text=t("nav.show_all", "＋  Show all modes"),
                             font=theme.font(9, "bold"), bg=p["nav_bg"],
@@ -406,12 +479,22 @@ class MainWindow:
         # Help popup (tour / guide / updates / about).
         tk.Frame(self._nav_footer, bg=p["nav_hover"], height=1).pack(
             fill=tk.X, pady=(6, 0))
-        self._my_mistakes_nav_item = self._add_footer_action(
-            "★", t("nav.my_mistakes", "My Mistakes"), self._open_error_tracker)
-        self._pronunciation_lab_nav_item = self._add_footer_action(
-            "♪", t("nav.pronunciation_lab", "Pronunciation Lab"), self._open_pronunciation_lab)
-        self._add_footer_action("❝", t("nav.say_it", "Say It"), self._open_say_it)
-        self._add_footer_action("⚙", t("nav.preferences", "Preferences"),
+        if korean_cpx:
+            # The English tools (mistake review, pronunciation, Say It) are hidden
+            # on the Korean CPX track, not removed; the way back is one click.
+            self._my_mistakes_nav_item = None
+            self._pronunciation_lab_nav_item = None
+            self._add_footer_action("⇄", "연습 종류 바꾸기", self._open_change_experience_dialog)
+        else:
+            self._my_mistakes_nav_item = self._add_footer_action(
+                "★", t("nav.my_mistakes", "My Mistakes"), self._open_error_tracker)
+            self._pronunciation_lab_nav_item = self._add_footer_action(
+                "♪", t("nav.pronunciation_lab", "Pronunciation Lab"), self._open_pronunciation_lab)
+            self._add_footer_action("❝", t("nav.say_it", "Say It"), self._open_say_it)
+        from app.practice_experience import is_everyday_only
+        if not is_everyday_only():
+            self._add_footer_action('▧','신체진찰 아틀라스' if korean_cpx else 'P/E Atlas',self._open_pe_atlas)
+        self._add_footer_action("⚙", "설정" if korean_cpx else t("nav.preferences", "Preferences"),
                                 self._show_preferences)
         help_item = self._add_footer_action(
             "?", t("nav.help", "Help"), None)
@@ -570,6 +653,12 @@ class MainWindow:
                 self.history_tab.activate()
             except Exception:
                 pass
+        kmle_history = getattr(self, "kmle_history_tab", None)
+        if kmle_history is not None and current == str(kmle_history.frame):
+            try:
+                kmle_history.activate()
+            except Exception:
+                pass
         for fid, (item, text, indicator) in self._nav_items.items():
             if fid == current:
                 item.config(bg=p["nav_active"])
@@ -658,7 +747,55 @@ class MainWindow:
 
     def _open_change_experience_dialog(self) -> None:
         from app.ui.practice_experience_widgets import PracticeExperiencePromptDialog
-        PracticeExperiencePromptDialog(self.root, on_close=self._apply_home_tab_choice)
+        PracticeExperiencePromptDialog(self.root, on_close=self._apply_experience_choice)
+
+    def _apply_brand_tagline(self) -> None:
+        self._brand_tagline.config(
+            text="한국 의사국시 CPX 연습" if getattr(self, "_korean_cpx", False)
+            else t("nav.tagline", "Medical English practice"))
+
+    def _apply_experience_choice(self) -> None:
+        """Re-derive the visible tabs after the practice experience changed.
+
+        Covers both swaps: the home tab between the full and the Everyday
+        dashboard (_apply_home_tab_choice), and the whole tab set between the
+        English app and the Korean CPX track. A no-op when nothing changed.
+        """
+        from app.practice_experience import is_korean_cpx
+        was_cpx = getattr(self, "_korean_cpx", False)
+        now_cpx = is_korean_cpx()
+        if was_cpx != now_cpx and any(
+            getattr(tab, "_running", False) for tab in getattr(self, "_all_session_tabs", ())
+        ):
+            # Swapping the tab set would hide a live session with its microphone
+            # still open. The choice is saved; the swap waits for the session to end.
+            self.root.after(1500, self._apply_experience_choice)
+            return
+        self._korean_cpx = now_cpx
+        self._apply_home_tab_choice()
+        if was_cpx != self._korean_cpx:
+            self._apply_brand_tagline()
+            self._render_tabs()
+            self._select_tab_by_frame(
+                self.kmle_home_tab.frame if self._korean_cpx else self._home_frame())
+            if self._korean_cpx:
+                self.kmle_home_tab.mark_stale()
+        if self._korean_cpx:
+            self._maybe_show_kmle_onboarding()
+
+    def _maybe_show_kmle_onboarding(self) -> None:
+        """The Korean first-run for the CPX track, once, on first entry into it."""
+        if not getattr(self, "_korean_cpx", False):
+            return
+        from app.ui import kmle_onboarding
+        if not kmle_onboarding.should_show():
+            return
+        existing = getattr(self, "_kmle_onboarding_dialog", None)
+        if existing is not None and existing.win.winfo_exists():
+            existing.win.lift()
+            return
+        self._kmle_onboarding_dialog = kmle_onboarding.KmleOnboardingDialog(
+            self.root, on_done=self.kmle_home_tab.mark_stale)
 
     def _start_everyday_conversation(self) -> None:
         """The Everyday home's primary CTA. Android auto-starts a canned
@@ -673,6 +810,11 @@ class MainWindow:
         if mode == "survival":
             self._select_tab(self.survival_tab)
         elif mode == "lounge":
+            self.lounge_tab.show_scenarios()
+            self._select_tab(self.lounge_tab)
+        elif mode == "free_talk":
+            # Free Talk rides on the Lounge tab; open it on its own panel.
+            self.lounge_tab.show_free_talk()
             self._select_tab(self.lounge_tab)
         elif mode == "listening":
             self._open_listening_lab()
@@ -684,6 +826,10 @@ class MainWindow:
     def _open_listening_lab(self) -> None:
         from app.ui.listening_lab_window import ListeningLabWindow
         ListeningLabWindow(self.root)
+
+    def _open_pe_atlas(self) -> None:
+        from app.ui.pe_atlas_window import PeAtlasWindow
+        PeAtlasWindow(self.root,lang='ko' if self._korean_cpx else 'en')
 
     def _open_error_tracker(self) -> None:
         """UI-01: the unified SRS screen (Practice flashcard drill + All
@@ -844,6 +990,12 @@ class MainWindow:
             first_demo = False
 
         self._build_app_ui()
+        if getattr(self, "_korean_cpx", False):
+            # The learner picked the Korean CPX track on the wizard's last step:
+            # land on its home, never on an English warm-up or dashboard.
+            self._select_tab_by_frame(self.kmle_home_tab.frame)
+            self.root.deiconify()
+            return
         if first_demo:
             self.encounter_tab.select_case("foundations", "warmup_chat")
             self._select_tab(self.encounter_tab)
@@ -912,6 +1064,7 @@ class MainWindow:
             on_language_changed=self.encounter_tab.reload_cases,
             on_appearance_changed=self._apply_theme,
             on_open_import=lambda: self._select_tab(self.import_transcript_tab),
+            on_experience_changed=self._apply_experience_choice,
         )
 
     def _export_anki(self) -> None:

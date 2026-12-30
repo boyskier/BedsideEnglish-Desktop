@@ -246,9 +246,23 @@ def survival_script(case: dict, system_prompt: str = "") -> list[str]:
     return lines
 
 
+# Free Talk's partner speaks one short line per turn; the offline demo keeps to
+# the same brief so the mode feels the same without a key.
+MOCK_FREE_TALK_LINES = (
+    "Hey! So, what's on your mind today?",
+    "Oh, nice. Tell me more?",
+    "Really? Why's that?",
+    "Ha, I see. And then what?",
+    "How did that feel?",
+    "Interesting. Anything else?",
+)
+
+
 def lounge_script(case: dict) -> list[str]:
     """The Lounge partner's scripted lines, by scenario type."""
     scenario_type = (case or {}).get("scenario_type", "casual")
+    if scenario_type == "free_talk":
+        return list(MOCK_FREE_TALK_LINES)
     if scenario_type == "debate":
         return [
             "All right, I’ll take the other side. What is your strongest reason for your view?",
@@ -272,6 +286,10 @@ def lounge_script(case: dict) -> list[str]:
         "No way. What was the most unexpected part?",
         "So what are you doing once you’re done here today?",
     ]
+
+
+# `KmleCpx.SESSION_MODE`, spelled out so this module needs no analysis import at load time.
+KMLE_MODE = "kmle_cpx"
 
 
 def is_warmup_prompt(mode: str, system_prompt: str) -> bool:
@@ -314,6 +332,10 @@ def pick_script(
         return survival_script(case, system_prompt)
     if mode == "lounge":
         return lounge_script(case)
+    if mode == KMLE_MODE:
+        # Korean CPX (`MockVoiceClient.MOCK_KMLE_PATIENT_LINES`): the track runs offline too.
+        from app.analysis.kmle_session import MOCK_PATIENT_LINES
+        return list(MOCK_PATIENT_LINES)
     return lines_for_case_id(case_id)
 
 
@@ -412,7 +434,9 @@ class MockVoiceClient(VoiceClient):
     @staticmethod
     def _lounge_script(case: dict) -> tuple[list[str], list[str]]:
         scenario_type = case.get("scenario_type", "casual")
-        if scenario_type == "debate":
+        if scenario_type == "free_talk":
+            lines = list(MOCK_FREE_TALK_LINES)
+        elif scenario_type == "debate":
             lines = [
                 "All right, I’ll take the other side. What is your strongest reason for your view?",
                 "But does that still hold if the situation affects people very differently?",
@@ -462,7 +486,7 @@ class MockVoiceClient(VoiceClient):
             )
             self.emit({
                 "type": "status",
-                "text": t(
+                "text": "체험 환자 · 아래에 질문을 입력하세요" if self.mode == KMLE_MODE else t(
                     "demo.status_typing",
                     "DEMO — {partner} · type your replies below",
                     partner=partner,
@@ -508,6 +532,9 @@ class MockVoiceClient(VoiceClient):
             return list(MOCK_SURVIVAL_USER_LINES)
         if mode == "lounge":
             return list(MOCK_LOUNGE_USER_LINES)
+        if mode == KMLE_MODE:
+            from app.analysis.kmle_session import MOCK_LEARNER_LINES
+            return list(MOCK_LEARNER_LINES)
         demo = next((c for c in DEMO_CASES if c["id"] == demo_case), DEMO_CASES[0])
         return list(demo["user_lines"])
 
@@ -560,7 +587,9 @@ class MockVoiceClient(VoiceClient):
             self.emit({
                 "type": "status",
                 "text": (
-                    "The conversation script is complete — click ■ End & Analyze for your feedback."
+                    "체험 환자의 대사가 끝났어요 — '진료 종료 및 채점'을 누르세요."
+                    if self.mode == KMLE_MODE
+                    else "The conversation script is complete — click ■ End & Analyze for your feedback."
                     if self.mode in {"survival", "lounge"}
                     else "The patient has shared everything — click ■ End & Analyze for your feedback."
                 ),
@@ -573,6 +602,9 @@ class MockVoiceClient(VoiceClient):
         is still playing, it is allowed to finish — this call is skipped rather
         than queued, since patient turns are already visible in the transcript."""
         if not self.interactive:
+            return
+        if self.mode == KMLE_MODE:
+            # The system voices pyttsx3 finds are English; they would read Korean as noise.
             return
         if self._tts_thread and self._tts_thread.is_alive():
             return  # previous line still playing — skip rather than overlap

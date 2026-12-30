@@ -7,13 +7,13 @@
   "age": 9,
   "gender": "male",
   "chief_complaint": "sore throat, tonsillar exudates, and tender neck nodes",
-  "hpi_details": "9-year-old boy is brought in by his parent with 2 days of sore throat, fever, tonsillar exudates, and tender anterior cervical nodes. He has no cough or rhinorrhea.",
-  "ideas": "thinks it might be related to strep_throat",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Attends elementary school; possible school sick contacts.",
+  "hpi_details": "9-year-old boy brought by his mother with 2 days of sudden severe sore throat (7/10, both sides) and fever of 38.5C with shivering. Swallowing solids hurts, but he drinks water and soup. Tender lumps on both sides of the neck since yesterday. No cough, runny nose, red eyes, rash, belly pain, drooling, voice change, or trouble opening his mouth. Two classmates had strep throat last week. He has a soccer tournament on Saturday, in 3 days.",
+  "ideas": "The parent thinks he caught a bad bacterial throat bug that has been spreading among the kids in his class.",
+  "concerns": "The parent is worried that the boy will be too sick to play in his school district soccer tournament this Saturday.",
+  "expectations": "The parent hopes to get a throat swab and an antibiotic prescription so he can recover quickly.",
+  "pmh": "Healthy, born at term, normal growth. No surgery or hospital stay. Vaccines up to date including influenza. No drug allergies, including penicillin. No family history of rheumatic fever or kidney disease",
+  "medications": "None regularly; children's ibuprofen last night",
+  "social_hx": "Third grade; two classmates had strep throat last week. Lives with parents and a younger sister; nobody at home is ill. Plays soccer",
   "investigation_events": [{
     "id": "rapid_strep_test",
     "title": "Point-of-care group A streptococcal test",
@@ -24,37 +24,41 @@
   "clinical_knowledge": {
     "topic": "Streptococcal pharyngitis (strep throat) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Streptococcal pharyngitis (strep throat) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming group A streptococcal infection with rapid antigen testing or throat culture before prescribing antibiotics; if positive, treat with oral amoxicillin for 10 days and return to school after 24 hours of antibiotics when afebrile.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Signs alone cannot separate strep from a virus; test before giving an antibiotic.",
+      "No cough, tender anterior nodes, exudate, fever, and age 3-14 raise the chance of strep.",
+      "Treatment shortens the illness by about a day, stops spread, and prevents rheumatic fever and abscess.",
+      "Group A streptococcus is always sensitive to penicillin, so broader drugs are not better."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sore throat, tonsillar exudates, and tender neck nodes",
-      "Key HPI features: A 9-year-old boy has 2 days of fever, sore throat, tonsillar exudates, and tender anterior cervical nodes without cough or rhinorrhea.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Streptococcal Pharyngitis.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 9-year-old boy brought by his mother with 2 days of sudden severe sore throat (7/10, both sides) and fever of 38.5C with shivering. Swallowing solids hurts, but he drinks water and soup. Tender lumps on both sides of the neck since yesterday. No cough, runny nose, red eyes, rash, belly pain, drooling, voice change, or trouble opening his mouth. Two classmates had strep throat last week. He has a soccer tournament on Saturday, in 3 days.",
+      "Objective/Exam findings: BP 104/68, HR 104, RR 20, Temp 38.6C, SpO2 99% on room air. Alert, flushed, no stridor or drooling. Tonsils markedly red, symmetrically enlarged with patchy white exudates, uvula midline. Tender enlarged anterior cervical nodes on both sides, no posterior nodes. Tympanic membranes normal. No rash. Lungs clear, no heart murmur, abdomen soft, no splenomegaly. Rapid group A streptococcal antigen test: positive.",
+      "Relevant background/PMH: Healthy, born at term, normal growth. No surgery or hospital stay. Vaccines up to date including influenza. No drug allergies, including penicillin. No family history of rheumatic fever or kidney disease"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Streptococcal pharyngitis (strep throat).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Viral pharyngitis without completing a comprehensive diagnostic workup."
+      "\"White spots on the tonsils prove strep.\" Epstein-Barr virus and adenovirus also cause them.",
+      "\"He can stop when the fever is gone.\" Ten days are needed to clear the bacteria.",
+      "\"He must miss school for a week.\" 12-24 hours of antibiotic without fever is enough.",
+      "\"Antibiotics prevent kidney inflammation.\" They prevent rheumatic fever, but not reliably kidney disease after strep."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Trismus or drooling would suggest peritonsillar abscess rather than simple pharyngitis."
+      "Giving an antibiotic without a test when cough, runny nose, or red eyes point to a virus.",
+      "Missing a peritonsillar or retropharyngeal abscess: trismus, muffled voice, stiff neck.",
+      "Trusting a negative rapid test in a child without a throat culture.",
+      "Giving azithromycin as first choice without an allergy: resistance is common."
     ],
     "management_principles": [
-      "Confirm group A streptococcal infection with rapid antigen testing or throat culture; if positive, give oral amoxicillin for 10 days and allow return to school after 24 hours of antibiotics when afebrile",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Amoxicillin 50 mg/kg once a day (maximum 1,000 mg) for 10 days.",
+      "Ibuprofen or acetaminophen by weight; no aspirin.",
+      "School after 12-24 hours of antibiotic and no fever.",
+      "Review if not better after 48-72 hours.",
+      "Explain signs of abscess, kidney inflammation, and rheumatic fever."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Mild (non-immediate) penicillin allergy: cephalexin 20 mg/kg twice a day (maximum 500 mg per dose) for 10 days.",
+      "Immediate allergy with hives or anaphylaxis: no cephalexin; use clindamycin or azithromycin.",
+      "Children under 3 years rarely have strep throat or rheumatic fever; test only with a sick sibling or another risk.",
+      "Long fatigue, posterior nodes, or a large spleen: test for mononucleosis; no contact sport for at least 4 weeks."
     ],
     "source_refs": [
       {
@@ -64,26 +68,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of sore throat, tonsillar exudates, and tender neck nodes. HPI: strep throat.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Streptococcal Pharyngitis.",
-    "assessment": "Condition highly suspicious for Streptococcal Pharyngitis.",
-    "plan": "Obtain a rapid antigen detection test; if negative in this child, send a throat culture. If group A streptococcal infection is confirmed, treat with oral amoxicillin for 10 days. He may return to school after 24 hours of antibiotics once afebrile."
+    "subjective": "Mother reports 2 days of sudden sore throat and fever in her 9-year-old son, painful swallowing, and tender neck lumps. No cough, runny nose, rash, drooling, or voice change. Two classmates had strep throat. She hopes for a swab and an antibiotic, asks when he can return to school, and worries about his tournament on Saturday.",
+    "objective": "BP 104/68, HR 104, RR 20, Temp 38.6C, SpO2 99% on room air. Alert, flushed, no stridor or drooling. Tonsils markedly red, symmetrically enlarged with patchy white exudates, uvula midline. Tender enlarged anterior cervical nodes on both sides, no posterior nodes. Tympanic membranes normal. No rash. Lungs clear, no heart murmur, abdomen soft, no splenomegaly. Rapid group A streptococcal antigen test: positive.",
+    "assessment": "Streptococcal pharyngitis (strep throat), confirmed by a positive rapid test. Fever, exudates, tender anterior nodes, no cough, age under 15, and sick classmates fit. Symmetric tonsils, midline uvula, normal voice, and full mouth opening argue against a peritonsillar abscess. No posterior nodes or large spleen to suggest mononucleosis. No rash, so no scarlet fever.",
+    "plan": "1. The rapid test is positive: treat now, no throat culture. (A negative rapid test in a child needs a backup culture.) 2. Amoxicillin by mouth 50 mg/kg once a day, maximum 1,000 mg a day, for 10 days. From 20 kg this is 1,000 mg once a day. He has no penicillin allergy. 3. Finish all 10 days, also when he feels well after 2-3 days: this protects the heart from rheumatic fever. 4. Pain and fever: ibuprofen 10 mg/kg every 6-8 hours with food (maximum 4 doses a day, only while he drinks well) or acetaminophen 15 mg/kg every 4-6 hours (maximum 5 doses a day). No aspirin, no codeine, no steroid. Cold drinks and soft food. 5. School: 12-24 hours after the first dose, if he has no fever. New toothbrush after 1-2 days, no shared cups. 6. Tournament on Saturday: he may play if he has had no fever for 24 hours without medicine, drinks and eats well, and feels strong. Say this as a decision for Friday, not as a promise. 7. Test family members only if they have symptoms. No test of cure for him. 8. Return the same day if there is no improvement after 48-72 hours of antibiotic, or for rash with hives or swelling after the medicine. 9. Emergency department and ENT surgeon for drooling, muffled voice, trouble opening the mouth, one-sided swelling, stiff neck, noisy breathing, or no fluids. 10. In the next 1-4 weeks: visit for dark or red urine, puffy face, joint pain, chest pain, or jerky movements (kidney inflammation or rheumatic fever)."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Streptococcal Pharyngitis",
-    "Select appropriate diagnostic workup for Streptococcal Pharyngitis",
-    "Implement evidence-based management plan: Confirm group A streptococcal infection, then give oral amoxicillin for 10 days"
+    "Use symptoms to decide whom to test for strep.",
+    "Prescribe amoxicillin with the correct dose, maximum, and duration.",
+    "Recognize signs of an abscess.",
+    "Advise on school, sport, and late complications."
   ],
   "teaching": {
     "diagnosis": "Streptococcal pharyngitis (strep throat)",
-    "one_liner": "Patient with sore throat, tonsillar exudates, and tender anterior cervical lymph nodes.",
+    "one_liner": "9-year-old with 2 days of sore throat, fever, tonsillar exudates, tender anterior nodes, no cough, and a positive rapid test: strep throat.",
     "differentials": [
-      "Viral pharyngitis",
+      "Viral pharyngitis (adenovirus)",
       "Infectious mononucleosis",
-      "Peritonsillar abscess"
+      "Peritonsillar abscess",
+      "Scarlet fever"
     ],
     "red_flags": [
-      "Trismus or drooling would suggest peritonsillar abscess rather than simple pharyngitis"
+      "Trouble opening the mouth, muffled voice, or drooling — peritonsillar abscess",
+      "Stiff neck or pain on moving the neck — retropharyngeal abscess",
+      "Dark urine or puffy face after 1-3 weeks — kidney inflammation after strep",
+      "Joint pain, chest pain, or jerky movements after 2-4 weeks — acute rheumatic fever"
     ],
     "must_ask": [
       {
@@ -130,7 +139,7 @@
       },
       {
         "objective": "Explain the antibiotic course and return-to-school timing",
-        "say": "We'll prescribe a 10-day antibiotic course, and he can return to school 24 hours after starting it once the fever is gone.",
+        "say": "The strep test is positive, so he needs amoxicillin once a day for ten days. He can go back to school 12 to 24 hours after the first dose if the fever is gone.",
         "domains": [
           "expectations"
         ],
@@ -138,6 +147,194 @@
           "amoxicillin",
           "return to school timing"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "104/68",
+      "hr": 104,
+      "rr": 20,
+      "spo2": 99,
+      "temp_c": 38.6
+    },
+    "history": [
+      {
+        "answer": "My nine-year-old son has had a really bad sore throat and a high fever for the past two days.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started suddenly two days ago on Monday morning and has been getting steadily worse since then.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "He says his throat hurts constantly, rated about a seven out of ten, and it hurts evenly on both sides.",
+        "topic": "Throat pain severity and symmetry"
+      },
+      {
+        "answer": "It hurts him a lot to swallow solid food, but he can still swallow water and soup slowly, and he has not been drooling.",
+        "topic": "Swallowing difficulty and drooling"
+      },
+      {
+        "answer": "He is breathing completely normally with no wheezing, whistling sounds, or shortness of breath.",
+        "topic": "Breathing difficulty and stridor"
+      },
+      {
+        "answer": "His voice sounds normal to me, not muffled, hoarse, or sounding like he has a hot potato in his mouth.",
+        "topic": "Voice changes"
+      },
+      {
+        "answer": "He can open his mouth all the way without any stiffness or jaw pain.",
+        "topic": "Difficulty opening mouth"
+      },
+      {
+        "answer": "He felt very hot starting two days ago, and when I measured at home his temperature was 38.5 degrees Celsius with some shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, he has not had any cough, runny nose, or nasal congestion at all.",
+        "topic": "Cough and runny nose"
+      },
+      {
+        "answer": "His eyes look completely normal, with no redness, crusting, or discharge.",
+        "topic": "Eye redness or discharge"
+      },
+      {
+        "answer": "I noticed swollen lumps on both sides under his jaw yesterday, and he winces whenever I touch them because they are very tender.",
+        "topic": "Neck swelling and tenderness"
+      },
+      {
+        "answer": "I checked his skin and have not seen any rash or rough, sandpaper-like red spots anywhere on his body.",
+        "topic": "Skin rash"
+      },
+      {
+        "answer": "He has been lying down more because of the fever and throat pain, but he does not have severe exhaustion or any belly pain.",
+        "topic": "Fatigue and abdominal pain"
+      },
+      {
+        "answer": "No, he says his ears feel totally fine and the pain does not spread to his ears.",
+        "topic": "Ear pain"
+      },
+      {
+        "answer": "Two of his classmates in third grade were absent last week because they had strep throat.",
+        "topic": "Sick contacts at school"
+      },
+      {
+        "answer": "He gets an occasional cold once or twice a year, but he has never had a severe throat infection like this before.",
+        "topic": "Previous throat infections"
+      },
+      {
+        "answer": "No, he has never had heartburn, sour stomach, or constant throat clearing.",
+        "topic": "Heartburn and throat clearing"
+      },
+      {
+        "answer": "I think he picked up a really bad throat infection from one of the kids at his school.",
+        "topic": "Parent suspected cause"
+      },
+      {
+        "answer": "He has been practicing all month for his soccer tournament this Saturday, and we're so worried he's going to have to miss it.",
+        "topic": "Concerns about complications"
+      },
+      {
+        "answer": "We're hoping you can swab his throat and prescribe antibiotics so he gets over this quickly.",
+        "topic": "Expectations of visit"
+      },
+      {
+        "answer": "If he starts antibiotics today, I want to know when it will be safe for him to return to school without being contagious.",
+        "topic": "Return to school inquiry"
+      },
+      {
+        "answer": "He has always been healthy with no asthma, diabetes, or other chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never had any operations and has never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I gave him children's liquid ibuprofen last night, which lowered his fever for a few hours, but he takes no regular medications.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to medicines, including penicillin or amoxicillin.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "He was born at full term through a normal delivery with no complications in the nursery.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "He has been growing well along the normal growth curves and has reached all his developmental milestones on time.",
+        "topic": "Growth and development"
+      },
+      {
+        "answer": "All of his childhood vaccinations are fully up to date, including his annual flu shot.",
+        "topic": "Immunization status"
+      },
+      {
+        "answer": "He goes to elementary school in the third grade and lives at home with my husband, our younger daughter, and me.",
+        "topic": "School and living situation"
+      },
+      {
+        "answer": "There is no family history of rheumatic fever, kidney disease, or immune problems, and no one else at home is sick.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, flushed 9-year-old boy sitting comfortably without respiratory distress, stridor, or drooling.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 104/68 mmHg, pulse 104 beats per minute, respirations 20 breaths per minute, temperature 38.6°C (101.5°F), oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Clear conjunctivae bilaterally without injection, discharge, or pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are pearly gray, translucent, and intact with normal light reflexes and no middle ear effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Pharynx and tonsils are markedly erythematous, tonsils are symmetrically enlarged with patchy white exudates, and the uvula is midline without deviation.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Tender, enlarged anterior cervical lymph nodes palpable bilaterally; no posterior cervical, occipital, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal vesicular breath sounds bilaterally without wheezing, crackles, rhonchi, or inspiratory stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender in all quadrants with no voluntary guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Warm, dry skin with no erythematous sandpaper-like rash, petechiae, or other eruptions.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

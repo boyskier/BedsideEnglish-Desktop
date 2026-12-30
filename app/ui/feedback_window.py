@@ -56,6 +56,11 @@ class FeedbackWindow:
         if self._is_demo:
             self._build_demo_banner(self.win)
 
+        # Nursing sessions only ({} otherwise): the card data is rebuilt from
+        # the case snapshot, the analysis response and the transcript, so the
+        # live finish and a History reopen draw the identical card.
+        self._nursing_card = self._load_nursing_card()
+
         # UI-17: six-group accordion (docs/parity/specs/UI-17.md), replacing the
         # old eleven-tab Notebook. Declaration order in feedback_layout.FeedbackSection
         # IS display order — English-first groups lead, CLINICAL sits at the tail.
@@ -364,6 +369,7 @@ class FeedbackWindow:
     def _render_section_body(self, section, parent: tk.Widget) -> None:
         fl = self._fl
         if section == fl.FeedbackSection.OVERVIEW:
+            self._build_nursing_scorecard(parent)
             self._build_summary_tab(parent)
             ttk.Separator(parent).pack(fill=tk.X, pady=8)
             self._build_scores_tab(parent)
@@ -381,6 +387,73 @@ class FeedbackWindow:
             self._build_transcript_tab(parent)
         elif section == fl.FeedbackSection.CLINICAL:
             self._build_clinical_group(parent)
+
+    # ── Nursing track: scorecard card + score labels ───────────────────────────
+
+    def _load_nursing_card(self) -> dict:
+        """``nursing_scorecard.card_for_session`` for this window's session.
+
+        ``{}`` for a non-nursing or everyday session and for a locked
+        evaluation (the keyless demo) — the cases in which Android draws no
+        card. When the analysis in hand has no ``nursing_assessment`` (History
+        rebuilt it from the row's columns), the stored response is consulted
+        instead, so the card does not lose its criteria on reopen.
+        """
+        if self._is_demo or self.analysis.get("evaluation_locked"):
+            return {}
+        try:
+            from app.analysis import nursing_scorecard
+            analysis = self.analysis if "nursing_assessment" in self.analysis else None
+            if analysis is None and self.analysis.get("_locked") is True:
+                return {}
+            card = nursing_scorecard.card_for_session(self.session, analysis)
+            if not card and isinstance(self.analysis.get("nursing_scorecard"), dict):
+                card = self.analysis["nursing_scorecard"]
+            return card if isinstance(card, dict) else {}
+        except Exception:
+            return {}
+
+    def _build_nursing_scorecard(self, parent: tk.Widget) -> None:
+        """The nursing half of the Overview, above the summary (Android order)."""
+        from app.ui.nursing_scorecard_card import render_nursing_scorecard
+        card = render_nursing_scorecard(
+            parent, getattr(self, "_nursing_card", None), bg=parent.cget("bg"))
+        self._nursing_card_widget = card
+        if card is None:
+            return
+        card.pack(fill=tk.X)
+        ttk.Separator(parent).pack(fill=tk.X, pady=8)
+
+    def _score_rows(self, scores: dict) -> list:
+        """``[(heading | None, [(label, metric key), …]), …]`` for the score bars.
+
+        A nursing session re-scopes the clinical score keys (see
+        ``nursing_track.SCORING_NOTE``), so the physician labels would describe
+        something that was not scored: its bars are relabelled and grouped with
+        ``nursing_scorecard.SCORE_GROUPS``. Every other session keeps one
+        ungrouped list labelled from the key.
+        """
+        from app.ui.nursing_scorecard_card import has_card
+        if not has_card(getattr(self, "_nursing_card", None)):
+            return [(None, [(key.replace("_", " ").title(), key) for key in scores])]
+        from app.analysis import nursing_scorecard
+        from app.ui.nursing_i18n import tr
+        aliases = {"fluency": ("fluency", "communication_fluency")}
+        used: set = set()
+        groups = []
+        for heading, pairs in nursing_scorecard.SCORE_GROUPS:
+            rows = []
+            for label, key in pairs:
+                actual = next((k for k in aliases.get(key, (key,)) if k in scores), None)
+                if actual is not None:
+                    rows.append((tr(label), actual))
+                    used.add(actual)
+            if rows:
+                groups.append((tr(heading), rows))
+        leftover = [(key.replace("_", " ").title(), key) for key in scores if key not in used]
+        if leftover:
+            groups.append((None, leftover))
+        return groups
 
     def _build_reflect_group(self, parent: tk.Widget) -> None:
         """REFLECT = session reflection (UI-29 #2) + next-practice plan +
@@ -447,6 +520,10 @@ class FeedbackWindow:
         (restructured per UI-29 #10: your note, AI note, reference note)."""
         from app.analysis import misconception_review
         from app.i18n import t
+
+        from app.analysis.pe_atlas import exam_maneuvers
+        from app.ui.pe_atlas_window import atlas_links
+        atlas_links(parent,exam_maneuvers(self.session.get('raw_case_json') or '{}'),'en')
 
         if self.analysis.get("evaluation_locked"):
             from app.ui.feedback_subpanels import LockedFeedbackPanel
@@ -869,7 +946,21 @@ class FeedbackWindow:
                 wraplength=700, justify=tk.LEFT,
             ).pack(anchor="w", padx=10, pady=(0, 8))
 
-        for metric, score in scores.items():
+        self._score_group_headings = []
+        self._score_labels = {}
+        score_rows = []
+        for heading, rows in self._score_rows(scores):
+            score_rows.append((heading, None, None))
+            score_rows.extend((None, label, metric) for label, metric in rows)
+        for heading, label, metric in score_rows:
+            if metric is None:
+                if heading:
+                    self._score_group_headings.append(heading)
+                    tk.Label(inner, text=heading, font=("Segoe UI", 10, "bold"),
+                             bg="#ffffff", fg="#1e40af", anchor="w").pack(
+                        fill=tk.X, padx=12, pady=(10, 0))
+                continue
+            score = scores.get(metric)
             try:
                 score = float(score)
             except (TypeError, ValueError):
@@ -877,7 +968,7 @@ class FeedbackWindow:
             card = tk.Frame(inner, bg="#f0f9ff", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
             card.pack(fill=tk.X, padx=12, pady=6)
 
-            label = metric.replace("_", " ").title()
+            self._score_labels[metric] = label
             tk.Label(card, text=label, font=("Segoe UI", 11, "bold"),
                      bg="#f0f9ff").pack(anchor="w", padx=10, pady=(8, 2))
 
@@ -1444,6 +1535,11 @@ class FeedbackWindow:
         locked = bool(self.analysis.get("evaluation_locked"))
         key = self._ctriage.decision_key(correction)
         previous = self._correction_decisions.get(key, self._ctriage.PENDING)
+        if previous == decision:
+            # Android 8d2af47a: deciding the same thing twice is a no-op.
+            # Without this a second click re-recorded the decision in the
+            # false-alarm memory, double-counting one judgement.
+            return
         updated = self._ctriage.decide_correction(
             correction, decision, self._correction_decisions, locked)
         if updated is None:

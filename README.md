@@ -113,6 +113,12 @@ Double-click **`build.bat`**. This automated script:
 
 ---
 
+## 📚 Documentation
+
+Internal developer docs are indexed in [`docs/README.md`](docs/README.md); end-user guides are [`USER_GUIDE_EN.md`](USER_GUIDE_EN.md) / [`USER_GUIDE_KO.md`](USER_GUIDE_KO.md). Product site: <https://bedsideenglish.com/>.
+
+---
+
 ## 📂 Project Structure
 
 ```
@@ -126,6 +132,7 @@ MedVoiceTrainer/
 ├── .env                       # Stored API keys (auto-written by preferences window)
 ├── USER_GUIDE_KO.md           # Premium guide in Korean (targeted for Korean IMGs/students)
 ├── USER_GUIDE_EN.md           # Premium guide in English
+├── docs/                      # Developer docs index (docs/README.md), parity ledger/specs, legacy archive
 │
 ├── app/
 │   ├── api_keys.py            # API key loading, validation, and .env persistence

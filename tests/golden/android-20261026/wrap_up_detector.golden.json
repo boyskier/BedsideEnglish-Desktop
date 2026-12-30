@@ -1,0 +1,138 @@
+{
+  "python_source": "app/analysis/wrap_up_detector.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "elapsed_seconds": 600,
+        "doctor_turns": 5,
+        "phases_total": 5,
+        "turns_since_new_coverage": 9,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "too_few_turns",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 0,
+        "doctor_turns": 6,
+        "phases_total": 5,
+        "turns_since_new_coverage": 3,
+        "phases_complete": 3
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "turn_threshold_exactly_met_and_stagnant",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 600,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 9,
+        "phases_complete": 2
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "core_phases_below_fraction",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 0,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 3,
+        "phases_complete": 3
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "core_phases_exactly_at_fraction",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 10,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 0,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "covered_but_still_finding_ground",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 10,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 3,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "covered_and_stagnant",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 240,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 0,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "covered_and_long_visit",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 239,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 0,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "long_visit_one_second_short",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 600,
+        "doctor_turns": 9,
+        "phases_total": 0,
+        "turns_since_new_coverage": 9,
+        "phases_complete": 0
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "zero_phases_total_never_fires",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "elapsed_seconds": 10,
+        "doctor_turns": 9,
+        "phases_total": 5,
+        "turns_since_new_coverage": 2,
+        "phases_complete": 5
+      },
+      "fn": "should_suggest_wrap_up",
+      "project": "",
+      "id": "stagnation_one_short",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 10,
+  "module": "wrap_up_detector"
+}

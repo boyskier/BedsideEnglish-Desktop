@@ -1,0 +1,368 @@
+{
+  "python_source": "app/voice/voice_api_usage.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "metadata": {},
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "empty_metadata_is_all_zeros",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 1200
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 340
+            }
+          ],
+          "responseTokenCount": 892,
+          "responseTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 880
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "totalTokenCount": 2432,
+          "promptTokenCount": 1540
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "ordinary_turn",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":340,\"input_audio_tokens\":1200,\"output_text_tokens\":12,\"output_audio_tokens\":880,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 1200
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 340
+            }
+          ],
+          "responseTokenCount": 892,
+          "responseTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 880
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "totalTokenCount": 2432,
+          "promptTokenCount": 1540
+        },
+        "model": "gemini-2.5-flash-native-audio"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "model_is_carried_through",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-2.5-flash-native-audio\",\"input_text_tokens\":340,\"input_audio_tokens\":1200,\"output_text_tokens\":12,\"output_audio_tokens\":880,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [{
+            "modality": "AUDIO",
+            "tokenCount": 1000
+          }],
+          "toolUsePromptTokensDetails": [{
+            "modality": "TEXT",
+            "tokenCount": 210
+          }],
+          "responseTokenCount": 0,
+          "toolUsePromptTokenCount": 210,
+          "promptTokenCount": 1000
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "tool_use_prompt_tokens_are_billed",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":210,\"input_audio_tokens\":1000,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "toolUsePromptTokensDetails": [{
+            "modality": "AUDIO",
+            "tokenCount": 64
+          }],
+          "toolUsePromptTokenCount": 64
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "tool_use_audio_folds_into_input_audio",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":64,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {"toolUsePromptTokenCount": 90},
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "tool_use_total_without_details_is_kept_as_text",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":90,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 400,
+          "promptTokenCount": 1500
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "prompt_total_without_details_preserved_as_text",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":1500,\"input_audio_tokens\":0,\"output_text_tokens\":400,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [{
+            "modality": "AUDIO",
+            "tokenCount": 900
+          }],
+          "promptTokenCount": 1500
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "partial_details_keep_the_remainder",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":600,\"input_audio_tokens\":900,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [{
+            "modality": "AUDIO",
+            "tokenCount": 2000
+          }],
+          "promptTokenCount": 100
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "details_exceeding_the_total_do_not_go_negative",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":2000,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [{
+            "modality": "AUDIO",
+            "tokenCount": -50
+          }],
+          "promptTokenCount": -10
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "negative_counts_are_floored_at_zero",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 100,
+          "thoughtsTokenCount": 200,
+          "totalTokenCount": 150,
+          "promptTokenCount": -100
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "a_negative_total_cannot_widen_the_thinking_allowance",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":100,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":50}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [
+            {
+              "modality": "VIDEO",
+              "tokenCount": 400
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 100
+            }
+          ],
+          "promptTokenCount": 500
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "unknown_modality_is_ignored",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":400,\"input_audio_tokens\":100,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "promptTokensDetails": [
+            {
+              "modality": "audio",
+              "tokenCount": 100
+            },
+            {
+              "modality": "text",
+              "tokenCount": 20
+            }
+          ],
+          "promptTokenCount": 120
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "lowercase_modality_still_classifies",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":20,\"input_audio_tokens\":100,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {"candidatesTokenCount": 300},
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "candidates_count_is_the_response_fallback",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":300,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "candidatesTokenCount": 999,
+          "responseTokenCount": 250
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "response_count_wins_over_candidates",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":250,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "cachedContentTokenCount": 740,
+          "cacheTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 700
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 40
+            }
+          ]
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "cached_tokens_are_their_own_buckets",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":40,\"cached_input_audio_tokens\":700,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {"cachedContentTokenCount": 500},
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "cached_total_without_details_is_kept_as_text",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":0,\"input_audio_tokens\":0,\"output_text_tokens\":0,\"output_audio_tokens\":0,\"cached_input_text_tokens\":500,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 100,
+          "thoughtsTokenCount": 40,
+          "totalTokenCount": 240,
+          "promptTokenCount": 100
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "thinking_billed_on_top_when_the_total_allows",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":100,\"input_audio_tokens\":0,\"output_text_tokens\":100,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":40}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 140,
+          "thoughtsTokenCount": 40,
+          "totalTokenCount": 240,
+          "promptTokenCount": 100
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "thinking_clamped_when_the_total_already_includes_it",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":100,\"input_audio_tokens\":0,\"output_text_tokens\":140,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 100,
+          "thoughtsTokenCount": 40,
+          "promptTokenCount": 100
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "thinking_kept_whole_when_no_total_is_reported",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":100,\"input_audio_tokens\":0,\"output_text_tokens\":100,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":40}"
+    },
+    {
+      "args": {
+        "metadata": {
+          "responseTokenCount": 200,
+          "thoughtsTokenCount": 40,
+          "totalTokenCount": 300,
+          "promptTokenCount": 200
+        },
+        "model": "gemini-3.1-flash-live-preview"
+      },
+      "fn": "parse_gemini_live_usage",
+      "project": "",
+      "id": "thinking_clamped_to_zero_when_the_total_is_already_spent",
+      "output_canon": "{\"provider\":\"gemini\",\"model\":\"gemini-3.1-flash-live-preview\",\"input_text_tokens\":200,\"input_audio_tokens\":0,\"output_text_tokens\":200,\"output_audio_tokens\":0,\"cached_input_text_tokens\":0,\"cached_input_audio_tokens\":0,\"thinking_tokens\":0}"
+    }
+  ],
+  "case_count": 21,
+  "module": "gemini_live_usage"
+}

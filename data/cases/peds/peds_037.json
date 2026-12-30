@@ -7,13 +7,13 @@
   "age": 0,
   "gender": "male",
   "chief_complaint": "unexplained fever and irritability in 6-month-old",
-  "hpi_details": "6-month-old boy is brought in by his parent with a fever to 39.0C for 24 hours and irritability. He has no cough, rhinorrhea, vomiting, diarrhea, or rash and is feeding somewhat less than usual.",
-  "ideas": "thinks it might be related to uti_infant",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Lives with parents; no known sick contacts.",
+  "hpi_details": "6-month-old boy brought by his mother with fever up to 39.0C for 24 hours and irritability. He cries when he wets his diaper, and his urine is dark and strong-smelling today. He drinks half to two-thirds of his usual formula and has fewer wet diapers. One dose of acetaminophen yesterday evening hardly helped. He calms when held and makes eye contact. No cough, runny nose, ear pulling, vomiting, diarrhea, rash, or seizure.",
+  "ideas": "The mother thinks her baby might be teething heavily or developing a hidden ear infection because he has been unusually fussy and warm.",
+  "concerns": "She is worried that the sudden, unexplained high fever could be a life-threatening illness like meningitis or a severe blood infection.",
+  "expectations": "She hopes the doctor will thoroughly check him to pinpoint where the fever is coming from and advise how to safely bring it down.",
+  "pmh": "Healthy, born at 39 weeks, no previous urinary infection, surgery, or hospital stay. Growth and milestones normal, vaccines up to date. No allergies. No kidney or urinary disease in the family",
+  "medications": "Infant acetaminophen, one dose yesterday evening",
+  "social_hx": "Lives with both parents, no daycare, no smokers, no sick contacts",
   "investigation_events": [{
     "id": "catheterized_urinalysis",
     "title": "Immediate catheterized urinalysis",
@@ -22,39 +22,42 @@
     "results": [{"id": "urinalysis", "test": "Catheterized urinalysis", "value": "Leukocyte esterase 3+, nitrite positive, >50 WBC/HPF", "flag": "abnormal"}]
   }],
   "clinical_knowledge": {
-    "topic": "Infant urinary tract infection evaluation and management",
+    "topic": "Suspected infant urinary tract infection evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Infant urinary tract infection is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes obtaining catheterized urinalysis and urine culture before antibiotics, then using empiric treatment when indicated and tailoring it to culture results.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever without a source at this age: think of the urine. Boys who are not circumcised and girls have the highest risk.",
+      "Diagnosis needs both pus or bacteria in the urinalysis and at least 50,000 CFU/mL of one germ from a catheter sample.",
+      "Fever means that the kidney may be infected; early treatment protects it.",
+      "Oral antibiotics work as well as IV if the infant looks well and keeps them down."
     ],
     "diagnostic_clues": [
       "Chief Complaint: unexplained fever and irritability in 6-month-old",
-      "Key HPI features: A 6-month-old boy has fever to 39.0C for 24 hours, irritability, and decreased feeding without a clear source of infection.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Infant Urinary Tract Infection.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 6-month-old boy brought by his mother with fever up to 39.0C for 24 hours and irritability. He cries when he wets his diaper, and his urine is dark and strong-smelling today. He drinks half to two-thirds of his usual formula and has fewer wet diapers. One dose of acetaminophen yesterday evening hardly helped. He calms when held and makes eye contact. No cough, runny nose, ear pulling, vomiting, diarrhea, rash, or seizure.",
+      "Objective/Exam findings: Temp 39.0C, HR 148, RR 34, BP 86/52, SpO2 99%. Irritable but consolable, alert, not toxic. Fontanelle soft and flat, neck supple. Moist mouth, capillary refill under 2 seconds, no rash. Ears, throat, lungs, and heart normal. Suprapubic discomfort, no mass, no flank tenderness. Uncircumcised, normal genitalia. Catheter urinalysis: leukocyte esterase 3+, nitrite positive, more than 50 WBC/HPF. Urine culture pending.",
+      "Relevant background/PMH: Healthy, born at 39 weeks, no previous urinary infection, surgery, or hospital stay. Growth and milestones normal, vaccines up to date. No allergies. No kidney or urinary disease in the family"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Infant urinary tract infection.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Occult bacteremia without completing a comprehensive diagnostic workup."
+      "\"Teething explains a fever of 39C.\" It does not; look for an infection.",
+      "\"A bag sample is good enough.\" A negative bag urinalysis helps, but a bag culture has many false positives.",
+      "\"Every infant needs a VCUG after the first infection.\" Only with an abnormal ultrasound or a second febrile infection.",
+      "\"No cough or cold means blood infection.\" In a well-looking vaccinated infant a urinary infection is much more likely."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever without an obvious source in an infant warrants UTI workup."
+      "Giving antibiotics before the culture is taken.",
+      "Sending home an infant who vomits, drinks too little, or looks toxic.",
+      "Not checking the culture result and the antibiotic resistance.",
+      "Missing obstruction: poor stream, a palpable bladder or kidney, or fever after 72 hours of treatment."
     ],
     "management_principles": [
-      "Obtain catheterized urinalysis and urine culture before antibiotics; start empiric treatment when urinalysis supports infection or the infant is clinically ill, then tailor therapy to culture results",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Catheter urinalysis and culture before antibiotics.",
+      "Cephalexin 25 mg/kg 4 times a day for 10 days; 7-14 days is the accepted range.",
+      "Ceftriaxone 50 mg/kg IV once a day and admission if toxic, vomiting, or dehydrated.",
+      "Recheck in 48 hours, adapt to the culture.",
+      "Kidney and bladder ultrasound; VCUG only with an abnormal ultrasound or a second febrile infection."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Under 2 months: another path with blood tests, possible lumbar puncture, and hospital.",
+      "Well child over 2 years without fever: shorter treatment and no routine ultrasound.",
+      "Severe penicillin or cephalosporin allergy: choose another drug, for example trimethoprim-sulfamethoxazole by culture."
     ],
     "source_refs": [
       {
@@ -64,26 +67,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of unexplained fever and irritability in 6-month-old. HPI: infant UTI.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Infant Urinary Tract Infection.",
-    "assessment": "Condition highly suspicious for Infant Urinary Tract Infection.",
-    "plan": "Obtain catheterized urinalysis and urine culture before antibiotics. Start empiric antibiotics if urinalysis supports infection or the infant is clinically ill, then tailor therapy to culture results."
+    "subjective": "Mother reports 24 hours of fever to 39.0C, irritability, crying with wet diapers, dark strong-smelling urine, less drinking, and fewer wet diapers. No cough, runny nose, vomiting, diarrhea, or rash. She thinks of teething or an ear infection, fears meningitis or a blood infection, and wants to know the source and how to lower the fever safely. She agrees to a catheter sample.",
+    "objective": "Temp 39.0C, HR 148, RR 34, BP 86/52, SpO2 99%. Irritable but consolable, alert, not toxic. Fontanelle soft and flat, neck supple. Moist mouth, capillary refill under 2 seconds, no rash. Ears, throat, lungs, and heart normal. Suprapubic discomfort, no mass, no flank tenderness. Uncircumcised, normal genitalia. Catheter urinalysis: leukocyte esterase 3+, nitrite positive, more than 50 WBC/HPF. Urine culture pending.",
+    "assessment": "Suspected febrile urinary tract infection, probably with kidney involvement because of the fever. The catheter urinalysis is strongly positive; the culture must confirm it. An uncircumcised boy with fever over 24 hours and no other source has a raised risk. He is alert and consolable with a soft fontanelle and supple neck, so meningitis and sepsis are unlikely now. Mild risk of dehydration because he drinks less.",
+    "plan": "1. Send the culture from the catheter sample before the first antibiotic dose. Never use a bag sample for culture: it is often contaminated. 2. Start antibiotics today, do not wait for the culture: cephalexin 25 mg/kg by mouth 4 times a day (maximum 1,000 mg per dose) for 10 days, adapted to local resistance. First dose here; he must keep it down. 3. Hospital and ceftriaxone 50 mg/kg IV once a day (maximum 2,000 mg) if he looks toxic, vomits the medicine, is dehydrated, or cannot be seen again in 24-48 hours. With signs of sepsis: call the pediatric emergency team, blood culture, IV fluid, and antibiotics at once. 4. Weigh him and watch a feed before he goes home. Small frequent formula feeds; at least one wet diaper every 6-8 hours. 5. Fever: acetaminophen 15 mg/kg every 6 hours if he is uncomfortable, maximum 5 doses a day. No ibuprofen while he drinks poorly, and no aspirin. 6. Call the mother with the culture in 24-48 hours: at least 50,000 CFU/mL of one germ confirms the infection. Change the antibiotic by the result; stop it if the culture is negative. 7. Recheck in 48 hours. Fever after 48-72 hours of the right antibiotic: urgent ultrasound for obstruction or abscess, and hospital. 8. Kidney and bladder ultrasound within the next weeks, after this first febrile infection. A voiding cystourethrogram (VCUG) only if the ultrasound is abnormal or a second febrile infection occurs. 9. Emergency department at once for: hard to wake or floppy, bulging fontanelle, repeated vomiting, no wet diaper for 8 hours, mottled or blue skin, spots that do not fade, or fast breathing. 10. Tell the mother: 'This does not look like meningitis. The urine shows an infection that we can treat. With any new fever, please have his urine tested within 48 hours.' No preventive antibiotic and no repeat culture if he recovers."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Infant Urinary Tract Infection",
-    "Select appropriate diagnostic workup for Infant Urinary Tract Infection",
-    "Implement evidence-based management plan: Obtain catheterized urine studies before antibiotics and tailor therapy to culture results"
+    "Look for a urinary infection in an infant with fever and no source.",
+    "Explain a catheter sample to a parent and why a bag culture is not reliable.",
+    "Choose oral or IV treatment and give the dose by weight.",
+    "Name the rules for ultrasound and VCUG."
   ],
   "teaching": {
-    "diagnosis": "Infant urinary tract infection",
-    "one_liner": "6-month-old with unexplained fever and irritability, concerning for infant UTI.",
+    "diagnosis": "Suspected infant urinary tract infection",
+    "one_liner": "Uncircumcised 6-month-old boy with 24 hours of fever, crying with urination, and a strongly positive catheter urinalysis; culture pending.",
     "differentials": [
-      "Occult bacteremia",
-      "Viral illness",
+      "Sepsis or bacteremia",
+      "Meningitis",
+      "Viral illness, including early roseola",
       "Otitis media"
     ],
     "red_flags": [
-      "Fever without an obvious source in an infant warrants UTI workup"
+      "Hard to wake, floppy, or bulging fontanelle — meningitis or sepsis",
+      "Mottled skin, slow capillary refill, or spots that do not fade — sepsis",
+      "Vomiting the antibiotic or no wet diaper for 8 hours — needs IV treatment",
+      "Fever after 48-72 hours of the right antibiotic — obstruction, abscess, or resistance"
     ],
     "must_ask": [
       {
@@ -129,7 +137,7 @@
       },
       {
         "objective": "Explain the catheterized urine sample and antibiotic plan",
-        "say": "We need to collect a urine sample using a small catheter before antibiotics, then tailor treatment to the test results.",
+        "say": "The urine from the small catheter shows signs of an infection. We start an antibiotic today, and the urine culture will tell us in one to two days if it is the right one. He also needs an ultrasound of his kidneys.",
         "domains": [
           "expectations"
         ],
@@ -137,6 +145,207 @@
           "catheterized urine culture",
           "antibiotics"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "86/52",
+      "hr": 148,
+      "rr": 34,
+      "spo2": 99,
+      "temp_c": 39
+    },
+    "history": [
+      {
+        "answer": "My six-month-old son developed a high fever yesterday, and he has been unusually fussy and irritable since then.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started about 24 hours ago, yesterday morning, and it has stayed high the entire time.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "His temperature reached 39.0 degrees Celsius when I checked it under his arm, and it has been constantly elevated without breaking.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I gave him infant acetaminophen once yesterday evening, but his fever barely came down and climbed right back up.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "No, he has not had any cough, nasal congestion, runny nose, or fast breathing.",
+        "topic": "Cough and breathing"
+      },
+      {
+        "answer": "He whimpers and cries whenever he wets his diaper, and his urine has seemed unusually dark and strong-smelling today.",
+        "topic": "Urination and diaper changes"
+      },
+      {
+        "answer": "No, he has not had any vomiting or diarrhea, and his bowel movements look normal.",
+        "topic": "Vomiting and diarrhea"
+      },
+      {
+        "answer": "He is very irritable and fussy when awake, but he calms down when held and makes good eye contact without being floppy.",
+        "topic": "Lethargy and responsiveness"
+      },
+      {
+        "answer": "No, I checked his entire body and there are no rashes, insect bites, or red patches.",
+        "topic": "Rash and skin lesions"
+      },
+      {
+        "answer": "He has been warm and sweating off and on because of the fever, but he has not had any weight loss.",
+        "topic": "Sweating and weight changes"
+      },
+      {
+        "answer": "No, I have not noticed any swollen lumps or bumps along his neck, armpits, or groin.",
+        "topic": "Swollen glands or lumps"
+      },
+      {
+        "answer": "We have not traveled anywhere, we have not spent time outdoors in the woods or grass, and we do not have pets.",
+        "topic": "Travel and animal contact"
+      },
+      {
+        "answer": "No, neither my husband nor I are sick, and he has not been around anyone with a cold or fever.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, he has never taken steroids, chemotherapy, or any medications that suppress the immune system.",
+        "topic": "Steroids and immunosuppressants"
+      },
+      {
+        "answer": "He has no heart defects or heart murmurs, and he has never had dental procedures or surgeries.",
+        "topic": "Heart conditions and procedures"
+      },
+      {
+        "answer": "No, he has not been given any new medicines or supplements.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "He is drinking about half to two-thirds of his usual formula bottles, and he has had fewer wet diapers today than normal.",
+        "topic": "Feeding and urine output"
+      },
+      {
+        "answer": "No, he has never had any twitching, staring spells, or febrile seizures.",
+        "topic": "Seizures and convulsions"
+      },
+      {
+        "answer": "No, he has not been tugging at his ears or shaking his head.",
+        "topic": "Ear pulling or pain"
+      },
+      {
+        "answer": "He cries hard during diaper changes and when he is moved, unlike his usual playful self, but he settles when I hold him.",
+        "topic": "Irritability pattern"
+      },
+      {
+        "answer": "I thought maybe he was cutting his first teeth, or possibly has an ear infection that I can't see since he's been so fussy.",
+        "topic": "Parent's ideas about cause"
+      },
+      {
+        "answer": "Because he has no cough or runny nose, I'm terrified that this high fever means he has something dangerous like meningitis or a blood infection.",
+        "topic": "Parent's concerns"
+      },
+      {
+        "answer": "I'm hoping you can examine him thoroughly to find out where this fever is coming from and tell me how to safely bring his temperature down.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "If using a small catheter tube is the safest way to get a clean urine sample, we completely agree to do it.",
+        "topic": "Views on catheterized urine sample"
+      },
+      {
+        "answer": "He has always been healthy, with no previous urinary tract infections or serious medical problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He was born at 39 weeks by an uncomplicated normal vaginal delivery, and he was discharged home with me in two days.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "He has never had surgery and has never been admitted to a hospital.",
+        "topic": "Past surgery and hospitalizations"
+      },
+      {
+        "answer": "He does not take any daily medications or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to medicines, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "His pediatrician says his growth and milestones are completely on track, and all his infant vaccines are up to date.",
+        "topic": "Growth and vaccinations"
+      },
+      {
+        "answer": "He lives at home with both parents, does not attend daycare, and neither of us smokes.",
+        "topic": "Living situation and daycare"
+      },
+      {
+        "answer": "There is no family history of kidney problems, urinary tract abnormalities, or recurrent childhood infections.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature is 39.0°C, heart rate is 148 beats/min, respiratory rate is 34 breaths/min, blood pressure is 86/52 mmHg, and oxygen saturation is 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Irritable and crying but consolable in parent's arms; alert and non-toxic appearing with no signs of respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are translucent, pearly gray, and mobile, with no erythema, bulging, or middle ear effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is moist and pink without pharyngeal erythema, tonsillar exudate, or mucosal ulcerations.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No enlarged or tender cervical, submandibular, or supraclavicular lymph nodes palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields with symmetric air entry and no wheezing or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardia with regular rhythm, normal S1 and S2 present, and no audible murmurs or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-distended, with mild fussiness and discomfort elicited upon suprapubic palpation; no masses or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No discomfort, guarding, or distress elicited on gentle percussion of either costovertebral angle.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal uncircumcised male external genitalia without erythema, penile swelling, discharge, or scrotal pathology.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and pink with brisk capillary refill under 2 seconds; no petechiae, purpura, or rashes observed.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Anterior fontanelle is soft and flat; neck is supple with full passive range of motion, and negative Brudzinski and Kernig signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

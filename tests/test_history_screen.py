@@ -141,6 +141,11 @@ class TestModeFilter:
         # — see history_tab.py's _MODE_FILTER_LABELS comment).
         expected = {"encounter", "follow_up", "team_communication", "exam",
                     "survival", "interview", "teachback", "lounge", "custom"}
+        # Android's Nursing chip is offered only while the Nursing track is
+        # enabled (tests/test_nursing_tab_ui.py covers both states).
+        from app.analysis import nursing_track
+        if nursing_track.is_enabled():
+            expected.add("nursing")
         assert set(tab._mode_label_to_key.values()) == expected
 
     def test_clear_filter_resets_to_all(self, tab):

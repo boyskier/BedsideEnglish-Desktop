@@ -7,78 +7,87 @@
   "age": 35,
   "gender": "male",
   "chief_complaint": "sudden pleuritic chest pain, severe dyspnea, and tachycardia",
-  "hpi_details": "A 35-year-old male presents to the clinic with sudden pleuritic chest pain, severe dyspnea, and tachycardia. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to pe",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "hpi_details": "35M with sudden sharp pain in the right chest and severe breathlessness that began 4 hours ago while he sat at his desk, and has worsened since. Pain 7-8 out of 10, worse with each breath, cough, and yawn; not changed by posture, no radiation. Racing heart, sweating, dry cough, dizzy on standing, no fainting. His right calf has been achy and tight since yesterday. He returned from a 12-hour flight 3 days ago and hardly stood up. No hemoptysis, fever, recent surgery, injury, or heavy lifting, and no previous clot in him or his family.",
+  "ideas": "He thinks he might be having a heart attack, or that he tore a muscle in his chest.",
+  "concerns": "He is worried that he is having a sudden heart attack and won't make it home to his young children.",
+  "expectations": "He hopes to get an immediate electrocardiogram and fast-acting pain relief to confirm his heart is safe.",
+  "pmh": "No chronic disease, no previous clot, no surgery or hospital stay. No drug allergies.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
-  "investigation_events": [{"id":"urgent_pe_testing","title":"Urgent pulmonary embolism results","order_terms":["ctpa","ct pulmonary angiogram","ct pulmonary angiography","ecg","ekg"],"availability_message":"The urgent results are now available and confirm pulmonary embolism; emergency treatment decisions require immediate bleeding-risk and haemodynamic assessment.","results":[{"id":"ctpa","test":"CT pulmonary angiography","value":"Acute segmental emboli in the right lower-lobe pulmonary arteries without CT evidence of right-heart strain","flag":"critical","collected_at":"During emergency assessment"},{"id":"ecg","test":"12-lead ECG","value":"Sinus tachycardia at 112 bpm without acute ischemic changes","flag":"abnormal","collected_at":"During emergency assessment"}]}],
+  "social_hx": "IT consultant, lives in an apartment with his wife and young children. Never smoked or vaped. One or two beers once or twice a month.",
+  "investigation_events": [{"id":"urgent_pe_testing","title":"Urgent pulmonary embolism results","order_terms":["ctpa","ct pulmonary angiogram","ct pulmonary angiography","ecg","ekg"],"availability_message":"The urgent results are now available and confirm pulmonary embolism; emergency treatment decisions require immediate bleeding-risk and hemodynamic assessment.","results":[{"id":"ctpa","test":"CT pulmonary angiography","value":"Acute segmental emboli in the right lower-lobe pulmonary arteries without CT evidence of right-heart strain","flag":"critical","collected_at":"During emergency assessment"},{"id":"ecg","test":"12-lead ECG","value":"Sinus tachycardia at 112 bpm without acute ischemic changes","flag":"abnormal","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
     "topic": "Pulmonary Embolism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Pulmonary Embolism is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Suspected pulmonary embolism requires urgent risk stratification, oxygenation assessment, and clinician-directed imaging and treatment; anticoagulation is considered only after bleeding risk and contraindications are assessed.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sudden pleuritic pain, breathlessness, and a fast pulse with clear lungs mean pulmonary embolism until excluded; ask about the legs and travel.",
+      "Probability comes before tests. Wells above 4: CT at once. Lower: D-dimer, and CT only if it is positive.",
+      "Blood pressure and the right heart decide the treatment level. Without shock, anticoagulation alone is the treatment.",
+      "At least 3 months of treatment for everyone; whether to continue depends on the strength of the trigger."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden pleuritic chest pain, severe dyspnea, and tachycardia",
-      "Key HPI features: A 35-year-old male presents to the clinic with sudden pleuritic chest pain, severe dyspnea, and tachycardia. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Pulmonary Embolism.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 35M with sudden sharp pain in the right chest and severe breathlessness that began 4 hours ago while he sat at his desk, and has worsened since. Pain 7-8 out of 10, worse with each breath, cough, and yawn; not changed by posture, no radiation. Racing heart, sweating, dry cough, dizzy on standing, no fainting. His right calf has been achy and tight since yesterday. He returned from a 12-hour flight 3 days ago and hardly stood up. No hemoptysis, fever, recent surgery, injury, or heavy lifting, and no previous clot in him or his family.",
+      "Objective/Exam findings: BP 122/78, HR 112, RR 24, Temp 36.8°C, SpO2 94% on room air. Uncomfortable, sweaty, pale, no cyanosis. Neck veins flat. Chest wall not tender, resonant, breath sounds equal and clear, no rub. Heart fast and regular, no murmur. Right calf mildly tender and 1 cm larger than the left, no redness. ECG: sinus tachycardia at 112, no ischemic changes. CT pulmonary angiography: acute segmental emboli in the right lower-lobe arteries, no sign of right-heart strain. Troponin and BNP not done yet.",
+      "Relevant background/PMH: No chronic disease, no previous clot, no surgery or hospital stay. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Pulmonary Embolism.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Community-acquired pneumonia without completing a comprehensive diagnostic workup."
+      "\"SpO2 94% and clear lungs make an embolism unlikely.\" Both are common in embolism.",
+      "\"Order a D-dimer first in everyone.\" With a high probability it only delays the CT.",
+      "\"A clot in the lung always needs clot-dissolving drugs.\" They are for shock; the bleeding risk is high.",
+      "\"A long flight is a strong cause, so 3 months is always enough.\" It is a weak trigger; the decision needs a talk at 3 months."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe hypoxemia (SpO2 < 90%)."
+      "Sending him home with ibuprofen for a pulled muscle after a normal ECG.",
+      "Waiting for the CT for hours without anticoagulation although the probability is high and bleeding risk is low.",
+      "Prescribing apixaban 5 mg from day 1, without the 7-day starting dose, or rivaroxaban without food.",
+      "Combining an anticoagulant with ibuprofen, naproxen, or aspirin for the chest pain."
     ],
     "management_principles": [
-      "Send patients with severe dyspnea, hypoxemia, syncope, hypotension, or persistent chest pain for emergency evaluation.",
-      "Use validated pretest-probability assessment and clinician-directed testing (such as D-dimer or CT pulmonary angiography) as appropriate.",
-      "Provide anticoagulation, oxygen, and specialist care only when clinically indicated and supervised."
+      "Emergency care: ECG, monitoring, Wells score, and CT pulmonary angiography without D-dimer.",
+      "Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",
+      "Troponin, BNP, and repeat vital signs decide between early discharge and a monitored bed.",
+      "Thrombolysis only for persistent low blood pressure or shock.",
+      "Review at 1 week and 3 months; look for chronic clots if breathlessness stays."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Severe kidney failure (creatinine clearance below 15-25 mL/min) or antiphospholipid syndrome: warfarin after heparin instead of a direct oral anticoagulant.",
+      "Pregnancy: low-molecular-weight heparin only.",
+      "Active bleeding or recent major surgery: discuss a temporary vena cava filter with specialists."
     ],
     "source_refs": [
       {
-        "title": "Global Initiative for Chronic Obstructive Lung Disease (GOLD) 2026 Report",
-        "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/"
+        "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism (developed in collaboration with the ERS)",
+        "url": "https://doi.org/10.1093/eurheartj/ehz405"
       }
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with sudden pleuritic chest pain, severe dyspnea, and tachycardia. Clarify onset, VTE risk factors, leg symptoms, hemoptysis, syncope, and personal or family clotting history.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Pulmonary Embolism.",
-    "assessment": "Condition highly suspicious for Pulmonary Embolism.",
-    "plan": "Arrange emergency evaluation now. Obtain pulse oximetry, ECG, and clinician-directed PE testing based on pretest probability. Give oxygen, anticoagulation, and specialist-directed care only when indicated after assessment of bleeding risk and contraindications."
+    "subjective": "35M with sudden right-sided pleuritic chest pain (7-8/10) and severe breathlessness for 4 hours, dizziness on standing, dry cough, and an achy right calf since yesterday, 3 days after a 12-hour flight. No fainting, hemoptysis, fever, surgery, cancer, hormones, or previous clot. No medicines, no allergies. Fears a heart attack and not getting home to his children.",
+    "objective": "BP 122/78, HR 112, RR 24, Temp 36.8°C, SpO2 94% on room air. Uncomfortable, sweaty, pale, no cyanosis. Neck veins flat. Chest wall not tender, resonant, breath sounds equal and clear, no rub. Heart fast and regular, no murmur. Right calf mildly tender and 1 cm larger than the left, no redness. ECG: sinus tachycardia at 112, no ischemic changes. CT pulmonary angiography: acute segmental emboli in the right lower-lobe arteries, no sign of right-heart strain. Troponin and BNP not done yet.",
+    "assessment": "Acute segmental pulmonary embolism of the right lower lobe, proven by CT, probably from a clot in the right calf. The Wells score was high before the scan (leg signs 3, pulse above 100 1.5, embolism the most likely diagnosis 3; total 7.5), so CT without D-dimer was right. Blood pressure is normal and CT shows no right-heart strain, so clot-dissolving treatment is not indicated. A pulse of 112 keeps him out of the very low-risk group until troponin and repeat vital signs are known. The 12-hour flight is only a weak, temporary trigger. A heart attack is unlikely (normal ECG apart from the pulse, pain on breathing), but troponin must confirm it. No pneumothorax, pneumonia, or chest wall injury.",
+    "plan": "1. Emergency department, monitor, intravenous line. ECG in the first 10 minutes; tell him the result at once. Oxygen only if SpO2 falls below 90%; he has 94%. 2. Decide on tests by probability: Wells score above 4 means CT pulmonary angiography at once, not D-dimer. A normal D-dimer excludes embolism only when the probability is low or intermediate. 3. If CT will take more than about an hour, give the first anticoagulant dose before it, after a bleeding check: no recent surgery, bleeding, stroke, low platelets, or blood thinner. He has none known. 4. CBC, creatinine with creatinine clearance, liver tests, clotting tests, high-sensitivity troponin, and BNP. Leg ultrasound if it changes treatment. 5. Apixaban 10 mg by mouth twice daily for 7 days, then 5 mg twice daily. Alternative: rivaroxaban 15 mg twice daily with food for 21 days, then 20 mg daily with food. If he may need a procedure or cannot swallow: enoxaparin 1 mg/kg under the skin every 12 hours if kidney function is normal. 6. Pain: acetaminophen 1,000 mg now and every 6-8 hours, at most 3 g a day; a small dose of an oral opioid for a day or two if needed. No ibuprofen, naproxen, or aspirin with the anticoagulant. 7. No thrombolysis now. Call the pulmonary embolism response team and intensive care if systolic pressure stays below 90 mmHg, he faints, oxygen need rises, or troponin and echo show right-heart failure. Alteplase 100 mg over 2 hours is for shock, not for a high pulse alone. 8. Observe in the hospital until the pulse is below 110, the pain is controlled, and troponin is normal. Then early discharge is safe with the tablets in hand, a companion, and a phone number. If troponin or BNP is high, admit with monitoring. 9. Treat for at least 3 months. At 3 months decide with him whether to stop: a long flight is a weak trigger, so the risk of another clot is higher than after surgery. If he continues, apixaban 2.5 mg twice daily after 6 months of treatment is an option. 10. Cancer: history, examination, and age-appropriate tests only; no whole-body CT. Discuss clotting tests with a hematologist later, not during treatment. 11. Teach: do not miss doses, no pain tablets without asking, and call for black stools, a head injury, or bleeding that does not stop. Call 911 for fainting, worse breathlessness, or coughing up blood. 12. Phone call within 3 days, clinic in 1 week (dose change on day 8) and at 3 months. If breathlessness remains after 3 months: echo and ventilation-perfusion scan for chronic clots. No long flights in the first weeks; later walk every 1-2 hours, drink water, and wear below-knee compression stockings. 13. Say to him: 'Your heart is not having an attack. A clot from your leg has blocked a small lung artery. We found it early, and the tablets you start now stop it from growing.'"
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Pulmonary Embolism",
-    "Select appropriate diagnostic workup for Pulmonary Embolism",
-    "Describe emergency evaluation and clinician-directed management for suspected pulmonary embolism"
+    "Take a focused history for embolism, including legs, travel, surgery, hormones, and family clots",
+    "Use the Wells score to choose between D-dimer and CT",
+    "Prescribe apixaban with the correct starting dose and explain bleeding safety",
+    "Calm a frightened father with a clear explanation of heart and lung findings"
   ],
   "teaching": {
     "diagnosis": "Pulmonary Embolism",
-    "one_liner": "Pulmonology case presenting with sudden pleuritic chest pain, severe dyspnea, and tachycardia.",
+    "one_liner": "A blood clot, usually from a leg vein, blocks a lung artery and causes sudden breathlessness, pleuritic pain, and a fast pulse.",
     "differentials": [
       "Acute coronary syndrome",
       "Pneumothorax",
+      "Pneumonia with pleurisy",
+      "Pericarditis",
+      "Aortic dissection",
       "Musculoskeletal chest pain"
     ],
     "red_flags": [
-      "Severe hypoxemia (SpO2 < 90%)",
-      "Massive hemoptysis"
+      "Systolic blood pressure below 90 mmHg or fainting — massive embolism, call the response team",
+      "SpO2 below 90% or rising oxygen need — large clot burden",
+      "Raised neck veins with clear lungs — right-heart failure",
+      "One swollen, painful calf — the source of the clot"
     ],
     "must_ask": [
       {
@@ -153,6 +162,214 @@
           "prior DVT",
           "genetic"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 112,
+      "rr": 24,
+      "spo2": 94,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Sharp pain... right side of my chest. Can't get a full breath. My heart's racing.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Four hours ago. Out of nowhere. I was just... sitting at my desk. It's getting worse.",
+        "topic": "Onset and activity at onset"
+      },
+      {
+        "answer": "Right side. Here... just below the nipple.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "Sharp. Like a knife... every time I breathe in.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "No. Not the arm, not the jaw. Not my back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It never stops. Four hours now.",
+        "topic": "Duration and course"
+      },
+      {
+        "answer": "It was a five. Now... seven, maybe eight.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "A few steps... and it's worse. Resting helps... only a little.",
+        "topic": "Exertion and rest"
+      },
+      {
+        "answer": "Deep breath, cough, yawn... all worse. Leaning forward... no difference.",
+        "topic": "Effect of breathing and posture"
+      },
+      {
+        "answer": "No. No heartburn. Nothing to do with food.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "Yes. Really short of breath. Heart's pounding. Sweating a bit.",
+        "topic": "Breathlessness and palpitations"
+      },
+      {
+        "answer": "Dizzy... when I stood up fast. I didn't pass out.",
+        "topic": "Dizziness and syncope"
+      },
+      {
+        "answer": "A dry cough. No blood. No phlegm.",
+        "topic": "Cough and hemoptysis"
+      },
+      {
+        "answer": "No fever. No chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No. No cold, nothing like that.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "My right calf... it's been achy and tight. Since yesterday. I didn't think much of it.",
+        "topic": "Leg pain and swelling"
+      },
+      {
+        "answer": "I flew back three days ago... from a conference. Twelve hours. I hardly got up.",
+        "topic": "Travel and prolonged immobility"
+      },
+      {
+        "answer": "No surgery. No cast. No bed rest.",
+        "topic": "Recent surgery or immobilization"
+      },
+      {
+        "answer": "No rash. Nothing on the skin.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I'm scared... because I can't breathe. No tingling, no numbness.",
+        "topic": "Anxiety and paresthesia"
+      },
+      {
+        "answer": "No. No blood pressure, no diabetes, no cholesterol. I don't smoke.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "Never had this before. No heart tests... ever.",
+        "topic": "Previous chest pain or cardiac history"
+      },
+      {
+        "answer": "No. No injury. Haven't lifted... anything heavy.",
+        "topic": "Trauma or physical strain"
+      },
+      {
+        "answer": "Never had a clot. Nobody in the family... that I know of.",
+        "topic": "Personal or family clotting history"
+      },
+      {
+        "answer": "I thought it was a heart attack. Or I tore a muscle... in my chest.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I'm terrified it's my heart. That I won't... get home to my kids.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "An ECG. Right now. And something strong... for the pain.",
+        "topic": "Expectations of visit"
+      },
+      {
+        "answer": "Always healthy. Nothing.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgeries. Never been in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "Nothing. No pills. Not even painkillers.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked. Never vaped.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "A beer or two... once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "IT consultant. I live with my wife... and the kids. An apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Parents are fine. In their sixties. No heart attacks, no strokes.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 122/78 mmHg in both arms, heart rate is 112 beats per minute, respiratory rate is 24 breaths per minute, oxygen saturation is 94% on room air, and body temperature is 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears acutely uncomfortable, mildly diaphoretic, and tachypneic, with mild pallor but no cyanosis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular veins are flat with normal venous pulsation, and there is no jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "No chest wall deformity, swelling, or reproducible tenderness over the sternum, ribs, or costochondral joints.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Percussion is resonant and symmetric across all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are present bilaterally without rales, crackles, wheezing, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2; no audible murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and flat without upper quadrant tenderness, guarding, or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No bilateral lower extremity pitting edema.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Mild tenderness upon deep palpation of the right posterior calf; right calf circumference is 1 cm greater than the left, without obvious redness or warmth.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No erythema, vesicular eruptions, rashes, or scars along the dermatomes or chest wall.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

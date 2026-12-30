@@ -7,19 +7,20 @@
   "age": 75,
   "gender": "female",
   "chief_complaint": "new severe headache, scalp tenderness, and jaw pain when chewing",
-  "hpi_details": "75F presents with a 2-week history of a constant right-sided temporal headache. She notes it hurts to brush her hair. When she eats steak, her jaw gets very tired and painful. She also had an episode of brief vision loss in her right eye yesterday.",
+  "hpi_details": "75F with polymyalgia rheumatica and a steadily worsening, constant headache in the right temple for 2 weeks: deep, throbbing, 8/10, and unlike any earlier headache. Brushing her hair hurts. Her jaw cramps and tires when she chews steak or hard bread and recovers when she stops. Yesterday the right eye went completely dark for about 2 minutes, like a curtain, and then recovered. Tired, slightly warm, mild nausea, and aching shoulders and hips in the morning. Acetaminophen and ibuprofen hardly helped. No weakness, speech trouble, neck stiffness, aura, red eye, or head injury.",
   "ideas": "thinks she has a migraine",
   "concerns": "terrified she will go blind",
   "expectations": "wants an MRI",
-  "pmh": "Polymyalgia Rheumatica",
-  "medications": "None",
-  "social_hx": "Retired",
+  "pmh": "Polymyalgia rheumatica, diagnosed about a year ago; her steroid course ended a few months ago. Gallbladder removed 20 years ago. No hypertension or cancer. No drug allergies.",
+  "medications": "No regular medicines. Steroid for polymyalgia rheumatica finished a few months ago; dose and exact date not known. Acetaminophen and ibuprofen a few times.",
+  "social_hx": "Retired teacher, lives with her husband in a single-story house. Never smoked. A glass of wine on holidays.",
   "investigation_events": [{"id":"gca_stat_markers","title":"STAT inflammatory-marker results","order_terms":["esr","crp","inflammatory markers","blood tests","blood work"],"availability_message":"The STAT inflammatory markers are now available; threatened vision requires treatment without waiting for imaging or biopsy.","results":[{"id":"esr","test":"Erythrocyte sedimentation rate","value":"104","unit":"mm/hr","reference_range":"0-30","flag":"critical","specimen":"Blood","collected_at":"During emergency assessment"},{"id":"crp","test":"C-reactive protein","value":"82","unit":"mg/L","reference_range":"<5","flag":"critical","specimen":"Blood","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
-    "topic": "Giant Cell Arteritis (Temporal Arteritis)",
+    "topic": "Suspected Giant Cell Arteritis with Threatened Vision Loss evaluation and management",
     "core_concepts": [
-      "Large vessel vasculitis affecting branches of the carotid artery, predominantly in older adults.",
-      "Jaw claudication and amaurosis fugax (vision loss) are highly specific."
+      "Giant cell arteritis affects people over 50. New headache, scalp tenderness, and jaw pain on chewing come from inflamed branches of the carotid artery.",
+      "A few minutes of blindness in one eye is a warning. Permanent loss can follow within days and may reach the second eye.",
+      "Polymyalgia rheumatica and giant cell arteritis often occur together. A new headache in polymyalgia is arteritis until shown otherwise."
     ],
     "diagnostic_clues": [
       "Jaw claudication",
@@ -27,17 +28,27 @@
       "Transient vision loss"
     ],
     "common_misconceptions": [
-      "Waiting for temporal artery biopsy results before starting steroids."
+      "'Wait for the biopsy before starting steroids.' The biopsy stays readable for at least 2 weeks; vision does not come back.",
+      "'Her eye exam is normal, so there is time.' The exam is often normal between attacks.",
+      "'A one-sided throbbing headache is migraine.' A first migraine at 75 is rare; check ESR and CRP."
     ],
     "dangerous_errors": [
-      "Delaying high-dose corticosteroids, leading to permanent irreversible blindness."
+      "Sending her for an MRI or an eye appointment before the first steroid dose.",
+      "Restarting only her old low polymyalgia dose of prednisone.",
+      "Prescribing a triptan for 'migraine' and sending her home.",
+      "Stopping prednisone suddenly after the headache clears."
     ],
     "management_principles": [
-      "Start high-dose corticosteroids immediately if suspected, before biopsy; use intravenous methylprednisolone when there is threatened or established visual loss. Check ESR/CRP."
+      "Methylprednisolone 500-1,000 mg IV daily for 3 days with visual symptoms; prednisone 40-60 mg daily without them.",
+      "Ophthalmology and rheumatology the same day; biopsy within 2 weeks.",
+      "Add tocilizumab to spare steroid: taper over about 6 months with it, 12-18 months without it.",
+      "Bone, glucose, blood pressure, and infection protection from the start.",
+      "One scan of the aorta and its branches; aspirin only for critical narrowing."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If vision is already lost, treat with IV steroid in the same way: the goal is to save the other eye.",
+      "One negative biopsy does not exclude the disease; affected segments are patchy.",
+      "Below age 50, look for another cause, such as Takayasu arteritis."
     ],
     "source_refs": [
       {
@@ -47,24 +58,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "75F with new temporal headache, scalp tenderness, jaw claudication, and amaurosis fugax.",
-    "objective": "Right temporal artery is prominent, firm, and tender. No pulses on the right.",
-    "assessment": "Giant Cell Arteritis.",
-    "plan": "STAT ESR and CRP. Because she has transient visual loss, start intravenous methylprednisolone immediately to prevent permanent blindness. Arrange urgent temporal artery biopsy."
+    "subjective": "75F with a new, constant right temple headache for 2 weeks (8/10), a tender scalp, jaw pain on chewing, and 2 minutes of blindness in the right eye yesterday. Polymyalgia rheumatica; steroids stopped a few months ago, and shoulder and hip stiffness persists. No weakness or speech trouble. She wonders about migraine, is terrified of going blind, and hopes for an MRI.",
+    "objective": "BP 138/84, HR 78, RR 16, Temp 37.1°C, SpO2 98%. Right temporal artery prominent, firm, nodular, and tender, with no pulse; other peripheral pulses normal. Visual acuity 20/25 in both eyes, no afferent pupillary defect, full fields, optic discs sharp and not pale. Cranial nerves, strength, sensation, and gait normal. Neck supple. Jaw joint moves fully without clicking. Shoulders stiff, not swollen. ESR 104 mm/hr (0-30), CRP 82 mg/L (below 5).",
+    "assessment": "Suspected giant cell arteritis: age 75, polymyalgia rheumatica, new temple headache, scalp tenderness, jaw claudication, a nodular artery without a pulse, ESR 104, and CRP 82. The 2 minutes of darkness mean the blood supply of the right eye is in danger, although the eye exam is normal today. This is an emergency before any biopsy. Migraine does not begin at 75 with a high ESR. A clot from the carotid artery could darken the eye but not cause the other signs.",
+    "plan": "1. Give methylprednisolone 500-1,000 mg IV now, then once daily for 3 days in total. If IV treatment is not ready at once, give prednisone 60 mg by mouth immediately. Do not wait for imaging, biopsy, or the specialist. 2. Admit her or treat in the emergency department today. Call ophthalmology to see her today and rheumatology today. She must not drive. 3. With the first dose, without delay: CBC with platelets, creatinine, liver tests, glucose, HbA1c, hepatitis B, and a tuberculosis blood test. ECG and carotid imaging because of the brief blindness. 4. Right temporal artery biopsy within 2 weeks; steroids do not spoil it in that time. Ultrasound of the temporal and axillary arteries in the first days if a trained operator is available. A brain MRI does not decide the treatment; CT or MR angiography of the aorta and its branches is done once. 5. From day 4: prednisone 60 mg once daily in the morning. Taper after 2-4 weeks only when symptoms and CRP have settled, over about 6 months with tocilizumab, or 12-18 months without it. She relapsed after her earlier steroid course, so rheumatology adds tocilizumab 162 mg under the skin weekly. 6. Before tocilizumab: exclude infection, tuberculosis, and hepatitis B, and ask about diverticulitis. It hides a rise in CRP, so new symptoms count even with a normal CRP. 7. Protect her at 75: calcium, vitamin D, bone density scan, and alendronate 70 mg once a week unless swallowing or kidney function forbids it; glucose and blood pressure in the first week; ask rheumatology about Pneumocystis prevention. Recombinant zoster and pneumococcal vaccines, no live vaccines. No ibuprofen with prednisone. 8. Aspirin is not routine; add it only with critical narrowing of the carotid or vertebral arteries. 9. Rheumatology in 1 week, then every 2-4 weeks. Emergency care for any dark, blurred, or double vision, weakness, speech trouble, chest or back pain, or fever. She must never stop prednisone suddenly. Tell her: 'Your eye is still seeing well, and we want to keep it that way. We start the medicine now and do the tests afterward.'"
   },
   "learning_objectives": [
-    "Identify the signs of GCA and understand the critical need for immediate steroid therapy."
+    "Recognize headache, jaw claudication, scalp tenderness, and brief blindness in a patient with polymyalgia rheumatica as giant cell arteritis",
+    "Give IV methylprednisolone at once and explain why tests come later",
+    "Arrange same-day ophthalmology and a biopsy within 2 weeks",
+    "Plan the steroid taper, tocilizumab, and bone protection for a 75-year-old"
   ],
   "teaching": {
-    "diagnosis": "Giant Cell Arteritis",
-    "one_liner": "An elderly female with temporal headache, jaw claudication, and vision changes requiring emergent steroids.",
+    "diagnosis": "Suspected Giant Cell Arteritis with Threatened Vision Loss",
+    "one_liner": "A new temple headache with jaw pain on chewing and brief blindness in a 75-year-old with polymyalgia rheumatica is giant cell arteritis until proven otherwise. High-dose steroid comes before every test.",
     "differentials": [
-      "Trigeminal neuralgia",
+      "Carotid disease or embolus (TIA of the eye)",
       "Migraine",
-      "Temporomandibular joint disorder"
+      "Trigeminal neuralgia",
+      "Jaw joint disorder",
+      "Acute angle-closure glaucoma"
     ],
     "red_flags": [
-      "Vision loss"
+      "Dark, blurred, or double vision, even for minutes — permanent blindness may follow; IV steroid now",
+      "Weakness, facial droop, or speech trouble — stroke",
+      "Chest or back pain, or different blood pressures in the arms — aortic aneurysm or dissection",
+      "Fever or cough on high-dose steroid — serious infection",
+      "Vomiting or fainting after stopping prednisone — adrenal crisis"
     ],
     "must_ask": [
       {
@@ -123,6 +143,201 @@
           "two weeks",
           "yesterday"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/84",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 37.1
+    },
+    "history": [
+      {
+        "answer": "I've developed this severe, throbbing headache on the right side of my head over the past two weeks, and it hurts whenever I touch my scalp.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started gradually about two weeks ago and has been steadily getting worse every day. It was not a sudden thunderclap pain.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It has been constant every single day for the past two weeks. I have never had a headache like this before in my entire life.",
+        "topic": "Duration and frequency"
+      },
+      {
+        "answer": "It is focused strictly on the right side of my head, right along my right temple.",
+        "topic": "Location of headache"
+      },
+      {
+        "answer": "It feels like a deep, persistent ache with a throbbing beat, and I would rate it an 8 out of 10 in severity.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "The throbbing ache is there all day and night. It does not particularly wake me from sleep, but it never really goes away.",
+        "topic": "Timing and daily pattern"
+      },
+      {
+        "answer": "Touching my right temple makes it worse, and lying down or coughing does not change it. Nothing has really made it feel better.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes, my scalp is extremely tender on the right side. It hurts quite a bit even just brushing or combing my hair.",
+        "topic": "Scalp tenderness"
+      },
+      {
+        "answer": "Yes, whenever I chew firm food like steak or hard bread, my jaw muscles cramp up, get exhausted, and hurt until I stop chewing.",
+        "topic": "Jaw pain when chewing"
+      },
+      {
+        "answer": "Yesterday, the vision in my right eye went completely dark for about two minutes, like a black curtain falling over it, and then slowly came back.",
+        "topic": "Visual symptoms"
+      },
+      {
+        "answer": "No, I didn't see any flashing lights, zigzag lines, or tingling before the headache started.",
+        "topic": "Aura before headache"
+      },
+      {
+        "answer": "I have felt slightly sick to my stomach from the severe pain, but I haven't thrown up. Light and loud sounds do not bother me.",
+        "topic": "Nausea and sensory sensitivity"
+      },
+      {
+        "answer": "No, I haven't had any eye redness, tearing, runny nose, or drooping of my eyelid.",
+        "topic": "Autonomic eye symptoms"
+      },
+      {
+        "answer": "I felt a bit warm and tired lately, but I haven't measured a high fever, and my neck moves without any stiffness.",
+        "topic": "Fever and neck stiffness"
+      },
+      {
+        "answer": "No, I haven't had any numbness, weakness in my face or arms, slurred speech, or confusion.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "I have had chronic stiffness and aching in both shoulders and hips in the morning, which my doctor told me was polymyalgia rheumatica.",
+        "topic": "Shoulder and hip stiffness"
+      },
+      {
+        "answer": "No, I haven't bumped my head or suffered any falls or head injuries recently.",
+        "topic": "Recent head trauma"
+      },
+      {
+        "answer": "I tried taking over-the-counter acetaminophen and ibuprofen a few times, but they barely took the edge off.",
+        "topic": "Pain medication use"
+      },
+      {
+        "answer": "No, I have been sleeping normally and haven't had any unusual food, alcohol, or sudden stress.",
+        "topic": "Headache triggers"
+      },
+      {
+        "answer": "No, nobody else in my home has a headache, and our heating system is electric and working fine.",
+        "topic": "Family symptoms and heating"
+      },
+      {
+        "answer": "No, I do not have high blood pressure, and I do not take any blood thinners or aspirin.",
+        "topic": "Hypertension and blood thinners"
+      },
+      {
+        "answer": "No, I have never had cancer, and I do not have HIV or take any immune-weakening drugs.",
+        "topic": "History of cancer or immunosuppression"
+      },
+      {
+        "answer": "Since it's on one side of my head and throbbing, I was wondering if it might be a migraine.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I am terrified that the temporary blindness from yesterday will happen again and that I might go permanently blind.",
+        "topic": "Patient's main concern"
+      },
+      {
+        "answer": "I was hoping you could order an MRI of my head to see what is going on inside.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I was diagnosed with polymyalgia rheumatica about a year ago. Otherwise, I've generally been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had a gallbladder removal surgery about twenty years ago without any problems, and no other surgeries or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not currently taking any prescription medications. I completed a course of steroids for my polymyalgia a few months ago.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine at family gatherings on holidays, nothing regular.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a retired school teacher and live comfortably with my husband in a single-story house.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no history of aneurysms, brain tumors, or severe chronic headaches in my family. Both my parents lived into their eighties.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 138/84 mmHg, pulse 78 beats/min, respiratory rate 16 breaths/min, temperature 37.1 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Visual acuity is 20/25 in both eyes, pupils are equal and reactive without afferent pupillary defect, visual fields are full, and fundus examination reveals crisp optic disc margins without pallor or swelling.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "The right temporal artery is visibly prominent, firm, nodular, tender to palpation, and lacks a palpable pulse, while other peripheral pulses are normal.",
+        "maneuver": "peripheral_pulses",
+        "response": "pain"
+      },
+      {
+        "finding": "No tenderness over the frontal or maxillary sinuses bilaterally.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "The neck is supple with full range of motion; Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are intact, facial sensation is normal and symmetric, and facial motor movements are symmetrical.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength is 5/5 in all four extremities with normal muscle tone and bulk.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal light touch, pinprick, and vibration sensation bilaterally.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal finger-to-nose testing, normal rapid alternating movements, and a steady, non-ataxic gait.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Temporomandibular joints have full range of motion without clicking, and shoulder joints show no swelling or warmth with mild non-tender stiffness.",
+        "maneuver": "joint_exam",
+        "response": "none"
       }
     ]
   }

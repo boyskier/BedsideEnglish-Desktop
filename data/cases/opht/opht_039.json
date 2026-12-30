@@ -6,54 +6,55 @@
   "patient_name": "Mr. White",
   "age": 58,
   "gender": "male",
-  "chief_complaint": "dark curtain curtain shadow pulling across vision, flashes",
-  "hpi_details": "58-year-old myopic male presents with acute onset of a 'dark curtain' pulling across his inferior visual field in the right eye. Prior to this, he noticed sudden flashes of light (photopsia) and a new shower of floaters in the same eye yesterday.",
-  "ideas": "thinks it might be related to retinal_detachment",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "dark curtain shadow pulling across vision, flashes",
+  "hpi_details": "58M with severe nearsightedness since childhood. Yesterday afternoon he saw arcs of flashing light and a shower of black floaters in the right eye. Early this morning a dark curtain appeared at the bottom of the right visual field; it is constant and is creeping up toward the center. The left eye sees normally. No pain, redness, injury, eye surgery, headache, or weakness. No dilated eye exam for several years.",
+  "ideas": "He thinks severe eye strain or a dense clump of floaters is casting a heavy shadow across his vision.",
+  "concerns": "He is worried that the encroaching dark shadow will completely cover his visual field and leave him permanently blind in that eye.",
+  "expectations": "He hopes to be evaluated by an eye specialist immediately and receive urgent treatment to save his sight.",
+  "pmh": "Severe nearsightedness since childhood (thick glasses); no eye surgery or injury, no diabetes, no high blood pressure, no other surgery",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Accountant in an office, lives with his wife; never smoked; a glass of beer once or twice a month",
   "investigation_events": [{
     "id": "stat_retinal_detachment_exam",
     "title": "Emergency dilated retinal examination",
     "order_terms": ["dilated fundus exam", "dilated retinal exam", "ophthalmoscopy", "scleral depression"],
     "availability_message": "The emergency retinal examination is now available. Retinal-surgeon referral should proceed immediately.",
-    "results": [{"id": "fundus_exam", "test": "Dilated fundus examination", "value": "Superior horseshoe retinal tear with an elevated undulating rhegmatogenous retinal detachment extending toward the macula", "flag": "critical"}]
+    "results": [{"id": "fundus_exam", "test": "Dilated fundus examination, right eye", "value": "Superior horseshoe retinal tear with an elevated undulating rhegmatogenous retinal detachment extending toward the macula", "flag": "critical"}]
   }],
   "clinical_knowledge": {
-    "topic": "Retinal detachment evaluation and management",
+    "topic": "Rhegmatogenous retinal detachment evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Retinal detachment is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Retinal Detachment: Position head tilt, urgent refer for vitrectomy or scleral buckle, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The vitreous gel pulls away and tears the retina. Fluid passes through the hole and lifts the retina off its blood supply.",
+      "The image on the retina is upside down: a detachment above gives a shadow below.",
+      "Vision after surgery depends mostly on the macula: whether it is still attached and how long it has been off."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: dark curtain curtain shadow pulling across vision, flashes",
-      "Key HPI features: A 59-year-old male presents to the clinic with dark curtain curtain shadow pulling across vision, flashes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Retinal Detachment.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: dark curtain shadow pulling across vision, flashes",
+      "Key HPI features: 58M with severe nearsightedness since childhood. Yesterday afternoon he saw arcs of flashing light and a shower of black floaters in the right eye. Early this morning a dark curtain appeared at the bottom of the right visual field; it is constant and is creeping up toward the center. The left eye sees normally. No pain, redness, injury, eye surgery, headache, or weakness. No dilated eye exam for several years.",
+      "Objective/Exam findings: BP 122/78, HR 74. Visual acuity right 20/60, no better with a pinhole; left 20/20. Lower visual field defect in the right eye. Subtle right relative afferent pupillary defect. Eyes white, movements full, temporal arteries not tender. Dilated exam of the right eye: superior horseshoe tear with an elevated, wavy, pale detached retina reaching down toward the macula. The left retina has not been described.",
+      "Relevant background/PMH: Severe nearsightedness since childhood (thick glasses); no eye surgery or injury, no diabetes, no high blood pressure, no other surgery"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Retinal detachment.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Posterior vitreous detachment without completing a comprehensive diagnostic workup."
+      "'Floaters are part of aging and can wait.' New floaters with flashes need a dilated exam within a day, and a shadow needs a surgeon the same day.",
+      "'No pain means no emergency.' Retinal detachment does not hurt.",
+      "'Bed rest can reattach the retina.' Position may slow the fluid, but only repair closes the tear."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Progressive curtain/shadow."
+      "Booking a routine eye visit because reading vision is still fair.",
+      "Letting him eat before the surgeon has set the time, or letting him drive to the hospital.",
+      "Putting pressure on the eye or pressing on it during the exam.",
+      "Not having the other eye dilated."
     ],
     "management_principles": [
-      "A suspected retinal detachment requires same-day emergency ophthalmology/retina assessment; do not delay referral for positioning instructions or attempt to select definitive surgery outside specialist care",
-      "Counsel patient"
+      "Vitreoretinal surgeon the same day; the surgeon chooses the repair.",
+      "Macula attached: surgery within 24 hours. Macula off: as early as possible, within about 3 days.",
+      "Fasting, quiet rest, no driving; head position only as the surgeon directs and never at the cost of time.",
+      "Dilated exam of the left eye with scleral depression; laser for any tear.",
+      "After gas: no flying and no nitrous oxide until it has gone."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Flashes and floaters without a shadow still need a dilated exam within 24 hours to find a tear before the retina lifts.",
+      "Detachment in a diabetic eye without a tear is caused by scar tissue pulling and is handled differently."
     ],
     "source_refs": [
       {
@@ -63,27 +64,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "58M with high myopia presenting with acute photopsia, floaters, and an advancing shadow in the right visual field.",
-    "objective": "Visual acuity decreased in right eye. Confrontation reveals inferior visual field defect. Dilated fundus exam reveals a superior horseshoe retinal tear with an associated elevated, undulating, pale, detached retina.",
-    "assessment": "Rhegmatogenous Retinal Detachment.",
-    "plan": "OPHTHALMOLOGIC EMERGENCY. Immediate referral to a retinal surgeon for pneumatic retinopexy, scleral buckle, or pars plana vitrectomy."
+    "subjective": "58M with severe nearsightedness: flashes and a shower of floaters in the right eye since yesterday afternoon, and since early this morning a dark curtain over the lower half of that eye's vision, constant and growing. Painless. No injury or eye surgery. No drugs, no blood thinners, no allergies. Could not drive today and finds stairs hard. Blames eye strain or floaters; terrified of going blind; wants an eye specialist today.",
+    "objective": "BP 122/78, HR 74. Visual acuity right 20/60, no better with a pinhole; left 20/20. Lower visual field defect in the right eye. Subtle right relative afferent pupillary defect. Eyes white, movements full, temporal arteries not tender. Dilated exam of the right eye: superior horseshoe tear with an elevated, wavy, pale detached retina reaching down toward the macula. The left retina has not been described.",
+    "assessment": "Rhegmatogenous retinal detachment of the right eye, in the upper retina, which explains the shadow in the lower field. The fluid is moving down toward the macula. Vision of 20/60 means the center is threatened or just involved, so treat it as an emergency until the surgeon has decided whether the macula is still attached. Severe nearsightedness is the risk factor. No pain, no headache, and one eye only argue against angle closure, giant cell arteritis, and stroke.",
+    "plan": "1. Call the vitreoretinal surgeon now and have him seen today; do not wait for an office appointment. State: time the shadow began, vision 20/60, tear above, macula threatened. 2. Timing: macula still attached, surgery within 24 hours; macula already off, as soon as possible and within about 3 days. OCT of the macula at the surgeon's office can settle it, without delaying the trip. 3. Nothing to eat or drink from now until the surgeon has set the time. Record his last meal, and that he takes no drugs or blood thinners and has no allergies. 4. Until surgery: quiet rest, no straining, no pressure on the eye. With a tear above, lying flat may slow the fluid; ask the surgeon by phone which position he wants, but never delay the transfer for it. 5. He must not drive. Arrange a ride, with his wife if she can, and help on stairs. 6. Surgeon's choice of repair: vitrectomy with a gas or oil bubble, a scleral buckle, or an office gas bubble with laser or freezing (pneumatic retinopexy), which suits some tears in the upper retina. 7. Dilated exam of the left eye with scleral depression at the same visit; tears there are sealed with laser. His nearsightedness puts this eye at risk too. 8. Explain: surgery reattaches the retina in most people. Central vision depends on how soon it is done and may take months. Sometimes a second operation is needed. 9. If gas is used: keep the head position, no flying or high altitude, and tell every anesthetist (no nitrous oxide) until the surgeon says the gas is gone. 10. Surgeon review the day after surgery. Call the same day for worse pain, falling vision, or discharge, or for new flashes, floaters, or a shadow in either eye. Then yearly dilated exams; advise his nearsighted brother to know these warning signs and have his eyes checked."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Retinal Detachment",
-    "Select appropriate diagnostic workup for Retinal Detachment",
-    "Implement evidence-based management plan: Position head tilt, urgent refer for vitrectomy or scleral buckle"
+    "Recognize retinal detachment: flashes, new floaters, and a growing painless curtain in one eye.",
+    "Explain why a tear in the upper retina gives a shadow below, and why the macula decides the speed.",
+    "Arrange a retinal surgeon the same day with fasting, a ride, and a clear phone report.",
+    "Speak honestly and calmly with a patient who fears blindness."
   ],
   "teaching": {
-    "diagnosis": "Retinal detachment",
-    "one_liner": "Patient with a dark curtain shadow pulling across their vision along with flashes of light.",
+    "diagnosis": "Rhegmatogenous retinal detachment",
+    "one_liner": "58M with severe nearsightedness, flashes and floaters since yesterday, and a dark curtain rising from below in the right eye; superior horseshoe tear with detachment toward the macula.",
     "differentials": [
-      "Posterior vitreous detachment",
+      "Posterior vitreous detachment with a retinal tear",
       "Vitreous hemorrhage",
+      "Branch retinal artery or vein occlusion",
       "Migraine aura"
     ],
     "red_flags": [
-      "Progressive curtain/shadow",
-      "New flashes and floaters"
+      "Growing curtain or shadow — retinal detachment; surgeon the same day",
+      "New flashes and a shower of floaters — retinal tear until a dilated exam excludes it",
+      "Central vision becoming blurred or wavy — the macula is coming off",
+      "Severe nearsightedness, earlier eye surgery, or injury — higher risk, also in the other eye"
     ],
     "must_ask": [
       {
@@ -130,15 +135,182 @@
         ]
       },
       {
-        "objective": "Explain urgency and positioning instructions",
-        "say": "This is an emergency — please keep your head tilted as instructed until we get you to a retina specialist.",
+        "objective": "Explain urgency and same-day referral",
+        "say": "This is an emergency — I'm arranging for you to be seen by a retina specialist today, so please don't delay.",
         "domains": [
           "expectations"
         ],
         "keywords": [
           "urgent referral",
-          "head positioning"
+          "retina specialist"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "Doctor, it feels like a dark curtain or shadow is slowly creeping up over the lower part of what I see with my right eye.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The dark curtain started early this morning at the bottom and has been slowly moving up toward the middle, but I noticed bright flashes and floating black spots starting yesterday afternoon.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It is only in my right eye. When I cover my left eye, the bottom half is blocked out, but my left eye sees completely normally.",
+        "topic": "Laterality and covered-eye check"
+      },
+      {
+        "answer": "No, it has been constant and progressive since it appeared this morning; it has not resolved or come and gone.",
+        "topic": "Transience and duration"
+      },
+      {
+        "answer": "It looks like a dark, solid curtain or veil creeping across the bottom half of my vision. Straight lines don't look wavy yet, but everything in that lower area is obstructed.",
+        "topic": "Visual field defect pattern"
+      },
+      {
+        "answer": "Both near and far are blocked in that lower portion. I have not changed my prescription recently; I have just worn strong glasses for severe nearsightedness for many years.",
+        "topic": "Distance versus near vision"
+      },
+      {
+        "answer": "No, I haven't noticed any glare or rings around lights, and night driving was normal until this curtain appeared today.",
+        "topic": "Glare, halos, and night driving"
+      },
+      {
+        "answer": "Yes, yesterday afternoon I suddenly saw arcs of flashing light like camera flashes, followed by a shower of floating black dots, and then the dark curtain started creeping in today.",
+        "topic": "Flashes, floaters, and curtain shadow"
+      },
+      {
+        "answer": "No, I have not had any double vision at all.",
+        "topic": "Double vision"
+      },
+      {
+        "answer": "No, my eyelids are not drooping, and I have no tiredness or difficulty chewing or swallowing.",
+        "topic": "Ptosis and systemic weakness"
+      },
+      {
+        "answer": "No, there is no pain at all, no aching when I move my eyes, and no redness.",
+        "topic": "Eye pain and redness"
+      },
+      {
+        "answer": "No headaches, no tenderness over my temples, no pain in my jaw when chewing, and no stiffness in my shoulders or hips.",
+        "topic": "Headache, temple pain, and jaw claudication"
+      },
+      {
+        "answer": "No, I have had no weakness or numbness in my arms or legs, no slurred speech, and no dizziness.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I have not had any trauma, bumps, or injuries to my head or eyes.",
+        "topic": "Eye or head trauma"
+      },
+      {
+        "answer": "I do not have high blood pressure or diabetes, and I haven't had a dilated eye checkup in several years.",
+        "topic": "Diabetes and hypertension"
+      },
+      {
+        "answer": "No, I have never had irregular heartbeats like atrial fibrillation or any blocked blood vessels in my neck.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I have had severe nearsightedness with thick glasses since childhood, but I've never been diagnosed with glaucoma and have never had cataract or eye surgery.",
+        "topic": "Ocular history and high myopia"
+      },
+      {
+        "answer": "No, I do not take steroids, hydroxychloroquine, or any regular medications.",
+        "topic": "High-risk medications"
+      },
+      {
+        "answer": "Nobody in my family has had glaucoma or macular degeneration, though my brother is also very nearsighted.",
+        "topic": "Family history of eye diseases"
+      },
+      {
+        "answer": "I couldn't drive here today because my lower vision is blocked, and walking down stairs is difficult, but I haven't had any falls.",
+        "topic": "Impact on daily life and fall history"
+      },
+      {
+        "answer": "I thought maybe a bad clump of eye floaters or heavy strain from my computer was blocking out part of my vision.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that this dark curtain is going to spread over my whole eye and leave me completely blind.",
+        "topic": "Patient's main concerns"
+      },
+      {
+        "answer": "I'm hoping an eye specialist can look at it right away today and do whatever is necessary to save my sight.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "Aside from my high myopia, I have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medicines, over-the-counter drugs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or materials.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink socially on occasion, perhaps a glass of beer once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an office accountant and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of significant hereditary or eye illnesses; my parents lived into old age without major eye disease.",
+        "topic": "General family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 74 beats per minute, respiratory rate 14 breaths per minute, temperature 36.6°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable-appearing male wearing strong myopic glasses, in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae white without injection or ciliary flush; conjunctivae pink and clear bilaterally.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Visual acuity is 20/60 in the right eye (no improvement with pinhole) and 20/20 in the left eye; confrontation reveals an inferior visual field defect in the right eye; pupils equal with a subtle right relative afferent pupillary defect; dilated funduscopy reveals a superior horseshoe retinal tear with an elevated, undulating, pale detached retina extending inferiorly toward the macula.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral superficial temporal arteries are non-tender, soft, and normally pulsatile without thickening or nodularity.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Extraocular movements are full and smooth in all directions without diplopia or pain; no ptosis, facial droop, or other cranial nerve deficits.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
       }
     ]
   }

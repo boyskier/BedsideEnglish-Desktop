@@ -8,10 +8,10 @@
   "age": 20,
   "gender": "female",
   "chief_complaint": "burning chest pain worse lying flat, normal ECG",
-  "hpi_details": "A 20-year-old female presents to the clinic with burning chest pain worse lying flat, normal ecg. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to GERD (acid reflux) causing the chest pain",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 20-year-old female presents to the ED with 3-4 days of burning retrosternal chest pain that comes on after late meals and when lying flat and eases when she sits up. She has a sour taste in her mouth and frequent burping, and is tired because the pain wakes her at night. No exertional pain, radiation, sweating, or shortness of breath. Triage ECG is normal.",
+  "ideas": "She thinks the late-night spicy noodles she ate irritated her stomach lining and gave her intense acid indigestion.",
+  "concerns": "She is worried that the burning in her chest might actually be an early heart attack like the one that hospitalized her uncle in his twenties.",
+  "expectations": "She hopes to receive a strong stomach-coating medicine or antacid and reassurance that her heart is completely healthy.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -62,37 +62,37 @@
   "clinical_knowledge": {
     "topic": "GERD-related Chest Pain evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of GERD-related Chest Pain is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Atypical Chest Pain GERD: Obtain ECG, check troponin (normal), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Burning retrosternal pain after late meals and on lying flat, with a sour taste and relief on sitting up, is typical of gastroesophageal reflux.",
+      "Reflux is accepted as the cause of chest pain only after dangerous causes are considered. Here a normal ECG, two normal high-sensitivity troponins 2 hours apart, normal vital signs, and no exertional pain make acute coronary syndrome very unlikely.",
+      "Pain that is worse lying flat also occurs in pericarditis; pain that is burning, worse on bending forward, not sharp or pleuritic, with no friction rub, viral illness, or ECG change argues against it."
     ],
     "diagnostic_clues": [
       "Chief Complaint: burning chest pain worse lying flat, normal ECG",
-      "Key HPI features: A 20-year-old female presents to the clinic with burning chest pain worse lying flat, normal ecg. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Atypical Chest Pain GERD.",
+      "Key HPI features: A 20-year-old female presents to the ED with 3-4 days of burning retrosternal chest pain that comes on after late meals and when lying flat and eases when she sits up. She has a sour taste in her mouth and frequent burping, and is tired because the pain wakes her at night. No exertional pain, radiation, sweating, or shortness of breath. Triage ECG is normal.",
+      "Objective/Exam findings: BP 118/76, HR 74, RR 16, T 36.7°C, SpO2 99% on room air. Comfortable, not diaphoretic. Normal heart sounds without murmur or friction rub, clear lungs, no chest wall tenderness, mild epigastric tenderness without guarding, no leg swelling. ECG: normal sinus rhythm at 74 without ST-T changes. High-sensitivity troponin T 4 ng/L at arrival and at 2 hours.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out GERD-related Chest Pain.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute coronary syndrome without completing a comprehensive diagnostic workup."
+      "\"One normal ECG rules out a heart attack.\" The first ECG can be normal in acute coronary syndrome, so troponin and clinical risk are also needed.",
+      "\"Relief with an antacid proves the pain is not cardiac.\" The response to antacids does not separate reflux from ischemia.",
+      "\"Reflux with typical symptoms needs an urgent endoscopy.\" A young patient without alarm features can start with a trial of acid suppression."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Radiation to jaw/arm."
+      "Using a \"GI cocktail\" response as the test that excludes acute coronary syndrome.",
+      "Dismissing her family history: an uncle with a heart attack in his twenties should prompt a risk assessment and a lipid check in primary care.",
+      "Discharging her without a repeat ECG and reassessment if pain becomes exertional, spreads to the arm or jaw, or comes with sweating or breathlessness.",
+      "Missing alarm features such as trouble swallowing, vomiting blood, black stools, or weight loss."
     ],
     "management_principles": [
-      "Plan for Atypical Chest Pain GERD: Obtain ECG, check troponin (normal)",
-      "GI cocktail, primary care",
-      "Consult specialist if symptoms worsen"
+      "Review the ECG, obtain serial high-sensitivity troponin, and judge clinical risk before calling the pain reflux.",
+      "Give an antacid for relief now and start a time-limited trial of a proton pump inhibitor taken before a meal.",
+      "Advise no late-night meals, avoiding trigger foods such as spicy noodles, and raising the head of the bed.",
+      "Arrange primary care follow-up to review the response and discuss her uncle's early heart attack.",
+      "Tell her to return at once for exertional pain, spread to the arm or jaw, breathlessness, sweating, or fainting."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Refer for endoscopy if there is trouble swallowing, bleeding, weight loss, or no response to a proper trial of acid suppression.",
+      "In older patients or those with cardiac risk factors, reflux-like pain needs a lower threshold for observation and cardiac testing."
     ],
     "source_refs": [
       {
@@ -102,21 +102,22 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of burning chest pain worse lying flat, normal ECG. HPI: GERD.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Atypical Chest Pain GERD.",
-    "assessment": "Condition highly suspicious for Atypical Chest Pain GERD.",
-    "plan": "Evaluate acute coronary syndrome with ECG, risk-appropriate serial troponin testing, and clinical risk stratification; a normal ECG alone does not exclude ischemia. Once serious cardiac disease is appropriately excluded, treat suspected reflux with antacid/acid-suppression therapy and arrange primary-care follow-up. Provide return precautions for exertional pain, radiation, dyspnea, diaphoresis, or worsening symptoms."
+    "subjective": "Chief Complaint: burning chest pain worse lying flat, normal ECG\n\nA 20-year-old female presents to the ED with 3-4 days of burning retrosternal chest pain that comes on after late meals and when lying flat and eases when she sits up. She has a sour taste in her mouth and frequent burping, and is tired because the pain wakes her at night. No exertional pain, radiation, sweating, or shortness of breath. Triage ECG is normal.",
+    "objective": "BP 118/76, HR 74, RR 16, T 36.7°C, SpO2 99% on room air. Comfortable, not diaphoretic. Normal heart sounds without murmur or friction rub, clear lungs, no chest wall tenderness, mild epigastric tenderness without guarding, no leg swelling. ECG: normal sinus rhythm at 74 without ST-T changes. High-sensitivity troponin T 4 ng/L at arrival and at 2 hours.",
+    "assessment": "Reflux-related chest pain, supported by the post-meal and lying-flat pattern and acid regurgitation. Acute coronary syndrome is very unlikely with a normal ECG and flat normal high-sensitivity troponins; no features of pericarditis or pulmonary embolism.",
+    "plan": "Evaluate acute coronary syndrome with ECG, serial high-sensitivity troponin, and clinical risk stratification; a normal ECG alone does not exclude ischemia. With both troponins normal, treat reflux: antacid now and a time-limited proton pump inhibitor trial, no late meals, head of bed raised. Arrange primary-care follow-up to review the response and her uncle's very early heart attack. Return at once for exertional pain, radiation, dyspnea, diaphoresis, or fainting."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Atypical Chest Pain GERD",
-    "Select appropriate diagnostic workup for Atypical Chest Pain GERD",
-    "Implement evidence-based management plan: Obtain ECG, check troponin (normal). GI cocktail, primary care"
+    "Recognize the features of reflux-related chest pain and distinguish it from acute coronary syndrome and pericarditis",
+    "Use the ECG, serial high-sensitivity troponin, and clinical risk to exclude acute coronary syndrome before diagnosing reflux",
+    "Start acid suppression with lifestyle advice, arrange primary care follow-up, and give clear return precautions"
   ],
   "teaching": {
     "diagnosis": "GERD-related Chest Pain",
     "one_liner": "Burning chest pain from reflux often worsens lying flat, but a normal ECG alone does not exclude a cardiac cause; evaluate acute coronary syndrome according to clinical risk.",
     "differentials": [
-      "Acute coronary syndrome"
+      "Acute coronary syndrome",
+      "Acute pericarditis"
     ],
     "red_flags": [
       "Radiation to jaw/arm"
@@ -156,6 +157,204 @@
         "domains": [
           "relieving"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Whenever I lie down, I get this burning pain right in the middle of my chest, and it has been getting worse lately.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about three or four days ago and has been gradually getting worse, especially at night.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "It is right in the center of my chest behind my breastbone, spread out across that whole middle area.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "It feels like a hot, burning sensation that moves upward toward my chest and throat, definitely not a sharp or crushing pain.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "No, it stays right behind my breastbone and does not spread to my left arm, jaw, neck, or back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "Each episode usually lasts anywhere from thirty minutes to a couple of hours, especially after I eat or when I try to sleep.",
+        "topic": "Duration and frequency"
+      },
+      {
+        "answer": "When it flares up, particularly if I lie flat, it gets to about a 5 or 6 out of 10 in intensity.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Walking around or exercising does not bring it on or make it worse; it actually happens when I am resting or trying to sleep.",
+        "topic": "Effect of exertion and rest"
+      },
+      {
+        "answer": "It gets much worse when I lie flat on my back or bend forward, and sitting upright helps calm it down.",
+        "topic": "Effect of posture"
+      },
+      {
+        "answer": "Taking a deep breath or coughing doesn't affect the pain at all, and pressing on my chest from the outside doesn't hurt either.",
+        "topic": "Breathing and chest wall tenderness"
+      },
+      {
+        "answer": "It usually flares up an hour or two after eating, especially if I have late-night snacks, though swallowing food itself doesn't hurt.",
+        "topic": "Relation to meals and swallowing"
+      },
+      {
+        "answer": "Yes, I often notice a sour, acidic taste rising into the back of my mouth, and I have been burping a lot more than usual.",
+        "topic": "Sour regurgitation and reflux"
+      },
+      {
+        "answer": "Sitting upright, propping myself up with several pillows, and sipping some water gives me a little relief.",
+        "topic": "Relieving factors"
+      },
+      {
+        "answer": "I haven't had any cold sweats, shortness of breath, nausea, vomiting, dizziness, or fainting spells.",
+        "topic": "Associated cardiac symptoms"
+      },
+      {
+        "answer": "No fever, chills, cough, or phlegm at all.",
+        "topic": "Fever or respiratory symptoms"
+      },
+      {
+        "answer": "No, I haven't had a cold, flu, sore throat, or any kind of viral bug recently.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "My legs look completely normal with no swelling or tenderness, and I haven't been on any long flights or stuck in bed.",
+        "topic": "Leg swelling and clot risk"
+      },
+      {
+        "answer": "No, my skin is completely clear with no rashes, blisters, or bumps anywhere on my chest or back.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I am stressed with school, but I haven't had sudden panic attacks, a feeling of impending doom, or numbness and tingling.",
+        "topic": "Anxiety or panic symptoms"
+      },
+      {
+        "answer": "No, I haven't bumped my chest, had any accidents, or done any heavy lifting or strenuous chest workouts.",
+        "topic": "Chest trauma or physical strain"
+      },
+      {
+        "answer": "I used to get occasional mild heartburn if I ate right before bed, but it was never this painful or persistent.",
+        "topic": "Prior reflux history"
+      },
+      {
+        "answer": "I don't have high blood pressure, diabetes, or high cholesterol. The only heart problem I know of in the family is my uncle, who had a heart attack in his twenties.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I have never had chest pain like this before, and I've never had any heart tests or procedures until today's normal ECG.",
+        "topic": "Prior heart disease or evaluations"
+      },
+      {
+        "answer": "Yes, I have been feeling quite tired and run down over the past couple of days, mostly because the pain keeps waking me up at night.",
+        "topic": "Associated fatigue"
+      },
+      {
+        "answer": "I thought maybe eating really spicy noodles right before going to sleep gave me a terrible case of acid indigestion.",
+        "topic": "Patient's ideas on cause"
+      },
+      {
+        "answer": "I'm worried that this chest pain could be something wrong with my heart, because my uncle had a heart attack when he was only twenty-six.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I don't have any chronic illnesses or medical problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never stayed in a hospital before.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications, vitamins, or over-the-counter pain relievers right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medicines or foods.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes, e-cigarettes, or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink alcohol socially, perhaps one or two drinks once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a college student living in a dorm, and I've been studying late and eating irregular meals recently.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents and siblings are all healthy, and nobody has had stomach or bowel cancer. It's just my uncle who had that heart attack so young.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period was about two weeks ago and my cycles are regular; I am not currently sexually active and there is no chance of pregnancy.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 74 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 99% on room air, temperature 36.7°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Young woman sitting comfortably on the stretcher; no acute distress, diaphoresis, or pallor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal with no distension observed at 45 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "No chest wall deformity; palpation across the sternum and costochondral junctions elicits no tenderness and does not reproduce her pain.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, clicks, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally on auscultation, with no wheezing, rhonchi, crackles, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-distended with mild epigastric tenderness on deep palpation, but no guarding, rigidity, or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No peripheral edema in the lower extremities and calves are soft, non-tender, and symmetrical.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No rashes, vesicles, erythema, or dermatomal lesions on the chest wall or back.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

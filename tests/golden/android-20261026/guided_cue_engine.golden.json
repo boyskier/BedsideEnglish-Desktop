@@ -1,0 +1,321 @@
+{
+  "python_source": "app/analysis/guided_cue_engine.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"count": 0},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_zero",
+      "output_canon": "\"full\""
+    },
+    {
+      "args": {"count": 1},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_one",
+      "output_canon": "\"full\""
+    },
+    {
+      "args": {"count": 2},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_two",
+      "output_canon": "\"cloze\""
+    },
+    {
+      "args": {"count": 3},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_three",
+      "output_canon": "\"cloze\""
+    },
+    {
+      "args": {"count": 4},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_four",
+      "output_canon": "\"objective\""
+    },
+    {
+      "args": {"count": 5},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_five",
+      "output_canon": "\"objective\""
+    },
+    {
+      "args": {"count": 6},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_six_graduated",
+      "output_canon": "\"none\""
+    },
+    {
+      "args": {"count": -1},
+      "fn": "stage_for_success_count",
+      "project": "",
+      "id": "stage_negative",
+      "output_canon": "\"full\""
+    },
+    {
+      "args": {"objective": "Ask about onset"},
+      "fn": "skill_key_for",
+      "project": "",
+      "id": "key_plain",
+      "output_canon": "\"ask_about_onset\""
+    },
+    {
+      "args": {"objective": "Ask about   onset!!"},
+      "fn": "skill_key_for",
+      "project": "",
+      "id": "key_punctuation_collapsed",
+      "output_canon": "\"ask_about_onset\""
+    },
+    {
+      "args": {"objective": "  --Greet the patient--  "},
+      "fn": "skill_key_for",
+      "project": "",
+      "id": "key_leading_trailing_symbols",
+      "output_canon": "\"greet_the_patient\""
+    },
+    {
+      "args": {"objective": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      "fn": "skill_key_for",
+      "project": "",
+      "id": "key_truncated_at_80",
+      "output_canon": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+    },
+    {
+      "args": {"objective": ""},
+      "fn": "skill_key_for",
+      "project": "",
+      "id": "key_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"phrase": "When did it start?"},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_question",
+      "output_canon": "\"When did _____?\""
+    },
+    {
+      "args": {"phrase": "I would like to examine you."},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_statement",
+      "output_canon": "\"I would like _____.\""
+    },
+    {
+      "args": {"phrase": "Hello there?"},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_two_words",
+      "output_canon": "\"Hello _____?\""
+    },
+    {
+      "args": {"phrase": "Hello?"},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_single_word",
+      "output_canon": "\"_____?\""
+    },
+    {
+      "args": {"phrase": "Tell me more about that"},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_no_punctuation",
+      "output_canon": "\"Tell me _____\""
+    },
+    {
+      "args": {"phrase": ""},
+      "fn": "cloze_of",
+      "project": "",
+      "id": "cloze_empty",
+      "output_canon": "\"_____\""
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "first_objective_full",
+      "output_canon": "{\"objective\":\"Greet the patient\",\"stage\":\"full\",\"model_phrase\":\"Hello, I'm Dr. Kim.\",\"display_phrase\":\"Hello, I'm Dr. Kim.\"}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {"Greet the patient": 2}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "first_objective_cloze",
+      "output_canon": "{\"objective\":\"Greet the patient\",\"stage\":\"cloze\",\"model_phrase\":\"Hello, I'm Dr. Kim.\",\"display_phrase\":\"Hello, I'm _____.\"}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {"Greet the patient": 4}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "first_objective_objective_only",
+      "output_canon": "{\"objective\":\"Greet the patient\",\"stage\":\"objective\",\"model_phrase\":\"Hello, I'm Dr. Kim.\",\"display_phrase\":\"Greet the patient\"}"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {"Greet the patient": 6}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "graduated_objective_yields_nothing",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "coverage": {"Greet the patient": true},
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "skips_covered_objective",
+      "output_canon": "{\"objective\":\"Ask about onset\",\"stage\":\"full\",\"model_phrase\":\"When did it start?\",\"display_phrase\":\"When did it start?\"}"
+    },
+    {
+      "args": {
+        "coverage": {
+          "Ask about onset": true,
+          "Greet the patient": true,
+          "Ask about severity": true
+        },
+        "case_data": {
+          "suggested_questions": [
+            "Hello, how are you?",
+            "When did it start?",
+            "How bad is the pain?"
+          ],
+          "objective_cues": [{
+            "say": "Hello, I'm Dr. Kim.",
+            "objective": "Greet the patient"
+          }],
+          "coaching_mode": true,
+          "learning_objectives": [
+            "Greet the patient",
+            "Ask about onset",
+            "Ask about severity"
+          ]
+        },
+        "success_counts": {}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "all_covered_yields_nothing",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "coverage": {},
+        "case_data": {
+          "suggested_questions": [],
+          "learning_objectives": ["Ask about onset"]
+        },
+        "success_counts": {}
+      },
+      "fn": "next_cue",
+      "project": "",
+      "id": "no_phrase_available_yields_nothing",
+      "output_canon": "null"
+    }
+  ],
+  "case_count": 26,
+  "module": "guided_cue_engine"
+}

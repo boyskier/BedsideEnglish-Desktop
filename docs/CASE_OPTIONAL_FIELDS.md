@@ -133,6 +133,51 @@ when `doorknob_disclosure` is absent.
 "doorknob_probability": 0.8
 ```
 
+## `sp_script` (object) — the standardized-patient script
+
+The facts the patient gives when asked, the triage vitals, and the examination findings, authored
+once in English and read by **every** track: the English standard patient (`prompt_builder._standard_patient_prompt`) and
+the Korean CPX patient (`kmle_cpx.build_patient_prompt`). When a case has script rows, both patients
+get those rows instead of `hpi_details`, a row topic starting with "Opening" is what the English
+patient says first (in place of the clinician-worded `chief_complaint`), and rows that list several
+absent facts or hold the patient's own idea/concern/expectation are tagged so each waits for its own
+question (`sp_script.lists_absent_facts`, `sp_script.is_patient_perspective`; parsing in `app/analysis/sp_script.py`).
+Without it the live model has only `hpi_details` and must improvise every pertinent negative
+("Any fever?", "Does it smell?"), which is where patients drift from the diagnosis. With it, fixing
+a case fixes it in every language.
+
+```json
+"sp_script": {
+  "vitals": {"temp_c": 36.8, "hr": 72, "rr": 14, "bp": "118/76", "spo2": 99},
+  "history": [
+    {"topic": "Opening statement", "answer": "It burns every time I pee, and I keep needing to go."},
+    {"topic": "Fever or chills", "answer": "No, no fever or chills at all."}
+  ],
+  "exam": [
+    {"maneuver": "abdominal_palpation", "finding": "Mild suprapubic tenderness; bladder not palpable.", "response": "pain"},
+    {"maneuver": "cva_tenderness", "finding": "No tenderness on either side.", "response": "none"}
+  ]
+}
+```
+
+- `vitals`: `temp_c` (one decimal), `hr`, `rr`, `spo2` (integers), `bp` (`"systolic/diastolic"`).
+  Shown on the Korean CPX problem sheet; must agree with `reference_soap.objective`.
+- `history`: 12–45 `{topic, answer}` rows. `answer` is what is said aloud when asked — first person,
+  or the parent / family member for a child or a patient who cannot speak for themselves — in lay
+  words. It covers the presenting complaint's pertinent positives and negatives, the case's
+  `teaching.must_ask`, and the background (PMH, meds, allergies, smoking, alcohol, work, family,
+  sexual / menstrual history where relevant). It must never contradict the case fields.
+- `exam`: `{maneuver, finding, response}`. `maneuver` must be an id in `data/exam_maneuvers.json`
+  (the Android build enforces this); `finding` is the objective observation (never spoken by the patient);
+  `response` is `pain` or `none` and is the only thing the patient acts out. In the Korean CPX track
+  a learner turn that performs the maneuver (matched locally against the vocabulary's trigger
+  phrases, like investigation orders) reveals the finding as a study aid, and the result card lists
+  every finding and whether it was examined.
+
+English only, like the rest of the case (`validate_teaching.py` rejects Hangul). The library's
+scripts are authored and validated in the Android repo (`tools/kmle/generate_sp_scripts.py`) and
+copied here with `tools/sync_content.py`; do not hand-edit them on the desktop side.
+
 ## `clinical_knowledge` (object)
 
 Optional, reviewable ground truth for post-encounter misconception feedback. When present,
@@ -268,7 +313,7 @@ wording.
 authored cue list feeds Open Book unchanged and `GuidedCueEngine` keeps working as before.
 
 `domains` (keys from `data/history_domains.json`) and `keywords` compile into the same
-[`CoverageEngine`](../app/src/main/java/com/example/medvoicetrainer/analysis/CoverageEngine.kt) rules
+`CoverageEngine` (Desktop: `app/analysis/coverage_engine.py`) rules
 the live checklist uses, so the sheet's rows tick themselves off the transcript as the learner asks.
 Any **one** domain or keyword satisfies a row. Keywords must be distinctive single words in ordinary
 spelling — the engine stems once, and conversational filler ("back", "before", "worse") ticks rows
@@ -304,10 +349,12 @@ Related runtime behavior (no case fields required):
   keeps the live tick count and the next uncovered objective visible with the sheet closed, so the
   learner is not choosing between reading the sheet and talking to the patient.
 
-- **Natural closure.** Every standard patient is told to gently signal they're ready to finish once
-  the interview winds down, but never to leave on their own and always to stay engaged if the doctor
-  asks anything more — see `PromptBuilder`'s `CLOSURE_BEHAVIOR_ADDENDUM`. This preserves the
-  "one more thing, doctor" grab-back that a hard auto-close would break.
+- **Natural closure.** The learner leads the visit to its end. Every standard patient is told never
+  to signal they're ready to finish, never to leave on their own, to ask a question only when
+  explicitly invited (one still-unexplained worry, otherwise "No, not right now"), and always to stay
+  engaged if the doctor asks anything more — see `PromptBuilder`'s `CLOSURE_BEHAVIOR_ADDENDUM`. A case's
+  `doorknob_disclosure` still fires at the closing moment, preserving the "one more thing, doctor"
+  grab-back that a hard auto-close would break.
 - **Wrap-up nudge.** A deterministic, local `WrapUpDetector` raises a soft "good time to wrap up"
   banner near the End button once the encounter is substantially complete. It only ever *suggests*;
   the learner always decides when to end.

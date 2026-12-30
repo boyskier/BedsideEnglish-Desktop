@@ -8,46 +8,48 @@
   "gender": "female",
   "chief_complaint": "fatigue, weight gain, cold intolerance, and dry skin",
   "hpi_details": "A 32-year-old female presents to the clinic with fatigue, weight gain, cold intolerance, and dry skin. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to hypothyroidism",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks her sluggishness and dry skin are simply due to aging, winter weather, and job burnout.",
+  "concerns": "She is worried that her profound exhaustion and unexplained weight gain mean she is slipping into severe clinical depression.",
+  "expectations": "She hopes to have her iron and vitamin levels checked and receive practical advice or supplements to boost her energy.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Primary Hypothyroidism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Primary Hypothyroidism is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming the diagnosis with TSH and free T4 before starting an individualized levothyroxine dose, with follow-up TSH in 6-8 weeks, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A high TSH with a low free T4 confirms primary hypothyroidism. Thyroid peroxidase antibodies support Hashimoto thyroiditis.",
+      "Delayed relaxation of the reflexes, slow pulse, cool dry skin and non-pitting swelling are useful bedside signs.",
+      "Levothyroxine has a half-life of about a week, so TSH needs 6 to 8 weeks to settle after a dose change.",
+      "Hypothyroidism can cause heavy periods, raised cholesterol, carpal tunnel symptoms and low mood."
     ],
     "diagnostic_clues": [
       "Chief Complaint: fatigue, weight gain, cold intolerance, and dry skin",
       "Key HPI features: A 32-year-old female presents to the clinic with fatigue, weight gain, cold intolerance, and dry skin. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Primary Hypothyroidism.",
+      "Objective/Exam findings: BP 118/76 mmHg, HR 58 bpm and regular, RR 14/min, SpO2 99% on room air, temperature 36.3°C, BMI 25.2 kg/m². Mildly enlarged, firm, non-tender thyroid without nodules. Cool, dry, rough skin and coarse hair, no hyperpigmentation. Mild non-pitting pretibial swelling. Delayed relaxation of the ankle and knee reflexes. No pallor. Heart, lungs and abdomen normal. No laboratory results yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Primary Hypothyroidism.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Depression without completing a comprehensive diagnostic workup."
+      "\"Fatigue and low mood in a young woman are depression.\" Cold intolerance, constipation, goiter and slow reflexes call for TSH first.",
+      "\"Feeling no better after two weeks means the dose is wrong.\" Symptoms and TSH take weeks to respond.",
+      "\"Vitamins or iodine will fix it.\" Iodine can worsen Hashimoto thyroiditis. She needs hormone replacement."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: signs of myxoedema coma (hypothermia, bradycardia, confusion, hypotension), chest pain or signs of pericardial effusion, coexisting adrenal insufficiency (unexplained hypotension, or hyponatraemia)."
+      "Starting levothyroxine in a patient with possible adrenal insufficiency before giving hydrocortisone, which can cause adrenal crisis.",
+      "Treating with an antidepressant or supplements without checking TSH.",
+      "Missing myxedema coma: confusion, low temperature, slow pulse and low blood pressure need emergency IV levothyroxine and hydrocortisone.",
+      "Not telling a woman of 32 that the dose must rise as soon as she is pregnant."
     ],
     "management_principles": [
-      "Confirm the diagnosis with TSH and free T4, then start an individualized levothyroxine dose and recheck TSH in 6-8 weeks",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Confirm with TSH and free T4, and add thyroid antibodies, CBC, ferritin, electrolytes and a pregnancy test.",
+      "Start levothyroxine about 1.6 mcg/kg/day in a young patient without heart disease. Use 25 to 50 mcg in older patients or those with heart disease.",
+      "Take it on an empty stomach, 4 hours apart from calcium and iron.",
+      "Recheck TSH in 6 to 8 weeks after starting or changing the dose, then yearly.",
+      "Give pregnancy advice and the warning signs of myxedema coma."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If TSH is low or normal with a low free T4, think of pituitary disease and check cortisol before levothyroxine.",
+      "Lithium, amiodarone and immune checkpoint inhibitors can cause hypothyroidism. She takes no medications.",
+      "Postpartum thyroiditis can cause a temporary form that may not need lifelong treatment."
     ],
     "source_refs": [
       {
@@ -57,10 +59,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of fatigue, weight gain, cold intolerance, and dry skin. HPI: autoimmune thyroiditis (Hashimoto).",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Primary Hypothyroidism.",
-    "assessment": "Primary Hypothyroidism, likely autoimmune (Hashimoto's), given the fatigue, weight gain, cold intolerance, and dry skin — pending confirmatory TSH and free T4.",
-    "plan": "Confirm primary hypothyroidism with TSH and free T4 before treatment and review medication interactions and pregnancy status. Start levothyroxine at an individualized dose based on age, body size, cardiac disease, and severity; recheck TSH about 6-8 weeks after initiation or dose changes."
+    "subjective": "32-year-old woman with two to three months of constant tiredness that sleep does not help, 4 kg weight gain despite a smaller appetite, feeling cold, dry skin, coarse shedding hair, constipation, heavier irregular periods, tingling fingers and morning puffiness around the eyes. Mood slightly low, no self-harm thoughts. No chest pain, breathlessness, dizziness on standing or skin darkening. No medications or supplements. Mother takes a daily thyroid pill. Last period three weeks ago, uses condoms.",
+    "objective": "BP 118/76 mmHg, HR 58 bpm and regular, RR 14/min, SpO2 99% on room air, temperature 36.3°C, BMI 25.2 kg/m². Mildly enlarged, firm, non-tender thyroid without nodules. Cool, dry, rough skin and coarse hair, no hyperpigmentation. Mild non-pitting pretibial swelling. Delayed relaxation of the ankle and knee reflexes. No pallor. Heart, lungs and abdomen normal. No laboratory results yet.",
+    "assessment": "Primary hypothyroidism is likely, probably Hashimoto thyroiditis: cold intolerance, weight gain, constipation, heavy periods, slow pulse, delayed reflexes, a firm goiter and a mother on thyroid treatment. TSH and free T4 must confirm it. Heavy periods may add iron deficiency. No sign of myxedema coma, and normal blood pressure without dizziness or skin darkening makes adrenal insufficiency unlikely. Low mood is mild and probably secondary.",
+    "plan": "1. Today: TSH and free T4, thyroid peroxidase antibodies, CBC and ferritin (heavy periods), electrolytes, lipids and a pregnancy test. No thyroid ultrasound unless a nodule is felt. 2. If TSH is high and free T4 is low, start levothyroxine. She is young with no heart disease, so a full dose of about 1.6 mcg/kg/day is suitable. A 50 mcg daily start with stepwise increases is an alternative. 3. Take it with water on an empty stomach, at the same time each day, well before breakfast and coffee. Keep calcium, iron and antacids at least 4 hours apart. 4. Recheck TSH in 6 to 8 weeks and after each dose change, then once a year when stable. Aim for a normal TSH. Too much causes palpitations and bone loss. 5. Replace iron only if ferritin is low. Biotin supplements can falsify thyroid tests, so stop them before testing. 6. Before levothyroxine, check morning cortisol if she has low sodium, low blood pressure, dizziness on standing or darker skin. 7. If she plans pregnancy, normalize TSH first. If she becomes pregnant, take two extra doses a week and call at once. 8. Repeat a depression questionnaire when TSH is normal. Ask again about self-harm at each visit. Finger tingling usually improves. Use a wrist splint at night if it bothers her. 9. Go to the emergency department for confusion, extreme sleepiness, very low body temperature, chest pain or breathlessness. Tell her that a slow thyroid, not aging or weakness of character, fits her symptoms, and that energy improves over weeks."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Primary Hypothyroidism",
@@ -113,6 +115,209 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 58,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.3
+    },
+    "history": [
+      {
+        "answer": "I've been feeling completely exhausted for the past two months, and I've also gained weight even though I'm not eating any more than usual.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a heavy lack of energy and general sluggishness throughout my whole body, rather than just being sleepy or having weak muscles.",
+        "topic": "Nature of fatigue"
+      },
+      {
+        "answer": "It started gradually about two to three months ago, and there was no specific illness or life event that triggered it.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It makes it really hard to get through my workday, and resting or sleeping extra on weekends doesn't make me feel any better.",
+        "topic": "Impact of fatigue and rest"
+      },
+      {
+        "answer": "I feel worn out and sluggish all day long from the moment I wake up, with no particular time of day feeling better or worse.",
+        "topic": "Time of day variations"
+      },
+      {
+        "answer": "I sleep about eight hours every night, but I still wake up feeling unrefreshed. I don't snore or stop breathing in my sleep.",
+        "topic": "Sleep quality and snoring"
+      },
+      {
+        "answer": "My mood has been a bit down because of how tired I feel, but I don't feel hopeless or depressed, and I've never had thoughts of self-harm.",
+        "topic": "Depressed mood and interest"
+      },
+      {
+        "answer": "No, I haven't had noticeable dizziness or shortness of breath, and my stools have been normal in color with no black or bloody stools.",
+        "topic": "Dizziness and stool color"
+      },
+      {
+        "answer": "My periods have become noticeably heavier and a bit more irregular over the last couple of cycles.",
+        "topic": "Menstrual flow and frequency"
+      },
+      {
+        "answer": "No, I haven't had any unusual bruising or bleeding from my gums.",
+        "topic": "Easy bruising or bleeding"
+      },
+      {
+        "answer": "Yes, I feel freezing all the time, even when everyone else around me is completely comfortable or warm.",
+        "topic": "Cold intolerance"
+      },
+      {
+        "answer": "I've gained about four kilograms over the past two months, even though my appetite has actually decreased.",
+        "topic": "Weight change and appetite"
+      },
+      {
+        "answer": "Yes, I've become quite constipated lately, only having a bowel movement once every three or four days.",
+        "topic": "Bowel movements and constipation"
+      },
+      {
+        "answer": "My skin has become noticeably dry and flaky, and my hair feels coarser and seems to be shedding more than usual.",
+        "topic": "Skin and hair changes"
+      },
+      {
+        "answer": "Yes, I've had some mild tingling and numbness in my fingers, especially when I'm typing at work.",
+        "topic": "Hand numbness and tingling"
+      },
+      {
+        "answer": "No, I haven't had excessive thirst, and I'm not urinating more often than usual.",
+        "topic": "Thirst and urination frequency"
+      },
+      {
+        "answer": "No, my skin hasn't darkened, and I don't feel dizzy when I stand up.",
+        "topic": "Skin pigmentation and lightheadedness"
+      },
+      {
+        "answer": "I've noticed some puffiness around my eyes in the mornings and mild swelling in my lower legs by the evening.",
+        "topic": "Facial and leg puffiness"
+      },
+      {
+        "answer": "No fever, chills, or night sweats at all.",
+        "topic": "Fever chills or night sweats"
+      },
+      {
+        "answer": "I haven't noticed any obvious swelling or pain in my neck, although my collar feels slightly snugger lately.",
+        "topic": "Neck swelling and fullness"
+      },
+      {
+        "answer": "No chest pain, chest tightness, or racing heartbeats.",
+        "topic": "Chest pain and palpitations"
+      },
+      {
+        "answer": "Work has been busy and I feel pretty burned out. I drink one cup of coffee in the morning to try to wake up.",
+        "topic": "Work stress and caffeine"
+      },
+      {
+        "answer": "I figured I was just getting older, and that the cold winter air was drying out my skin. And I'm burned out from work.",
+        "topic": "Patient perspective on cause"
+      },
+      {
+        "answer": "I'm really worried that I'm falling into severe depression because I just don't have the energy to get out of bed anymore.",
+        "topic": "Worries about long-term recovery"
+      },
+      {
+        "answer": "I'm hoping you can check my blood for vitamin or iron deficiencies and give me something to restore my energy.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "I have no chronic medical conditions and have always been healthy until now.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I've never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else.",
+        "topic": "Known drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Tobacco use"
+      },
+      {
+        "answer": "I only have an occasional glass of wine socially, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office administrator and live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother has a thyroid condition that she takes a daily pill for, but no other illnesses run in my family.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last period started about three weeks ago.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "We use condoms consistently for contraception, and there is no chance that I am pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 58 beats per minute and regular, respiratory rate 14 breaths per minute, temperature 36.3°C, oxygen saturation 99% on room air, BMI 25.2 kg/m².",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Diffusely, mildly enlarged, firm, non-tender thyroid gland without discrete nodules, thrill, or audible bruit.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Regular bradycardic rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs appreciated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear to auscultation bilaterally with normal vesicular breath sounds and no wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender without palpable organomegaly or masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild non-pitting edema present over the bilateral pretibial regions.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is noticeably cool, dry, and rough, with mild coarsening of scalp hair and no hyperpigmentation.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric deep tendon reflexes with a distinctly delayed relaxation phase in the patellar and Achilles reflexes.",
+        "maneuver": "reflexes",
+        "response": "none"
       }
     ]
   }

@@ -25,6 +25,41 @@ def is_unanalyzed(session: dict) -> bool:
     return not (session.get("raw_claude_response") or "").strip()
 
 
+#: Roles a stored transcript uses for the learner's own turns (live sessions
+#: write "user"; imports and older rows use the others).
+_LEARNER_ROLES = frozenset({"user", "doctor", "learner", "student", "candidate", "nurse"})
+
+
+def has_learner_speech(session: dict) -> bool:
+    """Whether the session holds anything the learner said — i.e. anything to score.
+
+    Android commit 8d2af47a: a row without learner speech offers no "Retry
+    analysis" (re-finishing it could only fail). ``learner_turn_count`` is
+    trusted when it is positive; otherwise the stored transcript is read, since
+    rows written before that column existed carry 0 there.
+    """
+    try:
+        if int(session.get("learner_turn_count") or 0) > 0:
+            return True
+    except (TypeError, ValueError):
+        pass
+    raw = session.get("raw_transcript")
+    turns = raw
+    if not isinstance(turns, list):
+        try:
+            turns = json.loads(raw or "[]")
+        except (TypeError, ValueError):
+            return False
+    if not isinstance(turns, list):
+        return False
+    return any(
+        isinstance(turn, dict)
+        and str(turn.get("role") or "").strip().lower() in _LEARNER_ROLES
+        and str(turn.get("text") or "").strip()
+        for turn in turns
+    )
+
+
 def retry_session_analysis(session_id: int) -> dict[str, Any]:
     """Synchronous — call from a worker thread. Persists the result exactly
     like a live session's first analysis and returns it for the caller to

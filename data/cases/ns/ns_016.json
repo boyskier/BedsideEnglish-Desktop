@@ -6,14 +6,14 @@
   "patient_name": "Ms. King",
   "age": 24,
   "gender": "female",
-  "chief_complaint": "sudden severe headache and intraparenchymal lobar hemorrhage in a 24-year-old",
-  "hpi_details": "24F presenting with sudden occipital hemorrhage and subarachnoid blood with bag of worms tangle of abnormal vessels and draining veins on CT angiography.",
-  "ideas": "thinks this is related to arteriovenous malformation avm rupture",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "Hypertension, mild dyslipidemia",
-  "medications": "Lisinopril 10mg daily",
-  "social_hx": "Non-smoker, active lifestyle",
+  "chief_complaint": "sudden worst headache of her life 2 hours ago, with vomiting and loss of the right half of her vision",
+  "hpi_details": "24F with a sudden 10/10 headache 2 hours ago while watching TV, peaking within 2-3 seconds, worst deep at the back of the head on the left and spreading over the whole head and into the neck. Since then the right half of her vision is dark and blurry. She vomited twice, light and noise hurt, and her neck is too stiff to bend. No weakness, numbness, speech trouble, seizure, or blackout. No injury. Two ibuprofen tablets did not help. Over the past year she had a few brief throbbing headaches with shimmering lights. No recreational drugs. No family history of vascular malformation or brain bleeding.",
+  "ideas": "She thinks she is suffering from a massive migraine brought on by intense work stress and a spike in her blood pressure.",
+  "concerns": "She is terrified that a blood vessel burst in her head and that she is suffering a life-threatening stroke.",
+  "expectations": "She hopes to get an immediate head scan and an intravenous pain medication that will take away the unbearable pain.",
+  "pmh": "Hypertension for 1 year and mildly high cholesterol; no surgery; no allergies",
+  "medications": "Lisinopril 10 mg every morning; two ibuprofen tablets today; no blood thinners",
+  "social_hx": "Graphic designer, lives with a roommate; never smoked or vaped; wine on weekends; no drugs; uses condoms, last period 2 weeks ago",
   "available_results": [
     {"id": "ct_head", "test": "Non-contrast CT head", "value": "Acute occipital intraparenchymal hemorrhage with adjacent subarachnoid blood", "flag": "critical"},
     {"id": "cta_head", "test": "CT angiography of the head", "value": "Compact tangle of abnormal vessels with enlarged feeding arteries and early draining veins in the occipital lobe", "flag": "critical", "note": "Consistent with a ruptured cerebral arteriovenous malformation."}
@@ -21,39 +21,41 @@
   "clinical_knowledge": {
     "topic": "Ruptured Arteriovenous Malformation (AVM) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Ruptured Arteriovenous Malformation (AVM) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Arteriovenous Malformation AVM Rupture, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "An arteriovenous malformation is a tangle where arteries flow straight into veins without capillaries; the weak vessels can bleed.",
+      "It is a leading cause of brain hemorrhage in children and young adults.",
+      "A lobar bleed in a young person needs vessel imaging: CT angiography first, catheter angiography for detail.",
+      "The rebleeding risk is higher once it has ruptured, about 5% a year compared with about 1% before rupture, so complete closure is the goal."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden severe headache and intraparenchymal lobar hemorrhage in healthy 24-year-old",
-      "Key HPI features: 24F presenting with sudden occipital hemorrhage and subarachnoid blood with bag of worms tangle of abnormal vessels and draining veins on CT angiography.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Arteriovenous Malformation AVM Rupture.",
-      "Relevant background/PMH: Hypertension, mild dyslipidemia",
-      "Current medications: Lisinopril 10mg daily"
+      "Chief Complaint: sudden worst headache of her life 2 hours ago, with vomiting and loss of the right half of her vision",
+      "Key HPI features: 24F with a sudden 10/10 headache 2 hours ago while watching TV, peaking within 2-3 seconds, worst deep at the back of the head on the left and spreading over the whole head and into the neck. Since then the right half of her vision is dark and blurry. She vomited twice, light and noise hurt, and her neck is too stiff to bend. No weakness, numbness, speech trouble, seizure, or blackout. No injury. Two ibuprofen tablets did not help. Over the past year she had a few brief throbbing headaches with shimmering lights. No recreational drugs. No family history of vascular malformation or brain bleeding.",
+      "Objective/Exam findings: Vitals: BP 154/92, HR 76, RR 16, SpO2 99% on room air, temperature 36.8 C. Alert, oriented, fluent speech; in severe pain and shielding her eyes. Right homonymous visual field loss; pupils equal and brisk, discs sharp, eye movements full. Marked neck stiffness, Kernig and Brudzinski positive. Strength 5/5 without drift, sensation intact, reflexes 2+, flexor plantar responses, coordination normal. CT head: acute occipital hemorrhage with nearby subarachnoid blood. CT angiography: compact tangle of abnormal vessels with enlarged feeding arteries and early draining veins in the occipital lobe.",
+      "Relevant background/PMH: Hypertension for 1 year and mildly high cholesterol; no surgery; no allergies",
+      "Current medications: Lisinopril 10 mg every morning; two ibuprofen tablets today; no blood thinners"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Ruptured Arteriovenous Malformation (AVM).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Ruptured aneurysm without completing a comprehensive diagnostic workup."
+      "\"Shimmering lights always mean migraine.\" Always the same side, or a new sudden headache, needs imaging.",
+      "\"She has hypertension, so it is a hypertensive bleed.\" Age 24 and an occipital site argue against it.",
+      "\"Nimodipine is given for every bleed around the brain.\" It is for aneurysmal bleeding.",
+      "\"The malformation must always be removed the same day.\" In a stable patient, planned treatment after days to weeks is usual."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as prior seizures or headaches, which could represent earlier warning signs of an AVM."
+      "Treating as migraine with a triptan or more ibuprofen.",
+      "Doing a lumbar puncture after CT has shown the hemorrhage.",
+      "Letting blood pressure swing or fall below 130 systolic.",
+      "Discharging or moving her to an unmonitored bed because she is alert."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Arteriovenous Malformation AVM Rupture",
-      "Refer to specialty team and provide comprehensive patient counseling",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Neurosurgery, neurointervention, and neuro ICU at once.",
+      "Pain relief, then nicardipine if systolic stays above 150; range 130-150.",
+      "Catheter angiography; repeat CT at 6 and 24 hours or for any decline.",
+      "Treat seizures and raised pressure when they occur; no routine antiseizure drug, no nimodipine.",
+      "Surgery, embolization, or radiosurgery by a joint decision; contraception and driving advice."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A falling GCS or a large clot needs emergency surgery before full vessel studies.",
+      "Radiosurgery suits small, deep malformations, but closure takes years and bleeding can still happen meanwhile.",
+      "An unruptured malformation found by chance is a different decision; watching is often reasonable."
     ],
     "source_refs": [
       {
@@ -63,16 +65,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Arteriovenous Malformation AVM Rupture: sudden severe headache and intraparenchymal lobar hemorrhage in healthy 24-year-old. 24F presenting with sudden occipital hemorrhage and subarachnoid blood with bag of worms tangle of abnormal vessels and draining veins on CT angiography.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Arteriovenous Malformation AVM Rupture.",
-    "assessment": "Clinical presentation highly suggestive of Arteriovenous Malformation AVM Rupture.",
-    "plan": "Evidence-based diagnostic and therapeutic protocol for Arteriovenous Malformation AVM Rupture. Refer to specialty team and provide comprehensive patient counseling."
+    "subjective": "24F with sudden worst-ever headache 2 hours ago at rest, maximal within seconds, with two episodes of vomiting, light sensitivity, stiff neck, and new loss of the right half of vision. No weakness, seizure, or loss of consciousness. A few brief headaches with shimmering lights in the past year. Hypertension on lisinopril; took ibuprofen today. Thinks it is a migraine; fears a burst artery, death, or paralysis; wants a scan and pain relief.",
+    "objective": "Vitals: BP 154/92, HR 76, RR 16, SpO2 99% on room air, temperature 36.8 C. Alert, oriented, fluent speech; in severe pain and shielding her eyes. Right homonymous visual field loss; pupils equal and brisk, discs sharp, eye movements full. Marked neck stiffness, Kernig and Brudzinski positive. Strength 5/5 without drift, sensation intact, reflexes 2+, flexor plantar responses, coordination normal. CT head: acute occipital hemorrhage with nearby subarachnoid blood. CT angiography: compact tangle of abnormal vessels with enlarged feeding arteries and early draining veins in the occipital lobe.",
+    "assessment": "Ruptured occipital arteriovenous malformation with bleeding into the brain tissue and subarachnoid space. The field loss on the right places it in the left occipital lobe. She is alert with no limb weakness, but the clot can grow, swell, or block spinal fluid flow, so she can worsen quickly. The earlier shimmering lights may have come from the malformation. Hypertension at 24 is unusual, needs its own search for a cause, and does not explain these vessels.",
+    "plan": "1. Call neurosurgery and neurointervention now; neuro ICU bed. GCS, pupils, visual fields, and strength every hour, every 15 minutes at first. Head of bed 30 degrees, quiet dark room. 2. Pain and vomiting first, because both raise blood pressure: acetaminophen 1,000 mg IV every 6-8 hours, fentanyl 25 micrograms IV as needed with sedation checks, ondansetron 4 mg IV. No more ibuprofen, no aspirin, no triptan. 3. Blood pressure: if systolic stays above 150 after pain control, nicardipine 5 mg/hour IV, raise by 2.5 mg/hour, maximum 15 mg/hour. Aim for 140, range 130-150, without swings or values below 130. 4. CBC, platelets, PT/INR, creatinine, glucose, electrolytes, type and screen, urine drug screen, and a pregnancy test before angiography, even though she thinks pregnancy is impossible. 5. No lumbar puncture: CT already shows the bleeding and there is a mass of blood. 6. Catheter angiography of the brain as soon as she is stable, to show feeding arteries, draining veins, and any aneurysm in or near the malformation that needs early closure. MRI of the brain for exact position. 7. Repeat CT at about 6 and 24 hours, and at once for drowsiness, worse headache, vomiting, new weakness, or a seizure. 8. If GCS falls to 8 or below or a pupil dilates: protect the airway, avoid low BP and low oxygen, give 3% saline 250 mL IV or mannitol 0.5-1 g/kg (not if hypotensive), brief hyperventilation only until surgery. Urgent clot removal or a ventricular drain is the surgeon's decision. 9. Seizure: lorazepam 4 mg IV if it lasts over 5 minutes, then levetiracetam 60 mg/kg IV (maximum 4,500 mg) if it continues, and regular doses afterward. No preventive antiseizure drug without a seizure. 10. Treatment of the malformation is planned by surgery, neurointervention, and radiosurgery together, using the Spetzler-Martin grade. If she stays stable, removal is often delayed 1-6 weeks until swelling settles; earlier if an aneurysm or the clot threatens her. Her visual area is close, so explain the risk of lasting field loss. 11. Pneumatic leg compression today; heparin only when neurosurgery agrees. Swallow screen before eating or tablets. 12. Tell her: 'A cluster of abnormal blood vessels has bled. It is not a migraine. You are in the right place, and we are treating the pain and the pressure now.' Ask whom she wants called. 13. Later: no driving with the field loss or after a seizure. Reliable contraception without estrogen until it is treated; discuss pregnancy with neurosurgery and obstetrics. Lisinopril harms a fetus, so review it. Look for a cause of early hypertension (kidney tests, renal artery imaging, aldosterone and renin). Ask about nosebleeds in her and her family (hereditary hemorrhagic telangiectasia). Follow-up in neurosurgery clinic 1-2 weeks after discharge."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Arteriovenous Malformation AVM Rupture",
-    "Formulate prioritized differential diagnosis for sudden severe headache and intraparenchymal lobar hemorrhage in healthy 24-year-old",
-    "Select appropriate laboratory and imaging studies for neurosurgery",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize hemorrhage from an arteriovenous malformation in a young adult with sudden headache and field loss",
+    "Order CT and CT angiography, then catheter angiography, and avoid lumbar puncture",
+    "Control pain and blood pressure and respond to falling consciousness",
+    "Explain staged treatment, rebleeding risk, driving, and contraception"
   ],
   "teaching": {
     "diagnosis": "Ruptured Arteriovenous Malformation (AVM)",
@@ -83,7 +85,10 @@
       "Hypertensive hemorrhage (less likely at this age)"
     ],
     "red_flags": [
-      "Prior seizures or headaches, which could represent earlier warning signs of an AVM"
+      "Drowsiness, new weakness, or a dilated pupil — growing clot or rising pressure; CT and surgeon now",
+      "Seizure — irritation by blood; treat at once",
+      "Second sudden headache — rebleeding",
+      "Earlier seizures or repeated headaches with visual lights on one side — possible warning signs of a malformation"
     ],
     "must_ask": [
       {
@@ -121,6 +126,202 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "154/92",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "The worst headache of my life. Like an explosion. Two hours ago, out of nowhere.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Instantly. Like lightning. Ten out of ten in two or three seconds.",
+        "topic": "Onset and peak"
+      },
+      {
+        "answer": "Two hours. It hasn't let up at all. I've never had anything like it.",
+        "topic": "Duration and comparison"
+      },
+      {
+        "answer": "Deep in the back of my head, on the left. It throbs everywhere... and down into my neck.",
+        "topic": "Pain location and radiation"
+      },
+      {
+        "answer": "Pounding. Like something exploded. Ten out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Yes, very sick. I threw up twice. Just clear fluid.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "Yes. Please turn the light down. Noise hurts too.",
+        "topic": "Photophobia and phonophobia"
+      },
+      {
+        "answer": "The right half of what I see is dark and blurry. Since the headache started. I don't see double.",
+        "topic": "Visual symptoms"
+      },
+      {
+        "answer": "Very stiff and sore. I can't put my chin down.",
+        "topic": "Neck stiffness"
+      },
+      {
+        "answer": "No weakness. No numbness. No seizure. I didn't pass out.",
+        "topic": "Weakness or seizures"
+      },
+      {
+        "answer": "A couple of times over the past year, I had brief throbbing headaches and shimmering lights in my vision, but nothing ever felt dangerous like this.",
+        "topic": "Prior neurological symptoms"
+      },
+      {
+        "answer": "No, I have no tearing, red eyes, runny nose, or drooping eyelids.",
+        "topic": "Autonomic symptoms"
+      },
+      {
+        "answer": "Moving or coughing makes it much worse. Lying flat in the dark helps a little.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I swallowed two ibuprofen pills right after it started, but they didn't take off any of the edge.",
+        "topic": "Medications tried"
+      },
+      {
+        "answer": "I wasn't doing anything heavy; I was just sitting at home watching TV, and I haven't been drinking or lacking sleep.",
+        "topic": "Potential triggers"
+      },
+      {
+        "answer": "No, I didn't hit my head, fall, or suffer any kind of head injury.",
+        "topic": "Head trauma"
+      },
+      {
+        "answer": "No, I haven't felt feverish, had chills, or noticed any skin rash.",
+        "topic": "Fever or rash"
+      },
+      {
+        "answer": "No one around me is sick or complaining of headaches, and we don't have any gas heating appliances.",
+        "topic": "Others affected"
+      },
+      {
+        "answer": "I was diagnosed with high blood pressure about a year ago, which surprised me because I'm young, but I take my blood pressure pill daily.",
+        "topic": "Blood pressure history"
+      },
+      {
+        "answer": "No, I have never had cancer, HIV, or any condition affecting my immune system.",
+        "topic": "Cancer or immunocompromise"
+      },
+      {
+        "answer": "I thought this was just the worst migraine of my life caused by stress and my blood pressure acting up.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm terrified that an artery burst in my brain and that I might die or end up paralyzed.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I just want an emergency brain scan and something strong in an IV to stop this blinding pain right now.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have hypertension and mild high cholesterol, but no other chronic illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery, and I've never been hospitalized before today.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once every morning, and I don't take any other prescriptions, herbs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "My mother has high blood pressure, but no one in my family has had brain aneurysms, vascular malformations, or brain bleeds.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I have an occasional glass of wine on weekends, but I never use recreational drugs or stimulants.",
+        "topic": "Alcohol and recreational drugs"
+      },
+      {
+        "answer": "I work as a graphic designer and live with a roommate in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last menstrual period began two weeks ago and was normal; I use condoms reliably and there is no possibility I am pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 154/92 mmHg, pulse 76 beats/min, respiratory rate 16 breaths/min, temperature 36.8°C, and SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Young adult female lying in bed in acute distress, grimacing and shielding her eyes from the room lighting due to intense head pain.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person, place, and time; speech is fluent and coherent though she speaks softly to avoid worsening the pain.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and briskly reactive to light; funduscopic exam reveals crisp optic disc margins without papilledema; confrontation testing reveals a right homonymous visual field deficit.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves III through XII are grossly intact with symmetric facial movements, full extraocular motion without nystagmus, and intact gag reflex.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Marked resistance and pain on passive neck flexion; positive Kernig and Brudzinski signs bilaterally.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Motor strength is 5/5 across all muscle groups in both upper and lower extremities with normal tone and no pronator drift.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sensory examination to light touch and pinprick is fully intact and symmetric throughout all dermatomes.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Biceps, triceps, patellar, and Achilles reflexes are 2+ bilaterally; plantar responses are flexor bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and rapid alternating movements are smooth and accurate bilaterally; formal gait evaluation is deferred due to severe distress.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness on palpation or percussion over the frontal or maxillary sinuses.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
       }
     ]
   }

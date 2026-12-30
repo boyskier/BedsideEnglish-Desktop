@@ -8,47 +8,46 @@
   "age": 47,
   "gender": "male",
   "chief_complaint": "respiratory distress, trachea deviated, low BP post-trauma",
-  "hpi_details": "A 47-year-old male presents to the clinic with respiratory distress, trachea deviated, low bp post-trauma. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to a tension pneumothorax",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 47-year-old male is brought to the ED about 2 hours after a heavy steel beam swung into the right side of his chest at a construction site. He has rapidly worsening breathlessness, even at rest, and severe sharp right chest pain on breathing in. He can say only a few words at a time and feels lightheaded and faint. No wheeze, cough, or hemoptysis, and no lung or heart disease.",
+  "ideas": "He thinks a cracked rib from the impact is puncturing his chest wall and knocking the wind out of him.",
+  "concerns": "He is terrified that his windpipe is shutting down completely and that he will suffocate before anyone can open his airway.",
+  "expectations": "He hopes the emergency team can immediately relieve whatever pressure is crushing his chest so he can breathe again.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Tension Pneumothorax evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Tension Pneumothorax is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate needle thoracostomy (5th intercostal space, anterior axillary line) followed by chest tube placement for Tension Pneumothorax, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Tension pneumothorax is a bedside diagnosis: chest trauma, shock, distended neck veins, trachea pushed away, and a hyperresonant side with absent breath sounds. Here the right side is affected and the trachea is shifted to the left.",
+      "Air trapped under pressure collapses the lung and blocks venous return to the heart. The shock is obstructive, so releasing the air is the treatment; fluid alone does not correct it.",
+      "Standard management emphasizes immediate needle thoracostomy (5th intercostal space, anterior axillary line) or finger thoracostomy, followed by chest tube placement."
     ],
     "diagnostic_clues": [
       "Chief Complaint: respiratory distress, trachea deviated, low BP post-trauma",
-      "Key HPI features: A 47-year-old male presents to the clinic with respiratory distress, trachea deviated, low bp post-trauma. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Tension Pneumothorax EM.",
+      "Key HPI features: A 47-year-old male is brought to the ED about 2 hours after a heavy steel beam swung into the right side of his chest at a construction site. He has rapidly worsening breathlessness, even at rest, and severe sharp right chest pain on breathing in. He can say only a few words at a time and feels lightheaded and faint. No wheeze, cough, or hemoptysis, and no lung or heart disease.",
+      "Objective/Exam findings: Vitals: BP 80/50 mmHg, HR 124 bpm, RR 32/min, SpO2 86% on room air, T 36.7°C. Marked respiratory distress with accessory muscle use, central cyanosis, and sweating. Distended neck veins. Trachea deviated to the left. Bruising and subcutaneous crepitus over the right chest wall. Right hemithorax hyperresonant with absent breath sounds; left side normal. Heart sounds distant, no murmur or rub. No leg edema or calf tenderness.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Tension Pneumothorax.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cardiac tamponade without completing a comprehensive diagnostic workup."
+      "\"Confirm with a chest X-ray first.\" In a patient in shock, waiting for imaging can be fatal; decompress on clinical findings.",
+      "\"Distended neck veins and muffled heart sounds after trauma always mean tamponade.\" Tamponade does not cause absent breath sounds and hyperresonance on one side; use bedside ultrasound if shock persists after decompression.",
+      "\"Needle decompression is the definitive treatment.\" It buys time, the catheter can kink or clot, and a chest tube must follow."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hypotension with absent breath sounds."
+      "Sending him for a chest X-ray or CT before decompression.",
+      "Intubating and starting positive-pressure ventilation before decompression, which can cause cardiac arrest.",
+      "Decompressing the left side because the trachea is shifted there; the affected side is the right.",
+      "Stopping after one needle without reassessment, chest tube, or a search for bleeding."
     ],
     "management_principles": [
-      "Plan for Tension Pneumothorax EM: Immediate needle thoracostomy (5th intercostal space, anterior axillary line), chest tube follow",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Diagnose tension pneumothorax clinically and decompress at once; never wait for a chest X-ray in a patient with shock.",
+      "Perform immediate needle decompression (5th intercostal space, anterior axillary line) or finger thoracostomy, with high-flow oxygen.",
+      "Follow with a chest tube, then confirm lung re-expansion and tube position with a chest X-ray.",
+      "Activate the trauma team now, reassess immediately, repeat decompression if there is no improvement, and look for hemorrhage or another cause of persisting shock."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In a stable patient with a possible simple pneumothorax, ultrasound or X-ray comes before drainage. His shock and hypoxia remove that option.",
+      "If decompression does not restore blood pressure, look for a failed or kinked needle, massive hemothorax, cardiac tamponade, and bleeding elsewhere."
     ],
     "source_refs": [
       {
@@ -58,15 +57,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of respiratory distress, trachea deviated, low BP post-trauma. HPI: tension pneumothorax.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Tension Pneumothorax EM.",
-    "assessment": "Condition highly suspicious for Tension Pneumothorax EM.",
-    "plan": "Plan for Tension Pneumothorax EM: Immediate needle thoracostomy (5th intercostal space, anterior axillary line), chest tube follow. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "Chief Complaint: respiratory distress, trachea deviated, low BP post-trauma\n\nA 47-year-old male is brought to the ED about 2 hours after a heavy steel beam swung into the right side of his chest at a construction site. He has rapidly worsening breathlessness, even at rest, and severe sharp right chest pain on breathing in. He can say only a few words at a time and feels lightheaded and faint. No wheeze, cough, or hemoptysis, and no lung or heart disease.",
+    "objective": "Vitals: BP 80/50 mmHg, HR 124 bpm, RR 32/min, SpO2 86% on room air, T 36.7°C. Marked respiratory distress with accessory muscle use, central cyanosis, and sweating. Distended neck veins. Trachea deviated to the left. Bruising and subcutaneous crepitus over the right chest wall. Right hemithorax hyperresonant with absent breath sounds; left side normal. Heart sounds distant, no murmur or rub. No leg edema or calf tenderness.",
+    "assessment": "Right-sided traumatic tension pneumothorax with obstructive shock and hypoxia, diagnosed clinically. One-sided hyperresonance and absent breath sounds make cardiac tamponade less likely, but tamponade, hemothorax, and other bleeding must be sought if shock persists after decompression.",
+    "plan": "Diagnose tension pneumothorax clinically and decompress at once; never wait for a chest X-ray in a patient with shock. Perform immediate needle decompression (5th intercostal space, anterior axillary line) or finger thoracostomy, with high-flow oxygen. Follow with a chest tube, then confirm lung re-expansion and tube position with a chest X-ray. Activate the trauma team now, reassess immediately, repeat decompression if there is no improvement, and look for hemorrhage or another cause of persisting shock."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Tension Pneumothorax EM",
-    "Select appropriate diagnostic workup for Tension Pneumothorax EM",
-    "Implement evidence-based management plan: Immediate needle thoracostomy (5th intercostal space, anterior axillary line), chest tube follow"
+    "Diagnose tension pneumothorax at the bedside from shock, tracheal shift, and one-sided hyperresonance with absent breath sounds",
+    "Decompress the affected side immediately without waiting for a chest X-ray, then place a chest tube",
+    "Reassess after decompression and look for tamponade, hemothorax, or other bleeding if shock persists",
+    "Take a focused history with short yes/no questions from a patient who cannot speak full sentences"
   ],
   "teaching": {
     "diagnosis": "Tension Pneumothorax",
@@ -112,6 +112,192 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "80/50",
+      "hr": 124,
+      "rr": 32,
+      "spo2": 86,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Got hit in the chest... at work. Now I can't... catch my breath.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "A steel beam... swung into me. Right side of my chest... about two hours ago.",
+        "topic": "Mechanism of injury"
+      },
+      {
+        "answer": "Started right after I got hit... and it's getting worse. Fast.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I'm just sitting here... and I'm suffocating.",
+        "topic": "Severity of breathlessness"
+      },
+      {
+        "answer": "It never stops... just gets worse. Never felt this before.",
+        "topic": "Course and previous episodes"
+      },
+      {
+        "answer": "Right side... really sharp. Stabs me... when I breathe in.",
+        "topic": "Chest pain characteristics"
+      },
+      {
+        "answer": "Can't talk much... just a few words... then I'm out of air.",
+        "topic": "Speaking difficulty"
+      },
+      {
+        "answer": "Yeah... my throat feels tight... and my neck feels full, like it's swelling.",
+        "topic": "Neck symptoms"
+      },
+      {
+        "answer": "Can't lie down... I'd suffocate.",
+        "topic": "Orthopnea and nocturnal symptoms"
+      },
+      {
+        "answer": "Breathing in deep... makes the pain a lot worse.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "No... no wheezing.",
+        "topic": "Wheezing"
+      },
+      {
+        "answer": "No cough... no fever.",
+        "topic": "Cough, sputum, and fever"
+      },
+      {
+        "answer": "Heart's racing... I'm dizzy... feel like I'll pass out.",
+        "topic": "Palpitations and dizziness"
+      },
+      {
+        "answer": "No... no blood.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No... legs are fine.",
+        "topic": "Leg swelling and weight changes"
+      },
+      {
+        "answer": "No... no leg pain. No flights... no surgery.",
+        "topic": "DVT risk factors"
+      },
+      {
+        "answer": "I'm so weak... worn out. No bleeding... no black stools.",
+        "topic": "Fatigue and bleeding"
+      },
+      {
+        "answer": "Fingers feel a bit numb... I'm scared... can't breathe.",
+        "topic": "Numbness and anxiety"
+      },
+      {
+        "answer": "No... no asthma, no heart trouble. No inhalers.",
+        "topic": "Underlying cardiopulmonary history"
+      },
+      {
+        "answer": "No... I don't take anything.",
+        "topic": "Medication triggers"
+      },
+      {
+        "answer": "Construction work... no asbestos, no fumes.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I figured... a cracked rib... is poking into my chest.",
+        "topic": "Ideas on cause"
+      },
+      {
+        "answer": "Feels like... my throat's closing. I'm going to... suffocate right here.",
+        "topic": "Concerns and worries"
+      },
+      {
+        "answer": "Please... just get this pressure... off my chest.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "No health problems... always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgeries... never been in the hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "No pills... nothing.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "A beer... once or twice a month. None today.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "Site supervisor... construction. Live with my wife... and son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No... nothing in the family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Marked respiratory distress with tachypnea, accessory muscle use, central cyanosis, and diaphoresis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 80/50 mmHg, pulse 124 beats/min, respiratory rate 32 breaths/min, temperature 36.7°C, SpO2 86% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked jugular venous distension visible bilaterally.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Ecchymosis and subcutaneous crepitus over the right chest wall with palpable tracheal deviation to the left.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Marked hyperresonance to percussion across the entire right hemithorax; normal resonance on the left.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Completely absent breath sounds throughout the right hemithorax; vesicular breath sounds present on the left without adventitious sounds.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with distant, muffled heart sounds; no murmurs or pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calves are soft, symmetric, and non-tender bilaterally without signs of deep vein thrombosis.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

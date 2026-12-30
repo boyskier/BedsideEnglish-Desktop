@@ -7,13 +7,13 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "high fever, night sweats, and new heart murmur in IV drug user",
-  "hpi_details": "A 44-year-old female presents to the clinic with high fever, night sweats, and new heart murmur in iv drug user. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to endocarditis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 44-year-old female presents to the clinic with 5 days of high fever, shaking chills and drenching night sweats, getting worse each day. She is very tired, newly breathless on stairs, and has lost about 2 kg in 2 weeks. She injects heroin about twice a week. A new heart murmur is heard.",
+  "ideas": "She thinks she has a persistent bout of the flu or a chest infection that her immune system cannot shake off.",
+  "concerns": "She is worried she might have lymphoma because the drenching night sweats remind her of a close friend's cancer.",
+  "expectations": "She hopes to receive a prescription for strong antibiotics and a blood test to clear the fever before the weekend.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Non-smoker, social drinker. Injects heroin about twice a week, last injected three days ago, and may have shared equipment.",
   "investigation_events": [
     {
       "id": "endocarditis_blood_cultures",
@@ -54,37 +54,40 @@
   "clinical_knowledge": {
     "topic": "Infective Endocarditis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Infective Endocarditis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Management requires urgent hospital evaluation, three blood-culture sets before antibiotics when feasible, and echocardiography (usually transthoracic first, followed by transesophageal imaging when indicated); empiric antibiotics should follow culture collection and local infectious-disease guidance.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever with a new murmur in a person who injects drugs is endocarditis until excluded. S. aureus on the tricuspid valve is the typical pattern.",
+      "A holosystolic murmur at the left lower sternal border that gets louder on inspiration is tricuspid regurgitation.",
+      "Management requires urgent admission, three blood-culture sets before antibiotics when feasible, and echocardiography, usually transthoracic first and then transesophageal.",
+      "Right-sided vegetations send emboli to the lungs, so Janeway lesions, Osler nodes and stroke are often absent."
     ],
     "diagnostic_clues": [
       "Chief Complaint: high fever, night sweats, and new heart murmur in IV drug user",
-      "Key HPI features: A 44-year-old female presents to the clinic with high fever, night sweats, and new heart murmur in iv drug user. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Infective Endocarditis.",
+      "Key HPI features: A 44-year-old female presents to the clinic with 5 days of high fever, shaking chills and drenching night sweats, getting worse each day. She is very tired, newly breathless on stairs, and has lost about 2 kg in 2 weeks. She injects heroin about twice a week. A new heart murmur is heard.",
+      "Objective/Exam findings: BP 114/72, HR 104 regular, RR 18, SpO2 98%, temperature 38.9°C. Mild conjunctival pallor. New grade 3/6 holosystolic murmur at the left lower sternal border, louder on inspiration. Lungs clear. Spleen tip palpable 1 cm below the costal margin. Needle marks along both antecubital veins; no Janeway lesions, Osler nodes, splinter hemorrhages or petechiae. No enlarged lymph nodes, neck supple. Blood cultures: methicillin-susceptible Staphylococcus aureus in all 3 sets. Transthoracic echocardiogram: mobile 16 x 8 mm vegetation on the tricuspid valve with moderate tricuspid regurgitation.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Infective Endocarditis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Occult malignancy without completing a comprehensive diagnostic workup."
+      "\"No Janeway lesions or splinter hemorrhages, so it is not endocarditis.\" These come from left-sided disease and are often absent in any case.",
+      "\"Night sweats and weight loss mean lymphoma.\" Endocarditis causes both; blood cultures and echocardiogram come first.",
+      "\"Vancomycin is the strongest drug, so keep it.\" For methicillin-susceptible S. aureus a beta-lactam clears the infection better.",
+      "\"A normal transthoracic echocardiogram excludes it.\" If suspicion stays high, a transesophageal study is needed."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New heart failure, stroke, or embolic phenomena."
+      "Prescribing oral antibiotics and sending her home, as she hopes. This hides the culture result and leaves the valve infected.",
+      "Giving antibiotics before blood cultures in a stable patient.",
+      "Staying on vancomycin after methicillin-susceptible S. aureus is reported, although she has no allergy.",
+      "Leaving opioid withdrawal untreated, so that she leaves hospital before treatment is complete."
     ],
     "management_principles": [
-      "Urgently admit, obtain three blood-culture sets before antibiotics when feasible, obtain transthoracic echocardiography followed by transesophageal imaging when indicated, and begin empiric antibiotics using local infectious-disease guidance",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Admit urgently and obtain three blood-culture sets before antibiotics when feasible.",
+      "Begin empiric IV antibiotics that cover S. aureus including MRSA, then narrow to cefazolin or nafcillin/oxacillin for the MSSA result.",
+      "Transthoracic, then transesophageal echocardiography; repeat blood cultures until negative; chest imaging for septic emboli.",
+      "Involve cardiology and infectious diseases at admission, and cardiac surgery early for right heart failure, uncontrolled infection, repeated emboli with a large vegetation, or abscess.",
+      "Methadone or buprenorphine for opioid use disorder, HIV and hepatitis tests, naloxone and sterile equipment."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Septic shock changes the order: take cultures quickly and give antibiotics at once.",
+      "In left-sided disease a large vegetation carries a stroke risk, and the threshold for surgery is lower than on the tricuspid valve.",
+      "A severe penicillin allergy needs allergy advice; cefazolin is often still possible."
     ],
     "source_refs": [
       {
@@ -94,10 +97,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of high fever, night sweats, and new heart murmur in IV drug user. HPI: bacterial valvular colonization.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Infective Endocarditis.",
-    "assessment": "Condition highly suspicious for Infective Endocarditis.",
-    "plan": "Urgently admit, obtain three blood-culture sets before antibiotics when feasible, obtain transthoracic echocardiography followed by transesophageal imaging when indicated, and begin empiric antibiotics using local infectious-disease guidance. Involve cardiology and infectious diseases promptly."
+    "subjective": "44F who injects heroin about twice a week (last three days ago, equipment possibly shared) with 5 days of rising fever to 39.2°C, shaking chills, drenching night sweats, exhaustion and new breathlessness on stairs. About 2 kg weight loss in 2 weeks. No cough, urinary symptoms, rash, focal weakness or visual change. No known valve disease or recent dental work. No drug allergies. She fears lymphoma and hopes for tablets before the weekend.",
+    "objective": "BP 114/72, HR 104 regular, RR 18, SpO2 98%, temperature 38.9°C. Mild conjunctival pallor. New grade 3/6 holosystolic murmur at the left lower sternal border, louder on inspiration. Lungs clear. Spleen tip palpable 1 cm below the costal margin. Needle marks along both antecubital veins; no Janeway lesions, Osler nodes, splinter hemorrhages or petechiae. No enlarged lymph nodes, neck supple. Blood cultures: methicillin-susceptible Staphylococcus aureus in all 3 sets. Transthoracic echocardiogram: mobile 16 x 8 mm vegetation on the tricuspid valve with moderate tricuspid regurgitation.",
+    "assessment": "Definite infective endocarditis of the tricuspid valve caused by methicillin-susceptible Staphylococcus aureus, in a woman who injects drugs. Moderate tricuspid regurgitation, no heart failure or shock now. At risk of septic emboli to the lungs. A left-sided or second valve lesion has to be excluded. Lymphoma is unlikely: no enlarged lymph nodes, and the cultures explain the fever.",
+    "plan": "1. Admit today, and involve infectious diseases and cardiology now. This cannot be treated with tablets at home before the weekend. 2. Three sets of blood cultures before antibiotics, then start empiric IV treatment that covers MRSA, such as vancomycin, without waiting for the echocardiogram. 3. Cultures grow methicillin-susceptible S. aureus: change to an IV beta-lactam, cefazolin or nafcillin/oxacillin, because it works better than vancomycin. She has no allergy. Infectious diseases decides the length, usually several weeks counted from the first negative culture. Repeat blood cultures every 1 to 2 days until they are negative. 4. Transesophageal echocardiogram to look for left-sided disease or an abscess. ECG at admission and repeated for conduction delay. Chest X-ray and CT for septic lung emboli. Blood count, kidney and liver function, CRP. 5. Call cardiac surgery early. Triggers: right heart failure from severe tricuspid regurgitation, infection not controlled by antibiotics, repeated lung emboli with a large residual vegetation, abscess, or left-sided involvement. 6. HIV, hepatitis B and hepatitis C tests; hepatitis B vaccination if not immune. 7. Treat opioid withdrawal from the first day with methadone or buprenorphine, and involve addiction medicine. Offer naloxone and sterile equipment. Withdrawal is a common reason for leaving before treatment is complete. 8. Explain without blame that bacteria from injections have infected a heart valve, and that this is not lymphoma. 9. Call the team at once for breathlessness, chest pain, coughing blood, weakness, speech trouble or confusion. After recovery she needs antibiotic cover for high-risk dental procedures."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Infective Endocarditis",
@@ -196,6 +199,211 @@
           "breath",
           "stairs"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "114/72",
+      "hr": 104,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.9
+    },
+    "history": [
+      {
+        "answer": "I have had a high fever and drenching night sweats for the past five days, and I feel completely exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The high fever started about five days ago and has been gradually getting worse every single day.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "My temperature reached 39.2 degrees at home yesterday, and the fever comes with severe shaking chills followed by heavy sweating.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I tried taking ibuprofen two days ago, but it only brought my fever down for a couple of hours before it spiked again.",
+        "topic": "Fever medication response"
+      },
+      {
+        "answer": "No, I haven't had any cough, phlegm, or sore throat at all.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "I feel a bit winded when I walk up stairs or carry groceries, which is completely new for me.",
+        "topic": "Exertional breathlessness"
+      },
+      {
+        "answer": "No, I don't have any pain or burning when I urinate, no frequent urination, and no flank pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No stomach pain, nausea, vomiting, or diarrhea; my appetite is just lower than usual.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I have a mild dull headache with the fever, but no severe sudden headache, stiff neck, or confusion.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't noticed any unusual skin rashes, black bug bite scabs, or swollen painful joints.",
+        "topic": "Rash and joint symptoms"
+      },
+      {
+        "answer": "I've had severe night sweats every night this week where I wake up drenched, and I think I've lost about two kilograms over the past two weeks.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't felt any lumps or swollen glands in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No, I have not traveled abroad, gone hiking in tall grass, or handled farm animals recently.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No one around me is sick or running a fever.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I have never had chemotherapy and I do not take steroids or any immune system medications.",
+        "topic": "Immunosuppressant medications"
+      },
+      {
+        "answer": "I have never had any heart murmurs, valve problems, or rheumatic fever, and I haven't had any dental work or surgical procedures recently.",
+        "topic": "Cardiac history and dental work"
+      },
+      {
+        "answer": "No, I haven't started taking any new prescription drugs or herbal products.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I inject heroin intravenously into my arm veins, mostly about twice a week, and I last injected three days ago using equipment that might have been shared.",
+        "topic": "Intravenous drug use"
+      },
+      {
+        "answer": "I am in a monogamous relationship with my long-term partner and haven't had any new sexual contacts.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "No, I haven't seen any painful red bumps on my fingertips, spots on my palms or soles, or bleeding under my nails.",
+        "topic": "Embolic phenomena"
+      },
+      {
+        "answer": "I thought I just caught a nasty strain of the flu or a chest bug that my body can't seem to shake.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm really worried this could be lymphoma, because my close friend had these exact same drenching night sweats before her diagnosis.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get some strong antibiotics and have my blood checked so I can get rid of this fever before the weekend.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any chronic medical illnesses like diabetes or high blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was nineteen, but no other surgeries or hospital stays since then.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any regular prescription medications, over-the-counter pills, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to antibiotics or other medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of beer once or twice a month socially.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work part-time at a local convenience store and live in an apartment with my partner.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no history of early heart disease, rheumatic fever, or immune disorders in my family.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago, and my cycles are regular every twenty-eight days.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "We use condoms regularly, and there is no chance that I could be pregnant right now.",
+        "topic": "Contraception and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 114/72 mmHg, heart rate 104 beats per minute, respiratory rate 18 breaths per minute, temperature 38.9°C, and oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor; no subconjunctival petechiae, hemorrhages, or scleral icterus observed.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanic membranes are pearly grey and intact bilaterally without erythema or effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Pharynx is pink and moist without erythema, exudates, or petechiae; dentition shows no gross caries or abscess.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable anterior or posterior cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic, regular rhythm with a new grade 3/6 holosystolic murmur audible at the left lower sternal border that slightly accentuates on inspiration.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields with no crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender throughout with no rebound tenderness or guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "The spleen tip is palpable approximately 1 cm below the left costal margin; the liver edge is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally on direct percussion.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Linear needle puncture track marks and mild healed scarring noted along both antecubital veins; no Janeway lesions, Osler nodes, splinter hemorrhages, or diffuse petechiae.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

@@ -87,6 +87,7 @@ def call_analysis(
     prompt: str,
     domain: str = "clinical",
     system_prompt: str | None = None,
+    max_output_tokens: int | None = None,
 ) -> tuple[str, dict]:
     """Dispatch the analysis call to the selected backend.
 
@@ -97,13 +98,48 @@ def call_analysis(
     ``system_prompt`` overrides the domain-derived default — used by one-off
     calls (e.g. the misconception deep-review teaching pass, UI-29 #4) whose
     system prompt is not one of the two fixed analysis prompts.
+
+    ``max_output_tokens`` raises Claude's output cap for one call (default
+    :data:`CLAUDE_MAX_TOKENS`). As on Android, only Claude takes it: the Gemini
+    and OpenAI ceilings above are fixed and already at least as large as any
+    caller asks for.
     """
     system_prompt = system_prompt if system_prompt is not None else analysis_system_prompt(domain)
     if backend == "gemini":
         return _call_gemini(prompt, system_prompt=system_prompt)
     if backend == "openai":
         return _call_openai(prompt, system_prompt=system_prompt)
+    if max_output_tokens is not None:
+        return _call_claude(prompt, system_prompt=system_prompt, max_tokens=max_output_tokens)
     return _call_claude(prompt, system_prompt=system_prompt)
+
+
+#: Output cap Android's ``AnalysisEngine.evaluatePromptsWithUsage`` defaults to.
+CALLER_PROMPTS_MAX_OUTPUT_TOKENS = 8192
+
+
+def evaluate_prompts_with_usage(
+    backend: str,
+    system_prompt: str,
+    user_prompt: str,
+    max_output_tokens: int = CALLER_PROMPTS_MAX_OUTPUT_TOKENS,
+) -> tuple[str, dict]:
+    """Run an analysis whose prompts the caller built itself; returns ``(raw_text, usage)``.
+
+    Port of Android's ``AnalysisEngine.evaluatePromptsWithUsage`` — the entry
+    point for a grader with its own rubric and JSON contract (the Korean CPX
+    grader) instead of the English clinical/everyday schemas. Same provider
+    selection, keys, models and Gemini fallback chain as :func:`call_analysis`;
+    the API key and model come from the environment/settings as for every other
+    desktop analysis call, so they are not parameters here. Blocking, and raises
+    exactly what :func:`call_analysis` raises.
+    """
+    return call_analysis(
+        backend,
+        user_prompt or "",
+        system_prompt=system_prompt or "",
+        max_output_tokens=max_output_tokens,
+    )
 
 
 def _empty_usage() -> dict:
@@ -113,6 +149,7 @@ def _empty_usage() -> dict:
 def _call_claude(
     prompt: str,
     system_prompt: str = ANALYSIS_SYSTEM_PROMPT,
+    max_tokens: int = CLAUDE_MAX_TOKENS,
 ) -> tuple[str, dict]:
     import anthropic
 
@@ -123,7 +160,7 @@ def _call_claude(
     client = anthropic.Anthropic(api_key=api_key)
     message = client.messages.create(
         model=ANALYSIS_MODELS["claude"],
-        max_tokens=CLAUDE_MAX_TOKENS,
+        max_tokens=max_tokens,
         system=system_prompt,
         messages=[{"role": "user", "content": prompt}],
     )

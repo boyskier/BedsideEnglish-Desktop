@@ -7,10 +7,10 @@
   "age": 68,
   "gender": "female",
   "chief_complaint": "incidental anterior mediastinal mass on CT, myasthenia history",
-  "hpi_details": "A 68-year-old female presents to the clinic with incidental anterior mediastinal mass on ct, myasthenia history. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to thymoma",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 68-year-old female presents after a routine chest X-ray and follow-up CT two weeks ago showed an anterior mediastinal mass. Myasthenia gravis was diagnosed a few years ago, and she takes no treatment. For about a month she has had increasing tiredness and arm and leg weakness, worse in the evening, with drooping eyelids and occasional double vision. She has no trouble breathing or swallowing.",
+  "ideas": "She thinks the lump is an inflamed lymph node or an immune-related swollen gland triggered by her myasthenia.",
+  "concerns": "She is worried that the chest mass is malignant and having to go through major chest surgery will trigger a life-threatening myasthenia crisis.",
+  "expectations": "She hopes the doctor can review her previous scans or order a biopsy to confirm whether it is safe to just leave it alone.",
   "pmh": "Myasthenia gravis",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -28,37 +28,39 @@
   "clinical_knowledge": {
     "topic": "Thymoma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Thymoma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Thymoma: Surgical resection (thymectomy), monitor for myasthenia crisis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Thymoma is the most common tumor of the anterior mediastinum in adults, and a substantial share of patients also have myasthenia gravis. Every patient with one should be checked for the other.",
+      "All thymomas can invade or spread, so complete removal of the tumor with the thymus is the main treatment when it is resectable.",
+      "Active myasthenia must be controlled before surgery. Weak breathing muscles, not the tumor, are the main danger around the operation.",
+      "Vital capacity shows breathing weakness earlier than oxygen saturation, which stays normal until late."
     ],
     "diagnostic_clues": [
       "Chief Complaint: incidental anterior mediastinal mass on CT, myasthenia history",
-      "Key HPI features: A 68-year-old female presents to the clinic with incidental anterior mediastinal mass on ct, myasthenia history. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Thymoma.",
+      "Key HPI features: A 68-year-old female presents after a routine chest X-ray and follow-up CT two weeks ago showed an anterior mediastinal mass. Myasthenia gravis was diagnosed a few years ago, and she takes no treatment. For about a month she has had increasing tiredness and arm and leg weakness, worse in the evening, with drooping eyelids and occasional double vision. She has no trouble breathing or swallowing.",
+      "Objective/Exam findings: BP 124/78 mmHg, HR 72 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mild bilateral ptosis after sustained upward gaze; pupils and eye movements normal. Proximal strength 4/5 with fatigability, distal 5/5. Speech and palate normal. No enlarged lymph nodes, normal JVP, no collateral veins. Lungs and heart normal. CT: 4.6 cm well-circumscribed anterior mediastinal mass, no vascular invasion or enlarged nodes, consistent with thymoma.",
       "Relevant background/PMH: Myasthenia gravis"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Thymoma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Lymphoma without completing a comprehensive diagnostic workup."
+      "\"It was found by chance and she feels well, so it can be watched.\" She has a 4.6 cm mass and a month of increasing weakness.",
+      "\"Every mediastinal mass needs a needle biopsy first.\" A typical resectable thymoma usually goes straight to surgery. Biopsy is for suspected lymphoma or an unresectable mass.",
+      "\"Removing the thymoma cures the myasthenia at once.\" Improvement can take months to years, and most patients still need treatment."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Muscle weakness or breathing difficulty — suggests associated myasthenia gravis."
+      "Booking a thymectomy while the weakness is untreated and lung function has not been measured.",
+      "Giving an aminoglycoside, a fluoroquinolone or IV magnesium without considering the myasthenia.",
+      "Relying on a normal oxygen saturation to exclude breathing muscle weakness.",
+      "Starting high-dose steroids at home without neurology follow-up."
     ],
     "management_principles": [
-      "Plan for Thymoma: Surgical resection (thymectomy), monitor for myasthenia crisis",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Refer now to thoracic surgery and neurology together.",
+      "Measure vital capacity, ask about swallowing, and send acetylcholine receptor antibodies.",
+      "Stabilize the myasthenia before surgery, with immunoglobulin or plasma exchange if weakness is significant.",
+      "Remove the tumor and the whole thymus, with an anesthesia plan and close breathing observation.",
+      "Explain crisis symptoms, drugs to avoid, and long-term CT follow-up for recurrence."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Fever, night sweats, weight loss or enlarged nodes suggest lymphoma, which needs a biopsy and drug treatment, not removal.",
+      "In a young man, check AFP and beta-hCG for a germ cell tumor before any surgery.",
+      "A mass that invades vessels or the pleura may need a biopsy and chemotherapy before surgery."
     ],
     "source_refs": [
       {
@@ -68,15 +70,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of incidental anterior mediastinal mass on CT, myasthenia history. HPI: epithelial tumor of the thymus.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Thymoma.",
-    "assessment": "Condition highly suspicious for Thymoma.",
-    "plan": "Plan for Thymoma: Surgical resection (thymectomy), monitor for myasthenia crisis. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "68-year-old woman with an anterior mediastinal mass found two weeks ago on a checkup X-ray and CT. Mild myasthenia gravis for a few years, now untreated. One month of evening fatigue and limb weakness, drooping lids and occasional double vision; better with rest. No dysphagia, voice change, breathlessness, facial swelling, fever, night sweats or weight loss. Vague heaviness behind the breastbone. She fears cancer and a crisis after surgery, and asks for a needle biopsy or watching.",
+    "objective": "BP 124/78 mmHg, HR 72 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mild bilateral ptosis after sustained upward gaze; pupils and eye movements normal. Proximal strength 4/5 with fatigability, distal 5/5. Speech and palate normal. No enlarged lymph nodes, normal JVP, no collateral veins. Lungs and heart normal. CT: 4.6 cm well-circumscribed anterior mediastinal mass, no vascular invasion or enlarged nodes, consistent with thymoma.",
+    "assessment": "Probable thymoma, 4.6 cm, well circumscribed and apparently resectable, in a patient with active, untreated generalized myasthenia gravis. No breathing or swallowing weakness now, but surgery, infection or some drugs could trigger a myasthenic crisis. Lymphoma is less likely without fever, night sweats, weight loss or enlarged nodes.",
+    "plan": "1. Refer now to thoracic surgery and neurology together, with an early joint review. This is not an elective watch-and-wait finding. 2. Test the breathing muscles today or within days: forced vital capacity and inspiratory pressure. Ask again about swallowing. 3. Acetylcholine receptor antibodies, blood count, thyroid function, and immunoglobulins if infections are frequent. Compare with earlier chest images. 4. Neurology controls the myasthenia before the operation: usually pyridostigmine, with immunotherapy if needed. IV immunoglobulin or plasma exchange is given before surgery if weakness is significant or affects breathing or swallowing. High-dose steroids started suddenly can make weakness worse at first. 5. When she is stable, complete removal of the tumor and the whole thymus. A needle biopsy is usually not needed for a typical, resectable mass and is used when lymphoma is suspected or the mass cannot be removed. 6. Tell the anesthetist about the myasthenia. Plan careful use of muscle relaxants and close breathing observation after surgery. 7. Give her a list of drugs to avoid or check first: aminoglycosides, fluoroquinolones, macrolides, magnesium, and beta-blockers. 8. Explain that thymomas usually grow slowly but can invade and spread, so watching is not advised, and that treating the myasthenia first makes a crisis less likely. 9. Call an ambulance for trouble breathing, choking, a weak cough or a weak voice."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Thymoma",
     "Select appropriate diagnostic workup for Thymoma",
-    "Implement evidence-based management plan: Surgical resection (thymectomy), monitor for myasthenia crisis"
+    "Implement evidence-based management plan: Stabilize the myasthenia with neurology first, then complete surgical removal of the thymoma and thymus"
   ],
   "teaching": {
     "diagnosis": "Thymoma",
@@ -87,7 +89,7 @@
       "Thymic cyst"
     ],
     "red_flags": [
-      "Muscle weakness or breathing difficulty — suggests associated myasthenia gravis"
+      "Trouble breathing or swallowing, weak voice or cough — suggests an approaching myasthenic crisis"
     ],
     "must_ask": [
       {
@@ -129,6 +131,182 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because a recent chest CT scan showed a lump inside the front of my chest.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had a routine health checkup about two weeks ago where they saw an abnormal shadow on my chest X-ray, so they sent me for a chest CT scan that found the lump.",
+        "topic": "Discovery of the mass"
+      },
+      {
+        "answer": "I first noticed feeling unusually worn out about a month ago, and the tiredness and muscle weakness have been slowly building up.",
+        "topic": "Onset and course of fatigue"
+      },
+      {
+        "answer": "I don't have sharp chest pain, but occasionally I feel a mild, vague heaviness behind my breastbone.",
+        "topic": "Chest discomfort"
+      },
+      {
+        "answer": "I feel significantly weaker and more exhausted in the late afternoon and evening, whereas I feel relatively refreshed after resting or sleeping.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "Doing sustained household tasks or walking makes my fatigue much worse, but resting quietly helps me regain some strength.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Toward the end of the day my eyelids feel heavy and droop slightly, and sometimes things look a little blurry or doubled.",
+        "topic": "Eye symptoms"
+      },
+      {
+        "answer": "I have not had any trouble chewing, swallowing liquids, or choking on solid food, and my voice does not sound nasal or hoarse.",
+        "topic": "Swallowing and speech difficulty"
+      },
+      {
+        "answer": "I have not felt short of breath, even when climbing stairs or lying completely flat in bed.",
+        "topic": "Breathing difficulty"
+      },
+      {
+        "answer": "No, my face, neck, and arms have not felt puffy, and my shirt collars still fit comfortably.",
+        "topic": "Facial or upper body swelling"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or sweating episodes at night.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "My appetite has been normal, and my weight has remained completely stable over the past several months.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "I have not had a persistent cough, and I have never coughed up any blood.",
+        "topic": "Cough and hemoptysis"
+      },
+      {
+        "answer": "A few years ago a neurologist diagnosed me with mild myasthenia gravis, but my symptoms were very mild so I haven't been on regular therapy recently.",
+        "topic": "Previous myasthenia history"
+      },
+      {
+        "answer": "I haven't taken any special medications or home remedies for this; I just try to pace myself and take short rests during the day.",
+        "topic": "Self-treatment and remedies"
+      },
+      {
+        "answer": "It makes cleaning and shopping take longer because my arms and legs tire easily, but I can still handle my basic daily personal care.",
+        "topic": "Impact on daily activities"
+      },
+      {
+        "answer": "Because of my myasthenia, I figured my immune system was flaring up and caused a swollen lymph gland or cyst in my chest.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I'm really worried this mass is malignant and having to go through major chest surgery will trigger a severe myasthenia crisis.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can review my previous chest scans or order a needle biopsy to see if we can safely just watch it without surgery.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Other than the mild myasthenia gravis, I do not have high blood pressure, diabetes, thyroid disease, or heart conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any major surgeries, and I have never been hospitalized.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I do not take any regular prescription medications right now, nor any over-the-counter supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or CT contrast dye.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink half a glass of wine on rare social holidays, perhaps two or three times a year.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I am a retired elementary school teacher and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of chest tumors, thymoma, lymphoma, or neuromuscular diseases.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, heart rate 72 beats per minute, respiratory rate 16 breaths per minute, body temperature 36.6 °C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, pleasant, and in no acute distress, with no facial plethora, cyanosis, or respiratory distress at rest.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild bilateral eyelid ptosis provoked after sustained upward gaze; pupils are equal, round, and reactive to light with intact extraocular movements.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal jugular venous pressure; no dilated collateral veins across the neck or anterior chest wall.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Chest wall is symmetric with no visible deformity, dilated superficial veins, or tenderness to sternal palpation.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Vesicular breath sounds clear bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Facial movements are symmetric, soft palate elevates normally in the midline, and speech is clear without dysarthria.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle tone and bulk; bilateral proximal upper and lower extremity strength is 4/5 with mild fatigability on repetitive testing, while distal strength is 5/5.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in the arms or legs; peripheral pulses are intact and symmetric.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

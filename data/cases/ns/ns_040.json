@@ -6,14 +6,14 @@
   "patient_name": "Ms. Williams",
   "age": 62,
   "gender": "female",
-  "chief_complaint": "sudden, explosive thunderclap headache—the worst of her life",
-  "hpi_details": "A 62-year-old female presents with a sudden, explosive thunderclap headache that reached maximal intensity within seconds and is the worst headache of her life.",
-  "ideas": "thinks it might be related to bleeding around the brain",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "chief_complaint": "sudden, explosive headache, the worst of her life",
+  "hpi_details": "62F with a sudden explosive headache 2 hours ago while lifting a heavy laundry basket. It reached 10/10 within a couple of seconds, began at the back of the head and neck, and now fills the whole head. She felt dazed at onset but did not pass out. She has vomited twice, her neck is stiff, and light and noise hurt. Vision is slightly blurred, not double. No weakness, numbness, fever, or head injury. Acetaminophen did nothing. No blood thinners. Her mother died in her early fifties of a ruptured brain aneurysm.",
+  "ideas": "She thinks a major blood vessel has ruptured in her head or that she is having a catastrophic stroke.",
+  "concerns": "She is worried that she is having a massive brain bleed and might lose consciousness, suffer severe brain damage, or die.",
+  "expectations": "She hopes to receive immediate intravenous pain relief and an emergency CT scan of her head.",
+  "pmh": "Healthy; appendectomy as a teenager. Mother died in her early fifties of a ruptured brain aneurysm",
+  "medications": "None regularly; two acetaminophen tablets one hour ago",
+  "social_hx": "Retired elementary school teacher, lives with her husband; never smoked; an occasional glass of wine",
   "investigation_events": [{
     "id": "stat_sah_imaging",
     "title": "Emergency CT and CT angiography",
@@ -27,37 +27,40 @@
   "clinical_knowledge": {
     "topic": "Subarachnoid Hemorrhage (ruptured aneurysm) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Subarachnoid Hemorrhage (ruptured aneurysm) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Subarachnoid Hemorrhage: Emergent head CT without contrast, CT angiogram, coiling/clipping, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A headache that peaks within seconds is subarachnoid hemorrhage until excluded, even with a normal neurologic exam.",
+      "CT within 6 hours finds nearly all cases; after 6 hours a normal CT needs lumbar puncture or CT angiography.",
+      "Rebleeding is most likely in the first 24 hours, so the aneurysm is secured early.",
+      "Nimodipine 60 mg every 4 hours for 21 days lowers the risk of a poor outcome."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden, explosive thunderclap headache—the worst of her life",
-      "Key HPI features: A 62-year-old female presents with a sudden, explosive thunderclap headache that reached maximal intensity within seconds and is the worst headache of her life.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Subarachnoid Hemorrhage.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: sudden, explosive headache, the worst of her life",
+      "Key HPI features: 62F with a sudden explosive headache 2 hours ago while lifting a heavy laundry basket. It reached 10/10 within a couple of seconds, began at the back of the head and neck, and now fills the whole head. She felt dazed at onset but did not pass out. She has vomited twice, her neck is stiff, and light and noise hurt. Vision is slightly blurred, not double. No weakness, numbness, fever, or head injury. Acetaminophen did nothing. No blood thinners. Her mother died in her early fifties of a ruptured brain aneurysm.",
+      "Objective/Exam findings: BP 162/96, HR 82. Eyes closed in distress. Alert, fully oriented, GCS 15, slow to answer because of pain. Marked neck stiffness, Kernig and Brudzinski signs positive. Pupils equal and reactive, no third nerve palsy, no papilledema. Strength 5/5, sensation and reflexes normal. CT: acute blood in the basal cisterns and right Sylvian fissure. CT angiography: 6 mm ruptured aneurysm at the right middle cerebral artery bifurcation.",
+      "Relevant background/PMH: Healthy; appendectomy as a teenager. Mother died in her early fifties of a ruptured brain aneurysm"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Subarachnoid Hemorrhage (ruptured aneurysm).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Thunderclap migraine without completing a comprehensive diagnostic workup."
+      "\"She is alert, so it can wait.\" Good-grade patients lose the most from a rebleed.",
+      "\"Nimodipine is for blood pressure.\" It is given against delayed ischemia.",
+      "\"It came on while lifting, so it is a strain headache.\" Exertion often precedes a rupture.",
+      "\"Every patient needs a lumbar puncture.\" Not when the CT shows blood."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Declining consciousness."
+      "Ketorolac, aspirin, or heparin before the aneurysm is secured.",
+      "Stopping after a normal CT done more than 6 hours after onset.",
+      "Missing hydrocephalus or rebleeding when she becomes sleepy.",
+      "Giving nimodipine IV, or dropping the blood pressure sharply."
     ],
     "management_principles": [
-      "Plan for Subarachnoid Hemorrhage: Emergent head CT without contrast, CT angiogram, coiling/clipping",
-      "Activate emergency stroke/neurosurgical care immediately",
-      "Counsel patient"
+      "Neurosurgery now, neuro-ICU, aneurysm closed within 24 hours.",
+      "Pain relief, then nicardipine if systolic pressure stays above 160 mmHg.",
+      "Nimodipine 60 mg by mouth every 4 hours for 21 days.",
+      "No antithrombotic drugs until secured; hourly neurologic checks.",
+      "Watch for hydrocephalus and delayed ischemia; offer screening to close relatives."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Normal CT and CT angiogram after a true thunderclap headache: think of reversible cerebral vasoconstriction, artery dissection, venous thrombosis, and pituitary apoplexy.",
+      "A painful third nerve palsy suggests a posterior communicating artery aneurysm.",
+      "Blood pressure is raised on purpose only for delayed ischemia after the aneurysm is secured."
     ],
     "source_refs": [
       {
@@ -67,24 +70,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with a sudden, explosive thunderclap headache—the worst of her life. HPI: ruptured berry aneurysm.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Subarachnoid Hemorrhage.",
-    "assessment": "Condition highly suspicious for Subarachnoid Hemorrhage.",
-    "plan": "Plan for Subarachnoid Hemorrhage: Emergent head CT without contrast, CT angiogram, coiling/clipping. Activate emergency stroke/neurosurgical care immediately."
+    "subjective": "62F with a thunderclap headache 2 hours ago while lifting, 10/10 within seconds and unchanged since, with two episodes of vomiting, light and noise sensitivity, and a stiff neck. Dazed at onset, no loss of consciousness, no weakness, no head injury. No known high blood pressure, never smoked, no blood thinners or daily drugs, no allergies. Mother died of a ruptured aneurysm. Terrified of brain damage and death; asks for pain relief and a scan now.",
+    "objective": "BP 162/96, HR 82. Eyes closed in distress. Alert, fully oriented, GCS 15, slow to answer because of pain. Marked neck stiffness, Kernig and Brudzinski signs positive. Pupils equal and reactive, no third nerve palsy, no papilledema. Strength 5/5, sensation and reflexes normal. CT: acute blood in the basal cisterns and right Sylvian fissure. CT angiography: 6 mm ruptured aneurysm at the right middle cerebral artery bifurcation.",
+    "assessment": "Aneurysmal subarachnoid hemorrhage from a ruptured 6 mm right middle cerebral artery aneurysm, 2 hours after onset. Severe headache and neck stiffness with GCS 15 and no deficit: Hunt and Hess grade II, WFNS grade 1, so the outlook is good if a rebleed is prevented. Immediate dangers are rebleeding, highest in the first 24 hours, and acute hydrocephalus; delayed ischemia follows on days 4-14. Family history is her main risk factor; the raised pressure may be from pain.",
+    "plan": "1. Call neurosurgery and the neurointerventional team now. Admit to a neuro-ICU in a center that treats many aneurysms, or transfer at once. The aneurysm should be secured as early as possible, within 24 hours. 2. GCS, pupils, and arm and leg strength every hour. Intubate if GCS falls to 8 or below or she cannot protect her airway. Any drop in alertness or sudden worse headache: repeat CT at once for rebleeding or hydrocephalus. 3. Pain first, then blood pressure: acetaminophen 1 g IV or by mouth every 6 hours (she had two tablets an hour ago; keep the total under 4 g a day) and fentanyl 25 mcg IV, repeated with sedation checks. Ondansetron 4 mg IV after an ECG. 4. If systolic pressure stays above 160 mmHg after pain relief: nicardipine IV 5 mg/hour, raised by 2.5 mg/hour up to 15 mg/hour, or labetalol, with an arterial line. Keep it smooth and avoid hypotension. 5. Nimodipine 60 mg by mouth every 4 hours for 21 days after a swallow check; 30 mg every 2 hours if the pressure drops. Never IV. It improves outcome but does not prevent rebleeding. 6. No aspirin, NSAID, or heparin before the aneurysm is secured; leg compression devices instead. No lumbar puncture, because the CT is positive. No routine tranexamic acid. 7. Tests now: CBC, platelets, PT/INR, type and crossmatch, electrolytes, creatinine, glucose, troponin, ECG. Isotonic fluid to normal volume; sodium every day. 8. Clipping or coiling is decided by both teams. A wide aneurysm at the middle cerebral artery bifurcation is often clipped. Drain the ventricles if she becomes drowsy from hydrocephalus. 9. No routine antiseizure drug. With a ruptured middle cerebral artery aneurysm neurosurgery may choose a short course of levetiracetam; avoid phenytoin. 10. Bed with the head up 30 degrees, quiet dim room, stool softener, no straining. 11. She is alert, so she decides. Tell her now, with her husband present or on the phone: 'You were right to come. A weak spot on a brain artery has bled. The team is on its way to close it, and we are treating your pain now.' Ask for her consent, her wishes, and a health care proxy. 12. Days 4-14: new confusion or weakness means delayed ischemia until excluded; CT angiography and raised blood pressure once the aneurysm is secured. Later: rehabilitation, mood and memory check, follow-up angiography, and an offer of MR angiography for her brothers, sisters, and children."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Subarachnoid Hemorrhage",
-    "Select appropriate diagnostic workup for Subarachnoid Hemorrhage",
-    "Implement evidence-based management plan: Emergent head CT without contrast, CT angiogram, coiling/clipping"
+    "Ask for time to peak, trigger, vomiting, neck stiffness, loss of consciousness, and family history",
+    "Order CT and CT angiography at once and explain what a late normal CT means",
+    "Name the first-day steps: blood pressure, nimodipine, no antithrombotics, aneurysm closed within 24 hours",
+    "Give serious news in short, calm sentences and ask for consent"
   ],
   "teaching": {
     "diagnosis": "Subarachnoid Hemorrhage (ruptured aneurysm)",
-    "one_liner": "A sudden explosive thunderclap headache, the worst of the patient's life, from a ruptured berry aneurysm.",
+    "one_liner": "A headache that peaks within seconds, with a stiff neck and a mother who died of an aneurysm, is subarachnoid hemorrhage until CT and CT angiography show otherwise.",
     "differentials": [
-      "Thunderclap migraine"
+      "Reversible cerebral vasoconstriction syndrome",
+      "Cervical artery dissection",
+      "Cerebral venous sinus thrombosis",
+      "Bacterial meningitis",
+      "Pituitary apoplexy"
     ],
     "red_flags": [
-      "Declining consciousness"
+      "Headache at its worst within a minute — subarachnoid hemorrhage; CT and CT angiography now",
+      "Falling alertness — rebleeding or hydrocephalus; repeat CT at once",
+      "New confusion or weakness on days 4-14 — delayed cerebral ischemia",
+      "Parent, brother, or sister with a ruptured aneurysm — higher personal risk; offer screening to the family"
     ],
     "must_ask": [
       {
@@ -103,7 +114,7 @@
       },
       {
         "objective": "Associated symptoms",
-        "say": "Any vomiting or neck stiffness?",
+        "say": "Have you vomited, and does your neck feel stiff?",
         "domains": [
           "associated_symptoms"
         ]
@@ -117,10 +128,197 @@
       },
       {
         "objective": "Family history",
-        "say": "Any family history of aneurysms?",
+        "say": "Has anyone in your family had a brain aneurysm or a brain bleed?",
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "162/96",
+      "hr": 82,
+      "rr": 18,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My head... it exploded. Out of nowhere. The worst pain I've ever felt.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "About two hours ago. It hit instantly, full force in a couple of seconds, like a thunderclap.",
+        "topic": "Onset and speed to peak"
+      },
+      {
+        "answer": "Two hours now. It hasn't let up for a second. I've never had anything like this.",
+        "topic": "Duration and prior episodes"
+      },
+      {
+        "answer": "It started at the back of my head and neck. Now it's my whole head.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "Like an explosion. Bursting pressure. Ten out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Ten out of ten, the whole time. It hasn't changed.",
+        "topic": "Pain course and timing"
+      },
+      {
+        "answer": "Moving. Bending my neck. Bright light. Nothing helps.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No warning at all. No flashing lights, no tingling. I felt fine until it hit.",
+        "topic": "Preceding aura symptoms"
+      },
+      {
+        "answer": "Yes. I threw up twice on the way here. The lights and the voices hurt.",
+        "topic": "Nausea and sensory sensitivity"
+      },
+      {
+        "answer": "No. No tears, no runny nose, no droopy eyelid.",
+        "topic": "Autonomic cranial symptoms"
+      },
+      {
+        "answer": "No fever, no chills. But my neck is so stiff.",
+        "topic": "Fever and neck stiffness"
+      },
+      {
+        "answer": "No weakness, no numbness. I was dazed when it hit, but I didn't pass out.",
+        "topic": "Neurological deficits and consciousness"
+      },
+      {
+        "answer": "A little blurry. Not double.",
+        "topic": "Vision changes and diplopia"
+      },
+      {
+        "answer": "No. My temples and jaw are fine.",
+        "topic": "Temporal tenderness and jaw claudication"
+      },
+      {
+        "answer": "No. I didn't fall or hit my head.",
+        "topic": "Recent head trauma"
+      },
+      {
+        "answer": "My husband gave me two acetaminophen, an hour ago. They did nothing.",
+        "topic": "Pain medication response"
+      },
+      {
+        "answer": "I was lifting a heavy laundry basket. It hit me right then.",
+        "topic": "Triggering circumstances"
+      },
+      {
+        "answer": "Nobody ever told me I have high blood pressure. No blood thinners.",
+        "topic": "Hypertension and blood thinners"
+      },
+      {
+        "answer": "No, my husband feels fine. No gas heaters at home.",
+        "topic": "Environmental and household contacts"
+      },
+      {
+        "answer": "No. No cancer, no HIV, nothing like that.",
+        "topic": "Malignancy and immunosuppression"
+      },
+      {
+        "answer": "I have generally been very healthy and have no chronic illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Just my appendix, as a teenager.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Nothing. No daily pills, no supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a single glass of wine occasionally on special social occasions.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I'm a retired teacher. I live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother died suddenly, in her early fifties. A burst brain aneurysm.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I think a blood vessel burst in my head. Like my mother's.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm terrified. Am I going to pass out? Am I going to die?",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Please, something strong for the pain. Right now. And scan my head.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 162/96 mmHg, pulse 82 beats per minute, respiratory rate 18 breaths per minute, temperature 36.8°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient is lying still in bed with eyes closed in distress, grimacing and clutching her head.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and fully oriented to person, place, and time, but slow to respond due to agonizing head pain.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Marked resistance and neck stiffness upon passive flexion, with positive Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Pupils are equal, round, and briskly reactive to light; fundoscopy reveals clear optic disc margins without papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with full extraocular movements and no facial asymmetry.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone with 5/5 strength throughout all four extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and pinprick sensation symmetrically throughout the upper and lower extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Biceps, patellar, and Achilles reflexes are 2+ bilaterally, and plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness over the frontal or maxillary sinuses, and temporal arteries are soft, pulsatile, and non-tender.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
       }
     ]
   }

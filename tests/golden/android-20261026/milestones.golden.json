@@ -1,0 +1,91 @@
+{
+  "module": "milestones",
+  "python_source": "app/analysis/milestones.py",
+  "generated_by": "tools/golden/cases/milestones.py",
+  "case_count": 7,
+  "cases": [
+    {
+      "id": "crossed_empty_stats",
+      "fn": "crossed",
+      "args": {
+        "stats": {}
+      },
+      "output_canon": "[]"
+    },
+    {
+      "id": "crossed_first_session",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 1,
+          "minutes": 0,
+          "streak": 0,
+          "mastered": 0
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"}]"
+    },
+    {
+      "id": "crossed_exact_threshold_boundary",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 10,
+          "minutes": 60,
+          "streak": 3,
+          "mastered": 1
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"},{\"id\":\"sessions_10\",\"metric\":\"sessions\",\"threshold\":10,\"label\":\"10 practice sessions\"},{\"id\":\"minutes_60\",\"metric\":\"minutes\",\"threshold\":60,\"label\":\"1 hour of English spoken out loud\"},{\"id\":\"streak_3\",\"metric\":\"streak\",\"threshold\":3,\"label\":\"3-day practice streak\"},{\"id\":\"mastered_1\",\"metric\":\"mastered\",\"threshold\":1,\"label\":\"First mistake mastered — it won't fool you again\"}]"
+    },
+    {
+      "id": "crossed_just_below_boundary",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 9,
+          "minutes": 59,
+          "streak": 2,
+          "mastered": 0
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"}]"
+    },
+    {
+      "id": "crossed_partial_mix",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 25,
+          "minutes": 300,
+          "streak": 7,
+          "mastered": 10
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"},{\"id\":\"sessions_10\",\"metric\":\"sessions\",\"threshold\":10,\"label\":\"10 practice sessions\"},{\"id\":\"sessions_25\",\"metric\":\"sessions\",\"threshold\":25,\"label\":\"25 practice sessions\"},{\"id\":\"minutes_60\",\"metric\":\"minutes\",\"threshold\":60,\"label\":\"1 hour of English spoken out loud\"},{\"id\":\"minutes_300\",\"metric\":\"minutes\",\"threshold\":300,\"label\":\"5 hours of English spoken out loud\"},{\"id\":\"streak_3\",\"metric\":\"streak\",\"threshold\":3,\"label\":\"3-day practice streak\"},{\"id\":\"streak_7\",\"metric\":\"streak\",\"threshold\":7,\"label\":\"7-day practice streak\"},{\"id\":\"mastered_1\",\"metric\":\"mastered\",\"threshold\":1,\"label\":\"First mistake mastered — it won't fool you again\"},{\"id\":\"mastered_10\",\"metric\":\"mastered\",\"threshold\":10,\"label\":\"10 mistakes mastered\"}]"
+    },
+    {
+      "id": "crossed_power_user_all",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 300,
+          "minutes": 1200,
+          "streak": 30,
+          "mastered": 50
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"},{\"id\":\"sessions_10\",\"metric\":\"sessions\",\"threshold\":10,\"label\":\"10 practice sessions\"},{\"id\":\"sessions_25\",\"metric\":\"sessions\",\"threshold\":25,\"label\":\"25 practice sessions\"},{\"id\":\"sessions_50\",\"metric\":\"sessions\",\"threshold\":50,\"label\":\"50 practice sessions\"},{\"id\":\"sessions_100\",\"metric\":\"sessions\",\"threshold\":100,\"label\":\"100 practice sessions\"},{\"id\":\"sessions_250\",\"metric\":\"sessions\",\"threshold\":250,\"label\":\"250 practice sessions\"},{\"id\":\"minutes_60\",\"metric\":\"minutes\",\"threshold\":60,\"label\":\"1 hour of English spoken out loud\"},{\"id\":\"minutes_300\",\"metric\":\"minutes\",\"threshold\":300,\"label\":\"5 hours of English spoken out loud\"},{\"id\":\"minutes_1000\",\"metric\":\"minutes\",\"threshold\":1000,\"label\":\"1,000 minutes of English spoken out loud\"},{\"id\":\"streak_3\",\"metric\":\"streak\",\"threshold\":3,\"label\":\"3-day practice streak\"},{\"id\":\"streak_7\",\"metric\":\"streak\",\"threshold\":7,\"label\":\"7-day practice streak\"},{\"id\":\"streak_14\",\"metric\":\"streak\",\"threshold\":14,\"label\":\"14-day practice streak\"},{\"id\":\"streak_30\",\"metric\":\"streak\",\"threshold\":30,\"label\":\"30-day practice streak\"},{\"id\":\"mastered_1\",\"metric\":\"mastered\",\"threshold\":1,\"label\":\"First mistake mastered — it won't fool you again\"},{\"id\":\"mastered_10\",\"metric\":\"mastered\",\"threshold\":10,\"label\":\"10 mistakes mastered\"},{\"id\":\"mastered_25\",\"metric\":\"mastered\",\"threshold\":25,\"label\":\"25 mistakes mastered\"},{\"id\":\"mastered_50\",\"metric\":\"mastered\",\"threshold\":50,\"label\":\"50 mistakes mastered\"}]"
+    },
+    {
+      "id": "crossed_missing_metric_keys_treated_as_zero",
+      "fn": "crossed",
+      "args": {
+        "stats": {
+          "sessions": 50
+        }
+      },
+      "output_canon": "[{\"id\":\"sessions_1\",\"metric\":\"sessions\",\"threshold\":1,\"label\":\"First session complete — the hardest step is behind you\"},{\"id\":\"sessions_10\",\"metric\":\"sessions\",\"threshold\":10,\"label\":\"10 practice sessions\"},{\"id\":\"sessions_25\",\"metric\":\"sessions\",\"threshold\":25,\"label\":\"25 practice sessions\"},{\"id\":\"sessions_50\",\"metric\":\"sessions\",\"threshold\":50,\"label\":\"50 practice sessions\"}]"
+    }
+  ]
+}

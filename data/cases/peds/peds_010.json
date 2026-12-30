@@ -6,53 +6,54 @@
   "patient_name": "Nelson",
   "age": 0,
   "gender": "male",
-  "chief_complaint": "newborn infant with failure to pass meconium in first 48 hours, abdominal distension, and salty skin sweat",
-  "hpi_details": "3-week-old male presenting with failure to thrive, steatorrhea, foul-smelling oily stools, and history of meconium ileus at birth where quantitative pilocarpine iontophoresis Sweat Chloride test confirms elevated chloride >60 mmol/L and delta F508 CFTR mutation.",
-  "ideas": "thinks this is related to cystic fibrosis meconium ileus and failure to thrive",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "No significant chronic medical history",
+  "chief_complaint": "3-week-old boy with poor weight gain, large greasy stools, and salty-tasting skin; bowel blocked by thick meconium at birth",
+  "hpi_details": "3-week-old boy who weighs less than at birth: 3.2 kg then, 3.0 kg now (below the 3rd percentile). He is always hungry and finishes every bottle, but passes 4 to 6 large, pale, greasy, foul stools a day. His skin tastes salty. His belly is round but soft. He spits up a little milk and has never had green or forceful vomiting. No fever or cough; 5 to 6 wet diapers a day. He passed no meconium for more than 2 days after birth because of thick plugs (meconium ileus), cleared with enemas. Before this visit the sweat chloride was 92 mmol/L (normal below 30) and a CFTR test found the F508del variant.",
+  "ideas": "She thinks her baby has a severe milk allergy or that her breast milk lacks nutrients because his stools are greasy and he is not gaining weight.",
+  "concerns": "She is terrified that her baby is starving and will suffer permanent growth delays or brain damage if he cannot absorb nutrients.",
+  "expectations": "She hopes to receive a prescription for a specialized hypoallergenic formula or digestive drops to help him start gaining weight.",
+  "pmh": "Born at 39 weeks by vaginal birth, 3.2 kg. Meconium ileus: 4 days in the special care nursery, cleared with enemas, no surgery. First hepatitis B vaccine given",
   "medications": "None",
-  "social_hx": "Pediatric age-appropriate social history",
+  "social_hx": "Lives with both parents in a smoke-free home. No daycare and no sick contacts. No family history of cystic fibrosis",
   "available_results": [
     {"id": "prior_sweat_chloride", "test": "Quantitative sweat chloride", "value": "92", "unit": "mmol/L", "reference_range": "<30", "flag": "abnormal", "collected_at": "Before today's visit"},
     {"id": "prior_cftr_genetic_test", "test": "CFTR genetic testing", "value": "Pathogenic F508del CFTR variant detected", "flag": "abnormal", "collected_at": "Before today's visit"}
   ],
   "clinical_knowledge": {
-    "topic": "Cystic fibrosis with meconium ileus and failure to thrive evaluation and management",
+    "topic": "Cystic fibrosis with failure to thrive after meconium ileus evaluation and management",
     "core_concepts": [
-      "Meconium ileus plus a sweat chloride concentration greater than 60 mmol/L and two CF-causing CFTR variants supports cystic fibrosis in this infant.",
-      "At 3 weeks, failure to thrive and steatorrhea suggest pancreatic exocrine insufficiency and require prompt nutrition and CF-center assessment.",
-      "First establish stability: obtain weight, temperature, heart rate, respiratory rate, oxygen saturation, hydration status, abdominal examination, and urine output.",
-      "Bilious vomiting, worsening distension, lethargy, fever, dehydration, or reduced urine output may indicate obstruction, sepsis, or electrolyte disturbance and need emergency assessment."
+      "A sweat chloride of 60 mmol/L or more confirms cystic fibrosis in a baby with typical signs. His is 92. The gene report names one F508del variant, so full CFTR analysis must look for the second one.",
+      "Thick mucus blocks the pancreas. Fat is not digested, so stools are large, pale, and greasy, and a hungry baby loses weight.",
+      "Meconium ileus is a bowel blocked by sticky meconium and is often the first sign of cystic fibrosis. An uncomplicated case is cleared with a contrast enema under X-ray by a team with a surgeon; perforation, volvulus, or failed enemas need surgery.",
+      "Sweat carries away salt. A small baby can develop low sodium, low chloride, and alkalosis, above all in hot weather or with vomiting."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: newborn infant with failure to pass meconium in first 48 hours, abdominal distension, and salty skin sweat",
-      "Key HPI features: 3-week-old male presenting with failure to thrive, steatorrhea, foul-smelling oily stools, and history of meconium ileus at birth where quantitative pilocarpine iontophoresis Sweat Chloride test confirms elevated chloride >60 mmol/L and delta F508 CFTR mutation.",
-      "Objective/Exam findings: Obtain weight and growth trajectory, complete vital signs, hydration and respiratory assessment, and focused abdominal examination; assess for distension, tenderness, emesis, and stool output.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Chief Complaint: 3-week-old boy with poor weight gain, large greasy stools, and salty-tasting skin; bowel blocked by thick meconium at birth",
+      "Key HPI features: 3-week-old boy who weighs less than at birth: 3.2 kg then, 3.0 kg now (below the 3rd percentile). He is always hungry and finishes every bottle, but passes 4 to 6 large, pale, greasy, foul stools a day. His skin tastes salty. His belly is round but soft. He spits up a little milk and has never had green or forceful vomiting. No fever or cough; 5 to 6 wet diapers a day. He passed no meconium for more than 2 days after birth because of thick plugs (meconium ileus), cleared with enemas. Before this visit the sweat chloride was 92 mmol/L (normal below 30) and a CFTR test found the F508del variant.",
+      "Objective/Exam findings: Temp 36.8C, HR 138, RR 38, BP 74/48, SpO2 98% on room air. Weight 3.0 kg (birth 3.2 kg), below the 3rd percentile, with little fat under the skin. Alert; mouth moist, soft spot flat, capillary refill under 2 seconds. Lungs clear. Belly mildly swollen, soft, no guarding or mass; liver edge 1 cm below the ribs. No jaundice or edema. Sweat chloride 92 mmol/L (normal below 30). CFTR test: F508del variant detected; no second variant is reported.",
+      "Relevant background/PMH: Born at 39 weeks by vaginal birth, 3.2 kg. Meconium ileus: 4 days in the special care nursery, cleared with enemas, no surgery. First hepatitis B vaccine given"
     ],
     "common_misconceptions": [
-      "Treating a confirmed diagnosis as sufficient reason to overlook recurrent bowel obstruction or dehydration.",
-      "Assuming poor growth is only a feeding problem without assessing pancreatic insufficiency and caloric intake.",
-      "Starting pancreatic enzymes or vitamin supplements using an adult or unverified dose instead of a current weight-based pediatric regimen supervised by the CF team.",
-      "Attributing delayed meconium passage to cystic fibrosis alone without considering Hirschsprung disease or other neonatal obstruction when the presentation is atypical."
+      "'Greasy stools and poor weight gain mean milk allergy, so change the formula.' In a baby with a positive sweat test they mean missing pancreatic enzymes; a formula change alone delays treatment.",
+      "'Wait for the stool elastase result before you start enzymes.' With clear signs of fat loss, enzymes start at once.",
+      "'More enzymes are always better.' Very high doses are linked to scarring of the colon, so the per-feeding and daily limits count."
     ],
     "dangerous_errors": [
-      "Missing bilious vomiting, progressive abdominal distension, peritonitis, shock, or dehydration; these require urgent emergency evaluation and pediatric surgical input when obstruction is suspected.",
-      "Delaying assessment of poor intake, weight loss, hypernatremic dehydration, or hypoglycemia in a young infant.",
-      "Giving fluids, pancreatic enzyme replacement, or fat-soluble vitamins without confirming the infant's current weight, hydration status, and specialist-directed pediatric dosing.",
-      "Discharging an infant with suspected obstruction, inadequate feeding, or unreliable follow-up before stabilization and a clear escalation plan."
+      "Giving extra water or no salt. A baby with cystic fibrosis can develop low sodium and chloride, with weakness and seizures.",
+      "Accepting green vomiting or a tight belly as reflux. The bowel can block again; he needs an X-ray and a surgeon the same day.",
+      "Crushing the enzyme beads or leaving them in the mouth. They lose their effect and cause sores in the mouth.",
+      "Sending him home with only a routine appointment although he weighs less than at birth at 3 weeks."
     ],
     "management_principles": [
-      "Assess immediate stability and escalate to emergency care for red flags; obtain abdominal imaging and involve pediatric surgery for possible obstruction.",
-      "Coordinate urgent follow-up with a pediatric CF center, gastroenterology, dietitian, and pulmonology as indicated.",
-      "Document weight, length, head circumference, feeding frequency and volume, wet diapers, stool pattern, and serial growth measurements.",
-      "The CF team should initiate and teach weight- and feed-based pancreatic enzyme replacement when pancreatic insufficiency is confirmed, with appropriate fat-soluble vitamin supplementation and monitoring."
+      "First exclude obstruction, dehydration, and low sodium; then treat nutrition the same day.",
+      "Enzymes with every feeding, dosed by lipase units and body weight, with limits of 2,500 units/kg per feeding and 10,000 units/kg a day.",
+      "Vitamins A, D, E, and K, daily salt, and extra calories from the start; weigh often and adjust.",
+      "Monthly visits to a CF center in the first months, with airway clearance, cultures, vaccines, and genetic counseling.",
+      "Plan CFTR modulator treatment by genotype and by the age limits of the current drug label."
     ],
     "boundaries_and_exceptions": [
-      "Do not provide a fixed enzyme, vitamin, or fluid dose in this scenario: newborn and infant dosing must use current measured weight and local pediatric/CF protocols.",
-      "The history is provided by a parent or guardian; confirm feeding, diaper counts, medications, allergies, newborn-screen results, and access to urgent care with that caregiver."
+      "A raised trypsinogen on newborn screening only selects babies for a sweat test. A normal screen does not exclude cystic fibrosis when signs are present.",
+      "Delayed meconium also occurs with Hirschsprung disease. Think of it when the sweat test is normal or the rectum is empty and tight.",
+      "Enzyme and calorie needs change every few weeks as he grows, so doses are recalculated at each visit."
     ],
     "source_refs": [
       {
@@ -62,30 +63,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Cystic Fibrosis Meconium Ileus and Failure to Thrive: newborn infant with failure to pass meconium in first 48 hours, abdominal distension, and salty skin sweat. 3-week-old male presenting with failure to thrive, steatorrhea, foul-smelling oily stools, and history of meconium ileus at birth where quantitative pilocarpine iontophoresis Sweat Chloride test confirms elevated chloride >60 mmol/L and delta F508 CFTR mutation.",
-    "objective": "Obtain weight, length, head circumference, temperature, heart rate, respiratory rate, oxygen saturation, hydration status, urine output, and focused respiratory and abdominal examination. Assess for distension, tenderness, bilious emesis, stool output, and signs of dehydration.",
-    "assessment": "Clinical presentation highly suggestive of Cystic Fibrosis Meconium Ileus and Failure to Thrive.",
-    "plan": "Urgently assess for recurrent intestinal obstruction, dehydration, and poor weight gain; send to emergency care for bilious emesis, worsening distension, lethargy, fever, poor perfusion, or reduced urine output. Involve pediatric gastroenterology, pulmonology/CF center, nutrition, and surgery if obstruction is suspected. Begin individualized nutritional support, pancreatic enzyme replacement when exocrine pancreatic insufficiency is confirmed, and fat-soluble vitamin supplementation through the CF team using current weight-based pediatric dosing."
+    "subjective": "3-week-old boy below his birth weight in spite of a strong appetite, with 4 to 6 large, pale, greasy stools a day and salty skin. Meconium ileus at birth, treated with enemas. No green vomiting, fever, or cough. No medicines, vitamins, or allergies. His mother fears that he is starving and asks for a hypoallergenic formula or drops.",
+    "objective": "Temp 36.8C, HR 138, RR 38, BP 74/48, SpO2 98% on room air. Weight 3.0 kg (birth 3.2 kg), below the 3rd percentile, with little fat under the skin. Alert; mouth moist, soft spot flat, capillary refill under 2 seconds. Lungs clear. Belly mildly swollen, soft, no guarding or mass; liver edge 1 cm below the ribs. No jaundice or edema. Sweat chloride 92 mmol/L (normal below 30). CFTR test: F508del variant detected; no second variant is reported.",
+    "assessment": "Cystic fibrosis, shown by a sweat chloride of 92 mmol/L (60 or more is diagnostic) in a baby with meconium ileus and greasy stools. One F508del variant is reported; the second variant is still to be found. Poor weight gain in a hungry baby with greasy stools means very likely pancreatic insufficiency, not milk allergy or poor breast milk. No sign of a new bowel obstruction or of dehydration now, but he is below his birth weight at 3 weeks and loses salt in his sweat.",
+    "plan": "1. Arrange admission or a visit today at the accredited cystic fibrosis (CF) center, because he is below his birth weight at 3 weeks. Check sodium, potassium, chloride, bicarbonate, glucose, albumin, liver tests, blood count, PT/INR, and vitamin A, D, and E levels. 2. Start pancreatic enzymes now; send a stool elastase test, but do not wait for the result. Start with 2,000-5,000 lipase units at each feeding, for example one 3,000-unit capsule. Limits: 2,500 units/kg per feeding (7,500 units at 3 kg) and 10,000 units/kg a day. Put the opened beads on a little applesauce, give them just before the feeding, never crush them or mix them into the bottle, and wipe his mouth and gums afterward. 3. Continue breast milk or standard formula, with extra calories planned by the CF dietitian. A hypoallergenic formula is not needed. Weigh him at least weekly until he gains well. 4. Start CF vitamins (A, D, E, and K) and table salt, 1/8 teaspoon a day divided over the feedings (1/4 teaspoon from 6 months). Never give extra plain water. 5. Order full CFTR gene analysis for the second variant. It decides which CFTR modulator he can take later; the CF center checks the current age limits. 6. The CF team teaches airway clearance and takes a respiratory culture. Monthly CF visits in the first 6 months. No smoke, careful handwashing, and distance from other patients with CF. 7. Vaccines on the usual schedule. Ask about RSV protection now, and give influenza vaccine from 6 months. 8. Emergency department for green vomiting, a tight belly, no stool, fever, sleepiness, poor feeding, or fewer than 4 wet diapers a day: X-ray, electrolytes, IV fluids, and a pediatric surgeon. 9. Tell the parents that this is an inherited disease, not their fault and not caused by the milk, and that weight usually improves with enzymes. Offer genetic counseling, testing of any brothers or sisters, and a contact number. Call them within 24-48 hours with results."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Cystic Fibrosis Meconium Ileus and Failure to Thrive",
-    "Formulate prioritized differential diagnosis for newborn infant with failure to pass meconium in first 48 hours, abdominal distension, and salty skin sweat",
-    "Select appropriate laboratory and imaging studies for pediatrics",
-    "Implement evidence-based acute and long-term management strategies"
+    "Take a feeding, stool, and weight history from a parent and recognize pancreatic insufficiency in a hungry baby who loses weight",
+    "Interpret a sweat chloride of 92 mmol/L and a CFTR report that names only one variant",
+    "Start enzymes, vitamins, and salt safely, with weight-based limits, and arrange urgent CF-center care",
+    "Explain cystic fibrosis to frightened parents without blame and name the signs that need emergency care"
   ],
   "teaching": {
-    "diagnosis": "Cystic fibrosis with meconium ileus and failure to thrive",
-    "one_liner": "3-week-old male with history of meconium ileus at birth, now with failure to thrive, steatorrhea, and salty-tasting skin.",
+    "diagnosis": "Cystic fibrosis with failure to thrive after meconium ileus",
+    "one_liner": "3-week-old boy with cystic fibrosis (sweat chloride 92 mmol/L), meconium ileus at birth, and weight below birth weight because he cannot digest fat.",
     "differentials": [
-      "Hirschsprung disease or another neonatal intestinal obstruction",
-      "Sepsis or dehydration contributing to poor feeding and poor weight gain",
-      "Cow's milk protein allergy or other causes of malabsorption"
+      "Hirschsprung disease (also delays meconium; no greasy stools or salty skin)",
+      "Cow's milk protein allergy (blood or mucus in the stool, eczema; sweat test normal)",
+      "Shwachman-Diamond syndrome (pancreatic insufficiency with low neutrophils; sweat test normal)",
+      "Too little milk or poor feeding technique (few stools and wet diapers, not large greasy stools)"
     ],
     "red_flags": [
-      "History of meconium ileus at birth",
-      "Failure to thrive",
-      "Foul-smelling oily stools (steatorrhea)",
-      "Bilious vomiting, worsening abdominal distension, fever, lethargy, poor feeding, reduced urine output, or signs of dehydration"
+      "Weight below birth weight at 3 weeks — he is not absorbing enough and needs treatment today",
+      "Green vomiting or a tight, growing belly — the bowel may be blocked again",
+      "Sleepiness, weak feeding, or few wet diapers — dehydration with low sodium and chloride",
+      "Large, pale, greasy stools in a hungry baby — pancreatic insufficiency",
+      "No meconium in the first 48 hours — meconium ileus or Hirschsprung disease"
     ],
     "must_ask": [
       {
@@ -130,7 +133,7 @@
       },
       {
         "objective": "Explain the confirmed diagnosis and urgent specialty referral",
-        "say": "The sweat test and genetic result support cystic fibrosis, so we need a specialized cystic fibrosis team to assess his feeding, growth, and bowel symptoms promptly.",
+        "say": "The sweat test shows that he has cystic fibrosis. It is something he was born with, and it is not caused by your milk. I would like our cystic fibrosis team to see him today so we can help him gain weight.",
         "domains": [
           "expectations"
         ],
@@ -138,6 +141,213 @@
           "sweat chloride test",
           "CF specialist referral"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "74/48",
+      "hr": 138,
+      "rr": 38,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My three-week-old baby boy is not gaining any weight, and his diapers have been filled with large amounts of pale, greasy poop.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "He weighed 3.2 kilograms at birth, but when we weighed him at the clinic yesterday, he was down to 3.0 kilograms.",
+        "topic": "Weight loss and growth trajectory"
+      },
+      {
+        "answer": "He is hungry all the time. He eagerly finishes about two and a half ounces of my pumped breast milk or formula every three hours, and then he still looks for more.",
+        "topic": "Appetite and feeding volume"
+      },
+      {
+        "answer": "He latches well onto the bottle, swallows smoothly, and never chokes or coughs while feeding.",
+        "topic": "Swallowing difficulties"
+      },
+      {
+        "answer": "He spits up a tiny amount of milk after burping, but he has never had forceful or greenish vomiting.",
+        "topic": "Vomiting and reflux"
+      },
+      {
+        "answer": "He passes four to six very large, foul-smelling bowel movements every day, but I have never seen any blood or dark tarry stool.",
+        "topic": "Bowel movement frequency"
+      },
+      {
+        "answer": "His stools are bulky, pale yellow, and greasy, often leaving an oily film on his diapers and wipes.",
+        "topic": "Greasy and foul stools"
+      },
+      {
+        "answer": "After he was born, he did not pass his first dark meconium stool for over two days because thick plugs blocked his bowels.",
+        "topic": "Meconium passage at birth"
+      },
+      {
+        "answer": "Whenever I kiss his forehead or cheek, his skin tastes noticeably salty.",
+        "topic": "Salty skin and sweat"
+      },
+      {
+        "answer": "His belly often looks swollen and round, but it feels soft and seems a little less bloated after he has a bowel movement.",
+        "topic": "Abdominal distension"
+      },
+      {
+        "answer": "No, his hands do not shake, he does not tremble, and his heart rate seems normal to me.",
+        "topic": "Tremors and palpitations"
+      },
+      {
+        "answer": "He drinks his milk ravenously and wets about five or six diapers a day, which seems normal for his fluids.",
+        "topic": "Excessive thirst or urination"
+      },
+      {
+        "answer": "No, he has not had any fever, chills, or night sweats since he came home.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "He breathes comfortably through his nose and has not had any coughing, wheezing, or chest congestion.",
+        "topic": "Cough and breathing issues"
+      },
+      {
+        "answer": "No, I have checked all over his neck, armpits, and groin, and I have not felt any lumps or bumps.",
+        "topic": "Palpable lumps and lymph nodes"
+      },
+      {
+        "answer": "No one in our home or extended family has ever had tuberculosis or a chronic cough.",
+        "topic": "Tuberculosis contact"
+      },
+      {
+        "answer": "His mouth looks moist, and he has about five to six wet diapers each day.",
+        "topic": "Hydration and urine output"
+      },
+      {
+        "answer": "I thought maybe he has a severe milk allergy or my breast milk isn't rich enough, since his dirty diapers are greasy and he isn't putting on weight. I'm terrified that he's starving and won't develop normally because nothing he eats seems to stay in him.",
+        "topic": "Parental ideas and worries"
+      },
+      {
+        "answer": "I'm hoping you can prescribe a special formula or drops that his stomach can actually digest so he can gain weight.",
+        "topic": "Expectations for the visit"
+      },
+      {
+        "answer": "Aside from the bowel obstruction he had right after birth, he has no other chronic illnesses or diagnoses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He was kept in the special care nursery for four days after birth to clear the blockage with enemas, but he never needed surgery.",
+        "topic": "Past hospitalizations and surgeries"
+      },
+      {
+        "answer": "He is not taking any prescription medicines, over-the-counter remedies, or infant vitamins right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has not had any allergic reactions to formulas or medications so far.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "No one in our family has cystic fibrosis, childhood lung trouble, or severe digestive disorders.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "He was born full-term at 39 weeks through a normal vaginal birth without any complications during labor.",
+        "topic": "Birth history"
+      },
+      {
+        "answer": "He tracks objects with his eyes and kicks his legs normally, though he looks very thin compared to other newborns.",
+        "topic": "Growth and developmental milestones"
+      },
+      {
+        "answer": "He received his initial Hepatitis B immunization at the hospital right after delivery.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "He lives with my husband and me in a clean, heated apartment with plenty of family support.",
+        "topic": "Living situation and social support"
+      },
+      {
+        "answer": "Neither of us smokes, and we never allow anyone to smoke near him or in our house.",
+        "topic": "Tobacco and secondhand smoke"
+      },
+      {
+        "answer": "Neither parent drinks alcohol or uses any drugs.",
+        "topic": "Alcohol and substance exposure"
+      },
+      {
+        "answer": "He stays at home with me full-time, does not attend daycare, and has not been around anyone who was ill.",
+        "topic": "Daycare and sick exposures"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 36.8°C, heart rate 138 bpm, respiratory rate 38 breaths/min, blood pressure 74/48 mmHg, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Weight is 3.0 kg, falling below the 3rd percentile from a birth weight of 3.2 kg, with notable loss of subcutaneous fat.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and interactive infant with thin extremities, sunken buttocks, and mild abdominal prominence, but no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are clear and non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes are moist, lips are pink, and anterior fontanelle is flat and soft.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral breath sounds are clear and symmetric without crackles, wheezes, or stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal first and second heart sounds, and no audible murmurs or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is mildly distended with visible superficial veins, but no surgical scars, discoloration, or hernia.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds heard in all four quadrants.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and mildly tympanitic without guarding, localized rigidity, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is palpable 1 cm below the right costal margin with a smooth edge, and spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Skin turgor is preserved with instant recoil, and no rashes, jaundice, or ecchymoses are present.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema, femoral and pedal pulses are strong and equal, and capillary refill time is under two seconds.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

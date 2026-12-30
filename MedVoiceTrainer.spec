@@ -1,13 +1,16 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+
+atlas_datas, atlas_binaries, atlas_hiddenimports = collect_all('py_mini_racer')
 
 
 a = Analysis(
     ['main.py'],
     pathex=[],
-    binaries=[],
+    binaries=atlas_binaries,
     # Bundle UI locale files so the i18n system finds them at <_MEIPASS>/locales.
-    datas=[('app/i18n/locales', 'locales')],
-    hiddenimports=[],
+    datas=[('app/i18n/locales', 'locales'), ('app/assets/pe-atlas', 'app/assets/pe-atlas')] + atlas_datas,
+    hiddenimports=atlas_hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

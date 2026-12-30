@@ -7,7 +7,7 @@
   "age": 45,
   "gender": "male",
   "chief_complaint": "routine health maintenance, cardiovascular risk assessment, screening colonoscopy planning, and preventative immunizations for 45-year-old male",
-  "hpi_details": "45M executive presents for his initial general physical examination and preventative health screening. Has not seen a doctor in 5 years. Reports good general health without acute complaints, though he feels moderately stressed at work and sleeps 6 hours per night. Consumes a typical Western diet, exercises 1 day per week, drinks 2-3 glasses of wine on Friday nights, and has never smoked. Family history is notable for his father having colon cancer diagnosed at age 62 and mother with high cholesterol.",
+  "hpi_details": "45M executive presents for his initial general physical examination and preventative health screening. Has not seen a doctor in 5 years. Reports good general health and brings up no symptoms himself, but if asked about climbing stairs he admits 1-2 months of mild chest tightness that stops when he rests. He feels moderately stressed at work and sleeps 6 hours per night. Consumes a typical Western diet, exercises 1 day per week, drinks 2-3 glasses of wine on Friday nights, and has never smoked. Family history is notable for his father having colon cancer diagnosed at age 62 and mother with high cholesterol.",
   "ideas": "thinks he is in good health but wants to ensure he isn't missing hidden problems",
   "concerns": "anxious about his father's colon cancer diagnosis and wondering when he should get screened",
   "expectations": "wants blood work, prostate check, and complete preventative guidance",
@@ -17,38 +17,41 @@
   "doorknob_disclosure": "for the last month or two you have felt a bit of tightness in your chest when you climb the stairs at work, but it eases when you stop, so you assumed it was just being out of shape and were slightly embarrassed to bring it up",
   "doorknob_probability": 0.8,
   "clinical_knowledge": {
-    "topic": "Age-Appropriate Preventative Health Maintenance (Healthy 45-year-old male) evaluation and management",
+    "topic": "Age-Appropriate Preventative Health Maintenance (45-year-old male) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Age-Appropriate Preventative Health Maintenance (Healthy 45-year-old male) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Systematic Family Medicine Preventative Screening Checklist: colorectal cancer screening, cardiovascular risk assessment, shared decision-making on prostate screening, immunization updates, and lifestyle counseling, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Screening is for people without symptoms. A symptom found during a checkup, such as chest tightness on stairs, needs a diagnosis first.",
+      "Chest tightness that comes with effort and goes away with rest is typical of angina, even in a 45-year-old who looks well and has a normal exam.",
+      "Family history changes the start age. A first-degree relative with colorectal cancer at 60 or older means starting at 40 with the usual tests. A relative under 60 means colonoscopy from 40, or 10 years before the relative's age at diagnosis, whichever comes first.",
+      "Each test is offered because it helps at his age and risk. PSA at 45 with average risk does not meet that standard."
     ],
     "diagnostic_clues": [
       "Chief Complaint: routine health maintenance, cardiovascular risk assessment, screening colonoscopy planning, and preventative immunizations for 45-year-old male",
-      "Key HPI features: 45M executive presents for his initial general physical examination and preventative health screening. Has not seen a doctor in 5 years. Reports good general health without acute complaints, though he feels moderately stressed at work and sleeps 6 hours per night. Consumes a typical Western diet, exercises 1 day per week, drinks 2-3 glasses of wine on Friday nights, and has never smoked. Family history is notable for his father having colon cancer diagnosed at age 62 and mother with high cholesterol.",
-      "Objective/Exam findings: Vitals: HR 72, BP 122/78, BMI 26.2 kg/m2 (overweight). Physical examination is completely unremarkable; normal heart and lung auscultation, soft non-tender abdomen, normal testicular/genitourinary exam. PHQ-9 depression screen score: 2 (negative); GAD-7 anxiety screen: 4 (mild). Screening lab work ordered: Fasting lipid panel, Fasting plasma glucose, Comprehensive Metabolic Panel, and Complete Blood Count."
+      "Key HPI features: 45M executive presents for his initial general physical examination and preventative health screening. Has not seen a doctor in 5 years. Reports good general health and brings up no symptoms himself, but if asked about climbing stairs he admits 1-2 months of mild chest tightness that stops when he rests. He feels moderately stressed at work and sleeps 6 hours per night. Consumes a typical Western diet, exercises 1 day per week, drinks 2-3 glasses of wine on Friday nights, and has never smoked. Family history is notable for his father having colon cancer diagnosed at age 62 and mother with high cholesterol.",
+      "Objective/Exam findings: Vitals: HR 72, BP 122/78, BMI 26.2 kg/m2 (overweight). Physical examination is completely unremarkable; normal heart and lung auscultation, soft non-tender abdomen, normal testicular/genitourinary exam. PHQ-9 depression screen score: 2 (negative); GAD-7 anxiety screen: 4 (minimal). Screening lab work ordered: Fasting lipid panel, Fasting plasma glucose, Comprehensive Metabolic Panel, and Complete Blood Count."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Age-Appropriate Preventative Health Maintenance (Healthy 45-year-old male).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to No differential needed — this is a preventative visit, not a symptom-driven workup without completing a comprehensive diagnostic workup."
+      "\"A routine visit needs no symptom questions.\" Patients often save the important symptom for the end, so ask directly about chest symptoms on effort.",
+      "\"Colorectal cancer screening starts at 50.\" It now starts at 45 for average risk, and at 40 with this family history.",
+      "\"A man worried about cancer should get a PSA test.\" At 45 without high risk, false alarms and overtreatment outweigh the benefit.",
+      "\"He is only out of shape.\" Breathlessness from poor fitness does not usually cause chest tightness that starts on stairs and stops with rest."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Unexplained weight loss, rectal bleeding, or hematuria — needs urgent workup outside routine screening."
+      "Ending the visit without an ECG after he mentions chest tightness on the stairs.",
+      "Advising him to start hard exercise before the chest tightness has been evaluated.",
+      "Using a screening stool test in a patient with rectal bleeding or a change in bowel habit, who needs a colonoscopy.",
+      "Not following a positive stool test with a colonoscopy."
     ],
     "management_principles": [
-      "Systematic Family Medicine Preventative Screening Checklist: colorectal cancer screening, cardiovascular risk assessment, shared decision-making on prostate screening, immunization updates, and lifestyle counseling",
-      "Colorectal Cancer Screening (USPSTF Grade A): initiate screening immediately at age 45 for average-risk adults (and specifically appropriate for patient given father's diagnosis at age 62; since father was diagnosed >age 60, patient qualifies for standard average-risk screening guidelines starting at 45)",
-      "Offer shared decision-making between screening Colonoscopy every 10 years (gold standard visual exam/polyp removal) vs annual Fecal Immunochemical Test (FIT) vs stool DNA-FIT (Cologuard) every 3 years"
+      "Exertional chest tightness: ECG today, urgent Cardiology referral, and coronary CT angiography or a stress test. Emergency department for rest pain or an abnormal ECG.",
+      "Colorectal cancer screening now (USPSTF grade B at 45-49): colonoscopy every 10 years or FIT every year.",
+      "Lipids, and fasting glucose or HbA1c, plus one-time HIV and hepatitis C screening.",
+      "No PSA now. Discuss it at 55, or earlier if his risk is high.",
+      "Influenza, Tdap, and hepatitis B vaccines now. Shingles and pneumococcal vaccines at 50."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Black men and men with a close relative who had early prostate cancer should discuss PSA earlier than 55.",
+      "Rectal bleeding, iron deficiency anemia, or weight loss is a reason for a diagnostic workup, not for screening.",
+      "Two or more first-degree relatives with colorectal cancer, or one under 60, need colonoscopy every 5 years instead of average-risk screening."
     ],
     "source_refs": [
       {
@@ -58,27 +61,27 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: routine health maintenance, cardiovascular risk assessment, screening colonoscopy planning, and preventative immunizations for 45-year-old male\n\n45M executive presents for his initial general physical examination and preventative health screening. Has not seen a doctor in 5 years. Reports good general health without acute complaints, though he feels moderately stressed at work and sleeps 6 hours per night. Consumes a typical Western diet, exercises 1 day per week, drinks 2-3 glasses of wine on Friday nights, and has never smoked. Family history is notable for his father having colon cancer diagnosed at age 62 and mother with high cholesterol.",
-    "objective": "Vitals: HR 72, BP 122/78, BMI 26.2 kg/m2 (overweight). Physical examination is completely unremarkable; normal heart and lung auscultation, soft non-tender abdomen, normal testicular/genitourinary exam. PHQ-9 depression screen score: 2 (negative); GAD-7 anxiety screen: 4 (mild). Screening lab work ordered: Fasting lipid panel, Fasting plasma glucose, Comprehensive Metabolic Panel, and Complete Blood Count.",
-    "assessment": "Healthy 45-year-old male presenting for Age- and Risk-Appropriate Preventative Health Maintenance according to USPSTF guidelines.",
-    "plan": "Systematic Family Medicine Preventative Screening Checklist: 1. Colorectal Cancer Screening (USPSTF Grade A): initiate screening immediately at age 45 for average-risk adults (and specifically appropriate for patient given father's diagnosis at age 62; since father was diagnosed >age 60, patient qualifies for standard average-risk screening guidelines starting at 45). Offer shared decision-making between screening Colonoscopy every 10 years (gold standard visual exam/polyp removal) vs annual Fecal Immunochemical Test (FIT) vs stool DNA-FIT (Cologuard) every 3 years. 2. Cardiovascular Risk Assessment (USPSTF Grade A/B): screen for Lipid disorders (fasting lipid panel ordered) and Diabetes/Prediabetes (fasting glucose or HbA1c screening mandated for adults aged 35-70 who are overweight). Calculate 10-year ASCVD risk score once lipids result. Continue blood pressure screening annually. 3. Prostate Cancer Screening (USPSTF Grade C): conduct shared decision-making regarding Prostate-Specific Antigen (PSA) screening for men aged 55-69 (patient is currently 45, so routine PSA screening is not recommended yet unless high risk like African American heritage or strong family history of early prostate cancer). 4. Immunization updates: administer annual Influenza vaccine, COVID-19 booster, and Tetanus-diphtheria-pertussis (Tdap) booster if >10 years since last dose. 5. Lifestyle counseling: counsel on Mediterranean diet, regular aerobic exercise (150 mins/week), stress management techniques, and limiting alcohol intake."
+    "subjective": "45M executive, first checkup in 5 years. Wants cancer screening advice, blood tests, and prostate advice. Father had colon cancer at 62; mother has high cholesterol. No premature heart disease or sudden death in the family. No rectal bleeding, change in bowel habit, or weight loss. Moderate work stress, sleeps 6 hours, exercises once a week, Western diet, 2-3 glasses of wine on Fridays, never smoked. No past illness, drugs, or allergies. No adult hepatitis B vaccine, no recent influenza or tetanus vaccine. If asked with care, or as he leaves: for 1-2 months, mild chest tightness when he climbs stairs, which goes away when he stops.",
+    "objective": "Vitals: HR 72, BP 122/78, BMI 26.2 kg/m2 (overweight). Physical examination is completely unremarkable; normal heart and lung auscultation, soft non-tender abdomen, normal testicular/genitourinary exam. PHQ-9 depression screen score: 2 (negative); GAD-7 anxiety screen: 4 (minimal). Screening lab work ordered: Fasting lipid panel, Fasting plasma glucose, Comprehensive Metabolic Panel, and Complete Blood Count.",
+    "assessment": "45-year-old male seen for preventive care. 1. New chest tightness on exertion, relieved by rest, for 1-2 months: possible angina until proven otherwise. He is not a \"healthy\" patient until this is cleared up. 2. Colorectal cancer screening is due now, because his father had colon cancer at 62. 3. Overweight (BMI 26.2), so diabetes screening is due. Lipid screening is due because of his age. 4. Vaccines overdue.",
+    "plan": "1. Chest tightness first: ask about the stairs, time course, rest pain, and spread to the arm or jaw. Do a 12-lead ECG today, before he leaves. If the ECG is abnormal, or he has pain at rest, or attacks are more frequent or last longer, send him to the emergency department by ambulance. 2. If the ECG is normal and the pattern is stable, refer him to Cardiology urgently and arrange coronary CT angiography (preferred at his age) or a stress test. Until then he stops gym exercise and hurrying up stairs. Start aspirin 81 mg daily and a statin while he waits, unless he has a bleeding risk, and prescribe nitroglycerin tablets for under the tongue. He calls emergency services if tightness lasts more than 5 minutes at rest. 3. Colorectal cancer screening is due now (USPSTF grade B at 45-49, grade A at 50-75). With a father diagnosed at 60 or older, US gastroenterology guidance starts at 40 with the average-risk tests. Offer colonoscopy every 10 years or a FIT stool test every year (stool DNA-FIT every 1-3 years is another choice). A positive stool test needs a colonoscopy. Do the heart evaluation before a sedated colonoscopy. 4. Blood tests: lipid panel, and fasting glucose or HbA1c because he is overweight and aged 35-70 (grade B). Offer one-time HIV and hepatitis C screening. Blood pressure is 122/78; check it every year. 5. Prostate: PSA screening is a shared decision at 55-69 (grade C). He is 45, is not at high risk, and has no urinary symptoms, so it is not advised now. 6. Vaccines: influenza every year, a Tdap booster, the hepatitis B series, and a discussion of COVID-19 vaccine. Shingles and pneumococcal vaccines start at 50. 7. Lifestyle: Mediterranean-style diet, 7 or more hours of sleep, and less alcohol on one evening. Build up to 150 minutes of exercise a week only after the heart evaluation. 8. Telephone him with the results within a week, and check that the Cardiology visit has taken place."
   },
   "learning_objectives": [
-    "Apply updated USPSTF screening guidelines across age spectrums, specifically identifying age 45 as the universal initiation threshold for average-risk Colorectal Cancer Screening (Grade A recommendation)",
-    "Differentiate colorectal screening modalities and intervals (Colonoscopy q10y, annual FIT stool testing, FIT-DNA stool testing q3y) and adjust initiation age for high-risk family history (starting at age 40 or 10 years prior to youngest first-degree relative's diagnosis when diagnosed <age 60)",
-    "Execute cardiovascular and metabolic screening guidelines requiring fasting lipid screening and blood glucose/HbA1c screening in overweight/obese adults aged 35 to 70 (Grade B)",
-    "Implement adult immunization schedules (annual influenza, decennial Tdap boosters, recombinant Zoster vaccine Shingrix starting at age 50, and pneumococcal vaccines at age 65) and provide structured lifestyle modification counseling"
+    "Apply current USPSTF advice by age: colorectal cancer screening from 45 for average-risk adults (grade B at 45-49, grade A at 50-75)",
+    "Compare colorectal screening tests and intervals (colonoscopy every 10 years, FIT every year, stool DNA-FIT every 1-3 years) and adjust for family history (start at 40 if a first-degree relative was diagnosed at 60 or older; colonoscopy from 40 or 10 years before the relative's diagnosis, whichever comes first, if under 60)",
+    "Screen overweight adults aged 35 to 70 for diabetes with fasting glucose or HbA1c (grade B), and check lipids from age 40 to estimate the heart risk",
+    "Update vaccines by age (yearly influenza, tetanus booster every 10 years, hepatitis B through age 59, shingles and pneumococcal vaccines from 50), and recognize that new exertional chest tightness turns a routine visit into a diagnostic one"
   ],
   "teaching": {
-    "diagnosis": "Age-Appropriate Preventative Health Maintenance (Healthy 45-year-old male)",
+    "diagnosis": "Age-Appropriate Preventative Health Maintenance (45-year-old male)",
     "one_liner": "A routine checkup after years without one, where the real clinical work is risk-stratified screening — colon cancer, cardiovascular risk, and immunizations — guided by both national guidelines and this patient's specific family history.",
     "differentials": [
-      "No differential needed — this is a preventative visit, not a symptom-driven workup"
+      "New angina, if he mentions chest tightness on the stairs"
     ],
     "red_flags": [
       "Unexplained weight loss, rectal bleeding, or hematuria — needs urgent workup outside routine screening",
       "New exertional chest pain or dyspnea — needs cardiac evaluation before continuing a routine preventative visit",
-      "Strong family history of early MI or colon cancer before age 50 — may warrant earlier or more intensive screening than standard guidelines"
+      "Colon cancer in a first-degree relative before age 60, or early heart attack in the family — needs earlier or more intensive screening than standard guidelines"
     ],
     "must_ask": [
       {
@@ -123,6 +126,182 @@
         "domains": [
           "expectations"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I haven't seen a doctor in about five years, so I wanted to come in for a comprehensive check-up, check my labs, and figure out what cancer screenings I need.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Since my father had colon cancer, I'm especially anxious about whether I should get screened for colon cancer now, and I'd also like my cholesterol checked and advice on staying healthy.",
+        "topic": "Reason for visit and specific goals"
+      },
+      {
+        "answer": "I feel fine sitting here right now. I don't have any fever, tiredness, or pain at the moment.",
+        "topic": "Current uncomfortable symptoms"
+      },
+      {
+        "answer": "My last general check-up was about five years ago through work, and everything was normal back then. I have never had an endoscopy, colonoscopy, or any other cancer screening.",
+        "topic": "Prior check-ups and cancer screenings"
+      },
+      {
+        "answer": "My father was diagnosed with colon cancer when he was 62 years old, and my mother has high cholesterol. No one in my family has had breast cancer or diabetes.",
+        "topic": "Family history of cancer and chronic illness"
+      },
+      {
+        "answer": "No, no one in my family died suddenly or had a heart attack at a young age.",
+        "topic": "Family history of premature heart disease or sudden death"
+      },
+      {
+        "answer": "I got my childhood vaccines and COVID shots, but I honestly haven't received a flu shot in years and cannot remember the last time I had a tetanus booster. I haven't received hepatitis B, pneumonia, shingles, or HPV vaccines as an adult.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "I eat a typical Western diet with plenty of takeout, meat, and refined carbs during busy workdays. I drink black coffee and water, rarely drink soda, and only snack occasionally on pretzels or chips at the office.",
+        "topic": "Dietary patterns and drinks"
+      },
+      {
+        "answer": "I have a desk job, so I sit most of the day. I try to jog or hit the gym about once a week on the weekend, but that's about it.",
+        "topic": "Physical activity and exercise"
+      },
+      {
+        "answer": "My weight has been pretty steady around 82 kilograms over the past few years, maybe creeping up slightly because of my desk job. I haven't tried any strict diets or had dramatic weight fluctuations.",
+        "topic": "Weight changes and weight loss attempts"
+      },
+      {
+        "answer": "No, I haven't had cold intolerance, constipation, swelling in my face, or easy bruising.",
+        "topic": "Secondary causes of weight gain"
+      },
+      {
+        "answer": "My wife hasn't noticed any heavy snoring or paused breathing, and I haven't had joint pain, excessive thirst, or increased urination.",
+        "topic": "Sleep apnea and metabolic symptoms"
+      },
+      {
+        "answer": "Nothing that really worries me. I've never passed out and my heart doesn't race. But for the last month or two I get a mild tightness in my chest when I climb the stairs at work. It goes away when I stop, so I put it down to being out of shape.",
+        "topic": "Exertional cardiac symptoms"
+      },
+      {
+        "answer": "No, I have never had a concussion, broken bones, or any exercise-induced wheezing or asthma.",
+        "topic": "Prior concussion or exercise-induced asthma"
+      },
+      {
+        "answer": "I do not take any regular prescription medications, so I don't have issues with medication side effects or blood sugar swings.",
+        "topic": "Prescription medications and adherence"
+      },
+      {
+        "answer": "I am married, monogamous with my wife, and we do not have concerns about sexually transmitted infections.",
+        "topic": "Sexual history and STI prevention"
+      },
+      {
+        "answer": "I feel moderately stressed managing tight deadlines as an executive, and I usually get about six hours of sleep a night. I don't feel depressed or hopeless, just busy and keyed up at times.",
+        "topic": "Stress and sleep habits"
+      },
+      {
+        "answer": "I drink two to three glasses of red wine on Friday evenings to unwind, but I rarely drink during the workweek.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking and tobacco use"
+      },
+      {
+        "answer": "No, my bowel habits are completely regular with no blood in my stool, no dark tarry stools, and no abdominal cramps.",
+        "topic": "Bowel habits and rectal bleeding"
+      },
+      {
+        "answer": "No, I have no pain or burning when urinating, no blood in my urine, and no difficulty starting my stream.",
+        "topic": "Urinary symptoms and hematuria"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions like diabetes, hypertension, or heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter medicines, vitamins, or dietary supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or environmental triggers.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I work as a corporate executive and live with my wife and two children in a suburban home.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I thought about whether I might need a prostate exam or PSA blood test at my age, but mainly I want your guidance on what is actually recommended.",
+        "topic": "Expectations regarding prostate screening"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.8°C, BMI 26.2 kg/m2, waist circumference 88 cm.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, well-groomed male in no acute distress; no moon facies or supraclavicular fat pad.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, non-tender, and without nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal vesicular breath sounds bilaterally without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs in supine or standing positions.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, posterior tibial, dorsalis pedis, and femoral pulses are intact, symmetric, and 2+ bilaterally without delay or bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended; no masses, organomegaly, or guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal circumcised male genitalia, normal bilateral descended testicles without masses or tenderness, no inguinal hernia.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active and passive range of motion of knees, hips, and shoulders; no joint swelling, erythema, or tenderness.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Full spinal range of motion without midline tenderness or paravertebral spasm; negative straight-leg raise bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and dry without violaceous striae, thinning, or unexplained bruising.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

@@ -6,14 +6,14 @@
   "patient_name": "Mr. Scott",
   "age": 29,
   "gender": "male",
-  "chief_complaint": "profound coma immediately following high-speed motor vehicle collision with normal initial head CT",
-  "hpi_details": "29M post-MVC in deep coma (GCS 4) with normal initial CT but gradient-echo (GRE/SWI) MRI demonstrating punctate microhemorrhages at grey-white junction and corpus callosum.",
-  "ideas": "thinks this is related to diffuse axonal injury dai high-energy trauma",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "No significant chronic medical history",
-  "medications": "None",
-  "social_hx": "Non-smoker, active lifestyle",
+  "chief_complaint": "unconscious since a high-speed car crash about 1 hour ago (history from his mother)",
+  "hpi_details": "29M, belted driver in a high-speed head-on crash about 1 hour ago. According to his mother he lost consciousness at the moment of impact and has not opened his eyes, spoken, or made a purposeful movement since. His limbs are stiff and at times his whole body stiffens; no rhythmic shaking or tongue biting. No vomiting. Scrapes on the forehead and chest, no obvious limb fracture. Well and independent before. No alcohol, drugs, blood thinners, diabetes, or seizures. Brought straight to the trauma center.",
+  "ideas": "His mother thinks he is in a deep sleep from the shock of the crash because his first brain scan was normal.",
+  "concerns": "His mother is terrified that he has hidden, irreversible brain damage and will never wake up to speak or walk again.",
+  "expectations": "His mother hopes the doctors will explain why he is still unresponsive despite the clean scan and give her an honest timeline for his awakening.",
+  "pmh": "No chronic illness, no surgery, no allergies",
+  "medications": "None; no blood thinners",
+  "social_hx": "Software engineer, lives with his partner; no smoking, alcohol, or drugs; fully independent",
   "available_results": [
     {"id": "initial_ct_head", "test": "Initial non-contrast CT head", "value": "No acute hemorrhage or mass effect", "flag": "normal"},
     {"id": "brain_mri_swi", "test": "Brain MRI with susceptibility-weighted imaging", "value": "Numerous punctate microhemorrhages at the gray-white junction and within the corpus callosum", "flag": "critical", "note": "Pattern is consistent with severe diffuse axonal injury."}
@@ -21,38 +21,40 @@
   "clinical_knowledge": {
     "topic": "Diffuse Axonal Injury (DAI) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Diffuse Axonal Injury (DAI) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes evidence-based diagnostic and therapeutic protocols for diffuse axonal injury, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Diffuse axonal injury is stretching and tearing of nerve fibers by fast rotation or deceleration.",
+      "Coma starts at the moment of impact, with no lucid interval, although the first CT can be normal.",
+      "Susceptibility-weighted MRI shows tiny hemorrhages at the gray-white junction, corpus callosum, and brainstem.",
+      "The tear itself cannot be repaired; care prevents second injury from low oxygen, low BP, swelling, fever, and seizures."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: profound coma immediately following high-speed motor vehicle collision with normal initial head CT",
-      "Key HPI features: 29M post-MVC in deep coma (GCS 4) with normal initial CT but gradient-echo (GRE/SWI) MRI demonstrating punctate microhemorrhages at grey-white junction and corpus callosum.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for diffuse axonal injury.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Chief Complaint: unconscious since a high-speed car crash about 1 hour ago (history from his mother)",
+      "Key HPI features: 29M, belted driver in a high-speed head-on crash about 1 hour ago. According to his mother he lost consciousness at the moment of impact and has not opened his eyes, spoken, or made a purposeful movement since. His limbs are stiff and at times his whole body stiffens; no rhythmic shaking or tongue biting. No vomiting. Scrapes on the forehead and chest, no obvious limb fracture. Well and independent before. No alcohol, drugs, blood thinners, diabetes, or seizures. Brought straight to the trauma center.",
+      "Objective/Exam findings: Vitals: BP 138/82, HR 88, RR 14, SpO2 98% on room air, temperature 36.7 C, glucose 108 mg/dL. GCS 4 (E1 V1 M2) with extensor posturing on both sides. Pupils 3 mm, equal, sluggish; corneal reflexes blunted. Increased tone, reflexes 3+, Babinski sign on both sides, no side difference. Hard collar on; forehead and chest abrasions in a seat belt pattern; no sign of skull base fracture; mouth clear. Initial CT head: no hemorrhage or mass effect. MRI with susceptibility imaging: many tiny hemorrhages at the gray-white junction and in the corpus callosum.",
+      "Relevant background/PMH: No chronic illness, no surgery, no allergies"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Diffuse Axonal Injury (DAI).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Epidural/subdural hematoma (would show on initial CT) without completing a comprehensive diagnostic workup."
+      "\"Normal CT means no serious brain injury.\" Deep coma with a normal CT is itself a warning.",
+      "\"He is asleep from shock.\" A sleeping person wakes with pain; GCS 4 is deep coma.",
+      "\"Steroids reduce brain swelling after injury.\" They increase deaths after head trauma.",
+      "\"MRI tells us exactly whether he will wake up.\" It helps, but it cannot decide the outcome in the first days."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as deep coma (very low GCS) with a normal initial CT; this mismatch itself is a clue to DAI."
+      "Leaving a patient with GCS 4 without a secured airway because SpO2 is 98%.",
+      "Bending or turning the neck to test for stiffness or eye reflexes before the cervical spine is cleared.",
+      "Allowing even one episode of low blood pressure or low oxygen.",
+      "Telling the family on day 1 that he will not wake up, or promising that he will."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocols for diffuse axonal injury",
-      "Refer to specialty team and provide comprehensive patient counseling",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Secure the airway, protect the neck, systolic BP at least 110 mmHg, normal oxygen and PaCO2.",
+      "Neurosurgery and neuro ICU; hourly checks, repeat CT, pressure monitoring by specialist decision.",
+      "Levetiracetam for 7 days, EEG, no steroids.",
+      "Early tube feeding, normal sodium and temperature, clot prevention when CT is stable.",
+      "Honest daily family talks; no early limits on care."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Coma after a lucid interval suggests an epidural or subdural hematoma, not axonal injury alone.",
+      "If breathing or circulation stopped at the scene, hypoxic brain injury may explain the coma.",
+      "If alcohol, sedatives, or a low temperature are present, judge the coma again after they clear."
     ],
     "source_refs": [
       {
@@ -62,27 +64,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with profound coma immediately following a high-speed motor vehicle collision with a normal initial head CT. He is post-MVC in deep coma (GCS 4); GRE/SWI MRI demonstrates punctate microhemorrhages at the gray-white junction and corpus callosum.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for diffuse axonal injury.",
-    "assessment": "Clinical presentation highly suggestive of diffuse axonal injury.",
-    "plan": "Use evidence-based diagnostic and therapeutic protocols for diffuse axonal injury. Refer to the specialty team and provide comprehensive patient counseling."
+    "subjective": "History from his mother; the patient is comatose. Belted driver, high-speed head-on crash 1 hour ago, unconscious from the moment of impact with no lucid interval. Stiffening of the body, no convulsion. No alcohol, drugs, medicines, or illness. She believed the normal CT meant he was only sleeping, fears permanent brain damage, and asks when he will open his eyes.",
+    "objective": "Vitals: BP 138/82, HR 88, RR 14, SpO2 98% on room air, temperature 36.7 C, glucose 108 mg/dL. GCS 4 (E1 V1 M2) with extensor posturing on both sides. Pupils 3 mm, equal, sluggish; corneal reflexes blunted. Increased tone, reflexes 3+, Babinski sign on both sides, no side difference. Hard collar on; forehead and chest abrasions in a seat belt pattern; no sign of skull base fracture; mouth clear. Initial CT head: no hemorrhage or mass effect. MRI with susceptibility imaging: many tiny hemorrhages at the gray-white junction and in the corpus callosum.",
+    "assessment": "Severe traumatic brain injury (GCS 4) with diffuse axonal injury. Coma from the moment of impact with a normal first CT, and tiny hemorrhages at the gray-white junction and corpus callosum on MRI, fit shearing of nerve fibers. A normal first CT does not exclude later bleeding or swelling. Low oxygen, neck artery injury, seizures without shaking, and drugs must still be checked. He cannot protect his airway. The outcome cannot be predicted in the first days.",
+    "plan": "1. Trauma team and ABC. Intubate now for GCS 4, keeping the neck still by hand and with videolaryngoscopy; full oxygen before, avoid any drop in BP. Record GCS, pupils, and limb movement before sedation. Then SpO2 at least 94% and PaCO2 35-45 mmHg. 2. Keep systolic BP at 110 mmHg or above with 0.9% saline, blood if bleeding, or norepinephrine. No hypotonic fluids, no albumin. 3. Hard collar until the neck is cleared. CT of the neck, chest, abdomen, and pelvis with contrast, ultrasound for bleeding, and CT angiography of the neck, because coma with axonal injury and the seat belt mark raise the risk of a neck artery tear. 4. Neurosurgery at once and neuro ICU. Whole bed tilted 30 degrees head-up with the spine in line, collar not pressing on the neck veins, eyes lubricated. GCS and pupils every hour; repeat CT at about 6 hours, and at once for a pupil change, a GCS drop, or a fast rise in BP with a slow pulse. 5. Pressure monitor: neurosurgery decides. The CT is normal, but he is posturing and cannot be examined under sedation. If monitored, treat above 22 mmHg and keep cerebral perfusion pressure at 60-70 mmHg. 6. If signs of herniation appear: 3% saline 250 mL IV or mannitol 0.5-1 g/kg (not if hypotensive), more sedation, hyperventilation for minutes only while going to CT or surgery. 7. No steroids: high-dose methylprednisolone raises mortality. 8. Seizure prevention: levetiracetam 1,000 mg IV, then 500 mg every 12 hours for 7 days, then stop if no seizure. EEG for 24 hours or more, because he may have seizures without shaking. 9. Sodium every 6 hours, keep it at 135-145 mmol/L and correct slowly. Glucose 100-180 mg/dL, temperature below 38 C, hemoglobin, clotting, blood gas, creatine kinase, alcohol level, and toxicology. 10. Start tube feeding early, with full calories by day 5, at most day 7. Stomach protection while ventilated, turning, mouth care. Pneumatic compression today; enoxaparin when the repeat CT is stable and neurosurgery agrees. 11. Meet his mother and partner today with one named doctor, then daily: 'The first scan can look normal because the damage is to very fine nerve fibers. His injury is very serious. Nobody can honestly tell you today whether or when he will wake up. We will tell you what we see each day.' Ask who his legal decision maker is and what he would want. 12. No statement about a hopeless outcome and no talk of stopping treatment or organ donation in the first days because of the MRI alone; give full care first. Later: rehabilitation team in the first week, watch for bouts of fast heart rate, sweating, and stiffening, and consider amantadine 100 mg twice daily if awakening is slow after several weeks."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of diffuse axonal injury",
-    "Formulate prioritized differential diagnosis for profound coma immediately following high-speed motor vehicle collision with normal initial head CT",
-    "Select appropriate laboratory and imaging studies for neurosurgery",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize diffuse axonal injury from immediate coma, a normal first CT, and the MRI pattern",
+    "Secure airway, cervical spine, oxygen, and blood pressure in a patient with GCS 4",
+    "Prevent second brain injury and use seizure prevention for 7 days without steroids",
+    "Speak honestly with a frightened mother without predicting the outcome too early"
   ],
   "teaching": {
     "diagnosis": "Diffuse Axonal Injury (DAI)",
     "one_liner": "High-energy rotational forces from a crash shear brain axons throughout the white matter, causing deep coma despite a normal-looking initial CT scan; special MRI sequences can reveal the microscopic damage.",
     "differentials": [
-      "Epidural/subdural hematoma (would show on initial CT)",
+      "Delayed epidural or subdural hematoma (repeat CT)",
       "Hypoxic brain injury",
-      "Diffuse cerebral edema"
+      "Diffuse brain swelling",
+      "Neck artery dissection with brainstem stroke",
+      "Seizures without shaking",
+      "Drug or alcohol effect"
     ],
     "red_flags": [
-      "Deep coma (very low GCS) with a normal initial CT; this mismatch itself is a clue to DAI"
+      "Deep coma with a normal first CT — suspect diffuse axonal injury, neck artery injury, or low oxygen",
+      "One pupil dilating or GCS falling — new hematoma or swelling; CT and surgeon now",
+      "Fast rise in BP with a slow pulse — brainstem under pressure",
+      "Neck or seat belt bruising — possible carotid or vertebral artery tear"
     ],
     "must_ask": [
       {
@@ -127,6 +135,198 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/82",
+      "hr": 88,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My son was in a severe car crash about an hour ago, and he has been completely unconscious and unresponsive ever since.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "He was completely independent, active, and mentally sharp with no memory or thinking problems before this crash.",
+        "topic": "Baseline cognitive and daily function"
+      },
+      {
+        "answer": "He lost consciousness instantly at the moment of the crash about an hour ago, and he has not woken up or shown any alertness since.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "He is in a deep coma, does not open his eyes or respond when we shout his name, and has not spoken or had any hallucinations.",
+        "topic": "Level of consciousness"
+      },
+      {
+        "answer": "He was driving at high speed on the expressway when his car crashed head-on into another vehicle, causing massive front-end impact.",
+        "topic": "Mechanism of injury"
+      },
+      {
+        "answer": "The collision occurred roughly an hour ago, and the ambulance rushed him straight here to the trauma center.",
+        "topic": "Time elapsed since collision"
+      },
+      {
+        "answer": "The paramedics said his seatbelt was buckled; he has scrapes on his forehead and chest, but no obvious deformed or broken limbs.",
+        "topic": "Other trauma or injuries"
+      },
+      {
+        "answer": "He cannot move or talk at all, and his arms and legs seem stiff rather than weak on one side.",
+        "topic": "Focal weakness or numbness"
+      },
+      {
+        "answer": "He couldn't tell us if his head hurt because he went unconscious immediately, and he has not vomited.",
+        "topic": "Headache and vomiting"
+      },
+      {
+        "answer": "He has not had any rhythmic shaking, tongue biting, or loss of bladder control, though his body sometimes stiffens up.",
+        "topic": "Seizures or abnormal movements"
+      },
+      {
+        "answer": "No, he had no fever, chills, cough, or painful urination in the days leading up to this accident.",
+        "topic": "Fever or infection symptoms"
+      },
+      {
+        "answer": "He had no stiff neck, light sensitivity, or skin rash before the collision.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "He does not have diabetes, does not use insulin or diabetes pills, and has never had low blood sugar episodes.",
+        "topic": "Diabetes and hypoglycemia risk"
+      },
+      {
+        "answer": "He was eating and drinking normally earlier today, with no diarrhea, vomiting, or signs of dehydration.",
+        "topic": "Oral intake and dehydration"
+      },
+      {
+        "answer": "He takes no medications at all, so there were no new sleeping pills, painkillers, or prescription mistakes.",
+        "topic": "Recent medications or sedatives"
+      },
+      {
+        "answer": "He does not drink alcohol or use recreational drugs, and police found no open bottles or pills in his car.",
+        "topic": "Substance overdose or alcohol"
+      },
+      {
+        "answer": "He is physically fit, well-nourished, and had no gait unsteadiness or double vision before the crash.",
+        "topic": "Malnutrition or balance issues"
+      },
+      {
+        "answer": "No, he was not exposed to any gas leaks, carbon monoxide, pesticides, or extreme heat.",
+        "topic": "Toxic exposures or carbon monoxide"
+      },
+      {
+        "answer": "He has no history of liver disease or kidney failure, and he has never looked yellow or swollen.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "He has no history of depression, psychiatric conditions, or unexplained episodes of unresponsiveness.",
+        "topic": "Prior psychiatric history"
+      },
+      {
+        "answer": "Since the first CT scan came back clear, I thought he was just sleeping deeply from the shock of the car crash.",
+        "topic": "Family thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that his brain is permanently damaged and that my boy will never wake up or recognize us again.",
+        "topic": "Family concerns"
+      },
+      {
+        "answer": "I just need the doctor to explain why he won't wake up if the scan was clean and tell me when we might expect him to open his eyes.",
+        "topic": "Family expectations"
+      },
+      {
+        "answer": "He has no chronic medical illnesses and has always been in good health.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never undergone surgery and has never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "He does not take any regular prescription medications, over-the-counter drugs, or dietary supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to any medications, foods, or environmental triggers.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "He has never smoked cigarettes or used any nicotine products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "He does not drink alcoholic beverages.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "He works as a software engineer and lives in an apartment with his partner.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of stroke, aneurysm, seizures, or early neurological disorders.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Young adult male lying supine in a rigid cervical collar, completely unresponsive to verbal commands with visible chest and forehead abrasions.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 138/82 mmHg, pulse 88 beats/min, respiratory rate 14 breaths/min, body temperature 36.7°C, oxygen saturation 98% on room air, and fingerstick blood glucose 108 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Deep coma with a Glasgow Coma Scale of 4 (E1V1M2), demonstrating no eye opening or verbalization, and extensor posturing to noxious stimulation.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are round, equal at 3 mm, and sluggishly reactive to light bilaterally without papilledema or retinal hemorrhage.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral corneal reflexes are blunted, and there is no facial asymmetry. Oculocephalic (doll's eye) testing was not done because the cervical spine has not been cleared.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Increased tone across all four extremities with bilateral decerebrate posturing upon noxious stimulation; no spontaneous purposeful movements or unilateral hemiparesis.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrically brisk 3+ deep tendon reflexes throughout, with bilateral extensor plantar responses (positive Babinski signs).",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Not tested: the neck stays in a rigid collar because the cervical spine has not been cleared.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Superficial contusions and abrasions on the forehead and anterior chest wall consistent with a seatbelt mark, with no signs of basilar skull fracture or scalp lacerations.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral cavity is clear of blood, secretions, and foreign objects with no tongue lacerations or bite marks; the airway is open now but not protected.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae are anicteric and conjunctivae are pink without pallor or petechiae.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
       }
     ]
   }

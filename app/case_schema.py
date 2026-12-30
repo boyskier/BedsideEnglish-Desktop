@@ -76,6 +76,11 @@ _PATIENT = (
     CaseField("ideas", _TEXT, "prompt_builder (ICE)"),
     CaseField("concerns", _TEXT, "prompt_builder (ICE)"),
     CaseField("expectations", _TEXT, "prompt_builder (ICE)"),
+    CaseField("sp_script", _DICT,
+              "sp_script.parse; prompt_builder.build_patient_prompt (scripted answers), "
+              "kmle_cpx (Korean CPX patient, problem-sheet vitals, grader ground truth)",
+              note="standardized-patient script: vitals, scripted answers, exam "
+                   "findings keyed to data/exam_maneuvers.json"),
     CaseField("urgency", _TEXT, "team_communication_brief",
               note="also LOG-10 / UI-18 pacing cue (not yet wired)"),
 )
@@ -162,9 +167,41 @@ _L1 = (
 )
 
 
+# ── Nursing track (data/cases/nursing/) ──────────────────────────────────────
+# Read by the engine modules; the picker/brief/feedback screens are built on
+# their public functions.
+_NURSING = (
+    CaseField("counterpart", _TEXT,
+              "nursing_track.counterpart_of / card_from; prompt_builder.build_patient_prompt "
+              "(live role-play rules); nursing_signals.analyze (which checks apply)",
+              note="who the learner talks to: patient, relative, physician, nurse, "
+                   "pharmacist or interviewer"),
+    CaseField("nursing_task", _TEXT,
+              "nursing_track (task family: picker chips, framework_of, scoring_note, "
+              "live_role_play_rules); nursing_scorecard.build; nursing_signals.analyze",
+              note="one of nursing_track.TASK_FAMILIES"),
+    CaseField("nursing_pathways", _LIST,
+              "nursing_track.parse_pathways / card_from (goal chips: oet, us, uk_au)"),
+)
+
+# ── Free Talk (data/cases/lounge/free_talk.json) ─────────────────────────────
+_FREE_TALK = (
+    CaseField("topic_suggestions", _LIST, "free_talk.topic_suggestions (topic chips)"),
+    CaseField("key_expressions", _LIST,
+              "everyday_phrasebook (SCENE_FIELD: scene-phrase preview and in-session card)"),
+)
+
+# ── Android-only tracks mirrored by CON-01, not yet ported ───────────────────
+# Register a field here (consumer PENDING, note naming where the Android work is
+# described) when the mirror brings one in ahead of its desktop port, so it
+# survives the CON-02 schema audit. Empty: every mirrored field has a reader.
+_UPSTREAM_ONLY: tuple[CaseField, ...] = ()
+
+
 CASE_FIELDS: tuple[CaseField, ...] = (
     _IDENTITY + _PATIENT + _PERSONA + _TEACHING + _SCORING
     + _FOLLOW_UP + _TEAM + _CHART + _INVESTIGATIONS + _DISPLAY + _L1
+    + _NURSING + _FREE_TALK + _UPSTREAM_ONLY
 )
 
 FIELDS_BY_NAME: dict[str, CaseField] = {f.name: f for f in CASE_FIELDS}

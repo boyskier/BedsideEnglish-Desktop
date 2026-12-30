@@ -1,0 +1,173 @@
+{
+  "python_source": "app/analysis/daily_mission.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sessions": [],
+        "today": "2026-08-16",
+        "due_count": 0,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_first_run_no_sessions",
+      "output_canon": "{\"priority\":\"warmup\",\"title\":\"2-minute warm-up chat\",\"reason\":\"You already know English \u2014 let's just get it out of your mouth. No scores, no pressure.\",\"cta\":\"Start your warm-up\",\"duration_minutes\":2,\"weakest_metric\":null,\"weakest_score\":null}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-14T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-15T10:00:00",
+            "medical_accuracy_score": 7
+          }
+        ],
+        "today": "2026-08-16",
+        "due_count": 4,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_due_reviews_win",
+      "output_canon": "{\"priority\":\"srs_review\",\"title\":\"Rescue yesterday's mistakes\",\"reason\":\"4 saved correction(s) are due today.\",\"cta\":\"Review 4 correction(s)\",\"duration_minutes\":5,\"weakest_metric\":null,\"weakest_score\":null}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-14T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-15T10:00:00",
+            "medical_accuracy_score": 7
+          }
+        ],
+        "today": "2026-08-16",
+        "due_count": 1,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_single_due_review",
+      "output_canon": "{\"priority\":\"srs_review\",\"title\":\"Rescue yesterday's mistakes\",\"reason\":\"1 saved correction(s) are due today.\",\"cta\":\"Review 1 correction(s)\",\"duration_minutes\":5,\"weakest_metric\":null,\"weakest_score\":null}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-14T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-15T10:00:00",
+            "medical_accuracy_score": 7
+          }
+        ],
+        "today": "2026-08-16",
+        "due_count": 0,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_no_due_uses_weakest_metric",
+      "output_canon": "{\"priority\":\"weak_metric\",\"title\":\"Clean clinical sentence frames\",\"reason\":\"Your recent grammar score is the lowest signal.\",\"cta\":\"Start Foundations\",\"duration_minutes\":5,\"weakest_metric\":\"grammar\",\"weakest_score\":6.5}"
+    },
+    {
+      "args": {
+        "sessions": [{
+          "mode": "survival",
+          "clinical_reasoning_score": 7,
+          "grammar_score": 7,
+          "raw_claude_response": "{}",
+          "fluency_score": 7,
+          "professionalism_score": 7,
+          "created_at": "2026-08-15T10:00:00",
+          "medical_accuracy_score": 7
+        }],
+        "today": "2026-08-16",
+        "due_count": 0,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_only_everyday_sessions",
+      "output_canon": "{\"priority\":\"warmup\",\"title\":\"2-minute warm-up chat\",\"reason\":\"You already know English \u2014 let's just get it out of your mouth. No scores, no pressure.\",\"cta\":\"Start your warm-up\",\"duration_minutes\":2,\"weakest_metric\":null,\"weakest_score\":null}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-14T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-15T10:00:00",
+            "medical_accuracy_score": 7
+          }
+        ],
+        "today": "2026-08-16",
+        "due_count": -1,
+        "open_commitments": []
+      },
+      "fn": "build_daily_mission",
+      "project": "",
+      "id": "mission_negative_due_count_raises",
+      "output_canon": "{\"__raises__\":true}"
+    }
+  ],
+  "case_count": 6,
+  "module": "daily_mission"
+}

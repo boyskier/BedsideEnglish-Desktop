@@ -6,14 +6,14 @@
   "patient_name": "Ms. Wright",
   "age": 38,
   "gender": "female",
-  "chief_complaint": "fever, cough with yellow sputum, and focal lung crackles",
-  "hpi_details": "A 38-year-old female presents to the clinic with fever, cough with yellow sputum, and focal lung crackles. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to cap",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "fever, cough with yellow phlegm, and sharp right-sided chest pain",
+  "hpi_details": "38F with 3 days of fever up to 38.5°C, hard shaking chills, and cough with thick yellow-green phlegm, getting worse each day. Sharp pain in the lower right chest with deep breaths and coughing. Slightly short of breath when walking, not at rest. Very tired, thinking clearly, eating and drinking without vomiting. No sore throat or runny nose now. A coworker had a bad cold last week.",
+  "ideas": "She thinks a nasty head cold she caught from her coworker traveled into her chest and turned into severe acute bronchitis.",
+  "concerns": "She is worried that she will be admitted to the hospital, leaving nobody to care for her two young children as a single mother.",
+  "expectations": "She hopes to receive a chest X-ray and a prescription for oral antibiotics so she can recover safely at home.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Accountant; divorced, single mother living with two young children; never smoked; wine once or twice a month",
   "investigation_events": [
     {
       "id": "urgent_pneumonia_workup",
@@ -53,37 +53,40 @@
   "clinical_knowledge": {
     "topic": "Community-Acquired Pneumonia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Community-Acquired Pneumonia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Community-Acquired Pneumonia: Oral Amoxicillin 1g TID or Doxycycline for 5 days, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever, fast heart rate, and focal crackles suggest pneumonia. Yellow phlegm alone does not, because viral bronchitis causes it too.",
+      "Site of care depends on CURB-65 or PSI, oxygen level, ability to take tablets, and support at home. Her score is low, but she has no other adult at home.",
+      "A healthy adult treated at home can have amoxicillin 1 g three times daily or doxycycline 100 mg twice daily.",
+      "Treatment ends on stability, usually after 5 days, not on a clear X-ray."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: fever, cough with yellow sputum, and focal lung crackles",
-      "Key HPI features: A 38-year-old female presents to the clinic with fever, cough with yellow sputum, and focal lung crackles. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Vitals: Temp 38.5C, HR 102, RR 20, BP 122/78, SpO2 95% on room air. Focal inspiratory crackles and dullness to percussion over the right lower lung field. Chest X-ray shows right lower lobe consolidation. WBC 14,200/uL with left shift.",
+      "Chief Complaint: fever, cough with yellow phlegm, and sharp right-sided chest pain",
+      "Key HPI features: 38F with 3 days of fever up to 38.5°C, hard shaking chills, and cough with thick yellow-green phlegm, getting worse each day. Sharp pain in the lower right chest with deep breaths and coughing. Slightly short of breath when walking, not at rest. Very tired, thinking clearly, eating and drinking without vomiting. No sore throat or runny nose now. A coworker had a bad cold last week.",
+      "Objective/Exam findings: T 38.5°C, HR 102, BP 122/78, RR 20, SpO2 95% on room air. Dullness and inspiratory crackles over the right lower lung; other areas clear. Heart regular, no murmur. Neck supple, no rash. Chest X-ray: right lower-lobe consolidation with air bronchograms, no effusion. WBC 14.2 x10^3/mcL.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Community-Acquired Pneumonia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bronchitis without completing a comprehensive diagnostic workup."
+      "\"Every pneumonia needs a fluoroquinolone.\" Healthy outpatients do not. Those drugs are kept for other illness, allergy, or resistance.",
+      "\"A repeat X-ray is always needed.\" It is not needed in a young nonsmoker who recovers.",
+      "\"Yellow phlegm proves a bacterial infection.\" Color does not separate bacteria from viruses.",
+      "\"Azithromycin is enough by itself.\" In much of the US, pneumococcal resistance is too high for that."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe breathlessness or confusion."
+      "Calling it bronchitis and not taking a chest X-ray.",
+      "Sending her home without asking who will help if she gets worse at night.",
+      "Continuing the same tablets past 72 hours without improvement.",
+      "Starting doxycycline without a pregnancy test."
     ],
     "management_principles": [
-      "Plan for Community-Acquired Pneumonia: Oral Amoxicillin 1g TID or Doxycycline for 5 days",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Amoxicillin 1 g three times daily for 5 days; doxycycline 100 mg twice daily is the alternative.",
+      "Test for influenza and COVID-19, and check kidney function.",
+      "Phone the next day; visit in 48-72 hours.",
+      "Agree on a childcare back-up plan and clear reasons to go to the hospital.",
+      "Vaccines after recovery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Chronic heart, lung, liver, or kidney disease, diabetes, alcoholism, cancer, or no spleen calls for combination treatment or a respiratory fluoroquinolone.",
+      "Earlier MRSA or Pseudomonas, or a hospital stay with IV antibiotics in the past 90 days, changes the drug choice.",
+      "The 2025 ATS guideline allows 3-4 days when a nonsevere patient is already stable; 5 days is still the usual choice."
     ],
     "source_refs": [
       {
@@ -93,25 +96,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: fever, cough with yellow sputum, and focal lung crackles\n\nA 38-year-old female presents to the clinic with fever, cough with yellow sputum, and focal lung crackles. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Vitals: Temp 38.5C, HR 102, RR 20, BP 122/78, SpO2 95% on room air. Focal inspiratory crackles and dullness to percussion over the right lower lung field. Chest X-ray shows right lower lobe consolidation. WBC 14,200/uL with left shift.",
-    "assessment": "Community-Acquired Pneumonia, right lower lobe; low-risk by CURB-65, appropriate for outpatient management.",
-    "plan": "Plan for Community-Acquired Pneumonia: Oral Amoxicillin 1g TID or Doxycycline for 5 days. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "38F, healthy, with 3 days of worsening fever, shaking chills, cough with yellow-green phlegm, and sharp right lower chest pain on breathing. Mild shortness of breath when walking, none at rest. No confusion, vomiting, or recent travel. No chronic illness, medicines, drug allergies, recent antibiotics, or hospital stay. Never smoked. Single mother of two young children with nobody else at home, so she fears admission.",
+    "objective": "T 38.5°C, HR 102, BP 122/78, RR 20, SpO2 95% on room air. Dullness and inspiratory crackles over the right lower lung; other areas clear. Heart regular, no murmur. Neck supple, no rash. Chest X-ray: right lower-lobe consolidation with air bronchograms, no effusion. WBC 14.2 x10^3/mcL.",
+    "assessment": "Community-acquired pneumonia of the right lower lobe, not severe, probably bacterial (Streptococcus pneumoniae most likely). CURB-65 is 0 from her clear thinking, RR 20, blood pressure, and age; blood urea is not back yet. SpO2 95% and she can drink, so home treatment is reasonable if she stays stable and has help. No risk factor for MRSA or Pseudomonas. DDx: influenza or COVID-19 with pneumonia, acute bronchitis (X-ray argues against it), pulmonary embolism (pleuritic pain and HR 102, less likely with consolidation and fever).",
+    "plan": "1. Amoxicillin 1 g by mouth three times daily for 5 days, first dose today. No drug allergy, no chronic illness, no antibiotics in the past 90 days. 2. If amoxicillin does not suit her: doxycycline 100 mg twice daily, after a pregnancy test. Use azithromycin alone only where pneumococcal resistance to macrolides is under 25%. 3. Today: influenza and COVID-19 tests, basic metabolic panel, and a urine pregnancy test before doxycycline or any further imaging. If influenza is positive, add oseltamivir. Sputum and blood cultures are not needed for nonsevere pneumonia treated at home. 4. Watch her walk in the clinic. Send her to the hospital if SpO2 falls below 92%, RR reaches 30, systolic pressure is below 90, she becomes confused, vomits tablets, or blood urea is raised with other warning signs. 5. Fever and chest pain: acetaminophen or ibuprofen with food, so that she can breathe deeply. Drink enough, rest, and take deep breaths every hour. 6. Phone the next day and visit in 48-72 hours. Stop at 5 days only if she has had no fever for 48 hours and her heart rate, breathing, and eating are back to normal. If she is not better by 72 hours, repeat the exam and X-ray for effusion, abscess, or another diagnosis, and think of pulmonary embolism. 7. Children: ask today who could take them overnight if she gets worse. Offer a social worker's help, and write down one name and number. She should wear a mask near them and wash her hands. 8. Call 911 or go to the emergency department for shortness of breath at rest, blue lips, confusion, fainting, or coughing blood. 9. No repeat X-ray if she recovers fully: she is under 50 and has never smoked. The cough and tiredness may last several weeks. Flu and COVID-19 vaccines after recovery. Work note for this week."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Community-Acquired Pneumonia",
-    "Select appropriate diagnostic workup for Community-Acquired Pneumonia",
-    "Implement evidence-based management plan: Oral Amoxicillin 1g TID or Doxycycline for 5 days"
+    "Tell pneumonia from bronchitis with vital signs, focal findings, and X-ray",
+    "Use CURB-65, oxygen level, and home support to decide on home or hospital",
+    "Choose a first-line antibiotic for a healthy adult and say when it can stop",
+    "Make a safety plan with a single mother who fears admission"
   ],
   "teaching": {
     "diagnosis": "Community-Acquired Pneumonia",
-    "one_liner": "A bacterial lung infection causing fever, productive cough with colored sputum, and focal crackles on exam.",
+    "one_liner": "Infection of the lung itself, causing fever, cough with colored phlegm, chest pain on breathing, and focal crackles, confirmed by a new shadow on chest X-ray.",
     "differentials": [
-      "Bronchitis",
-      "Influenza"
+      "Acute bronchitis",
+      "Influenza or COVID-19",
+      "Pulmonary embolism",
+      "Pleural effusion or empyema"
     ],
     "red_flags": [
-      "Severe breathlessness or confusion"
+      "Shortness of breath at rest, RR 30 or more, or SpO2 below 92% — hospital care",
+      "Confusion or low blood pressure — sepsis",
+      "Not better after 72 hours of antibiotics — effusion, abscess, or wrong diagnosis",
+      "Coughing blood or a swollen leg — consider pulmonary embolism"
     ],
     "must_ask": [
       {
@@ -148,6 +157,194 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 102,
+      "rr": 20,
+      "spo2": 95,
+      "temp_c": 38.5
+    },
+    "history": [
+      {
+        "answer": "I have had a high fever and a bad cough with thick yellow phlegm for the past three days, and I feel completely exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started about three days ago and has been gradually getting worse each day.",
+        "topic": "Onset and duration of fever"
+      },
+      {
+        "answer": "The highest reading was 38.5 degrees Celsius on my digital thermometer yesterday. The fever is constant throughout the day and comes with severe shaking chills.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I took acetaminophen yesterday evening. It brought the fever down slightly for a couple of hours, but then it spiked right back up.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "I've been coughing frequently and bringing up thick, yellowish-green mucus, especially in the mornings.",
+        "topic": "Cough and sputum character"
+      },
+      {
+        "answer": "I feel slightly out of breath when I walk across the room or cough repeatedly, but I am not gasping for air when resting.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "I feel a sharp, catching pain on the lower right side of my chest whenever I take a deep breath or cough hard.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No, I don't have a sore throat, runny nose, or stuffy nose.",
+        "topic": "Upper respiratory symptoms"
+      },
+      {
+        "answer": "No burning when I urinate, no frequent urination, and no flank or back pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No nausea, vomiting, stomach cramps, or diarrhea. I'm not hungry, but I can drink and keep things down.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I have a mild, generalized headache from the fever, but my neck is not stiff and my thoughts are completely clear.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No skin rashes, insect bites, black scabs, or joint swelling and pain.",
+        "topic": "Rash and joint symptoms"
+      },
+      {
+        "answer": "I sweat a lot when the fever temporarily dips, but I haven't had chronic drenching night sweats or any weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't noticed any lumps or swelling in my neck, armpits, or groin.",
+        "topic": "Lymph node swelling"
+      },
+      {
+        "answer": "I haven't traveled outside the country recently, haven't gone hiking or done farm work, and don't have contact with animals.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "A coworker had a bad cold last week, and I sit right next to her. My kids are fine.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I have never had cancer, never received chemotherapy, and don't take steroids or immunosuppressants.",
+        "topic": "Immunosuppressive conditions"
+      },
+      {
+        "answer": "No heart conditions, artificial heart valves, or recent dental cleanings or procedures.",
+        "topic": "Heart disease and dental history"
+      },
+      {
+        "answer": "No, I haven't started any new prescription medications recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I'm divorced and I'm not seeing anyone right now. I've never used recreational drugs.",
+        "topic": "Sexual and substance history"
+      },
+      {
+        "answer": "I have always been healthy with no history of asthma, diabetes, hypertension, or other chronic illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, vitamins, or herbal supplements, just the over-the-counter acetaminophen yesterday.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or seasonal allergens.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine at social dinners, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in an office as an accountant. I'm a single mother, and I live in an apartment with my two young kids.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both my parents and my older brother are alive and healthy with no history of chronic lung disease.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started two weeks ago and I'm regular, every 28 days. I haven't had sex in several months, so I can't be pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      },
+      {
+        "answer": "I thought the bad cold from my coworker settled in my chest and turned into bronchitis. I'm really worried that I'll have to be admitted, because there's nobody else at home to look after my two young kids. I was hoping for a chest X-ray and antibiotic pills so I can get better at home.",
+        "topic": "Patient ideas, concerns, and expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 102 beats per minute, respiratory rate 20 breaths per minute, temperature 38.5°C, oxygen saturation 95% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Pharyngeal mucosa is normal and pink without erythema, exudate, or tonsillar swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral tympanic membranes are intact, translucent, and pearly gray without erythema or effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submental, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion over the right lower lung field; resonant over all other lung zones.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Focal inspiratory crackles over the right lower lung base; clear breath sounds bilaterally in upper and mid lung fields.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardia with regular rhythm; normal S1 and S2 with no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender without guarding, rebound tenderness, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and dry skin with no petechiae, rashes, purpura, or eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full passive flexion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

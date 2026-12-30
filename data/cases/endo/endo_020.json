@@ -8,12 +8,12 @@
   "gender": "female",
   "chief_complaint": "elevated routine blood sugar screening during pregnancy",
   "hpi_details": "28F G1P0 at 26 weeks gestation with abnormal 3-hour OGTT. Requires dietary counseling and blood glucose monitoring protocol.",
-  "ideas": "thinks this is related to gestational diabetes mellitus",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "ideas": "She thinks the abnormal blood sugar reading was caused by a large bowl of ice cream she ate the evening before the test.",
+  "concerns": "She is worried that having high blood sugar could harm her baby's development or cause serious birth complications.",
+  "expectations": "She hopes she can manage the sugar levels through dietary changes alone without needing daily insulin injections.",
   "pmh": "Hypertension, mild dyslipidemia",
-  "medications": "Lisinopril 10mg daily",
-  "social_hx": "Non-smoker, social drinker, employed full-time",
+  "medications": "Labetalol 200mg twice daily",
+  "social_hx": "Non-smoker, no alcohol during this pregnancy (occasional wine before), employed full-time",
   "available_results": [
     {
       "id": "ogtt_fasting",
@@ -55,39 +55,40 @@
   "clinical_knowledge": {
     "topic": "Gestational Diabetes Mellitus evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Gestational Diabetes Mellitus is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes starting medical nutrition therapy with structured self-monitoring of blood glucose, adding insulin if glycemic targets are not met, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Placental hormones cause insulin resistance, which rises in the second half of pregnancy.",
+      "On the 100 g test, two or more high values make the diagnosis. She has three.",
+      "High maternal glucose reaches the baby, who makes more insulin and grows large. After birth the baby can have low glucose.",
+      "Chronic hypertension and diabetes together give a high risk of preeclampsia."
     ],
     "diagnostic_clues": [
       "Chief Complaint: elevated routine blood sugar screening during pregnancy",
       "Key HPI features: 28F G1P0 at 26 weeks gestation with abnormal 3-hour OGTT. Requires dietary counseling and blood glucose monitoring protocol.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Gestational Diabetes Mellitus.",
+      "Objective/Exam findings: 26 weeks pregnant. Vitals: BP 132/84, HR 78, T 36.8 C. Fundal height 26 cm; uterus soft and not tender. Reflexes 2+ without clonus. Trace ankle swelling. 100 g oral glucose tolerance test: fasting 97 (<95), 1 hour 186 (<180), 2 hours 161 (<155), 3 hours 132 (<140) mg/dL.",
       "Relevant background/PMH: Hypertension, mild dyslipidemia",
-      "Current medications: Lisinopril 10mg daily"
+      "Current medications: Labetalol 200mg twice daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Gestational Diabetes Mellitus.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pre-existing (pregestational) diabetes without completing a comprehensive diagnostic workup."
+      "\"A bowl of ice cream the night before caused the result.\" One evening's dessert does not explain three high values, including the fasting one.",
+      "\"Insulin will harm the baby.\" Insulin hardly crosses the placenta. High glucose is the danger.",
+      "\"It ends at birth, so no more tests are needed.\" She has a high risk of later type 2 diabetes and needs testing after birth."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Very high glucose readings — increases risk of macrosomia and needs prompt insulin consideration."
+      "Giving lisinopril or losartan in pregnancy; they can damage the baby's kidneys and cause death.",
+      "Waiting for weeks with high fasting readings without starting insulin.",
+      "Advising a very low-carbohydrate or starvation diet, which can cause ketosis.",
+      "Treating headache or upper belly pain as normal pregnancy symptoms in a woman with hypertension."
     ],
     "management_principles": [
-      "Start medical nutrition therapy and structured self-monitoring of blood glucose (fasting and postprandial), adding insulin if glycemic targets are not consistently met",
-      "Refer to Maternal-Fetal Medicine/obstetrics for fetal growth monitoring and delivery planning, and provide comprehensive patient counseling",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Dietitian visit, activity, and glucose checks when fasting and after meals.",
+      "Insulin if readings stay above fasting 95, 1 hour 140, or 2 hours 120 mg/dL.",
+      "Continue labetalol, keep BP below 140/90, and start aspirin 81 mg daily before 28 weeks if there is no contraindication.",
+      "HbA1c, preeclampsia baseline tests, and fetal growth ultrasound.",
+      "75 g glucose tolerance test 4-12 weeks after birth."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "HbA1c of 6.5% or higher suggests diabetes from before pregnancy.",
+      "HbA1c is lower in pregnancy, so a normal value does not replace the glucose tolerance test.",
+      "Labetalol is not suitable for women with asthma; nifedipine is an alternative."
     ],
     "source_refs": [
       {
@@ -98,9 +99,9 @@
   },
   "reference_soap": {
     "subjective": "Patient presenting with symptoms of Gestational Diabetes Mellitus: elevated routine blood sugar screening during pregnancy. 28F G1P0 at 26 weeks gestation with abnormal 3-hour OGTT. Requires dietary counseling and blood glucose monitoring protocol.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Gestational Diabetes Mellitus.",
-    "assessment": "Gestational Diabetes Mellitus, confirmed by an abnormal 3-hour oral glucose tolerance test at 26 weeks gestation.",
-    "plan": "Start medical nutrition therapy and structured self-monitoring of blood glucose (fasting and 1- or 2-hour postprandial). Add insulin (or metformin per patient/provider preference) if glycemic targets are not consistently met. Refer to obstetrics/Maternal-Fetal Medicine for fetal growth surveillance and delivery planning, and arrange postpartum glucose tolerance testing given the future diabetes risk."
+    "objective": "26 weeks pregnant. Vitals: BP 132/84, HR 78, T 36.8 C. Fundal height 26 cm; uterus soft and not tender. Reflexes 2+ without clonus. Trace ankle swelling. 100 g oral glucose tolerance test: fasting 97 (<95), 1 hour 186 (<180), 2 hours 161 (<155), 3 hours 132 (<140) mg/dL.",
+    "assessment": "Gestational diabetes at 26 weeks: 3 of 4 values on the 100 g glucose tolerance test are high (2 are enough). Thirst and frequent urination, chronic hypertension, and a mother with type 2 diabetes mean that diabetes from before pregnancy must be excluded with HbA1c. Chronic hypertension treated with labetalol, BP 132/84 today. Hypertension and diabetes both raise her risk of preeclampsia; no aspirin is recorded.",
+    "plan": "1. Explain that the ice cream did not cause this. Pregnancy hormones make insulin work less well. Good control protects her baby. 2. Dietitian visit within days: three meals and planned snacks, whole-grain rice or bread in measured portions, and water in place of smoothies and sweet drinks. Walk about 30 minutes on most days. 3. Check glucose when fasting and after each meal. Targets: fasting below 95, 1 hour below 140, or 2 hours below 120 mg/dL. Review the readings within 1-2 weeks. 4. If readings stay above target, start insulin; it is the first choice because it hardly crosses the placenta. Metformin crosses the placenta and is an alternative if she cannot use insulin. Teach her to treat low glucose, and warn that labetalol can hide a fast heartbeat. 5. HbA1c today to look for diabetes from before pregnancy. If present, add an eye examination and kidney tests. 6. Continue labetalol 200 mg twice daily and keep BP below 140/90. Home BP readings. Do not use lisinopril, losartan, or a statin. 7. Start aspirin 81 mg daily now, before 28 weeks, unless she already takes it or has an allergy or bleeding risk. Get baseline platelets, creatinine, liver enzymes, and urine protein. 8. Obstetrics or Maternal-Fetal Medicine: fetal growth ultrasound in the third trimester, fetal testing from about 32 weeks, and delivery usually at 37-39 weeks because she takes medicine for hypertension. 9. After birth: check the baby's glucose, encourage breastfeeding, and do a 75 g glucose tolerance test at 4-12 weeks. Repeat diabetes screening every 1-3 years. 10. Go to labor and delivery now for severe headache, vision change, upper belly pain, BP of 160/110 or higher, bleeding, fluid leak, regular contractions, or less fetal movement. Call the same day for repeated glucose above 200 mg/dL or vomiting."
   },
   "learning_objectives": [
     "Recognize clinical features and diagnostic criteria of Gestational Diabetes Mellitus",
@@ -158,6 +159,181 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/84",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I was told my routine blood sugar test came back high at my prenatal checkup, so they sent me here to get it checked out.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I am currently 26 weeks pregnant with my first baby, and my due date is in about three and a half months. I have been attending all my regular prenatal appointments.",
+        "topic": "Gestational age and prenatal care"
+      },
+      {
+        "answer": "No, nothing like that happened. I haven't fallen, injured my belly, exercised heavily, or had any problems after sex.",
+        "topic": "Triggering events or trauma"
+      },
+      {
+        "answer": "No, I have not had any vaginal bleeding, spotting, blood clots, or passing of tissue.",
+        "topic": "Vaginal bleeding"
+      },
+      {
+        "answer": "No, my stomach feels relaxed and comfortable. I haven't had any cramping, belly pain, or contractions.",
+        "topic": "Abdominal pain or contractions"
+      },
+      {
+        "answer": "No, I haven't noticed any leaking of watery fluid or strange discharge from down below.",
+        "topic": "Vaginal fluid leakage"
+      },
+      {
+        "answer": "The baby has been kicking and moving actively every day, just as usual.",
+        "topic": "Fetal movement"
+      },
+      {
+        "answer": "No, I haven't had any severe headaches, blurred vision, spots in my eyes, pain in my upper belly, or sudden swelling in my face or hands.",
+        "topic": "Preeclampsia symptoms"
+      },
+      {
+        "answer": "No, I don't feel dizzy, faint, short of breath, or like my heart is beating fast.",
+        "topic": "Dizziness or shortness of breath"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or foul-smelling vaginal discharge.",
+        "topic": "Fever or foul discharge"
+      },
+      {
+        "answer": "My anatomy scan a few weeks ago was completely normal. The doctor said the placenta was in a safe position and the baby was growing on schedule.",
+        "topic": "Prior ultrasound findings"
+      },
+      {
+        "answer": "My earlier blood and urine checks were normal, but my clinic called me after the three-hour sweet drink test and said my blood sugar numbers were elevated.",
+        "topic": "Prenatal screening results"
+      },
+      {
+        "answer": "Now that I think about it, I have been feeling thirstier than usual and using the bathroom more frequently. I've gained about 8 kilograms so far during this pregnancy.",
+        "topic": "Thirst urination and weight gain"
+      },
+      {
+        "answer": "This is my very first pregnancy, so I've never had any prior deliveries, miscarriages, or past pregnancy complications.",
+        "topic": "Obstetric history"
+      },
+      {
+        "answer": "I have chronic high blood pressure and mild high cholesterol, but I was never diagnosed with diabetes before getting pregnant.",
+        "topic": "Chronic medical conditions and habits"
+      },
+      {
+        "answer": "I have felt a little more tired in the afternoons, but I haven't had any blurry vision, shakiness, or extreme hunger.",
+        "topic": "Fatigue and vision changes"
+      },
+      {
+        "answer": "I usually eat three regular meals with rice or bread, but recently I've had stronger cravings for sweet fruit smoothies and bakery treats.",
+        "topic": "Dietary habits"
+      },
+      {
+        "answer": "I'm really worried that this will harm my baby or lead to dangerous complications during delivery.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I thought the test came back high just because I indulged in a big bowl of ice cream late the night before.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I was diagnosed with chronic high blood pressure about two years ago and was also told my cholesterol was slightly elevated.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never been admitted to the hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take labetalol 200 milligrams twice a day for my blood pressure, along with an over-the-counter prenatal vitamin.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to any medicines.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I used to have an occasional glass of wine before, but I stopped drinking alcohol completely as soon as I found out I was pregnant.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I work full-time as an office administrator, and I live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother has type 2 diabetes, and my father has high blood pressure.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period started about 26 weeks ago, and my cycles were always regular at 28 days before I conceived naturally.",
+        "topic": "Last menstrual period and cycle"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, well-appearing pregnant female in no acute distress, resting comfortably.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 132/84 mmHg, heart rate 78 beats/min, respiratory rate 16 breaths/min, temperature 36.8 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Normal pink conjunctivae without pallor; non-icteric sclerae.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs clear to auscultation bilaterally with vesicular breath sounds and no adventitious sounds.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Gravid abdomen consistent with a 26-week gestation; no surgical scars, rashes, or abdominal distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Fundal height measures 26 centimeters; uterus is soft and non-tender without contractions, guarding, or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Speculum examination shows a closed external cervical os with no active bleeding, pooling of amniotic fluid, or abnormal cervical discharge.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Trace bilateral pretibial edema without pitting; no calf tenderness or swelling.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ and symmetric at the patellar tendons bilaterally, with no clonus.",
+        "maneuver": "reflexes",
+        "response": "none"
       }
     ]
   }

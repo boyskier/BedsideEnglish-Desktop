@@ -7,12 +7,12 @@
   "age": 19,
   "gender": "female",
   "chief_complaint": "severe pounding headache, high fever, neck stiffness, and vomiting since yesterday",
-  "hpi_details": "Presents via emergency room with an acute 18-hour history of rapidly worsening, generalized pounding headache 10/10 accompanied by high spiking fever (39.5°C), repeated projectile vomiting, and extreme lethargy. Reports severe neck stiffness and inability to tolerate light in the room (photophobia), preferring to lie curled up with eyes closed under blankets. Roommate notes she has become increasingly drowsy and confused over the past 4 hours, muttering incoherently. No skin rash observed yet. Attends university and lives in crowded campus dormitories.",
+  "hpi_details": "History from her roommate, because the patient is drowsy and confused. An 18-hour history of rapidly worsening, constant, pounding headache 10/10, worst at the back of the head and neck, with fever above 39°C, shaking chills, and repeated forceful vomiting. Cannot bend her neck and cannot stand light or noise. Over the past 4 hours she has become increasingly drowsy and confused, muttering incoherently, and cannot get out of bed. No rash, weakness, seizure, or head injury seen. No red eyes or runny nose. Two acetaminophen and two ibuprofen tablets last night did not help. Lives in a crowded campus dormitory and missed her meningitis booster before college. The roommate is well.",
   "ideas": "roommate thinks she caught a severe flu or food poisoning from the campus cafeteria",
   "concerns": "roommate is terrified because she has never seen her friend so confused and unable to stand",
   "expectations": "roommate wants emergency IV antibiotics and ICU monitoring",
   "pmh": "none, healthy university student, missed her adolescent meningococcal booster vaccine",
-  "medications": "paracetamol 1g and ibuprofen 400mg with zero reduction in fever or headache",
+  "medications": "acetaminophen 1,000 mg and ibuprofen 400 mg last night, with no relief of fever or headache; no regular medicines",
   "social_hx": "university student living in residential dorms, non-smoker, drinks socially on weekends",
   "investigation_events": [
     {
@@ -22,7 +22,7 @@
       "availability_message": "Emergency imaging and initial CSF results are now available. Blood cultures were obtained without delaying empiric antibiotics and dexamethasone.",
       "results": [
         {"id": "ct_head", "test": "Non-contrast CT head", "value": "No mass lesion, obstructive hydrocephalus, or acute hemorrhage", "flag": "normal"},
-        {"id": "csf", "test": "Cerebrospinal fluid analysis", "value": "Cloudy fluid; opening pressure 31 cm H2O; WBC 1,840/uL (92% neutrophils); protein 1.9 g/L; CSF glucose 24 mg/dL with simultaneous serum glucose 102 mg/dL", "flag": "critical"},
+        {"id": "csf", "test": "Cerebrospinal fluid analysis", "value": "Cloudy fluid; opening pressure 31 cm H2O; WBC 1,840/uL (92% neutrophils); protein 190 mg/dL; CSF glucose 24 mg/dL with simultaneous serum glucose 102 mg/dL", "flag": "critical"},
         {"id": "csf_gram_stain", "test": "CSF Gram stain", "value": "Intracellular Gram-negative diplococci", "flag": "critical", "note": "Consistent with meningococcal meningitis; final cultures remain pending."}
       ]
     }
@@ -30,37 +30,40 @@
   "clinical_knowledge": {
     "topic": "Acute Bacterial Meningitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Bacterial Meningitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Bacterial meningitis is a medical emergency: obtain blood cultures if this does not delay treatment, then administer empiric antibiotics and dexamethasone immediately.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever, stiff neck, headache, and confusion are not always all present. Any two of them with a sick patient should start treatment.",
+      "Antibiotics come first. Every hour of delay raises the risk of death; CT and LP follow.",
+      "CSF in bacterial meningitis: cloudy, many neutrophils, high protein, and glucose far below the blood level. Gram-negative diplococci mean meningococcus.",
+      "Meningococcal disease can cause shock before any rash appears. Low BP and a fast pulse are sepsis."
     ],
     "diagnostic_clues": [
       "Chief Complaint: severe pounding headache, high fever, neck stiffness, and vomiting since yesterday",
-      "Key HPI features: Presents via emergency room with an acute 18-hour history of rapidly worsening, generalized pounding headache 10/10 accompanied by high spiking fever (39.5°C), repeated projectile vomiting, and extreme lethargy. Reports severe neck stiffness and inability to tolerate light in the room (photophobia), preferring to lie curled up with eyes closed under blankets. Roommate notes she has become increasingly drowsy and confused over the past 4 hours, muttering incoherently. No skin rash observed yet. Attends university and lives in crowded campus dormitories.",
-      "Objective/Exam findings: Vitals: temp 39.4°C, HR 126, BP 94/56, RR 24. Neurological exam: drowsy/confused (GCS 12: E3 V4 M5), marked nuchal rigidity, positive Kernig's sign and positive Brudzinski's sign. Complete skin check for non-blanching petechial or purpuric rash. Obtain blood cultures, FBC, coagulation studies, glucose, and lactate. Reduced consciousness is an indication for head CT before lumbar puncture; do not delay antimicrobials for imaging or LP. CSF, when safe to obtain, may be turbid with neutrophil pleocytosis, high protein, and low CSF:serum glucose ratio. Gram stain may show Neisseria meningitidis or Streptococcus pneumoniae.",
+      "Key HPI features: History from her roommate, because the patient is drowsy and confused. An 18-hour history of rapidly worsening, constant, pounding headache 10/10, worst at the back of the head and neck, with fever above 39°C, shaking chills, and repeated forceful vomiting. Cannot bend her neck and cannot stand light or noise. Over the past 4 hours she has become increasingly drowsy and confused, muttering incoherently, and cannot get out of bed. No rash, weakness, seizure, or head injury seen. No red eyes or runny nose. Two acetaminophen and two ibuprofen tablets last night did not help. Lives in a crowded campus dormitory and missed her meningitis booster before college. The roommate is well.",
+      "Objective/Exam findings: Temp 39.4°C, HR 126, BP 94/56, RR 24, SpO2 98% on room air. Drowsy, disoriented to time and place, GCS 12 (E3 V4 M5). Severe neck stiffness, Kernig and Brudzinski signs positive. No petechiae or purpura. Pupils equal and reactive, no papilledema. No gross cranial nerve deficit, moves all limbs equally, reflexes 2+, plantar responses flexor. CT head: no mass, hydrocephalus, or bleeding. CSF: cloudy, opening pressure 31 cm H2O, WBC 1,840/uL (92% neutrophils), protein 190 mg/dL, glucose 24 mg/dL (serum 102). Gram stain: intracellular Gram-negative diplococci. Blood and CSF cultures pending.",
       "Relevant background/PMH: none, healthy university student, missed her adolescent meningococcal booster vaccine",
-      "Current medications: paracetamol 1g and ibuprofen 400mg with zero reduction in fever or headache"
+      "Current medications: acetaminophen 1,000 mg and ibuprofen 400 mg last night, with no relief of fever or headache; no regular medicines"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bacterial Meningitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Viral (aseptic) meningitis without completing a comprehensive diagnostic workup."
+      "\"No rash, so it is not meningococcal.\" Many patients with meningococcal meningitis have no rash at first.",
+      "\"Wait for the CT before antibiotics.\" Draw cultures, treat, then scan.",
+      "\"The whole class needs antibiotics.\" Only close contacts do: roommates, partners, and people exposed to saliva."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Increasing drowsiness and confusion — rapid deterioration signaling need for immediate antibiotics."
+      "Delaying antibiotics for CT, LP, or transfer.",
+      "Treating BP 94/56 as normal for a young woman and missing septic shock.",
+      "Doing an LP during shock, a spreading purpuric rash, or a clotting problem.",
+      "Caring for her without a mask, or letting the roommate go home without preventive treatment."
     ],
     "management_principles": [
-      "Medical/neurological emergency: administer empiric high-dose IV antibiotics immediately after blood cultures (or before hospital transfer if in community with non-blanching rash: IV/IM benzylpenicillin 1.2g or ceftriaxone 2g)",
-      "In hospital: IV ceftriaxone 2g every 12 hours plus IV dexamethasone 10mg every 6 hours (must be given immediately before or with the first antibiotic dose to prevent inflammatory hearing loss and neurological sequelae)"
+      "Blood cultures, dexamethasone 10 mg IV, ceftriaxone 2 g IV, and vancomycin at once.",
+      "Fluids 30 mL/kg, norepinephrine if MAP is below 65, and ICU.",
+      "Droplet isolation for 24 hours of effective treatment.",
+      "Health department call and contact treatment within 24 hours.",
+      "Hearing test before discharge."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Over 50, pregnant, or weak immunity: add ampicillin for Listeria.",
+      "CT before LP: reduced consciousness, focal signs, papilledema, recent seizure, or weak immunity.",
+      "Odd behavior, seizures, or lymphocytes in CSF with a negative Gram stain: add IV acyclovir for herpes encephalitis."
     ],
     "source_refs": [
       {
@@ -70,20 +73,20 @@
     ]
   },
   "reference_soap": {
-    "subjective": "19F dormitory student presents with acute meningeal syndrome over 18 hours: severe headache, high fever, photophobia, nuchal rigidity, vomiting, and acute altered mental status.",
-    "objective": "Vitals: temp 39.4°C, HR 126, BP 94/56, RR 24. Neurological exam: drowsy/confused (GCS 12: E3 V4 M5), marked nuchal rigidity, positive Kernig's sign (pain/resistance on knee extension with hip flexed) and positive Brudzinski's sign (involuntary hip/knee flexion when neck passively flexed). Complete skin check: strip patient completely to inspect for non-blanching petechial or purpuric rash (tumbler test). Check fundoscopy for papilloedema before lumbar puncture. Bloods: urgent peripheral blood cultures x2 sets, FBC (leukocytosis >20), CRP >150, coagulation, blood glucose (need concomitant blood glucose for CSF comparison), lactate. Lumbar Puncture (CRITICAL SAFETY RULE: perform LP immediately UNLESS contraindications present: GCS <11, focal neurological signs, papilloedema, seizures, or purpuric rash indicating meningococcemia -> if contraindicated, perform emergency CT brain first but NEVER delay antibiotics for imaging/LP). CSF analysis: cloudy/turbid appearance, elevated opening pressure, neutrophil pleocytosis (>1000 cells/uL), high protein (>1.5 g/L), and low CSF:serum glucose ratio (<0.4). Gram stain showing Gram-negative diplococci (Neisseria meningitidis) or Gram-positive cocci (Streptococcus pneumoniae).",
-    "assessment": "Acute Bacterial Meningitis (likely Neisseria meningitidis given dormitory risk and age, or Streptococcus pneumoniae). DDx: viral/aseptic meningitis (clear CSF, lymphocyte predominant, normal glucose), subarachnoid haemorrhage, herpes simplex encephalitis (temporal lobe signs/seizures), cerebral abscess.",
-    "plan": "Medical/neurological emergency: obtain blood cultures if this does not delay treatment, then administer empiric IV antibiotics and dexamethasone immediately. For an immunocompetent adult, use ceftriaxone (or cefotaxime) plus vancomycin; add ampicillin if age over 50 years or immunocompromised for Listeria coverage. Obtain head CT before lumbar puncture when reduced consciousness or other risk factors are present, but do not delay antimicrobials. Notify public health and arrange contact prophylaxis only if meningococcal disease is suspected or confirmed."
+    "subjective": "History from her roommate. 19F college freshman in a crowded dorm with 18 hours of worsening severe headache, fever, chills, neck stiffness, light and noise sensitivity, and repeated vomiting, and 4 hours of drowsiness and confusion. No rash, seizure, or head injury seen. Healthy, no regular medicines, no drug allergies, missed her meningococcal booster.",
+    "objective": "Temp 39.4°C, HR 126, BP 94/56, RR 24, SpO2 98% on room air. Drowsy, disoriented to time and place, GCS 12 (E3 V4 M5). Severe neck stiffness, Kernig and Brudzinski signs positive. No petechiae or purpura. Pupils equal and reactive, no papilledema. No gross cranial nerve deficit, moves all limbs equally, reflexes 2+, plantar responses flexor. CT head: no mass, hydrocephalus, or bleeding. CSF: cloudy, opening pressure 31 cm H2O, WBC 1,840/uL (92% neutrophils), protein 190 mg/dL, glucose 24 mg/dL (serum 102). Gram stain: intracellular Gram-negative diplococci. Blood and CSF cultures pending.",
+    "assessment": "Acute bacterial meningitis, almost certainly meningococcal: Gram-negative intracellular diplococci, cloudy CSF with 1,840 white cells (92% neutrophils), CSF glucose 24 with serum glucose 102 mg/dL, and high opening pressure. Cultures are pending. BP 94/56, HR 126, and RR 24 mean probable meningococcal sepsis with early shock, even without a rash. GCS 12 means she needs ICU care and close airway watch. CT shows no mass or bleeding. Viral meningitis and herpes encephalitis do not fit this Gram stain.",
+    "plan": "1. Droplet isolation now (private room, masks), until 24 hours after the first effective antibiotic dose. 2. Treatment never waits for CT, LP, or results. Check that blood cultures x2 were drawn and that the first doses went in at once. If any dose is missing, give it now. 3. Ceftriaxone 2 g IV every 12 hours. Add vancomycin IV by weight and drug levels until culture confirms meningococcus that ceftriaxone treats, then stop it. She does not need ampicillin: that is for Listeria in patients over 50 or with weak immunity. Treat meningococcus for 7 days in total. 4. Dexamethasone 10 mg IV every 6 hours, first dose just before or with the first antibiotic. Stop it when culture confirms meningococcus; continue for 4 days only if pneumococcus is found. 5. Sepsis: lactate, CBC, creatinine, electrolytes, glucose, liver tests, PT/INR, fibrinogen, blood gas, and urine pregnancy test. Give 30 mL/kg of balanced crystalloid within 3 hours, rechecking after each bolus. If MAP stays below 65 mmHg, start norepinephrine without delay. 6. Admit to ICU. Check GCS, pupils, BP, and skin every 15-30 minutes at first. Call anesthesia or ICU for intubation if GCS is 8 or lower or falling, or she cannot protect her airway. Treat seizures at once. New purpura, bleeding, or limb color change means severe sepsis with clotting failure: call the ICU attending immediately. 7. Keep the head of the bed at 30 degrees and correct low sodium or glucose. A blown pupil, slow pulse with high BP, or falling GCS: treat raised brain pressure, repeat CT, and call neurosurgery. 8. She cannot consent now, so treat her as an emergency. Call her parents or other next of kin today and explain clearly how serious this is. 9. Phone the local health department now; do not wait for culture. Give preventive treatment within 24 hours to the roommate, partners, anyone who shared saliva in the 7 days before she fell ill, and staff exposed to airway secretions: ciprofloxacin 500 mg by mouth once (not in areas with resistant strains), or ceftriaxone 250 mg IM once (also right in pregnancy), or rifampin 600 mg every 12 hours for 2 days. Classmates who only shared a classroom do not need it. 10. Tell the roommate to come to the ED at once for fever, headache, or rash, even after preventive treatment. 11. Repeat LP if she is not better after 48 hours of treatment. Hearing test before discharge. MenACWY and MenB vaccines and complement testing after recovery. Clinic visit in 2-4 weeks to check hearing, memory, mood, and return to class."
   },
   "learning_objectives": [
-    "Recognise the acute meningeal triad (headache, fever, nuchal rigidity) and check for Kernig's/Brudzinski's signs and non-blanching purpura",
-    "Execute the absolute emergency priority: administer IV ceftriaxone and dexamethasone immediately without delaying for lumbar puncture or CT imaging if signs of raised ICP/sepsis exist",
-    "Interpret classical CSF patterns of bacterial vs viral meningitis (turbid, neutrophilic, high protein, low glucose ratio <0.4)",
-    "Coordinate immediate public health notification and antibiotic chemoprophylaxis for close household/dormitory contacts"
+    "Recognize fever, headache, stiff neck, and confusion as bacterial meningitis, check the whole skin for purpura, and take the history from a companion when the patient is confused",
+    "Give antibiotics and dexamethasone at once after blood cultures, without waiting for CT or lumbar puncture, and treat shock with fluids and early norepinephrine",
+    "Read CSF results in bacterial meningitis: cloudy, neutrophils, high protein, low glucose, and Gram stain",
+    "Start droplet isolation, call the health department, and arrange preventive antibiotics for close contacts only within 24 hours"
   ],
   "teaching": {
     "diagnosis": "Acute Bacterial Meningitis",
-    "one_liner": "A rapidly progressive bacterial infection of the meninges — especially dangerous in crowded dormitory settings — causing fever, severe headache, neck stiffness, and declining consciousness within hours; antibiotics must never be delayed for tests.",
+    "one_liner": "A bacterial infection of the lining of the brain that can kill within hours. It causes fever, severe headache, a stiff neck, and confusion, and spreads in places such as dormitories. Antibiotics must never wait for tests.",
     "differentials": [
       "Viral (aseptic) meningitis",
       "Subarachnoid hemorrhage",
@@ -91,7 +94,11 @@
       "Cerebral abscess"
     ],
     "red_flags": [
-      "Increasing drowsiness and confusion — rapid deterioration signaling need for immediate antibiotics"
+      "Increasing drowsiness or confusion — brain swelling or sepsis; ICU now",
+      "Low blood pressure with a fast pulse — septic shock, even without a rash",
+      "Purple spots that do not fade when pressed — meningococcal sepsis",
+      "Seizure, unequal pupils, or a falling GCS — raised pressure in the brain",
+      "Fever or headache in a close contact — treat as a new case"
     ],
     "must_ask": [
       {
@@ -107,7 +114,7 @@
       },
       {
         "objective": "Neck stiffness and photophobia",
-        "say": "Is it painful to move your neck, and does light bother you?",
+        "say": "Does she have a stiff neck, and does light bother her?",
         "domains": [
           "character"
         ]
@@ -136,6 +143,197 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "94/56",
+      "hr": 126,
+      "rr": 24,
+      "spo2": 98,
+      "temp_c": 39.4
+    },
+    "history": [
+      {
+        "answer": "She has a terrible headache and a high fever, and now she isn't making sense. I'm her roommate.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started yesterday afternoon, about 18 hours ago. It got much worse within a few hours.",
+        "topic": "Onset speed"
+      },
+      {
+        "answer": "She told me she's never had a headache like this before.",
+        "topic": "Previous headache history"
+      },
+      {
+        "answer": "She said it was all over her head, but worst at the back, and down into her neck.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "She called it a pounding pain. Last night she said it was ten out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "It hasn't stopped at all since it began. It just keeps getting worse.",
+        "topic": "Pain course and timing"
+      },
+      {
+        "answer": "She cries out if she moves her head. Nothing makes it better.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, she didn't mention any flashing lights or warning signs first.",
+        "topic": "Headache aura"
+      },
+      {
+        "answer": "Yes, she's been throwing up again and again since last night. It comes out with a lot of force.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "Yes. She hides under the blanket when I turn on the light, and noise makes it worse too.",
+        "topic": "Light and sound sensitivity"
+      },
+      {
+        "answer": "No, her eyes aren't red or watery, and she doesn't have a runny nose.",
+        "topic": "Autonomic symptoms"
+      },
+      {
+        "answer": "Yes, she's been shaking with chills. I took her temperature at the dorm, and it was over 39.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "She says her neck is stiff, and she can't put her chin down. I haven't seen any spots on her skin.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "She moves her arms and legs the same on both sides. But she's been very sleepy and confused for about four hours. She mumbles and doesn't make sense. She hasn't had a seizure.",
+        "topic": "Weakness numbness and confusion"
+      },
+      {
+        "answer": "She didn't say anything about blurry or double vision. She just can't stand the light.",
+        "topic": "Vision changes and eye pain"
+      },
+      {
+        "answer": "No, she hasn't hit her head or had an accident.",
+        "topic": "Recent head trauma"
+      },
+      {
+        "answer": "She took two acetaminophen and two ibuprofen last night, but they didn't help at all.",
+        "topic": "Painkiller response and frequency"
+      },
+      {
+        "answer": "No, she'd been sleeping fine, and she wasn't drinking. Nothing unusual happened.",
+        "topic": "Triggers and precipitating factors"
+      },
+      {
+        "answer": "No, she doesn't have high blood pressure, and she doesn't take blood thinners.",
+        "topic": "Blood pressure and anticoagulants"
+      },
+      {
+        "answer": "I feel fine. We don't have a gas heater or anything like that in the room.",
+        "topic": "Household symptoms and heating"
+      },
+      {
+        "answer": "No, she doesn't have cancer or HIV, and she doesn't take anything that weakens her immune system.",
+        "topic": "Cancer and immune status"
+      },
+      {
+        "answer": "She had her childhood shots, but she told me she missed the meningitis booster before college.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "She's always been healthy, as far as I know.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I don't think she's ever had surgery or stayed in a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Just the acetaminophen and ibuprofen last night. She doesn't take anything every day.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, she's told me she has no allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, she's never smoked or vaped.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She has one or two beers on some weekends. She hasn't had any this week.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "She's a freshman. We share a room in a crowded dorm.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I don't know of anything like that in her family. You can call her parents; I have their number.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "Her period was about two weeks ago. She told me before that she couldn't be pregnant.",
+        "topic": "Menstrual history and pregnancy"
+      },
+      {
+        "answer": "I thought it was a bad flu or food poisoning. But now she can't get up and she's talking nonsense. I'm terrified.",
+        "topic": "Ideas and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Acute distress, curled up on the gurney away from room light, shivering and noticeably drowsy.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 94/56 mmHg, pulse 126 beats/min, respiratory rate 24 breaths/min, temperature 39.4°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No petechiae, purpura, or other skin rashes visible across the entire body.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Drowsy and disoriented to time and place, opening eyes to voice with confused verbal responses, GCS 12 (E3 V4 M5).",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Severe resistance and neck stiffness upon passive neck flexion, with positive Kernig sign and positive Brudzinski sign.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Pupils equal and reactive to light; fundoscopy reveals clear optic disc margins without papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Face symmetric and eye movements full, with no gross cranial nerve deficit; detailed testing is limited because she is drowsy.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal tone. Moves all four limbs strongly and equally and localizes pain, but does not reliably follow commands, so formal strength testing is not possible.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes 2+ and symmetric bilaterally; plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness over the maxillary or frontal sinuses.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
       }
     ]
   }

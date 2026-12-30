@@ -6,7 +6,9 @@ import config
 from app import i18n, telemetry
 from app.i18n import t
 from app.db.queries import get_setting, set_setting
-from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH, get_experience, set_experience
+from app.practice_experience import (
+    ALL_FEATURES, EVERYDAY_ENGLISH, KOREAN_CPX, get_experience, set_experience,
+)
 from app.ui import widgets
 from app.voice.mic_level import pcm16_rms
 from app.voice.session_safety import QUIET_MIC_RMS_THRESHOLD
@@ -45,7 +47,8 @@ _TEXT_SIZE_LABELS = [
 
 class PreferencesWindow:
     def __init__(self, parent: tk.Widget, on_language_changed=None,
-                 on_appearance_changed=None, on_open_import=None):
+                 on_appearance_changed=None, on_open_import=None,
+                 on_experience_changed=None):
         self.win = tk.Toplevel(parent)
         self.win.title(t("prefs.title", "Preferences"))
         # No fixed geometry: let tk size the window to its content so nothing
@@ -58,6 +61,7 @@ class PreferencesWindow:
         self._test_level = 0.0
         self._on_language_changed = on_language_changed
         self._on_appearance_changed = on_appearance_changed
+        self._on_experience_changed = on_experience_changed
         self._on_open_import = on_open_import
         self._initial_values: dict = {}
         self._build_ui()
@@ -270,7 +274,18 @@ class PreferencesWindow:
             f, variable=self._experience_var, value=EVERYDAY_ENGLISH,
             text=t("prefs.practice_experience_everyday",
                    "Everyday English only — hides patient-communication tools"),
-        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8)
+        ).grid(row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 2))
+        # Korean on purpose (Android `PreferencesScreen`): the track is for Korean
+        # medical students. English history and reviews are kept, only hidden.
+        ttk.Radiobutton(
+            f, variable=self._experience_var, value=KOREAN_CPX,
+            text="한국 의사국시 CPX (한국어) — 한국어 표준화 환자와 CPX 스테이션 연습",
+        ).grid(row=3, column=0, columnspan=2, sticky="w", padx=8)
+        tk.Label(f, text="병력청취·신체진찰·환자교육·PPI와 진단·계획을 한국어로 채점합니다. "
+                         "영어 기록과 복습은 그대로 남습니다.",
+                 font=("Segoe UI", 8), foreground="#6b7280", wraplength=440,
+                 justify=tk.LEFT).grid(row=4, column=0, columnspan=2, sticky="w",
+                                       padx=28, pady=(0, 2))
 
     # ── §1 Providers & API keys ──────────────────────────────────────────────
 
@@ -892,9 +907,9 @@ class PreferencesWindow:
             row=2, column=0, columnspan=2, sticky="w", padx=8, pady=(4, 10))
 
         for label_key, label_default, url in [
-            ("prefs.about_website", "Website", "https://bedsideenglish.github.io/"),
+            ("prefs.about_website", "Website", "https://bedsideenglish.com/"),
             ("prefs.about_github", "GitHub", "https://github.com"),
-            ("prefs.about_privacy", "Privacy policy", "https://bedsideenglish.github.io/privacy.html"),
+            ("prefs.about_privacy", "Privacy policy", "https://bedsideenglish.com/privacy"),
         ]:
             link = tk.Label(f, text=t(label_key, label_default), font=("Segoe UI", 9, "underline"),
                             fg="#1d4ed8", cursor="hand2")
@@ -1132,7 +1147,9 @@ class PreferencesWindow:
         set_setting("pronunciation_analysis_enabled", "true" if self._pron_var.get() else "false")
         set_setting("mute_while_speaking", "true" if self._mute_speaking_var.get() else "false")
         set_setting("ai_speaking_pace", PACE_LABEL_TO_CODE.get(self._pace_var.get(), "normal"))
+        prev_experience = get_experience()
         set_experience(self._experience_var.get())
+        experience_changed = (prev_experience or ALL_FEATURES) != self._experience_var.get()
 
         # §5 new save-gated settings (Appendix C)
         set_setting("learner_audio_saving_enabled", "true" if self._learner_audio_var.get() else "false")
@@ -1211,6 +1228,10 @@ class PreferencesWindow:
         lang_changed = (new_lang_code != prev_lang)
         if lang_changed and self._on_language_changed:
             self._on_language_changed()
+        # The main window swaps its tabs for the chosen track (the Korean CPX
+        # track replaces Home and History; Everyday swaps the home tab).
+        if experience_changed and self._on_experience_changed:
+            self._on_experience_changed()
 
         msg = t("prefs.saved", "Settings saved.")
         if lang_changed:

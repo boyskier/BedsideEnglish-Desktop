@@ -7,48 +7,51 @@
   "age": 29,
   "gender": "male",
   "chief_complaint": "low-grade fever, dry hacking cough, and diffuse wheezing",
-  "hpi_details": "A 29-year-old male presents to the clinic with low-grade fever, dry hacking cough, and diffuse wheezing. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to atypical_pneumonia",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "hpi_details": "29M with 7 days of dry, hacking cough that has slowly increased, low-grade fever (about 37.8°C), and mild chills. It began with a scratchy throat and tiredness. Faint wheeze on breathing out and mild breathlessness on stairs, none at rest. Dull headache, ear fullness, and muscle fatigue. The cough disturbs his sleep; talking and deep breaths set it off. Several coworkers in his open-plan office have had a cough for 2 weeks. Acetaminophen and cold tablets did not help. No sputum, hemoptysis, sharp chest pain, runny nose, whoop, vomiting after coughing, or weight loss.",
+  "ideas": "He thinks he picked up a stubborn viral cough that has been going around his office and settled deep in his chest.",
+  "concerns": "He is worried that coughing non-stop will disrupt his client presentations next week and jeopardize an important project.",
+  "expectations": "He hopes to get a strong prescription cough suppressant and a medical note excusing him from speaking at meetings for a few days.",
+  "pmh": "No asthma, allergy, or other chronic disease. No surgery or hospital stay. No drug allergies.",
+  "medications": "Acetaminophen and cold tablets for a couple of days; no regular medicines, no antibiotic so far",
+  "social_hx": "Software designer in an open-plan office, lives alone. Never smoked or vaped. One or two beers on weekends.",
   "clinical_knowledge": {
-    "topic": "Atypical Pneumonia evaluation and management",
+    "topic": "Suspected Atypical Pneumonia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Atypical Pneumonia is essential for appropriate diagnostic workup and treatment.",
-      "Clinical history, severity assessment, and targeted testing must be interpreted together rather than relying on one symptom alone.",
-      "Assess severity, oxygenation, and chest imaging when pneumonia is suspected.",
-      "Management should follow local pathways and account for patient-specific comorbidity and clinical severity."
+      "Atypical pneumonia starts slowly with dry cough, headache, and tiredness; the patient often looks better than the X-ray.",
+      "Symptoms cannot separate it reliably from viral bronchitis. Crackles with fever justify a chest X-ray, and that decides about an antibiotic.",
+      "Mycoplasma has no cell wall, so penicillins and cephalosporins fail. Doxycycline or a macrolide works.",
+      "Complications outside the lung are uncommon but serious: painful mouth and eye sores, hemolytic anemia, and encephalitis."
     ],
     "diagnostic_clues": [
       "Chief complaint: low-grade fever, dry hacking cough, and diffuse wheezing",
-      "Key HPI features: A 29-year-old male presents to the clinic with low-grade fever, dry hacking cough, and diffuse wheezing. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/examination findings: Perform focused examination, vital-sign assessment, and diagnosis-specific investigations.",
-      "Relevant background/PMH: Unremarkable",
-      "Current medications: None"
+      "Key HPI features: 29M with 7 days of dry, hacking cough that has slowly increased, low-grade fever (about 37.8°C), and mild chills. It began with a scratchy throat and tiredness. Faint wheeze on breathing out and mild breathlessness on stairs, none at rest. Dull headache, ear fullness, and muscle fatigue. The cough disturbs his sleep; talking and deep breaths set it off. Several coworkers in his open-plan office have had a cough for 2 weeks. Acetaminophen and cold tablets did not help. No sputum, hemoptysis, sharp chest pain, runny nose, whoop, vomiting after coughing, or weight loss.",
+      "Objective/examination findings: BP 120/78, HR 84, RR 18, Temp 37.8°C, SpO2 98% on room air. Mildly tired, no distress. Eardrums normal. Throat mildly red. No enlarged nodes. Resonant on both sides; faint expiratory wheeze and scattered fine crackles on both sides, no bronchial breathing. Heart normal. No edema or clubbing. No chest X-ray or germ test yet.",
+      "Relevant background/PMH: No asthma, allergy, or other chronic disease. No surgery or hospital stay. No drug allergies.",
+      "Current medications: Acetaminophen and cold tablets for a couple of days; no regular medicines, no antibiotic so far"
     ],
     "common_misconceptions": [
-      "Assuming a mild or atypical presentation rules out Atypical Pneumonia.",
-      "Relying on a single normal test result to prematurely exclude serious pathology.",
-      "Equating transient symptom improvement with resolution of the underlying condition.",
-      "Failing to consider clinically important alternative diagnoses."
+      "\"He walks and works, so it cannot be pneumonia.\" Mycoplasma is often called walking pneumonia for this reason.",
+      "\"Any cough lasting a week needs an antibiotic.\" Viral bronchitis does not, and its cough often lasts 2-3 weeks.",
+      "\"Amoxicillin covers every pneumonia.\" It does not cover Mycoplasma, Chlamydia, or Legionella.",
+      "\"Wheeze means asthma.\" Infection can cause it for a time; test lung function if it persists."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation.",
-      "Prematurely discharging or reassuring the patient before appropriate assessment.",
-      "Starting treatment without considering contraindications, interactions, or organ function.",
-      "Ignoring critical warning signs: Hypoxaemia or severe dyspnoea."
+      "Prescribing a strong opioid cough medicine and missing a pneumonia.",
+      "Adding azithromycin to other QT-prolonging drugs without an ECG.",
+      "Continuing the same drug when fever lasts more than 72 hours.",
+      "Overlooking low oxygen, confusion, or a travel history that suggests Legionella."
     ],
     "management_principles": [
-      "Assess severity, oxygenation, and chest imaging when pneumonia is suspected.",
-      "Use local antimicrobial guidance after considering likely pathogens and patient-specific risk factors.",
-      "Escalate urgently for hypoxaemia, haemodynamic instability, or worsening respiratory distress."
+      "Chest X-ray and PCR tests before deciding on an antibiotic.",
+      "Pneumonia: doxycycline 100 mg twice daily for 5-7 days, or azithromycin for 5 days if there is no QT risk.",
+      "Clear X-ray: symptom relief only.",
+      "Work note, rest for the voice, and honest advice on how long the cough lasts.",
+      "Check at 48-72 hours; reassess if there is no improvement."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "High fever, diarrhea, confusion, or low sodium suggests Legionella and usually hospital care.",
+      "In pregnancy use azithromycin, not doxycycline.",
+      "A cough for more than 8 weeks needs a new work-up: asthma, pertussis, reflux, or tuberculosis."
     ],
     "source_refs": [
       {
@@ -58,27 +61,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: low-grade fever, dry hacking cough, and diffuse wheezing\n\nA 29-year-old male presents to the clinic with low-grade fever, dry hacking cough, and diffuse wheezing. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Obtain full vital signs including oxygen saturation and a focused respiratory examination; use chest imaging or pathogen testing selectively when it will change management or severity is uncertain.",
-    "assessment": "Acute respiratory illness; atypical pneumonia is possible, but viral bronchitis and asthma/reactive airways disease remain important alternatives pending examination and investigations.",
-    "plan": "Assess oxygenation and illness severity before deciding on outpatient care. Provide supportive care and safety-net instructions. If bacterial pneumonia is clinically diagnosed, select antimicrobial treatment under local guidance after checking allergies, pregnancy potential, interacting medicines, and individual risk factors; antibiotics are not routine for uncomplicated viral bronchitis. Arrange urgent emergency assessment for hypoxaemia, severe dyspnoea, confusion, hypotension, chest pain, or clinical deterioration."
+    "subjective": "29M with 7 days of increasing dry cough, low fever, mild chills, headache, ear fullness, and fatigue, with faint wheeze and mild breathlessness on stairs. Sick coworkers. Healthy, no asthma, never smoked, no antibiotic yet. Worried about client presentations next week; asks for a strong cough suppressant and a work note.",
+    "objective": "BP 120/78, HR 84, RR 18, Temp 37.8°C, SpO2 98% on room air. Mildly tired, no distress. Eardrums normal. Throat mildly red. No enlarged nodes. Resonant on both sides; faint expiratory wheeze and scattered fine crackles on both sides, no bronchial breathing. Heart normal. No edema or clubbing. No chest X-ray or germ test yet.",
+    "assessment": "Suspected atypical pneumonia, most likely Mycoplasma pneumoniae: slow onset over a week, dry cough, headache, tiredness, sick coworkers, young age, and crackles on both sides. Acute viral bronchitis is the main alternative, and only a chest X-ray can separate them, which decides about an antibiotic. Low risk: normal breathing rate, oxygen, blood pressure, and mental state (CRB-65 score 0). Typical bacterial pneumonia is less likely (no high fever, purulent sputum, or consolidation signs). A first asthma attack is possible because of the wheeze, and pertussis because of cough fits, though he has no whoop or vomiting. Influenza and COVID-19 must be tested.",
+    "plan": "1. Chest X-ray today, because crackles with a week of fever could mean pneumonia. 2. Throat or nasopharyngeal PCR for Mycoplasma, influenza, and COVID-19, and for pertussis if fits of coughing increase. Ask about travel, hotels, and hot tubs in the last 2 weeks: yes means a Legionella urine test. Offer an HIV test if pneumonia is confirmed and he has never had one. 3. If the X-ray shows pneumonia: doxycycline 100 mg by mouth twice daily for 5 days (7 if recovery is slow). It covers Mycoplasma and pneumococcus. Take it with a full glass of water, stay upright, and protect the skin from the sun; keep it apart from antacids and iron. 4. Alternative: azithromycin 500 mg on day 1, then 250 mg daily on days 2-5. Ask about fainting, a family history of sudden death, and drugs that prolong the QT interval first. If he is no better after 2-3 days on it, think of resistance (below 10% in the US, over 50% in parts of East Asia) and change to doxycycline. 5. If the X-ray is clear: this is bronchitis, and he needs no antibiotic. Amoxicillin alone does not work against Mycoplasma, which has no cell wall. 6. Cough: warm drinks and honey, dextromethorphan as on the package, or benzonatate 100 mg up to three times daily for a few days. Swallow it whole; a chewed capsule numbs the throat, and it is deadly for small children. No codeine. 7. Wheeze: albuterol inhaler, 2 puffs every 4-6 hours as needed for a few days. If wheeze or cough remains after 6-8 weeks, do spirometry for asthma. 8. Work: write a note for a few days at home, until 24 hours without fever and clearly better, then no long talks for some days. Suggest that a colleague presents or that he uses slides and a microphone. Wash hands and cover coughs. Be honest that the cough may last for weeks. 9. Contact after 48-72 hours, visit in 1 week. Emergency care for breathlessness at rest, SpO2 of 92% or lower, confusion, chest pain, or fainting. Come back the same day for sores of the mouth, eyes, or genitals, a spreading rash, dark urine, or yellow skin."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Atypical Pneumonia",
-    "Select appropriate diagnostic workup for Atypical Pneumonia",
-    "Implement severity-based evaluation, supportive care, and clinician-directed antimicrobial treatment only when bacterial pneumonia is diagnosed"
+    "Take a history that separates atypical pneumonia, bronchitis, pertussis, and asthma",
+    "Explain why a chest X-ray decides whether an antibiotic is needed",
+    "Choose doxycycline or azithromycin with dose, duration, and safety questions",
+    "Respond to requests for a strong cough suppressant and a work note"
   ],
   "teaching": {
-    "diagnosis": "Atypical Pneumonia",
-    "one_liner": "Lower respiratory infection with a predominantly dry cough and diffuse respiratory symptoms, often caused by atypical organisms.",
+    "diagnosis": "Suspected Atypical Pneumonia",
+    "one_liner": "Lung infection by organisms such as Mycoplasma, with slow onset, dry cough, headache, and tiredness; it does not respond to penicillins.",
     "differentials": [
-      "Viral bronchitis",
-      "Asthma exacerbation",
-      "Community-acquired bacterial pneumonia"
+      "Acute viral bronchitis",
+      "Influenza or COVID-19",
+      "Asthma",
+      "Pertussis",
+      "Pneumococcal pneumonia"
     ],
     "red_flags": [
-      "Hypoxaemia or severe dyspnoea",
-      "Confusion, hypotension, or clinical deterioration"
+      "SpO2 of 92% or lower, or breathlessness at rest — severe pneumonia",
+      "Confusion or low blood pressure — sepsis, Legionella, or encephalitis",
+      "Painful sores of the mouth, eyes, or genitals — severe skin and mucosal reaction",
+      "Dark urine or yellow skin — hemolytic anemia from Mycoplasma"
     ],
     "must_ask": [
       {
@@ -140,7 +148,7 @@
       },
       {
         "objective": "Response to prior antibiotics if any",
-        "say": "Have you tried any antibiotics already, and did they help?",
+        "say": "Have you already taken any antibiotics or cough medicine, and did they help?",
         "domains": [
           "medications",
           "relieving"
@@ -152,6 +160,188 @@
           "azithromycin",
           "treatment"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 84,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "I have had this dry, hacking cough and a low-grade fever that started about a week ago, and it has just been getting worse.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The cough started about seven days ago and has steadily grown more persistent each day.",
+        "topic": "Duration of cough"
+      },
+      {
+        "answer": "It started gradually like a mild scratchy throat and tiredness, and I have never had an illness like this before.",
+        "topic": "Onset and prior episodes"
+      },
+      {
+        "answer": "It is almost completely dry and hacking, with only an occasional speck of clear mucus.",
+        "topic": "Sputum characteristics"
+      },
+      {
+        "answer": "It bothers me throughout the whole day, though the coughing fits disrupt my sleep at night.",
+        "topic": "Diurnal variation and posture"
+      },
+      {
+        "answer": "I get nagging bouts of coughing, but I do not make a whooping noise when breathing in, and I have not vomited from coughing.",
+        "topic": "Paroxysmal cough and whoop"
+      },
+      {
+        "answer": "Talking for a long time or taking a deep breath triggers a fit, but cold air, dust, or animals do not set it off.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "I hear a faint wheezing whistle when I breathe out, and I feel a little winded walking up stairs, but I am not gasping at rest.",
+        "topic": "Wheezing and breathlessness"
+      },
+      {
+        "answer": "My forehead has felt warm with mild chills for the last few days, and my thermometer at home showed around thirty-seven point eight.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I have never coughed up any blood.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No, my weight has been completely steady and I have not had drenching night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "My chest muscles feel sore and tired from coughing so much, but there is no sharp stabbing pain when I take a breath.",
+        "topic": "Chest pain with breathing"
+      },
+      {
+        "answer": "I do not have a runny nose, nasal congestion, or any sensation of mucus dripping down the back of my throat.",
+        "topic": "Nasal symptoms and postnasal drip"
+      },
+      {
+        "answer": "No, I do not get any heartburn, sour fluid in my mouth, or food coming back up.",
+        "topic": "Heartburn and acid regurgitation"
+      },
+      {
+        "answer": "No, I have no shortness of breath when lying flat, and my feet and ankles are not swollen.",
+        "topic": "Orthopnea and leg swelling"
+      },
+      {
+        "answer": "No, I do not take blood pressure medications or any ACE inhibitors.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "I have never smoked cigarettes, e-cigarettes, or anything else in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I have never had tuberculosis, and as far as I know, I have never been exposed to anyone with it.",
+        "topic": "Tuberculosis contact"
+      },
+      {
+        "answer": "A couple of coworkers sharing our open-plan office have been coughing with a mild bug over the past two weeks.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I work as a software designer in an office, so I am not exposed to industrial dust, toxic fumes, mold, or birds.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I do not have asthma, eczema, seasonal allergies, or allergic rhinitis.",
+        "topic": "Allergic disease history"
+      },
+      {
+        "answer": "I have had a mild dull headache, slight ear fullness, and all-over muscle fatigue since this illness began.",
+        "topic": "Extrapulmonary symptoms"
+      },
+      {
+        "answer": "I tried some over-the-counter acetaminophen and cold tablets for a couple of days, but they did not help the cough, and I have not taken any antibiotics.",
+        "topic": "Response to prior treatments"
+      },
+      {
+        "answer": "I thought I just caught that lingering dry cough everyone at my office has been passing around. I'm worried this hacking cough will ruin my client presentations next week and make a terrible impression on my boss.",
+        "topic": "Ideas and concerns"
+      },
+      {
+        "answer": "I have always been healthy and have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications or herbal supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I only drink one or two beers on weekend social occasions, and never heavily.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I live alone in a residential apartment and work full-time in an IT office.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "Both of my parents are healthy with mild high blood pressure, and there is no family history of asthma or lung problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Young man appearing mildly fatigued with intermittent dry coughing, in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 84 beats per minute, respiratory rate 18 breaths per minute, temperature 37.8 degrees Celsius, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are clear with normal light reflexes and no erythema, fluid, or bullae.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa is pink without rhinorrhea; posterior pharynx shows mild erythema without exudates or cobblestoning.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Percussion is resonant bilaterally across all lung fields without localized dullness.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse faint expiratory wheezes and scattered fine end-inspiratory crackles heard bilaterally; no bronchial breathing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal first and second heart sounds, no audible murmurs or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, or peripheral edema noted on bilateral lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

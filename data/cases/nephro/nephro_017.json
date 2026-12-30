@@ -7,18 +7,19 @@
   "age": 60,
   "gender": "female",
   "chief_complaint": "swelling all over my body and frothy urine",
-  "hpi_details": "60F presents with 2 weeks of worsening swelling in her legs, hands, and face. She also notes her urine looks extremely foamy. She has a history of type 2 diabetes for 15 years.",
+  "hpi_details": "60F with type 2 diabetes for 15 years presents with 2 weeks of worsening swelling that started around her eyes and now involves her hands and both legs up to the thighs. She has gained about 6 kg. Her urine is very foamy, with slightly less of it in the last few days, but no blood. Her abdomen feels full. She gets a little short of breath on stairs but can lie flat and does not wake up breathless. No chest pain, no pain or swelling in only one leg, and no recent fever, sore throat, or NSAID use. Her blood sugar has not been well controlled, and her kidneys have not been checked for more than a year.",
   "ideas": "thinks she is retaining water",
   "concerns": "worried about heart failure",
   "expectations": "wants water pills",
-  "pmh": "Type 2 Diabetes, Hypertension",
-  "medications": "Metformin, Amlodipine",
+  "pmh": "Type 2 diabetes for 15 years, poorly controlled. Hypertension for 10 years. No known eye disease, liver disease, or surgery.",
+  "medications": "Metformin 500 mg twice daily, amlodipine 5 mg once daily",
   "social_hx": "Sedentary",
   "clinical_knowledge": {
-    "topic": "Nephrotic Syndrome (Diabetic Nephropathy)",
+    "topic": "Suspected Nephrotic Syndrome evaluation and management",
     "core_concepts": [
-      "Characterized by massive proteinuria (>3.5g/day), hypoalbuminemia, and severe edema.",
-      "Foamy urine is a hallmark of significant proteinuria."
+      "Nephrotic syndrome means heavy protein loss in the urine (more than 3.5 g/day), low blood albumin, and edema. Lipids are often high. Her 4+ dipstick suggests it; the urine ratio and albumin must confirm it.",
+      "Diabetic kidney disease usually shows slowly rising albumin loss over years, often with retinopathy. A sudden 2-week onset should make you look for another glomerular disease.",
+      "Edema with normal neck veins and clear lungs points away from heart failure and toward protein loss."
     ],
     "diagnostic_clues": [
       "Anasarca (generalized edema)",
@@ -26,17 +27,26 @@
       "Long-standing diabetes"
     ],
     "common_misconceptions": [
-      "Prescribing only diuretics without addressing the underlying proteinuria or adding ACEi/ARBs."
+      "\"She has diabetes, so this must be diabetic nephropathy.\" Other glomerular diseases are common in people with diabetes, and some need completely different treatment.",
+      "\"Water pills treat the disease.\" Diuretics only remove fluid. An ACE inhibitor or ARB and treatment of the cause reduce the protein loss.",
+      "\"A swollen patient needs only a heart workup.\" A simple urine dipstick can change the diagnosis in minutes."
     ],
     "dangerous_errors": [
-      "Missing the increased risk of DVT/PE in nephrotic syndrome due to loss of antithrombin III."
+      "Missing a DVT or pulmonary embolism. Protein loss in the urine also removes natural anticoagulants, and the risk rises as albumin falls.",
+      "Starting an ACE inhibitor without a baseline potassium and creatinine, or without repeating them in 1 to 2 weeks.",
+      "Giving high-dose steroids without a diagnosis to a patient with poorly controlled diabetes."
     ],
     "management_principles": [
-      "24hr urine protein or spot UPCR, lipid panel, start ACEi/ARB, diuretics, refer to nephrology."
+      "Confirm with urine protein-to-creatinine ratio, albumin, creatinine, and lipids.",
+      "Search for the cause: anti-PLA2R, ANA, hepatitis, HIV, protein electrophoresis, eye exam, and a biopsy when the course is atypical for diabetes.",
+      "Treat edema with sodium below 2 g/day and furosemide 40 mg twice daily, adjusted by daily weight, potassium, and creatinine.",
+      "Lower protein loss with an ACE inhibitor or ARB at the highest tolerated dose, and add an SGLT2 inhibitor in type 2 diabetes when eGFR is 20 or above.",
+      "Decide on preventive anticoagulation by albumin level and bleeding risk, and add a statin."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Anti-PLA2R can be negative in membranous nephropathy, especially when cancer or another disease is the cause. A negative test does not remove the need for a biopsy.",
+      "Do not combine an ACE inhibitor with an ARB. The combination raises the risk of high potassium and kidney injury.",
+      "SGLT2 inhibitors can cause genital yeast infection and ketoacidosis. Explain hygiene and pausing the drug during illness or before surgery."
     ],
     "source_refs": [
       {
@@ -46,23 +56,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "60F with long-standing diabetes presents with generalized edema and foamy urine.",
-    "objective": "3+ pitting edema to thighs, periorbital edema. BP 150/90. Urinalysis: 4+ protein, no blood.",
-    "assessment": "Nephrotic Syndrome, likely secondary to diabetic nephropathy.",
-    "plan": "Spot Urine Protein-to-Creatinine ratio. Start Lisinopril, Furosemide. Nephrology consult."
+    "subjective": "60F with type 2 diabetes for 15 years and hypertension for 10 years. Two weeks of swelling of the face, hands, and legs, 6 kg weight gain, foamy urine, and slightly less urine. Mild breathlessness on stairs, no orthopnea, chest pain, or one-sided leg symptoms. No NSAIDs, no hepatitis. Worried about heart failure and hopes for water pills.",
+    "objective": "BP 150/90 mmHg, HR 76/min, RR 16/min, temperature 36.6°C, SpO2 98% on room air. Marked edema around both eyes, mild edema of both hands, 3+ pitting edema of both legs to the midthighs. Jugular venous pressure not raised, lungs clear, no third heart sound. No shifting dullness, liver not enlarged. Calves equal and non-tender. Urinalysis: 4+ protein, no blood.",
+    "assessment": "1. Suspected nephrotic syndrome: 4+ urine protein with marked edema. Quantity of protein, albumin, and creatinine are still needed. 2. Cause not proven. Diabetic kidney disease is possible after 15 years, but it usually develops over years. Swelling that appears within 2 weeks also raises membranous nephropathy, minimal change disease, FSGS, and amyloidosis. 3. Heart failure is less likely: normal jugular venous pressure, clear lungs, and no third heart sound. Cirrhosis is less likely: no ascites or jaundice. 4. BP 150/90 mmHg, above target. 5. Raised risk of blood clots. No sign of DVT or pulmonary embolism today.",
+    "plan": "1. Today: spot urine protein-to-creatinine ratio, serum albumin, creatinine with eGFR, potassium, sodium, CBC, liver tests, lipids, and HbA1c. 2. Look for the cause: anti-PLA2R antibody, ANA, hepatitis B and C, HIV, syphilis, and serum and urine protein electrophoresis with free light chains. Check that age-appropriate cancer screening (colon, breast, cervix) is up to date. Kidney ultrasound. Dilated eye exam for diabetic retinopathy. 3. Nephrology visit within a few days. Discuss a kidney biopsy, because the onset was sudden; no retinopathy would make a non-diabetic cause even more likely. A positive anti-PLA2R with normal kidney function can diagnose membranous nephropathy without a biopsy. 4. Edema: sodium below 2 g/day and furosemide 40 mg by mouth twice daily, raised by response. Weigh every morning and aim for slow loss. Check potassium and creatinine in 1 week. If the edema does not respond, nephrology can add metolazone 2.5 to 5 mg daily with close potassium and sodium checks. 5. Admit for IV furosemide if she becomes breathless at rest, creatinine is rising, or tablets do not work. 6. Once creatinine and potassium are known and acceptable, start lisinopril 5 mg daily. Recheck both in 1 to 2 weeks and after each increase, up to the highest tolerated dose. Target systolic BP below 120 mmHg if she tolerates it. Keep amlodipine 5 mg, but remember that it can add to leg swelling. 7. Clots: scan at once for swelling of one leg, chest pain, sudden breathlessness, or flank pain with bloody urine. If albumin is below 2.5 g/dL, nephrology weighs preventive anticoagulation against her bleeding risk. 8. Diabetes: continue metformin if eGFR is 45 or above, reduce the dose at 30 to 44, and stop below 30. When edema is controlled and eGFR is 20 or above, add empagliflozin 10 mg daily, and stop it during illness with poor intake because of ketoacidosis risk. 9. Atorvastatin 40 mg daily. Avoid NSAIDs. Give pneumococcal and influenza vaccines. 10. No steroids until the cause is known. They would also raise her blood sugar. 11. Tell her: \"Your lungs, neck veins, and heart sounds do not suggest heart failure. Protein leaking through your kidneys is the more likely reason for the swelling, and water pills are part of the treatment.\" 12. Review in 1 week with weight, BP, potassium, and creatinine, then monthly until the edema and protein loss improve. If she is vomiting or has diarrhea, she should pause lisinopril, furosemide, metformin, and empagliflozin and call."
   },
   "learning_objectives": [
-    "Identify the clinical signs of nephrotic syndrome and relate it to diabetes."
+    "Take a history of generalized swelling that separates kidney, heart, and liver causes.",
+    "Explain why a sudden onset of nephrotic syndrome in a patient with diabetes needs a search for other causes.",
+    "Plan safe first treatment of edema and proteinuria, with potassium and creatinine checks.",
+    "Ask about and explain the warning signs of blood clots in plain English."
   ],
   "teaching": {
-    "diagnosis": "Nephrotic Syndrome",
-    "one_liner": "Anasarca and foamy urine in a diabetic patient, highly suggestive of nephrotic syndrome.",
+    "diagnosis": "Suspected Nephrotic Syndrome",
+    "one_liner": "Generalized edema, foamy urine, and 4+ proteinuria over 2 weeks in a woman with long-standing diabetes: suspected nephrotic syndrome, cause not yet known.",
     "differentials": [
+      "Membranous nephropathy or another primary glomerular disease",
+      "Diabetic kidney disease",
       "Congestive heart failure",
       "Liver cirrhosis"
     ],
     "red_flags": [
-      "Shortness of breath (pulmonary edema or PE)"
+      "Swelling or pain in one leg, sudden breathlessness, or chest pain — DVT or pulmonary embolism from protein loss",
+      "Flank pain with bloody urine — possible renal vein thrombosis",
+      "Breathlessness at rest or when lying flat — pulmonary edema or pleural effusions",
+      "Fever, or red and hot swollen skin — infection risk is high in nephrotic syndrome"
     ],
     "must_ask": [
       {
@@ -123,6 +141,216 @@
           "calf pain",
           "chest pain"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "150/90",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My whole body has become terribly swollen over the past two weeks, and I noticed my urine looks extremely bubbly and foamy.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started with puffiness around my eyes and face, but now my hands, both legs, and thighs are heavily swollen.",
+        "topic": "Location of swelling"
+      },
+      {
+        "answer": "It started gradually about two weeks ago and has been getting steadily worse every day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "My eyes and face are puffiest when I get up in the morning, while my legs feel much tighter and heavier by the evening.",
+        "topic": "Daily variation of swelling"
+      },
+      {
+        "answer": "When I press my shins, deep indentations stay there for a long time, and my socks and rings leave deep marks.",
+        "topic": "Pitting and tight clothes"
+      },
+      {
+        "answer": "I weighed myself and found that I gained about 6 kilograms over the past two weeks, even though I have not eaten more.",
+        "topic": "Recent weight gain"
+      },
+      {
+        "answer": "No, neither leg is red or warm to the touch, and they do not hurt; both legs are swollen equally.",
+        "topic": "Unilateral leg pain and redness"
+      },
+      {
+        "answer": "I get a bit winded when climbing stairs with this extra weight, but I do not feel breathless at rest.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I can lie down flat on a single pillow without any trouble, and I do not wake up gasping for air at night.",
+        "topic": "Orthopnea and nighttime breathing"
+      },
+      {
+        "answer": "No chest pain or tightness, and no cough.",
+        "topic": "Chest pain and clotting signs"
+      },
+      {
+        "answer": "Yes, whenever I urinate, the bowl fills with thick foam that does not wash away when flushed, but there is no blood or dark cola color.",
+        "topic": "Urine foam and color"
+      },
+      {
+        "answer": "My urine amount feels slightly less than usual over the last few days, but I have no burning or pain when passing urine.",
+        "topic": "Urine volume and frequency"
+      },
+      {
+        "answer": "My abdomen feels somewhat bloated and full, but my eyes and skin are not yellow, and I have not had any unusual bleeding or bruises.",
+        "topic": "Abdominal fullness and jaundice"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, sore throat, or skin infections in the past month.",
+        "topic": "Recent fever and throat infection"
+      },
+      {
+        "answer": "No, I do not feel unusually sensitive to cold weather, and my bowels and skin have been quite normal.",
+        "topic": "Cold intolerance and fatigue"
+      },
+      {
+        "answer": "My appetite is slightly down because of the fullness in my stomach, but I have not had any nausea, vomiting, or chronic diarrhea.",
+        "topic": "Appetite and digestive symptoms"
+      },
+      {
+        "answer": "No, I have not had any surgery, long airplane flights, or periods of staying in bed.",
+        "topic": "Recent surgery and immobilization"
+      },
+      {
+        "answer": "I have taken amlodipine for high blood pressure for three years without any change in dose, so this sudden whole-body swelling is completely new.",
+        "topic": "Blood pressure medication history"
+      },
+      {
+        "answer": "No, I do not take pain relievers like ibuprofen, steroids, or any hormonal medications.",
+        "topic": "Painkillers and steroids"
+      },
+      {
+        "answer": "I have had type 2 diabetes for 15 years; my blood sugar control has not been very good lately, but I take metformin every day.",
+        "topic": "Diabetes history and control"
+      },
+      {
+        "answer": "I have had high blood pressure for about 10 years, which I manage with my daily blood pressure pill.",
+        "topic": "Hypertension duration and control"
+      },
+      {
+        "answer": "I have not had any known heart attacks, strokes, or diabetic eye problems, but I have not had my kidneys checked in over a year.",
+        "topic": "History of diabetic complications"
+      },
+      {
+        "answer": "I try to keep my food from being overly salty, and my daily routine is mostly sedentary with very little exercise.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "Other than diabetes and high blood pressure, I have no other chronic illnesses and have never had any surgeries or hospital admissions.",
+        "topic": "Past medical and surgical history"
+      },
+      {
+        "answer": "I take metformin 500 mg twice daily and amlodipine 5 mg once daily, and I do not take any herbal medicines or nutritional supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not have any allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink any alcohol, and I have never had hepatitis or liver disease.",
+        "topic": "Alcohol and liver disease history"
+      },
+      {
+        "answer": "I am a retired homemaker and live quietly at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had diabetes, but no one in my family has had kidney disease, dialysis, or early heart failure.",
+        "topic": "Family history of kidney disease"
+      },
+      {
+        "answer": "I feel like my body is somehow holding onto a huge amount of fluid.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I was very worried that my heart might be failing and filling my body with water.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I was hoping you could prescribe water pills to help me drain this excess water out.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 150/90 mmHg, heart rate 76 beats/min, respiratory rate 16 breaths/min, body temperature 36.6 °C, and oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked bilateral periorbital edema is present; conjunctivae are normal without pallor and sclerae are anicteric.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender, with no palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulse is not elevated, with no visible jugular venous distension at 45 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral lung fields are clear to auscultation with normal vesicular breath sounds and no crackles or wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no third heart sound, fourth heart sound, or audible heart murmurs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild generalized abdominal fullness is noted without dilated abdominal wall veins or caput medusae.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanic to percussion throughout; no shifting dullness or fluid wave detected.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-tender to palpation throughout; liver and spleen are not palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness elicited on percussion over either costovertebral angle.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Marked 3+ pitting edema present symmetrically over both lower extremities extending up to the midthighs, along with mild pitting puffiness in both hands.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calf circumferences are symmetric bilaterally with no local tenderness, warmth, or palpable venous cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin over the lower extremities appears tight and pale from fluid retention, with no erythema, petechiae, or ulcerations.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

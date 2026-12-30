@@ -6,11 +6,11 @@
   "patient_name": "Mr. Allen",
   "age": 71,
   "gender": "male",
-  "chief_complaint": "incidental M-spike <3 g/dL on SPEP with normal calcium",
-  "hpi_details": "A 71-year-old male presents with an incidental M-spike below 3 g/dL on SPEP and normal calcium. He has no acute symptoms.",
-  "ideas": "thinks it might be related to mgus",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "an abnormal protein found on a routine blood test, with no symptoms",
+  "hpi_details": "A 71-year-old male presents after a routine checkup last week showed a monoclonal protein in his blood. Earlier checkups were normal. He feels well and walks briskly 4 to 5 times a week. No tiredness, bone or back pain, thirst, constipation, foamy urine, numbness, fever, night sweats, weight loss, or frequent infections. He had a bad cold a few weeks ago.",
+  "ideas": "He thinks the abnormal protein spike was just a temporary immune reaction leftover from a bad cold he had last month.",
+  "concerns": "He is worried that this abnormal protein means he has bone cancer that will rob him of his ability to live independently.",
+  "expectations": "He hopes the doctor will clearly explain what the test result means and reassure him that he does not need chemotherapy.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -35,39 +35,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Monoclonal Gammopathy of Undetermined Significance (MGUS) evaluation and management",
+    "topic": "Suspected Monoclonal Gammopathy of Undetermined Significance (MGUS) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Monoclonal Gammopathy of Undetermined Significance (MGUS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for MGUS: Monitor SPEP and CBC annually, reassure no treatment needed yet, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "MGUS needs all of these: M-protein below 3 g/dL, less than 10% plasma cells in the marrow, and no organ damage.",
+      "It is found in about 3% of people over 50 and becomes more common with age.",
+      "Low-risk MGUS progresses in about 5% of people over 20 years; more risk factors mean a higher risk.",
+      "A narrow monoclonal spike comes from one clone. Infection gives a broad polyclonal rise."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: incidental M-spike <3 g/dL on SPEP with normal calcium",
-      "Key HPI features: A 71-year-old male presents with an incidental M-spike below 3 g/dL on SPEP and normal calcium. He has no acute symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for MGUS.",
+      "Chief Complaint: an abnormal protein found on a routine blood test, with no symptoms",
+      "Key HPI features: A 71-year-old male presents after a routine checkup last week showed a monoclonal protein in his blood. Earlier checkups were normal. He feels well and walks briskly 4 to 5 times a week. No tiredness, bone or back pain, thirst, constipation, foamy urine, numbness, fever, night sweats, weight loss, or frequent infections. He had a bad cold a few weeks ago.",
+      "Objective/Exam findings: BP 124/78, HR 72, RR 14, SpO2 98%, temperature 36.6°C. Well, no pallor. No enlarged nodes, liver, or spleen. No spine tenderness. Heart and lungs normal. No edema. Prostate smooth. Labs: M-protein 1.4 g/dL (abnormal), calcium 9.4 mg/dL (normal). Hemoglobin, creatinine, light chains, and protein type not yet available.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Monoclonal Gammopathy of Undetermined Significance (MGUS).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Multiple myeloma (if CRAB criteria present) without completing a comprehensive diagnostic workup."
+      "\"It is left over from a cold.\" Infection does not cause a stable monoclonal spike.",
+      "\"Normal calcium excludes myeloma.\" Hemoglobin, creatinine, light chains, and bones also matter.",
+      "\"Everybody needs a marrow biopsy.\" Low-risk patients with normal tests can wait.",
+      "\"Early chemotherapy prevents myeloma.\" MGUS is not treated; it is followed."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any new bone pain, anemia, elevated calcium, or renal impairment — would suggest progression to myeloma."
+      "Promising that all is well before CBC, creatinine, and light chains are back.",
+      "Telling him that he has bone cancer.",
+      "Stopping follow-up after a few stable years.",
+      "Blaming numbness or foamy urine on age and missing amyloidosis."
     ],
     "management_principles": [
-      "Plan for MGUS: Monitor SPEP and CBC annually, reassure no treatment needed yet",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "CBC, creatinine, immunofixation, and serum free light chains within 1 week.",
+      "Risk group from M-protein level, IgG type, and light chain ratio.",
+      "Low risk: recheck in 6 months, then every 2 to 3 years. Others: every year.",
+      "Marrow and whole-body CT if not low risk or if any test is abnormal.",
+      "Honest explanation, bone health, and vaccines."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "10% or more plasma cells, or M-protein of 3 g/dL or more without organ damage, is smoldering myeloma and needs Hematology.",
+      "M-protein with kidney disease can be monoclonal gammopathy of renal significance, which is treated.",
+      "If other illness limits life expectancy to under about 5 years, routine follow-up may be left out."
     ],
     "source_refs": [
       {
@@ -77,25 +80,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of incidental M-spike <3g on SPEP with normal calcium. HPI: plasma cell clonal expansion without organ damage.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for MGUS.",
-    "assessment": "Condition highly suspicious for MGUS.",
-    "plan": "Plan for MGUS: Monitor SPEP and CBC annually, reassure no treatment needed yet. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "71M with a monoclonal protein found at a routine checkup last week, first time; the clinic did not tell him the amount. Feels well. No fatigue, bone or back pain, fractures, height loss, thirst, constipation, foamy urine, swelling, numbness, weakness, breathlessness, fever, night sweats, or weight loss. Bad cold a few weeks ago. No illness, medicines, or allergies. Appendectomy as a teenager. Never smoked, 1-2 beers on some weekends. Retired teacher, lives with his wife, walks 30 minutes 4-5 times a week. No family blood disease. Thinks it is left over from a cold, fears bone cancer and losing his independence, wants a clear explanation and to hear he needs no chemotherapy.",
+    "objective": "BP 124/78, HR 72, RR 14, SpO2 98%, temperature 36.6°C. Well, no pallor. No enlarged nodes, liver, or spleen. No spine tenderness. Heart and lungs normal. No edema. Prostate smooth. Labs: M-protein 1.4 g/dL (abnormal), calcium 9.4 mg/dL (normal). Hemoglobin, creatinine, light chains, and protein type not yet available.",
+    "assessment": "Suspected monoclonal gammopathy of undetermined significance (MGUS): M-protein 1.4 g/dL (below 3), normal calcium, no symptoms, and a normal exam. The diagnosis needs normal hemoglobin and creatinine, no bone lesions, and less than 10% plasma cells in the marrow (marrow can be left out if low risk). Risk group not yet known: he has 1 favorable factor (below 1.5 g/dL); IgG type and a normal light chain ratio would make him low risk. DDx: smoldering or multiple myeloma, AL amyloidosis, Waldenström macroglobulinemia or lymphoma (if IgM). A cold causes a broad, polyclonal rise, not a monoclonal spike.",
+    "plan": "1. Within 1 week: CBC, creatinine with eGFR, albumin, repeat calcium, serum immunofixation to find the type (IgG, IgA, IgM, or light chain), IgG, IgA, and IgM levels, serum free light chains with ratio, and urine albumin/creatinine ratio with urine protein electrophoresis. 2. Low risk means all three: M-protein below 1.5 g/dL, IgG type, and a normal light chain ratio. If he is low risk with normal CBC, calcium, and creatinine, marrow biopsy and bone imaging are not needed now. 3. If the type is not IgG, the light chain ratio is abnormal, or there is unexplained anemia, high creatinine, protein in the urine, or bone pain: Hematology visit within 2 to 4 weeks, marrow biopsy, and whole-body low-dose CT. For IgM, look for lymphoma or Waldenström macroglobulinemia, usually with marrow and CT of the chest, abdomen, and pelvis. 4. Check for problems that a small M-protein can cause: numb feet, foamy urine, swelling, breathlessness, dizziness on standing, a large tongue, bruises around the eyes, or carpal tunnel. If any appear: NT-proBNP, troponin, urine protein, and a quick Hematology visit for amyloidosis. 5. Follow-up if low risk: exam, SPEP, CBC, calcium, and creatinine in 6 months, then every 2 to 3 years if stable. If not low risk: 6 months, then every year. Do not stop follow-up, because the risk does not go away. 6. No chemotherapy and no treatment for MGUS. Bone health: vitamin D, enough calcium in food, and a bone density scan, because MGUS raises fracture risk. Vaccines: influenza, COVID-19, pneumococcal, shingles, and RSV. 7. Explain: \"This protein comes from a small group of blood cells that make copies of one antibody. It is not bone cancer. Most people with it never become ill, but it changes to a cancer in about 1 in 100 people each year, so we watch it. I expect that you will not need chemotherapy, but I need the other tests before I can say so for certain.\" Say clearly that the cold did not cause it. 8. He should call for new bone or back pain, unusual tiredness, repeated infections, thirst with constipation, foamy urine, swelling, or numbness. Go to the emergency department for leg weakness or loss of bladder or bowel control. He can live, walk, and travel as usual. Results visit in 1 to 2 weeks; invite his wife."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of MGUS",
-    "Select appropriate diagnostic workup for MGUS",
-    "Implement evidence-based management plan: Monitor SPEP and CBC annually, reassure no treatment needed yet"
+    "Know which tests exclude myeloma before calling an M-protein MGUS",
+    "Use M-protein level, type, and light chain ratio to plan follow-up",
+    "Explain MGUS honestly: not cancer, no chemotherapy, but follow-up for life"
   ],
   "teaching": {
-    "diagnosis": "Monoclonal Gammopathy of Undetermined Significance (MGUS)",
-    "one_liner": "A benign clonal expansion of plasma cells producing a small monoclonal protein without any organ damage — a pre-malignant condition requiring only annual monitoring, not treatment.",
+    "diagnosis": "Suspected Monoclonal Gammopathy of Undetermined Significance (MGUS)",
+    "one_liner": "A small clone of plasma cells makes one antibody (M-protein below 3 g/dL) without organ damage. It is not cancer, but it can turn into one in about 1% of people a year, so it needs risk-based follow-up and no treatment.",
     "differentials": [
       "Multiple myeloma (if CRAB criteria present)",
       "Smoldering myeloma"
     ],
     "red_flags": [
-      "Any new bone pain, anemia, elevated calcium, or renal impairment — would suggest progression to myeloma"
+      "New bone pain, anemia, high calcium, or kidney injury — change to multiple myeloma",
+      "Numb feet, foamy urine, swelling, large tongue, or breathlessness — AL amyloidosis",
+      "Enlarged nodes or spleen, night sweats, or blurred vision with an IgM protein — lymphoma or Waldenström macroglobulinemia",
+      "Leg weakness or loss of bladder or bowel control — spinal cord compression"
     ],
     "must_ask": [
       {
@@ -132,6 +138,192 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told my routine health checkup showed an abnormal protein spike in my blood, so I came in to have it checked out.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "During my routine annual health checkup last week, the clinic called and said a special blood protein test showed a monoclonal protein band, but they didn't give me the exact number over the phone.",
+        "topic": "Test results and notification"
+      },
+      {
+        "answer": "My previous checkups have always been normal, and this is the first time anyone has ever mentioned any abnormal protein or blood issue.",
+        "topic": "Comparison with past checkups"
+      },
+      {
+        "answer": "I fasted overnight for about twelve hours as instructed, had no coffee, and felt completely calm and well that morning.",
+        "topic": "Testing circumstances"
+      },
+      {
+        "answer": "I check my blood pressure occasionally at the pharmacy and it usually runs around 120 over 80, and my blood sugar has always stayed in the normal range.",
+        "topic": "Home blood pressure and sugar"
+      },
+      {
+        "answer": "No, I have not had any unusual fatigue, headaches, excessive thirst, or changes in how much I urinate.",
+        "topic": "Fatigue and constitutional symptoms"
+      },
+      {
+        "answer": "No chest pain, shortness of breath, blurred vision, numbness, or weakness on either side.",
+        "topic": "Cardiovascular and neurologic symptoms"
+      },
+      {
+        "answer": "I have not noticed any foamy urine, blood in my urine, or puffiness in my face or legs.",
+        "topic": "Urinary and kidney symptoms"
+      },
+      {
+        "answer": "No, I have no bone pain, back pain, or joint aches, and I have never had kidney stones or constipation.",
+        "topic": "Bone pain and calcium symptoms"
+      },
+      {
+        "answer": "I have not had any fevers, chills, drenching night sweats, unexpected weight loss, or swollen glands.",
+        "topic": "Fevers night sweats and weight"
+      },
+      {
+        "answer": "My urination is completely normal with a good stream, no nighttime waking, and no pain or burning.",
+        "topic": "Urinary and prostate symptoms"
+      },
+      {
+        "answer": "No muscle cramps, profound weakness, tremors, or heavy snoring at night.",
+        "topic": "Muscle weakness and secondary signs"
+      },
+      {
+        "answer": "I am not taking any regular pain medications, steroids, water pills, or calcium and vitamin supplements.",
+        "topic": "Medications affecting test results"
+      },
+      {
+        "answer": "I eat a balanced diet with plenty of vegetables and moderate salt, and I walk briskly for thirty minutes four or five times a week.",
+        "topic": "Diet and exercise habits"
+      },
+      {
+        "answer": "I have never smoked cigarettes, and I never had jobs involving dust, chemicals, or asbestos.",
+        "topic": "Smoking and occupational exposures"
+      },
+      {
+        "answer": "No, I have never broken any bones, lost height, or taken long courses of steroid pills.",
+        "topic": "Bone fractures and height loss"
+      },
+      {
+        "answer": "I have never had tuberculosis, had no known contact with anyone who had it, and my immune system has always been fine.",
+        "topic": "Tuberculosis and immune status"
+      },
+      {
+        "answer": "I wondered if that protein spike was just some lingering inflammation from a nasty cold I caught a few weeks ago.",
+        "topic": "Patient ideas on diagnosis"
+      },
+      {
+        "answer": "When they mentioned an abnormal protein, I worried it might be some kind of bone cancer that will take away my independence.",
+        "topic": "Patient concerns and complications"
+      },
+      {
+        "answer": "I just want you to explain what this protein spike really means and tell me that I don't need to start chemotherapy.",
+        "topic": "Expectations of visit"
+      },
+      {
+        "answer": "I have no major chronic illnesses, no history of high blood pressure, diabetes, or heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was a teenager, but no other surgeries or hospital admissions.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medicines, foods, or materials.",
+        "topic": "Drug and other allergies"
+      },
+      {
+        "answer": "I drink one or two glasses of beer occasionally with friends on weekends, but never drink heavily.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired high school teacher living comfortably at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents lived into their eighties with no history of blood disorders, myeloma, kidney failure, or early strokes.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 124/78 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.6 C, SpO2 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, with no nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops. Carotid pulses are intact without bruits.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear to auscultation bilaterally with normal vesicular breath sounds; no wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended with normal active bowel sounds; no abdominal bruits.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature without kyphosis; no midline bony tenderness or paraspinal tenderness along the cervical, thoracic, or lumbar spine.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pedal edema or pretibial pitting edema bilaterally; peripheral pulses are symmetric and palpable.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone, smooth non-tender prostate without discrete nodules or asymmetry.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

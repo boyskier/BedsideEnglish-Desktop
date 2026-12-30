@@ -7,10 +7,10 @@
   "age": 50,
   "gender": "female",
   "chief_complaint": "constipation, fatigue, and elevated calcium level",
-  "hpi_details": "A 50-year-old female presents to the clinic with constipation, fatigue, and elevated calcium level. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 50-year-old female presents with 3-4 weeks of worsening tiredness and constipation: hard pellet-like stool once every 4-5 days, down from every day, with straining and mild bloating. A routine blood test showed high calcium. She is constantly thirsty, passes urine much more often, and has vague muscle and joint aches. A stool softener barely helped. She denies confusion, low mood, vomiting, blood in the stool, thin stools, weight gain, kidney stones, severe bone pain, or fractures. She takes no prescription medicines, vitamins, or calcium supplements.",
   "ideas": "isn't sure why her calcium would be high, but wonders if it's connected to her constipation",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "She is worried that the persistent fatigue and abnormal blood test mean she has developed colon cancer like her mother had.",
+  "expectations": "She hopes to receive a prescription laxative to relieve the constipation and a referral for a colonoscopy to check for growths.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -20,37 +20,39 @@
   "clinical_knowledge": {
     "topic": "Hypercalcemia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hypercalcemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes IV isotonic saline hydration for significant hypercalcemia, checking PTH to direct the cause evaluation, and reserving bisphosphonates for indicated causes such as malignancy-associated hypercalcemia rather than using them routinely, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "PTH is the first test in hypercalcemia. High or high-normal PTH means a parathyroid cause; low PTH means cancer, vitamin D excess, or another cause.",
+      "Primary hyperparathyroidism and cancer cause about 90% of cases. Primary hyperparathyroidism is usual in a well patient with mildly high calcium.",
+      "High calcium blocks the kidney from concentrating urine. This causes thirst, frequent urination, and dehydration, which raises calcium further.",
+      "Surgery is advised for calcium more than 1 mg/dL above normal, osteoporosis or a fracture, eGFR below 60, kidney stones, high urine calcium, or age under 50."
     ],
     "diagnostic_clues": [
       "Chief Complaint: constipation, fatigue, and elevated calcium level",
-      "Key HPI features: A 50-year-old female presents to the clinic with constipation, fatigue, and elevated calcium level. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Vitals: BP 128/82, HR 84, afebrile, mild dry mucous membranes. Abdomen soft and mildly distended with decreased bowel sounds; no masses, organomegaly, or lymphadenopathy. Labs: Corrected serum calcium 11.9 mg/dL, ionized calcium elevated, intact PTH 95 pg/mL (inappropriately elevated for the calcium level), phosphate low-normal, creatinine 0.9 mg/dL, 25-OH vitamin D normal.",
+      "Key HPI features: A 50-year-old female presents with 3-4 weeks of worsening tiredness and constipation: hard pellet-like stool once every 4-5 days, down from every day, with straining and mild bloating. A routine blood test showed high calcium. She is constantly thirsty, passes urine much more often, and has vague muscle and joint aches. A stool softener barely helped. She denies confusion, low mood, vomiting, blood in the stool, thin stools, weight gain, kidney stones, severe bone pain, or fractures. She takes no prescription medicines, vitamins, or calcium supplements.",
+      "Objective/Exam findings: Vitals: BP 128/82, HR 84, RR 16, SpO2 99%, afebrile. Mildly dry mucous membranes and skin turgor slightly reduced; alert and fully oriented. No thyroid nodules or lymphadenopathy. Abdomen soft and mildly distended with decreased bowel sounds, no masses; rectal exam: hard stool, no mass. Labs: corrected serum calcium 11.9 mg/dL, ionized calcium elevated, intact PTH 95 pg/mL (inappropriately elevated for the calcium level), phosphate low-normal, creatinine 0.9 mg/dL, 25-OH vitamin D normal.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hypercalcemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Primary hyperparathyroidism without completing a comprehensive diagnostic workup."
+      "\"High calcium with tiredness means cancer.\" In cancer PTH is low; hers is raised.",
+      "\"She should stop eating dairy foods.\" A low-calcium diet can raise PTH and weaken bone.",
+      "\"A normal PTH excludes hyperparathyroidism.\" PTH should be low when calcium is high, so a normal value is abnormal."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Confusion or severe dehydration — suggests a hypercalcemic crisis."
+      "Treating only the constipation and not following up the calcium.",
+      "Sending her for surgery without a 24-hour urine calcium to exclude familial hypocalciuric hypercalcemia.",
+      "Giving a thiazide diuretic for her BP or for swelling, which raises calcium.",
+      "Missing a calcium crisis: confusion, vomiting, or calcium of 14 mg/dL or more."
     ],
     "management_principles": [
-      "Confirm with corrected or ionized calcium and check intact PTH to distinguish PTH-mediated (primary hyperparathyroidism) from PTH-independent (malignancy, vitamin D toxicity) causes",
-      "IV isotonic saline hydration for significant or symptomatic hypercalcemia; avoid routine bisphosphonate use until the cause is defined",
-      "Refer to endocrinology/nephrology; if primary hyperparathyroidism is confirmed, evaluate for parathyroidectomy per guideline criteria"
+      "Correct dehydration with saline, then oral fluids of 2-3 L/day.",
+      "24-hour urine calcium, bone density, renal imaging, and creatinine.",
+      "Endocrinology and parathyroid surgeon; she meets a surgery criterion.",
+      "Polyethylene glycol for constipation, and colon screening by family risk.",
+      "No bisphosphonate unless calcium becomes severe or osteoporosis is found."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Low PTH changes the search: PTHrP, vitamin D levels, myeloma tests, and imaging for cancer.",
+      "Lithium or thiazide use can copy this picture; repeat the tests after stopping the drug if it is safe.",
+      "In heart failure or kidney failure, give saline slowly and watch for fluid overload."
     ],
     "source_refs": [
       {
@@ -60,15 +62,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: constipation, fatigue, and elevated calcium level\n\nA 50-year-old female presents with several weeks of worsening constipation, fatigue, and mild diffuse aches, found to have an elevated calcium level on routine bloodwork. Denies bone pain, kidney stones, or psychiatric symptoms. No known history of cancer.",
-    "objective": "Vitals: BP 128/82, HR 84, afebrile, mild dry mucous membranes. Abdomen soft and mildly distended with decreased bowel sounds; no masses, organomegaly, or lymphadenopathy. Labs: Corrected serum calcium 11.9 mg/dL, ionized calcium elevated, intact PTH 95 pg/mL (inappropriately elevated for the calcium level), phosphate low-normal, creatinine 0.9 mg/dL, 25-OH vitamin D normal.",
-    "assessment": "Hypercalcemia (corrected calcium 11.9 mg/dL) with an inappropriately elevated PTH, most consistent with primary hyperparathyroidism; malignancy-associated hypercalcemia is less likely given the elevated (rather than suppressed) PTH and no cancer history.",
-    "plan": "Confirm corrected or ionized calcium, assess severity and volume status, and obtain PTH first to direct the cause evaluation. Use IV isotonic fluids for significant symptomatic hypercalcemia when appropriate. Reserve antiresorptive therapy such as bisphosphonates for indicated causes, particularly malignancy-associated hypercalcemia, rather than giving it routinely before defining the cause."
+    "subjective": "50F with 3-4 weeks of worsening fatigue and constipation (hard pellets every 4-5 days, was daily), constant thirst, frequent urination, and vague muscle and joint aches; high calcium on a routine test. No confusion, low mood, vomiting, rectal bleeding, kidney stones, severe bone pain, or fractures. No prescription medicines, vitamins, or calcium supplements. Periods stopped a year ago. Normal colonoscopy 2 years ago. Mother died of colon cancer (age at diagnosis not known). She fears colon cancer and asks for a laxative and colonoscopy.",
+    "objective": "Vitals: BP 128/82, HR 84, RR 16, SpO2 99%, afebrile. Mildly dry mucous membranes and skin turgor slightly reduced; alert and fully oriented. No thyroid nodules or lymphadenopathy. Abdomen soft and mildly distended with decreased bowel sounds, no masses; rectal exam: hard stool, no mass. Labs: corrected serum calcium 11.9 mg/dL, ionized calcium elevated, intact PTH 95 pg/mL (inappropriately elevated for the calcium level), phosphate low-normal, creatinine 0.9 mg/dL, 25-OH vitamin D normal.",
+    "assessment": "Symptomatic hypercalcemia (corrected calcium 11.9 mg/dL) with raised PTH, low-normal phosphate, and normal vitamin D: primary hyperparathyroidism is the likely cause. Cancer lowers PTH, so a cancer cause is unlikely. Familial hypocalciuric hypercalcemia must be excluded with a 24-hour urine calcium before surgery. Dry mouth, thirst, and frequent urination show mild volume loss. High calcium explains the constipation, and a colonoscopy 2 years ago was normal.",
+    "plan": "1. Fluids today: 1 L of 0.9% saline IV over 2-4 hours because she is mildly dry with symptoms, then 2-3 L of water a day by mouth. Repeat calcium, creatinine, potassium, and magnesium the next day. 2. No bisphosphonate now: calcium is below 12 mg/dL and the cause is being treated. No loop diuretic. Do an ECG, because high calcium can shorten the QT interval. 3. 24-hour urine calcium and creatinine. A calcium-to-creatinine clearance ratio below 0.01 suggests familial hypocalciuric hypercalcemia, which must not be operated on. Ask about high calcium in relatives. 4. Bone density scan of spine, hip, and forearm, spine X-ray for silent fractures, and renal ultrasound for stones. CBC, TSH, and ferritin for the fatigue. 5. Refer to endocrinology and an experienced parathyroid surgeon within 2-4 weeks. She already meets a surgery criterion: calcium 1.7 mg/dL above the upper limit of 10.2. Neck ultrasound and sestamibi scan are for planning surgery, not for diagnosis. 6. If she cannot have surgery, endocrinology can use cinacalcet 30 mg by mouth twice daily to lower calcium. 7. Constipation: polyethylene glycol 17 g by mouth once daily, raised to twice daily if needed, with fluids and walking. No calcium-containing antacids. 8. Avoid thiazide diuretics, lithium, and high-dose calcium or vitamin D. Keep normal calcium in food; a low-calcium diet raises PTH. 9. Colon cancer: explain that raised PTH points to a gland in the neck, not to cancer, and that her colonoscopy was normal 2 years ago. Ask her mother's age at diagnosis: if under 60, colonoscopy is due 5 years after the last one. Repeat it earlier if she has bleeding, weight loss, or iron deficiency, or if constipation continues once calcium is normal. 10. Emergency department for confusion, severe drowsiness, vomiting, very little urine, or calcium of 14 mg/dL or more: IV saline, calcitonin, and zoledronic acid. 11. Review in 1 week with calcium, creatinine, and bowel habit."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Hypercalcemia",
-    "Select appropriate diagnostic workup for Hypercalcemia",
-    "Implement evidence-based management plan: IV Normal Saline hydration, Bisphosphonates, check PTH/PTHrP"
+    "Recognize symptoms of hypercalcemia, including thirst and frequent urination",
+    "Use PTH and 24-hour urine calcium to find the cause",
+    "Treat dehydration and constipation, refer for surgery when criteria are met, and answer her fear of colon cancer"
   ],
   "teaching": {
     "diagnosis": "Hypercalcemia",
@@ -79,7 +81,10 @@
       "Vitamin D toxicity"
     ],
     "red_flags": [
-      "Confusion or severe dehydration — suggests a hypercalcemic crisis"
+      "Confusion, severe drowsiness, or vomiting — hypercalcemic crisis",
+      "Calcium of 14 mg/dL or more — severe hypercalcemia; treat in hospital",
+      "Weight loss, a lump, or low PTH — cancer as the cause",
+      "Flank pain or a fracture after a minor fall — kidney stone or weak bone"
     ],
     "must_ask": [
       {
@@ -116,6 +121,199 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 84,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I've been feeling very tired and severely constipated for the past few weeks, and a routine health checkup showed my blood calcium was high.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I used to go once every morning, but lately I only pass hard, pebble-like stool once every four or five days with heavy straining.",
+        "topic": "Bowel frequency and stool consistency"
+      },
+      {
+        "answer": "The constipation and tiredness started about three or four weeks ago and have been getting progressively worse.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "I constantly feel like I haven't completely emptied my bowels, but I haven't had to push with my fingers to get stool out.",
+        "topic": "Incomplete evacuation and manual maneuvers"
+      },
+      {
+        "answer": "The stool has become small, hard pellets, but I haven't seen thin or pencil-like ribbons of stool.",
+        "topic": "Stool caliber changes"
+      },
+      {
+        "answer": "No, I haven't seen any red blood, streaks on the toilet paper, or black, tarry stools.",
+        "topic": "Blood in stool"
+      },
+      {
+        "answer": "My belly feels slightly bloated and heavy, but there is no sharp pain, and passing a bowel movement doesn't really relieve the fullness.",
+        "topic": "Abdominal pain and bloating"
+      },
+      {
+        "answer": "No, it has only been severe constipation. I haven't had any loose stools or diarrhea.",
+        "topic": "Alternating diarrhea"
+      },
+      {
+        "answer": "I can still pass gas, and I haven't had any nausea or vomiting.",
+        "topic": "Obstipation and vomiting"
+      },
+      {
+        "answer": "No, I don't have any pain or tearing around my anus when I go, so I'm not avoiding the bathroom because of pain.",
+        "topic": "Anal pain and withholding"
+      },
+      {
+        "answer": "I haven't noticed feeling sensitive to cold or gaining weight, though my skin does feel a bit dry along with this tiredness.",
+        "topic": "Cold intolerance and weight changes"
+      },
+      {
+        "answer": "Actually, yes, I've noticed I am constantly thirsty lately and getting up to urinate much more often than usual.",
+        "topic": "Thirst and increased urination"
+      },
+      {
+        "answer": "I tried an over-the-counter stool softener a few times last week, but it barely helped. I don't take any pain pills or iron supplements.",
+        "topic": "Laxative and medication use"
+      },
+      {
+        "answer": "I try to drink water and eat vegetables regularly, though with this fatigue I haven't been as active as I normally am.",
+        "topic": "Diet, fluid intake, and activity"
+      },
+      {
+        "answer": "No, I go to the bathroom as soon as I feel the urge, and there haven't been any big life changes or unusual stress.",
+        "topic": "Withholding urges and stress"
+      },
+      {
+        "answer": "I had a routine screening colonoscopy two years ago, and they told me everything looked completely normal.",
+        "topic": "Prior colonoscopy"
+      },
+      {
+        "answer": "I've been feeling worn out and low on energy, but my thinking is clear and I haven't been confused or depressed.",
+        "topic": "Mental status and mood"
+      },
+      {
+        "answer": "I've never had cancer myself, but my mother had colon cancer and passed away from it. No one else in the family has had cancer.",
+        "topic": "Personal and family cancer history"
+      },
+      {
+        "answer": "No, I've never had kidney stones or severe side or back pain.",
+        "topic": "Kidney stones and flank pain"
+      },
+      {
+        "answer": "I have noticed some vague, generalized aches in my muscles and joints, but no severe bone pain or broken bones.",
+        "topic": "Bone and muscle aches"
+      },
+      {
+        "answer": "I'm really worried that this constant fatigue and bowel trouble mean I have colon cancer, which my mother passed away from.",
+        "topic": "Ideas and concerns"
+      },
+      {
+        "answer": "I've been healthy all my life with no chronic conditions like high blood pressure, diabetes, or thyroid problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any major surgeries or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any prescription medications, vitamins, or calcium supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine when dining out with friends, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work an administrative desk job and live with my husband; home life is stable.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father is in his seventies with high blood pressure, and my mother died of colon cancer. There are no endocrine disorders or kidney disease in the family.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My periods stopped about a year ago, so I've gone through menopause. I'm definitely not pregnant.",
+        "topic": "Menstrual and reproductive history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, heart rate 84 beats/min, respiratory rate 16 breaths/min, body temperature 36.7°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Appears mildly fatigued but alert, comfortable, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes are mildly dry; no mucosal lesions or pharyngeal erythema.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, with no palpable nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is mildly distended with no surgical scars, rashes, or visible peristalsis.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased bowel sounds heard in all four quadrants; no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and mildly distended with no tenderness, guarding, palpable masses, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; no external hemorrhoids, anal fissures, or rectal masses; small amount of hard stool in the rectal vault.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is slightly dry with mild loss of turgor; no rashes, jaundice, or suspicious lesions.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ and symmetric at the patellar and Achilles tendons with normal relaxation phase.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and fully oriented to person, place, and time; clear speech with intact memory and normal concentration.",
+        "maneuver": "mental_status",
+        "response": "none"
       }
     ]
   }

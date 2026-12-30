@@ -6,14 +6,14 @@
   "patient_name": "Ms. Lee",
   "age": 26,
   "gender": "female",
-  "chief_complaint": "sudden sharp unilateral pelvic pain, normal pregnancy test",
-  "hpi_details": "A 26-year-old female presents to the clinic with sudden sharp unilateral pelvic pain, normal pregnancy test. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to ovarian_cyst",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "chief_complaint": "sudden sharp pain in the lower right abdomen for 4 hours, negative home pregnancy test",
+  "hpi_details": "26F G0 with sudden sharp pain in the right lower abdomen that began 4 hours ago while she was sitting at her desk. It is constant and has risen from 4/10 to 7/10. It does not move or radiate, is worse with walking, and eases a little when she lies on her side. She felt nauseated at its worst but has not vomited. She was lightheaded on standing earlier but did not faint, and she feels unusually exhausted today. No fever, urinary symptoms, diarrhea, vaginal bleeding, or discharge. Last period 2 weeks ago, regular cycles, condoms every time; a home pregnancy test today was negative. About a year ago a small benign cyst was seen on her right ovary.",
+  "ideas": "She thinks her appendix might have suddenly ruptured or flared up because the sharp pain hit so violently on one side.",
+  "concerns": "She is worried that she will need emergency surgery and miss her sister's destination wedding in two days.",
+  "expectations": "She hopes to get an urgent ultrasound to find out what is wrong and receive fast-acting pain relief.",
+  "pmh": "Small benign right ovarian cyst seen about a year ago; no treatment",
+  "medications": "None regularly; one acetaminophen tablet 2 hours ago",
+  "social_hx": "Office clerk, lives with a roommate, one male partner. Never smoked; one drink once or twice a month",
   "available_results": [{"id": "urine_hcg", "test": "Urine pregnancy test", "value": "Negative", "flag": "normal", "collected_at": "Before today's encounter"}],
   "investigation_events": [{
     "id": "urgent_unilateral_pelvic_pain_ultrasound",
@@ -23,39 +23,40 @@
     "results": [{"id": "tvus", "test": "Transvaginal ultrasound with Doppler", "value": "5.1 cm right ovarian hemorrhagic cyst with retracting clot and moderate echogenic pelvic free fluid; preserved ovarian arterial and venous flow", "flag": "abnormal"}]
   }],
   "clinical_knowledge": {
-    "topic": "Hemorrhagic ovarian cyst evaluation and management",
+    "topic": "Hemorrhagic ovarian cyst with suspected ovarian torsion evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hemorrhagic ovarian cyst is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Hemorrhagic Ovarian Cyst: Pelvic ultrasound, pain control, monitor vitals for hemoperitoneum, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A cyst can bleed, rupture, or twist the ovary. The scan shows the bleeding cyst, but torsion remains a clinical diagnosis that only surgery can confirm or exclude.",
+      "Echogenic free fluid is blood. Her pulse and BP are normal, but she is pale and lightheaded, so bleeding must be followed with repeat checks.",
+      "Most ruptured hemorrhagic cysts in stable women settle without surgery. Torsion or continuing bleeding does not."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden sharp unilateral pelvic pain, normal pregnancy test",
-      "Key HPI features: A 26-year-old female presents to the clinic with sudden sharp unilateral pelvic pain, normal pregnancy test. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Hemorrhagic Ovarian Cyst.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: sudden sharp pain in the lower right abdomen for 4 hours, negative home pregnancy test",
+      "Key HPI features: 26F G0 with sudden sharp pain in the right lower abdomen that began 4 hours ago while she was sitting at her desk. It is constant and has risen from 4/10 to 7/10. It does not move or radiate, is worse with walking, and eases a little when she lies on her side. She felt nauseated at its worst but has not vomited. She was lightheaded on standing earlier but did not faint, and she feels unusually exhausted today. No fever, urinary symptoms, diarrhea, vaginal bleeding, or discharge. Last period 2 weeks ago, regular cycles, condoms every time; a home pregnancy test today was negative. About a year ago a small benign cyst was seen on her right ovary.",
+      "Objective/Exam findings: Vitals: BP 110/70, HR 88, RR 16, temperature 36.8 C, SpO2 99%. Mild conjunctival pallor. Moderate tenderness in the right lower quadrant and right suprapubic area with mild localized rebound, no rigidity. Mild tenderness near McBurney's point; psoas, obturator, and Rovsing's signs negative. Marked right adnexal tenderness and mild cervical motion tenderness, no bleeding or discharge. Urine pregnancy test negative. Ultrasound with Doppler: 5.1 cm right hemorrhagic ovarian cyst with retracting clot, moderate echogenic pelvic free fluid, and preserved arterial and venous flow to the ovary.",
+      "Relevant background/PMH: Small benign right ovarian cyst seen about a year ago; no treatment"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hemorrhagic ovarian cyst.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Ovarian torsion without completing a comprehensive diagnostic workup."
+      "\"Normal Doppler flow rules out torsion.\" The ovary has two blood supplies, and twisting can come and go, so flow may still be seen.",
+      "\"A dark, swollen ovary must be removed.\" Most recover after untwisting, so it should be kept.",
+      "\"A negative home test ends the pregnancy question.\" With blood in the pelvis, confirm it with a serum hCG."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Sudden severe onset."
+      "Sending her home because the scan shows \"only a cyst\" with normal flow.",
+      "Repeating scans for hours while a possible torsion cuts off the ovary.",
+      "Taking one normal hemoglobin as proof that she is not bleeding.",
+      "Clearing her to fly before torsion and bleeding have been excluded."
     ],
     "management_principles": [
-      "Plan for Hemorrhagic Ovarian Cyst: Pelvic ultrasound, pain control, monitor vitals for hemoperitoneum",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Call the on-call gynecologist now to see her in person, and move her to the emergency department if she is in a clinic. Keep her nil by mouth, and place two IV lines.",
+      "If pain persists or returns after analgesia, or the gynecologist still suspects torsion, she needs a diagnostic laparoscopy today. Do not wait for a repeat scan, because normal Doppler flow does not exclude torsion. The aim is to untwist and keep the ovary, even if it looks dark, and to remove or drain the cyst.",
+      "Send CBC, blood type and crossmatch, serum hCG, coagulation tests, and a urinalysis. Repeat the hemoglobin in 4 to 6 hours, and earlier if she feels worse.",
+      "Check pulse and BP every 15 minutes at first. A rising pulse, a systolic BP below 90, fainting, spreading peritonism, or a falling hemoglobin means active bleeding: give fluids and blood, and go to surgery at once.",
+      "If torsion is judged unlikely, the pain settles, and the hemoglobin is stable, she can be treated without surgery. Repeat the ultrasound in 6 to 12 weeks, because the cyst is larger than 5 cm."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In a stable woman whose pain settles, a hemorrhagic cyst of 5 cm or less usually needs no repeat scan; a larger one is rescanned after 6 to 12 weeks.",
+      "After menopause, a cyst with blood inside is suspicious for cancer and needs gynecologic review.",
+      "Blood thinners or a bleeding disorder raise the risk of heavy bleeding and lower the limit for admission."
     ],
     "source_refs": [
       {
@@ -65,28 +66,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with sudden sharp unilateral pelvic pain and a negative pregnancy test; further assessment is needed to establish the cause.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Hemorrhagic Ovarian Cyst.",
-    "assessment": "Acute unilateral pelvic pain; urgently evaluate for ovarian torsion, hemorrhagic cyst, appendicitis, and other surgical causes.",
-    "plan": "Assess vital signs and abdominal/pelvic findings, obtain urgent pelvic ultrasound, and involve gynecology promptly if torsion is suspected. Provide analgesia and monitor for bleeding or hemodynamic instability."
+    "subjective": "26F G0 with sudden sharp pain in the right lower abdomen that began 4 hours ago while she was sitting at her desk. It is constant and has risen from 4/10 to 7/10. It does not move or radiate, is worse with walking, and eases a little when she lies on her side. She felt nauseated at its worst but has not vomited. She was lightheaded on standing earlier but did not faint, and she feels unusually exhausted today. No fever, urinary symptoms, diarrhea, vaginal bleeding, or discharge. Last period 2 weeks ago, regular cycles, condoms every time; a home pregnancy test today was negative. About a year ago a small benign cyst was seen on her right ovary. No surgery, regular medicines, or allergies. One acetaminophen tablet 2 hours ago did not help. She ate a light lunch. She flies to her sister's wedding in 2 days and fears an emergency operation.",
+    "objective": "Vitals: BP 110/70, HR 88, RR 16, temperature 36.8 C, SpO2 99%. Mild conjunctival pallor. Moderate tenderness in the right lower quadrant and right suprapubic area with mild localized rebound, no rigidity. Mild tenderness near McBurney's point; psoas, obturator, and Rovsing's signs negative. Marked right adnexal tenderness and mild cervical motion tenderness, no bleeding or discharge. Urine pregnancy test negative. Ultrasound with Doppler: 5.1 cm right hemorrhagic ovarian cyst with retracting clot, moderate echogenic pelvic free fluid, and preserved arterial and venous flow to the ovary.",
+    "assessment": "Right hemorrhagic ovarian cyst with echogenic free fluid, which suggests that it has ruptured and bled. Ovarian torsion is still suspected: sudden, rising one-sided pain with nausea, marked adnexal tenderness, and a cyst of 5 cm. Preserved Doppler flow does not exclude it. She is stable now, but pallor, lightheadedness, and moderate free fluid mean that bleeding may continue. Appendicitis is less likely without fever, migration, or appendicitis signs. Ectopic pregnancy is unlikely with a period 2 weeks ago and a negative urine test, but confirm this with a serum hCG because there is blood in the pelvis.",
+    "plan": "1. Call the on-call gynecologist now to see her in person, and move her to the emergency department if she is in a clinic. Keep her nil by mouth, and place two IV lines. 2. If pain persists or returns after analgesia, or the gynecologist still suspects torsion, she needs a diagnostic laparoscopy today. Do not wait for a repeat scan, because normal Doppler flow does not exclude torsion. The aim is to untwist and keep the ovary, even if it looks dark, and to remove or drain the cyst. 3. Send CBC, blood type and crossmatch, serum hCG, coagulation tests, and a urinalysis. Repeat the hemoglobin in 4 to 6 hours, and earlier if she feels worse. 4. Check pulse and BP every 15 minutes at first. A rising pulse, a systolic BP below 90, fainting, spreading peritonism, or a falling hemoglobin means active bleeding: give fluids and blood, and go to surgery at once. 5. Relieve the pain now with IV acetaminophen, counting the tablet she took, and small IV doses of morphine. Avoid ketorolac until bleeding has been excluded. Pain relief does not hide torsion. 6. Ask Surgery to assess her if the appendix remains a concern, for example with fever, migration of pain, or a rising white cell count. 7. If torsion is judged unlikely, the pain settles, and the hemoglobin is stable, she can be treated without surgery. Repeat the ultrasound in 6 to 12 weeks, because the cyst is larger than 5 cm. 8. Tell her honestly that surgery today is possible and that its aim is to save the ovary. She should not decide about the flight until Gynecology has reviewed her. If she goes home: no intercourse or hard exercise until the pain has gone, a phone review the next day, and an immediate return for returning pain, vomiting, fainting, or shoulder pain."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Hemorrhagic Ovarian Cyst",
-    "Select appropriate diagnostic workup for Hemorrhagic Ovarian Cyst",
-    "Implement evidence-based management plan: Pelvic ultrasound, pain control, monitor vitals for hemoperitoneum"
+    "Recognize a possible ovarian torsion or bleeding cyst in a young woman with sudden one-sided pelvic pain and a negative pregnancy test",
+    "Interpret pelvic ultrasound with Doppler correctly, and explain why preserved flow does not exclude torsion",
+    "Decide between same-day laparoscopy to save the ovary and observation with repeat hemoglobin checks and follow-up imaging"
   ],
   "teaching": {
-    "diagnosis": "Acute unilateral pelvic pain: urgently evaluate for ovarian torsion and cyst complication",
-    "one_liner": "Patient with sudden sharp unilateral pelvic pain, negative pregnancy test, consistent with a hemorrhagic ovarian cyst.",
+    "diagnosis": "Hemorrhagic ovarian cyst with suspected ovarian torsion",
+    "one_liner": "26-year-old with 4 hours of rising right pelvic pain, a 5.1 cm hemorrhagic cyst, and free pelvic blood; flow to the ovary is preserved, but torsion is not excluded.",
     "differentials": [
-      "Ovarian torsion",
-      "Ectopic pregnancy",
-      "Appendicitis",
-      "Endometriosis flare"
+      "Ruptured hemorrhagic cyst without torsion: fits the clot and free fluid; pain should ease and hemoglobin stay stable",
+      "Ectopic pregnancy: unlikely with a negative test and a period 2 weeks ago; confirm with serum hCG",
+      "Appendicitis: right-sided pain with mild McBurney tenderness, but no fever or migration",
+      "Pelvic inflammatory disease: slower onset, usually fever or discharge"
     ],
     "red_flags": [
-      "Sudden severe onset",
-      "Signs of hemoperitoneum (hypotension, tachycardia)"
+      "Sudden, rising one-sided pain with nausea — ovarian torsion, which can cost the ovary within hours",
+      "Moderate echogenic free fluid with pallor and lightheadedness — bleeding into the abdomen",
+      "Fast pulse, low BP, or fainting — active bleeding that needs surgery at once",
+      "Normal Doppler flow in a patient in severe pain — does not exclude torsion"
     ],
     "must_ask": [
       {
@@ -139,6 +142,213 @@
         "keywords": [
           "conservative management"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "110/70",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in because I suddenly developed a sharp pain on the lower right side of my belly a few hours ago, and it has been getting worse.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started suddenly about four hours ago while I was sitting at my desk, and the pain has been steadily increasing since then.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "The pain is in my lower right abdomen and pelvic area, and it has stayed right there without moving anywhere else.",
+        "topic": "Pain location and migration"
+      },
+      {
+        "answer": "No, the pain doesn't radiate to my back, shoulder, or down to my groin.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It feels sharp and constant, like a steady aching pain rather than cramps that come and go.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "It started around a 4 out of 10, but over the last couple of hours it has risen to about a 7 out of 10.",
+        "topic": "Pain severity and progression"
+      },
+      {
+        "answer": "Walking around or shifting positions makes it hurt more, whereas lying still on my side gives me slight relief.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I've occasionally had mild twinges on that side during my monthly cycle, but never anything this sharp or severe.",
+        "topic": "Previous similar pain"
+      },
+      {
+        "answer": "I felt a little nauseous when the pain got really bad, but I haven't thrown up at all.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My bowel movements have been regular with my usual stool this morning, and there has been no diarrhea or blood.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "No, I haven't felt feverish, and I haven't had any chills or shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, my eyes and skin look normal, and my urine and stool colors haven't changed.",
+        "topic": "Jaundice and stool changes"
+      },
+      {
+        "answer": "I have no pain or burning when I urinate, and I haven't noticed any blood or need to go more frequently.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "I felt a bit lightheaded and dizzy when I stood up earlier, but I haven't passed out.",
+        "topic": "Dizziness and fainting"
+      },
+      {
+        "answer": "No, there has been no vaginal bleeding, spotting, or unusual discharge.",
+        "topic": "Vaginal bleeding and discharge"
+      },
+      {
+        "answer": "No, my chest feels fine, and I haven't had any chest pain or difficulty breathing.",
+        "topic": "Chest pain and shortness of breath"
+      },
+      {
+        "answer": "I had a light sandwich for lunch, nothing greasy or unusual, and I haven't had any alcohol today.",
+        "topic": "Recent meals and alcohol"
+      },
+      {
+        "answer": "I took one acetaminophen tablet about two hours ago, but it didn't really take the edge off.",
+        "topic": "Painkillers and NSAID use"
+      },
+      {
+        "answer": "No, I have never had an irregular heartbeat, blood clots, or any blood vessel problems.",
+        "topic": "Heart palpitations and vascular disease"
+      },
+      {
+        "answer": "I took a home urine pregnancy test right before coming to the clinic, and it was completely negative.",
+        "topic": "Pregnancy test result"
+      },
+      {
+        "answer": "About a year ago during a routine checkup, my doctor mentioned finding a small benign cyst on my right ovary, but said it didn't need treatment.",
+        "topic": "Prior ovarian cyst history"
+      },
+      {
+        "answer": "Yes, alongside the worsening belly pain, I have been feeling unusually wiped out and exhausted today.",
+        "topic": "Generalized fatigue"
+      },
+      {
+        "answer": "The pain came on so suddenly and fiercely on that side that I honestly thought my appendix was bursting.",
+        "topic": "Patient's thought on cause"
+      },
+      {
+        "answer": "I am supposed to fly out for my sister's wedding in two days, and I am terrified this pain means I need an emergency operation.",
+        "topic": "Patient's main concern"
+      },
+      {
+        "answer": "I really need an ultrasound to see what is happening in there and some strong medication to take the pain away.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I've never had to stay overnight in a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, over-the-counter drugs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, usually just a glass of wine or beer once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office clerk and live in an apartment with my roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There's no family history of ovarian cancer, endometriosis, or other major medical issues.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I am currently sexually active in a monogamous relationship with my partner.",
+        "topic": "Sexual activity"
+      },
+      {
+        "answer": "My cycle is very regular at twenty-eight days, and the first day of my last menstrual period was exactly two weeks ago.",
+        "topic": "Menstrual cycle and last period"
+      },
+      {
+        "answer": "We use condoms consistently and my period is not late, so I really don't think I could be pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 110/70 mmHg, pulse 88 beats per minute, respiratory rate 16 breaths per minute, and temperature 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor noted without scleral icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat with no distension, scars, or visible pulsations.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds heard throughout all four quadrants with no bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Moderate tenderness to light and deep palpation in the right lower quadrant and right suprapubic region without generalized rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild localized rebound tenderness in the right lower quadrant with no generalized peritoneal signs.",
+        "maneuver": "rebound_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild localized tenderness near McBurney's point, but psoas, obturator, and Rovsing's signs are all negative.",
+        "maneuver": "appendicitis_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Negative Murphy's sign with no right upper quadrant tenderness or inspiratory arrest.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tenderness in the right adnexa and mild cervical motion tenderness without active vaginal bleeding or discharge.",
+        "maneuver": "pelvic_exam",
+        "response": "pain"
       }
     ]
   }

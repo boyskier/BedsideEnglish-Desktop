@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "increased thirst, frequent urination, and fatigue",
   "hpi_details": "A 20-year-old female presents to the clinic with increased thirst, frequent urination, and fatigue. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to t2dm",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks she caught a urinary tract infection or is experiencing bladder irritation from drinking too many energy drinks while studying.",
+  "concerns": "She is worried that needing to urinate every hour will cause her to fail her upcoming university exams.",
+  "expectations": "She hopes to get a rapid urine test and a short course of antibiotics so her bladder symptoms clear up quickly.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -55,37 +55,39 @@
   "clinical_knowledge": {
     "topic": "Type 2 Diabetes Mellitus evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Type 2 Diabetes Mellitus is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming the diabetes type before starting metformin, dietary changes, and regular HbA1c monitoring, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Large urine volumes with thirst and no burning point to high glucose, not a bladder infection.",
+      "Classic symptoms plus a random plasma glucose of 200 mg/dL or more are enough to diagnose diabetes.",
+      "Overweight, acanthosis nigricans, steady weight and a family history favor type 2. Weight loss and ketones favor type 1. At this age antibodies are still needed.",
+      "Always check ketones in a young person with new diabetes before sending her home."
     ],
     "diagnostic_clues": [
       "Chief Complaint: increased thirst, frequent urination, and fatigue",
       "Key HPI features: A 20-year-old female presents to the clinic with increased thirst, frequent urination, and fatigue. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Type 2 Diabetes Mellitus.",
+      "Objective/Exam findings: BP 120/76 mmHg, HR 78 bpm, RR 16/min, SpO2 99% on room air, temperature 36.6°C. Alert, overweight, normal breathing, no fruity breath. Mildly dry mouth, normal skin turgor. Acanthosis nigricans on the posterior neck. Visual acuity, foot sensation and pulses normal. Point-of-care glucose 286 mg/dL, urine ketones negative.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Type 2 Diabetes Mellitus.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Type 1 diabetes without completing a comprehensive diagnostic workup."
+      "\"Frequent urination in a young woman is a urinary infection.\" She has no burning, passes large volumes and is very thirsty. Check glucose.",
+      "\"She is 20, so it must be type 1.\" Type 2 is common in young overweight people with acanthosis. The opposite error is also dangerous, so test antibodies.",
+      "\"Negative urine ketones settle the type.\" They only show that she has no ketosis today."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: young age of onset with significant weight loss or ketosis, signs of diabetic ketoacidosis (nausea, vomiting, abdominal pain, kussmaul breathing, fruity breath), or very high presenting glucose with dehydration or altered mental status."
+      "Prescribing antibiotics for a presumed infection without a glucose test.",
+      "Labeling her type 2 and giving metformin alone when ketones are positive or she is losing weight, which can end in ketoacidosis.",
+      "Starting an SGLT2 inhibitor before type 1 diabetes is excluded, because it can cause ketoacidosis.",
+      "Starting metformin without checking kidney function and pregnancy status."
     ],
     "management_principles": [
-      "Confirm diabetes with plasma glucose and/or HbA1c, assess for ketosis and acute illness, and distinguish type 1 diabetes or other diabetes types before selecting treatment",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Confirm with laboratory glucose and HbA1c. Check ketones, electrolytes, eGFR and pregnancy status.",
+      "Send islet autoantibodies to exclude type 1 diabetes.",
+      "Start metformin at a low dose and increase it slowly. Add insulin if HbA1c is above 10% or glucose is 300 mg/dL or more.",
+      "Stop sugared drinks, arrange diabetes education and a home meter, and review within 1 week.",
+      "Screen eyes, kidneys, feet and lipids at diagnosis. Give clear ketoacidosis warnings."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If antibodies are positive, she has type 1 diabetes and needs insulin whatever her weight.",
+      "A strong family history in a slim, antibody-negative young patient suggests monogenic diabetes (MODY). Her weight and acanthosis make this less likely.",
+      "Metformin should not be started when eGFR is below 45 and is contraindicated below 30 mL/min/1.73 m²."
     ],
     "source_refs": [
       {
@@ -95,15 +97,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of increased thirst, frequent urination, and fatigue. HPI: insulin resistance, obesity.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Type 2 Diabetes Mellitus.",
-    "assessment": "Symptomatic hyperglycemia is suspected; diabetes type and acute metabolic complications require assessment before labeling this as type 2 diabetes.",
-    "plan": "Confirm diabetes with plasma glucose and HbA1c, obtain electrolytes/renal function, and assess blood or urine ketones and acid-base status when clinically indicated. Distinguish type 1 diabetes or other diabetes types before selecting treatment. Start lifestyle and pharmacologic therapy according to the confirmed diabetes type, glycemic severity, renal function, and pregnancy status; arrange prompt follow-up."
+    "subjective": "20-year-old woman with 3 to 4 weeks of intense thirst, large urine volumes, waking three or four times a night to urinate, fatigue and intermittent blurred vision. Appetite slightly up and weight steady. No nausea, vomiting, abdominal pain, breathlessness, drowsiness or burning with urination. Drinks juice, iced tea and energy drinks. No medications. Mother and maternal grandfather have type 2 diabetes. Regular periods, last one two weeks ago.",
+    "objective": "BP 120/76 mmHg, HR 78 bpm, RR 16/min, SpO2 99% on room air, temperature 36.6°C. Alert, overweight, normal breathing, no fruity breath. Mildly dry mouth, normal skin turgor. Acanthosis nigricans on the posterior neck. Visual acuity, foot sensation and pulses normal. Point-of-care glucose 286 mg/dL, urine ketones negative.",
+    "assessment": "New diabetes with symptoms and a glucose of 286 mg/dL. Type 2 diabetes is most likely: overweight, acanthosis nigricans, steady weight, a mother and grandfather with type 2 diabetes, and negative ketones. At 20 years of age, type 1 diabetes must still be excluded with antibodies. No sign of ketoacidosis or a hyperosmolar state. No burning, so a urinary infection does not explain the symptoms.",
+    "plan": "1. Today: laboratory plasma glucose, HbA1c, electrolytes, creatinine with eGFR, liver tests, fasting lipids, urine albumin-to-creatinine ratio, urinalysis and a pregnancy test. Classic symptoms with a plasma glucose of 200 mg/dL or more confirm diabetes without a second test. 2. Send islet autoantibodies, starting with GAD, because she is only 20. Treat as type 1 until proven otherwise if ketones appear or she starts to lose weight. 3. If eGFR is normal and she is not pregnant, start metformin 500 mg once daily with food and increase weekly to 1000 mg twice daily if tolerated. Warn about loose stools. If HbA1c is above 10% or glucose reaches 300 mg/dL, add basal insulin. Consider a GLP-1 receptor agonist if weight loss is a goal and she uses reliable contraception. 4. Stop juice, sweet tea and sugared energy drinks today and drink water. Refer for diabetes education, with a weight loss and activity plan. 5. Home glucose meter, with a call or visit within 1 week and HbA1c every 3 months until at goal. 6. Eye examination, foot examination and kidney screening at diagnosis. Check blood pressure and vaccines. Discuss contraception and planning before pregnancy. 7. No antibiotics: she has no burning, and the sugar explains the urination. Offer a letter for her exams. 8. Go to the emergency department for vomiting, abdominal pain, deep or fast breathing, drowsiness, or glucose that stays above 300 mg/dL."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Type 2 Diabetes Mellitus",
     "Select appropriate diagnostic workup for Type 2 Diabetes Mellitus",
-    "Implement evidence-based management plan: Metformin, dietary changes, regular HbA1c checks"
+    "Build a management plan: antibody testing to exclude type 1 diabetes, metformin, dietary changes, home glucose checks and HbA1c every 3 months"
   ],
   "teaching": {
     "diagnosis": "Type 2 Diabetes Mellitus",
@@ -151,6 +153,202 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/76",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've been feeling extremely thirsty all the time and having to pee constantly, and I just feel completely exhausted lately.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Every time I go to the bathroom, it's a very large amount of urine, not just small drops.",
+        "topic": "Urine volume per void"
+      },
+      {
+        "answer": "It started about three or four weeks ago and has been gradually getting worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I drink about four to five liters a day, mostly water, but also some iced tea or fruit juice because my throat feels so dry.",
+        "topic": "Daily fluid intake"
+      },
+      {
+        "answer": "I wake up three or four times every night to use the bathroom.",
+        "topic": "Nocturia frequency"
+      },
+      {
+        "answer": "Yes, I keep a large bottle of ice water right next to my bed because I wake up parched craving cold water.",
+        "topic": "Nighttime thirst"
+      },
+      {
+        "answer": "My appetite has actually been slightly increased, and my weight has remained fairly steady with no noticeable drop.",
+        "topic": "Weight and appetite changes"
+      },
+      {
+        "answer": "No, I haven't had any nausea, vomiting, or stomach sickness.",
+        "topic": "Nausea or vomiting"
+      },
+      {
+        "answer": "No, I do not have any abdominal pain or stomach cramps.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "No shortness of breath at all, and I don't feel confused or drowsy, just constantly tired.",
+        "topic": "Shortness of breath or drowsiness"
+      },
+      {
+        "answer": "I feel completely worn out and sluggish almost every day, even when I get eight hours of sleep.",
+        "topic": "Fatigue"
+      },
+      {
+        "answer": "Sometimes my vision gets slightly blurry towards the end of the day, but it comes and goes.",
+        "topic": "Vision changes"
+      },
+      {
+        "answer": "No, I haven't had skin boils, slow-healing scrapes, or vaginal yeast infections.",
+        "topic": "Infections or wound healing"
+      },
+      {
+        "answer": "No, I have no burning, stinging, or pain when I pass urine.",
+        "topic": "Pain or burning with urination"
+      },
+      {
+        "answer": "No, I have never had a head injury, brain surgery, or persistent headaches.",
+        "topic": "Head injury or headaches"
+      },
+      {
+        "answer": "No, I haven't had any constipation, bone aches, or kidney stones.",
+        "topic": "Constipation or bone pain"
+      },
+      {
+        "answer": "No, I don't have any muscle cramps, spasms, or muscle weakness.",
+        "topic": "Muscle weakness or cramps"
+      },
+      {
+        "answer": "No, I do not take lithium, water pills, steroids, or any diabetes drugs.",
+        "topic": "Specific medications"
+      },
+      {
+        "answer": "I drink one cup of coffee in the morning, and lately a couple of energy drinks in the evening while I study for finals.",
+        "topic": "Caffeine and energy drinks"
+      },
+      {
+        "answer": "No psychiatric conditions, and I'm not drinking water compulsively from stress; I'm genuinely parched.",
+        "topic": "Psychiatric history or stress"
+      },
+      {
+        "answer": "My mother and my maternal grandfather both have type 2 diabetes.",
+        "topic": "Family history of diabetes"
+      },
+      {
+        "answer": "I thought I might have picked up a urinary tract infection, or that I've been overdoing energy drinks while studying late.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm terrified that having to run to the restroom every hour will ruin my upcoming final exams.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could check my urine and give me some antibiotics so I can get back to studying.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I don't have any chronic illnesses or medical problems in my past.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospital stays"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter pills, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I only drink alcohol socially, perhaps a glass of beer once or twice a month.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I am a university student living in an apartment near campus with a roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My menstrual cycle is regular every 28 days, my last period was two weeks ago, and there is no chance I am pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient is alert, well-nourished, and appears overweight, in no acute distress with normal respiratory effort and no fruity breath odor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 120/76 mmHg, pulse 78 beats/min, respiratory rate 16 breaths/min, temperature 36.6°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes appear mildly dry; pharynx is clear without erythema or tonsillar enlargement.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Visual acuity is intact, extraocular movements are full, and confrontation visual fields are normal bilaterally.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, symmetric, and non-tender without palpable nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with normal vesicular sounds and no wheezing or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no heart murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender throughout with no palpable masses or hepatosplenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Velvety, hyperpigmented thickening noted on the posterior neck consistent with acanthosis nigricans; normal skin turgor without open wounds or infections.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Light touch and pinprick sensation are completely intact and symmetric across both lower extremities and feet.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally; dorsalis pedis and posterior tibial pulses are full and symmetric.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

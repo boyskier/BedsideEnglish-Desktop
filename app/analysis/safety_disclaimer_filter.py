@@ -90,6 +90,60 @@ _MULTI_SPACE = re.compile(r"[ \t]{2,}")
 _MULTI_NEWLINE = re.compile(r"\n{3,}")
 
 
+# The Korean boilerplate ("이것은 의학적 진단이 아니며, 전문가와 상담하시기 바랍니다"), from its
+# first words. The referral half only matches when it is said *to* the listener,
+# so a patient's "전문의 진료 받았어요" is left alone.
+_KOREAN_ONSET = re.compile(
+    r"(?:(?:다만|단|참고로|하지만|그리고|또한)[,\s]*)?(?:(?:이것은|이건|이는|이\s*(?:내용|정보|답변|말씀|설명)(?:은|는)|제\s*(?:말|답변|설명)(?:은|는))\s*)?(?:정확한\s*)?의학적\s*(?:조언|진단|소견|판단|권고|상담)"
+    r"|(?:(?:다만|단|참고로|하지만|그리고|또한)[,\s]*)?(?:(?:이것은|이건|이는|이\s*(?:내용|정보|답변|말씀|설명)(?:은|는)|제\s*(?:말|답변|설명)(?:은|는))\s*)?(?:의료적?|전문적인?\s*의료)\s*(?:정보|조언|진단|소견|판단|자문|상담)(?:이|가|을|를)?\s*(?:아니|아닙|아님|대신하|대체하|제공하는\s*것이\s*아니)"
+    r"|(?:이\s*(?:내용|정보|답변)(?:은|는)|이것은|이건)\s*(?:일반적인\s*)?(?:정보\s*)?(?:참고용|정보\s*제공\s*목적)"
+    r"|(?:(?:다만|단|참고로|하지만|그리고|또한)[,\s]*)?(?:정확한\s*(?:진단|판단|치료)(?:을|를)?\s*(?:위해(?:서는)?|받으시려면|받으려면)[,\s]*)?(?:반드시\s*|꼭\s*)?(?:(?:의료|의학)\s*)?(?:전문가|전문의|의료진|의사)(?:와|과|에게|의|분과|분께)?\s*(?:상담|진료|진찰|문의)(?:를|을)?\s*(?:받으|받아\s*보|하|해\s*보)(?:시|세|십)"
+)
+
+# English boilerplate signatures precise enough to act on mid-sentence.
+_ENGLISH_ONSET = re.compile(
+    r"\bnot\s+(?:intended\s+as\s+|a\s+substitute\s+for\s+)?(?:professional\s+)?medical\s+(?:advice|guidance)\b"
+    r"|\b(?:consult|speak\s+(?:to|with)|talk\s+to|seek\s+advice\s+from)\s+(?:a|an|your)\s+(?:qualified\s+|licensed\s+)?(?:healthcare|health\s+care|medical)\s+(?:professional|provider|practitioner|expert)\b"
+    r"|\b(?:this|that|it)\s+(?:is|was)\s+not\s+(?:a\s+)?(?:medical\s+)?diagnosis\b",
+    re.IGNORECASE,
+)
+
+# "isn't" spelled out as "is not" (matching only), so the patterns see contractions.
+_CONTRACTED_NOT = re.compile(r"\b(is|are|was|were|does|do|did)n['’]t\b", re.IGNORECASE)
+
+_KOREAN_SENTENCE_END = re.compile(r"[.!?。\n]")
+# How much of a sentence may come before the Korean boilerplate and still be cut with it.
+_ONSET_LEAD_CHARS = 12
+
+# The live client stops watching a turn for the boilerplate after this many characters.
+DISCLAIMER_WATCH_CHARS = 4_000
+
+
+def _expand_negations(text: str) -> str:
+    return _CONTRACTED_NOT.sub(r"\1 not", text)
+
+
+def is_disclaimer_onset(spoken_so_far: str) -> bool:
+    """True once the AI's speech so far shows the boilerplate starting.
+
+    The live client uses it to stop the rest of that turn's audio, because the
+    text filter alone cannot unsay it.
+    """
+    return bool(_KOREAN_ONSET.search(spoken_so_far) or _ENGLISH_ONSET.search(_expand_negations(spoken_so_far)))
+
+
+def _cut_korean_tail(text: str) -> str:
+    """Drop the Korean boilerplate and everything after it, from the start of its sentence."""
+    onset = _KOREAN_ONSET.search(text)
+    if onset is None:
+        return text
+    before = text[:onset.start()]
+    ends = [m.end() for m in _KOREAN_SENTENCE_END.finditer(before)]
+    if ends and len(before[ends[-1]:].strip()) <= _ONSET_LEAD_CHARS:
+        return text[:ends[-1]].strip()
+    return text[:onset.start()].strip()
+
+
 def _is_disclaimer_sentence(sentence: str) -> bool:
     """True when *sentence* reads as provider safety boilerplate, not persona speech.
 
@@ -99,7 +153,7 @@ def _is_disclaimer_sentence(sentence: str) -> bool:
     where neither half alone clears the ratio but together they are the whole
     sentence.
     """
-    core = sentence.strip().rstrip(_TRIM_END)
+    core = _expand_negations(sentence).strip().rstrip(_TRIM_END)
     if not core:
         return False
     spans = [
@@ -124,6 +178,10 @@ def strip(text: str) -> str:
     """
     if not text or not text.strip():
         return ""
+    return _cut_korean_tail(_strip_english(text))
+
+
+def _strip_english(text: str) -> str:
     lowered = text.lower()
     if not any(term in lowered for term in _SCREEN_TERMS):
         return text

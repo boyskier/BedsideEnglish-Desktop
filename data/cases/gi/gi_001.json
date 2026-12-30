@@ -79,39 +79,41 @@
   "clinical_knowledge": {
     "topic": "Peptic Ulcer Disease with Upper GI Bleeding evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Peptic Ulcer Disease with Upper GI Bleeding is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Stop NSAIDs, IV access x2, IV PPI (80mg bolus then infusion), cross-match, urgent endoscopy (OGD) within 24hrs, surgical consult on standby, Blatchford score, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Black, sticky, tarry stool means digested blood, usually from above the ligament of Treitz. A BUN of 38 mg/dL with a creatinine of 1.0 mg/dL supports an upper source.",
+      "Daily ibuprofen for six months is the main cause here. H. pylori adds to the risk, so test for it as well.",
+      "A normal lying blood pressure can hide major loss. He falls from 118/74 to 98/62 on standing and his pulse rises to 118.",
+      "Starting omeprazole 20 mg recently does not rule out an ulcer and can make H. pylori tests falsely negative."
     ],
     "diagnostic_clues": [
       "Chief Complaint: black tarry stools for 2 days and feeling dizzy",
       "Key HPI features: 3 episodes of melaena in 2 days, no haematemesis, dizziness on standing, mild epigastric discomfort, no frank PR bleeding",
-      "Objective/Exam findings: Likely upper GI bleed. Needs HR, BP (lying and standing), Hb, coagulation, urea (raised urea:creatinine ratio in upper GI bleed), group and screen.",
+      "Objective/Exam findings: Pale and tired but alert. BP 118/74, HR 96, RR 16, SpO2 98%, temperature 36.7°C. On standing BP falls to 98/62 and HR rises to 118 with lightheadedness. Conjunctival pallor. Mild epigastric tenderness, no guarding or rebound. No signs of chronic liver disease on the abdomen. Rectal exam: black, tarry stool, no mass. Hemoglobin 9.1 g/dL, BUN 38 mg/dL with creatinine 1.0 mg/dL, INR 1.1.",
       "Relevant background/PMH: osteoarthritis (takes NSAIDs daily), no prior GI history",
       "Current medications: ibuprofen 400mg TDS (taking for 6 months), omeprazole 20mg OD (recently started)"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Peptic Ulcer Disease with Upper GI Bleeding.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Mallory-Weiss tear without completing a comprehensive diagnostic workup."
+      "\"Iron-rich food such as steak explains the black stool.\" Iron tablets and bismuth can darken stool, but tarry, sticky stool with dizziness and a low hemoglobin is bleeding.",
+      "\"A hemoglobin of 9.1 g/dL means he needs a transfusion now.\" In a stable patient without heart disease, transfuse below 7 g/dL. Over-transfusion does not help.",
+      "\"He takes a PPI, so it cannot be an ulcer.\" A PPI lowers the risk but does not remove it, and he only started recently.",
+      "\"The IV PPI treats the bleeding, so endoscopy can wait for the clinic.\" Endoscopy within 24 hours finds and treats the source."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Dizziness on standing — suggests significant blood loss."
+      "Sending him home for outpatient endoscopy with a Glasgow-Blatchford score of 11 and orthostatic hypotension.",
+      "Being reassured by a lying blood pressure of 118/74 and not checking standing values or repeating the hemoglobin.",
+      "Taking him to endoscopy, or waiting for blood results, before IV access and fluid resuscitation.",
+      "Letting him restart ibuprofen for his knees after discharge."
     ],
     "management_principles": [
-      "Stop NSAIDs, IV access x2, IV PPI (80mg bolus then infusion), cross-match, urgent endoscopy (OGD) within 24hrs, surgical consult on standby, Blatchford score",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines.",
-      "Provide clear patient education, address patient concerns, and establish explicit follow-up and safety-netting instructions."
+      "IV access, fluids, crossmatch, and monitoring first. Transfuse if hemoglobin is below 7 g/dL or he is unstable.",
+      "Stop NSAIDs and give an IV PPI (80 mg bolus, then infusion or intermittent doses).",
+      "Admit, involve gastroenterology now, and perform endoscopy within 24 hours after resuscitation.",
+      "Test for H. pylori and repeat a negative test. If positive, treat with 14 days of bismuth quadruple therapy and confirm cure.",
+      "Replace ibuprofen with acetaminophen, topical treatment, and exercise."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Patients with heart disease need a higher transfusion threshold (8 g/dL), and patients in shock are transfused without waiting for a threshold.",
+      "If he had liver disease or signs of portal hypertension, treat as variceal bleeding with a vasoactive drug and antibiotics and arrange endoscopy within 12 hours.",
+      "A high fever, rigid abdomen, or sudden severe pain suggests perforation: get imaging and call surgery instead of doing endoscopy."
     ],
     "source_refs": [
       {
@@ -122,9 +124,9 @@
   },
   "reference_soap": {
     "subjective": "45M with 2-day history of melaena x3 episodes, orthostatic dizziness, mild epigastric pain. Takes NSAIDs daily for OA. No haematemesis, no frank PR bleeding.",
-    "objective": "Likely upper GI bleed. Needs HR, BP (lying and standing), Hb, coagulation, urea (raised urea:creatinine ratio in upper GI bleed), group and screen.",
-    "assessment": "Upper GI haemorrhage, likely peptic ulcer disease secondary to NSAID use. DDx: Mallory-Weiss tear, oesophagitis, gastric malignancy.",
-    "plan": "Stop NSAIDs, IV access x2, IV PPI (80mg bolus then infusion), cross-match, urgent endoscopy (OGD) within 24hrs, surgical consult on standby, Blatchford score."
+    "objective": "Pale and tired but alert. BP 118/74, HR 96, RR 16, SpO2 98%, temperature 36.7°C. On standing BP falls to 98/62 and HR rises to 118 with lightheadedness. Conjunctival pallor. Mild epigastric tenderness, no guarding or rebound. No signs of chronic liver disease on the abdomen. Rectal exam: black, tarry stool, no mass. Hemoglobin 9.1 g/dL, BUN 38 mg/dL with creatinine 1.0 mg/dL, INR 1.1.",
+    "assessment": "Acute upper GI bleeding with an orthostatic drop, most likely an NSAID-induced peptic ulcer (six months of daily ibuprofen); H. pylori may contribute. The Glasgow-Blatchford score is 11 (BUN 4, hemoglobin 6, melena 1), so he needs admission. DDx: erosive esophagitis or gastritis, Mallory-Weiss tear (no vomiting), gastric cancer, varices (no liver disease). Bowel cancer is an unlikely cause of tarry stool with a high BUN-to-creatinine ratio.",
+    "plan": "1. Resuscitate first: two large-bore IV lines, balanced crystalloid boluses, monitoring of pulse, blood pressure, and urine output, and nothing by mouth. His lying blood pressure is normal, but he drops to 98/62 on standing. 2. Send CBC, renal and liver function, INR, and type and crossmatch. Repeat hemoglobin every few hours, because the first value underestimates acute loss. Transfuse red cells if hemoglobin falls below 7 g/dL, or earlier if he becomes unstable. He does not need blood at 9.1 g/dL while stable. 3. Stop ibuprofen now. Give an IV PPI (80 mg bolus, then infusion or intermittent doses), but do not let it delay resuscitation or endoscopy. 4. Admit to a monitored bed, call gastroenterology now, and arrange upper endoscopy within 24 hours, as soon as he is resuscitated. A dose of IV erythromycin before endoscopy clears the stomach (check QT interval and drug interactions). 5. If a high-risk ulcer is treated at endoscopy: high-dose PPI for 3 days, then twice daily by mouth until 2 weeks, then once daily. If he rebleeds, repeat endoscopy, then interventional radiology or surgery. 6. Test for H. pylori by biopsy. Bleeding and his omeprazole can cause a false negative, so repeat a negative test later off PPI. If positive, give 14 days of bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole) and confirm cure at least 4 weeks after treatment. 7. For his knees: no ibuprofen or other over-the-counter NSAIDs. Use acetaminophen, topical treatment, and exercise. If a gastric ulcer is found, repeat endoscopy to confirm healing and exclude cancer as the endoscopist advises. 8. Explain honestly: the painkiller is the likely cause, bowel cancer is unlikely, and the camera test he wants will look for the source and can stop the bleeding."
   },
   "learning_objectives": [
     "Distinguish upper vs lower GI bleeding by symptom characterisation",
@@ -230,6 +232,194 @@
           "ideas"
         ],
         "keywords": []
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 96,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I have been passing black, tarry stools for the past two days, and I feel really dizzy whenever I stand up.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The stool is pitch black and sticky, like dark asphalt or wet tar.",
+        "topic": "Stool color and appearance"
+      },
+      {
+        "answer": "The entire stool is uniformly black and sticky. I have not seen any bright red blood or clots in the toilet bowl or on the wipe.",
+        "topic": "Bleeding pattern and stool consistency"
+      },
+      {
+        "answer": "It started two days ago, and I have had three large, loose black bowel movements since then.",
+        "topic": "Onset and frequency of bowel movements"
+      },
+      {
+        "answer": "No, I have not had any pain, burning, or tearing sensation around my anus during bowel movements.",
+        "topic": "Pain with defecation"
+      },
+      {
+        "answer": "No, there are no painful lumps, swelling, or itching around my bottom.",
+        "topic": "Anal swelling or itching"
+      },
+      {
+        "answer": "No, I am not constipated and I do not have to strain when using the bathroom.",
+        "topic": "Constipation and straining"
+      },
+      {
+        "answer": "My bowel movements have been looser and more frequent over the past two days, but I have not had narrow pencil-thin stools or a feeling of incomplete emptying.",
+        "topic": "Change in bowel habits"
+      },
+      {
+        "answer": "I have a mild, dull burning discomfort in the upper middle part of my stomach.",
+        "topic": "Abdominal pain location and nature"
+      },
+      {
+        "answer": "It is a gnawing, aching pain right below my breastbone that comes and goes, especially when my stomach is empty.",
+        "topic": "Epigastric pain pattern"
+      },
+      {
+        "answer": "No, I have not vomited any blood or anything that looked like dark coffee grounds.",
+        "topic": "Vomiting or vomiting blood"
+      },
+      {
+        "answer": "No fever or chills at all. The stool has been loose, but there is no slime or mucus in it.",
+        "topic": "Fever, diarrhea, or mucus"
+      },
+      {
+        "answer": "Every time I stand up from the bed or a chair, I get lightheaded and things go dim for a moment. I feel faint, though I have not actually passed out.",
+        "topic": "Dizziness and lightheadedness"
+      },
+      {
+        "answer": "My heart feels like it races whenever I stand up or walk around, but I have not had chest pain or breathing trouble.",
+        "topic": "Palpitations and shortness of breath"
+      },
+      {
+        "answer": "I have felt exhausted and drained over the last two days, but I have not had any unexplained weight loss.",
+        "topic": "Fatigue and weight loss"
+      },
+      {
+        "answer": "I wondered if it was from eating a big steak, but I do not eat blood sausage, blueberries, or beets, and I do not take iron pills.",
+        "topic": "Dark food and supplement intake"
+      },
+      {
+        "answer": "I take ibuprofen 400 milligrams three times every day, and I have been taking it for the last six months for my knee pain.",
+        "topic": "Pain medication and NSAID use"
+      },
+      {
+        "answer": "My doctor recently started me on omeprazole 20 milligrams once a day to protect my stomach. I do not take aspirin or blood thinners.",
+        "topic": "Other medications and blood thinners"
+      },
+      {
+        "answer": "No, I have never had a stomach ulcer, stomach bleeding, or dark stools like this before.",
+        "topic": "Prior ulcer or gastrointestinal bleeding"
+      },
+      {
+        "answer": "No, I have never had an endoscopy down my throat or a colonoscopy.",
+        "topic": "Previous endoscopy or colonoscopy"
+      },
+      {
+        "answer": "I was hoping it might just be from eating iron-rich foods like steak, but it has not gone away.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "To be honest, I am really terrified that this bleeding might be bowel cancer.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "I would really like you to examine my stomach with a camera test so we can find out where the bleeding is coming from.",
+        "topic": "Patient expectations for visit"
+      },
+      {
+        "answer": "I have osteoarthritis in both of my knees, which is why I take painkillers. Aside from that, I have been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never been admitted to a hospital before.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "No, I do not have any allergies to medications, food, or anything else.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "No, I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink occasionally, about two small beers a week, and I have never had any liver trouble or hepatitis.",
+        "topic": "Alcohol use and liver disease"
+      },
+      {
+        "answer": "I work as a head chef at a local restaurant, and I live with my wife and our two children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had stomach cancer, colon cancer, or any bleeding conditions that I know of.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Mildly pale and fatigued appearance, but alert, oriented, and in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 96 beats per minute, respiratory rate 16 breaths per minute, temperature 36.7 C, oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Standing blood pressure drops to 98/62 mmHg and heart rate increases to 118 beats per minute, with patient reporting lightheadedness.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Definite conjunctival pallor present bilaterally; sclerae are clear and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm at a rate near 96 beats per minute, normal S1 and S2 present, no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetrical with no surgical scars, caput medusae, or visible pulsations.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive to slightly hyperactive bowel sounds across all four quadrants; no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild focal tenderness elicited on deep palpation in the epigastrium; no involuntary guarding or palpable abdominal masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness in any of the four abdominal quadrants.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge and spleen are not palpable below the costal margins, with no hepatosplenomegaly or liver tenderness.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal perianal appearance without external hemorrhoids, anal fissures, or skin tags; digital exam reveals no rectal mass, and the glove shows black, tarry melenic stool.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

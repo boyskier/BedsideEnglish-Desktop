@@ -1,0 +1,248 @@
+{
+  "python_source": "app/analysis/pronunciation_progress_tracker.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "existing_json": "",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_to_empty",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "   ",
+        "passed": true,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_to_blank",
+      "output_canon": "[{\"passed\":true,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "[ not json",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_to_malformed_starts_over",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "{\"a\":1}",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_to_object_payload",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"thin\"}]",
+        "passed": true,
+        "category": "pronunciation:r_l",
+        "timestamp": "2026-08-11T09:00:00",
+        "target": "right"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_second",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":true,\"pattern\":\"r_l\",\"target\":\"right\",\"timestamp\":\"2026-08-11T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "passed": false,
+        "category": "pronunciation",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_pattern_defaults_when_no_delimiter",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"other\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_long_target_truncated",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_astral_target_truncated_by_utf16_unit",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪🧪\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "[1,null,[\"a\"],{\"timestamp\":\"2026-08-01T00:00:00\"}]",
+        "passed": false,
+        "category": "pronunciation:th",
+        "timestamp": "2026-08-10T09:00:00",
+        "target": "thin"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_non_object_rows_dropped",
+      "output_canon": "[{\"timestamp\":\"2026-08-01T00:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"thin\",\"timestamp\":\"2026-08-10T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t1\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t2\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t3\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t4\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t5\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t6\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t7\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t8\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t9\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t10\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t11\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t12\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t13\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t14\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t15\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t16\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t17\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t18\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t19\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t20\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t21\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t22\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t23\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t24\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t25\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t26\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t27\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t28\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t29\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t30\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t31\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t32\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t33\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t34\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t35\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t36\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t37\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t38\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t39\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t40\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t41\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t42\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t43\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t44\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t45\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t46\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t47\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t48\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t49\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t50\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t51\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t52\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t53\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t54\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t55\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t56\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t57\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t58\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t59\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t60\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t61\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t62\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t63\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t64\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t65\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t66\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t67\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t68\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t69\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t70\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t71\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t72\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t73\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t74\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t75\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t76\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t77\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t78\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t79\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t80\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t81\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t82\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t83\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t84\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t85\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t86\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t87\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t88\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t89\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t90\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t91\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t92\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t93\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t94\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t95\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t96\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t97\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t98\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t99\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t100\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t101\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t102\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t103\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t104\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t105\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t106\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t107\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t108\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t109\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t110\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t111\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t112\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t113\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t114\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t115\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t116\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t117\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t118\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t119\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t120\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t121\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t122\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t123\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t124\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t125\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t126\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t127\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t128\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t129\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t130\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t131\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t132\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t133\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t134\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t135\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t136\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t137\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t138\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t139\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t140\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t141\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t142\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t143\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t144\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t145\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t146\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t147\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t148\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t149\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t150\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t151\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t152\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t153\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t154\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t155\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t156\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t157\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t158\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t159\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t160\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t161\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t162\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t163\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t164\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t165\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t166\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t167\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t168\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t169\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t170\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t171\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t172\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-06T09:00:00\",\"target\":\"t173\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-07T09:00:00\",\"target\":\"t174\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-08T09:00:00\",\"target\":\"t175\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-09T09:00:00\",\"target\":\"t176\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"t177\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"t178\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"t179\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-13T09:00:00\",\"target\":\"t180\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-14T09:00:00\",\"target\":\"t181\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-15T09:00:00\",\"target\":\"t182\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-16T09:00:00\",\"target\":\"t183\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-17T09:00:00\",\"target\":\"t184\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-18T09:00:00\",\"target\":\"t185\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-19T09:00:00\",\"target\":\"t186\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-20T09:00:00\",\"target\":\"t187\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-21T09:00:00\",\"target\":\"t188\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-22T09:00:00\",\"target\":\"t189\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-23T09:00:00\",\"target\":\"t190\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-24T09:00:00\",\"target\":\"t191\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-25T09:00:00\",\"target\":\"t192\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-26T09:00:00\",\"target\":\"t193\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-27T09:00:00\",\"target\":\"t194\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-28T09:00:00\",\"target\":\"t195\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-01T09:00:00\",\"target\":\"t196\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-02T09:00:00\",\"target\":\"t197\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-03T09:00:00\",\"target\":\"t198\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-04T09:00:00\",\"target\":\"t199\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-05T09:00:00\",\"target\":\"t200\"}]",
+        "passed": false,
+        "category": "pronunciation:r_l",
+        "timestamp": "2026-09-01T09:00:00",
+        "target": "newest"
+      },
+      "fn": "append",
+      "project": "",
+      "id": "append_at_the_cap_drops_oldest",
+      "output_canon": "[{\"passed\":false,\"pattern\":\"th\",\"target\":\"t2\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t3\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t4\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t5\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t6\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t7\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t8\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t9\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t10\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t11\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t12\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t13\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t14\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t15\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t16\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t17\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t18\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t19\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t20\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t21\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t22\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t23\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t24\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t25\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t26\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t27\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t28\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t29\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t30\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t31\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t32\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t33\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t34\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t35\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t36\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t37\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t38\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t39\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t40\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t41\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t42\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t43\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t44\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t45\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t46\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t47\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t48\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t49\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t50\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t51\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t52\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t53\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t54\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t55\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t56\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t57\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t58\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t59\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t60\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t61\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t62\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t63\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t64\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t65\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t66\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t67\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t68\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t69\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t70\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t71\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t72\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t73\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t74\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t75\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t76\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t77\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t78\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t79\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t80\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t81\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t82\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t83\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t84\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t85\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t86\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t87\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t88\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t89\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t90\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t91\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t92\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t93\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t94\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t95\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t96\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t97\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t98\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t99\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t100\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t101\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t102\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t103\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t104\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t105\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t106\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t107\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t108\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t109\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t110\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t111\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t112\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t113\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t114\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t115\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t116\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t117\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t118\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t119\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t120\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t121\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t122\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t123\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t124\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t125\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t126\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t127\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t128\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t129\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t130\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t131\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t132\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t133\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t134\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t135\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t136\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t137\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t138\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t139\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t140\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t141\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t142\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t143\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t144\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t145\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t146\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t147\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t148\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t149\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t150\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t151\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t152\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t153\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t154\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t155\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t156\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t157\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t158\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t159\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t160\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t161\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t162\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t163\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t164\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t165\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t166\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t167\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t168\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t169\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t170\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t171\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t172\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t173\",\"timestamp\":\"2026-08-06T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t174\",\"timestamp\":\"2026-08-07T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t175\",\"timestamp\":\"2026-08-08T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t176\",\"timestamp\":\"2026-08-09T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t177\",\"timestamp\":\"2026-08-10T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t178\",\"timestamp\":\"2026-08-11T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t179\",\"timestamp\":\"2026-08-12T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t180\",\"timestamp\":\"2026-08-13T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t181\",\"timestamp\":\"2026-08-14T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t182\",\"timestamp\":\"2026-08-15T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t183\",\"timestamp\":\"2026-08-16T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t184\",\"timestamp\":\"2026-08-17T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t185\",\"timestamp\":\"2026-08-18T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t186\",\"timestamp\":\"2026-08-19T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t187\",\"timestamp\":\"2026-08-20T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t188\",\"timestamp\":\"2026-08-21T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t189\",\"timestamp\":\"2026-08-22T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t190\",\"timestamp\":\"2026-08-23T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t191\",\"timestamp\":\"2026-08-24T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t192\",\"timestamp\":\"2026-08-25T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t193\",\"timestamp\":\"2026-08-26T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t194\",\"timestamp\":\"2026-08-27T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t195\",\"timestamp\":\"2026-08-28T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t196\",\"timestamp\":\"2026-08-01T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t197\",\"timestamp\":\"2026-08-02T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t198\",\"timestamp\":\"2026-08-03T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t199\",\"timestamp\":\"2026-08-04T09:00:00\"},{\"passed\":false,\"pattern\":\"th\",\"target\":\"t200\",\"timestamp\":\"2026-08-05T09:00:00\"},{\"passed\":false,\"pattern\":\"r_l\",\"target\":\"newest\",\"timestamp\":\"2026-09-01T09:00:00\"}]"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_empty",
+      "output_canon": "{\"attempts\":0,\"passed\":0,\"focus_pattern\":null,\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[ not json",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_malformed",
+      "output_canon": "{\"attempts\":0,\"passed\":0,\"focus_pattern\":null,\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"thin\"},{\"pattern\":\"r_l\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"right\"},{\"pattern\":\"th\",\"passed\":true,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"this\"}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_all_in_window",
+      "output_canon": "{\"attempts\":3,\"passed\":1,\"focus_pattern\":\"th\",\"pass_rate_percent\":33}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"thin\"},{\"pattern\":\"r_l\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"right\"},{\"pattern\":\"th\",\"passed\":true,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"this\"}]",
+        "since_timestamp": "2026-08-12"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_cutoff_excludes_older",
+      "output_canon": "{\"attempts\":1,\"passed\":1,\"focus_pattern\":null,\"pass_rate_percent\":100}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"thin\"},{\"pattern\":\"r_l\",\"passed\":false,\"timestamp\":\"2026-08-11T09:00:00\",\"target\":\"right\"},{\"pattern\":\"th\",\"passed\":true,\"timestamp\":\"2026-08-12T09:00:00\",\"target\":\"this\"}]",
+        "since_timestamp": "2026-09-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_cutoff_excludes_everything",
+      "output_canon": "{\"attempts\":0,\"passed\":0,\"focus_pattern\":null,\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"r_l\",\"passed\":false,\"timestamp\":\"2026-08-10T09:00:00\",\"target\":\"right\"},{\"pattern\":\"th\",\"passed\":false,\"timestamp\":\"2026-08-10T10:00:00\",\"target\":\"thin\"}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_tie_breaks_on_the_later_key",
+      "output_canon": "{\"attempts\":2,\"passed\":0,\"focus_pattern\":\"th\",\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"pattern\":\"th\",\"passed\":false}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_missing_timestamp_sorts_before_any_cutoff",
+      "output_canon": "{\"attempts\":0,\"passed\":0,\"focus_pattern\":null,\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"timestamp\":\"2026-08-10\",\"pattern\":\"   \",\"passed\":false}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_blank_pattern_becomes_other",
+      "output_canon": "{\"attempts\":1,\"passed\":0,\"focus_pattern\":\"other\",\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"timestamp\":\"2026-08-10\",\"passed\":false}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_absent_pattern_becomes_other",
+      "output_canon": "{\"attempts\":1,\"passed\":0,\"focus_pattern\":\"other\",\"pass_rate_percent\":0}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"timestamp\":\"2026-08-10\",\"pattern\":\"th\",\"passed\":\"true\"}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_passed_as_string_true",
+      "output_canon": "{\"attempts\":1,\"passed\":1,\"focus_pattern\":null,\"pass_rate_percent\":100}"
+    },
+    {
+      "args": {
+        "existing_json": "[{\"timestamp\":\"2026-08-10\",\"passed\":true},{\"timestamp\":\"2026-08-10\",\"passed\":true},{\"timestamp\":\"2026-08-10\",\"passed\":false}]",
+        "since_timestamp": "2026-08-01"
+      },
+      "fn": "summarize",
+      "project": "",
+      "id": "summarize_pass_rate_truncates",
+      "output_canon": "{\"attempts\":3,\"passed\":2,\"focus_pattern\":\"other\",\"pass_rate_percent\":66}"
+    }
+  ],
+  "case_count": 21,
+  "module": "pronunciation_progress_tracker"
+}

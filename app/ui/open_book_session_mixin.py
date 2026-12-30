@@ -232,7 +232,10 @@ class OpenBookSessionMixin:
         if self._ob_mic_unmanaged or not self._open_book_mic_available():
             return
         policy = OpenBookMicPolicy.of(queries.get_setting("open_book_mic_policy"))
-        should_hold = obe.should_hold_mic(policy, self._ob_level, self._ob_closing_level)
+        # Judge the hold on what the sheet shows: a briefed visit already reads
+        # at checklist level, so its learner must not be muted while reading aloud.
+        shown_level = obe.displayed_level(self._ob_level, bool(self._ob_briefed))
+        should_hold = obe.should_hold_mic(policy, shown_level, self._ob_closing_level)
         if should_hold:
             if not getattr(self, "_user_muted", False):
                 self._user_muted = True

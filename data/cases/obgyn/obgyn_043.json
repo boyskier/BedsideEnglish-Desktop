@@ -6,14 +6,14 @@
   "patient_name": "Ms. Baker",
   "age": 28,
   "gender": "female",
-  "chief_complaint": "amenorrhea, spotting, adnexal mass, beta-hCG 1500",
-  "hpi_details": "A 28-year-old woman presents with amenorrhea, spotting, an adnexal mass, and a beta-hCG level of 1500.",
-  "ideas": "is concerned about an ectopic pregnancy",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "light spotting and a mild ache in the lower right belly, with a late period and a positive home pregnancy test",
+  "hpi_details": "28F G1P0 whose last period was about 6.5 weeks ago; her cycles are regular, every 28 days. A home pregnancy test 4 days ago was positive. For 2 days she has had light brownish spotting on and off, without clots. Since yesterday she has had a mild, dull ache on the lower right side. No severe or sharp pain, shoulder pain, dizziness, fainting, or breathlessness. No pain with urination or bowel movements.",
+  "ideas": "She thinks the bleeding may be a miscarriage",
+  "concerns": "She is worried that something is severely wrong with her reproductive organs and that she might never be able to carry a pregnancy in the future.",
+  "expectations": "She hopes to get an immediate ultrasound to check whether she is pregnant and find out where the bleeding is coming from.",
+  "pmh": "No earlier pregnancy, surgery, or chronic illness; Pap test normal last year",
   "medications": "None",
-  "social_hx": "Non-smoker; avoids alcohol and recreational drugs",
+  "social_hx": "Office administrator, lives with her husband. Never smoked; no alcohol or recreational drugs",
   "available_results": [
     {"id": "quantitative_hcg", "test": "Quantitative beta-hCG", "value": "1500", "unit": "mIU/mL", "flag": "high"},
     {"id": "tvus", "test": "Transvaginal ultrasound", "value": "2.2 cm unruptured right tubal adnexal mass with yolk sac, no fetal cardiac activity, and no significant free fluid", "flag": "abnormal"}
@@ -21,37 +21,38 @@
   "clinical_knowledge": {
     "topic": "Unruptured ectopic pregnancy evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Unruptured ectopic pregnancy is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Unruptured Ectopic Pregnancy: Methotrexate injection if stable and meet criteria, close follow-up, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A yolk sac or embryo seen outside the uterus proves ectopic pregnancy at any hCG value.",
+      "Methotrexate is for a stable patient with normal blood, kidney, and liver tests, no cardiac activity, and reliable follow-up. High hCG and a mass over 4 cm make failure more likely.",
+      "After methotrexate, hCG must fall by at least 15% between day 4 and day 7. Rupture can still happen while it falls."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: amenorrhea, spotting, adnexal mass, beta-hCG 1500",
-      "Key HPI features: A 28-year-old female presents with amenorrhea, spotting, an adnexal mass, and beta-hCG of 1500.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Unruptured Ectopic Pregnancy.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: light spotting and a mild ache in the lower right belly, with a late period and a positive home pregnancy test",
+      "Key HPI features: 28F G1P0 whose last period was about 6.5 weeks ago; her cycles are regular, every 28 days. A home pregnancy test 4 days ago was positive. For 2 days she has had light brownish spotting on and off, without clots. Since yesterday she has had a mild, dull ache on the lower right side. No severe or sharp pain, shoulder pain, dizziness, fainting, or breathlessness. No pain with urination or bowel movements.",
+      "Objective/Exam findings: Vitals: BP 118/76, HR 76, RR 16, temperature 36.8 C, SpO2 99%. Conjunctivae pink. Abdomen soft, mild tenderness in the right lower quadrant, no rebound or guarding. Small amount of dark brown blood, cervical os closed, mild right adnexal tenderness, no cervical motion tenderness. Beta-hCG 1,500 mIU/mL. Transvaginal ultrasound: 2.2 cm unruptured mass in the right tube with a yolk sac, no cardiac activity, no significant free fluid. Blood type, CBC, creatinine, and liver enzymes not done yet.",
+      "Relevant background/PMH: No earlier pregnancy, surgery, or chronic illness; Pap test normal last year"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Unruptured ectopic pregnancy.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Intrauterine pregnancy (early) without completing a comprehensive diagnostic workup."
+      "\"An hCG of 1,500 is too low to rupture.\" Rupture can happen at any hCG value.",
+      "\"The pregnancy could be moved to the womb.\" No treatment can do this.",
+      "\"I will never have children now.\" Most women with one healthy tube conceive later without help."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any signs of hemodynamic instability would indicate rupture and surgical emergency."
+      "Giving methotrexate before a pregnancy in the uterus is excluded or before kidney and liver tests are back.",
+      "Sending her home without a fixed day 4 and day 7 test and a number to call.",
+      "Explaining strong pain after methotrexate as normal without a new exam and ultrasound.",
+      "Letting her continue or start folic acid or ibuprofen during treatment."
     ],
     "management_principles": [
-      "Plan for Unruptured Ectopic Pregnancy: Methotrexate injection if stable and meet criteria, close follow-up",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Call Gynecology now. Send blood type and antibody screen, CBC, creatinine, and AST and ALT, and record her height and weight for the dose. Keep her fasting with IV access until the treatment is decided.",
+      "Methotrexate choice: only if she is stable and has no kidney, liver, or blood disease, active peptic ulcer, lung disease, or immune deficiency, is not breastfeeding, and can come for every blood test. Give 50 mg per square meter IM once, with written consent. About 93% succeed at an hCG of 1,000 to 1,999.",
+      "Measure hCG on day 4 and day 7. A rise by day 4 is common. If the fall from day 4 to day 7 is less than 15%, give a second dose or operate. If it is 15% or more, repeat every week until hCG cannot be detected.",
+      "Surgery choice: laparoscopy, with removal of the tube (salpingectomy) or opening of the tube (salpingostomy). With a healthy other tube, later pregnancy rates are similar. Surgery ends treatment faster and is needed if methotrexate is contraindicated or she prefers it.",
+      "Operate at once for severe pain, fainting, low blood pressure, a fast pulse, or blood in the abdomen; give blood without waiting for hCG results."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If the scan shows nothing inside or outside the uterus, it is a pregnancy of unknown location; repeat hCG after 48 hours in a stable patient.",
+      "Cardiac activity in the ectopic, hCG above 5,000, or a mass over 4 cm favors surgery.",
+      "After fertility treatment, a pregnancy in the uterus and one in the tube can exist together."
     ],
     "source_refs": [
       {
@@ -61,26 +62,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of amenorrhea, spotting, adnexal mass, beta-hCG 1500. HPI: ectopic pregnancy.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Unruptured Ectopic Pregnancy.",
-    "assessment": "Condition highly suspicious for Unruptured Ectopic Pregnancy.",
-    "plan": "Plan for Unruptured Ectopic Pregnancy: Methotrexate injection if stable and meet criteria, close follow-up. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "28F G1P0 whose last period was about 6.5 weeks ago; her cycles are regular, every 28 days. A home pregnancy test 4 days ago was positive. For 2 days she has had light brownish spotting on and off, without clots. Since yesterday she has had a mild, dull ache on the lower right side. No severe or sharp pain, shoulder pain, dizziness, fainting, or breathlessness. No pain with urination or bowel movements. She and her husband stopped using condoms a few months ago because they want children. No earlier pregnancy, surgery, or chronic illness. No medicines, supplements, or allergies. Never smoked; no alcohol. Pap test normal last year. She fears a miscarriage and never being able to have children.",
+    "objective": "Vitals: BP 118/76, HR 76, RR 16, temperature 36.8 C, SpO2 99%. Conjunctivae pink. Abdomen soft, mild tenderness in the right lower quadrant, no rebound or guarding. Small amount of dark brown blood, cervical os closed, mild right adnexal tenderness, no cervical motion tenderness. Beta-hCG 1,500 mIU/mL. Transvaginal ultrasound: 2.2 cm unruptured mass in the right tube with a yolk sac, no cardiac activity, no significant free fluid. Blood type, CBC, creatinine, and liver enzymes not done yet.",
+    "assessment": "Unruptured right tubal ectopic pregnancy at about 6.5 weeks. A mass outside the uterus that contains a yolk sac proves it, so repeat hCG tests are not needed for the diagnosis, although the hCG is only 1,500. She is stable, the mass is under 4 cm, there is no cardiac activity, and hCG is below 5,000, so she can choose methotrexate if her blood count, kidney, and liver tests are normal. The tube can still rupture before or after treatment. The pregnancy cannot be saved, and she wanted it very much.",
+    "plan": "1. Call Gynecology now. Send blood type and antibody screen, CBC, creatinine, and AST and ALT, and record her height and weight for the dose. Keep her fasting with IV access until the treatment is decided. 2. Give the news in private, with her husband there if she wishes: this is a pregnancy, it is in the tube, it cannot be moved or continue, and nothing she did caused it. Allow time and use the words \"your pregnancy\". 3. Methotrexate choice: only if she is stable and has no kidney, liver, or blood disease, active peptic ulcer, lung disease, or immune deficiency, is not breastfeeding, and can come for every blood test. Give 50 mg per square meter IM once, with written consent. About 93% succeed at an hCG of 1,000 to 1,999. 4. Measure hCG on day 4 and day 7. A rise by day 4 is common. If the fall from day 4 to day 7 is less than 15%, give a second dose or operate. If it is 15% or more, repeat every week until hCG cannot be detected. 5. Surgery choice: laparoscopy, with removal of the tube (salpingectomy) or opening of the tube (salpingostomy). With a healthy other tube, later pregnancy rates are similar. Surgery ends treatment faster and is needed if methotrexate is contraindicated or she prefers it. 6. Operate at once for severe pain, fainting, low blood pressure, a fast pulse, or blood in the abdomen; give blood without waiting for hCG results. 7. During methotrexate: no folic acid or vitamins with folate, no NSAIDs, no alcohol, no sex or hard exercise, and protect the skin from the sun. Use acetaminophen; new strong pain means a new exam, not a stronger painkiller. Wait 3 months before trying to conceive, then start folic acid 400 mcg daily. 8. If she is Rh-negative, discuss Rh immune globulin 50 mcg (or 300 mcg) within 72 hours. ACOG (2024) allows leaving it out before 12 weeks after a shared decision; follow local policy. 9. She must not be alone or far from a hospital in the first weeks, and must call an ambulance for strong belly pain, shoulder pain, or fainting. Later pregnancies need an ultrasound at 6 to 7 weeks, because the risk of another ectopic is higher; most women do go on to have a baby. Offer support for grief."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Unruptured Ectopic Pregnancy",
-    "Select appropriate diagnostic workup for Unruptured Ectopic Pregnancy",
-    "Implement evidence-based management plan: Methotrexate injection if stable and meet criteria, close follow-up"
+    "Recognize ectopic pregnancy from a late period, spotting, one-sided pain, hCG, and ultrasound",
+    "Check whether methotrexate is safe, and compare it fairly with surgery, including the day 4 and day 7 rule",
+    "Break the news of a lost, wanted pregnancy kindly, and teach the signs of rupture"
   ],
   "teaching": {
     "diagnosis": "Unruptured ectopic pregnancy",
-    "one_liner": "Patient with amenorrhea, spotting, an adnexal mass, and beta-hCG of 1500.",
+    "one_liner": "28-year-old G1P0, 6.5 weeks after her last period, with spotting, mild right-sided pain, hCG 1,500, and an unruptured right tubal pregnancy on ultrasound; stable.",
     "differentials": [
-      "Intrauterine pregnancy (early)",
-      "Miscarriage",
-      "Ovarian cyst"
+      "Early pregnancy in the uterus: excluded, because the yolk sac lies in the tube",
+      "Miscarriage: spotting fits, but does not explain the tubal mass",
+      "Corpus luteum cyst: adnexal mass without a yolk sac, moves with the ovary",
+      "Appendicitis: right-sided pain with fever, poor appetite, or guarding; absent here"
     ],
     "red_flags": [
-      "Any signs of hemodynamic instability would indicate rupture and surgical emergency"
+      "Fainting, low blood pressure, or a fast pulse — rupture, immediate surgery",
+      "Sudden severe pain or shoulder pain — blood in the abdomen",
+      "Free fluid on ultrasound or a falling hemoglobin — bleeding from the tube",
+      "hCG falling less than 15% from day 4 to day 7 — treatment failure"
     ],
     "must_ask": [
       {
@@ -135,6 +140,166 @@
           "methotrexate",
           "hCG follow-up"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My period hasn't come for about six weeks, and over the past two days I have noticed some light spotting.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My cycles usually come every twenty-eight days and are very regular, but this time my period never arrived.",
+        "topic": "Usual menstrual cycle"
+      },
+      {
+        "answer": "It is just a little bit of brownish spotting on a panty liner. There are no large clots or heavy flow.",
+        "topic": "Bleeding amount and clots"
+      },
+      {
+        "answer": "The light spotting started two days ago and has been on and off since then.",
+        "topic": "Bleeding duration"
+      },
+      {
+        "answer": "My last regular period was about six and a half weeks ago, so I am about two weeks late.",
+        "topic": "Missed period and LMP"
+      },
+      {
+        "answer": "No, I have never had spotting between my cycles or any bleeding after intercourse before this.",
+        "topic": "Intermenstrual and postcoital bleeding"
+      },
+      {
+        "answer": "No, I have not felt lightheaded, dizzy, short of breath, or unusually weak.",
+        "topic": "Dizziness and palpitations"
+      },
+      {
+        "answer": "I have had a mild, dull ache on the lower right side of my belly since yesterday, but it feels like mild cramps.",
+        "topic": "Abdominal pain and cramping"
+      },
+      {
+        "answer": "No, I do not have severe sharp pain, shoulder pain, or pain when using the bathroom.",
+        "topic": "Severe pain and shoulder pain"
+      },
+      {
+        "answer": "No, I have not had any breakouts, unusual facial hair growth, or unexpected weight gain.",
+        "topic": "Acne and abnormal hair growth"
+      },
+      {
+        "answer": "No, I tolerate temperature changes normally and haven't had any racing heartbeats or neck swelling.",
+        "topic": "Temperature sensitivity and thyroid symptoms"
+      },
+      {
+        "answer": "No, I haven't noticed any fluid leaking from my breasts, and I have not had headaches or vision trouble.",
+        "topic": "Breast discharge and headaches"
+      },
+      {
+        "answer": "My weight has been stable, and I haven't been doing extreme workouts or strict dieting.",
+        "topic": "Diet and exercise changes"
+      },
+      {
+        "answer": "No, I don't bruise easily, and my gums or nose do not bleed.",
+        "topic": "Bruising and bleeding tendency"
+      },
+      {
+        "answer": "I am not taking any birth control pills, hormone treatments, blood thinners, or psychiatric medications.",
+        "topic": "Hormone use and medications"
+      },
+      {
+        "answer": "I am sexually active with my husband. We stopped using condoms a few months ago because we are hoping to get pregnant.",
+        "topic": "Sexual activity and contraception"
+      },
+      {
+        "answer": "I have never been pregnant before, and we really hope to have children in the near future.",
+        "topic": "Obstetric history and pregnancy plans"
+      },
+      {
+        "answer": "I had a routine Pap smear last year and the doctor told me the result was completely normal.",
+        "topic": "Cervical cancer screening"
+      },
+      {
+        "answer": "I took a home urine pregnancy test four days ago after missing my period, and it came back positive.",
+        "topic": "Home pregnancy test"
+      },
+      {
+        "answer": "I'm really terrified that this bleeding means something is damaged inside me and I won't be able to have children. I was hoping you could do an ultrasound today to tell me if I'm having a miscarriage or what's going on.",
+        "topic": "Patient concerns and expectations"
+      },
+      {
+        "answer": "I do not have any chronic medical problems like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never been admitted to a hospital.",
+        "topic": "Past surgery and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol at all, and I have never used recreational drugs.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "I work as an office administrator, and I live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of early menopause, uterine cancer, or blood clotting disorders.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 118/76 mmHg, heart rate is 76 beats per minute, respiratory rate is 16 breaths per minute, and body temperature is 36.8 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink with no pallor, and sclerae are clear without icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is clear with no signs of excessive facial hair, coarse acne, or hyperpigmentation.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft with mild tenderness localized to the right lower quadrant, but no rigidity or palpable mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness or involuntary guarding is present in any quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Speculum exam shows minimal dark brown blood in the vaginal vault with a closed cervical os, and bimanual exam reveals mild right adnexal tenderness without cervical motion tenderness.",
+        "maneuver": "pelvic_exam",
+        "response": "pain"
       }
     ]
   }

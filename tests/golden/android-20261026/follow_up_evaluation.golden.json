@@ -1,0 +1,349 @@
+{
+  "python_source": "app/analysis/follow_up_evaluation.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "mode": "follow_up",
+        "case_json": "{}"
+      },
+      "fn": "is_follow_up",
+      "project": "",
+      "id": "mode_says_follow_up",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "is_follow_up",
+      "project": "",
+      "id": "case_says_follow_up",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{\"encounter_type\":\"initial\"}"
+      },
+      "fn": "is_follow_up",
+      "project": "",
+      "id": "neither",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_json": "{not json"
+      },
+      "fn": "is_follow_up",
+      "project": "",
+      "id": "malformed_case",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "model_results": [
+          {
+            "item": "Review the previous plan",
+            "evidence": "asked at turn 2",
+            "passed": true
+          },
+          {
+            "item": "Check interval response",
+            "passed": false
+          },
+          {
+            "item": "Agree a shared plan",
+            "passed": true
+          }
+        ],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_all_matched",
+      "output_canon": "[{\"evidence\":\"asked at turn 2\",\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [
+          {
+            "item": "Agree a shared plan",
+            "passed": true
+          },
+          {
+            "item": "Review the previous plan",
+            "passed": true
+          }
+        ],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_reorders_to_authored",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [{
+          "item": "Review the previous plan",
+          "passed": true
+        }],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_omitted_row_fails",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [{
+          "item": "Something the model invented",
+          "passed": true
+        }],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_unknown_row_discarded",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [{
+          "item": "  review   the PREVIOUS plan ",
+          "passed": true
+        }],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_key_tolerates_case_and_space",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [
+          {
+            "item": "Review the previous plan",
+            "passed": true
+          },
+          {
+            "item": "Review the previous plan",
+            "passed": false
+          }
+        ],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_first_duplicate_wins",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [{
+          "item": "Review the previous plan",
+          "elicited": true
+        }],
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_falls_back_to_elicited",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":true,\"required\":true,\"status\":\"passed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": null,
+        "case_json": "{\"encounter_type\":\"follow_up\",\n \"learning_objectives\":[\"Review the previous plan\",\"Check interval response\",\"Agree a shared plan\"]}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_null_results",
+      "output_canon": "[{\"evidence\":null,\"item\":\"Review the previous plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Check interval response\",\"passed\":false,\"required\":true,\"status\":\"failed\"},{\"evidence\":null,\"item\":\"Agree a shared plan\",\"passed\":false,\"required\":true,\"status\":\"failed\"}]"
+    },
+    {
+      "args": {
+        "model_results": [
+          {
+            "item": "Old freeform item",
+            "passed": true,
+            "required": false
+          },
+          {
+            "item": "Not applicable one",
+            "passed": true,
+            "status": "not_applicable"
+          },
+          {
+            "item": "  ",
+            "passed": true
+          }
+        ],
+        "case_json": "{\"encounter_type\":\"follow_up\"}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_legacy_no_objectives",
+      "output_canon": "[{\"item\":\"Old freeform item\",\"passed\":true,\"required\":false,\"status\":\"passed\"},{\"item\":\"Not applicable one\",\"passed\":false,\"required\":false,\"status\":\"not_applicable\"}]"
+    },
+    {
+      "args": {
+        "model_results": null,
+        "case_json": "{\"encounter_type\":\"follow_up\"}"
+      },
+      "fn": "canonical_checklist",
+      "project": "",
+      "id": "canonical_legacy_null",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"checklist": [
+        {
+          "item": "a",
+          "passed": true,
+          "required": true
+        },
+        {
+          "item": "b",
+          "passed": false,
+          "required": true
+        },
+        {
+          "item": "c",
+          "passed": false,
+          "required": false
+        }
+      ]},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_required_only",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {"checklist": [
+        {
+          "item": "a",
+          "passed": true,
+          "required": false
+        },
+        {
+          "item": "b",
+          "passed": false,
+          "required": false
+        }
+      ]},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_falls_back_to_applicable",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {"checklist": [
+        {
+          "item": "a",
+          "passed": true,
+          "required": true
+        },
+        {
+          "item": "b",
+          "passed": false,
+          "required": true,
+          "status": "not_applicable"
+        }
+      ]},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_skips_not_applicable",
+      "output_canon": "1"
+    },
+    {
+      "args": {"checklist": []},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"checklist": null},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"checklist": [{
+        "item": "a",
+        "passed": true,
+        "required": true,
+        "status": "not_applicable"
+      }]},
+      "fn": "completeness",
+      "project": "",
+      "id": "completeness_all_not_applicable",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": 0.75},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_fraction",
+      "output_canon": "0.75"
+    },
+    {
+      "args": {"raw": 75},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_percent",
+      "output_canon": "0.75"
+    },
+    {
+      "args": {"raw": "82"},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_percent_string",
+      "output_canon": "0.82"
+    },
+    {
+      "args": {"raw": 250},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_above_100_clamped",
+      "output_canon": "1"
+    },
+    {
+      "args": {"raw": -3},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_negative_clamped",
+      "output_canon": "0"
+    },
+    {
+      "args": {"raw": 1},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_one_stays_one",
+      "output_canon": "1"
+    },
+    {
+      "args": {"raw": "n/a"},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_not_a_number",
+      "output_canon": "null"
+    },
+    {
+      "args": {"raw": null},
+      "fn": "bounded_legacy_completeness",
+      "project": "",
+      "id": "legacy_null",
+      "output_canon": "null"
+    }
+  ],
+  "case_count": 28,
+  "module": "follow_up_evaluation"
+}

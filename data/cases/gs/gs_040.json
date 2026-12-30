@@ -6,11 +6,11 @@
   "patient_name": "Ms. Clark",
   "age": 62,
   "gender": "female",
-  "chief_complaint": "recurrent mild RUQ pain and gallstones on ultrasound",
-  "hpi_details": "A 62-year-old female presents to the clinic with recurrent mild ruq pain and gallstones on ultrasound. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to chronic cholecystitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "mild pain in the upper right belly that keeps coming back; gallstones on ultrasound",
+  "hpi_details": "A 62-year-old female presents to the clinic with a few months of recurrent dull ache in the upper right belly, 3-4/10, starting about an hour after heavy or greasy meals and lasting 1-2 hours. It is happening more often. She is sometimes slightly nauseated, without vomiting. She has been more tired for 2 weeks. An ultrasound at her local clinic last week showed multiple gallstones and a thickened gallbladder. No fever, jaundice, dark urine, or chest pain.",
+  "ideas": "She thinks the gallstones detected on her ultrasound are shifting and irritating her liver after heavy meals.",
+  "concerns": "She is worried that her gallbladder will suddenly burst and require emergency open surgery right before her daughter's wedding.",
+  "expectations": "She hopes to get medication that can dissolve the stones so she can avoid having surgery altogether.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -25,37 +25,38 @@
   "clinical_knowledge": {
     "topic": "Chronic Cholecystitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Chronic Cholecystitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Chronic Cholecystitis emphasizes referral for elective outpatient laparoscopic cholecystectomy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Chronic cholecystitis is long-term irritation of the gallbladder by stones. The wall thickens and the gallbladder shrinks.",
+      "Pain comes about an hour after fatty meals, lasts 1-2 hours, and passes. Pain over 4-6 hours with fever suggests acute cholecystitis.",
+      "Ultrasound finds the stones, and liver tests look for a stone in the duct.",
+      "Elective laparoscopic cholecystectomy is the treatment for symptomatic gallstones."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: recurrent mild RUQ pain and gallstones on ultrasound",
-      "Key HPI features: A 62-year-old female presents to the clinic with recurrent mild ruq pain and gallstones on ultrasound. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Chronic Cholecystitis.",
+      "Chief Complaint: mild pain in the upper right belly that keeps coming back; gallstones on ultrasound",
+      "Key HPI features: A 62-year-old female presents to the clinic with a few months of recurrent dull ache in the upper right belly, 3-4/10, starting about an hour after heavy or greasy meals and lasting 1-2 hours. It is happening more often. She is sometimes slightly nauseated, without vomiting. She has been more tired for 2 weeks. An ultrasound at her local clinic last week showed multiple gallstones and a thickened gallbladder. No fever, jaundice, dark urine, or chest pain.",
+      "Objective/Exam findings: Vitals: BP 125/80, HR 72, RR 16, Temp 36.6 C, SpO2 99%. Comfortable, no jaundice or pallor. Mild deep tenderness in the right upper quadrant; soft abdomen, no guarding or rebound. Murphy's sign negative. Ultrasound: multiple gallstones in a contracted, mildly thick-walled gallbladder; no fluid around it, no bile duct dilation, no sonographic Murphy sign.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Chronic Cholecystitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute cholecystitis without completing a comprehensive diagnostic workup."
+      "\"Pills can dissolve her stones.\" Ursodiol suits only a few patients with small stones and a working gallbladder.",
+      "\"Mild pain means no surgery is needed.\" Repeated attacks tend to go on, and each one can become acute cholecystitis or pancreatitis.",
+      "\"Everyone with gallstones needs surgery.\" Stones that cause no symptoms are usually left alone."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Sudden worsening pain with fever — suggests acute cholecystitis."
+      "Skipping liver tests and missing a stone in the bile duct.",
+      "Calling fever with constant pain just another mild attack.",
+      "Accepting uneven wall thickening at 62 without more imaging or pathology.",
+      "Blaming the gallbladder for chest or upper belly pain on exertion without checking the heart."
     ],
     "management_principles": [
-      "Plan for Chronic Cholecystitis: Refer for elective outpatient laparoscopic cholecystectomy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Liver tests, CBC, creatinine, and lipase now; MRCP if liver tests are raised.",
+      "Surgeon within 1-2 weeks; elective laparoscopic cholecystectomy before or soon after the wedding.",
+      "Low-fat diet and short courses of ibuprofen with food or acetaminophen.",
+      "Emergency review for fever, jaundice, or pain lasting more than 4-6 hours."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Avoid ibuprofen with kidney disease, ulcers, heart failure, or a blood thinner.",
+      "In patients too frail for surgery, diet, pain relief, or drainage are options.",
+      "A gallbladder with a calcified wall (porcelain gallbladder) has a higher cancer risk and needs a surgeon."
     ],
     "source_refs": [
       {
@@ -65,15 +66,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of recurrent mild RUQ pain and gallstones on ultrasound, consistent with chronic gallbladder wall inflammation.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Chronic Cholecystitis.",
-    "assessment": "Assessment consistent with Chronic Cholecystitis.",
-    "plan": "Plan for Chronic Cholecystitis: Refer for elective outpatient laparoscopic cholecystectomy. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "62F with a few months of recurrent dull ache in the upper right abdomen, 3-4/10, 1-2 hours each time, about an hour after greasy meals, and now more often. Slight nausea at times. More tired for 2 weeks. No fever, chills, jaundice, dark urine, pale stool, vomiting, or chest pain. Ultrasound last week found multiple gallstones. No illnesses, surgery, medicines, or allergies. Mother had her gallbladder removed for stones. She fears an emergency operation before her daughter's wedding next month and hopes for pills to dissolve the stones.",
+    "objective": "Vitals: BP 125/80, HR 72, RR 16, Temp 36.6 C, SpO2 99%. Comfortable, no jaundice or pallor. Mild deep tenderness in the right upper quadrant; soft abdomen, no guarding or rebound. Murphy's sign negative. Ultrasound: multiple gallstones in a contracted, mildly thick-walled gallbladder; no fluid around it, no bile duct dilation, no sonographic Murphy sign.",
+    "assessment": "Symptomatic gallstones with probable chronic cholecystitis: months of pain after fatty meals and a contracted, thick-walled gallbladder with stones. No fever, Murphy's sign, or fluid, so acute cholecystitis is unlikely. A normal duct and no jaundice make a duct stone unlikely, but liver tests are still needed. Gallbladder cancer is rare but can look like wall thickening. Tiredness needs its own simple work-up.",
+    "plan": "1. Ask about weight loss, which has not been asked yet. Blood tests today: liver tests with bilirubin, CBC, creatinine, and lipase. Add TSH and glucose for the tiredness. If bilirubin or liver tests are raised, get MRCP before surgery to look for a duct stone. 2. ECG, because she is 62 and will have an anesthetic, and upper abdominal pain can come from the heart. 3. Refer to a surgeon within 1-2 weeks for elective laparoscopic cholecystectomy, which removes the stones and the cause of the pain. Ask the surgeon to review the ultrasound. Irregular or one-sided wall thickening needs CT or MRI first, and the gallbladder must go to pathology. 4. Plan the date around the wedding with her. Either operate within the next 1-2 weeks, because most people recover in 1-2 weeks after keyhole surgery, or operate soon after the wedding while following a low-fat diet. A sudden attack before then is possible but unlikely. 5. Explain why pills will not help: ursodiol works only on small cholesterol stones in a gallbladder that still works. Hers is shrunken, treatment takes months to years, and stones often come back. 6. For pain: ibuprofen 400 mg with food every 6-8 hours, no more than 1200 mg a day, for a few days at most. She has no kidney disease, ulcer, or blood thinner. Acetaminophen up to 3 g a day is the alternative. 7. Low-fat, regular, small meals until surgery. 8. Consent covers bleeding, infection, bile duct injury, and a small chance of changing to open surgery. 9. Emergency department for pain lasting more than 4-6 hours, fever or chills, yellow eyes, dark urine, or repeated vomiting. These suggest acute cholecystitis, a blocked duct, or pancreatitis. 10. Phone her with the blood results within 1 week. See her again in 4 weeks if surgery is not yet done."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Chronic Cholecystitis",
-    "Select appropriate diagnostic workup for Chronic Cholecystitis",
-    "Implement evidence-based management plan: Refer for elective outpatient laparoscopic cholecystectomy"
+    "Recognize chronic cholecystitis from repeated pain after fatty meals, and tell it apart from acute cholecystitis",
+    "Interpret the ultrasound and use liver tests to check for a stone in the bile duct",
+    "Agree on elective cholecystectomy around the wedding, and explain why pills to dissolve stones will not work for her"
   ],
   "teaching": {
     "diagnosis": "Chronic Cholecystitis",
@@ -132,6 +133,201 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "125/80",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I have been having recurring mild pain in my upper right belly, and an ultrasound showed gallstones.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started a few months ago and has been gradually happening more often.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "The ache is right in my upper right belly, and it stays in that exact spot without moving around.",
+        "topic": "Pain location and shifting"
+      },
+      {
+        "answer": "It does not spread to my shoulder, back, or groin.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It feels like a dull, heavy ache or pressure rather than a sharp stabbing pain.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "On a scale of one to ten, it is about a three or four, and an episode usually lasts one to two hours before fading.",
+        "topic": "Severity and duration"
+      },
+      {
+        "answer": "It usually flares up an hour after I eat, especially if the meal was heavy or greasy. Resting quietly helps it pass.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes, I have had several similar episodes of this mild ache over the past few months.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "My local clinic did an abdominal ultrasound last week and told me I have multiple gallstones and a thickened gallbladder.",
+        "topic": "Known gallstones on ultrasound"
+      },
+      {
+        "answer": "I have been feeling more worn out and sluggish than usual over the past couple of weeks.",
+        "topic": "Associated fatigue"
+      },
+      {
+        "answer": "I feel slightly queasy sometimes when the ache starts, but I haven't thrown up at all.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My bowel movements have been completely regular, with no diarrhea, constipation, or blood.",
+        "topic": "Bowel habits and stool appearance"
+      },
+      {
+        "answer": "No, I have not had any fever, sweating, or chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my eyes and skin haven't turned yellow, my urine looks normal, and my stool is a normal brown.",
+        "topic": "Jaundice and stool color"
+      },
+      {
+        "answer": "I have no pain or burning when urinating, and I haven't noticed any frequent urination or blood.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I have not felt lightheaded, dizzy, or faint.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "No, I have had no vaginal bleeding or unusual discharge.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "No, I have had no chest tightness, chest pain, or shortness of breath.",
+        "topic": "Chest pain and breathlessness"
+      },
+      {
+        "answer": "Eating fried chicken, pork belly, or other oily foods definitely brings on the discomfort. I only have a drink occasionally.",
+        "topic": "Dietary triggers and alcohol"
+      },
+      {
+        "answer": "No, I haven't taken any aspirin, ibuprofen, or other pain relievers for this.",
+        "topic": "Pain relievers and aspirin"
+      },
+      {
+        "answer": "No, I have never had an irregular heartbeat, atrial fibrillation, or blood vessel problems.",
+        "topic": "Heart conditions and arrhythmias"
+      },
+      {
+        "answer": "I figured the gallstones they found on my scan are just sliding around and irritating my liver whenever I eat.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm really worried this will turn into an emergency and need open surgery right before my daughter's wedding next month.",
+        "topic": "Concerns and complications"
+      },
+      {
+        "answer": "I was hoping you could give me pills to dissolve these stones so I won't need to go under the knife.",
+        "topic": "Expectations for the visit"
+      },
+      {
+        "answer": "I don't have any chronic illnesses like hypertension, diabetes, or liver disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or stays in the hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, vitamins, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications or anything else.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink half a glass of wine on special social occasions, maybe once every few months.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired teacher and live comfortably with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had her gallbladder taken out for gallstones, but there are no other illnesses in the family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through menopause more than ten years ago, so pregnancy is not possible.",
+        "topic": "Menopause and menstrual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 125/80 mmHg, pulse 72/min, respiratory rate 16/min, and temperature 36.6°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae are anicteric and conjunctivae are pink without pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and non-distended with no surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds heard in all four quadrants with no bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild deep tenderness on palpation in the right upper quadrant, but the abdomen remains soft without involuntary guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness or peritoneal signs noted.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy sign with no inspiratory arrest during deep palpation of the right subcostal margin.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness at McBurney's point, and negative psoas and obturator signs.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
       }
     ]
   }

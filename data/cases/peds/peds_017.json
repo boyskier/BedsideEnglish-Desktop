@@ -6,14 +6,14 @@
   "patient_name": "Jackson",
   "age": 8,
   "gender": "male",
-  "chief_complaint": "hypertension in upper extremities, weak delayed femoral pulses, and systolic murmur across back in 8-year-old",
-  "hpi_details": "8-year-old boy noted to have right arm blood pressure 138/88 mmHg with diminished femoral pulses and radio-femoral pulse delay. Chest radiography shows inferior rib notching and a figure-3 sign, with echocardiography confirming aortic coarctation.",
-  "ideas": "thinks this is related to coarctation of the aorta radio-femoral delay",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "No significant chronic medical history",
+  "chief_complaint": "High blood pressure in the arms found at a school check in an 8-year-old boy",
+  "hpi_details": "8-year-old boy whose school nurse measured a blood pressure of 138/88 two days ago while he sat quietly. Earlier readings were normal. For the past month he has had dull headaches now and then after school, and a short nosebleed every couple of weeks. His legs feel tired, crampy, or cold when he runs at soccer practice. No chest pain, breathlessness, fainting, blurred vision, weakness, swelling, or change in his urine. His grandfather had a stroke at a young age. A chest X-ray shows notches under the ribs and a figure-3 shape of the aorta; an echocardiogram shows a narrowing of the aorta with a peak gradient of 48 mmHg and mild thickening of the left ventricle.",
+  "ideas": "She thinks his high blood pressure might just be from nervousness at the doctor's office or eating too much salty food lately.",
+  "concerns": "She is worried he might have a serious kidney problem or risk a stroke at a young age like his grandfather did.",
+  "expectations": "She hopes to have his blood pressure rechecked while he is relaxed and receive guidance on dietary changes.",
+  "pmh": "Healthy, born at term, 3.2 kg, normal growth. No surgery or hospital stay. Grandfather had a stroke at a young age",
   "medications": "None",
-  "social_hx": "Pediatric age-appropriate social history",
+  "social_hx": "Second grade, plays soccer. Lives with both parents. Mostly home-cooked food, little salty food. No smoke at home",
   "available_results": [
     {"id": "prior_chest_radiograph", "test": "Chest radiograph", "value": "Inferior rib notching with a figure-3 contour of the aortic arch", "flag": "abnormal", "collected_at": "Before today's encounter"},
     {"id": "prior_echocardiogram", "test": "Transthoracic echocardiogram", "value": "Discrete juxtaductal coarctation with peak Doppler gradient 48 mmHg and mild concentric left-ventricular hypertrophy", "flag": "abnormal", "collected_at": "Before today's encounter"}
@@ -21,38 +21,39 @@
   "clinical_knowledge": {
     "topic": "Coarctation of the aorta evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Coarctation of the aorta is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Coarctation of the Aorta Radio-Femoral Delay, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The aorta is narrow just after the branches to the arms. Pressure is high in the head and arms, and flow is low in the legs and kidneys.",
+      "Weak, late femoral pulses with a higher pressure in the arms than in the legs make the diagnosis at the bedside.",
+      "Rib notches on the X-ray come from widened side vessels that carry blood around the narrowing. They take years to form.",
+      "High blood pressure can stay or come back after a good repair, so follow-up is lifelong."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: hypertension in upper extremities, weak delayed femoral pulses, and systolic murmur across back in 8-year-old",
-      "Key HPI features: 8-year-old boy noted to have right arm blood pressure 138/88 mmHg with diminished femoral pulses and radio-femoral pulse delay. Chest radiography shows inferior rib notching and a figure-3 sign, with echocardiography confirming aortic coarctation.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Coarctation of the Aorta Radio-Femoral Delay.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Chief Complaint: High blood pressure in the arms found at a school check in an 8-year-old boy",
+      "Key HPI features: 8-year-old boy whose school nurse measured a blood pressure of 138/88 two days ago while he sat quietly. Earlier readings were normal. For the past month he has had dull headaches now and then after school, and a short nosebleed every couple of weeks. His legs feel tired, crampy, or cold when he runs at soccer practice. No chest pain, breathlessness, fainting, blurred vision, weakness, swelling, or change in his urine. His grandfather had a stroke at a young age. A chest X-ray shows notches under the ribs and a figure-3 shape of the aorta; an echocardiogram shows a narrowing of the aorta with a peak gradient of 48 mmHg and mild thickening of the left ventricle.",
+      "Objective/Exam findings: BP right arm 138/88, left arm 136/86, both thighs 102/64. HR 82, RR 18, SpO2 99%, temp 36.7C. Comfortable, height and weight on the 50th percentile. Arm pulses bounding; femoral and foot pulses very weak and later than the radial pulse. Legs cool, capillary refill 3 seconds. Grade 3/6 systolic ejection murmur at the left upper sternal border and between the shoulder blades. Lungs clear, no renal bruit, no edema. X-ray: rib notching and figure-3 sign. Echocardiogram: discrete narrowing near the ductus, peak gradient 48 mmHg, mild left ventricular hypertrophy.",
+      "Relevant background/PMH: Healthy, born at term, 3.2 kg, normal growth. No surgery or hospital stay. Grandfather had a stroke at a young age"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Coarctation of the aorta.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Essential hypertension without completing a comprehensive diagnostic workup."
+      "'He is just nervous.' White-coat pressure does not make the leg pressure lower or the femoral pulses late.",
+      "'A healthy boy who grows well cannot have a heart defect.' Many children with this defect have no complaints until a blood pressure check.",
+      "'After the repair he is cured.' Narrowing, aneurysm, and high blood pressure can come later."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Radio-femoral pulse delay."
+      "Measuring only one arm and starting blood pressure tablets without feeling the femoral pulses.",
+      "Lowering the arm pressure to normal before the repair, or giving an ACE inhibitor: the kidneys can fail.",
+      "Letting him go on with soccer matches while the pressure is this high.",
+      "Calling the headaches tension headaches: severe headache can mean a brain bleed or very high pressure."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Coarctation of the Aorta Radio-Femoral Delay",
-      "Refer to specialty team and provide comprehensive patient counseling",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Blood pressure in both arms and a leg, and femoral pulses, in every child with hypertension.",
+      "Cardiologist the same day for stage 2 hypertension with symptoms.",
+      "Careful beta-blocker treatment as a bridge, never instead of repair.",
+      "Surgery or stent by size and anatomy when the gap is 20 mmHg or more with hypertension.",
+      "Lifelong follow-up of blood pressure, aorta, and aortic valve."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A newborn with this defect can go into shock when the ductus closes and needs prostaglandin E1. At age 8 the ductus has closed long ago, so it has no use.",
+      "Girls with coarctation need a chromosome test for Turner syndrome.",
+      "High pressure in arms and legs alike points to kidney disease, a narrow renal artery, or essential hypertension."
     ],
     "source_refs": [
       {
@@ -62,29 +63,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Coarctation of the Aorta Radio-Femoral Delay: hypertension in upper extremities, weak delayed femoral pulses, and systolic murmur across back in 8-year-old. 8-year-old boy noted to have right arm blood pressure 138/88 mmHg with diminished femoral pulses and radio-femoral pulse delay. Chest radiography shows inferior rib notching and a figure-3 sign, with echocardiography confirming aortic coarctation.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Coarctation of the Aorta Radio-Femoral Delay.",
-    "assessment": "Clinical presentation highly suggestive of Coarctation of the Aorta Radio-Femoral Delay.",
-    "plan": "Evidence-based diagnostic and therapeutic protocol for Coarctation of the Aorta Radio-Femoral Delay. Refer to specialty team and provide comprehensive patient counseling."
+    "subjective": "8-year-old boy with a blood pressure of 138/88 at a school check 2 days ago, headaches after school for a month, nosebleeds every couple of weeks, and tired, crampy, cold legs when he runs. No chest pain, fainting, or neurologic signs. No medicines, no steroid use. His mother blames nerves or salty food, fears kidney disease or a stroke like his grandfather's, and asks for a repeat reading and diet advice.",
+    "objective": "BP right arm 138/88, left arm 136/86, both thighs 102/64. HR 82, RR 18, SpO2 99%, temp 36.7C. Comfortable, height and weight on the 50th percentile. Arm pulses bounding; femoral and foot pulses very weak and later than the radial pulse. Legs cool, capillary refill 3 seconds. Grade 3/6 systolic ejection murmur at the left upper sternal border and between the shoulder blades. Lungs clear, no renal bruit, no edema. X-ray: rib notching and figure-3 sign. Echocardiogram: discrete narrowing near the ductus, peak gradient 48 mmHg, mild left ventricular hypertrophy.",
+    "assessment": "Coarctation of the aorta, proven by echocardiogram, with stage 2 hypertension: the arm pressure is 36 mmHg higher than the leg pressure, and the femoral pulses are weak and late. The headaches, nosebleeds, and leg cramps come from high pressure above and low flow below the narrowing. The thick left ventricle shows that this has lasted for some time. A gap of 20 mmHg or more with hypertension is a clear reason for repair. It is not nerves or salt: he was calm, and only the arms are high.",
+    "plan": "1. Repeat the pressure by hand with the right cuff size in both arms and one leg while he is calm. Use the right arm for all later readings. 2. Call the pediatric cardiologist today, because he has stage 2 hypertension with symptoms and a thickened heart muscle. ECG today; visit within days. Creatinine, electrolytes, and urinalysis as a baseline before treatment. 3. The cardiologist may start a beta-blocker such as propranolol, by weight, before the repair. Check first for asthma and a slow pulse. Lower the arm pressure slowly and do not aim for normal: the kidneys and legs depend on flow through the narrowing. Avoid ACE inhibitors before repair, because they can harm kidney function. 4. MRI or CT angiography of the whole aorta to plan the repair. The echocardiogram must also describe the aortic valve, because a two-leaflet valve is common with this defect. 5. Repair in the next weeks, not years. Surgery that removes the narrow part and joins the ends, or a stent if he is big enough (many centers use about 25 kg). The heart team explains both to the parents. 6. Until the repair: no competitive sports, sprints, or heavy lifting; quiet play and school are fine. A normal diet is enough; salt is not the cause. 7. Emergency department at once for severe headache, vomiting, blurred vision, a seizure, weakness, fainting, chest pain, breathlessness, or a nosebleed that does not stop in 10 minutes of pressure. 8. After the repair: blood pressure can go up for some days, and belly pain can mean poor bowel blood flow. Then lifelong cardiology visits every year with arm and leg pressures, 24-hour blood pressure recordings, and imaging of the aorta about every 5 years for new narrowing or an aneurysm. 9. Tell his mother: 'The main pipe from his heart is narrow in one place. That is why the pressure is high in his arms and low in his legs. It can be repaired, and nothing you did caused it.' Advise a heart check for his parents and siblings if the valve has two leaflets."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Coarctation of the Aorta Radio-Femoral Delay",
-    "Formulate prioritized differential diagnosis for hypertension in upper extremities, weak delayed femoral pulses, and systolic murmur across back in 8-year-old",
-    "Select appropriate laboratory and imaging studies for pediatrics",
-    "Implement evidence-based acute and long-term management strategies"
+    "Ask a parent about headaches, nosebleeds, and leg symptoms with exercise",
+    "Measure and compare arm and leg pressures and pulses",
+    "Explain why the narrowing needs repair and why tablets alone are not enough",
+    "Give clear rules for sports and emergency signs, and correct the idea of nerves or salt"
   ],
   "teaching": {
     "diagnosis": "Coarctation of the aorta",
-    "one_liner": "8-year-old boy with upper extremity hypertension, weak/delayed femoral pulses, and a systolic murmur heard over the back.",
+    "one_liner": "8-year-old boy with BP 138/88 in the arm and 102/64 in the thigh, weak late femoral pulses, a murmur over the back, and leg cramps when he runs.",
     "differentials": [
-      "Essential hypertension",
-      "Renal artery stenosis",
-      "Aortic stenosis"
+      "Essential hypertension (often overweight or family history; same pressure in arms and legs)",
+      "Renal artery stenosis (bruit in the belly, normal femoral pulses)",
+      "Kidney disease (abnormal urine or creatinine, swelling)",
+      "Aortic stenosis (murmur to the neck, no gap between arms and legs)",
+      "Takayasu arteritis (fever, weight loss, raised inflammation markers, unequal arm pulses)"
     ],
     "red_flags": [
-      "Radio-femoral pulse delay",
-      "Blood pressure discrepancy between arms and legs",
-      "Chest pain, severe headache, fainting, shortness of breath, or neurologic symptoms require emergency assessment"
+      "Weak or late femoral pulses with high arm pressure — coarctation of the aorta",
+      "Severe headache, vomiting, blurred vision, or seizure — hypertensive emergency or brain bleed",
+      "Chest pain, fainting, or breathlessness — the heart is failing or strained",
+      "Left ventricular hypertrophy — the pressure has been high for a long time; do not delay repair"
     ],
     "must_ask": [
       {
@@ -120,7 +124,7 @@
       },
       {
         "objective": "Explain the pulse and blood pressure exam findings",
-        "say": "We found that his arm blood pressure is high and his leg pulses feel weaker and delayed compared to his arms — this points to a narrowing in his aorta.",
+        "say": "The blood pressure is high in his arms but low in his legs, and the pulses in his legs are weak. This happens when the main blood vessel from the heart is narrow in one place.",
         "domains": [
           "associated_symptoms"
         ],
@@ -131,7 +135,7 @@
       },
       {
         "objective": "Explain the cardiology referral and treatment plan",
-        "say": "We need to refer him to a pediatric cardiologist for imaging, and he'll likely need a procedure to open the narrowed part of the aorta.",
+        "say": "The heart ultrasound confirms the narrowing. I will call the children's heart specialist today. He will need surgery or a small metal tube, called a stent, to open it.",
         "domains": [
           "expectations"
         ],
@@ -139,6 +143,204 @@
           "cardiology referral",
           "catheter or surgical repair"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/88",
+      "hr": 82,
+      "rr": 18,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "We're here because my son was told he had high blood pressure at a routine school physical.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Two days ago at school, the nurse checked his blood pressure and said it was 138 over 88, which is high for an eight-year-old.",
+        "topic": "Screening blood pressure details"
+      },
+      {
+        "answer": "His blood pressure was always completely normal at earlier checkups, so this is the very first time anyone noticed it.",
+        "topic": "Prior blood pressure measurements"
+      },
+      {
+        "answer": "He had been sitting quietly in the nurse's office, was not anxious, and had not been running around or feeling sick.",
+        "topic": "Circumstances during the screening"
+      },
+      {
+        "answer": "We do not own a blood pressure cuff at home, so we have not remeasured it ourselves.",
+        "topic": "Home blood pressure checks"
+      },
+      {
+        "answer": "He has had occasional dull headaches after school over the past month, but he does not seem unusually fatigued.",
+        "topic": "Headaches and fatigue"
+      },
+      {
+        "answer": "He often tells us that his legs feel tired, crampy, or cold when he runs around during soccer practice.",
+        "topic": "Leg discomfort with activity"
+      },
+      {
+        "answer": "He has had nosebleeds every couple of weeks recently, usually stopping on their own after a few minutes.",
+        "topic": "Frequent nosebleeds"
+      },
+      {
+        "answer": "He has never complained of chest tightness, chest pain, or trouble catching his breath.",
+        "topic": "Chest pain and breathing"
+      },
+      {
+        "answer": "He has not had any blurry vision, fainting spells, numbness, or weakness in his arms or legs.",
+        "topic": "Vision and neurologic symptoms"
+      },
+      {
+        "answer": "His urination is completely normal with no pain or foamy urine, and his face and ankles have never looked puffy.",
+        "topic": "Urinary symptoms and swelling"
+      },
+      {
+        "answer": "He does not get excessive sweating, heart pounding episodes, heat intolerance, or unusual thirst.",
+        "topic": "Endocrine and thyroid symptoms"
+      },
+      {
+        "answer": "He has had no fever, night sweats, unexplained weight loss, or swollen glands.",
+        "topic": "Fever and constitutional symptoms"
+      },
+      {
+        "answer": "He eats regular home-cooked meals, drinks mostly water and milk, and does not eat excessively salty snacks.",
+        "topic": "Diet and sodium intake"
+      },
+      {
+        "answer": "No one in our family smokes, and he has never been around cigarette smoke or dust.",
+        "topic": "Secondhand smoke exposure"
+      },
+      {
+        "answer": "He has never used steroid medications or inhalers, and he has never broken a bone.",
+        "topic": "Steroid use and fractures"
+      },
+      {
+        "answer": "He has never been exposed to anyone with tuberculosis and has never had a chronic cough.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "I thought his blood pressure might just be high because he gets nervous at the doctor or has been eating too much salty junk food recently.",
+        "topic": "Parent thoughts and ideas"
+      },
+      {
+        "answer": "I'm terrified he might have a bad kidney problem or end up having a stroke like his grandfather did at a young age.",
+        "topic": "Parent concerns"
+      },
+      {
+        "answer": "I'm hoping you can recheck his blood pressure while he is calm and tell us if we need to change his diet.",
+        "topic": "Parent expectations"
+      },
+      {
+        "answer": "He has had no chronic medical illnesses and has always been a healthy child.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never had any operations and has never stayed overnight in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "He does not take any regular prescription medications, over-the-counter drugs, or vitamin supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "He has no known allergies to medicines, foods, or anything else.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "He was born at full term via a normal vaginal delivery with no complications and a birth weight of 3.2 kilograms.",
+        "topic": "Birth and delivery history"
+      },
+      {
+        "answer": "He has met all developmental milestones on time and his height and weight have always tracked along the 50th percentile.",
+        "topic": "Growth and development"
+      },
+      {
+        "answer": "All of his childhood immunizations are fully up to date.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "He attends the second grade at our local elementary school and lives at home with both parents.",
+        "topic": "School and living situation"
+      },
+      {
+        "answer": "His grandfather had a stroke at a young age, but there is no other family history of early heart disease, childhood high blood pressure, or kidney failure.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "He is an eight-year-old child, so alcohol and recreational substances do not apply.",
+        "topic": "Alcohol and substance exposure"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Right arm blood pressure is 138/88 mmHg, left arm blood pressure is 136/86 mmHg, and bilateral thigh blood pressures are 102/64 mmHg with heart rate 82 bpm, respiratory rate 18/min, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "An alert, well-developed, and well-nourished 8-year-old boy sitting comfortably with no signs of respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Height and weight are both at the 50th percentile for age with symmetric body proportions.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "Upper extremity pulses are brisk and bounding bilaterally, while femoral and pedal pulses are markedly diminished with palpable radio-femoral delay.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, accompanied by a grade 3/6 systolic ejection murmur heard best at the left upper sternal border and interscapular back.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest wall without visible collateral vessels, heaves, or thrills.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds present in all four quadrants with no epigastric or renal artery bruits audible.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-tender, and non-distended abdomen with no guarding, rigidity, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver and spleen are not palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth with no nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable anterior or posterior cervical lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Both lower extremities feel cool compared to the upper extremities, with a capillary refill time of three seconds and no peripheral edema.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

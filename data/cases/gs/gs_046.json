@@ -1,0 +1,346 @@
+{
+  "id": "gs_046",
+  "system": "general_surgery",
+  "difficulty": "intermediate",
+  "eval_template": "history_taking",
+  "patient_name": "Ms. Kim",
+  "age": 47,
+  "gender": "female",
+  "care_setting": "outpatient_clinic",
+  "chief_complaint": "follow-up for left breast mass biopsy results",
+  "hpi_details": "47-year-old female presents to the outpatient clinic for the results of an ultrasound-guided core needle biopsy of a 1.8 cm left breast mass discovered on a screening mammogram. She has no breast pain, nipple discharge, or skin change. A concurrent axillary ultrasound was normal with no suspicious lymph nodes. The biopsy report confirms invasive ductal carcinoma that is estrogen receptor (ER) and progesterone receptor (PR) positive, and HER2 negative. Her mother was diagnosed with breast cancer in her fifties and died at age 60. Her periods are regular, and she uses barrier contraception.",
+  "ideas": "thinks the biopsy will show she has breast cancer because her mother died of the disease",
+  "concerns": "terrified she might die early and leave her 12-year-old child without a mother, just as her own mother passed away at age 60",
+  "expectations": "wants honest information about her biopsy results and a clear plan on what treatments are available",
+  "pmh": "Generally healthy; no prior breast diseases or surgeries.",
+  "medications": "None.",
+  "social_hx": "Works as a school teacher. Mother of a 12-year-old child. Non-smoker, occasional alcohol use.",
+  "available_results": [
+    {
+      "collected_at": "1 week ago",
+      "flag": "critical",
+      "id": "res_1",
+      "reference_range": "",
+      "specimen": "Breast tissue",
+      "test": "Left breast mass core needle biopsy",
+      "unit": "",
+      "value": "Invasive ductal carcinoma, ER positive, PR positive, HER2 negative"
+    },
+    {
+      "collected_at": "1 week ago",
+      "flag": "normal",
+      "id": "res_2",
+      "reference_range": "",
+      "specimen": "Imaging",
+      "test": "Axillary ultrasound",
+      "unit": "",
+      "value": "Normal, no suspicious lymph nodes"
+    }
+  ],
+  "clinical_knowledge": {
+    "boundaries_and_exceptions": [
+      "The decision on chemotherapy usually waits for the final pathology and a genomic test such as Oncotype DX. Before menopause, a score of 16-25 can still mean a small benefit.",
+      "The choice between breast-conserving surgery and mastectomy is hers. Shared decision-making is essential.",
+      "Skipping sentinel node biopsy is an option only for selected women past menopause, aged 50 or older, with small, low- or intermediate-grade, hormone receptor-positive cancer."
+    ],
+    "common_misconceptions": [
+      "Assuming the patient understands medical jargon regarding hormone receptors and HER2 status without plain-language explanation.",
+      "Overlooking the emotional impact of the diagnosis and moving too quickly to the treatment plan without acknowledging the patient's fears.",
+      "Failing to recognize that 'early-stage' cancer still requires comprehensive multidisciplinary treatment: surgery, medication, and often radiation."
+    ],
+    "core_concepts": [
+      "Delivering bad news requires a structured, empathetic approach such as the SPIKES protocol (Setting, Perception, Invitation, Knowledge, Empathy, Strategy).",
+      "Early-stage HR-positive, HER2-negative breast cancer generally has a very favorable prognosis when treated appropriately.",
+      "Treatment is surgery (lumpectomy or mastectomy) with sentinel lymph node biopsy, then hormone treatment. Radiation follows lumpectomy, but is often not needed after mastectomy when the nodes are clear.",
+      "Offer genetic testing to people aged 65 or younger with newly diagnosed breast cancer. Her mother's cancer adds to the reason, and a result can guide surgery and help relatives."
+    ],
+    "dangerous_errors": [
+      "Delivering the cancer diagnosis bluntly or over the phone without adequate time, privacy, and emotional support.",
+      "Providing false reassurance or guaranteeing a cure rather than explaining the favorable prognosis in a realistic context.",
+      "Omitting the discussion of axillary staging (sentinel lymph node biopsy) when planning surgical intervention.",
+      "Forgetting to discuss fertility preservation or the long-term impacts of endocrine therapy on a premenopausal woman."
+    ],
+    "diagnostic_clues": [
+      "Chief Complaint: follow-up for left breast mass biopsy results.",
+      "Key HPI features: 47F with a 1.8 cm left breast mass. Core biopsy shows invasive ductal carcinoma, ER+/PR+, HER2-. Axillary ultrasound is normal.",
+      "Relevant background/PMH: Mother died of breast cancer at age 60, heightening patient anxiety and indicating a clear need for genetic risk assessment."
+    ],
+    "management_principles": [
+      "Give the diagnosis in private with SPIKES, pause for feelings, and offer to include her husband.",
+      "Explain that the outlook is good with treatment, without promising a cure.",
+      "Breast surgeon within 1-2 weeks: lumpectomy with radiation or mastectomy, plus sentinel node biopsy. Breast MRI only for a clear reason, and no whole-body scans.",
+      "Offer genetic testing now. After surgery, use a genomic test to decide on chemotherapy.",
+      "Tamoxifen 20 mg daily for 5-10 years, with ovarian suppression if risk is higher. Check clot history, drug interactions, and contraception."
+    ],
+    "source_refs": [
+      {
+        "title": "NCCN Clinical Practice Guidelines in Oncology: Breast Cancer",
+        "url": "https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1419"
+      },
+      {
+        "title": "ASCO Guidelines: Management of Breast Cancer",
+        "url": "https://old-prod.asco.org/practice-patients/guidelines/breast-cancer"
+      }
+    ],
+    "topic": "Early-stage Hormone-Receptor-Positive Breast Cancer diagnosis and disclosure"
+  },
+  "reference_soap": {
+    "assessment": "Early breast cancer: invasive ductal carcinoma of the left breast, 1.8 cm, ER+/PR+, HER2-negative, with no suspicious nodes (clinical stage T1c N0). The outlook is good with treatment. Tumor grade is not in the report and must be requested. She still has periods, which changes the choice of hormone treatment. Her age and her mother's cancer in her fifties are reasons to offer genetic testing; no inherited cause has been shown.",
+    "objective": "Vitals: BP 118/76, HR 82, RR 16, Temp 37.0 C, SpO2 99%. Anxious, no acute distress. Left breast: 1.8 cm firm, non-tender, mobile mass in the upper outer quadrant. No skin dimpling, nipple retraction, or discharge. No axillary, neck, or supraclavicular nodes. Core biopsy: invasive ductal carcinoma, ER+, PR+, HER2-. Axillary ultrasound: normal, no suspicious nodes.",
+    "plan": "1. Give the result face to face with SPIKES. Sit down, check what she knows, and say: \"I am sorry. The biopsy shows breast cancer.\" Pause, name her feelings, then explain in small pieces. 2. Explain the good news honestly: \"It is small, the scan shows no sign of spread to the lymph nodes, and there are good treatments. Most women with this kind of cancer live for many years. I cannot promise, but you are not in your mother's situation.\" 3. She came alone. Offer to call her husband now or to repeat the talk with him. Check that she can get home safely. Give a written summary and a nurse's direct phone number, and call her within 2 days. 4. Breast surgeon within 1-2 weeks. Lumpectomy with radiation and mastectomy give similar survival. After mastectomy, radiation is often not needed if the nodes are clear. 5. Sentinel node biopsy with surgery. The newer option to skip it is for women past menopause aged 50 or older with small, low- or intermediate-grade tumors, so it does not fit her. 6. Offer genetic counseling and testing now (BRCA1, BRCA2, PALB2, and others). A positive result could change the operation and matters for her family. 7. Breast MRI is not routine. The surgeon may order it if the breasts are very dense, the size is unclear, or a gene change is found. No CT, PET, or bone scan, because she has early cancer and no symptoms. 8. Ask pathology for the grade. After surgery, a medical oncologist orders a genomic test (such as Oncotype DX) to decide on chemotherapy. Before menopause, even a middle score of 16-25 may mean some benefit. 9. Hormone treatment after surgery, and after any chemotherapy: tamoxifen 20 mg by mouth daily for 5-10 years. With higher risk, the oncologist may add ovarian suppression, with tamoxifen or an aromatase inhibitor. An aromatase inhibitor alone does not work before menopause. 10. Before tamoxifen, ask about past blood clots and avoid paroxetine and fluoxetine, which weaken it. She should report leg swelling, chest pain, or unusual vaginal bleeding. 11. Pregnancy test before surgery and treatment. Continue non-hormonal contraception, including for 2 months after tamoxifen. Ask if she hopes for another child, and refer her before treatment if she does. 12. Screen for distress, offer a counselor or social worker, and help her plan what to tell her child. See her again within 1 week to answer questions and confirm the surgeon's date.",
+    "subjective": "Here for the biopsy results of a 1.8 cm left breast mass found on a screening mammogram. She has no breast pain, discharge, or skin change, and the biopsy site has healed. She expects cancer and wants direct, complete information. She is very anxious: her mother was diagnosed with breast cancer in her fifties and died at 60, and she fears leaving her 12-year-old child. No other cancer in the family. Regular periods; barrier contraception; one delivery. Healthy, no medicines or allergies. She came alone, and her husband is supportive."
+  },
+  "learning_objectives": [
+    "Demonstrate the ability to break bad news empathetically using the SPIKES protocol.",
+    "Explain the significance of hormone receptor and HER2 status in plain language to the patient.",
+    "Formulate an initial multidisciplinary management plan for early-stage breast cancer including surgery, radiation, and endocrine therapy.",
+    "Identify the indication for genetic counseling based on a family history of breast cancer."
+  ],
+  "teaching": {
+    "diagnosis": "Early-stage Hormone-Receptor-Positive, HER2-Negative Breast Cancer",
+    "differentials": [
+      "Fibroadenoma",
+      "Breast cyst",
+      "Fibrocystic breast changes",
+      "Fat necrosis"
+    ],
+    "must_ask": [
+      {
+        "domains": [
+          "ideas"
+        ],
+        "keywords": [
+          "understanding",
+          "biopsy"
+        ],
+        "objective": "Assess patient's perception before breaking bad news",
+        "say": "What is your understanding of why we did the biopsy?"
+      },
+      {
+        "domains": [
+          "expectations"
+        ],
+        "keywords": [
+          "ready",
+          "discuss",
+          "results"
+        ],
+        "objective": "Invite patient to receive information",
+        "say": "Are you ready to discuss the results of your biopsy today?"
+      },
+      {
+        "domains": [
+          "family_hx"
+        ],
+        "keywords": [
+          "mother",
+          "diagnosed",
+          "cancer"
+        ],
+        "objective": "Explore family history of cancer",
+        "say": "You mentioned your mother had breast cancer; how old was she when she was diagnosed?"
+      },
+      {
+        "domains": [
+          "concerns"
+        ],
+        "keywords": [
+          "worries",
+          "most",
+          "distressing"
+        ],
+        "objective": "Address patient's specific fears and concerns",
+        "say": "I can see this is very distressing. Can you tell me what worries you the most right now?"
+      },
+      {
+        "domains": [
+          "pmh"
+        ],
+        "keywords": [
+          "medical",
+          "conditions",
+          "surgeries"
+        ],
+        "objective": "Assess other medical conditions",
+        "say": "Do you have any other medical conditions or previous surgeries we should know about?"
+      },
+      {
+        "domains": [
+          "summary_closing"
+        ],
+        "keywords": [
+          "summarize",
+          "steps",
+          "plan"
+        ],
+        "objective": "Check patient's understanding of the plan",
+        "say": "Could you summarize the next steps we talked about to make sure we are on the same page?"
+      }
+    ],
+    "one_liner": "A 47-year-old woman whose mother died of breast cancer comes for biopsy results. They show a 1.8 cm HR-positive, HER2-negative invasive ductal carcinoma, which needs kind, clear disclosure and team planning.",
+    "red_flags": [
+      "Breast cancer in a first-degree relative",
+      "Firm, non-tender breast mass, even if it is mobile"
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 82,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37
+    },
+    "history": [
+      {
+        "answer": "I'm here today to get the results of the breast biopsy I had done last week.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I came alone today because my husband stayed home with our child, but I am ready to hear the results myself.",
+        "topic": "Support person present"
+      },
+      {
+        "answer": "Physically I feel fine, but emotionally I have been very anxious and on edge all week waiting for this appointment.",
+        "topic": "Current physical state"
+      },
+      {
+        "answer": "They found a small lump on my routine screening mammogram and ultrasound, so the doctor recommended a needle biopsy.",
+        "topic": "Reason for biopsy"
+      },
+      {
+        "answer": "I haven't felt any breast pain, nipple discharge, or skin changes, and I couldn't even feel the lump myself.",
+        "topic": "Breast symptoms or changes"
+      },
+      {
+        "answer": "The radiologist said there was a 1.8 centimeter spot that looked suspicious enough to test, but said I would need to wait for the pathology.",
+        "topic": "Prior explanations from doctors"
+      },
+      {
+        "answer": "I have a sinking feeling that it's going to be breast cancer, just like what my mother had.",
+        "topic": "Thoughts on expected results"
+      },
+      {
+        "answer": "I'm terrified that I might die young and leave my 12-year-old child to grow up without a mother.",
+        "topic": "Biggest worry or fear"
+      },
+      {
+        "answer": "The biopsy area has healed nicely with no pain or swelling, and I haven't noticed any weight loss or fever.",
+        "topic": "Symptoms since the biopsy"
+      },
+      {
+        "answer": "Please be completely direct and give me all the details, including what type it is and what treatments we can do.",
+        "topic": "Desired level of detail"
+      },
+      {
+        "answer": "I want to hear the results first, and then I will share them with my husband tonight at home.",
+        "topic": "Sharing results with family"
+      },
+      {
+        "answer": "Yes, doctor. I am ready to hear whatever the biopsy showed.",
+        "topic": "Readiness to hear results"
+      },
+      {
+        "answer": "Watching my mother go through breast cancer treatment before she passed away at age sixty was very painful for our family.",
+        "topic": "Past experience with serious illness"
+      },
+      {
+        "answer": "I have a 12-year-old child who depends on me and I work full-time as a teacher, so staying healthy is my top priority.",
+        "topic": "Caregiving responsibilities"
+      },
+      {
+        "answer": "My husband is very supportive and loving, and I also have close colleagues at school who support me.",
+        "topic": "Support system"
+      },
+      {
+        "answer": "I usually take long walks or talk things through with my husband, and I've never been treated for depression or anxiety.",
+        "topic": "Coping and mental health"
+      },
+      {
+        "answer": "My child's future is what matters most to me, and I want to do whatever treatment gives me the best chance at seeing them grow up.",
+        "topic": "Life priorities and plans"
+      },
+      {
+        "answer": "I understand that cancer treatment often includes surgery and medications, but I really need you to guide me on the next steps.",
+        "topic": "Understanding of treatment plan"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospitalizations, except for delivering my child twelve years ago.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine on special occasions, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a middle school teacher and live with my husband and our 12-year-old child.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother was diagnosed with breast cancer in her fifties and passed away at age sixty; there is no other cancer in my family.",
+        "topic": "Family history of cancer"
+      },
+      {
+        "answer": "My periods are regular every twenty-eight days, and my last period began about two weeks ago.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "My husband and I use barrier methods for birth control, so I do not think I am pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 118/76 mmHg, heart rate is 82 beats per minute, respiratory rate is 16 breaths per minute, body temperature is 37.0°C, and oxygen saturation is 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears alert, neatly dressed, and visibly anxious, but in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "A 1.8 cm firm, non-tender, mobile mass is palpable in the upper outer quadrant of the left breast without skin dimpling, nipple retraction, or discharge; no axillary lymphadenopathy is palpable.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No enlarged or palpable cervical or supraclavicular lymph nodes.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Chest wall is symmetric without visible lesions or localized tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with regular rate and rhythm; no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      }
+    ]
+  }
+}

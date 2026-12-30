@@ -6,48 +6,51 @@
   "patient_name": "Mr. Wright",
   "age": 53,
   "gender": "male",
-  "chief_complaint": "painless gross hematuria throughout urination, smoker",
-  "hpi_details": "A 53-year-old male presents to the clinic with painless gross hematuria throughout urination, smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to bladder_cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "red urine for a week without any pain",
+  "hpi_details": "A 53-year-old man has had bright red to wine-colored urine for about a week, every time he urinates and slowly darker, through the whole stream, with a few small dark clots. It does not hurt. No urgency, frequency, weak stream, flank pain, fever, injury, or red foods. He feels tired and has not noticed major weight loss. No blood thinners. He has smoked about a pack a day for 30 years and worked for 10 years in a textile dyeing plant with dyes and solvents.",
+  "ideas": "He thinks he strained himself and burst a blood vessel, or caught a bad infection.",
+  "concerns": "He fears that smoking has given him cancer and that surgery will stop him from working and providing for his family.",
+  "expectations": "He hopes to have his urine analyzed today and get a referral to a specialist who can examine inside his bladder.",
+  "pmh": "No chronic illness, surgery, kidney stones, or kidney disease. No bladder cancer or kidney disease in the family. No drug allergies.",
   "medications": "None",
-  "social_hx": "Current or former smoker; social drinker",
+  "social_hx": "Office manager, lives with his wife. Smokes about 1 pack a day for 30 years. A couple of beers on weekends. Worked 10 years in a textile dyeing plant.",
   "clinical_knowledge": {
-    "topic": "Bladder Cancer evaluation and management",
+    "topic": "Suspected bladder cancer evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Bladder Cancer is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Painless visible blood in the urine is bladder cancer until cystoscopy shows otherwise; about 1 in 5 such adults has a cancer.",
+      "Smoking is the main risk; aromatic amines from dyes, rubber, and leather work add to it, even decades later.",
       "Visible hematuria requires prompt cystoscopy and upper-tract imaging after assessing renal function; TURBT is used to diagnose and treat a confirmed bladder lesion, not as an empiric procedure.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Whether the tumor reaches the muscle decides between bladder treatment and bladder removal."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: painless gross hematuria throughout urination, smoker",
-      "Key HPI features: A 53-year-old male presents to the clinic with painless gross hematuria throughout urination, smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Bladder Cancer.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: red urine for a week without any pain",
+      "Key HPI features: A 53-year-old man has had bright red to wine-colored urine for about a week, every time he urinates and slowly darker, through the whole stream, with a few small dark clots. It does not hurt. No urgency, frequency, weak stream, flank pain, fever, injury, or red foods. He feels tired and has not noticed major weight loss. No blood thinners. He has smoked about a pack a day for 30 years and worked for 10 years in a textile dyeing plant with dyes and solvents.",
+      "Objective/Exam findings: BP 128/78, HR 74, RR 14, T 36.8°C, SpO2 98%. Mild pallor of the conjunctivae. Abdomen soft, no mass, bladder not distended, no flank tenderness. Prostate smooth, evenly enlarged, no nodule, not tender. No bruising or leg swelling. No urine test, blood test, or scan yet.",
+      "Relevant background/PMH: No chronic illness, surgery, kidney stones, or kidney disease. No bladder cancer or kidney disease in the family. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Bladder Cancer.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Renal cell carcinoma without completing a comprehensive diagnostic workup."
+      "'It stopped, so it is fine.' Bleeding from a tumor comes and goes.",
+      "'No pain means nothing serious.' Painless blood is the typical sign.",
+      "'His prostate is enlarged, so that is the cause.' Decide that only after cystoscopy.",
+      "'A normal CT rules it out.' Small or flat bladder tumors are missed on CT."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Clot retention causing acute urinary blockage."
+      "Giving antibiotics for 'cystitis' and not looking into the bladder.",
+      "Waiting for a second episode before referral.",
+      "Taking a tumor sample without muscle, so the depth is unknown.",
+      "Missing clot retention: no urine, painful full bladder."
     ],
     "management_principles": [
-      "Assess for anemia, clot retention, anticoagulant use, and renal function; arrange urgent cystoscopy and upper-tract imaging, with TURBT if a bladder lesion is identified.",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Cystoscopy within 1-2 weeks plus CT urography.",
+      "Urine culture, blood count, and kidney function today.",
+      "Resection with muscle in the sample, then treatment by depth and grade.",
+      "Stop smoking with varenicline and counseling; it lowers the risk of recurrence.",
+      "Prepare him for the possible diagnosis with clear, kind words."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Blood thinners do not explain visible blood; the work-up is the same.",
+      "Urine cytology can help with high-grade tumors but does not replace cystoscopy.",
+      "BCG is live bacteria: not with fever, visible bleeding, a traumatic catheter, or weak immunity."
     ],
     "source_refs": [
       {
@@ -57,27 +60,34 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of painless gross hematuria throughout urination, smoker. HPI: bladder cancer.",
-    "objective": "Check vital signs, urinalysis, CBC, creatinine/eGFR, and urinary retention; assess anticoagulant/antiplatelet use and obtain upper-tract imaging as renal function permits.",
-    "assessment": "Painless gross hematuria in a smoker is concerning for urothelial malignancy; infection, stones, renal malignancy, and anticoagulant-associated bleeding remain differentials.",
-    "plan": "Arrange urgent urology assessment for cystoscopy and upper-tract imaging. Escalate immediately for clot retention, hemodynamic instability, or symptomatic anemia; perform TURBT if cystoscopy identifies a lesion."
+    "subjective": "53M with 1 week of painless visible blood in the urine through the whole stream, with small clots. Tired. No infection symptoms, stones, or blood thinners. Smoker, 30 pack-years, and 10 years of work with textile dyes. He fears cancer and loss of work, and wants a urine test today and a specialist to look inside his bladder.",
+    "objective": "BP 128/78, HR 74, RR 14, T 36.8°C, SpO2 98%. Mild pallor of the conjunctivae. Abdomen soft, no mass, bladder not distended, no flank tenderness. Prostate smooth, evenly enlarged, no nodule, not tender. No bruising or leg swelling. No urine test, blood test, or scan yet.",
+    "assessment": "Suspected bladder cancer: painless visible blood through the whole stream at 53 with two strong risks, 30 pack-years of smoking and 10 years with textile dyes. Kidney cancer, cancer of the ureter, stones, infection, and prostate bleeding are also possible. The enlarged prostate must not be blamed before cystoscopy. He is stable and passes urine; pallor suggests blood loss.",
+    "plan": "1. Today: urinalysis with microscopy, urine culture, CBC, creatinine with eGFR, and a bladder scan for clots or retained urine. A positive culture is treated, but the bladder is still examined. 2. Phone urology today for cystoscopy within 1-2 weeks. This is what he asked for. Do not wait to see if the bleeding stops. 3. CT urography before the visit, after eGFR and past contrast reactions are checked. If contrast is not possible, urology chooses MRI or ultrasound with retrograde pictures. 4. If a tumor is seen: transurethral resection (TURBT) under anesthesia. The sample must include bladder muscle, because the depth decides the treatment. 5. Tumor not in the muscle: often one dose of gemcitabine or mitomycin into the bladder within 24 hours after resection for low- or intermediate-risk disease. High-risk disease usually gets BCG into the bladder once a week for 6 weeks, then maintenance, with repeated cystoscopy. 6. Tumor in the muscle: chemotherapy and bladder removal, or resection with chemotherapy and radiation for selected patients, planned by urology and oncology together. 7. Stop smoking, starting today: varenicline 0.5 mg once daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for a total of 12 weeks if eGFR is 30 or higher. Quit date in 1 week. Nausea is common; stop and call for mood change. Add counseling or a quitline. 8. Say it honestly: 'Blood without pain can be a sign of cancer in the bladder. I don't know yet, and we will find out quickly. Many bladder tumors are found early and treated through the bladder without a big operation.' Offer to include his wife. 9. Work: he can keep his office job during the tests. Write the dye exposure in the record; ask occupational health about compensation if cancer is found. 10. Emergency department for no urine, large clots, lower belly pain, fainting, or fever. Clot retention needs a large 3-way catheter and washing out. Visit in 1 week with results. At 53 with 30 pack-years, also offer yearly low-dose CT screening for lung cancer."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Bladder Cancer",
-    "Select appropriate diagnostic workup for Bladder Cancer",
-      "Evaluate gross hematuria urgently with cystoscopy and upper-tract imaging; reserve TURBT for an identified lesion"
+    "Describe the bleeding: timing in the stream, clots, and pain",
+    "Ask about pack-years and past work with dyes, rubber, and leather",
+    "Explain cystoscopy and CT urography in plain words and arrange them quickly",
+    "Know why the resection sample must contain muscle",
+    "Give a warning about cancer and offer help to stop smoking"
   ],
   "teaching": {
-    "diagnosis": "Bladder Cancer",
-    "one_liner": "Urothelial malignancy classically presenting with painless gross hematuria throughout the voiding stream.",
+    "diagnosis": "Suspected bladder cancer",
+    "one_liner": "Painless visible blood in a smoker who worked with dyes is suspected bladder cancer. Cystoscopy and CT urography come within 1-2 weeks, whatever the culture or prostate shows.",
     "differentials": [
-      "Renal cell carcinoma",
-      "Hemorrhagic cystitis",
-      "Nephrolithiasis"
+      "Kidney cancer",
+      "Cancer of the kidney pelvis or ureter",
+      "Urinary infection with bleeding",
+      "Bladder or kidney stone",
+      "Bleeding from an enlarged prostate",
+      "Kidney disease with blood (glomerular)"
     ],
     "red_flags": [
-      "Clot retention causing acute urinary blockage",
-      "Weight loss"
+      "No urine with a painful full bladder — clot retention; large 3-way catheter",
+      "Fainting, fast heartbeat, or marked pallor — serious blood loss",
+      "Flank pain with rising creatinine — tumor blocking the ureter",
+      "Weight loss or bone pain — advanced cancer"
     ],
     "must_ask": [
       {
@@ -163,6 +173,184 @@
           "aspirin",
           "bleeding"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/78",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I've noticed bright red blood in my urine for the past several days, but it doesn't hurt at all when I go.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about a week ago and has been happening consistently every time I urinate, getting slightly darker over the past few days.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "No, I have never had blood in my urine or anything like this before.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "It is bright red to wine-colored, and I have seen a few small dark red blood clots in the toilet bowl.",
+        "topic": "Urine color and blood clots"
+      },
+      {
+        "answer": "The blood is mixed in throughout the entire stream from the very beginning to the end.",
+        "topic": "Timing of blood during urination"
+      },
+      {
+        "answer": "No, there is absolutely no pain, burning, or discomfort before, during, or after passing urine.",
+        "topic": "Pain during urination"
+      },
+      {
+        "answer": "No, I don't have any pain in my sides, lower back, or groin.",
+        "topic": "Flank and groin pain"
+      },
+      {
+        "answer": "No, I haven't needed to urinate more frequently, nor do I feel any sudden urge to rush to the bathroom.",
+        "topic": "Frequency and urgency"
+      },
+      {
+        "answer": "My stream seems fine, and I don't have trouble starting to pee or feeling like my bladder isn't empty.",
+        "topic": "Hesitancy and stream strength"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or sweating.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, my face and ankles aren't swollen, and my urine does not look foamy or bubbly.",
+        "topic": "Swelling and foamy urine"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, cold, or any skin sores in the past several weeks.",
+        "topic": "Recent sore throat or infection"
+      },
+      {
+        "answer": "No, I haven't had any skin rash, joint aches, chest pain, or coughing up blood.",
+        "topic": "Rash and joint pain"
+      },
+      {
+        "answer": "I have been feeling quite tired and run-down lately, though I haven't noticed any major weight loss.",
+        "topic": "Fatigue and weight loss"
+      },
+      {
+        "answer": "No, I don't have frequent nosebleeds, bleeding gums, or easy bruising on my skin.",
+        "topic": "Easy bruising and bleeding"
+      },
+      {
+        "answer": "No, I do not take aspirin, warfarin, or any other blood thinners.",
+        "topic": "Blood thinners and anticoagulants"
+      },
+      {
+        "answer": "No, I haven't done any heavy lifting, marathon running, or experienced any falls or physical trauma.",
+        "topic": "Strenuous exercise or trauma"
+      },
+      {
+        "answer": "No, I haven't eaten beets, blackberries, or started any new medications or herbal concoctions.",
+        "topic": "Red food or new medications"
+      },
+      {
+        "answer": "Years ago, I worked for about ten years in a textile dyeing plant where we handled chemical dyes and solvents.",
+        "topic": "Occupational chemical exposure"
+      },
+      {
+        "answer": "No, I have never had kidney stones, kidney infections, or any chronic kidney issues.",
+        "topic": "History of stones or kidney disease"
+      },
+      {
+        "answer": "My health has generally been fine; I don't have diabetes, high blood pressure, or heart trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I've never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, over-the-counter remedies, or health supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have smoked about one pack of cigarettes a day for roughly thirty years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink a couple of beers on the weekends with friends, nothing heavy.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I currently work as an office manager and live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had bladder cancer, kidney disease, or urinary problems.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I thought maybe I strained myself and popped a blood vessel down there, or caught a bad infection.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "Because I've smoked for so many years, I'm terrified this bleeding means cancer and that surgery will stop me from working and providing for my family. I'd like my urine tested today and to see a specialist who can look inside my bladder.",
+        "topic": "Patient concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/78 mmHg, heart rate 74 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.8 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-developed, alert male in no acute distress, breathing comfortably on room air.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor noted; no scleral icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetric without visible distension, scars, or superficial venous engorgement.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-tender throughout; no palpable abdominal masses, organomegaly, or suprapubic distension.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; prostate is smooth, non-tender, symmetrically enlarged without palpable nodules or induration.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial, ankle, or pedal edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No petechiae, purpura, ecchymoses, or active skin rashes.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

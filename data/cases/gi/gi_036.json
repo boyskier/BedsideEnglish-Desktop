@@ -7,46 +7,50 @@
   "age": 50,
   "gender": "female",
   "chief_complaint": "burning upper abdominal pain 2 hours after meals relieved by food",
-  "hpi_details": "A 50-year-old female presents to the clinic with burning upper abdominal pain 2 hours after meals relieved by food. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to peptic ulcer disease",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 50-year-old female presents with 3 weeks of burning, gnawing upper abdominal pain that starts about 2 hours after meals, wakes her at 2-3 a.m., and eases with food or milk. It has become stronger and more frequent in recent days, and she feels tired. She took ibuprofen a few times last month. No vomiting, black stool, weight loss, early fullness, or trouble swallowing.",
+  "ideas": "She thinks drinking strong coffee on an empty stomach produces excessive acid that is irritating and burning her stomach lining.",
+  "concerns": "She is worried that the gnawing burning sensation is an early sign of stomach cancer, which her father died of in his early fifties.",
+  "expectations": "She hopes to leave with a prescription for a strong acid reducer and a referral for an endoscopy to check her stomach lining.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
-    "topic": "Peptic Ulcer Disease evaluation and management",
+    "topic": "Suspected Peptic Ulcer Disease evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Peptic Ulcer Disease is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes testing for and treating H. pylori infection, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Most ulcers come from H. pylori or NSAIDs. Even occasional ibuprofen can contribute.",
+      "Pain that wakes the patient and eases with food suggests a duodenal ulcer, but symptoms alone cannot separate ulcer from cancer.",
+      "H. pylori breath and stool tests can be falsely negative after a PPI, antibiotics, or bismuth.",
+      "A parent with stomach cancer raises her own risk, and curing H. pylori lowers it."
     ],
     "diagnostic_clues": [
       "Chief Complaint: burning upper abdominal pain 2 hours after meals relieved by food",
-      "Key HPI features: A 50-year-old female presents to the clinic with burning upper abdominal pain 2 hours after meals relieved by food. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Peptic Ulcer Disease.",
+      "Key HPI features: A 50-year-old female presents with 3 weeks of burning, gnawing upper abdominal pain that starts about 2 hours after meals, wakes her at 2-3 a.m., and eases with food or milk. It has become stronger and more frequent in recent days, and she feels tired. She took ibuprofen a few times last month. No vomiting, black stool, weight loss, early fullness, or trouble swallowing.",
+      "Objective/Exam findings: BP 120/76, HR 74, RR 16, SpO2 99%, temperature 36.7°C. Mild discomfort. No pallor or jaundice, no supraclavicular node. Abdomen soft, mild epigastric tenderness, no guarding, rebound, or mass. Murphy sign negative. Rectal exam: brown stool, occult blood negative. No blood tests or H. pylori test done yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Peptic Ulcer Disease.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gastritis without completing a comprehensive diagnostic workup."
+      "\"Coffee and stress cause ulcers.\" They can worsen symptoms, but H. pylori and NSAIDs cause most ulcers.",
+      "\"Clarithromycin triple therapy is the standard first choice.\" Resistance is common; use bismuth quadruple therapy unless sensitivity is proven.",
+      "\"Pain eased by food excludes cancer.\" It does not, so her family history still matters.",
+      "\"Feeling better after antibiotics proves cure.\" Cure needs a breath or stool test at least 4 weeks later."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: haematemesis or melena, sudden severe abdominal pain with rigidity, unintentional weight loss, early satiety, or persistent vomiting."
+      "Missing vomiting blood, melena, or sudden severe pain with a rigid abdomen.",
+      "Starting a PPI first and then trusting a negative H. pylori test.",
+      "Promising her that it is not cancer, or ignoring her father's history.",
+      "Continuing ibuprofen while an ulcer is suspected."
     ],
     "management_principles": [
-      "Perform H. pylori urea breath test, initiate triple therapy eradication",
-      "Consult specialist if symptoms worsen"
+      "H. pylori breath or stool test before PPI treatment, and stop ibuprofen.",
+      "Endoscopy with biopsies because of her father's stomach cancer.",
+      "Bismuth quadruple therapy for 14 days if positive, then a test of cure at least 4 weeks later.",
+      "PPI for 4 weeks for a duodenal ulcer or 8 weeks for a gastric ulcer.",
+      "Emergency care for bleeding or perforation signs."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Without the family history or alarm features, a patient under 60 can start with H. pylori testing and treatment without endoscopy.",
+      "Tetracycline is not used in pregnancy, and bismuth subsalicylate is not used with aspirin allergy or late pregnancy.",
+      "An ulcer without H. pylori or NSAIDs needs a second H. pylori test and a search for rare causes such as gastrinoma."
     ],
     "source_refs": [
       {
@@ -56,19 +60,19 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of burning upper abdominal pain 2 hours after meals relieved by food. HPI: H. pylori infection, NSAID use.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Peptic Ulcer Disease.",
-    "assessment": "Condition highly suspicious for Peptic Ulcer Disease.",
-    "plan": "Assess for alarm features and NSAID use. Test for H. pylori with an appropriate noninvasive test, holding acid suppression when required for accuracy. Treat confirmed infection using a locally appropriate regimen, commonly bismuth quadruple therapy when susceptibility is unknown, and confirm eradication after treatment."
+    "subjective": "50F with 3 weeks of burning epigastric pain about 2 hours after meals and at 2-3 a.m., eased by food or milk, now more frequent. Slight nausea and tiredness. No vomiting, hematemesis, melena, weight loss, early satiety, or dysphagia. Ibuprofen a few times last month for headaches, no aspirin. Endoscopy 3 years ago showed mild gastritis; never tested for H. pylori. Father died of stomach cancer in his early fifties. Never smoked. One coffee a day. Fears stomach cancer and asks for an endoscopy.",
+    "objective": "BP 120/76, HR 74, RR 16, SpO2 99%, temperature 36.7°C. Mild discomfort. No pallor or jaundice, no supraclavicular node. Abdomen soft, mild epigastric tenderness, no guarding, rebound, or mass. Murphy sign negative. Rectal exam: brown stool, occult blood negative. No blood tests or H. pylori test done yet.",
+    "assessment": "Suspected peptic ulcer, more likely duodenal because pain comes on an empty stomach and at night and eases with food. Possible causes: H. pylori (untested) and recent ibuprofen. No sign of bleeding, blockage, or perforation. Symptoms cannot exclude stomach cancer, and her father died of it in his early fifties. DDx: functional dyspepsia, gastritis, reflux disease, gastric cancer, gallstones, and pancreatic disease.",
+    "plan": "1. Upper endoscopy within 2 to 4 weeks, with biopsies of the stomach for H. pylori and precancerous change, and of any gastric ulcer edge. She is under 60 without alarm features, but a father with stomach cancer and new symptoms justify it. 2. H. pylori test now: urea breath test or stool antigen, before any PPI. A PPI in the last 2 weeks, or antibiotics or bismuth in the last 4 weeks, can make it falsely negative. 3. CBC and ferritin, because she is tired. One ECG at 50, although the pain does not come with exertion. 4. Stop ibuprofen. Use acetaminophen for headaches. Until the H. pylori sample is taken: an antacid or famotidine 20 mg twice daily. After the sample: omeprazole 20 mg once daily, 30 minutes before breakfast. 5. If H. pylori is positive: 14 days of bismuth quadruple therapy. PPI twice daily, bismuth subsalicylate 524 mg four times daily, tetracycline 500 mg four times daily, and metronidazole 500 mg three or four times daily. Check that she is not pregnant first. No alcohol. Black stools from bismuth are expected; tarry stools with dizziness are not. 6. Prove cure in every treated patient: breath or stool test at least 4 weeks after antibiotics and 2 weeks off the PPI. Offer testing to her husband. 7. After diagnosis: PPI for 4 weeks for a duodenal ulcer or 8 weeks for a gastric ulcer. A gastric ulcer needs repeat endoscopy at 8 to 12 weeks to show healing and exclude cancer. 8. Emergency department for vomiting blood, black tarry stool, fainting, or sudden severe pain with a hard abdomen. Bring endoscopy forward to within 2 weeks for weight loss, vomiting, trouble swallowing, or anemia. 9. Tell her: \"An ulcer is more likely than cancer, but because of your father I want to look, not guess.\" Coffee does not cause ulcers; cut down only if it hurts. Ask whether other relatives had stomach cancer young. Offer colorectal screening at 50. Review in 2 weeks with results."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Peptic Ulcer Disease",
-    "Select appropriate diagnostic workup for Peptic Ulcer Disease",
-    "Implement evidence-based management plan: Perform H. pylori urea breath test, initiate triple therapy eradication"
+    "Recognize a likely ulcer from hunger and night pain eased by food, and check for bleeding, weight loss, vomiting, and dysphagia",
+    "Test for H. pylori before a PPI, and arrange endoscopy because her father died of stomach cancer",
+    "Treat proven H. pylori with 14 days of bismuth quadruple therapy, prove cure, and stop ibuprofen"
   ],
   "teaching": {
-    "diagnosis": "Peptic Ulcer Disease",
-    "one_liner": "An ulcer in the stomach or duodenum, usually from H. pylori infection or NSAID use, causes burning epigastric pain a couple of hours after meals that eating can actually relieve.",
+    "diagnosis": "Suspected Peptic Ulcer Disease",
+    "one_liner": "An ulcer in the stomach or duodenum, usually from H. pylori infection or NSAID use, can cause burning epigastric pain. Pain a couple of hours after meals that eating relieves suggests the duodenum.",
     "differentials": [
       "Gastritis",
       "Gastroesophageal reflux disease",
@@ -155,6 +159,189 @@
           "wake",
           "nocturnal"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/76",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I have been having this burning pain in the middle of my upper stomach, especially when my stomach is empty about two hours after eating.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a gnawing, burning sensation right in the pit of my stomach.",
+        "topic": "Character of pain"
+      },
+      {
+        "answer": "The burning is centered in my upper abdomen right below the ribs, and it does not travel to my back or chest.",
+        "topic": "Location and radiation"
+      },
+      {
+        "answer": "It started about three weeks ago and has been gradually getting more intense and frequent over the past few days.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "The pain typically comes on about two hours after a meal when my stomach empties, and eating a snack or drinking milk eases it right away.",
+        "topic": "Relationship to meals"
+      },
+      {
+        "answer": "Yes, I frequently wake up around two or three in the morning with a burning hunger pain in my stomach.",
+        "topic": "Nighttime pain"
+      },
+      {
+        "answer": "No, I do not have acid or sour fluid backing up into my throat, nor a burning feeling behind my breastbone, and lying down does not worsen it.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I can eat a normal-sized meal without feeling full too early.",
+        "topic": "Early satiety"
+      },
+      {
+        "answer": "No, swallowing is completely smooth and painless with no feeling of food getting stuck.",
+        "topic": "Difficulty swallowing"
+      },
+      {
+        "answer": "My appetite has been fairly normal, and my weight has not changed at all.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No, I have never vomited blood or coffee-ground material, and my bowel movements are normal brown without any black or sticky stool.",
+        "topic": "Vomiting blood or black stools"
+      },
+      {
+        "answer": "I sometimes feel slightly queasy when the burning gets bad, but I have not thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I have been feeling somewhat tired and run-down lately, but I have not had any dizziness or lightheaded spells.",
+        "topic": "Fatigue and dizziness"
+      },
+      {
+        "answer": "No, I have not had severe pain attacks under my right ribs after eating greasy or fatty foods.",
+        "topic": "Fatty food intolerance"
+      },
+      {
+        "answer": "No, walking fast or climbing stairs does not trigger or worsen the discomfort in my chest or stomach.",
+        "topic": "Pain with exertion"
+      },
+      {
+        "answer": "I took over-the-counter ibuprofen a few times last month for headaches, but I do not take aspirin or pain relievers on a daily basis.",
+        "topic": "Painkiller and aspirin use"
+      },
+      {
+        "answer": "I drink one cup of coffee every morning and try to avoid late-night snacks, though I occasionally have spicy food.",
+        "topic": "Diet and caffeine"
+      },
+      {
+        "answer": "I had a routine screening endoscopy about three years ago that showed mild gastritis, but I have never been tested or treated for Helicobacter pylori.",
+        "topic": "Prior endoscopy and H pylori"
+      },
+      {
+        "answer": "Yes, my father died of stomach cancer in his early fifties. No one else in my family has had stomach cancer or any other gastrointestinal cancer.",
+        "topic": "Family history of stomach cancer"
+      },
+      {
+        "answer": "I thought maybe drinking strong coffee on an empty stomach produced too much acid and is eating away at my stomach lining.",
+        "topic": "Patient ideas on cause"
+      },
+      {
+        "answer": "My dad passed away from stomach cancer in his early fifties, so I'm deeply worried this constant burning could be cancer too.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I do not have any chronic medical illnesses such as high blood pressure, diabetes, or liver problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never undergone any surgical operations and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any regular prescription medications, herbal remedies, or dietary supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional glass of beer or wine once or twice a month at social dinners.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time as an administrative office worker and live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last menstrual period started two weeks ago, and my monthly cycles have been regular.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "My husband had a vasectomy several years ago, so there is no chance that I could be pregnant.",
+        "topic": "Pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient is alert, well-nourished, and in mild discomfort from epigastric aching, without acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 120/76 mmHg, heart rate is 74 beats per minute, respiratory rate is 16 breaths per minute, temperature is 36.7 °C, and oxygen saturation is 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are white without icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No lymphadenopathy is palpated in the cervical chains or supraclavicular fossae, with no left supraclavicular enlargement.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetric without surgical scars, visible pulsations, or distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds are heard across all four quadrants with no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild focal tenderness is elicited upon deep palpation in the epigastric region, without guarding or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness is present in any abdominal quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Murphy sign is negative with no tenderness or arrest of inspiration on right upper quadrant palpation.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Digital rectal examination demonstrates normal sphincter tone, no palpable mass, and brown stool on the glove with negative occult blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

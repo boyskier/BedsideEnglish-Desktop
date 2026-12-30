@@ -7,10 +7,10 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "chronic cough and 3 cm lung mass in smoker, staging normal",
-  "hpi_details": "A 44-year-old female presents to the clinic with chronic cough and 3 cm lung mass in smoker, staging normal. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to lung cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 44-year-old female smoker presents to the clinic with a dry cough that has worsened gradually over three months. A chest CT showed a 3 cm lung mass, and PET-CT showed no spread. She has lost about 4 kg in two months without dieting, feels unusually tired, and has a vague dull ache on the right side of her chest.",
+  "ideas": "She thinks her ongoing cough and the shadow on her lung are from severe chronic bronchitis brought on by years of smoking.",
+  "concerns": "She is worried she will receive a devastating cancer diagnosis that will leave her teenage children without a mother.",
+  "expectations": "She hopes the doctor can prescribe strong cough syrup for immediate relief and provide an urgent referral to find out what the mass is.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Current smoker; social drinker",
@@ -37,37 +37,39 @@
   "clinical_knowledge": {
     "topic": "Non-Small Cell Lung Cancer (NSCLC) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Non-Small Cell Lung Cancer (NSCLC) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
       "A suspected lung cancer requires tissue diagnosis, complete staging, pulmonary-function assessment, and multidisciplinary review; surgery is appropriate only when disease is resectable and the patient is an operative candidate.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A spiculated edge, upper-lobe position, PET uptake, 20 pack-years and weight loss together make cancer much more likely than a benign lesion.",
+      "Tumor size, nodes and distant spread decide the treatment. A tumor of 3 cm or less with no nodes and no metastases is stage I, which is treated with the aim of cure.",
+      "PET-CT is poor at showing brain metastases, because normal brain takes up the tracer. Brain MRI is the test for that."
     ],
     "diagnostic_clues": [
       "Chief Complaint: chronic cough and 3 cm lung mass in smoker, staging normal",
-      "Key HPI features: A 44-year-old female presents to the clinic with chronic cough and 3 cm lung mass in smoker, staging normal. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Non-Small Cell Lung Cancer.",
+      "Key HPI features: A 44-year-old female smoker presents to the clinic with a dry cough that has worsened gradually over three months. A chest CT showed a 3 cm lung mass, and PET-CT showed no spread. She has lost about 4 kg in two months without dieting, feels unusually tired, and has a vague dull ache on the right side of her chest.",
+      "Objective/Exam findings: BP 120/78 mmHg, HR 74 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mildly fatigued. No cervical, supraclavicular or axillary lymph nodes. No chest wall tenderness, resonant and clear lungs. No clubbing, cyanosis or edema. CT: 3.0 cm spiculated right-upper-lobe mass without chest-wall invasion or enlarged mediastinal nodes. PET-CT: uptake in the mass, none in nodes or distant sites.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Non-Small Cell Lung Cancer (NSCLC).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Benign granuloma without completing a comprehensive diagnostic workup."
+      "\"At 44 a smoker's cough is chronic bronchitis.\" A changed cough lasting three months, with weight loss and a spiculated mass, is cancer until proven otherwise.",
+      "\"A clean PET scan means she does not have cancer.\" The mass itself is PET-avid. The scan only shows no visible spread.",
+      "\"Cancer has been staged, so treatment can start.\" There is no tissue diagnosis yet, and small cell cancer or a metastasis would be treated differently."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hemoptysis or new bone pain."
+      "Giving cough syrup or antibiotics and a routine review instead of an urgent referral.",
+      "Repeating the CT in 3 months for a spiculated, PET-avid mass.",
+      "Starting chemotherapy or radiotherapy without a tissue diagnosis.",
+      "Telling her that she certainly has cancer, or that it is nothing serious, before the biopsy."
     ],
     "management_principles": [
-      "Obtain tissue diagnosis, complete staging and physiologic assessment, then use multidisciplinary review to determine whether resection, systemic therapy, radiation, or combined treatment is appropriate",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Refer today on the urgent suspected-cancer pathway to thoracic surgery or pulmonology, with tumor board review.",
+      "Obtain tissue, complete nodal staging and brain imaging as the team advises, and measure spirometry with diffusing capacity.",
+      "If early-stage cancer is confirmed and she is fit, offer surgical resection with lymph node sampling. Stereotactic radiotherapy is the alternative.",
+      "Start smoking cessation treatment today and give short-term cough relief.",
+      "Explain the findings honestly, ask about support at home, and give clear instructions for hemoptysis, bone pain or neurological symptoms."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A lesion of exactly 3 cm is formally a nodule; the word mass is used above 3 cm. The workup here is the same.",
+      "Tuberculosis and fungal infection can also be PET-avid and spiculated. Send tissue for culture as well when the picture is not typical.",
+      "If the biopsy shows small cell cancer, treatment is mainly chemotherapy with radiotherapy, and surgery has a small role."
     ],
     "source_refs": [
       {
@@ -78,9 +80,9 @@
   },
   "reference_soap": {
     "subjective": "Patient presenting with chronic cough and a 3 cm lung mass in a smoker with no evident spread on initial staging. HPI: suspicious for primary lung cancer pending tissue diagnosis.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Non-Small Cell Lung Cancer.",
-    "assessment": "Condition highly suspicious for Non-Small Cell Lung Cancer.",
-    "plan": "Obtain tissue diagnosis, complete staging and pulmonary-function assessment, then use multidisciplinary review to determine whether resection, systemic therapy, radiation, or combined treatment is appropriate."
+    "objective": "BP 120/78 mmHg, HR 74 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mildly fatigued. No cervical, supraclavicular or axillary lymph nodes. No chest wall tenderness, resonant and clear lungs. No clubbing, cyanosis or edema. CT: 3.0 cm spiculated right-upper-lobe mass without chest-wall invasion or enlarged mediastinal nodes. PET-CT: uptake in the mass, none in nodes or distant sites.",
+    "assessment": "Probable primary lung cancer: a 3.0 cm spiculated, PET-avid right-upper-lobe mass in a 44-year-old with 20 pack-years, a three-month cough and weight loss. Non-small cell lung cancer is most likely but has no tissue proof yet. With no nodal or distant uptake, the clinical stage would be early (stage I) and potentially curable by surgery.",
+    "plan": "1. Refer today on the urgent suspected-cancer pathway to thoracic surgery or pulmonology, and list her for the multidisciplinary tumor board. 2. Tissue diagnosis: CT-guided or bronchoscopic biopsy, as the team chooses. For a highly suspicious operable lesion, the team may go directly to surgery with frozen section. 3. Complete staging. The team decides on sampling of the mediastinal nodes by endobronchial ultrasound, because a negative PET does not fully exclude spread, and on brain MRI, which is needed at once if she has headache or any neurological symptom. 4. Fitness for surgery: spirometry with diffusing capacity, ECG, blood count, kidney and liver function, and calcium. 5. If early-stage cancer is confirmed and she is fit, the treatment is surgical resection with lymph node sampling. Stereotactic radiotherapy is the alternative if she cannot have or does not want surgery. Drug treatment depends on the final stage and tumor markers. 6. Offer nicotine replacement or varenicline with counseling today; stopping now lowers the risk of surgery and does not need to delay it. 7. A short course of a cough suppressant is reasonable for comfort, but explain that it does not treat the cause. 8. Tell her honestly that cancer is the main concern, that the scans show no spread so far, and that early disease can often be cured. Ask who can support her. 9. Coughing up blood, severe breathlessness, new bone pain, headache or weakness: same-day assessment, or an ambulance for heavy bleeding."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Non-Small Cell Lung Cancer",
@@ -128,10 +130,213 @@
       },
       {
         "objective": "Concerns",
-        "say": "What worries you most about the surgery?",
+        "say": "What worries you most about this mass?",
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've had this persistent cough for about three months now, and my recent scan showed a three-centimeter spot on my lung.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The cough has been going on continuously for about three months now.",
+        "topic": "Cough duration"
+      },
+      {
+        "answer": "It started gradually without any preceding cold or flu, and it has been slowly worsening over time.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It is mostly a dry, hacking cough, though sometimes I clear a tiny bit of whitish phlegm with no foul smell.",
+        "topic": "Sputum production"
+      },
+      {
+        "answer": "I cough on and off throughout the entire day, and it doesn't get any worse at night or when I lie down.",
+        "topic": "Cough timing"
+      },
+      {
+        "answer": "No, I don't have sudden choking fits, strange whooping sounds when breathing in, or vomiting from coughing.",
+        "topic": "Paroxysms and vomiting"
+      },
+      {
+        "answer": "Dusty air or cigarette smoke irritates it slightly, but cold air, exercise, pets, or seasons don't make a difference.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I don't have any wheezing or whistling, though I get slightly winded when climbing several flights of stairs.",
+        "topic": "Wheezing and shortness of breath"
+      },
+      {
+        "answer": "No, I haven't had any fevers, chills, or shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I have never coughed up blood or seen any red streaks in my phlegm.",
+        "topic": "Coughing up blood"
+      },
+      {
+        "answer": "I've lost about four kilograms over the past two months without trying to diet.",
+        "topic": "Weight loss"
+      },
+      {
+        "answer": "No, I haven't had any drenching night sweats that soak my clothes or bedsheets.",
+        "topic": "Night sweats"
+      },
+      {
+        "answer": "Yes, I've been feeling unusually worn out and tired over the last few weeks even when I sleep well.",
+        "topic": "Fatigue and energy level"
+      },
+      {
+        "answer": "I sometimes feel a vague, dull ache on the right side of my chest, but no sharp stabbing pain when I breathe.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No, I have not had any back pain, bone aches, or localized aches in my joints.",
+        "topic": "Bone pain"
+      },
+      {
+        "answer": "No, I don't have a runny nose, nasal congestion, or any mucus dripping down the back of my throat.",
+        "topic": "Nose and throat symptoms"
+      },
+      {
+        "answer": "No, I don't experience heartburn, sour liquid backing up into my mouth, or a feeling of a lump in my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I can breathe comfortably while lying flat, and my feet and legs have not been swollen.",
+        "topic": "Orthopnea and leg swelling"
+      },
+      {
+        "answer": "I don't take any blood pressure medicines like ACE inhibitors or any daily prescription drugs.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "I have smoked about one pack of cigarettes a day for twenty years, and this cough feels completely different from my usual smoker's morning throat clear.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No, I have never had tuberculosis, and to my knowledge I have never been in contact with anyone who had it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "No one at home or around me at work has been sick or coughing.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I work indoors as an office administrator, so I am not exposed to asbestos, industrial dust, chemicals, birds, or mold.",
+        "topic": "Occupational exposures"
+      },
+      {
+        "answer": "I don't have allergic rhinitis, asthma, atopic eczema, or any known environmental allergies.",
+        "topic": "Allergy history"
+      },
+      {
+        "answer": "I thought my persistent cough was just a bad bout of chronic bronchitis finally catching up with me from smoking.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm terrified that this mass is cancerous and that my teenage children will end up having to grow up without me.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get some strong prescription cough medicine today and an urgent referral to find out what this mass really is.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have generally been very healthy and don't have any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any operations or hospital stays, aside from having my children.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I'm not taking any prescription medications, over-the-counter pain relievers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I drink socially on weekends, usually just one or two glasses of wine or beer.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I live in an apartment with my husband and our two teenage children.",
+        "topic": "Living situation"
+      },
+      {
+        "answer": "My father passed away from a heart attack in his sixties, and there is no family history of lung disease or cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started two weeks ago and my cycles are regular; there is no chance of pregnancy because my husband had a vasectomy.",
+        "topic": "Menstrual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, mildly fatigued-appearing woman sitting comfortably in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 74 beats/min, respiratory rate 16 breaths/min, body temperature 36.6 °C, SpO2 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa is pink without discharge, congestion, or polyps; posterior pharynx is clear without erythema or postnasal drainage.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest wall expansion with no chest wall tenderness or palpable masses.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant to percussion bilaterally throughout all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezes, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, or peripheral edema in the lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

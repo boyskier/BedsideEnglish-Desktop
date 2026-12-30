@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "blood pressure of 146/94 found on routine screening, asymptomatic",
   "hpi_details": "A 20-year-old female presents to the clinic with blood pressure of 146/94 found on routine screening. She is asymptomatic, denying headache, chest pain, visual changes, or breathlessness.",
-  "ideas": "thinks it might be related to hypertension",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks the elevated reading was just caused by drinking two large coffees and feeling nervous right before the nurse applied the cuff.",
+  "concerns": "She is worried that having high blood pressure at her age means she has an underlying heart defect and will be kicked off her university rowing team.",
+  "expectations": "She hopes the doctor will retake her blood pressure now that she has settled down and reassure her that it was just a temporary spike.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -36,38 +36,40 @@
   "clinical_knowledge": {
     "topic": "Elevated Blood Pressure (Hypertension to be confirmed) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of newly elevated blood pressure is essential for guiding targeted diagnostic workup and clinical decision-making, without over-diagnosing hypertension from a single reading.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming hypertension with repeat properly measured office readings and home or ambulatory monitoring, initiating lifestyle measures, and evaluating for secondary causes in a young adult, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "One raised office reading is not a diagnosis. Repeat it correctly and confirm it with ambulatory or home monitoring; her 24-hour mean is raised, so hypertension is confirmed.",
+      "Hypertension at 20 with a normal BMI needs a search for a secondary cause: kidney disease, fibromuscular dysplasia, primary aldosteronism, coarctation, thyroid disease, drugs.",
+      "Hypertension is usually silent, so the absence of headache or visual change says nothing about the pressure or about kidney damage.",
+      "Any drug choice must consider a possible future pregnancy."
     ],
     "diagnostic_clues": [
       "Chief Complaint: blood pressure of 146/94 found on routine screening, asymptomatic",
       "Key HPI features: A 20-year-old female presents to the clinic with blood pressure of 146/94 found on routine screening. She is asymptomatic, denying headache, chest pain, visual changes, or breathlessness.",
-      "Objective/Exam findings: Repeat, properly measured office BP readings on this and subsequent visits; consider home or ambulatory BP monitoring. Examine for signs of end-organ damage and secondary causes (radiofemoral delay, abdominal/renal bruits, features of Cushing's or thyroid disease).",
+      "Objective/Exam findings: BP 146/94 right arm and 144/92 left arm, HR 72, RR 14, SpO2 99%, temperature 36.6°C. BMI 22.4, waist 70 cm. No cushingoid features or striae. Fundi normal. Thyroid normal. Heart sounds normal without murmurs; no aortic or renal bruits; abdomen normal. Pulses full and symmetrical with no radiofemoral delay. No edema. 24-hour ambulatory monitoring: mean 138/86 (above the reference range).",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Diagnosing essential hypertension from a single elevated office reading without confirmatory repeat or home/ambulatory measurements.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to White-coat hypertension without completing a comprehensive diagnostic workup."
+      "\"One high reading proves hypertension.\" It must be confirmed with repeated office readings and ambulatory or home monitoring.",
+      "\"It was only the coffee and nerves.\" Those can raise one reading, but not the average of a whole 24-hour recording.",
+      "\"She is young, so it is harmless and needs no tests.\" Young age makes a secondary cause more likely, not less.",
+      "\"Rowing keeps her fit, so her blood pressure must be fine.\" Fitness does not exclude kidney, renal artery or adrenal disease."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Headache with visual change or chest pain — check for a hypertensive emergency."
+      "Reassuring her that it is white-coat hypertension after the ambulatory mean has come back raised.",
+      "Starting an ACE inhibitor or ARB without asking about pregnancy plans and contraception.",
+      "Not checking kidney function, potassium and urine, or not feeling the femoral pulses, in a hypertensive 20-year-old.",
+      "Missing a hypertensive emergency when raised pressure comes with visual change, confusion, chest pain or breathlessness."
     ],
     "management_principles": [
-      "Confirm persistent hypertension with repeat office readings and home or ambulatory monitoring; initiate DASH diet, physical activity, and sodium reduction",
-      "Evaluate for secondary hypertension because of the young age; if medication is indicated, consider pregnancy potential and avoid ACE inhibitors/ARBs during pregnancy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Confirm hypertension with repeated readings and ambulatory or home monitoring.",
+      "Test for secondary causes and organ damage: kidney function, potassium, urinalysis and albumin-creatinine ratio, TSH, ECG, aldosterone-renin ratio and renal artery imaging.",
+      "Refer to a hypertension or nephrology clinic because of her young age.",
+      "Start salt reduction, a DASH-style diet and regular activity, and avoid NSAIDs, decongestants and energy drinks.",
+      "Offer a drug now with the lifestyle changes, because her average is at the 140/90 level (24-hour mean above 130/80). Prefer nifedipine or labetalol while pregnancy is possible; avoid ACE inhibitors and ARBs without reliable contraception."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Very high pressure with new organ damage is an emergency and needs admission, not outpatient tests.",
+      "If ambulatory monitoring had been normal, white-coat hypertension would be followed with home readings and no drug.",
+      "Do not label it primary hypertension until the tests for secondary causes are back."
     ],
     "source_refs": [
       {
@@ -77,23 +79,23 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of blood pressure of 146/94 found on routine screening, asymptomatic. HPI: high sodium, sedentary lifestyle.",
-    "objective": "Repeat, properly measured office BP readings on this and subsequent visits; consider home or ambulatory BP monitoring. Examine for signs of end-organ damage and secondary causes (radiofemoral delay, abdominal/renal bruits, features of Cushing's or thyroid disease).",
-    "assessment": "Elevated office blood pressure; hypertension requires confirmation with repeat office and home or ambulatory measurements. Given her age, evaluate for secondary causes if hypertension is confirmed.",
-    "plan": "Confirm persistent hypertension with repeat office readings and home or ambulatory monitoring; initiate DASH diet, physical activity, and sodium reduction. Evaluate for secondary hypertension because of the young age. If medication is indicated after confirmation, consider pregnancy potential and avoid ACE inhibitors/ARBs during pregnancy. Counsel patient."
+    "subjective": "20F with blood pressure 146/94 on routine screening. No headache, chest pain, visual change or breathlessness. Previous school checks were normal. She had two large coffees and was nervous before the reading. Eats a lot of instant ramen and salty processed food. Rows for her university. No decongestants, painkillers, steroids or oral contraceptives. Father takes medication for hypertension. Fears a heart defect and losing her place on the rowing team.",
+    "objective": "BP 146/94 right arm and 144/92 left arm, HR 72, RR 14, SpO2 99%, temperature 36.6°C. BMI 22.4, waist 70 cm. No cushingoid features or striae. Fundi normal. Thyroid normal. Heart sounds normal without murmurs; no aortic or renal bruits; abdomen normal. Pulses full and symmetrical with no radiofemoral delay. No edema. 24-hour ambulatory monitoring: mean 138/86 (above the reference range).",
+    "assessment": "Hypertension, confirmed by the raised 24-hour ambulatory mean, so this is not a white-coat effect or only coffee. No sign of a hypertensive emergency or of organ damage so far. At 20 with a normal BMI, look for a secondary cause before calling it primary: renal parenchymal disease, renal artery fibromuscular dysplasia, primary aldosteronism, thyroid disease. Coarctation is unlikely with symmetrical pulses and no radiofemoral delay. High salt intake and her father's hypertension may contribute.",
+    "plan": "1. Explain that the 24-hour monitoring confirms hypertension, and that there is no emergency today. 2. Look for a secondary cause and organ damage now: creatinine and eGFR, potassium, urinalysis with urine albumin-creatinine ratio, TSH, glucose, lipids, ECG and a pregnancy test. Add an aldosterone-renin ratio and imaging of the renal arteries for fibromuscular dysplasia, and an echocardiogram if the ECG or examination is abnormal. 3. Refer to a hypertension or nephrology clinic because of her age; do not wait for treatment failure. 4. Start lifestyle treatment today: less salt (ramen, processed snacks), a DASH-style diet, regular aerobic activity, limited coffee and energy drinks, and no NSAIDs or decongestants without advice. 5. Home blood pressure readings with a validated cuff, and a review within a month with the results. Offer a drug now together with the lifestyle changes: the 2025 US guideline treats an average of 140/90 or higher in every adult, and a 24-hour mean above 130/80 matches that level. Do the pregnancy test first. Because she could become pregnant, a drug such as nifedipine or labetalol is preferred to an ACE inhibitor or ARB unless she has reliable contraception and knows to stop it. 6. Rowing: normally she can continue once the ECG and blood tests are reviewed; write to the team doctor, and avoid maximal straining until the pressure is controlled. 7. Emergency care for severe headache with visual change, confusion, chest pain or breathlessness."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Essential Hypertension",
-    "Select appropriate diagnostic workup for Essential Hypertension",
+    "Confirm hypertension in a young adult with correctly measured readings and ambulatory or home monitoring",
+    "Select the tests for secondary causes and organ damage in a young adult with hypertension",
     "Implement evidence-based management plan: confirm hypertension with repeat/home measurements, initiate lifestyle measures, and assess secondary causes in a young adult"
   ],
   "teaching": {
     "diagnosis": "Elevated Blood Pressure (Hypertension to be confirmed)",
-    "one_liner": "Persistently raised blood pressure with no single underlying cause — silent, common, and the reason a routine reading matters.",
+    "one_liner": "Raised blood pressure without symptoms in a 20-year-old: confirm it outside the clinic, then look for a secondary cause before calling it primary hypertension.",
     "differentials": [
       "White-coat hypertension",
       "Primary hyperaldosteronism",
-      "Obstructive sleep apnoea"
+      "Renovascular disease (fibromuscular dysplasia)"
     ],
     "red_flags": [
       "Headache with visual change or chest pain — check for a hypertensive emergency"
@@ -175,6 +177,207 @@
           "brother",
           "sister"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "146/94",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told my blood pressure was high during a routine health screening, so I came in to have it checked.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "They measured it at 146 over 94 three days ago during my university health checkup.",
+        "topic": "Screening blood pressure result"
+      },
+      {
+        "answer": "This is the first time anyone told me my blood pressure was elevated; my past school checkups were always normal.",
+        "topic": "Prior blood pressure measurements"
+      },
+      {
+        "answer": "I felt a bit nervous when the cuff tightened, and I'd had two large coffees before coming in, but I hadn't exercised.",
+        "topic": "Circumstances during screening"
+      },
+      {
+        "answer": "I haven't checked it again because I don't have a blood pressure cuff at home.",
+        "topic": "Repeat readings at home"
+      },
+      {
+        "answer": "No, I haven't had any headaches, lightheadedness, or dizzy spells at all.",
+        "topic": "Headache or dizziness"
+      },
+      {
+        "answer": "No, my chest feels completely fine, and my heart doesn't flutter, race, or skip beats.",
+        "topic": "Chest pain or palpitations"
+      },
+      {
+        "answer": "No, I can walk across campus and climb stairs without any breathing problems.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, my eyesight has been completely normal with no blurry vision or dark spots.",
+        "topic": "Vision changes"
+      },
+      {
+        "answer": "No, I haven't had any numbness, weakness in my face or limbs, or trouble speaking.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't noticed any foamy urine, blood in the toilet, or swelling in my legs or face.",
+        "topic": "Urinary symptoms and swelling"
+      },
+      {
+        "answer": "No, my energy is fine and my body weight has stayed about the same over the past year.",
+        "topic": "Fatigue and weight changes"
+      },
+      {
+        "answer": "No, I don't feel unusually sensitive to cold or heat, and I haven't had unexpected sweating episodes.",
+        "topic": "Cold or heat sensitivity"
+      },
+      {
+        "answer": "No, I haven't had any muscle spasms, cramping in my legs, or unusual muscle weakness.",
+        "topic": "Muscle weakness or cramps"
+      },
+      {
+        "answer": "No, my roommate says I never snore, and I don't feel sleepy during daytime classes.",
+        "topic": "Snoring and daytime sleepiness"
+      },
+      {
+        "answer": "No, I haven't had any fever, night sweats, unexplained weight loss, or swollen glands.",
+        "topic": "Systemic symptoms"
+      },
+      {
+        "answer": "I eat out a lot, including instant ramen, processed foods, and salty snacks since I live on my own.",
+        "topic": "Diet and salt intake"
+      },
+      {
+        "answer": "I train with the rowing team a few times a week, but the rest of the time I'm sitting at a desk studying or using my laptop.",
+        "topic": "Physical activity level"
+      },
+      {
+        "answer": "No, I haven't taken any nasal decongestants, cold remedies, or painkillers like ibuprofen recently.",
+        "topic": "Cold medications and pain relievers"
+      },
+      {
+        "answer": "No, I have never taken steroid medications or oral birth control pills.",
+        "topic": "Steroids and oral contraceptives"
+      },
+      {
+        "answer": "I thought the high reading was probably just because I chugged two huge coffees before coming in and felt super nervous when the cuff tightened.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm really worried that this means I have a defective heart and will have to take prescription pills forever, or be kicked off my college rowing team.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could just retake my blood pressure now that I've calmed down, and hopefully tell me it was just a temporary fluke so I don't need medication.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I don't have any chronic illnesses and have always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter medicines, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medicines, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one beer once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a university sophomore living in an apartment near my school.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last period was two weeks ago, my periods are regular every month, and there is no chance of pregnancy.",
+        "topic": "Menstrual cycle and pregnancy"
+      },
+      {
+        "answer": "My father takes medication for high blood pressure, but no one in my family had a heart attack, stroke, or kidney disease at an early age.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 146/94 mmHg in the right arm and 144/92 mmHg in the left arm; heart rate 72 bpm, respiratory rate 14/min, temperature 36.6 C, SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable young female in no acute distress; BMI 22.4 kg/m2, waist circumference 70 cm, with no moon facies or dorsocervical fat pad.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Sharp optic disc margins with normal arteriovenous caliber ratio; no arteriolar narrowing, flame hemorrhages, cotton-wool spots, or papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, symmetric, non-tender, and mobile with deglutition; no nodules or bruits detected.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no S3, S4, murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal bowel sounds present; no abdominal aortic or bilateral renal artery bruits heard.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, without palpable masses; liver and spleen are not enlarged.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, popliteal, and dorsalis pedis pulses are brisk and symmetric bilaterally (2+); no radiofemoral delay noted.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No violaceous abdominal striae, hirsutism, cystic acne, or abnormal skin hyperpigmentation.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment without thoracic kyphosis or scoliosis; no midline or paraspinal tenderness.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

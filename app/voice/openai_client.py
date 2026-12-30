@@ -9,6 +9,7 @@ import traceback
 
 from app.voice import reconnect_policy
 from app.voice.base_client import VoiceClient
+from app.voice.scene_transition import NARRATOR_ROLE
 
 #: Bound on the WebSocket upgrade (ledger LOG-39). Matches Android's
 #: SOCKET_UPGRADE_TIMEOUT_MILLIS; there is no separate setup wait here because
@@ -51,6 +52,14 @@ class OpenAIRealtimeClient(VoiceClient):
     def build_session_config(cls, system_prompt: str, voice_config: dict, model: str) -> dict:
         """Current Realtime session schema (nested audio input/output)."""
         speed = cls._clamp_output_speed(voice_config.get("provider_speed", 1.0))
+        # ISO-639-1 hint for the learner's speech transcription
+        # (`voice_config["transcription_language"]`), or absent/blank to let the
+        # model detect it. Only the Korean CPX track sets it ("ko"); every English
+        # mode leaves it out, so their session config is byte-for-byte unchanged.
+        transcription: dict = {"model": "gpt-4o-mini-transcribe"}
+        language = voice_config.get("transcription_language")
+        if isinstance(language, str) and language.strip():
+            transcription["language"] = language
         return {
             "type": "realtime",
             "model": model,
@@ -59,7 +68,7 @@ class OpenAIRealtimeClient(VoiceClient):
             "audio": {
                 "input": {
                     "format": {"type": "audio/pcm", "rate": 24000},
-                    "transcription": {"model": "gpt-4o-mini-transcribe"},
+                    "transcription": transcription,
                     "turn_detection": {
                         "type": "server_vad",
                         "threshold": 0.5,
@@ -305,6 +314,34 @@ class OpenAIRealtimeClient(VoiceClient):
             },
         })
         await self._send_event({"type": "response.create"})
+
+    async def seed_history(self, turns=None) -> bool:
+        """Add turns to the conversation as inert history — no reply is requested.
+
+        Port of Kotlin's `OpenAIRealtimeClient.seedHistory`: one
+        `conversation.item.create` per non-blank `(role, text)` turn and,
+        deliberately, no `response.create`. The learner and the app's narrator
+        ride the user side (`input_text`); everything else is the assistant's
+        (`output_text`). Free Talk's brevity guard uses this to slip a stage note
+        into context without making the partner answer it.
+        """
+        history = [(role, text) for role, text in (turns or []) if (text or "").strip()]
+        if not history or not self._running or self._ws is None:
+            return False
+        for role, text in history:
+            user_side = role in ("user", "doctor", NARRATOR_ROLE)
+            await self._send_event({
+                "type": "conversation.item.create",
+                "item": {
+                    "type": "message",
+                    "role": "user" if user_side else "assistant",
+                    "content": [{
+                        "type": "input_text" if user_side else "output_text",
+                        "text": text,
+                    }],
+                },
+            })
+        return True
 
     async def end_input_turn(self) -> bool:
         """Commit the live microphone buffer and ask for an answer now.

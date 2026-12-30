@@ -7,18 +7,19 @@
   "age": 55,
   "gender": "male",
   "chief_complaint": "sudden excruciating pain in my right big toe",
-  "hpi_details": "55M presents with acute onset of severe pain, redness, and swelling in his right big toe that started at 3 AM. He cannot bear the weight of a bedsheet on it. He attended a steak and beer dinner last night.",
+  "hpi_details": "55M woken at 3 AM today by sudden pain at the base of the right big toe that peaked within a couple of hours. Burning, throbbing, 10/10; even a bedsheet is unbearable, and he cannot put weight on the foot. The joint is bright red, swollen, and hot. Last night he had steak and 4-5 pints of beer; he takes a thiazide for blood pressure. First attack, one joint only. No fever, chills, injury, skin wound, or recent infection.",
   "ideas": "thinks he broke his toe",
   "concerns": "worried about permanent damage",
   "expectations": "wants strong pain meds",
-  "pmh": "Hypertension",
-  "medications": "Hydrochlorothiazide",
-  "social_hx": "Heavy alcohol use",
+  "pmh": "Hypertension for 5 years. No known diabetes, kidney disease, or stones; creatinine not on record. No surgery. No drug allergies.",
+  "medications": "Hydrochlorothiazide 25 mg once daily. Nothing taken for the pain yet.",
+  "social_hx": "Office manager, lives with his wife. Never smoked. 2-3 beers most evenings, more on weekends. Father had hypertension and gout.",
   "clinical_knowledge": {
-    "topic": "Gout",
+    "topic": "Suspected Acute Gout (Podagra) evaluation and management",
     "core_concepts": [
-      "Monosodium urate crystal deposition causing acute monoarthritis, often at the first MTP joint (podagra).",
-      "Triggers include alcohol, purine-rich foods, and thiazide diuretics."
+      "Gout is inflammation around urate crystals. The first MTP joint is the usual first site, and attacks often start at night.",
+      "Thiazides and beer both raise serum urate. Losartan lowers it a little and also treats hypertension.",
+      "Without fluid, a typical picture allows treatment, but the diagnosis stays clinical. Serum urate may be normal during the attack."
     ],
     "diagnostic_clues": [
       "Podagra (1st MTP)",
@@ -26,17 +27,27 @@
       "Purine/alcohol trigger"
     ],
     "common_misconceptions": [
-      "Assuming urate-lowering therapy must never be started during a flare; when it is indicated, it can be initiated with anti-inflammatory treatment."
+      "'A normal uric acid today rules out gout.' Repeat it at least 2 weeks after the attack.",
+      "'The more colchicine, the faster the relief.' 1.8 mg over one hour works as well as higher doses, with far less diarrhea.",
+      "'Allopurinol must never be started during an attack.' When there is a clear reason, it can start with anti-inflammatory cover."
     ],
     "dangerous_errors": [
-      "Missing a septic joint (must tap if diagnosis is uncertain or if fever is present)."
+      "Calling a hot joint gout in a patient with fever or a skin wound without aspirating it.",
+      "Giving colchicine every hour until diarrhea starts, or together with clarithromycin.",
+      "Adding an NSAID to a diuretic in a daily drinker without checking creatinine.",
+      "Stopping hydrochlorothiazide without a replacement."
     ],
     "management_principles": [
-      "For an acute flare, a clinician chooses an NSAID, colchicine, or glucocorticoid based on renal function, bleeding/ulcer risk, cardiovascular disease, infection, and drug interactions. Review diuretic therapy with the prescriber rather than stopping it independently; consider urate-lowering therapy for appropriate recurrent/high-risk disease."
+      "Aspirate if possible; always when infection is in doubt.",
+      "Colchicine 1.2 mg then 0.6 mg, or prednisone for 5 days; NSAID only with normal kidneys and low bleeding risk.",
+      "Replace the thiazide with losartan and recheck potassium and creatinine.",
+      "Reduce alcohol step by step and ask about withdrawal.",
+      "Allopurinol for repeated attacks, tophi, joint damage, or high-risk first attacks; start at 100 mg or less and aim below 6 mg/dL."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Before allopurinol, test HLA-B*5801 in patients of Southeast Asian (Han Chinese, Korean, Thai) or African American descent.",
+      "Creatinine clearance below 30 mL/min: do not repeat a colchicine course within 2 weeks, and start allopurinol at 50 mg or less.",
+      "If he needs a diuretic for heart failure later, keep it and treat the urate instead."
     ],
     "source_refs": [
       {
@@ -46,24 +57,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "55M with acute, severe, spontaneous right first MTP pain and redness.",
-    "objective": "Right 1st MTP is erythematous, swollen, warm, and exquisitely tender.",
-    "assessment": "Acute Gout Flare (Podagra).",
-    "plan": "Confirm the diagnosis with aspiration/crystal analysis when uncertain and send culture urgently if fever or septic arthritis is possible. A clinician should select flare therapy after renal, gastrointestinal, cardiovascular, and interaction review. Counsel on alcohol/trigger reduction and arrange follow-up to review hydrochlorothiazide with the prescribing clinician and assess need for urate-lowering therapy."
+    "subjective": "55M with sudden 10/10 pain, redness, and swelling at the base of the right big toe since 3 AM, after steak and 4-5 pints of beer. First attack. No fever or injury. Takes hydrochlorothiazide 25 mg and drinks beer most evenings; his father had gout. He thinks he broke the toe in his sleep, fears lasting damage, and wants strong pain relief.",
+    "objective": "BP 138/86, HR 78, RR 16, Temp 36.8°C, SpO2 98%. Right first MTP joint very swollen, bright red, warm, extremely tender, with severely limited movement; skin tense and shiny, not broken. No other joint affected. No tophi or psoriasis. Foot pulses normal, capillary refill under 2 seconds. Hobbles on the right heel. No blood tests, X-ray, or joint fluid yet.",
+    "assessment": "Suspected acute gout of the right first MTP joint: a sudden night attack in the typical joint, after beer and steak, on a thiazide, with a father who had gout. This picture is strong enough to treat today, but only crystals prove it. Septic arthritis and cellulitis are less likely without fever, a skin break, or spreading redness. A fracture without any injury is unlikely.",
+    "plan": "1. Aspirate the joint before treatment if it can be done safely today: crystals, cell count, Gram stain, and culture. Aspiration is essential if he has fever, a skin wound, immune suppression, or no improvement in 48 hours. 2. Creatinine, potassium, CBC, CRP, glucose, liver tests, and serum urate today. Urate can be normal in an attack. X-ray only if the pain persists or an injury comes to light. 3. Colchicine 1.2 mg by mouth now, then 0.6 mg one hour later, at most 1.8 mg in total today; then 0.6 mg twice daily until the attack settles if kidney function is normal. Ask about clarithromycin, ketoconazole, and ritonavir first. It works best when started early. He stops it if he gets diarrhea. 4. If creatinine is high or colchicine is not tolerated: prednisone 35 mg once daily for 5 days, after infection is judged unlikely. Watch glucose and blood pressure. 5. NSAIDs are the third choice for him: hypertension, a diuretic, and daily alcohol raise the risk of kidney injury and stomach bleeding. No aspirin for the pain and no opioid. Acetaminophen up to 2 g a day because he drinks daily. 6. Ice, rest, raised foot, bed cradle, and open footwear. Keep drinking water. 7. Change hydrochlorothiazide 25 mg to losartan 50 mg once daily, which lowers urate. Do not leave him without a blood pressure drug. Check blood pressure, creatinine, and potassium after 1-2 weeks. 8. Alcohol: ask about daily amount, morning drinking, and withdrawal. Advise no beer until the attack is over, then cut down in steps with support. Less red meat, shellfish, and sugary drinks; weight loss if overweight. 9. Review in 48 hours by phone and in 2 weeks: repeat urate. Allopurinol now only if urate is above 9 mg/dL, kidney disease stage 3 or worse, or stones; otherwise with a second attack within a year. Start at 100 mg daily (50 mg or less in kidney disease stage 3 or worse), target below 6 mg/dL, with colchicine 0.6 mg daily for 3-6 months. Tell him: 'Your toe is very unlikely to be broken. Your blood pressure pill and the beer both raised your uric acid, and we can change both.'"
   },
   "learning_objectives": [
-    "Identify the classic presentation of acute gout and its triggers."
+    "Recognize acute gout from sudden night pain in the first MTP joint and its triggers",
+    "Decide when joint fluid is essential and why the diagnosis stays suspected without crystals",
+    "Choose colchicine, prednisone, or an NSAID by kidney function, alcohol, and blood pressure",
+    "Replace a thiazide safely and explain when allopurinol is needed"
   ],
   "teaching": {
-    "diagnosis": "Acute Gout (Podagra)",
-    "one_liner": "Acute, exquisite monoarticular pain at the first MTP joint following dietary triggers.",
+    "diagnosis": "Suspected Acute Gout (Podagra)",
+    "one_liner": "Sudden night pain in a red, swollen big toe after beer and meat, in a man on a thiazide, is most likely gout. Treat today, exclude infection, and change the drugs and habits that raise urate.",
     "differentials": [
       "Septic arthritis",
       "Pseudogout",
-      "Cellulitis"
+      "Cellulitis",
+      "Fracture or stress fracture"
     ],
     "red_flags": [
-      "Fever (suggests septic joint)"
+      "Fever, chills, or a skin wound with a hot joint — septic arthritis; aspirate now",
+      "Redness spreading up the foot — cellulitis",
+      "No improvement after 48 hours of treatment — wrong diagnosis or infection",
+      "Black stools or vomiting blood — stomach bleeding from an NSAID or alcohol",
+      "Tremor, sweating, or confusion after stopping beer — alcohol withdrawal"
     ],
     "must_ask": [
       {
@@ -123,6 +142,165 @@
           "fever",
           "before"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/86",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My right big toe started throbbing with agonizing pain in the middle of the night, and now it's bright red and terribly swollen.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is only in my right big toe at the base joint. None of my other toes or joints hurt.",
+        "topic": "Location and symmetry"
+      },
+      {
+        "answer": "It woke me up out of nowhere around 3 AM today. It reached this peak, unbearable intensity within just a couple of hours.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It is a burning, excruciating, throbbing pain, easily a 10 out of 10. It feels like my toe is stuck in a vice.",
+        "topic": "Pain quality and severity"
+      },
+      {
+        "answer": "Yes, the base of the toe is puffed up like a balloon, bright red, and feels hot like an oven.",
+        "topic": "Swelling redness and warmth"
+      },
+      {
+        "answer": "I couldn't sleep because of the pain, but it doesn't feel like morning stiffness that loosens up with movement. It just constantly hurts.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "Any movement or bumping makes it scream. Even resting a light bedsheet on top of the toe felt unbearable.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I cannot put any weight on that foot at all. I had to hop on my left leg and hobble on my right heel to get here.",
+        "topic": "Function and weight bearing"
+      },
+      {
+        "answer": "No, I don't feel feverish, and I haven't had any chills or shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I did not stub, twist, or injure my toe, and I didn't hear any pop or crack.",
+        "topic": "Trauma or injury"
+      },
+      {
+        "answer": "I have never had anything like this happen before. This is the very first time.",
+        "topic": "Prior episodes"
+      },
+      {
+        "answer": "I feel completely fine overall, aside from this terrible toe pain. No extreme tiredness or unintentional weight loss.",
+        "topic": "Systemic symptoms"
+      },
+      {
+        "answer": "No rashes, no scalp flakes, no mouth sores, and my eyes aren't red or gritty.",
+        "topic": "Skin and mucous membrane symptoms"
+      },
+      {
+        "answer": "No, my back and heels feel fine, and my other fingers and toes are not swollen.",
+        "topic": "Back and heel symptoms"
+      },
+      {
+        "answer": "No, no stomach bugs, diarrhea, burning when I urinate, or recent sore throats.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "I went out for a heavy steak dinner and drank about four or five pints of beer last night. Also, I take a water pill every morning for blood pressure.",
+        "topic": "Dietary and medication triggers"
+      },
+      {
+        "answer": "No, I have never taken steroid pills, never had joint injections, and I do not have artificial joints.",
+        "topic": "Joint interventions and immunosuppressants"
+      },
+      {
+        "answer": "I have been happily married for twenty-five years with no outside sexual contacts.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I honestly thought I somehow broke my toe in my sleep without realizing it.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am worried this might cause permanent joint damage or keep me from walking properly.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I really need some strong pain relief right away because I can barely stand this.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high blood pressure for about five years, but no other health issues.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No prior surgeries or hospital admissions.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take hydrochlorothiazide 25 milligrams once daily for my high blood pressure. I don't take any other regular medicines or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I usually have two or three beers most evenings, and more on weekends or when dining out with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure and also suffered from gout attacks in his feet, but no rheumatoid arthritis in the family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 138/86 mmHg, heart rate 78 beats/min, respiratory rate 16 breaths/min, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Middle-aged male sitting uncomfortably, holding his bare right foot elevated and guarding it closely from touching anything.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Right first metatarsophalangeal joint is markedly swollen, erythematous, warm to the touch, and exquisitely tender with severely restricted range of motion; other joints in both upper and lower extremities are normal without swelling, warmth, or deformity.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Erythematous, tense, shiny skin over the right first metatarsophalangeal joint without ulceration or fluctuance; no visible tophi, nodules, or psoriatic plaques on ears, elbows, or elsewhere.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Severe antalgic gait with complete refusal to bear weight on the medial right forefoot, hobbling cautiously on the heel.",
+        "maneuver": "coordination_gait",
+        "response": "pain"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are easily palpable and symmetric bilaterally with capillary refill under 2 seconds.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

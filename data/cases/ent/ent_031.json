@@ -6,11 +6,11 @@
   "patient_name": "Mr. Rivera",
   "age": 35,
   "gender": "male",
-  "chief_complaint": "brief spinning vertigo 20 seconds triggered rolling in bed",
-  "hpi_details": "A 35-year-old male presents to the clinic with brief spinning vertigo 20 seconds triggered rolling in bed. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to bppv",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "short spinning spells when rolling over in bed",
+  "hpi_details": "35M with 4 days of spinning spells that last about 20 seconds. They come when he rolls onto his right side in bed or tips his head back. Nausea with the spells, no vomiting. Between spells he feels normal, but he is tired from broken sleep.",
+  "ideas": "He thinks he might be experiencing a mini-stroke or a sudden problem with blood flow to his brain.",
+  "concerns": "He is worried that a violent dizzy spell might hit without warning while he is driving his children on the highway and cause a crash.",
+  "expectations": "He hopes the doctor will order a brain scan to ensure he didn't have a mini-stroke and provide medication to immediately stop the dizzy spells.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -41,37 +41,38 @@
   "clinical_knowledge": {
     "topic": "Benign Paroxysmal Positional Vertigo (BPPV) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Benign Paroxysmal Positional Vertigo (BPPV) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming the diagnosis with the Dix-Hallpike maneuver and treating with the curative Epley (canalith repositioning) maneuver, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "In BPPV, calcium crystals have moved into a semicircular canal. A change of head position moves them, and the patient spins for less than a minute.",
+      "Typical posterior canal nystagmus starts after a few seconds, beats up and twists toward the lower ear, and fades. The side that is down is the side to treat.",
+      "The Epley maneuver treats the cause, often in one visit. Medicine does not."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: brief spinning vertigo 20 seconds triggered rolling in bed",
-      "Key HPI features: A 35-year-old male presents to the clinic with brief spinning vertigo 20 seconds triggered rolling in bed. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for BPPV vertigo.",
+      "Chief Complaint: short spinning spells when rolling over in bed",
+      "Key HPI features: 35M with 4 days of spinning spells that last about 20 seconds. They come when he rolls onto his right side in bed or tips his head back. Nausea with the spells, no vomiting. Between spells he feels normal, but he is tired from broken sleep.",
+      "Objective/Exam findings: Vitals: BP 120/80, HR 72, no orthostatic drop. No spontaneous nystagmus. Ears and hearing normal. Cranial nerves, coordination, and gait normal. Right Dix-Hallpike positive: after about 4 seconds, upbeating torsional nystagmus with vertigo that fades within 22 seconds. Left Dix-Hallpike negative.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Benign Paroxysmal Positional Vertigo (BPPV).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Vestibular neuritis without completing a comprehensive diagnostic workup."
+      "\"Sudden spinning in a young man needs a brain scan.\" A typical Dix-Hallpike test with a normal neurological exam makes the diagnosis without imaging.",
+      "\"Meclizine treats BPPV.\" It only dulls the feeling and slows recovery. The crystals stay where they are.",
+      "\"He must sleep upright after the Epley maneuver.\" Restrictions after the maneuver are not needed."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: focal neurological deficits or continuous non-positional vertigo, which suggest a central cause requiring urgent workup rather than typical BPPV."
+      "Calling constant vertigo, or vertigo with a neurological sign, BPPV without checking for a stroke.",
+      "Letting him drive his children on the highway while spells still come without warning.",
+      "Doing the Epley maneuver on the wrong side because only one side was tested.",
+      "Accepting straight down-beating nystagmus, or nystagmus that does not fade, as simple BPPV."
     ],
     "management_principles": [
-      "Plan for BPPV vertigo: Perform Dix-Hallpike, treat with curative Epley maneuver",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Right Epley maneuver at this visit, then repeat the Dix-Hallpike test.",
+      "No CT or MRI and no daily vestibular suppressant for typical BPPV.",
+      "No driving or ladders until the spells have stopped.",
+      "Teach a home maneuver, because BPPV often comes back.",
+      "Review within 1 month, and look again for a brain cause if maneuvers fail."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Horizontal nystagmus on the roll test means that the horizontal canal is affected, and it needs a different maneuver.",
+      "Severe neck disease or a recent neck injury makes the Dix-Hallpike test and the Epley maneuver unsafe without changes.",
+      "Spells that last minutes to hours with hearing loss suggest Meniere's disease, not BPPV."
     ],
     "source_refs": [
       {
@@ -81,21 +82,21 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of brief spinning vertigo 20 seconds triggered rolling in bed. HPI: BPPV.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for BPPV vertigo.",
-    "assessment": "Presentation consistent with Benign Paroxysmal Positional Vertigo (BPPV): brief, positional, rotational vertigo triggered by rolling over in bed, without red-flag or central features.",
-    "plan": "Plan for BPPV vertigo: Perform Dix-Hallpike, treat with curative Epley maneuver. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "35M software engineer with 4 days of spinning spells of about 20 seconds, brought on by rolling onto the right side or tipping the head back. Nausea, no vomiting. No hearing loss, ringing, headache, double vision, slurred speech, weakness, numbness, fainting, or palpitations. No past illness, medicines, or allergies. Thinks that it is a small stroke, fears a spell while he drives his children, and asks for a brain scan and dizziness medicine.",
+    "objective": "Vitals: BP 120/80, HR 72, no orthostatic drop. No spontaneous nystagmus. Ears and hearing normal. Cranial nerves, coordination, and gait normal. Right Dix-Hallpike positive: after about 4 seconds, upbeating torsional nystagmus with vertigo that fades within 22 seconds. Left Dix-Hallpike negative.",
+    "assessment": "Right posterior canal BPPV: brief spells with head position and a typical positive right Dix-Hallpike test. No sign of a stroke or an inner ear infection: there is no constant vertigo, no neurological sign, hearing is normal, and he walks normally.",
+    "plan": "1. Do the Epley maneuver for the right side now. Warn him that the spinning may come back for some seconds during it, and stay beside him. 2. Repeat the Dix-Hallpike test. If it is still positive, repeat the maneuver. 3. Answer the stroke fear: loose crystals in the inner ear cause this, and the eye movements on the test prove it. He has no stroke signs, so a CT or MRI would not help him. 4. Do not prescribe daily meclizine. It does not move the crystals, and it causes drowsiness and slows balance recovery. 5. No driving until the spells have stopped, because one spell on the highway could cause a crash. The same goes for ladders. At home, get out of bed slowly. 6. He can sleep in any position after the maneuver. Show him how to do the Epley maneuver at home if spells return. 7. Review within 1 month, sooner if spells go on. If the maneuver fails twice or the nystagmus is not typical, look for another canal or a brain cause. 8. Call 911 for vertigo that does not stop, new severe headache, double vision, slurred speech, weakness, numbness, or being unable to walk."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of BPPV vertigo",
-    "Select appropriate diagnostic workup for BPPV vertigo",
-    "Implement evidence-based management plan: Perform Dix-Hallpike, treat with curative Epley maneuver"
+    "Recognize BPPV from spells of less than a minute with changes of head position, and separate it from a stroke and vestibular neuritis",
+    "Perform and read the Dix-Hallpike test on both sides, and explain why typical BPPV needs no brain scan",
+    "Treat right posterior canal BPPV with the Epley maneuver, retest, and give safe driving and return advice"
   ],
   "teaching": {
     "diagnosis": "Benign Paroxysmal Positional Vertigo (BPPV)",
     "one_liner": "Brief spinning vertigo triggered by specific head movements like rolling over in bed.",
     "differentials": [
-      "Vestibular neuritis"
+      "Vestibular neuritis (constant vertigo for days, not spells of seconds)"
     ],
     "red_flags": [
       "Vertigo accompanied by focal neurological deficits (dysarthria, diplopia, limb weakness/ataxia) — concerning for posterior circulation stroke",
@@ -138,6 +139,188 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/80",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "Every time I roll over in bed, the whole room starts spinning wildly around me.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is a distinct spinning sensation, like the entire room is whirling around me, rather than feeling lightheaded or faint.",
+        "topic": "Nature of dizziness"
+      },
+      {
+        "answer": "It started out of the blue four days ago, and the attacks have been happening more frequently since then.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "I have been having these episodes for the past four days.",
+        "topic": "Overall duration"
+      },
+      {
+        "answer": "Each spinning spell is very brief, lasting only about twenty seconds before it settles down, as long as I stay still.",
+        "topic": "Duration of episode"
+      },
+      {
+        "answer": "It specifically happens when I roll over in bed, particularly onto my right side, or when I tip my head back.",
+        "topic": "Triggering movements"
+      },
+      {
+        "answer": "I feel very nauseous during and right after the spinning, but I haven't thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "No, my hearing is completely fine, and I haven't noticed any ringing, buzzing, or feeling of fullness in my ears.",
+        "topic": "Hearing changes or tinnitus"
+      },
+      {
+        "answer": "No, I haven't had any double vision, slurred speech, difficulty swallowing, or numbness and weakness in my face or limbs.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't had any severe headache or stiffness in my neck.",
+        "topic": "Headache or neck pain"
+      },
+      {
+        "answer": "No, my heart isn't racing or pounding, and I haven't had chest pressure, shortness of breath, or blackouts.",
+        "topic": "Palpitations or chest pain"
+      },
+      {
+        "answer": "No, I haven't had a cold, fever, cough, or any viral illness recently.",
+        "topic": "Recent viral infection"
+      },
+      {
+        "answer": "No dark stools, blood in my stool, or diarrhea, and I've been eating and drinking normally.",
+        "topic": "Bleeding or dehydration"
+      },
+      {
+        "answer": "No, I don't have diabetes, I don't take blood sugar medications, and I haven't skipped any meals.",
+        "topic": "Blood sugar or skipped meals"
+      },
+      {
+        "answer": "No, I have never had migraines, and bright lights or sounds don't bother me during the dizziness.",
+        "topic": "Migraines and sensory sensitivity"
+      },
+      {
+        "answer": "No, I don't have high blood pressure, diabetes, high cholesterol, or heart problems.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No, I haven't started, stopped, or changed any medications recently.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "I have been feeling stressed and worried because of these episodes, but no panic attacks or hyperventilating.",
+        "topic": "Stress and anxiety"
+      },
+      {
+        "answer": "I'm terrified that this spinning will happen out of nowhere while I'm driving my kids on the highway and cause a terrible accident.",
+        "topic": "Fall concern and balance"
+      },
+      {
+        "answer": "Yes, I have been feeling generally fatigued and worn out, mostly because the spinning wakes me up at night and ruins my sleep.",
+        "topic": "Associated fatigue"
+      },
+      {
+        "answer": "The spinning was so violent when I turned over in bed that I was terrified I was having a mini-stroke or lack of blood to the brain.",
+        "topic": "Thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that this spinning will happen out of nowhere while I'm driving my kids on the highway and cause a terrible accident.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping to get a brain scan to make sure it's not a stroke, plus some medication to keep the room from spinning.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses and have generally always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medicines, over-the-counter pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else that I know of.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers on the weekend with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a software engineer at a desk job and live in an apartment with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of stroke, brain aneurysms, or recurring ear problems.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/80 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, oxygen saturation 99% on ambient air, and temperature 36.6 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Supine blood pressure 120/80 mmHg and pulse 72 bpm; standing blood pressure 118/78 mmHg and pulse 76 bpm with no orthostatic drop or lightheadedness.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light; extraocular movements are full without spontaneous or gaze-evoked nystagmus in primary position.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "External auditory canals are clear bilaterally, and both tympanic membranes are translucent and intact with normal landmarks and light reflex.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Gross hearing acuity is intact bilaterally to finger rub and conversational voice; Weber test is midline and Rinne test shows air conduction greater than bone conduction bilaterally.",
+        "maneuver": "hearing_test",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial expression, intact soft palate elevation, and normal tongue protrusion.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and rapid alternating movements are normal; Romberg test is negative, and normal walking and tandem gait are steady without ataxia.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Right Dix-Hallpike maneuver produces torsional upbeating nystagmus and vertigo after a 4-second latency that fatigues in 22 seconds; left Dix-Hallpike maneuver is negative.",
+        "maneuver": "vertigo_maneuvers",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, rubs, or carotid bruits auscultated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
       }
     ]
   }

@@ -1,0 +1,142 @@
+{
+  "module": "mistake_genome",
+  "python_source": "app/analysis/mistake_genome.py",
+  "generated_by": "tools/golden/cases/mistake_genome.py",
+  "case_count": 5,
+  "cases": [
+    {
+      "id": "genome_empty",
+      "fn": "build_mistake_genome",
+      "args": {
+        "error_items": []
+      },
+      "project": "mistake_genome",
+      "output_canon": "{\"total_items\":0,\"active_items\":0,\"mastered_items\":0,\"top_categories\":[],\"stubborn_items\":[],\"headline\":\"No mistake pattern yet\",\"advice\":\"Complete two or three sessions so the app can detect recurring patterns.\"}"
+    },
+    {
+      "id": "genome_weighted_ranking_and_stubborn",
+      "fn": "build_mistake_genome",
+      "args": {
+        "error_items": [
+          {
+            "key": "e1",
+            "category": "articles",
+            "state": "new",
+            "seen_count": 3,
+            "lapses": 1
+          },
+          {
+            "key": "e2",
+            "category": "articles",
+            "state": "learning",
+            "seen_count": 1,
+            "lapses": 0
+          },
+          {
+            "key": "e3",
+            "category": "konglish",
+            "state": "new",
+            "seen_count": 5,
+            "lapses": 3
+          },
+          {
+            "key": "e4",
+            "category": "weird_unknown",
+            "state": "mastered",
+            "seen_count": 2,
+            "lapses": 0
+          }
+        ]
+      },
+      "project": "mistake_genome",
+      "output_canon": "{\"total_items\":4,\"active_items\":3,\"mastered_items\":1,\"top_categories\":[{\"category\":\"konglish\",\"label\":\"Konglish / literal translation\",\"weight\":11,\"percentage\":57.9,\"count\":1},{\"category\":\"articles\",\"label\":\"Articles (a/the)\",\"weight\":6,\"percentage\":31.6,\"count\":2},{\"category\":\"other\",\"label\":\"Other\",\"weight\":2,\"percentage\":10.5,\"count\":1}],\"stubborn_items\":[\"e3\",\"e1\"],\"headline\":\"Dominant pattern: Konglish / literal translation\",\"advice\":\"Replace direct translations with standard US clinical phrases.\"}"
+    },
+    {
+      "id": "genome_max_categories_truncates",
+      "fn": "build_mistake_genome",
+      "args": {
+        "max_categories": 2,
+        "error_items": [
+          {
+            "key": "a",
+            "category": "articles",
+            "state": "new",
+            "seen_count": 1,
+            "lapses": 0
+          },
+          {
+            "key": "b",
+            "category": "plurals",
+            "state": "new",
+            "seen_count": 2,
+            "lapses": 0
+          },
+          {
+            "key": "c",
+            "category": "verb_tense",
+            "state": "new",
+            "seen_count": 4,
+            "lapses": 0
+          },
+          {
+            "key": "d",
+            "category": "prepositions",
+            "state": "new",
+            "seen_count": 6,
+            "lapses": 0
+          }
+        ]
+      },
+      "project": "mistake_genome",
+      "output_canon": "{\"total_items\":4,\"active_items\":4,\"mastered_items\":0,\"top_categories\":[{\"category\":\"prepositions\",\"label\":\"Prepositions\",\"weight\":6,\"percentage\":46.2,\"count\":1},{\"category\":\"verb_tense\",\"label\":\"Verb tense\",\"weight\":4,\"percentage\":30.8,\"count\":1}],\"stubborn_items\":[\"d\",\"c\"],\"headline\":\"Dominant pattern: Prepositions\",\"advice\":\"Drill common clinical chunks: on metformin, allergic to, pain in.\"}"
+    },
+    {
+      "id": "genome_stubborn_sort_order",
+      "fn": "build_mistake_genome",
+      "args": {
+        "error_items": [
+          {
+            "key": "low",
+            "category": "articles",
+            "state": "new",
+            "seen_count": 3,
+            "lapses": 0
+          },
+          {
+            "key": "high_lapses",
+            "category": "articles",
+            "state": "learning",
+            "seen_count": 1,
+            "lapses": 4
+          },
+          {
+            "key": "mid",
+            "category": "plurals",
+            "state": "review",
+            "seen_count": 8,
+            "lapses": 2
+          }
+        ]
+      },
+      "project": "mistake_genome",
+      "output_canon": "{\"total_items\":3,\"active_items\":3,\"mastered_items\":0,\"top_categories\":[{\"category\":\"articles\",\"label\":\"Articles (a/the)\",\"weight\":12,\"percentage\":50,\"count\":2},{\"category\":\"plurals\",\"label\":\"Plural -s\",\"weight\":12,\"percentage\":50,\"count\":1}],\"stubborn_items\":[\"high_lapses\",\"mid\",\"low\"],\"headline\":\"Dominant pattern: Articles (a/the)\",\"advice\":\"Drill noun frames out loud: a symptom, the pain, my medication.\"}"
+    },
+    {
+      "id": "genome_unknown_category_folds_to_other",
+      "fn": "build_mistake_genome",
+      "args": {
+        "error_items": [
+          {
+            "key": "x",
+            "category": "totally_made_up",
+            "state": "new",
+            "seen_count": 2,
+            "lapses": 1
+          }
+        ]
+      },
+      "project": "mistake_genome",
+      "output_canon": "{\"total_items\":1,\"active_items\":1,\"mastered_items\":0,\"top_categories\":[{\"category\":\"other\",\"label\":\"Other\",\"weight\":4,\"percentage\":100,\"count\":1}],\"stubborn_items\":[],\"headline\":\"Dominant pattern: Other\",\"advice\":\"Review your saved corrections and group them into phrase families.\"}"
+    }
+  ]
+}

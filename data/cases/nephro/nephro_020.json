@@ -7,13 +7,13 @@
   "age": 68,
   "gender": "male",
   "chief_complaint": "decreased urine output and extreme weakness",
-  "hpi_details": "68M is brought in by his son. He has had a severe diarrheal illness for 4 days and hasn't been able to keep fluids down. For the last 24 hours, he has barely urinated. He is extremely weak and lightheaded.",
+  "hpi_details": "68M is brought in by his son with 4 days of watery diarrhea, 6 to 8 times a day. He vomits whenever he tries to drink. In the last 24 hours he has passed only a few drops of very dark urine. He is very thirsty, feels faint when he sits or stands, and has lost about 3 kg. His heart is racing and his legs feel heavy and weak. He needed his son's help to walk to the car. He has kept taking lisinopril and hydrochlorothiazide every morning. No fever, no trouble starting to urinate, no bladder fullness, no flank pain, no swelling, and no NSAIDs, recent antibiotics, or contrast dye. No heart failure.",
   "ideas": "thinks he is just dehydrated",
   "concerns": "son is worried about kidney failure",
   "expectations": "wants IV fluids",
-  "pmh": "Hypertension",
-  "medications": "Lisinopril, Hydrochlorothiazide",
-  "social_hx": "Lives alone",
+  "pmh": "Hypertension for 8 years, mildly enlarged prostate without symptoms, appendectomy at age 20",
+  "medications": "Lisinopril 20 mg once daily, hydrochlorothiazide 25 mg once daily (both taken every day of this illness)",
+  "social_hx": "Retired accountant, widowed, lives alone. Son is with him today. Quit smoking over 25 years ago.",
   "investigation_events": [
     {
       "id": "stat_hypovolemic_aki_workup",
@@ -27,10 +27,11 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Pre-Renal Acute Kidney Injury (AKI)",
+    "topic": "Suspected Pre-Renal Acute Kidney Injury evaluation and management",
     "core_concepts": [
-      "Caused by decreased renal perfusion (volume depletion).",
-      "BUN:Creatinine ratio is usually > 20:1. FeNa < 1%."
+      "In pre-renal kidney injury the kidney tissue is still healthy, but it receives too little blood. Restoring volume early usually brings urine and creatinine back within 1 to 3 days.",
+      "Lisinopril stops the kidney from protecting its filtration pressure, and hydrochlorothiazide adds fluid loss. Taking both during diarrhea turned dehydration into kidney failure.",
+      "A BUN-to-creatinine ratio above 20 supports a pre-renal cause. His is 24. FeNa below 1% also supports it but is unreliable with diuretics. Fractional excretion of urea below 35% is then more useful."
     ],
     "diagnostic_clues": [
       "Severe diarrhea",
@@ -38,17 +39,27 @@
       "ACEi/Diuretic use"
     ],
     "common_misconceptions": [
-      "Continuing BP meds (ACEi) in the setting of severe volume depletion, which worsens AKI."
+      "\"Blood pressure pills must never be missed.\" During vomiting or diarrhea, an ACE inhibitor and a diuretic should be paused.",
+      "\"No urine means he needs a diuretic.\" He is dry. Furosemide would remove more fluid and harm the kidneys further.",
+      "\"One liter is enough.\" Fluid is given in steps, with a check of BP, urine, and lungs after each one."
     ],
     "dangerous_errors": [
-      "Delaying fluid resuscitation, which can lead to Acute Tubular Necrosis (intrinsic renal failure)."
+      "Delaying fluid while waiting for tests. Long, low blood flow leads to acute tubular necrosis.",
+      "Not checking potassium and an ECG in a patient with kidney injury on an ACE inhibitor.",
+      "Continuing fast fluid when BP is restored but no urine comes. This causes pulmonary edema.",
+      "Restarting lisinopril at discharge without a creatinine and potassium check."
     ],
     "management_principles": [
-      "Aggressive IV fluid resuscitation, hold antihypertensives, monitor urine output."
+      "Give balanced crystalloid in 500 mL steps and reassess after each one, aiming for a mean arterial pressure of at least 65 mmHg.",
+      "Stop the ACE inhibitor, diuretic, and any NSAID.",
+      "Check potassium and ECG at once and treat danger signs first.",
+      "Exclude retention with a bladder scan, and follow hourly urine and daily creatinine.",
+      "Call nephrology if there is no response once volume is restored."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In heart failure, cirrhosis, or advanced kidney disease, use smaller steps such as 250 mL and check the lungs more often.",
+      "Pre-renal injury can also come from low flow without dehydration, as in heart failure. Those patients need less fluid, not more.",
+      "Patients who also take metformin or an SGLT2 inhibitor should pause those too during dehydration, because of lactic acidosis and ketoacidosis risk."
     ],
     "source_refs": [
       {
@@ -58,23 +69,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "68M with severe diarrhea, poor oral intake, oliguria, and weakness.",
-    "objective": "Dry mucous membranes, poor skin turgor. HR 110, BP 90/60. Labs show BUN 60, Cr 2.5 (baseline 1.0).",
-    "assessment": "Pre-renal AKI secondary to severe dehydration.",
-    "plan": "Hold Lisinopril and HCTZ. STAT 1L NS IV bolus. Monitor urine output. Recheck BMP."
+    "subjective": "68M with 4 days of watery diarrhea (6 to 8 times a day) and vomiting with any fluid. Only a few drops of dark urine in 24 hours, faintness on sitting up, 3 kg weight loss, palpitations, and heavy legs. Took lisinopril 20 mg and hydrochlorothiazide 25 mg every day during the illness. No fever, NSAIDs, contrast, or urinary symptoms. No heart failure or known kidney disease.",
+    "objective": "BP 90/60 mmHg with a marked further drop and dizziness on sitting up, HR 110/min, RR 18/min, temperature 36.8°C, SpO2 98% on room air. Dry mouth, skin tenting, flat neck veins, capillary refill 3 seconds. Lungs clear, no edema. Abdomen soft, bladder not palpable. Prostate mildly enlarged and smooth. Alert and oriented but slow. BUN 60 mg/dL, creatinine 2.5 mg/dL (baseline 1.0).",
+    "assessment": "1. Acute kidney injury: creatinine 2.5 mg/dL from a baseline of 1.0, with almost no urine for 24 hours. 2. Suspected pre-renal cause from severe fluid loss: BP 90/60 mmHg, flat neck veins, and BUN-to-creatinine ratio of 24. The ACE inhibitor and diuretic made it worse. After 4 days, acute tubular necrosis is possible if urine does not return with fluid. 3. Hypovolemic shock is developing: low BP, HR 110/min, and slow capillary refill. 4. Potassium is unknown. Palpitations and heavy legs on lisinopril make high potassium a concern; diarrhea and the diuretic could also make it low. 5. Obstruction is unlikely: no palpable bladder. Cause of the diarrhea is not known.",
+    "plan": "1. Start IV fluid at once: lactated Ringer's 500 mL over 15 minutes through a large IV line. Check BP, pulse, breathing, and lungs, then repeat until BP and perfusion improve. He will probably need 2 L or more. Aim for a mean arterial pressure of at least 65 mmHg. 2. ECG and heart monitor now, and potassium, sodium, bicarbonate, magnesium, glucose, CBC, and lactate. If potassium is above 6.5 mEq/L or the ECG shows changes, give IV calcium gluconate and insulin with glucose at once. 3. Stop lisinopril and hydrochlorothiazide today. No NSAIDs, no contrast dye unless essential, and no furosemide to \"make urine\". 4. Bladder scan to exclude retention. Urinalysis with microscopy, urine sodium, and urea before much fluid if this causes no delay. Fractional excretion of urea is more useful than FeNa because he takes a diuretic. 5. Admit to a monitored bed. Measure urine hourly, aim for at least 0.5 mL/kg/hour, and use a urinary catheter for accuracy while he is unstable. Weigh daily. 6. After BP recovers, replace ongoing diarrhea losses and give maintenance fluid by reassessment, not by a fixed rate. Stop and reassess for crackles, rising oxygen need, or new edema. Start oral rehydration solution as soon as vomiting settles. Ondansetron 4 mg IV can be given if the QT interval on ECG is normal. 7. Creatinine, BUN, and electrolytes at 6 hours, then at least daily. 8. Call the ICU if mean arterial pressure stays below 65 mmHg after about 2 L. He may need norepinephrine and a search for sepsis or bleeding. 9. Call nephrology if there is no urine or creatinine is still rising after volume is restored, or for muddy brown casts, or for potassium, acidosis, or fluid overload that does not respond to treatment. Those last three need dialysis. 10. Stool tests for bacteria and C. difficile because of severe diarrhea at his age. Antibiotics only for a proven or strongly suspected bacterial cause, or for sepsis. 11. Tell him and his son: \"Your kidneys are not getting enough blood because you lost so much fluid. There is a good chance they will recover, but we must watch closely to be sure.\" 12. Restart blood pressure pills one at a time, only when he eats and drinks normally, BP is up, and creatinine is close to 1.0. Check potassium and creatinine 1 to 2 weeks after restarting lisinopril. 13. Sick-day rule in writing: with vomiting or diarrhea, pause lisinopril and hydrochlorothiazide and call the clinic. Restart after 24 to 48 hours of normal eating and drinking. Because he lives alone, ask his son to stay with him at first. Creatinine and BP within 1 week of discharge and again at 3 months, with urine albumin."
   },
   "learning_objectives": [
-    "Recognize pre-renal AKI and the necessity of holding nephrotoxic/BP meds."
+    "Take a history of fluid loss, urine output, and medicines that make kidney injury worse.",
+    "Use exam and laboratory findings to separate pre-renal injury from obstruction and acute tubular necrosis.",
+    "Start and reassess IV fluid safely, and check for dangerous potassium levels.",
+    "Teach the patient and his son sick-day rules for blood pressure medicines in plain English."
   ],
   "teaching": {
-    "diagnosis": "Pre-Renal Acute Kidney Injury",
-    "one_liner": "Oliguria and elevated BUN/Cr ratio in a volume-depleted patient, exacerbated by ACE inhibitor use.",
+    "diagnosis": "Suspected Pre-Renal Acute Kidney Injury",
+    "one_liner": "Very little urine, low blood pressure, and a high BUN-to-creatinine ratio after 4 days of diarrhea, made worse by an ACE inhibitor and a diuretic.",
     "differentials": [
       "Acute Tubular Necrosis (intrinsic AKI)",
       "Post-renal AKI"
     ],
     "red_flags": [
-      "Hyperkalemia"
+      "Palpitations, muscle weakness, or ECG changes — dangerous potassium level",
+      "Mean arterial pressure below 65 mmHg after fluid — shock, needs ICU and a search for sepsis or bleeding",
+      "No urine after volume is restored — acute tubular necrosis or obstruction",
+      "New breathlessness or crackles during fluid — fluid overload"
     ],
     "must_ask": [
       {
@@ -134,6 +151,195 @@
           "weakness",
           "fatigue"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "90/60",
+      "hr": 110,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I've hardly peed since yesterday. And I'm so weak and dizzy, I can barely stand.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I noticed my urine dropping off yesterday morning, and over the last 24 hours I've only passed a tiny dribble once.",
+        "topic": "Onset and urine volume change"
+      },
+      {
+        "answer": "Watery diarrhea, six to eight times a day, for four days. I threw up whenever I tried to drink water.",
+        "topic": "Fluid loss and intake"
+      },
+      {
+        "answer": "I'm terribly thirsty, my mouth is so dry. When I sit up, I feel like I'm going to faint.",
+        "topic": "Thirst and orthostatic dizziness"
+      },
+      {
+        "answer": "The single time I managed to pee yesterday, it was only a few drops of very dark brown, concentrated urine with no blood or foam.",
+        "topic": "Urine color and character"
+      },
+      {
+        "answer": "No, I don't feel any blockage, burning, or straining, and my lower belly does not feel full or bloated at all.",
+        "topic": "Lower urinary tract symptoms"
+      },
+      {
+        "answer": "No, I have never had kidney stones and I don't have any pain in my flanks or back.",
+        "topic": "Flank pain and stones"
+      },
+      {
+        "answer": "No swelling in my legs or face at all, and I have actually lost about three kilograms since the diarrhea started.",
+        "topic": "Swelling and weight change"
+      },
+      {
+        "answer": "I have had nausea and zero appetite, but no itching, hiccups, or confusion.",
+        "topic": "Uremic symptoms"
+      },
+      {
+        "answer": "My heart is racing. And my legs feel like lead when I try to walk.",
+        "topic": "Palpitations and muscle weakness"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, skin rash, joint aches, or coughing up blood.",
+        "topic": "Fever and systemic symptoms"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, runny nose, or skin sores recently.",
+        "topic": "Preceding infections"
+      },
+      {
+        "answer": "No heavy lifting, no muscle soreness, and I haven't fallen or been stuck on the floor.",
+        "topic": "Trauma and muscle pain"
+      },
+      {
+        "answer": "No, I haven't had any CT scans, dye injections, angiograms, or surgeries.",
+        "topic": "Recent contrast or procedures"
+      },
+      {
+        "answer": "I took my regular blood pressure pills every morning like usual, but I haven't taken any pain relievers, antibiotics, or herbal tonics.",
+        "topic": "Nephrotoxic medication use"
+      },
+      {
+        "answer": "No history of heart failure, liver cirrhosis, or known kidney trouble before this.",
+        "topic": "Chronic organ diseases"
+      },
+      {
+        "answer": "A doctor told me my prostate was slightly enlarged a few years ago, but it has never caused any trouble or blocked my urine.",
+        "topic": "Prostate and pelvic conditions"
+      },
+      {
+        "answer": "I'm so exhausted that my son had to help me get out of bed and walk to the car today.",
+        "topic": "Severity of weakness"
+      },
+      {
+        "answer": "I think I just got completely dried out from having diarrhea for four straight days.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "My son got terrified that my kidneys are shutting down permanently because I stopped peeing.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I really hope you can give me some IV fluids to rehydrate me so I can get my strength back.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high blood pressure for about eight years, but nothing else.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty, but no other surgeries or hospital stays since.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I take lisinopril 20 mg and hydrochlorothiazide 25 mg once daily every morning for my blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known allergies to medicines or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I smoked half a pack a day in my twenties and thirties, but I quit completely over twenty-five years ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I might have a single beer on holidays, but I haven't had a drink in months.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a retired accountant and I live alone since my wife passed away.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents had high blood pressure, but neither had kidney disease or needed dialysis.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 90/60 mmHg, heart rate 110 beats/min, respiratory rate 18 breaths/min, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked drop in blood pressure with compensatory tachycardia and dizziness upon sitting up.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Dry cracked lips, parched oral mucosa, and dry furred tongue without pharyngeal injection or tonsillar exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Flat jugular veins with undetectable jugular venous pressure even in the supine position.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without rales, crackles, or wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, gallops, rubs, or extra heart sounds.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-distended abdomen; no tenderness, no suprapubic fullness, and no palpable bladder.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly enlarged smooth symmetric prostate without nodules or tenderness; no rectal masses or gross blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Significantly decreased skin turgor with persistent skin tenting on the forearm; no skin rash.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in bilateral lower extremities; capillary refill is prolonged at 3 seconds.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person, place, and time, though noticeably sluggish and fatigued.",
+        "maneuver": "mental_status",
+        "response": "none"
       }
     ]
   }

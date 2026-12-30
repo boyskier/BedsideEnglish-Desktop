@@ -6,7 +6,7 @@
   "patient_name": "Baby Leo",
   "age": 0.5,
   "gender": "male",
-  "chief_complaint": "persistent oral thrush, chronic diarrhea, and failure to thrive since birth",
+  "chief_complaint": "persistent oral thrush, chronic diarrhea, and failure to thrive since early infancy",
   "hpi_details": "6-month-old male infant brought in by mother for recurrent severe infections, including Pneumocystis jirovecii pneumonia (PJP), chronic intractable diarrhea, and oral candidiasis that does not respond to antifungals. The infant has fallen off the growth curve (failure to thrive).",
   "ideas": "mother thinks the baby just has a weak stomach and needs different formula",
   "concerns": "mother is devastated because the baby is not growing and is always sick",
@@ -34,29 +34,34 @@
       "Curative treatment requires hematopoietic stem cell transplantation (HSCT)."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: persistent oral thrush, chronic diarrhea, and failure to thrive since birth",
+      "Chief Complaint: persistent oral thrush, chronic diarrhea, and failure to thrive since early infancy",
       "Key HPI features: Infant with opportunistic infection (PJP), refractory thrush, and failure to thrive.",
-      "Objective/Exam findings: Cachectic infant. Profuse oral candidiasis. Absence of tonsils or lymph nodes on exam.",
+      "Objective/Exam findings: BP 86/52, HR 124, RR 36, temperature 37.0 C, SpO2 97% on room air. Weight 4.8 kg, well below the 3rd percentile. Cachectic and irritable, with dry skin, poor skin turgor, and capillary refill of 2 seconds. Extensive oral thrush; tonsils absent; no palpable cervical or axillary nodes. Mild subcostal indrawing, fine crackles at both lung bases. Abdomen mildly distended and soft. Diaper rash.",
       "Relevant background/PMH: Recurrent severe infections",
-      "Current medications: Ineffective antifungals"
+      "Current medications: Nystatin oral drops"
     ],
     "common_misconceptions": [
-      "Treating recurrent severe infections in an infant simply as 'bad luck' or day-care exposure.",
-      "Administering live vaccines to infants without checking newborn screening results for SCID (TRECs)."
+      "\"He needs a stronger antifungal and a better formula.\" Thrush that never clears, Pneumocystis, and weight loss together mean a missing immune system.",
+      "\"It is bad luck or infections from other children.\" He stays at home and has no sick contacts.",
+      "\"Newborn screening would have found it.\" Always look up the actual TREC result, and test a sick infant even if the screen was normal."
     ],
     "dangerous_errors": [
-      "Giving live attenuated vaccines (e.g., rotavirus, MMR) which can cause fatal vaccine-strain disease.",
-      "Transfusing non-irradiated blood products, leading to fatal Transfusion-Associated Graft-versus-Host Disease (TA-GVHD)."
+      "Giving live vaccines such as rotavirus, MMR, varicella, or BCG, which can cause severe vaccine-strain disease.",
+      "Transfusing blood that is not irradiated, which can cause fatal graft-versus-host disease.",
+      "Giving only prophylactic doses when Pneumocystis pneumonia may be active.",
+      "Sending him home with a new formula and an outpatient referral."
     ],
     "management_principles": [
-      "Immediate isolation (protective environment).",
-      "Prophylactic antibiotics, antivirals, and antifungals.",
-      "Urgent referral to pediatric immunology for HSCT evaluation.",
-      "Strict avoidance of live vaccines and use ONLY irradiated, leukocyte-reduced, CMV-negative blood products."
+      "Admit to protective isolation and call immunology, infectious diseases, and a transplant center the same day.",
+      "Treat dehydration and malnutrition carefully, and search for active infection before calling treatment prophylaxis.",
+      "Give IV immunoglobulin, trimethoprim-sulfamethoxazole, fluconazole, and acyclovir with specialist advice.",
+      "No live vaccines, and only irradiated, leukocyte-reduced, CMV-negative blood products.",
+      "Plan stem cell transplant early: HLA typing, genetic testing, and tests for ADA deficiency and maternal T cells."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If T, B, and NK cells are all very low, as in this baby, think of ADA deficiency. Enzyme replacement can be used until transplant or gene therapy.",
+      "HIV acquired from the mother can look the same. Use an HIV PCR, because an antibody test may only show the mother's antibodies.",
+      "T cells that crossed from the mother can make the T-cell count look better than it is."
     ],
     "source_refs": [
       {
@@ -66,10 +71,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "6-month-old male presenting with failure to thrive, chronic diarrhea, refractory oral candidiasis, and a history of PJP pneumonia.",
-    "objective": "Cachectic appearance. Severe oral thrush. Lymph nodes and tonsillar tissue absent. Lung exam reveals mild crackles.",
-    "assessment": "Severe Combined Immunodeficiency (SCID) highly suspected.",
-    "plan": "1. Admit to hospital under strict protective isolation. 2. Stat Pediatric Immunology consult. 3. Check lymphocyte subsets (T, B, NK cell counts). 4. Initiate broad-spectrum antimicrobial prophylaxis. 5. DO NOT administer live vaccines. 6. Ensure any required blood products are irradiated."
+    "subjective": "6-month-old boy, history from his mother. Watery diarrhea 6-8 times a day since 2 months of age, weight loss over the last 2 months, and thrush since the first month despite nystatin. Three admissions for severe pneumonia and sepsis, including Pneumocystis pneumonia in the ICU 2 months ago. Now only 3-4 light wet diapers a day, few tears, and weaker. Formula fed; changes to soy and hydrolyzed formula did not help. Had oral rotavirus vaccine at 2 and 4 months, after which the diarrhea got worse. No family history of immune problems.",
+    "objective": "BP 86/52, HR 124, RR 36, temperature 37.0 C, SpO2 97% on room air. Weight 4.8 kg, well below the 3rd percentile. Cachectic and irritable, with dry skin, poor skin turgor, and capillary refill of 2 seconds. Extensive oral thrush; tonsils absent; no palpable cervical or axillary nodes. Mild subcostal indrawing, fine crackles at both lung bases. Abdomen mildly distended and soft. Diaper rash.",
+    "assessment": "Suspected severe combined immunodeficiency: opportunistic infection, resistant thrush, chronic diarrhea, severe failure to thrive, and no lymphoid tissue. This is a pediatric emergency. He is also dehydrated and malnourished, and the crackles with indrawing may be a new or returning lung infection. The diarrhea may be from the rotavirus vaccine strain. HIV must be excluded.",
+    "plan": "1. Admit now to a single protective-isolation room, with no sick visitors. Call pediatric immunology and infectious diseases today and arrange transfer to a center that transplants infants with SCID. 2. Correct dehydration with oral, tube, or IV fluids; check glucose, sodium, potassium, phosphate, and magnesium. Start feeds slowly with a dietitian and watch for refeeding problems. 3. Look for infection now: chest X-ray, blood culture, respiratory viral and Pneumocystis PCR, blood CMV, EBV, and adenovirus PCR, stool tests including rotavirus. If Pneumocystis is likely, start treatment-dose IV trimethoprim-sulfamethoxazole at once; do not wait for the result. 4. Blood count with absolute lymphocyte count, lymphocyte subsets (T, B, NK), immunoglobulins, HIV PCR, and the newborn screening result. If T, B, and NK cells are all low, send adenosine deaminase (ADA) testing. Then genetic testing and a check for maternal T cells. 5. With immunology, start IV immunoglobulin (first dose 1 g/kg), fluconazole 6 mg/kg daily in place of nystatin, acyclovir, and, once active Pneumocystis is excluded or treated, trimethoprim-sulfamethoxazole (2.5 mg/kg of the trimethoprim part) twice daily on 2 days a week. 6. No live vaccines for him, and no oral polio or rotavirus vaccine for close contacts. Only irradiated, leukocyte-reduced, CMV-negative blood products. 7. HLA typing of parents, and early planning for stem cell transplant. 8. Tell his parents that this is not a weak stomach or a formula problem: his immune system is missing key cells, it is not their fault, and a transplant can cure it. Offer genetic counseling and support."
   },
   "learning_objectives": [
     "Recognize the classic triad of SCID: failure to thrive, chronic diarrhea, and opportunistic infections",
@@ -78,7 +83,7 @@
   ],
   "teaching": {
     "diagnosis": "Severe Combined Immunodeficiency (SCID)",
-    "one_liner": "A fatal pediatric immunodeficiency with profound T-cell defect causing severe opportunistic infections and failure to thrive.",
+    "one_liner": "A pediatric immunodeficiency, fatal without early treatment, with profound T-cell defect causing severe opportunistic infections and failure to thrive.",
     "differentials": [
       "HIV/AIDS (vertical transmission)",
       "DiGeorge Syndrome (22q11.2 deletion)",
@@ -128,6 +133,213 @@
           "rotavirus",
           "live"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "86/52",
+      "hr": 124,
+      "rr": 36,
+      "spo2": 97,
+      "temp_c": 37
+    },
+    "history": [
+      {
+        "answer": "He has had non-stop watery diarrhea for months, and he just isn't growing or gaining any weight.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The diarrhea started when he was about two months old, and it has been going on continuously ever since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "He passes six to eight watery, foul-smelling stools every day, but there is no greasy sheen.",
+        "topic": "Stool frequency and consistency"
+      },
+      {
+        "answer": "No, I have never seen any blood or mucus in his diapers.",
+        "topic": "Blood or mucus in stool"
+      },
+      {
+        "answer": "Yes, he wakes up multiple times every night needing his diaper changed because of watery stool.",
+        "topic": "Nighttime diarrhea"
+      },
+      {
+        "answer": "He pulls his legs up and cries before having a bowel movement, but he calms down right after passing stool.",
+        "topic": "Abdominal pain and cramping"
+      },
+      {
+        "answer": "He does not have a fever right now, and he occasionally spits up formula but does not vomit forcefully.",
+        "topic": "Fever and vomiting"
+      },
+      {
+        "answer": "He drinks his formula hungrily, but his mouth always seems parched and his lips are dry.",
+        "topic": "Fluid intake and thirst"
+      },
+      {
+        "answer": "He only drinks infant formula, and my husband and I have had no stomach issues at all.",
+        "topic": "Suspected foods and shared meals"
+      },
+      {
+        "answer": "We have not traveled anywhere, and we always prepare his bottles using boiled tap water.",
+        "topic": "Travel history and water source"
+      },
+      {
+        "answer": "He was treated with several courses of intravenous antibiotics during his recent hospital admissions for lung infections.",
+        "topic": "Recent antibiotic use"
+      },
+      {
+        "answer": "He has fallen completely off his growth curve and has actually lost weight over the last two months.",
+        "topic": "Weight loss and growth"
+      },
+      {
+        "answer": "We tried switching him to soy and extensively hydrolyzed hypoallergenic formulas, but the diarrhea did not improve at all.",
+        "topic": "Formula trials and food triggers"
+      },
+      {
+        "answer": "No, he has never had constipation; it has been constant loose and watery stools.",
+        "topic": "Alternating constipation or stress"
+      },
+      {
+        "answer": "He has thick white patches all over the inside of his mouth that never clear up, and he has a diaper rash, but no body rashes or joint swelling.",
+        "topic": "Skin rashes and mouth sores"
+      },
+      {
+        "answer": "No, he does not have excessive sweating, heat intolerance, or facial flushing.",
+        "topic": "Sweating and flushing"
+      },
+      {
+        "answer": "He only wets three or four light diapers a day, makes very few tears when crying, and has become much weaker.",
+        "topic": "Urination and activity level"
+      },
+      {
+        "answer": "Two months ago he was in the intensive care unit with a severe lung infection called pneumocystis pneumonia, and he had a blood infection as well.",
+        "topic": "Severity of prior infections"
+      },
+      {
+        "answer": "He received his birth hepatitis B shot and his two-month and four-month immunizations, including the oral rotavirus drops, after which his diarrhea became noticeably worse.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "I was convinced he simply had a very sensitive stomach or an intolerance to milk protein.",
+        "topic": "Parental ideas about illness"
+      },
+      {
+        "answer": "I am terrified because he is wasting away, cannot fight off illnesses, and seems to be getting weaker every week.",
+        "topic": "Parental concerns"
+      },
+      {
+        "answer": "I hope you can give him a more effective medicine for his persistent thrush and guide us on how to help him gain weight.",
+        "topic": "Parental expectations"
+      },
+      {
+        "answer": "He has had non-stop oral thrush since his first month of life and repeated severe chest infections.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has been hospitalized three times for severe pneumonia and sepsis, but he has never had any surgeries.",
+        "topic": "Past hospitalizations and surgeries"
+      },
+      {
+        "answer": "We give him nystatin oral drops four times a day for his mouth, but the white coating never goes away.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "There is no family history of immune deficiencies, early infant deaths, or chronic bowel diseases.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "He lives at home with both parents; neither of us smokes, drinks alcohol, or has any chronic medical conditions.",
+        "topic": "Social and living conditions"
+      },
+      {
+        "answer": "He stays at home full-time with me, and he has had no contact with anyone who was sick.",
+        "topic": "Daycare and sick contacts"
+      },
+      {
+        "answer": "He was born full-term at forty weeks by normal vaginal delivery with a birth weight of 3.2 kilograms and had no newborn complications.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "He smiles and tracks objects, but he lacks the strength to lift his head during tummy time and has become increasingly weak.",
+        "topic": "Developmental milestones"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 86/52 mmHg, pulse 124 beats/min, respiratory rate 36 breaths/min, body temperature 37.0°C, and oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "A visibly cachectic, irritable infant with prominent ribs, sunken cheeks, and marked loss of subcutaneous tissue.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Current body weight is 4.8 kg, which falls well below the 3rd percentile for a 6-month-old male, indicating severe failure to thrive.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased skin turgor with delayed recoil, dry skin, capillary refill time of 2 seconds, and no petechiae or purpura.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Extensive, thick white curd-like plaques over the tongue, gums, and buccal mucosa that resist scraping; tonsillar tissue is visibly absent.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable anterior or posterior cervical lymph nodes, and lymphoid tissue is notably absent.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with mild subcostal indrawing and no palpable axillary lymphadenopathy.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral fine end-inspiratory crackles heard over both lower lung bases without wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm at a normal rate for his age with normal first and second heart sounds and no murmurs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly distended, protuberant abdomen with visible superficial veins and no surgical incisions.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperactive, high-pitched bowel sounds present across all four quadrants.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft throughout with no localized tenderness, involuntary guarding, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is palpable 1 cm below the right costal margin with a smooth edge, and the spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal uncircumcised male external genitalia with diffuse erythematous diaper dermatitis around the perianal area, without fissures or fistulas.",
+        "maneuver": "genital_exam",
+        "response": "none"
       }
     ]
   }

@@ -25,7 +25,7 @@
       "order_terms": ["blood tests", "blood work", "electrolytes", "metabolic panel", "osmolality", "blood gas", "vbg", "venous blood gas", "ketones", "beta hydroxybutyrate", "hhs labs"],
       "availability_message": "The STAT hyperosmolar-state laboratory results are now available.",
       "results": [
-        {"id":"effective_osmolality","test":"Effective serum osmolality","value":"368","unit":"mOsm/kg","reference_range":"275-295","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},
+        {"id":"effective_osmolality","test":"Effective serum osmolality","value":"355","unit":"mOsm/kg","reference_range":"275-295","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},
         {"id":"venous_ph","test":"Venous pH","value":"7.34","reference_range":"7.31-7.41","flag":"normal","specimen":"Venous blood","collected_at":"At emergency presentation"},
         {"id":"bicarbonate","test":"Serum bicarbonate","value":"20","unit":"mEq/L","reference_range":"22-29","flag":"low","specimen":"Blood","collected_at":"At emergency presentation"},
         {"id":"beta_hydroxybutyrate","test":"Beta-hydroxybutyrate","value":"0.8","unit":"mmol/L","reference_range":"<0.6","flag":"high","specimen":"Blood","collected_at":"At emergency presentation"},
@@ -36,36 +36,40 @@
   "clinical_knowledge": {
     "topic": "Hyperosmolar Hyperglycemic State (HHS) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hyperosmolar Hyperglycemic State (HHS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes vigorous IV fluid replacement and low-dose IV insulin infusion, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "HHS is very high glucose with high osmolality and little ketosis or acidosis. Here glucose is 920 mg/dL, effective osmolality 355 mOsm/kg, venous pH 7.34, and beta-hydroxybutyrate 0.8 mmol/L.",
+      "Effective osmolality = 2 x Na + glucose/18. Corrected sodium is about 165 mEq/L, so she has lost much more water than the measured sodium of 152 shows.",
+      "HHS builds up over days. She first drank and passed large amounts; when she became too drowsy to drink, she went into hypovolemic shock.",
+      "Always look for a trigger: infection, missed medicines, heart attack, stroke, or a new drug such as a steroid."
     ],
     "diagnostic_clues": [
       "Chief Complaint: profound lethargy, confusion, and extreme dehydration over one week",
       "Key HPI features: 68F with type 2 diabetes brought in by family due to progressive confusion, lethargy, and extreme thirst over 7 days. No abdominal pain or vomiting. Blood glucose on arrival is 920 mg/dL without significant ketonuria.",
-      "Objective/Exam findings: Vitals: HR 115, BP 88/54, Temp 36.8C. Severe skin tenting, dry mucous membranes. Bloods: Glucose 920 mg/dL, Serum osmolality 368 mOsm/kg, pH 7.34, HCO3 20 mEq/L, Ketones trace, Na 152 mEq/L.",
+      "Objective/Exam findings: Vitals: HR 115, BP 88/54, RR 18, Temp 36.8C, SpO2 98%. Somnolent, rousable to voice, disoriented. Severe skin tenting, parched mucous membranes, no fruity breath. No facial droop or drift; symmetric 4/5 strength; neck supple. Bloods: glucose 920 mg/dL, effective osmolality 355 mOsm/kg, venous pH 7.34, HCO3 20 mEq/L, beta-hydroxybutyrate 0.8 mmol/L, urine ketones trace, Na 152 mEq/L.",
       "Relevant background/PMH: Type 2 Diabetes, Hypertension, Mild cognitive impairment",
       "Current medications: Metformin 1000mg BID, Glipizide 10mg OD, Lisinopril 20mg OD"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hyperosmolar Hyperglycemic State (HHS).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Stroke without completing a comprehensive diagnostic workup."
+      "\"Confusion in an older person with diabetes is a stroke or her dementia.\" Check glucose first. Symmetric weakness and a glucose of 920 mg/dL point to HHS.",
+      "\"Insulin is the first treatment.\" Fluids come first. Insulin before volume moves water into cells and can worsen the shock.",
+      "\"Trace ketones mean DKA.\" In DKA, beta-hydroxybutyrate is at least 3 mmol/L with acidosis. Her pH and bicarbonate are nearly normal."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe altered mental status — reflects extreme hyperosmolality and dehydration."
+      "Starting insulin before fluids and before the potassium result is known.",
+      "Lowering osmolality or sodium too fast, which can cause cerebral edema.",
+      "Continuing metformin, glipizide, or lisinopril while she is in shock with probable kidney injury.",
+      "Accepting the family's idea of a stroke and sending her for a scan before a bedside glucose and fluids."
     ],
     "management_principles": [
-      "Vigorous IV fluid replacement (0.9% NaCl initially, transitioning to 0.45% NaCl based on corrected sodium), low-dose IV insulin infusion (0.05-0.1 units/kg/hr), close neurological monitoring for cerebral edema during rehydration."
+      "0.9% saline boluses for shock, then steady rehydration. Change to 0.45% saline if osmolality does not fall after blood pressure is restored.",
+      "Check potassium first, then IV regular insulin 0.05 units/kg/h after the first fluids. Add dextrose when glucose is below 250 mg/dL.",
+      "Lower gradually: osmolality 3-8 mOsm/kg per hour, glucose 90-120 mg/dL per hour, and sodium no more than 10 mEq/L in 24 hours.",
+      "ICU or high-dependency care with hourly neurological checks. Find and treat the trigger.",
+      "Hold metformin, glipizide, and lisinopril. Give prophylactic low-molecular-weight heparin."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Mixed DKA and HHS is common. If ketones are high or pH is below 7.3, use insulin 0.1 units/kg/h as in DKA.",
+      "Use small boluses with frequent review in frail patients and in heart or kidney failure.",
+      "A focal deficit, or confusion that stays after osmolality is corrected, needs brain imaging for stroke."
     ],
     "source_refs": [
       {
@@ -75,10 +79,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "68F with type 2 diabetes brought in by family due to progressive confusion, lethargy, and extreme thirst over 7 days. No abdominal pain or vomiting. Blood glucose on arrival is 920 mg/dL without significant ketonuria.",
-    "objective": "Vitals: HR 115, BP 88/54, Temp 36.8C. Severe skin tenting, dry mucous membranes. Bloods: Glucose 920 mg/dL, Serum osmolality 368 mOsm/kg, pH 7.34, HCO3 20 mEq/L, Ketones trace, Na 152 mEq/L.",
+    "subjective": "68F with type 2 diabetes and mild cognitive impairment, history from her daughter. 7 days of progressive confusion, lethargy, and extreme thirst with heavy urination; for the last 2 days she stopped drinking, passed little urine, and may have missed pills. No vomiting, abdominal pain, fever, cough, fall, seizure, or one-sided weakness. Takes metformin, glipizide, and lisinopril. No new drugs. Family fears a stroke.",
+    "objective": "Vitals: HR 115, BP 88/54, RR 18, Temp 36.8C, SpO2 98%. Somnolent, rousable to voice, disoriented. Severe skin tenting, parched mucous membranes, no fruity breath. No facial droop or drift; symmetric 4/5 strength; neck supple. Bloods: glucose 920 mg/dL, effective osmolality 355 mOsm/kg, venous pH 7.34, HCO3 20 mEq/L, beta-hydroxybutyrate 0.8 mmol/L, urine ketones trace, Na 152 mEq/L.",
     "assessment": "Hyperosmolar Hyperglycemic State (HHS) with severe dehydration and hyperosmolality.",
-    "plan": "Vigorous IV fluid replacement (0.9% NaCl initially, transitioning to 0.45% NaCl based on corrected sodium), low-dose IV insulin infusion (0.05-0.1 units/kg/hr), close neurological monitoring for cerebral edema during rehydration."
+    "plan": "1. Emergency: admit to ICU or high-dependency care now. Cardiac monitor, two IV lines, ECG, urinary catheter for hourly output, and neurological checks every hour. Keep her NPO until she is awake enough to swallow safely. 2. She is hypotensive: give 0.9% saline as 250-500 mL boluses, checking blood pressure and lungs after each, then about 500-1000 mL/h in the first hours if she tolerates it. Call the ICU for vasopressors if blood pressure does not respond. 3. Send potassium, creatinine, and BUN at once; the potassium is not in the first results. Do not start insulin until it is known. Below 3.5 mEq/L, replace potassium first; below 5.0 mEq/L, add it to the fluids once she is passing urine. 4. Fluids come before insulin. Then give IV regular insulin at 0.05 units/kg/h, because she has no significant ketosis. Aim for a glucose fall of 90-120 mg/dL per hour. When glucose is below 250 mg/dL, add 5% dextrose. 5. Her corrected sodium is about 165 mEq/L (152 + 1.6 for each 100 mg/dL of glucose above 100). After blood pressure is restored, change to 0.45% saline if osmolality does not fall. Check glucose hourly and sodium and osmolality every 2-4 hours. Osmolality should fall 3-8 mOsm/kg per hour, and sodium no more than 10 mEq/L in 24 hours. 6. If she becomes drowsier or gets a headache or seizure during treatment, slow the correction, get an urgent head CT, and call the ICU team. If a focal sign appears or confusion stays after correction, look for stroke. 7. Look for the trigger: CBC, cultures, urinalysis, chest X-ray, and troponin. Treat infection at once if found. 8. Hold metformin (dehydration, risk of lactic acidosis), glipizide, and lisinopril (low blood pressure, risk of kidney injury). Give prophylactic low-molecular-weight heparin, dosed for kidney function, because the clot risk is high. 9. HHS has resolved when osmolality is below 300 mOsm/kg and she is alert. Then give subcutaneous basal insulin 1-2 hours before stopping the infusion. 10. Tell the daughter that this is severe dehydration from very high sugar, that recovery of alertness can take days, and that the team is still checking for a stroke. Before discharge, set up supervised pills, home glucose checks, and a sick-day plan."
   },
   "learning_objectives": [
     "Differentiate Hyperosmolar Hyperglycemic State (HHS) from Diabetic Ketoacidosis (DKA)",
@@ -142,5 +146,194 @@
       }
     ]
   },
-  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is <3.5 mEq/L, replace potassium and hold insulin until it is corrected."
+  "clinical_safety_note": "In HHS, as in DKA, check potassium before starting insulin. If K+ is <3.5 mEq/L, replace potassium and hold insulin until it is corrected. Lower osmolality and sodium gradually.",
+  "sp_script": {
+    "vitals": {
+      "bp": "88/54",
+      "hr": 115,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My mother has become severely exhausted, confused, and barely responsive over the past week.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "She has had mild memory lapses for a year, but she was always alert and could manage her daily activities around the house.",
+        "topic": "Baseline cognitive function"
+      },
+      {
+        "answer": "It started about seven days ago and has gotten steadily worse every day, without any temporary improvements.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "She is extremely drowsy and drifts off right away, but she has not talked to anyone who is not there or seen hallucinations.",
+        "topic": "Alertness and hallucinations"
+      },
+      {
+        "answer": "No, she has not fallen, hit her head, or had any accidents recently, and she is not taking blood thinners.",
+        "topic": "Head trauma and falls"
+      },
+      {
+        "answer": "No, her face looks symmetric and she does not have weakness on one side, but she is too weak all over to walk.",
+        "topic": "Focal weakness and speech"
+      },
+      {
+        "answer": "She has not thrown up at all, and before she became too sleepy she never mentioned having a headache.",
+        "topic": "Headache and nausea"
+      },
+      {
+        "answer": "No, she has not had any seizures, body stiffening, eye rolling, or biting of her tongue.",
+        "topic": "Seizures and abnormal movements"
+      },
+      {
+        "answer": "She has not had any fever, chills, cough, or foul-smelling urine.",
+        "topic": "Fever and infection signs"
+      },
+      {
+        "answer": "No, her neck moves freely without stiffness, bright light does not bother her, and she has no red spots on her skin.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "She has had type 2 diabetes for years, and over this past week she has been constantly parched and drinking large pitchers of water.",
+        "topic": "Diabetes and extreme thirst"
+      },
+      {
+        "answer": "She was drinking and peeing constantly earlier in the week, but over the last two days her urine output drastically slowed down as she stopped drinking.",
+        "topic": "Fluid intake and urination"
+      },
+      {
+        "answer": "No new medications were started, though since she became so lethargic two days ago she may have missed some of her regular pills.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "She never drinks alcohol, and all of her prescription bottles are accounted for with no sign of an overdose.",
+        "topic": "Alcohol and overdose risk"
+      },
+      {
+        "answer": "She usually eats a balanced diet, has not complained of double vision, and only stumbles because she has no energy.",
+        "topic": "Nutrition and gait stability"
+      },
+      {
+        "answer": "No, our home heating is normal, nobody else is sick, and there was no chemical or extreme heat exposure.",
+        "topic": "Carbon monoxide and toxin exposure"
+      },
+      {
+        "answer": "She has never had any liver or kidney problems, and her eyes and skin are not yellow.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "No, she has never had depression or any psychiatric illness in the past.",
+        "topic": "Past psychiatric history"
+      },
+      {
+        "answer": "No, she has had no stomach ache at all, and she does not pull away when I touch her belly.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "Seeing her so terribly weak and confused made us terrified that she might have had a small stroke.",
+        "topic": "Family idea about cause"
+      },
+      {
+        "answer": "We are extremely frightened by her profound weakness and how completely dry and shriveled her tongue looks.",
+        "topic": "Family main concerns"
+      },
+      {
+        "answer": "We want you to check her thoroughly and get her admitted to the hospital right away so she can recover.",
+        "topic": "Family expectations"
+      },
+      {
+        "answer": "She has type 2 diabetes, high blood pressure, and mild cognitive impairment.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She had an uncomplicated appendectomy about twenty years ago, but no other operations or hospital stays.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "She takes metformin 1000 milligrams twice daily, glipizide 10 milligrams once daily, and lisinopril 20 milligrams once daily.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "She has no known allergies to any medicines or foods.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "She has never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She is a retired homemaker and lives at home with me, her daughter.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "Her mother had type 2 diabetes and high blood pressure, but there is no family history of early stroke or kidney failure.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 88/54 mmHg, heart rate is 115 beats per minute, respiratory rate is 18 breaths per minute, body temperature is 36.8 degrees Celsius, and oxygen saturation is 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is somnolent and lethargic, rousable to verbal stimuli but disoriented to time and location with severely impaired attention.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light bilaterally; extraocular movements appear intact with no nystagmus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial expression and no facial asymmetry.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is severely parched and tongue is deeply furrowed with no bite marks or fruity ketone odor.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Marked loss of skin turgor with severe skin tenting; no rashes, bruises, or external signs of head trauma.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with smooth passive flexion; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Generalized, symmetric weakness with 4 out of 5 muscle strength in all four extremities and no focal limb drift.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with regular heart sounds; no murmurs, gallops, or friction rubs are heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with no crackles, wheezes, or deep Kussmaul respirations.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender throughout with normal active bowel sounds and no guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No asterixis, flapping tremors, or involuntary twitching movements are observed in the outstretched hands.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      }
+    ]
+  }
 }

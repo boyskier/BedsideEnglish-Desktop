@@ -1,0 +1,62 @@
+{
+  "module": "exam_mode",
+  "python_source": "app/analysis/exam_mode.py",
+  "generated_by": "tools/golden/cases/exam_mode.py",
+  "case_count": 6,
+  "cases": [
+    {
+      "id": "list_all_scenarios",
+      "fn": "list_exam_scenarios",
+      "args": {},
+      "project": "ids",
+      "output_canon": "[\"diagnostic_english_baseline\",\"oet_speaking_hypertension\",\"osce_history_chest_pain\",\"residency_interview_growth\",\"ward_round_presentation_pneumonia\"]"
+    },
+    {
+      "id": "list_filtered_osce",
+      "fn": "list_exam_scenarios",
+      "args": {
+        "kind": "osce"
+      },
+      "project": "ids",
+      "output_canon": "[\"osce_history_chest_pain\"]"
+    },
+    {
+      "id": "list_filtered_residency",
+      "fn": "list_exam_scenarios",
+      "args": {
+        "kind": "residency"
+      },
+      "project": "ids",
+      "output_canon": "[\"residency_interview_growth\"]"
+    },
+    {
+      "id": "list_filtered_unknown_kind_empty",
+      "fn": "list_exam_scenarios",
+      "args": {
+        "kind": "nope"
+      },
+      "project": "ids",
+      "output_canon": "[]"
+    },
+    {
+      "id": "build_prompt_from_persona_override",
+      "fn": "build_exam_prompt",
+      "args": {
+        "scenario": {
+          "persona_override": "You are a strict OSCE examiner. Ask one task at a time."
+        }
+      },
+      "output_canon": "\"You are a strict OSCE examiner. Ask one task at a time.\\n\\nEXAM PRACTICE RULES:\\n- Stay in role throughout the live session.\\n- Ask one prompt or question at a time, then wait.\\n- Do not reveal the rubric or give numeric scores during the session.\\n- Keep pressure realistic but educational.\\n- The learner ends the session by saying they would like to end.\""
+    },
+    {
+      "id": "build_prompt_strips_persona_whitespace",
+      "fn": "build_exam_prompt",
+      "args": {
+        "scenario": {
+          "persona_override": "   You are the program director.   "
+        }
+      },
+      "output_canon": "\"You are the program director.\\n\\nEXAM PRACTICE RULES:\\n- Stay in role throughout the live session.\\n- Ask one prompt or question at a time, then wait.\\n- Do not reveal the rubric or give numeric scores during the session.\\n- Keep pressure realistic but educational.\\n- The learner ends the session by saying they would like to end.\""
+    }
+  ]
+}

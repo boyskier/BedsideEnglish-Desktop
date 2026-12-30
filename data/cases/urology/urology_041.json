@@ -6,14 +6,14 @@
   "patient_name": "Mr. Lee",
   "age": 65,
   "gender": "male",
-  "chief_complaint": "fever, flank pain, and vomiting in diabetic patient",
-  "hpi_details": "A 65-year-old man with type 2 diabetes presents with recently worsening fever, flank pain, vomiting, and generalized fatigue.",
-  "ideas": "thinks it might be related to pyelonephritis_complicated",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Type 2 diabetes mellitus",
+  "chief_complaint": "fever, right flank pain, and vomiting",
+  "hpi_details": "A 65-year-old man with type 2 diabetes has had fever and dull right back pain for 3 days. In the last 24 hours the pain became severe and constant, with shaking chills and a home temperature near 39°C. He vomited 4 times today and keeps nothing down. Urination burns and is frequent, with small amounts of cloudy, dark urine. No visible blood, stones, earlier blockage, catheter, or urinary procedure. No groin or rectal pain, cough, diarrhea, rash, or confusion. He feels weak and exhausted.",
+  "ideas": "He thinks he caught a severe stomach bug or ate bad food that disrupted his blood sugar control.",
+  "concerns": "He is worried that his kidneys are failing from his diabetes and that he will be admitted to the hospital, leaving his dependent wife alone at home.",
+  "expectations": "He hopes to get intravenous fluids and anti-nausea medicine today so he can keep food and fluids down and return home.",
+  "pmh": "Type 2 diabetes for 7 years, treated with diet only. No known kidney disease or stones. Appendectomy in his twenties. No drug allergies.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Retired accountant, lives with his wife, who depends on his help at home. Never smoked. Beer once or twice a month.",
   "investigation_events": [
     {
       "id": "complicated_pyelo_stat_bloods",
@@ -40,39 +40,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Complicated Pyelonephritis evaluation and management",
+    "topic": "Acute right pyelonephritis with suspected sepsis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Complicated Pyelonephritis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Fever, flank pain, and vomiting with a positive urine test is pyelonephritis; look for sepsis in the same minute.",
+      "Lactate above 2 with a systolic pressure near 100 points to early sepsis even when he talks clearly.",
       "This presentation requires emergency assessment for sepsis and infected obstruction, including cultures, renal function, resuscitation, prompt empiric intravenous antibiotics tailored to local guidance and renal function, and urgent decompression if obstruction is present.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Diabetes raises the risk of abscess and emphysematous pyelonephritis; both need CT."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: fever, flank pain, and vomiting in diabetic patient",
-      "Key HPI features: a 65-year-old man with diabetes has worsening fever, flank pain, vomiting, and generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Complicated Pyelonephritis.",
-      "Relevant background/PMH: Type 2 diabetes mellitus"
+      "Chief Complaint: fever, right flank pain, and vomiting",
+      "Key HPI features: A 65-year-old man with type 2 diabetes has had fever and dull right back pain for 3 days. In the last 24 hours the pain became severe and constant, with shaking chills and a home temperature near 39°C. He vomited 4 times today and keeps nothing down. Urination burns and is frequent, with small amounts of cloudy, dark urine. No visible blood, stones, earlier blockage, catheter, or urinary procedure. No groin or rectal pain, cough, diarrhea, rash, or confusion. He feels weak and exhausted.",
+      "Objective/Exam findings: Ill, flushed, sweating. BP 104/66, HR 104, RR 20, T 38.8°C, SpO2 97%. Dry mouth. Lungs clear. Soft abdomen, mild right-sided tenderness, no guarding. Marked right flank percussion tenderness, left normal. Prostate smooth, mildly enlarged, not tender. No rash, neck supple. WBC 17.8, creatinine 1.6 mg/dL, eGFR 46, lactate 2.7 mmol/L; urine leukocyte esterase 3+, nitrite positive, WBC >50/HPF; urine culture pending. No glucose or imaging yet.",
+      "Relevant background/PMH: Type 2 diabetes for 7 years, treated with diet only. No known kidney disease or stones. Appendectomy in his twenties. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Complicated Pyelonephritis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute pyelonephritis without completing a comprehensive diagnostic workup."
+      "'Vomiting means a stomach bug.' Fever, chills, and flank tenderness point to the kidney.",
+      "'Creatinine 1.6 is his diabetes.' Without an old value, treat it as new kidney injury.",
+      "'No history of stones means no blockage.' Imaging answers this.",
+      "'Nitrofurantoin treats every urinary infection.' It does not reach the kidney tissue or blood."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as sepsis, obstruction, or renal abscess."
+      "Sending him home after IV fluids and nausea medicine.",
+      "Waiting for CT or cultures before the first antibiotic.",
+      "Treating a blocked, infected kidney with antibiotics alone.",
+      "Giving ketorolac or another NSAID with creatinine 1.6."
     ],
     "management_principles": [
-      "Admit for sepsis assessment, obtain urine and blood cultures, CBC and creatinine/eGFR, give fluids and renal-function-adjusted empiric IV antibiotics, and image urgently for obstruction or abscess; obtain urgent urologic decompression for infected obstruction.",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Cultures, ceftriaxone 2 g IV, and fluids within the first hour.",
+      "Ultrasound within 1 hour and CT the same day, because of diabetes, kidney injury, and suspected sepsis.",
+      "Obtain immediate urologic decompression for infected obstruction; antibiotics alone are not enough.",
+      "Intensive care for low pressure after fluids, rising lactate, or confusion.",
+      "Seven days in total if he improves quickly; choose the oral drug by culture."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A tender prostate means prostatitis: 2-4 weeks and a drug that enters the prostate.",
+      "Septic shock needs a broader antibiotic, chosen by local resistance and earlier cultures.",
+      "Gas in the kidney needs urology and intensive care the same hour."
     ],
     "source_refs": [
       {
@@ -82,27 +85,34 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of fever, flank pain, and vomiting in diabetic patient. HPI: complicated pyelonephritis.",
-    "objective": "Assess vital signs, mental status, perfusion, urine output, CBC, creatinine/eGFR, lactate when septic, urinalysis/culture, and blood cultures before antibiotics when this does not delay treatment; obtain urgent imaging for obstruction or abscess.",
-    "assessment": "Complicated pyelonephritis with high risk of sepsis and infected urinary obstruction in a patient with diabetes.",
-    "plan": "Admit, resuscitate as indicated, and start renal-function-adjusted empiric IV antibiotics after cultures when feasible. Obtain urgent urology input for any obstructed infected system for drainage; do not delay decompression for antibiotic response."
+    "subjective": "65M with diet-treated type 2 diabetes and 3 days of fever and right flank pain, worse for 24 hours, with chills, vomiting 4 times today, and burning, frequent urination. No stones, catheter, or groin or rectal pain. No drugs or allergies. He fears kidney failure and leaving his wife alone, and hopes to go home tonight.",
+    "objective": "Ill, flushed, sweating. BP 104/66, HR 104, RR 20, T 38.8°C, SpO2 97%. Dry mouth. Lungs clear. Soft abdomen, mild right-sided tenderness, no guarding. Marked right flank percussion tenderness, left normal. Prostate smooth, mildly enlarged, not tender. No rash, neck supple. WBC 17.8, creatinine 1.6 mg/dL, eGFR 46, lactate 2.7 mmol/L; urine leukocyte esterase 3+, nitrite positive, WBC >50/HPF; urine culture pending. No glucose or imaging yet.",
+    "assessment": "Acute right pyelonephritis with suspected sepsis: fever, fast pulse, low-normal blood pressure, lactate 2.7, and creatinine 1.6 without an earlier value to compare. Diabetes raises the risk of abscess and gas-forming infection. A blocked, infected kidney is not excluded until imaging. The prostate is not tender, so prostatitis is unlikely. He cannot go home tonight.",
+    "plan": "1. Admit now with sepsis care: two IV lines, blood pressure every 15 minutes, urine output every hour. 2. Urine culture and two sets of blood cultures first, then ceftriaxone 2 g IV within 1 hour, every 24 hours; it needs no change for his kidney function. Use a broader drug if he had a resistant germ or hospital care recently, or goes into shock. 3. Balanced crystalloid 500 mL over 15-30 minutes, repeated by response, up to about 30 mL/kg in the first 3 hours. Repeat the lactate in 2-4 hours. 4. Bedside glucose and ketones now, electrolytes, A1c, and an ECG. Give insulin if the glucose stays above 180 mg/dL. Do not start metformin or an SGLT2 inhibitor now. 5. Kidney ultrasound and bladder scan within 1 hour. CT with contrast today, because he has diabetes, new kidney injury, and suspected sepsis: look for a stone, abscess, or gas. An eGFR of 46 does not prevent it. 6. If the kidney is blocked, call urology at once for a stent or nephrostomy tonight. Antibiotics alone are not enough. 7. Acetaminophen 650 mg every 6 hours for fever and pain, and ondansetron for vomiting after the ECG. No NSAIDs with this kidney function. Prevent leg clots while he is in bed. 8. Call intensive care for a mean pressure below 65 after fluids, rising lactate, confusion, faster breathing, or urine below 0.5 mL/kg/hour. Start norepinephrine without delay if fluids do not help. 9. Change to an oral drug by culture when he has no fever and can eat: 7 days in total if he improves quickly, longer with an abscess, blockage, or prostatitis. With a fluoroquinolone, adjust the dose to kidney function and warn about tendon pain, low blood sugar, and confusion. No improvement in 48 hours: image again. 10. Tell him: 'This is a serious kidney infection, not a stomach bug. Your kidneys are under strain, but they often recover with treatment. You need to stay in the hospital. Who can be with your wife tonight?' Ask social work to help. 11. Clinic visit 1 week after discharge: creatinine, blood pressure, A1c, and a diabetes treatment plan. Return at once for fever, vomiting, or little urine."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Complicated Pyelonephritis",
-    "Select appropriate diagnostic workup for Complicated Pyelonephritis",
-      "Recognize complicated pyelonephritis as a sepsis/obstruction emergency requiring cultures, renal-function-aware antibiotics, imaging, and drainage when obstructed"
+    "Recognize sepsis in a man with pyelonephritis and diabetes",
+    "Order cultures, lactate, kidney function, glucose, and early imaging",
+    "Choose and dose the first antibiotic and fluids with kidney function in mind",
+    "Know when urology must drain the kidney",
+    "Explain why he must stay and plan care for his wife"
   ],
   "teaching": {
-    "diagnosis": "Complicated Pyelonephritis",
-    "one_liner": "Upper urinary tract infection with increased risk of severe illness or treatment failure, such as in a patient with diabetes.",
+    "diagnosis": "Acute right pyelonephritis with suspected sepsis",
+    "one_liner": "Fever, flank pain, and vomiting in a man with diabetes: treat sepsis within the hour with cultures, ceftriaxone, and fluids, and image the same day to find a blocked kidney, abscess, or gas.",
     "differentials": [
       "Obstructing ureteral stone with infection",
-      "Renal or perinephric abscess",
-      "Acute prostatitis"
+      "Kidney or perinephric abscess",
+      "Emphysematous pyelonephritis",
+      "Acute bacterial prostatitis",
+      "Gallbladder infection or lower-lobe pneumonia",
+      "Diabetic ketoacidosis triggered by infection"
     ],
     "red_flags": [
-      "Sepsis or hemodynamic instability",
-      "Suspected urinary obstruction or renal abscess"
+      "Low blood pressure, confusion, or rising lactate — worsening sepsis, possible septic shock",
+      "Swollen kidney on ultrasound or very little urine — blocked, infected kidney; drain at once",
+      "Fever after 48 hours of the right antibiotic — abscess or gas in the kidney",
+      "Vomiting with high glucose and ketones — ketoacidosis"
     ],
     "must_ask": [
       {
@@ -176,6 +186,206 @@
           "feverish",
           "antibiotics"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "104/66",
+      "hr": 104,
+      "rr": 20,
+      "spo2": 97,
+      "temp_c": 38.8
+    },
+    "history": [
+      {
+        "answer": "Fever... bad pain, here on the right side... and I keep throwing up.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Three days ago. Fever and a dull ache. Since yesterday... much worse. Then the vomiting.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "Nearly 39 last night. And bad chills... my whole body was shaking.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I took some acetaminophen yesterday. It didn't help. I threw it right up.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "It's constant. Throbbing. Right lower back and side. It doesn't let up.",
+        "topic": "Flank pain character"
+      },
+      {
+        "answer": "Four times today. Nothing stays down. Not even water.",
+        "topic": "Vomiting and oral intake"
+      },
+      {
+        "answer": "Yes, it burns. I go a lot... only a little comes out. It's cloudy.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "Cloudy and dark. No red blood. No stones that I saw.",
+        "topic": "Hematuria or stones"
+      },
+      {
+        "answer": "No stones. Never blocked. I can still pass urine, just small amounts.",
+        "topic": "History of urinary obstruction"
+      },
+      {
+        "answer": "No. No catheter, no procedures.",
+        "topic": "Recent urinary instrumentation"
+      },
+      {
+        "answer": "No cough. No sore throat. I can breathe fine.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "Just the nausea and vomiting. No cramps, no diarrhea.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "No headache. My neck's fine. My head is clear. I'm just so weak.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No rash. No bites. Nothing on my skin.",
+        "topic": "Rash and skin lesions"
+      },
+      {
+        "answer": "No night sweats. No weight loss before this.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No lumps. No swollen glands.",
+        "topic": "Lymph node swelling"
+      },
+      {
+        "answer": "No travel. No hiking, no farm, no animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No one's sick. My wife hasn't caught anything.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No. Never had chemo or steroids.",
+        "topic": "Immunosuppressive therapy"
+      },
+      {
+        "answer": "No heart disease. No artificial valve. No dental work lately.",
+        "topic": "Heart conditions and procedures"
+      },
+      {
+        "answer": "Nothing new. Just the acetaminophen yesterday.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "Only my wife. No one else. And never any needle drugs.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "No pain there. My stream was normal before this.",
+        "topic": "Prostate symptoms"
+      },
+      {
+        "answer": "Type 2 diabetes. About seven years now.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Appendix out, in my twenties. Nothing else.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "No medicines. I was trying to control my sugar with diet alone.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "A beer once or twice a month. None lately.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "Retired accountant. I live with my wife. She needs my help at home.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had diabetes and high blood pressure. No kidney disease.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought it was a stomach bug... that it threw my sugar off. I'm scared my kidneys are shutting down. And my wife... she'd be all alone at home.",
+        "topic": "Ideas and concerns"
+      },
+      {
+        "answer": "An IV for fluids. Something for the nausea. Then I want to sleep in my own bed tonight.",
+        "topic": "Expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 104/66 mmHg, pulse 104 beats per minute, respiratory rate 20 breaths per minute, temperature 38.8°C, and oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears acutely ill, flushed, and diaphoretic, resting uncomfortably on the examination table.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pharynx is clear without erythema or tonsillar exudate; oral mucous membranes appear somewhat dry.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical or supraclavicular lymphadenopathy is palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with normal chest excursion and no crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rate and rhythm with normal heart sounds; no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft with mild deep tenderness in the right flank and right upper abdomen, without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Marked percussion tenderness over the right costovertebral angle; left costovertebral angle is non-tender.",
+        "maneuver": "cva_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Warm and flushed without petechiae, purpura, rash, or eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Normal anal sphincter tone; prostate is smooth, non-tender, and mildly enlarged without fluctuance.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

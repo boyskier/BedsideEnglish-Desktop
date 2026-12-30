@@ -40,31 +40,54 @@ class TestLanguageDiscovery:
         finally:
             win.win.destroy()
 
-    def test_unmapped_language_falls_back_to_code_display(self, tk_root, tmp_db):
-        """Spec: languages with no native display name (e.g. bn/it/th) show
-        as "CODE (code)" — Android has the same gap for the same languages,
-        so this fallback IS the spec, not a placeholder to fill in."""
+    def test_every_bundled_guide_has_a_native_display_name(self, tk_root, tmp_db):
+        """Android 8d2af47a filled the last gaps in GUIDE_LANG_NAMES: bn/it/th/tr
+        used to show as "BN (bn)" etc. Every guide that ships now has a native
+        name; only a guide for an unknown code falls back to "CODE (code)"."""
         from app.ui.help_window import HelpWikiWindow
         win = HelpWikiWindow(tk_root)
         try:
-            for code in ("bn", "it", "th"):
-                assert code not in win.lang_names
-            name = win.lang_names.get("bn", "BN (bn)")
-            assert name == "BN (bn)"
+            for code in win._find_available_guide_languages():
+                assert code in win.lang_names, f"{code} missing a native display name"
+            assert win.lang_names["bn"] == "বাংলা (bn)"
+            assert win.lang_names["it"] == "Italiano (it)"
+            assert win.lang_names["th"] == "ไทย (th)"
+            assert win.lang_names["tr"] == "Türkçe (tr)"
+            # The fallback rule itself is unchanged for a code with no entry.
+            assert win.lang_names.get("xx", "XX (xx)") == "XX (xx)"
         finally:
             win.win.destroy()
 
-    def test_matches_androids_fourteen_native_names(self, tk_root, tmp_db):
-        """Android's GUIDE_LANG_NAMES (WikiScreen.kt) has 14 entries — the
-        desktop dict used to only carry 8 of them (fr/ja/de/id/vi/ru were
-        missing, silently downgrading those to the CODE-only fallback)."""
+    def test_matches_androids_eighteen_native_names(self, tk_root, tmp_db):
+        """Android's GUIDE_LANG_NAMES (WikiScreen.kt) has 18 entries — one per
+        bundled guide."""
         from app.ui.help_window import HelpWikiWindow
         win = HelpWikiWindow(tk_root)
         try:
             for code in ("en", "ko", "es", "zh", "ar", "hi", "pt", "tl",
-                         "fr", "ja", "de", "id", "vi", "ru"):
+                         "fr", "ja", "de", "id", "vi", "ru", "bn", "it", "th", "tr"):
                 assert code in win.lang_names, f"{code} missing a native display name"
-            assert len(win.lang_names) == 14
+            assert len(win.lang_names) == 18
+        finally:
+            win.win.destroy()
+
+    def test_pending_search_does_not_show_the_previous_querys_result(self, tk_root, tmp_db):
+        """Android 8d2af47a (`searchPending`): while a typed query waits out the
+        debounce the status line is blank — not a stale count, and not a red
+        "No results" for a search that has not run yet."""
+        from app.ui.help_window import HelpWikiWindow
+        win = HelpWikiWindow(tk_root)
+        try:
+            win.search_entry.insert(0, "zzzz-no-such-text-zzzz")
+            win._run_search()
+            assert win.search_status.cget("text") == "No results"
+            win.search_entry.delete(0, tk.END)
+            win.search_entry.insert(0, "the")
+            win._on_search_changed()          # debounce started, search not run yet
+            assert win.search_status.cget("text") == ""
+            win.win.after_cancel(win._search_after_id)
+            win._run_search()
+            assert win.search_status.cget("text") not in ("", "No results")
         finally:
             win.win.destroy()
 

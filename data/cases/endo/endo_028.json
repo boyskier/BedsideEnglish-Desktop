@@ -6,13 +6,13 @@
   "patient_name": "Ms. Clark",
   "age": 26,
   "gender": "female",
-  "chief_complaint": "abdominal pain, vomiting, Kussmaul breathing, and high glucose",
-  "hpi_details": "A 26-year-old female presents to the clinic with abdominal pain, vomiting, kussmaul breathing, and high glucose. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to dka",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
+  "chief_complaint": "abdominal pain, vomiting, deep rapid breathing, and high glucose",
+  "hpi_details": "A 26-year-old female with type 1 diabetes presents with two days of worsening abdominal pain, repeated vomiting, deep rapid breathing, and high glucose. She ran out of insulin two days ago and has taken none since. She has had extreme thirst and has passed large amounts of urine for three days, and she feels weak and lightheaded.",
+  "ideas": "She thinks she has a severe bout of food poisoning from spoiled takeout or an appendicitis attack.",
+  "concerns": "She is worried she will lose consciousness from the uncontrollable vomiting and choke while alone in her apartment.",
+  "expectations": "She hopes to receive intravenous fluids and strong anti-nausea medication to quickly stop the vomiting and severe belly pain.",
+  "pmh": "Type 1 diabetes mellitus diagnosed ~6 months ago; no other medical conditions, no prior surgery or hospital admissions",
+  "medications": "Insulin glargine nightly and insulin lispro before meals (prescribed); ran out ~2 days ago and has missed all doses since; no other medications",
   "social_hx": "Non-smoker, social drinker",
   "available_results": [
     {
@@ -99,37 +99,40 @@
   "clinical_knowledge": {
     "topic": "Diabetic Ketoacidosis (DKA) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Diabetic Ketoacidosis (DKA) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes protocolized IV fluids, an insulin infusion, and potassium replacement, with insulin held until potassium is corrected if it is below 3.5 mEq/L, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Ketoacidosis needs diabetes or high glucose, raised ketones and metabolic acidosis. A bicarbonate below 10 mEq/L makes hers severe.",
+      "Fluids come first, then insulin after potassium is known, with potassium replacement running alongside.",
+      "Serum potassium can be normal or high at first, but total body potassium is low. Insulin moves it into cells and it falls fast.",
+      "The end point is clearance of ketones and acidosis, not a normal glucose."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: abdominal pain, vomiting, Kussmaul breathing, and high glucose",
-      "Key HPI features: A 26-year-old female presents to the clinic with abdominal pain, vomiting, kussmaul breathing, and high glucose. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Diabetic Ketoacidosis DKA.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: abdominal pain, vomiting, deep rapid breathing, and high glucose",
+      "Key HPI features: A 26-year-old female with type 1 diabetes presents with two days of worsening abdominal pain, repeated vomiting, deep rapid breathing, and high glucose. She ran out of insulin two days ago and has taken none since. She has had extreme thirst and has passed large amounts of urine for three days, and she feels weak and lightheaded.",
+      "Objective/Exam findings: BP 98/62 mmHg, HR 114 bpm, RR 28/min with deep Kussmaul breathing, SpO2 98% on room air, temperature 37.1°C. Ill-appearing, fruity breath, dry mouth, reduced skin turgor. Lungs clear. Mild diffuse abdominal tenderness without guarding or rebound, negative Murphy and appendix signs. Glucose 528 mg/dL, venous pH 7.08, bicarbonate 7 mEq/L, anion gap 28, beta-hydroxybutyrate 7.4 mmol/L, potassium 5.4 mEq/L.",
+      "Relevant background/PMH: Type 1 diabetes mellitus diagnosed ~6 months ago; out of insulin for 2 days"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Diabetic Ketoacidosis (DKA).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gastroenteritis without completing a comprehensive diagnostic workup."
+      "\"Vomiting and belly pain mean gastroenteritis or appendicitis.\" She has no diarrhea, a soft abdomen, deep breathing and no insulin for two days. Check glucose and ketones first.",
+      "\"Potassium of 5.4 means she needs no potassium.\" It will fall within hours of insulin.",
+      "\"Stop the insulin when glucose is normal.\" Add dextrose and continue until ketones clear.",
+      "\"She is not eating, so she should skip insulin.\" Long-acting insulin must never be stopped in type 1 diabetes."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Confusion."
+      "Giving insulin before the potassium result, or while potassium is below 3.5 mEq/L.",
+      "Treating with only antiemetics and fluids and sending her home.",
+      "Stopping the insulin infusion without first giving long-acting insulin, which brings ketoacidosis back.",
+      "Giving routine sodium bicarbonate at a pH of 7.08."
     ],
     "management_principles": [
-      "Manage DKA with protocolized aggressive IV fluids, an insulin infusion, and potassium replacement, holding insulin if potassium is below 3.5 mEq/L until corrected",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Transfer to emergency care now and involve critical care. Start isotonic fluid 500 to 1000 mL/hour at once.",
+      "Check potassium before insulin. Hold insulin if it is below 3.5 mEq/L. Hers is 5.4 mEq/L, so start 0.1 units/kg/hour and add potassium when it falls below 5.0.",
+      "Check glucose every 1 to 2 hours, potassium 2 hours after insulin starts, and electrolytes, venous pH and ketones every 4 hours.",
+      "Add dextrose when glucose falls below 250 mg/dL and continue insulin until ketoacidosis has resolved.",
+      "Give subcutaneous basal insulin 1 to 2 hours before stopping the infusion. Find out why insulin ran out and teach sick-day rules."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Ketoacidosis can occur with near-normal glucose in patients on SGLT2 inhibitors or in pregnancy. Check ketones, not only glucose.",
+      "Patients with heart or kidney failure need slower fluids with close review.",
+      "Headache or a falling level of consciousness during treatment suggests cerebral edema, which is most common in children and young adults."
     ],
     "source_refs": [
       {
@@ -139,10 +142,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of abdominal pain, vomiting, Kussmaul breathing, and high glucose. HPI: insulin deficiency, infection.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Diabetic Ketoacidosis DKA.",
-    "assessment": "Diabetic Ketoacidosis (DKA), given the abdominal pain, vomiting, Kussmaul breathing, and markedly elevated glucose, likely precipitated by missed insulin doses and/or infection.",
-    "plan": "Manage DKA in an acute-care setting with protocolized IV fluids, insulin infusion, frequent glucose/electrolyte/acid-base monitoring, and identification of the precipitating cause. Do not start or continue insulin if serum potassium is below 3.5 mEq/L; replace potassium first and monitor potassium frequently during treatment. Add dextrose when glucose falls while ketoacidosis persists, and continue insulin until ketoacidosis has resolved."
+    "subjective": "26-year-old woman with type 1 diabetes for six months. She ran out of glargine and lispro two days ago and has taken none since. Two days of diffuse abdominal pain (7/10), five or six episodes of non-bloody vomiting today, deep fast breathing, lightheadedness, and three days of extreme thirst and heavy urination. Scratchy throat and runny nose three days ago, no fever, no diarrhea, no urinary burning. Last period three weeks ago, uses condoms.",
+    "objective": "BP 98/62 mmHg, HR 114 bpm, RR 28/min with deep Kussmaul breathing, SpO2 98% on room air, temperature 37.1°C. Ill-appearing, fruity breath, dry mouth, reduced skin turgor. Lungs clear. Mild diffuse abdominal tenderness without guarding or rebound, negative Murphy and appendix signs. Glucose 528 mg/dL, venous pH 7.08, bicarbonate 7 mEq/L, anion gap 28, beta-hydroxybutyrate 7.4 mmol/L, potassium 5.4 mEq/L.",
+    "assessment": "Severe diabetic ketoacidosis: glucose 528 mg/dL, beta-hydroxybutyrate 7.4 mmol/L, venous pH 7.08 and bicarbonate 7 mEq/L, with low blood pressure from fluid loss. The trigger is two days without insulin, perhaps with a viral cold. The potassium of 5.4 mEq/L is misleading: her total body potassium is low and will fall when insulin starts. The abdomen is soft, and pain from acidosis should ease as it clears.",
+    "plan": "1. Emergency now: call for transfer to the emergency department with critical care involved (bicarbonate below 10). Two IV lines, cardiac monitor, ECG. Do not wait for more tests before fluids. 2. Isotonic saline or a balanced crystalloid 500 to 1000 mL/hour for the first 2 to 4 hours, faster if BP drops, then guided by blood pressure, urine output and sodium. 3. Potassium is 5.4 mEq/L, so insulin can start once fluids run: regular insulin 0.1 units/kg/hour IV, with an optional first bolus of 0.1 units/kg. If potassium is ever below 3.5 mEq/L, hold insulin and replace potassium first. 4. When potassium falls below 5.0 mEq/L and she passes urine, add 20 to 30 mEq of potassium to each liter. Keep it at 4 to 5. 5. Check glucose every 1 to 2 hours. Check potassium 2 hours after insulin starts, then electrolytes, venous pH and beta-hydroxybutyrate every 4 hours. 6. When glucose falls below 250 mg/dL, add 5 to 10% dextrose and lower insulin to 0.05 units/kg/hour. Do not stop insulin while ketones remain. 7. No bicarbonate, because pH is above 7.0. 8. IV ondansetron after the ECG. Pregnancy test, creatinine, CBC and urinalysis. Repeat the abdominal examination, and call surgery if pain persists after acidosis clears or becomes focal. 9. Resolved when ketones are below 0.6 mmol/L with pH 7.3 or higher or bicarbonate 18 or higher. Give long-acting insulin 1 to 2 hours before stopping the infusion. 10. Before discharge find out why insulin ran out, supply insulin, ketone strips and glucagon, teach sick-day rules (never stop long-acting insulin), and arrange endocrinology within 1 week. Tell her now that this is caused by missing insulin and that she will not be left alone."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Diabetic Ketoacidosis DKA",
@@ -151,7 +154,7 @@
   ],
   "teaching": {
     "diagnosis": "Diabetic Ketoacidosis (DKA)",
-    "one_liner": "Insulin deficiency during infection causing abdominal pain, vomiting, Kussmaul breathing, and very high glucose.",
+    "one_liner": "Missed insulin in type 1 diabetes, possibly with a mild cold, causing abdominal pain, vomiting, Kussmaul breathing, and very high glucose.",
     "differentials": [
       "Gastroenteritis"
     ],
@@ -196,5 +199,214 @@
       }
     ]
   },
-  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is <3.5 mEq/L, replace potassium and hold insulin until it is corrected."
+  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is <3.5 mEq/L, replace potassium and hold insulin until it is corrected.",
+  "sp_script": {
+    "vitals": {
+      "bp": "98/62",
+      "hr": 114,
+      "rr": 28,
+      "spo2": 98,
+      "temp_c": 37.1
+    },
+    "history": [
+      {
+        "answer": "My stomach hurts... all over. I can't stop throwing up... since yesterday.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started two days ago. Mild cramps... I was tired. Then much worse... since yesterday.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "All across my belly... mostly the middle. It hasn't moved.",
+        "topic": "Location and radiation"
+      },
+      {
+        "answer": "No. Just my belly... not my back or shoulders.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "A steady, heavy ache... and cramps.",
+        "topic": "Nature of pain"
+      },
+      {
+        "answer": "Seven out of ten now. It keeps getting stronger.",
+        "topic": "Severity of pain"
+      },
+      {
+        "answer": "Even a sip of water... comes right back up. No position helps.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I have never experienced stomach pain or vomiting like this before.",
+        "topic": "Previous similar pain"
+      },
+      {
+        "answer": "Five or six times today. Mostly clear... a bit of yellow. No blood.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I went yesterday morning. Normal. No diarrhea... no blood, no black stool.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "I have not felt feverish or had any chills or shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No yellow eyes or skin. My urine is very pale... like water.",
+        "topic": "Jaundice and stool changes"
+      },
+      {
+        "answer": "I've been peeing huge amounts... for three days. No burning, no blood.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "Yes... dizzy and shaky when I stand. I haven't fainted.",
+        "topic": "Dizziness and lightheadedness"
+      },
+      {
+        "answer": "No, there has been no unusual vaginal bleeding, spotting, or abnormal vaginal discharge.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "No chest pain. But I can't stop... breathing hard and fast.",
+        "topic": "Chest pain and breathing"
+      },
+      {
+        "answer": "I had takeout three nights ago... it tasted a bit off. No alcohol lately.",
+        "topic": "Recent meals and alcohol"
+      },
+      {
+        "answer": "No, I have not taken any ibuprofen, naproxen, aspirin, or other pain relievers.",
+        "topic": "Painkillers and NSAIDs"
+      },
+      {
+        "answer": "My heart is pounding. I've never had... heart problems.",
+        "topic": "Palpitations and heart issues"
+      },
+      {
+        "answer": "I have type 1 diabetes. I ran out of insulin pens... two days ago. I've had none since.",
+        "topic": "Insulin use and adherence"
+      },
+      {
+        "answer": "Yes. So thirsty... for three days. My mouth is completely dry.",
+        "topic": "Extreme thirst and dry mouth"
+      },
+      {
+        "answer": "A scratchy throat and runny nose... three days ago. No fever, no cough.",
+        "topic": "Infection symptoms"
+      },
+      {
+        "answer": "Type 1 diabetes... they found it six months ago. Nothing else.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery, and I have never been admitted to a hospital before.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Glargine at night... lispro before meals. But I ran out two days ago. Nothing else.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially once or twice a month, but I have not had a drink in several weeks.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work in an office. I share an apartment... but my roommate is away this week.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother has high blood pressure. Nobody has diabetes... that I know of.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period was three weeks ago... normal, always regular. We always use condoms.",
+        "topic": "Menstrual history and pregnancy"
+      },
+      {
+        "answer": "I thought it was food poisoning... from the takeout. Or my appendix.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I'm scared I'll pass out... and choke on vomit. There's nobody at home right now.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "Please... an IV for fluids. And something strong to stop the vomiting.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Ill-appearing, visibly dehydrated female lying in bed with rapid, deep Kussmaul breathing and a faint fruity breath odor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 98/62 mmHg, heart rate 114 beats per minute, respiratory rate 28 breaths per minute with deep excursions, temperature 37.1 C, oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Dry, sticky oral mucous membranes and cracked lips without pharyngeal erythema or tonsillar exudates.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with deep, rapid respiratory cycles and no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetrical with no scars, visible distension, or abnormal pulsations.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hypoactive bowel sounds heard across all four quadrants.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse, mild nonspecific tenderness to palpation across the entire abdomen without involuntary guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy's sign without focal right upper quadrant tenderness or inspiratory arrest.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Negative McBurney point tenderness, negative psoas sign, and negative obturator sign.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Reduced skin turgor with delayed recoil and dry skin, consistent with moderate dehydration.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      }
+    ]
+  }
 }

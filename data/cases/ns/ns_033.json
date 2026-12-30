@@ -6,14 +6,14 @@
   "patient_name": "Mr. Hill",
   "age": 41,
   "gender": "male",
-  "chief_complaint": "incidental finding of calcified extra-axial brain mass",
-  "hpi_details": "A 41-year-old male is seen after a calcified extra-axial brain mass was found incidentally on imaging obtained for an unrelated reason. He has no new focal neurological symptoms.",
-  "ideas": "thinks it might be related to meningioma",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "an abnormal spot found by chance on a head CT",
+  "hpi_details": "41M referred because a head CT done 2 weeks ago, after he bumped his head in a minor car accident, showed a 1.4 cm calcified mass on the outside of the right frontal lobe. He felt well then and feels well now: no headache, seizure, weakness, numbness, vision or speech change, imbalance, memory or personality change, weight loss, or fever. No earlier brain scan exists to compare. No radiation to the head and no hormone treatment.",
+  "ideas": "He thinks the spot is an old calcium deposit or scar tissue from hitting his head playing high school football.",
+  "concerns": "He is worried that it is brain cancer and that a surgeon will have to open his skull.",
+  "expectations": "He hopes to hear that it is harmless and can be left alone without brain surgery.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office accountant, lives with his wife and young son; never smoked; one or two beers a month",
   "available_results": [{
     "id": "incidental_head_ct",
     "test": "Prior head CT",
@@ -22,39 +22,42 @@
     "note": "Incidental appearance is most consistent with a small meningioma."
   }],
   "clinical_knowledge": {
-    "topic": "Incidental Meningioma evaluation and management",
+    "topic": "Suspected Incidental Meningioma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Incidental Meningioma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Incidental Meningioma: Reassure, serial brain MRI surveillance, surgery only if growing, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Meningiomas grow from the coverings of the brain, outside the brain itself, and most are benign.",
+      "A small, calcified meningioma without swelling or symptoms is observed with contrast MRI.",
+      "The first follow-up MRI is at about 6 months, then yearly for 5 years, then every 2 years if stable.",
+      "Symptoms, clear growth, or swelling are the reasons to treat."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: incidental finding of calcified extra-axial brain mass",
-      "Key HPI features: A 41-year-old male is seen after a calcified extra-axial brain mass was found incidentally on imaging obtained for an unrelated reason. He has no new focal neurological symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Incidental Meningioma.",
+      "Chief Complaint: an abnormal spot found by chance on a head CT",
+      "Key HPI features: 41M referred because a head CT done 2 weeks ago, after he bumped his head in a minor car accident, showed a 1.4 cm calcified mass on the outside of the right frontal lobe. He felt well then and feels well now: no headache, seizure, weakness, numbness, vision or speech change, imbalance, memory or personality change, weight loss, or fever. No earlier brain scan exists to compare. No radiation to the head and no hormone treatment.",
+      "Objective/Exam findings: Vitals normal (BP 120/78). Visual fields full, optic discs sharp, cranial nerves normal. Strength 5/5, reflexes 2+ and symmetric, flexor plantar responses, normal sensation, coordination, and gait. No enlarged lymph nodes. Head CT: 1.4 cm densely calcified, well-defined extra-axial mass on the right frontal convexity, no edema or mass effect, most consistent with a small meningioma. No contrast MRI yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Incidental Meningioma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Malignant tumor (rare for meningioma) without completing a comprehensive diagnostic workup."
+      "\"Every brain tumor must come out.\" Many small meningiomas never need treatment.",
+      "\"Benign means no follow-up.\" Some grow, so scans are needed.",
+      "\"A seizure drug prevents trouble.\" It is given only after a seizure.",
+      "\"The bump on the head caused it.\" The bump only led to the scan."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New neurological symptoms."
+      "Closing the case after the CT without a contrast MRI or a follow-up plan.",
+      "Offering surgery or a biopsy now to a man without symptoms.",
+      "Blaming a new seizure or weakness on stress because the tumor is 'benign'.",
+      "Telling him it is cancer, or promising that it is harmless, before the MRI."
     ],
     "management_principles": [
-      "Plan for Incidental Meningioma: Reassure, serial brain MRI surveillance, surgery only if growing",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Contrast MRI within 4 weeks as the baseline, then one neurosurgery visit.",
+      "MRI at 6 months, yearly for 5 years, then every 2 years if stable.",
+      "Treat for symptoms, clear growth, or swelling.",
+      "No steroid and no antiseizure drug; review hormone use.",
+      "Explain what is known and what is not, and give clear reasons to call."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A tumor near the optic nerves, brainstem, or a large venous sinus needs earlier treatment and closer scans.",
+      "Several meningiomas or hearing loss suggest neurofibromatosis type 2.",
+      "In a patient with cancer elsewhere, a dural mass may be a metastasis."
     ],
     "source_refs": [
       {
@@ -64,24 +67,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of incidental finding of calcified extra-axial brain mass. HPI: benign slow-growing arachnoid cell tumor.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Incidental Meningioma.",
-    "assessment": "Condition highly suspicious for Incidental Meningioma.",
-    "plan": "Plan for Incidental Meningioma: Reassure, serial brain MRI surveillance, surgery only if growing. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "41M without symptoms, referred after a CT for a minor bump in a car accident 2 weeks ago showed a small calcified mass on the right side. No headache, seizure, weakness, vision, speech, balance, or personality change. No cancer, weight loss, or head radiation. No drugs or allergies, including contrast. No family history of brain tumors. Fears brain cancer and open surgery.",
+    "objective": "Vitals normal (BP 120/78). Visual fields full, optic discs sharp, cranial nerves normal. Strength 5/5, reflexes 2+ and symmetric, flexor plantar responses, normal sensation, coordination, and gait. No enlarged lymph nodes. Head CT: 1.4 cm densely calcified, well-defined extra-axial mass on the right frontal convexity, no edema or mass effect, most consistent with a small meningioma. No contrast MRI yet.",
+    "assessment": "Suspected small meningioma of the right frontal convexity, found by chance. It is outside the brain, well defined, heavily calcified, without swelling, and he has no symptoms; heavy calcification suggests slow growth. The minor accident did not cause it. A calcified dural metastasis, an osteoma, or another dural lesion is much less likely, and contrast MRI will check. Observation is the right first choice; surgery now would carry more risk than benefit.",
+    "plan": "1. Brain MRI with and without contrast within the next 4 weeks as the baseline: a dural tail, even enhancement, exact size, edema, and distance from the large vein (superior sagittal sinus). Check kidney function only if he has kidney disease; no contrast allergy. 2. One neurosurgery clinic visit after the MRI to agree on observation. No biopsy and no surgery now. 3. If the MRI fits a small meningioma: repeat contrast MRI 6 months after diagnosis, then every 12 months for 5 years, then every 2 years if it is stable and he has no symptoms. Compare with the first scan, not only the last one. 4. Think about treatment if it causes symptoms, grows clearly, develops swelling around it, or looks atypical. Surgery is first choice for an accessible convexity tumor; radiosurgery is an option for a small one if surgery is not suitable. 5. No dexamethasone (no swelling) and no antiseizure drug (no seizure). 6. Hormones: he takes none. Ask about testosterone, anabolic steroids, or progestin-type drugs, and advise him to check with us before starting any hormone, because some progestins are linked to meningioma. 7. Ask about hearing loss, skin lumps, or family tumors that suggest neurofibromatosis type 2; none are reported so far. 8. Tell him: 'This is most likely a meningioma, a growth from the lining of the brain. Most are benign and many never grow. It is not a scar from football, and you do not need surgery now. The MRI makes us more certain, and regular scans keep you safe.' Avoid promising that it is harmless. 9. He may work, drive, and exercise as usual. Ask about worry and sleep at the next visit; give written information and a contact person. 10. Call within days for a new persistent headache, or a slow change in strength, feeling, vision, or personality. Emergency department for a first seizure, or sudden weakness, numbness, or trouble with speech or vision. Result visit within 1 week after the MRI."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Incidental Meningioma",
-    "Select appropriate diagnostic workup for Incidental Meningioma",
-    "Implement evidence-based management plan: Reassure, serial brain MRI surveillance, surgery only if growing"
+    "Ask how the mass was found and check for headache, seizures, and changes in function",
+    "Explain an incidental brain finding honestly without causing panic",
+    "Plan a baseline contrast MRI and follow-up scans at set intervals",
+    "State which changes would lead to treatment"
   ],
   "teaching": {
-    "diagnosis": "Incidental Meningioma",
-    "one_liner": "A benign, slow-growing tumor of the meninges found incidentally, usually managed with surveillance rather than immediate surgery.",
+    "diagnosis": "Suspected Incidental Meningioma",
+    "one_liner": "A small calcified mass on the lining of the brain, found by chance in a man without symptoms, is most likely a meningioma; confirm with contrast MRI and watch it at set intervals.",
     "differentials": [
-      "Malignant tumor (rare for meningioma)"
+      "Dural metastasis",
+      "Osteoma of the skull",
+      "Calcified old subdural blood",
+      "Solitary fibrous tumor of the dura"
     ],
     "red_flags": [
-      "New neurological symptoms"
+      "First seizure — the tumor is irritating the brain; urgent MRI and neurosurgery",
+      "New weakness, vision, speech, or personality change — growth or swelling; urgent MRI",
+      "Clear growth or new swelling on MRI — possible higher grade; discuss treatment"
     ],
     "must_ask": [
       {
@@ -93,14 +102,14 @@
       },
       {
         "objective": "Symptoms",
-        "say": "Any headaches or seizures?",
+        "say": "Have you had any headaches, seizures, or blackouts?",
         "domains": [
           "associated_symptoms"
         ]
       },
       {
         "objective": "Neurological changes",
-        "say": "Any new weakness or vision changes?",
+        "say": "Have you noticed any weakness, or any change in your vision, speech, or memory?",
         "domains": [
           "associated_symptoms"
         ]
@@ -114,10 +123,190 @@
       },
       {
         "objective": "Growth",
-        "say": "Has anyone mentioned if it's grown?",
+        "say": "Have you ever had a brain scan before that we can compare with this one?",
         "domains": [
           "progression"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told there was an abnormal spot on my head CT, and the clinic told me to see a specialist to have it checked out.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The doctor told me they found a calcified lump about one point four centimeters in size on the right side of my head.",
+        "topic": "Abnormal finding on scan"
+      },
+      {
+        "answer": "Two weeks ago I had a very minor fender-bender and bumped my head, so the clinic did a CT scan just to be sure. I felt completely fine, but they noticed this lump by accident.",
+        "topic": "Circumstances of the scan"
+      },
+      {
+        "answer": "I have never had a brain CT or MRI before this in my life, so this is the very first time anyone has seen it.",
+        "topic": "Prior brain imaging"
+      },
+      {
+        "answer": "No, I haven't had any headaches, morning nausea, or vomiting at all.",
+        "topic": "Headache or nausea"
+      },
+      {
+        "answer": "No, I haven't noticed any weakness in my arms or legs, and no numbness or tingling anywhere.",
+        "topic": "Weakness or numbness"
+      },
+      {
+        "answer": "My vision is completely normal with no blurriness or double vision, and my speech has been totally clear.",
+        "topic": "Vision or speech changes"
+      },
+      {
+        "answer": "No, I have never had a seizure, shaking spells, or any blackouts.",
+        "topic": "Seizures or fainting"
+      },
+      {
+        "answer": "No, my balance has been steady and I haven't had any dizziness or trouble walking.",
+        "topic": "Dizziness or balance issues"
+      },
+      {
+        "answer": "My memory has been as sharp as usual, and my family hasn't noticed any personality changes.",
+        "topic": "Memory or behavior changes"
+      },
+      {
+        "answer": "No, I feel fine overall with no fever, chills, night sweats, or fatigue.",
+        "topic": "Fever chills or night sweats"
+      },
+      {
+        "answer": "No, my weight has been steady and my appetite is completely normal.",
+        "topic": "Weight changes or appetite"
+      },
+      {
+        "answer": "No chest pain, palpitations, shortness of breath, or leg swelling.",
+        "topic": "Chest pain or shortness of breath"
+      },
+      {
+        "answer": "No urinary difficulties, blood in my urine, or foamy urine.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No bone pain, joint pain, or history of broken bones.",
+        "topic": "Bone or joint pain"
+      },
+      {
+        "answer": "Just a few knocks playing high school football and that minor bump two weeks ago. I've never had a serious head injury, and I've never had radiation treatment to my head.",
+        "topic": "Prior head trauma or radiation"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and haven't been in contact with anyone who had it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "I figured that spot was probably just an old calcium deposit or scar tissue from when I hit my head playing high school football.",
+        "topic": "Patient thoughts on diagnosis"
+      },
+      {
+        "answer": "I'm worried sick that this lump is actually brain cancer and that a surgeon is going to have to cut my skull open.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I just want reassurance that it's harmless and that I can leave it alone without needing brain surgery.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses like high blood pressure, diabetes, or cholesterol problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never stayed overnight in a hospital.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medicines, foods, or contrast dyes.",
+        "topic": "Drug or other allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers a month with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my wife and our young son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had brain tumors, neurological conditions, or cancer at a young age.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 120/78 mmHg, pulse is 72 beats per minute, respiratory rate is 16 breaths per minute, and temperature is 36.6°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, well-groomed man in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light; visual fields are full to confrontation, and fundoscopy shows sharp disc margins without papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact bilaterally with symmetric facial expressions and normal extraocular movements.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Muscle bulk and tone are normal, with 5/5 strength in all muscle groups of the upper and lower extremities bilaterally.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact and symmetric sensation to light touch and pinprick throughout both arms and legs.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Biceps, triceps, patellar, and Achilles reflexes are 2+ bilaterally; plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and heel-to-shin testing are normal bilaterally; gait is steady, and Romberg sign is negative.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full range of motion; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or carotid bruits.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
       }
     ]
   }

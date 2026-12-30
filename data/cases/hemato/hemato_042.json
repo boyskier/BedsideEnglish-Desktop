@@ -6,11 +6,11 @@
   "patient_name": "Ms. Rivera",
   "age": 68,
   "gender": "female",
-  "chief_complaint": "elevated hemoglobin and hematocrit in heavy smoker",
-  "hpi_details": "A 68-year-old female presents to the clinic with elevated hemoglobin and hematocrit in heavy smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to secondary_polycythemia",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "a high red blood cell count on a routine checkup, with tiredness",
+  "hpi_details": "A 68-year-old female was called 3 days ago about a very high hemoglobin on a routine checkup; her counts were normal 2 years ago. For 2 to 3 months she has been tired. She gets breathless on stairs sooner than before and clears whitish phlegm in the morning. She has a mild dull headache and sometimes a warm face. She has smoked about 1 pack a day for 40 years and snores softly. No itching after warm water, stroke symptoms, chest pain, bleeding, coughing up blood, or weight loss.",
+  "ideas": "She thinks her blood is just too thick because she may not drink enough water and smokes every day.",
+  "concerns": "She is worried that the abnormal blood numbers mean her decades of smoking have finally caught up with her as lung cancer.",
+  "expectations": "She hopes to get a chest X-ray today and a simple prescription to thin her blood out.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Heavy smoker (~40 pack-year history), social alcohol use.",
@@ -35,39 +35,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Secondary Polycythemia evaluation and management",
+    "topic": "Suspected Secondary Polycythemia (heavy smoking, possible COPD) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Secondary Polycythemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Secondary Polycythemia emphasizes smoking cessation, oxygen therapy for COPD, and checking EPO level, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Secondary polycythemia is a response to low tissue oxygen or to extra erythropoietin; the marrow itself is healthy.",
+      "Carbon monoxide from cigarettes blocks oxygen on hemoglobin and also lowers plasma volume.",
+      "Erythropoietin is usually low in polycythemia vera and normal or high in secondary disease.",
+      "In women, hemoglobin above 16.0 g/dL or hematocrit above 48% that persists needs a workup."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: elevated hemoglobin and hematocrit in heavy smoker",
-      "Key HPI features: A 68-year-old female presents to the clinic with elevated hemoglobin and hematocrit in heavy smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Secondary Polycythemia.",
+      "Chief Complaint: a high red blood cell count on a routine checkup, with tiredness",
+      "Key HPI features: A 68-year-old female was called 3 days ago about a very high hemoglobin on a routine checkup; her counts were normal 2 years ago. For 2 to 3 months she has been tired. She gets breathless on stairs sooner than before and clears whitish phlegm in the morning. She has a mild dull headache and sometimes a warm face. She has smoked about 1 pack a day for 40 years and snores softly. No itching after warm water, stroke symptoms, chest pain, bleeding, coughing up blood, or weight loss.",
+      "Objective/Exam findings: BP 128/82, HR 76, RR 16, SpO2 94% on room air, temperature 36.6°C. Slightly red face and full conjunctival vessels. Expiration mildly prolonged with faint wheezes on both sides, no crackles. Heart sounds normal. Spleen not palpable, liver edge smooth. No cyanosis, clubbing, or edema. Pulses normal. Labs: hemoglobin 18.5 g/dL, hematocrit 56% (both critical).",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Secondary Polycythemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Polycythemia vera (primary) without completing a comprehensive diagnostic workup."
+      "\"SpO2 of 94% means her tissues get enough oxygen.\" The device cannot separate carboxyhemoglobin from oxyhemoglobin.",
+      "\"Heavy smoking explains it, so JAK2 is not needed.\" Smokers also get polycythemia vera.",
+      "\"Every hematocrit of 56% needs phlebotomy.\" In secondary disease it is only for symptoms, decided by Hematology.",
+      "\"Drinking more water will fix it.\" She already drinks well, and dehydration does not explain this level."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Symptoms of stroke or clot."
+      "Starting home oxygen without low oxygen on a blood gas.",
+      "Prescribing aspirin or an anticoagulant as a 'blood thinner' without a clear reason.",
+      "Relying on a normal chest X-ray to exclude lung cancer.",
+      "Missing a stroke warning because the headache is blamed on tension."
     ],
     "management_principles": [
-      "Plan for Secondary Polycythemia: Smoking cessation, oxygen therapy for COPD, check EPO level",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Repeat CBC, JAK2, erythropoietin, and carboxyhemoglobin.",
+      "Spirometry, sleep test, chest X-ray, and low-dose CT.",
+      "Quit date with varenicline or combined nicotine replacement.",
+      "Hematology visit within 2 weeks; no routine phlebotomy.",
+      "Clear stroke and clot warning advice."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If JAK2 is positive or erythropoietin is low, manage as polycythemia vera with a hematocrit goal below 45%.",
+      "Testosterone, SGLT2 inhibitors, and diuretics can also raise hematocrit; she takes none.",
+      "If spirometry and carboxyhemoglobin are normal, look for sleep apnea and for kidney or liver tumors."
     ],
     "source_refs": [
       {
@@ -77,26 +80,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of elevated hemoglobin and hematocrit in heavy smoker. HPI: chronic hypoxia driving erythropoietin production.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Secondary Polycythemia.",
-    "assessment": "Condition highly suspicious for Secondary Polycythemia.",
-    "plan": "Plan for Secondary Polycythemia: Smoking cessation, oxygen therapy for COPD, check EPO level. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "68F called 3 days ago about high hemoglobin on a routine checkup; counts normal 2 years ago. Tired for 2-3 months. More breathless on stairs, whitish morning phlegm. Mild dull headache and sometimes a warm face. No itching after warm water, stroke symptoms, chest pain, bleeding, coughing up blood, fever, or weight loss. Snores softly, no pauses in breathing seen. Drinks 5-6 cups of water a day. No medicines, diuretics, or hormones. No known lung, heart, or kidney disease, no allergies. Smokes 1 pack a day for 40 years, a drink once or twice a month. Lives at sea level with her husband, retired clerk. No family blood disease. Thinks of thick blood from little water and smoking, fears lung cancer, hopes for a chest X-ray today and a blood-thinning pill.",
+    "objective": "BP 128/82, HR 76, RR 16, SpO2 94% on room air, temperature 36.6°C. Slightly red face and full conjunctival vessels. Expiration mildly prolonged with faint wheezes on both sides, no crackles. Heart sounds normal. Spleen not palpable, liver edge smooth. No cyanosis, clubbing, or edema. Pulses normal. Labs: hemoglobin 18.5 g/dL, hematocrit 56% (both critical).",
+    "assessment": "High red cell mass (hemoglobin 18.5 g/dL, hematocrit 56%), suspected secondary polycythemia from smoking: carbon monoxide and possible undiagnosed COPD (wheeze, long expiration, morning phlegm, SpO2 94%). Normal spleen and no itching after warm water make polycythemia vera less likely but do not exclude it. DDx: polycythemia vera, sleep apnea, a tumor that makes erythropoietin (kidney or liver), low plasma volume. High hematocrit and smoking both raise clot risk. Lung cancer needs screening at her age and smoking history.",
+    "plan": "1. Repeat CBC with platelets this week, without a tight tourniquet and when she is well hydrated. Same time: JAK2 V617F mutation, serum erythropoietin, ferritin, creatinine, liver tests, calcium, and urinalysis for blood. Low erythropoietin or a JAK2 mutation points to polycythemia vera; a normal or high level supports a secondary cause. 2. Blood gas with carboxyhemoglobin (co-oximetry) today. A normal pulse oximeter can miss carbon monoxide, which it reads as oxygen. Ask about gas heaters at home too. 3. Chest X-ray today, as she hopes. Because an X-ray can miss early cancer, also order low-dose CT now: she is 68, still smokes, and has about 40 pack-years, so she qualifies for yearly screening. Coughing up blood, weight loss, or an abnormal X-ray would need a diagnostic CT instead. 4. Spirometry with a bronchodilator within 2 weeks for COPD. If confirmed, start a long-acting inhaler and pulmonary rehabilitation. Overnight oximetry or a sleep study, because she snores and is tired. 5. Home oxygen is not indicated at SpO2 94%. It is for resting PaO2 of 55 mmHg or less or SpO2 of 88% or less, or PaO2 of 56 to 59 mmHg with hematocrit of 55% or more. 6. Stopping smoking is the main treatment. Set a quit date with her. Varenicline 0.5 mg once a day for 3 days, 0.5 mg twice a day for 4 days, then 1 mg twice a day for 12 weeks, after a creatinine check; or a nicotine patch 21 mg a day with gum or lozenges. Add counseling and 1-800-QUIT-NOW. Tell her that the blood count often falls within weeks to months after quitting. 7. No routine phlebotomy, hydroxyurea, or anticoagulant: \"There is no simple pill that thins the blood back to normal. Treating the cause does it.\" The hematocrit goal below 45% is for polycythemia vera only. Phlebotomy is a Hematology decision if she has symptoms of thick blood, such as bad headache, blurred vision, or confusion. 8. Hematology visit within 2 weeks because hematocrit is 56%; faster if JAK2 is positive. If erythropoietin is high with no lung cause, order an abdominal ultrasound or CT for a kidney or liver tumor. 9. Lower clot risk: check lipids, HbA1c, and blood pressure; keep walking and drinking normally; avoid long periods of sitting. Vaccines: influenza, COVID-19, pneumococcal, and RSV. 10. Call 911 for face droop, arm weakness, speech trouble, chest pain, sudden breathlessness, or loss of vision. Same-day care for a swollen, painful leg or coughing up blood. Visit in 2 weeks for results and quitting support; CBC again 3 months after she stops smoking."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Secondary Polycythemia",
-    "Select appropriate diagnostic workup for Secondary Polycythemia",
-    "Implement evidence-based management plan: Smoking cessation, oxygen therapy for COPD, check EPO level"
+    "Separate secondary polycythemia from polycythemia vera with erythropoietin and JAK2",
+    "Look for carbon monoxide, COPD, sleep apnea, and lung cancer in a heavy smoker",
+    "Offer medicine and a quit date to stop smoking, and explain why no blood-thinning pill is needed"
   ],
   "teaching": {
-    "diagnosis": "Secondary Polycythemia",
-    "one_liner": "Chronic hypoxia — commonly from smoking or lung disease — drives excess erythropoietin production and red cell count, distinct from the JAK2-driven primary polycythemia vera.",
+    "diagnosis": "Suspected Secondary Polycythemia (heavy smoking, possible COPD)",
+    "one_liner": "Smoking raises carbon monoxide in the blood and can damage the lungs, so tissues get less oxygen and the kidneys release more erythropoietin. The body then makes too many red cells, unlike JAK2-driven polycythemia vera.",
     "differentials": [
       "Polycythemia vera (primary)",
       "Dehydration (relative polycythemia)",
       "Obstructive sleep apnea"
     ],
     "red_flags": [
-      "Symptoms of stroke or clot"
+      "Face droop, arm weakness, speech trouble, or loss of vision — stroke",
+      "Chest pain, sudden breathlessness, or a swollen painful leg — heart attack or clot",
+      "Coughing up blood, weight loss, or clubbing — lung cancer",
+      "Itching after warm water, a large spleen, or high platelets — polycythemia vera"
     ],
     "must_ask": [
       {
@@ -137,6 +143,210 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 94,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told after my routine health checkup that my red blood cell counts and hemoglobin came back unusually high.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The clinic called me three days ago saying my hemoglobin was way above normal and told me to get a detailed medical evaluation.",
+        "topic": "Screening test notification"
+      },
+      {
+        "answer": "My routine checkup two years ago had completely normal blood counts, so this is the very first time I have heard this.",
+        "topic": "Prior screening results"
+      },
+      {
+        "answer": "I fasted overnight, drank plenty of water, and was feeling rested when they drew my blood.",
+        "topic": "Circumstances of blood test"
+      },
+      {
+        "answer": "Over the past two or three months, I have noticed feeling more sluggish and tired throughout the day.",
+        "topic": "Fatigue and duration"
+      },
+      {
+        "answer": "I get mild dull tension in my head and occasional facial warmth, but no throbbing or severe spinning.",
+        "topic": "Headache and facial flushing"
+      },
+      {
+        "answer": "No, I do not get any skin itching or burning after taking a warm shower or bath.",
+        "topic": "Itching after warm shower"
+      },
+      {
+        "answer": "No, I have never had sudden weakness on one side, numbness, facial drooping, or slurred speech.",
+        "topic": "Symptoms of stroke or clot"
+      },
+      {
+        "answer": "No, I have not had any chest tightness, chest pain, or heart racing.",
+        "topic": "Chest pain or palpitations"
+      },
+      {
+        "answer": "I get winded faster when walking up stairs or hills, and I often clear a little whitish phlegm in the morning.",
+        "topic": "Shortness of breath and cough"
+      },
+      {
+        "answer": "No, I have not coughed up any blood or rusty spit.",
+        "topic": "Hemoptysis or blood in sputum"
+      },
+      {
+        "answer": "No, I have had no nosebleeds, bleeding gums, easy bruising, or red spots on my skin.",
+        "topic": "Bleeding or easy bruising"
+      },
+      {
+        "answer": "No, I have not had any fever, night sweats, or unintended weight loss.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "My husband says I snore softly on my back, but he has never seen me stop breathing or choke in my sleep.",
+        "topic": "Sleep symptoms and snoring"
+      },
+      {
+        "answer": "I feel chronically tired, but I do not nod off involuntarily during meals or while driving.",
+        "topic": "Daytime sleepiness"
+      },
+      {
+        "answer": "No doctor has ever formally diagnosed me with asthma, chronic bronchitis, or emphysema before.",
+        "topic": "Prior lung disease diagnosis"
+      },
+      {
+        "answer": "No, I have never had kidney stones, blood in my urine, or chronic kidney issues.",
+        "topic": "Kidney problems or hematuria"
+      },
+      {
+        "answer": "No, I live at sea level and have never lived at high altitudes or been exposed to carbon monoxide leaks.",
+        "topic": "High altitude or carbon monoxide"
+      },
+      {
+        "answer": "I drink five or six cups of water every day and eat balanced meals without skipping.",
+        "topic": "Hydration and fluid intake"
+      },
+      {
+        "answer": "No, I am not taking water pills, hormone treatments, anabolic steroids, or oral steroids.",
+        "topic": "Medications affecting blood counts"
+      },
+      {
+        "answer": "I have smoked one pack of cigarettes a day for about 40 years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I worked as a secretary in an accounting office until retirement, with no exposure to mine dust, silica, or asbestos.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I do not have high blood pressure, diabetes, heart disease, or kidney problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never undergone surgery or been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or environmental triggers.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "I drink half a glass of beer once or twice a month at social gatherings.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired clerk and live in an apartment with my husband.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "I went through menopause around age 51, and I have never broken any bones or lost noticeable height.",
+        "topic": "Menopause and bone health"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and have never been around anyone with active tuberculosis.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "No one in my family has had high red blood cells, blood cancers, early heart attacks, or strokes.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I figured my blood counts were high because I'm maybe not drinking enough water and I smoke a pack a day.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "With how long I've smoked, I'm scared to death that these high blood numbers mean lung cancer has finally caught up with me.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get a chest X-ray today and find out if there's a simple pill that can thin my blood back down.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 128/82 mmHg, heart rate is 76 beats per minute, respiratory rate is 16 breaths per minute, body temperature is 36.6°C, and oxygen saturation is 94% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Slightly ruddy facial complexion, alert and oriented, in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae show mild vascular fullness without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid is normal in size and texture with no nodules or tenderness.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly prolonged expiratory phase with faint scattered end-expiratory wheezes bilaterally, but no crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular heart rate and rhythm with normal heart sounds and no audible murmurs or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender with normal active bowel sounds.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is smooth and non-tender; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial and dorsalis pedis pulses are strong and symmetrical bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial pitting edema, digital clubbing, or peripheral cyanosis.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

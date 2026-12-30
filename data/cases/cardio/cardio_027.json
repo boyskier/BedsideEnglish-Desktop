@@ -8,9 +8,9 @@
   "gender": "male",
   "chief_complaint": "elevated cholesterol levels and high LDL on routine health check",
   "hpi_details": "A 23-year-old male presents to the clinic with elevated cholesterol levels and high LDL found incidentally on a routine health check. He is entirely asymptomatic and denies chest pain, calf pain, or visual symptoms.",
-  "ideas": "thinks it might be related to dyslipidemia",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "He thinks the high numbers are simply because he ate a greasy double cheeseburger and fries late the evening before his morning blood draw.",
+  "concerns": "He is worried that his arteries are already clogging up and that he will suffer a sudden, fatal heart attack like his uncle did in his thirties.",
+  "expectations": "He hopes to get practical diet advice and be allowed to retest his blood in a few months before having to consider taking prescription medication.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -59,38 +59,39 @@
   "clinical_knowledge": {
     "topic": "Dyslipidaemia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of severe isolated hypercholesterolaemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirming the complete lipid profile, assessing lifetime cardiovascular risk and secondary/familial causes, and initiating lifestyle therapy; statin intensity depends on LDL level and overall risk, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "An LDL of 226 mg/dL with normal triglycerides in a slim young man points to an inherited LDL disorder, not to diet.",
+      "Premature coronary disease in his father (48) and paternal uncle (35) makes familial hypercholesterolemia the leading diagnosis.",
+      "Risk depends on LDL level multiplied by years of exposure. Early statin treatment prevents events that a 10-year risk score would not show at 23.",
+      "It is usually autosomal dominant, so each first-degree relative has about a one in two chance of carrying it."
     ],
     "diagnostic_clues": [
       "Chief Complaint: elevated cholesterol levels and high LDL on routine health check",
       "Key HPI features: A 23-year-old male presents to the clinic with elevated cholesterol levels and high LDL found incidentally on a routine health check. He is entirely asymptomatic and denies chest pain, calf pain, or visual symptoms.",
-      "Objective/Exam findings: Examine for tendon xanthomas, xanthelasma, and corneal arcus (suggestive of familial hypercholesterolaemia); record BMI and waist circumference. Fasting lipid profile to classify the dyslipidaemia; TSH, HbA1c, and renal function to exclude secondary causes.",
+      "Objective/Exam findings: BP 118/76, HR 72, RR 14, SpO2 99%, temperature 36.6°C. BMI 22.9, waist 78 cm. No xanthelasma, corneal arcus or tendon xanthomas. Thyroid normal. No carotid bruits, peripheral pulses full. Fasting lipids: total cholesterol 298 mg/dL, LDL 226 mg/dL, HDL 48 mg/dL, triglycerides 120 mg/dL.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out severe hypercholesterolaemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Familial hypercholesterolaemia without completing a comprehensive diagnostic workup."
+      "\"The burger the evening before caused it.\" A meal mainly changes triglycerides, which are normal here. It hardly changes LDL.",
+      "\"No xanthomas means it is not familial.\" Many young patients have no physical signs.",
+      "\"At 23 his 10-year risk is low, so no tablets.\" Risk calculators do not apply to severe hypercholesterolemia and underestimate lifetime risk.",
+      "\"Diet and exercise will normalize it.\" They help, but they lower LDL far too little at this level."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Tendon xanthomas or a family history of heart attack under 55 — consider a familial cause."
+      "Sending him away for months of diet alone without explaining the need for a statin.",
+      "Failing to ask at what age his relatives had heart attacks.",
+      "Not testing thyroid function, kidney function and urine protein before calling it inherited.",
+      "Not telling his parents and siblings to have a lipid test."
     ],
     "management_principles": [
-      "Confirm the complete lipid profile and assess lifetime cardiovascular risk, secondary causes, and familial hypercholesterolaemia; recommend Mediterranean-style diet and regular exercise",
-      "Select statin therapy and intensity according to LDL level, confirmed diagnosis, and overall cardiovascular risk",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Start a high-intensity statin with lifestyle measures; do not wait for a 10-year risk score.",
+      "Exclude hypothyroidism, nephrotic syndrome, cholestasis and diabetes.",
+      "Recheck lipids after 1 to 3 months and add ezetimibe if LDL stays above goal.",
+      "Refer to a lipid clinic for genetic testing, and screen first-degree relatives."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If a secondary cause such as hypothyroidism is found, treat it first and repeat the lipids.",
+      "Very much higher LDL with xanthomas in childhood suggests the homozygous form, which needs specialist treatment early.",
+      "Chest pain on exertion in such a patient needs a cardiac assessment, even at this age."
     ],
     "source_refs": [
       {
@@ -100,15 +101,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of elevated cholesterol levels and high LDL on routine health check. HPI: dietary factors, genetics.",
-    "objective": "Examine for tendon xanthomas, xanthelasma, and corneal arcus (suggestive of familial hypercholesterolaemia); record BMI and waist circumference. Fasting lipid profile to classify the dyslipidaemia; TSH, HbA1c, and renal function to exclude secondary causes.",
-    "assessment": "Dyslipidaemia with elevated LDL reported; obtain the complete lipid profile before classifying the dyslipidaemia or selecting therapy.",
-    "plan": "Confirm the complete lipid profile and assess lifetime cardiovascular risk, secondary causes, and familial hypercholesterolaemia; recommend Mediterranean-style diet and regular exercise. Select statin therapy and intensity according to LDL level, confirmed diagnosis, and overall cardiovascular risk. Counsel patient."
+    "subjective": "23M with high total and LDL cholesterol found on a routine health check. No chest pain, calf pain or visual symptoms. He fasted more than 12 hours, but ate a greasy meal late the evening before and blames it. Father had a heart attack at 48 and takes cholesterol tablets; paternal uncle had very high cholesterol and died of a heart attack at 35. No medication, non-smoker. Fears a sudden heart attack; wants to try diet and retest before any tablets.",
+    "objective": "BP 118/76, HR 72, RR 14, SpO2 99%, temperature 36.6°C. BMI 22.9, waist 78 cm. No xanthelasma, corneal arcus or tendon xanthomas. Thyroid normal. No carotid bruits, peripheral pulses full. Fasting lipids: total cholesterol 298 mg/dL, LDL 226 mg/dL, HDL 48 mg/dL, triglycerides 120 mg/dL.",
+    "assessment": "Severe hypercholesterolemia (LDL 226 mg/dL with normal triglycerides) in a slim 23-year-old whose father and paternal uncle had premature coronary disease: suspected heterozygous familial hypercholesterolemia. Absent xanthomas do not exclude it at his age. One fatty meal does not explain this LDL. Exclude secondary causes: hypothyroidism, nephrotic syndrome, cholestatic liver disease, poorly controlled diabetes.",
+    "plan": "1. Explain that this pattern is probably inherited and lifelong, and that one burger does not cause it. 2. Exclude secondary causes: TSH, glucose or HbA1c, creatinine, urine protein and liver tests; repeat the fasting lipids with these tests. 3. Start a high-intensity statin now together with lifestyle measures: at an LDL of 190 mg/dL or more the indication does not depend on a 10-year risk score, and diet alone will not bring 226 mg/dL to goal. Respect his wish to try diet first by explaining why years of exposure matter, and decide together. 4. Recheck lipids and liver enzymes in 1 to 3 months; add ezetimibe if LDL stays above goal. 5. Refer to a lipid clinic for genetic testing and follow-up. 6. Cascade screening: his parents, brothers and sisters, and later his children, need a lipid test. 7. Diet low in saturated fat, regular exercise, no smoking. 8. Tell him to report severe muscle pain or dark urine on the statin, and to seek emergency care for chest pressure, breathlessness on exertion or fainting."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of severe isolated hypercholesterolemia (raised LDL with normal triglycerides)",
     "Select appropriate diagnostic workup for severe isolated hypercholesterolemia",
-    "Implement evidence-based management plan: assess lipid values and cardiovascular risk, address lifestyle, and select statin therapy when indicated"
+    "Implement the management plan: suspect familial hypercholesterolemia, exclude secondary causes, start a high-intensity statin with lifestyle measures, and arrange family screening"
   ],
   "teaching": {
     "diagnosis": "Dyslipidaemia",
@@ -197,6 +198,172 @@
         "domains": [
           "ideas"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I had a routine health checkup recently, and they told me my cholesterol and bad LDL cholesterol were high, so I came in to get evaluated.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "They told me my total cholesterol was around 300 and the bad LDL was over 220, but the other numbers were mostly normal.",
+        "topic": "Lipid panel results"
+      },
+      {
+        "answer": "Yes, I fasted for over twelve hours before the blood draw. But I had a greasy double cheeseburger and fries late the evening before, so I figure that's why the numbers are so high. No alcohol, though.",
+        "topic": "Fasting status before test"
+      },
+      {
+        "answer": "This was my very first time having a lipid panel checked, so I have never had abnormal numbers before or taken any cholesterol medicine.",
+        "topic": "Previous lipid screening"
+      },
+      {
+        "answer": "No, I never feel any chest tightness, chest pain, or shortness of breath, even when I jog or exercise hard.",
+        "topic": "Chest pain or shortness of breath"
+      },
+      {
+        "answer": "No, I have never experienced sudden numbness, weakness in my face or limbs, slurred speech, or vision loss in one eye.",
+        "topic": "Neurologic and vision symptoms"
+      },
+      {
+        "answer": "No, my calves never cramp or hurt when I walk, and my legs feel completely fine.",
+        "topic": "Calf pain and claudication"
+      },
+      {
+        "answer": "I don't have high blood pressure or diabetes, and I have never smoked cigarettes.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "My father had a heart attack at forty-eight and takes cholesterol pills. My uncle on my father's side had very high cholesterol and died of a heart attack at thirty-five.",
+        "topic": "Family history of early heart disease"
+      },
+      {
+        "answer": "No, I haven't noticed any yellowish lumps on my eyelids, knuckles, or back of my ankles.",
+        "topic": "Yellow skin deposits or tendon lumps"
+      },
+      {
+        "answer": "No, I have not felt unusually sensitive to cold, and I haven't had weight gain, dry skin, constipation, or excessive fatigue.",
+        "topic": "Hypothyroidism symptoms"
+      },
+      {
+        "answer": "No swelling in my face or legs, no foamy urine, and my skin or eyes have never turned yellow or itchy.",
+        "topic": "Kidney and liver symptoms"
+      },
+      {
+        "answer": "No, I do not take steroids, water pills, acne medication, psychiatric drugs, or any immune-suppressing medications.",
+        "topic": "Medications affecting lipids"
+      },
+      {
+        "answer": "I eat out sometimes and eat meat, but I don't eat an excessive amount of fried food, fast food, or sweets.",
+        "topic": "Dietary habits"
+      },
+      {
+        "answer": "I jog and go to the gym about two or three times a week, and my weight and waistline have stayed steady.",
+        "topic": "Physical activity and weight"
+      },
+      {
+        "answer": "No, I have never had sudden severe upper stomach pain that went to my back, or bad nausea and vomiting.",
+        "topic": "Severe abdominal pain"
+      },
+      {
+        "answer": "I know that elevated bad cholesterol can clog up arteries over the years and raise the risk of heart attacks or strokes.",
+        "topic": "Patient understanding of risk"
+      },
+      {
+        "answer": "I'm scared that my arteries might already be clogging up and I could drop dead from a sudden heart attack like my uncle did at thirty-five.",
+        "topic": "Concerns and worries"
+      },
+      {
+        "answer": "I'm hoping you can just give me some straightforward advice on what to eat and give me a few months to fix it naturally before we even talk about pills.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have never been diagnosed with any chronic medical conditions and have always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, herbal remedies, or dietary supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or other substances.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, usually two glasses of beer once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a software engineer at an IT firm and live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had a heart attack before fifty and has high cholesterol. His brother had very high cholesterol too and died of a heart attack at thirty-five. My mother has no major health issues.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.6°C, SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable, and well-nourished; height 175 cm, weight 70 kg, BMI 22.9 kg/m², waist circumference 78 cm.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "No xanthelasma on eyelids; no corneal arcus observed.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, smooth, and without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no heart murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No carotid bruits auscultated; radial, dorsalis pedis, and posterior tibial pulses are full and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, non-distended, with no hepatosplenomegaly or palpable abdominal aortic enlargement.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No tendon xanthomas noted on the extensor tendons of the hands or Achilles tendons; no eruptive xanthomas.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

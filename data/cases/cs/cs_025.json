@@ -7,7 +7,7 @@
   "age": 65,
   "gender": "male",
   "chief_complaint": "incidental finding of a 5.2 cm ascending thoracic aortic aneurysm on CT scan",
-  "hpi_details": "65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for chronic cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
+  "hpi_details": "65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for a lingering cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
   "ideas": "worried about aneurysm rupture and sudden death",
   "concerns": "anxious about needing open heart surgery",
   "expectations": "wants surgery timing explanation",
@@ -28,38 +28,41 @@
   "clinical_knowledge": {
     "topic": "Ascending Thoracic Aortic Aneurysm evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Ascending Thoracic Aortic Aneurysm is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Elective surgical repair is generally indicated at ≥5.5 cm (or ≥5.0 cm with bicuspid valve, connective tissue disease, or rapid growth), while smaller aneurysms are managed with blood pressure control and serial imaging.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Surgery is recommended at 5.5 cm or more, for symptoms, or for rapid growth. The 2022 ACC/AHA guideline also calls it reasonable at 5.0 cm or more when done by experienced surgeons in a multidisciplinary aortic team, so his 5.2 cm aneurysm is in the discussion zone.",
+      "Lower thresholds apply to Marfan or Loeys-Dietz syndrome and to a bicuspid valve with additional risk factors.",
+      "Most ascending aneurysms cause no symptoms until dissection or rupture. The absence of pain is not a sign of safety.",
+      "Rapid growth means 0.5 cm or more in one year, or 0.3 cm or more per year in two consecutive years. He has no earlier scan, so his growth rate is unknown."
     ],
     "diagnostic_clues": [
       "Chief Complaint: incidental finding of a 5.2 cm ascending thoracic aortic aneurysm on CT scan",
-      "Key HPI features: 65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for chronic cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Ascending Thoracic Aortic Aneurysm.",
+      "Key HPI features: 65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for a lingering cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
+      "Objective/Exam findings: BP 128/78 mmHg in the right arm and 126/76 mmHg in the left, HR 72 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Height 174 cm, weight 72 kg. No Marfanoid features. No diastolic murmur or ejection click, pulses 2+ and symmetric, no pulsatile abdominal mass. CT angiography: ascending aortic aneurysm 5.2 cm at maximum diameter, no dissection or rupture.",
       "Relevant background/PMH: Hypertension, Hyperlipidemia",
       "Current medications: Losartan 50mg daily, Atorvastatin 20mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Ascending Thoracic Aortic Aneurysm.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bicuspid aortic valve-associated aneurysm without completing a comprehensive diagnostic workup."
+      "\"Below 5.5 cm, surgery is never offered.\" At 5.0 cm or more it is reasonable at an experienced center, and genetic disease lowers the threshold further.",
+      "\"The aneurysm caused his cough.\" The cough followed a cold and has cleared. The aneurysm was an incidental finding.",
+      "\"He must stop all exercise.\" Regular walking is good for him. Heavy lifting and straining are what to avoid.",
+      "\"No pain means no danger.\" The first symptom of an ascending aneurysm can be a dissection, so size and growth decide treatment."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New chest or back pain — could indicate impending rupture or dissection."
+      "Sending him away with 'come back at 5.5 cm' and no aortic team review or date for repeat imaging.",
+      "Prescribing a fluoroquinolone for a cough or urinary infection when another antibiotic would work.",
+      "Treating new chest or back pain as muscle strain instead of a possible dissection.",
+      "Not checking for a bicuspid valve or family history, and so using the wrong surgical threshold."
     ],
     "management_principles": [
-      "Screen for bicuspid aortic valve and connective tissue disease features, and ask about family history of aneurysm or sudden death",
-      "Review CT measurements",
-      "Control blood pressure, generally to below 130/80 mmHg when tolerated, and reduce other cardiovascular risk factors"
+      "Confirm the diameter on gated CT angiography, and get an echocardiogram for bicuspid valve, aortic regurgitation and root size.",
+      "Refer to a multidisciplinary aortic team now to weigh elective repair at 5.2 cm against close surveillance.",
+      "If he is not operated on, repeat CT or MRI in 6 months, then every 6 to 24 months if stable.",
+      "Keep blood pressure below 130/80 mmHg with losartan, plus a beta-blocker if needed, and continue the statin.",
+      "Advise him about heavy lifting, fluoroquinolones, imaging for first-degree relatives, and calling emergency services for sudden chest or back pain."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If he needs cardiac surgery for another reason, the ascending aorta is replaced at a smaller diameter.",
+      "Any symptom attributable to the aneurysm is an indication for surgery whatever the size.",
+      "Height matters: the same diameter carries more risk in a very short person, so centers also use area-to-height ratios."
     ],
     "source_refs": [
       {
@@ -69,10 +72,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Ascending Thoracic Aortic Aneurysm. incidental finding of a 5.2 cm ascending thoracic aortic aneurysm on CT scan. 65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for chronic cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Ascending Thoracic Aortic Aneurysm.",
-    "assessment": "Incidental 5.2 cm ascending thoracic aortic aneurysm, currently asymptomatic and below the typical surgical threshold.",
-    "plan": "Review CT measurements and screen for bicuspid valve/connective tissue disease. Control blood pressure, generally to below 130/80 mmHg when tolerated, and reduce other cardiovascular risk factors. Discuss surgical indications (threshold typically >=5.5 cm unless high-risk features/growth rate) and schedule serial imaging."
+    "subjective": "65M presents for cardiothoracic surgery consultation after a chest CT scan ordered for a lingering cough revealed a 5.2 cm aneurysm in the ascending aorta. Denies chest pain, back pain, or hoarseness.",
+    "objective": "BP 128/78 mmHg in the right arm and 126/76 mmHg in the left, HR 72 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Height 174 cm, weight 72 kg. No Marfanoid features. No diastolic murmur or ejection click, pulses 2+ and symmetric, no pulsatile abdominal mass. CT angiography: ascending aortic aneurysm 5.2 cm at maximum diameter, no dissection or rupture.",
+    "assessment": "Asymptomatic 5.2 cm ascending thoracic aortic aneurysm in a patient with controlled hypertension, with no known connective tissue disease or family history and no earlier scan to show growth. It is below 5.5 cm, where surgery is clearly recommended, but at 5.0 cm or more elective repair is reasonable at an experienced aortic center.",
+    "plan": "1. Confirm the diameter on ECG-gated CT angiography, measured perpendicular to the vessel. Order a transthoracic echocardiogram to look for a bicuspid valve, aortic regurgitation and root size. Request any older chest imaging. 2. Discuss him at the multidisciplinary aortic team now. Surgery is recommended at 5.5 cm or more, for symptoms, or for rapid growth (0.5 cm in one year, or 0.3 cm per year in two consecutive years). At 5.0 cm or more it is reasonable when done by experienced surgeons, so elective repair and close surveillance are both options for him. A bicuspid valve with risk factors, a heritable aortic disease or a small body size favors earlier surgery. 3. If he chooses surveillance, repeat CT or MRI in 6 months, at the short end of the 6- to 12-month range, then every 6 to 24 months if stable. 4. Keep blood pressure below 130/80 mmHg. Continue losartan, add a beta-blocker if more control is needed, and continue atorvastatin. 5. Advise no heavy lifting or straining. Walking is fine. Tell him and his doctors to avoid fluoroquinolone antibiotics unless there is no alternative. 6. Recommend aortic imaging for his first-degree relatives. 7. Teach him to call emergency services at once for sudden chest, back or neck pain, fainting, weakness or breathlessness. 8. Answer his question: no emergency operation is needed today, but he and the team should compare the yearly risk of a tear with the risk of planned surgery."
   },
   "learning_objectives": [
     "Recognize clinical features and diagnostic criteria of Ascending Thoracic Aortic Aneurysm.",
@@ -82,7 +85,7 @@
   ],
   "teaching": {
     "diagnosis": "Ascending Thoracic Aortic Aneurysm",
-    "one_liner": "An enlarged, weakened section of the ascending aorta found incidentally on imaging, managed with strict blood pressure control and monitored for growth, with surgery typically considered around 5.5cm.",
+    "one_liner": "An enlarged, weakened section of the ascending aorta found incidentally on imaging. Treatment is blood pressure control, surveillance for growth and planned surgery: recommended at 5.5 cm or more, and reasonable from 5.0 cm at an experienced center.",
     "differentials": [
       "Bicuspid aortic valve-associated aneurysm",
       "Marfan or connective tissue disorder-associated aneurysm"
@@ -125,6 +128,208 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My doctor told me that a chest CT scan showed an enlarged main blood vessel in my chest, and referred me here to see a heart surgeon.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had a chest CT scan about two weeks ago because of a lingering cough, and the doctor said the main artery coming out of my heart is stretched to about 5.2 centimeters.",
+        "topic": "Details of abnormal test result"
+      },
+      {
+        "answer": "This was the first time in my life I have ever had a chest CT scan, so there are no older scans to compare with.",
+        "topic": "Previous imaging comparisons"
+      },
+      {
+        "answer": "I only had the scan because of a persistent dry cough after a mild cold. I was well rested and had not had coffee or heavy exertion before the scan.",
+        "topic": "Circumstances of the test"
+      },
+      {
+        "answer": "I check my blood pressure at home every morning, and it usually stays well controlled, around 125 to 130 over 80.",
+        "topic": "Home blood pressure monitoring"
+      },
+      {
+        "answer": "No, I have not had any chest pain, tightness, or pressure.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No, I haven't felt any tearing, ripping, or sharp pain between my shoulder blades or down my back.",
+        "topic": "Back pain"
+      },
+      {
+        "answer": "No, my breathing has been completely fine and I have not had any shortness of breath, even when walking.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, my voice has not become hoarse or raspy at all.",
+        "topic": "Voice changes or hoarseness"
+      },
+      {
+        "answer": "No, food and liquids go down normally without any pain or sticking sensation.",
+        "topic": "Difficulty swallowing"
+      },
+      {
+        "answer": "The cough was just a dry tickle from a cold, and it has actually cleared up over the last week. I never coughed up any blood or phlegm.",
+        "topic": "Cough and hemoptysis"
+      },
+      {
+        "answer": "No, I have not had any headaches, dizziness, fainting spells, vision changes, or numbness and weakness in my arms or legs.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, drenching night sweats, or unexplained weight loss.",
+        "topic": "Systemic symptoms"
+      },
+      {
+        "answer": "No, I don't have any pain with urination, weak stream, blood in my urine, or frequent night urination.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "My blood pressure was discovered in my mid-fifties and has been stable on one pill. I don't get sudden heart palpitations, heavy sweating, or severe leg cramps.",
+        "topic": "Secondary hypertension clues"
+      },
+      {
+        "answer": "I try to eat a low-salt diet and avoid overly greasy foods. I walk for about thirty minutes five days a week, and my weight has stayed steady.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products in my life. I also have never worked around asbestos or toxic industrial dust.",
+        "topic": "Smoking and toxic exposures"
+      },
+      {
+        "answer": "No, I have never broken any bones, lost height, or taken steroid medications.",
+        "topic": "Bone fractures and steroid history"
+      },
+      {
+        "answer": "I have never had tuberculosis and have never been around anyone sick with it. I also don't take any medicines that suppress my immune system.",
+        "topic": "Tuberculosis and immune status"
+      },
+      {
+        "answer": "I am terrified that this enlarged artery might suddenly burst open and kill me without warning.",
+        "topic": "Patient main worry"
+      },
+      {
+        "answer": "I am really scared about having to undergo open-chest heart surgery and what the recovery might look like.",
+        "topic": "Concerns about surgery"
+      },
+      {
+        "answer": "I want to know if I need to have an operation immediately, or if it is safe to just monitor it closely for now.",
+        "topic": "Expectations for consultation"
+      },
+      {
+        "answer": "I have high blood pressure and high cholesterol, both diagnosed about ten years ago. I don't have diabetes or heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was in my twenties, but I have had no other operations or hospital stays.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take losartan 50 milligrams once daily for my blood pressure and atorvastatin 20 milligrams once daily at bedtime for cholesterol.",
+        "topic": "Current prescription medications"
+      },
+      {
+        "answer": "I don't take pain relievers, cold medicines, herbal remedies, or dietary supplements.",
+        "topic": "Over the counter medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or CT contrast dye.",
+        "topic": "Drug and substance allergies"
+      },
+      {
+        "answer": "I only drink one glass of wine on holidays or special family dinners, perhaps once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am retired from an administrative desk job, and I live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure, but no one in my family has ever had an aortic aneurysm, ruptured blood vessel, or sudden cardiac death.",
+        "topic": "Family cardiovascular history"
+      },
+      {
+        "answer": "No one in my family is unusually tall, has loose joints, or has been diagnosed with Marfan syndrome or a connective tissue disease.",
+        "topic": "Family connective tissue disorder history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 128/78 mmHg in the right arm and 126/76 mmHg in the left arm; heart rate 72 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 98% on room air, and temperature 36.6 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears comfortable, well-nourished, and in no acute distress, with normal body habitus and no Marfanoid features.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Height 174 cm, weight 72 kg, body mass index 23.8 kg/m2, and waist circumference 84 cm.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical or supraclavicular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid is normal in size, smooth, non-tender, and moves freely with deglutition.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal chest wall symmetry without pectus excavatum, pectus carinatum, visible pulsations, or focal chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with no crackles, wheezing, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no aortic regurgitation diastolic murmur, ejection click, or gallop.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral radial, brachial, femoral, and dorsalis pedis pulses are 2+, symmetrical, and without radio-femoral delay.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Bowel sounds are normoactive; no bruits heard over the abdominal aorta, renal arteries, or femoral arteries.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, non-distended, with no palpable pulsating mass or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature without kyphosis or scoliosis, and no midline vertebral tenderness on palpation.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal anal sphincter tone; smooth, non-tender prostate without discrete nodules or palpable masses.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

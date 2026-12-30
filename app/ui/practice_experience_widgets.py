@@ -12,7 +12,7 @@ import tkinter as tk
 from typing import Callable
 
 from app.i18n import t
-from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH, set_experience
+from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH, KOREAN_CPX, set_experience
 from app.ui import dialogs, theme
 
 
@@ -24,11 +24,13 @@ def _bind_recursive(widget: tk.Widget, handler: Callable[[], None]) -> None:
 
 def build_experience_cards(parent: tk.Widget, on_select: Callable[[str], None],
                             scale: float = 1.0, compact: bool = False) -> tk.Frame:
-    """Render the "Patient & everyday English" / "Everyday English only" cards.
+    """Render the three practice-experience cards.
 
-    ``on_select`` is called with :data:`ALL_FEATURES` or
-    :data:`EVERYDAY_ENGLISH` when a card is clicked anywhere (the whole card is
-    the hit target, matching Android's clickable ``Card``).
+    "Patient & everyday English", "Everyday English only", and the Korean CPX
+    track. ``on_select`` is called with :data:`ALL_FEATURES`,
+    :data:`EVERYDAY_ENGLISH` or :data:`KOREAN_CPX` when a card is clicked
+    anywhere (the whole card is the hit target, matching Android's clickable
+    ``Card``).
     """
     p = theme.PALETTE
     s = scale
@@ -85,6 +87,19 @@ def build_experience_cards(parent: tk.Widget, on_select: Callable[[str], None],
           "Your history and spaced-repetition reviews always stay visible."),
         False,
     )
+    # Written in Korean on purpose, whatever the UI language: this track exists
+    # only for Korean medical students (Android `PracticeExperienceScreen`).
+    _card(
+        KOREAN_CPX,
+        "한국 의사국시 CPX (한국어)",
+        None,
+        "한국어 표준화 환자와 CPX 스테이션을 연습합니다. 병력청취, 신체진찰, 환자교육, "
+        "환자-의사 관계와 진단·계획을 채점합니다."
+        if not compact else "한국어 표준화 환자와 CPX 스테이션 연습, 의학 내용 채점.",
+        "국시 실기를 준비하는 한국 의대생용입니다. 영어 연습 기능은 숨겨집니다."
+        if not compact else "국시 실기를 준비하는 한국 의대생용입니다.",
+        False,
+    )
     return wrap
 
 
@@ -109,7 +124,7 @@ class PracticeExperiencePromptDialog:
         self.win.configure(bg=p["bg"])
         scale = dialogs.dpi_scale(self.win)
         self.win.resizable(False, False)
-        dialogs.place_window(self.win, parent, 440, 380, scale=scale)
+        dialogs.place_window(self.win, parent, 440, 480, scale=scale)
         self.win.protocol("WM_DELETE_WINDOW", self._not_now)
 
         tk.Label(self.win, text=t("practice_experience.prompt_title",

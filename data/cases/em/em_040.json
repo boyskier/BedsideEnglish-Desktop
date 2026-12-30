@@ -8,10 +8,10 @@
   "age": 62,
   "gender": "female",
   "chief_complaint": "sudden dyspnea, hypoxia, low BP after international flight",
-  "hpi_details": "A 62-year-old female presents to the clinic with sudden dyspnea, hypoxia, low bp after international flight. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to a massive pulmonary embolism",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 62-year-old female is brought to the ED with severe breathlessness that began suddenly about 2 hours ago, just after a 14-hour flight, and is getting worse. She has sharp right-sided chest pain on breathing in, a dry cough, a pounding heart, and nearly fainted when she stood up at baggage claim. Her right calf became swollen, tight, and crampy during the flight, when she stayed seated almost the whole time. No hemoptysis, fever, wheeze, or bleeding. No previous clots, recent surgery, hormone therapy, or blood thinners.",
+  "ideas": "She thinks the recirculated air on the plane gave her sudden severe pneumonia or that the exhaustion of the flight triggered a heart attack.",
+  "concerns": "She is terrified that she is having a fatal heart attack and will pass away before seeing the grandchildren she flew across the world to visit.",
+  "expectations": "She hopes to receive oxygen and have her heart checked so she can breathe comfortably and leave to stay with her family.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -41,37 +41,38 @@
   "clinical_knowledge": {
     "topic": "Massive Pulmonary Embolism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Massive Pulmonary Embolism is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Hypotension with suspected pulmonary embolism requires immediate resuscitation and urgent reperfusion-team assessment; bedside echocardiography or CT pulmonary angiography is chosen according to stability, and systemic thrombolysis or catheter/surgical reperfusion is considered promptly when no contraindication exists.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sudden breathlessness, near-fainting, and shock after long immobility, with one swollen calf, is pulmonary embolism until proven otherwise.",
+      "Sustained low blood pressure makes this a high-risk (massive) PE. The right ventricle is failing against the blocked arteries, which explains the raised neck veins, loud P2, and clear lungs.",
+      "She is too unstable to leave for CT. A bedside echocardiogram showing a severely dilated right ventricle and no pericardial effusion is enough to act on in this setting, so reperfusion must not wait for CT.",
+      "Anticoagulation stops new clot from forming but does not quickly open the artery. Shock therefore needs reperfusion: systemic thrombolysis, or catheter or surgical treatment if thrombolysis is contraindicated or fails."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden dyspnea, hypoxia, low BP after international flight",
-      "Key HPI features: A 62-year-old female presents to the clinic with sudden dyspnea, hypoxia, low bp after international flight. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Massive Pulmonary Embolism.",
+      "Key HPI features: A 62-year-old female is brought to the ED with severe breathlessness that began suddenly about 2 hours ago, just after a 14-hour flight, and is getting worse. She has sharp right-sided chest pain on breathing in, a dry cough, a pounding heart, and nearly fainted when she stood up at baggage claim. Her right calf became swollen, tight, and crampy during the flight, when she stayed seated almost the whole time. No hemoptysis, fever, wheeze, or bleeding. No previous clots, recent surgery, hormone therapy, or blood thinners.",
+      "Objective/Exam findings: Vitals: BP 84/52 mmHg, HR 118 bpm, RR 26/min, SpO2 86% on room air, T 36.6°C. Acutely distressed, sweating, using accessory muscles, with mild peripheral cyanosis. Jugular venous distension 6 cm above the sternal angle. Loud P2, no murmur. Lungs clear with normal percussion. Pulses weak and thready with cool extremities. Right calf warm, red, tender, and 3 cm larger than the left. Bedside echocardiogram: severely dilated right ventricle, RV/LV ratio 1.4, septal flattening, reduced right ventricular wall motion, no pericardial effusion.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Massive Pulmonary Embolism.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Myocardial infarction without completing a comprehensive diagnostic workup."
+      "\"Low blood pressure needs a lot of fluid.\" A large bolus stretches a failing right ventricle and can lower output further.",
+      "\"CT must confirm the diagnosis before treatment.\" In an unstable patient with this echo, waiting for CT can be fatal.",
+      "\"Clear lungs make a lung problem unlikely.\" Clear lungs with severe hypoxia are typical of PE."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hypotension with hypoxia."
+      "Sending her to the CT scanner while her blood pressure is 84/52 mmHg.",
+      "Treating a presumed heart attack or pneumonia and missing the swollen right calf.",
+      "Giving heparin alone and watching while shock continues.",
+      "Giving thrombolysis without a quick check for active bleeding, recent stroke, or recent major surgery.",
+      "Intubating without preparation: sedation and positive pressure can cause cardiac arrest in right heart failure."
     ],
     "management_principles": [
-      "Resuscitate immediately, obtain bedside echocardiography or CT pulmonary angiography according to stability, start anticoagulation when appropriate, and obtain urgent reperfusion-team assessment for thrombolysis or catheter/surgical reperfusion",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Resuscitate immediately with oxygen, cautious small-volume fluid, and an early vasopressor; large fluid boluses can worsen right-ventricular failure.",
+      "Start unfractionated heparin promptly when there is no contraindication, and confirm with CT pulmonary angiography if stable enough or bedside echocardiography if not.",
+      "Give systemic thrombolysis for sustained hypotension unless contraindicated, and use catheter-directed or surgical reperfusion when thrombolysis is contraindicated or fails.",
+      "Call the PE response team and critical care at presentation."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If her blood pressure were normal, CT pulmonary angiography would come first, and right ventricular strain alone would usually mean anticoagulation with close monitoring rather than routine full-dose thrombolysis.",
+      "In cardiac arrest from suspected PE, thrombolysis is given during resuscitation."
     ],
     "source_refs": [
       {
@@ -81,21 +82,26 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of sudden dyspnea, hypoxia, low BP after international flight. HPI: pulmonary embolism.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Massive Pulmonary Embolism.",
-    "assessment": "Condition highly suspicious for Massive Pulmonary Embolism.",
-    "plan": "Resuscitate immediately, obtain bedside echocardiography or CT pulmonary angiography according to stability, start anticoagulation when appropriate, and obtain urgent reperfusion-team assessment for thrombolysis or catheter/surgical reperfusion."
+    "subjective": "Chief Complaint: sudden dyspnea, hypoxia, low BP after international flight\n\nA 62-year-old female is brought to the ED with severe breathlessness that began suddenly about 2 hours ago, just after a 14-hour flight, and is getting worse. She has sharp right-sided chest pain on breathing in, a dry cough, a pounding heart, and nearly fainted when she stood up at baggage claim. Her right calf became swollen, tight, and crampy during the flight, when she stayed seated almost the whole time. No hemoptysis, fever, wheeze, or bleeding. No previous clots, recent surgery, hormone therapy, or blood thinners.",
+    "objective": "Vitals: BP 84/52 mmHg, HR 118 bpm, RR 26/min, SpO2 86% on room air, T 36.6°C. Acutely distressed, sweating, using accessory muscles, with mild peripheral cyanosis. Jugular venous distension 6 cm above the sternal angle. Loud P2, no murmur. Lungs clear with normal percussion. Pulses weak and thready with cool extremities. Right calf warm, red, tender, and 3 cm larger than the left. Bedside echocardiogram: severely dilated right ventricle, RV/LV ratio 1.4, septal flattening, reduced right ventricular wall motion, no pericardial effusion.",
+    "assessment": "High-risk (massive) pulmonary embolism with obstructive shock and hypoxia, most likely from a right leg deep vein thrombosis after a 14-hour flight. The echocardiogram shows acute right ventricular failure and no tamponade. She has reported no bleeding, surgery, or anticoagulant use that would rule out thrombolysis. Myocardial infarction, tension pneumothorax, and pneumonia are less likely.",
+    "plan": "1. Resuscitation area with continuous monitoring. Give high-flow oxygen, a cautious small-volume fluid trial only, and start a vasopressor early.\n2. Call the PE response team and critical care now.\n3. Start IV unfractionated heparin immediately; there is no contraindication in the history.\n4. Do not move her to CT while she is in shock. The bedside echocardiogram, the calf findings, and the history are enough to treat; obtain a 12-lead ECG at the bedside.\n5. Do a rapid check for contraindications (active bleeding, recent stroke, recent major surgery or head injury) and give systemic thrombolysis now for sustained hypotension.\n6. If thrombolysis is contraindicated or fails, go straight to catheter-directed or surgical reperfusion, with ECMO support where available.\n7. Admit to intensive care and watch for bleeding. Confirm with CT pulmonary angiography and leg ultrasound once she is stable, then plan long-term anticoagulation.\n8. Tell her in simple words that a clot from her leg is blocking blood flow in her lungs, that this is life-threatening but treatable, and that she cannot leave today. Contact her family."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Massive Pulmonary Embolism",
-    "Select appropriate diagnostic workup for Massive Pulmonary Embolism",
-    "Implement evidence-based management plan: Resuscitate unstable patients, confirm with appropriate urgent imaging, and obtain prompt reperfusion-team assessment alongside anticoagulation when appropriate"
+    "Recognize high-risk pulmonary embolism from sudden breathlessness, shock, raised neck veins, and a swollen calf after a long flight",
+    "Use bedside echocardiography instead of CT when the patient is too unstable to move",
+    "Support the right heart with oxygen, cautious fluid, and an early vasopressor, and start heparin immediately",
+    "Give systemic thrombolysis for sustained hypotension after a rapid contraindication check, with catheter or surgical treatment as backup"
   ],
   "teaching": {
     "diagnosis": "Massive Pulmonary Embolism",
     "one_liner": "A large clot in the pulmonary arteries causing sudden breathlessness and low blood pressure after a long flight.",
     "differentials": [
-      "Myocardial infarction"
+      "Myocardial infarction",
+      "Tension pneumothorax",
+      "Cardiac tamponade",
+      "Aortic dissection",
+      "Severe pneumonia with sepsis"
     ],
     "red_flags": [
       "Hypotension with hypoxia"
@@ -135,6 +141,181 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "84/52",
+      "hr": 118,
+      "rr": 26,
+      "spo2": 86,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I suddenly became terribly short of breath right after getting off an international flight, and I feel so weak and faint.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started suddenly about two hours ago right after our flight landed, and it has been getting worse ever since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "I am struggling to breathe even while sitting completely still, and any small movement makes me gasp for air.",
+        "topic": "Severity of breathlessness"
+      },
+      {
+        "answer": "It has been persistent and steadily worsening since it began, and I have never experienced anything like this before.",
+        "topic": "Course and prior episodes"
+      },
+      {
+        "answer": "Lying flat makes me feel like I am suffocating even more, but this just started a couple of hours ago so I haven't tried to sleep.",
+        "topic": "Orthopnea and nighttime symptoms"
+      },
+      {
+        "answer": "Any slight movement or taking a deep breath makes it worse, and resting has not helped at all.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I haven't noticed any whistling or wheezing noises when I breathe.",
+        "topic": "Wheezing or stridor"
+      },
+      {
+        "answer": "I have a dry, hacking cough that started with this shortness of breath, but no phlegm and no fever or chills.",
+        "topic": "Cough, sputum, and fever"
+      },
+      {
+        "answer": "I have a sharp, stabbing pain on the right side of my chest that gets much worse whenever I try to take a breath.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "My heart is pounding very fast, and I felt intensely lightheaded and almost blacked out when I stood up at baggage claim.",
+        "topic": "Palpitations and dizziness"
+      },
+      {
+        "answer": "No, I haven't coughed up any blood or pink-tinged mucus.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No, I haven't had swelling in both legs or any sudden weight gain recently.",
+        "topic": "Bilateral leg swelling and weight gain"
+      },
+      {
+        "answer": "My right calf felt swollen, tight, and crampy yesterday during our fourteen-hour flight from Europe, where I remained seated almost the entire time.",
+        "topic": "Unilateral leg swelling and flight history"
+      },
+      {
+        "answer": "I feel completely exhausted and drained, but I have not had pale skin, black tarry stools, or any unusual bleeding.",
+        "topic": "Fatigue, pallor, and bleeding"
+      },
+      {
+        "answer": "I feel very frightened and anxious because I cannot catch my breath, but I have no tingling or numbness around my lips or hands.",
+        "topic": "Anxiety and perioral numbness"
+      },
+      {
+        "answer": "No, I have never had heart attacks, heart failure, asthma, or COPD, and I don't use any inhalers.",
+        "topic": "Prior cardiopulmonary disease"
+      },
+      {
+        "answer": "No, I worked in an office as an accountant and have never been exposed to industrial dust, asbestos, birds, or mold.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I am not taking any blood pressure pills, painkillers, chemotherapy, or heart rhythm medicines like amiodarone.",
+        "topic": "Breathlessness-inducing medications"
+      },
+      {
+        "answer": "No, I went through menopause over ten years ago and have never taken hormone replacement therapy or birth control pills.",
+        "topic": "Hormone therapy"
+      },
+      {
+        "answer": "I thought maybe I picked up a bad lung infection from the airplane air, or the long flight put too much strain on my heart. I'm terrified that my heart is giving out and I won't even get to see my grandchildren after traveling all this way.",
+        "topic": "Patient's thoughts and concerns"
+      },
+      {
+        "answer": "I have always been healthy with no high blood pressure, diabetes, or other chronic conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, major injuries, or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional glass of wine at social gatherings, once or twice a month at most.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired accountant and live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of blood clots, pulmonary embolism, heart problems, or early deaths.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 84/52 mmHg, pulse 118 beats/min, respiratory rate 26 breaths/min, temperature 36.6 °C, and oxygen saturation 86% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears acutely distressed, tachypneic, diaphoretic, using accessory neck muscles to breathe, with mild peripheral cyanosis and no digital clubbing.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous distension present at 6 cm above the sternal angle at a 45-degree angle.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with no chest wall tenderness or subcutaneous emphysema.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant percussion notes throughout all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally in all lung zones with no wheezing, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Rapid regular rhythm with an accentuated pulmonic component of the second heart sound (loud P2); no murmurs or third heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial and dorsalis pedis pulses are rapid, thready, and weak bilaterally, with cool distal extremities.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No bilateral dependent pitting edema; swelling is isolated to the right lower leg.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Right calf is warm, erythematous, swollen with a 3 cm larger circumference than the left, and distinctly tender to palpation.",
+        "maneuver": "calf_exam",
+        "response": "pain"
       }
     ]
   }

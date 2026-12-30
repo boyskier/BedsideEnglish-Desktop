@@ -25,36 +25,39 @@
   "clinical_knowledge": {
     "topic": "Acute Pericarditis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Pericarditis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes first-line high-dose NSAID therapy combined with colchicine to prevent recurrence, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sharp pain that is worse lying flat and breathing in, better leaning forward, with a friction rub and diffuse concave ST elevation with PR depression, is acute pericarditis.",
+      "An NSAID relieves pain and inflammation. Colchicine for 3 months lowers the chance of recurrence, so both are given from the start.",
+      "A small effusion is common and does not need drainage. A raised troponin means that the heart muscle may also be inflamed and needs a repeat sample."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sharp central chest pain that is worse when lying flat and relieved by sitting forward",
       "Key HPI features: 24-hour history of sharp, pleuritic, retrosternal chest pain of sudden onset. The pain is 8/10 when lying supine in bed and taking deep breaths, but improves significantly to 3/10 when sitting upright and leaning forward. Experienced a sore throat, low-grade fever, and generalized muscle aches 10 days ago. Denies radiation to the jaw or left arm, and denies exertional worsening.",
-      "Objective/Exam findings: Auscultate heart: superficial, scratchy, high-pitched pericardial friction rub heard best at the left lower sternal border with patient leaning forward in expiration. ECG: widespread, diffuse ST-segment elevations with upward concavity (saddle-shaped) across multiple leads, plus PR-segment depression in limb leads (and PR elevation in aVR). Bloods: CRP, ESR, troponin (mild elevation possible if myopericarditis), FBC. Echocardiogram to exclude pericardial effusion.",
+      "Objective/Exam findings: BP 120/78, HR 82, RR 16, SpO2 99%, temperature 37.5°C. Sits leaning forward. Scratchy, high-pitched pericardial friction rub at the left lower sternal border, louder leaning forward in expiration. JVP normal, lungs clear, chest wall non-tender, calves normal. ECG: diffuse concave ST elevation with PR depression, and PR elevation in aVR. CRP 86 mg/L, high-sensitivity troponin T 18 ng/L (reference 0-14). Echocardiogram: 6 mm circumferential effusion, normal biventricular function, no tamponade.",
       "Relevant background/PMH: none, no cardiovascular risk factors, no prior hospitalizations",
       "Current medications: paracetamol 1g PRN with minimal relief"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Pericarditis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to ST-elevation myocardial infarction without completing a comprehensive diagnostic workup."
+      "\"ST elevation always means a heart attack.\" Here it is diffuse and concave with PR depression and no reciprocal change in the opposite leads, which fits pericarditis.",
+      "\"He can take painkillers and stop when he feels better.\" Stopping early or omitting colchicine increases recurrence. Continue until symptoms and CRP settle.",
+      "\"He is fit, so he can keep running.\" Exercise during active inflammation risks arrhythmia and recurrence."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Breathlessness with distended neck veins — suggests tamponade."
+      "Giving fibrinolysis or anticoagulation for a presumed STEMI. It can cause bleeding into the pericardium.",
+      "Ignoring the raised troponin and allowing sport, when myocarditis can cause fatal arrhythmia during exercise.",
+      "Starting steroids first line when he can take an NSAID and colchicine.",
+      "Missing tamponade: breathlessness, raised neck veins and falling blood pressure need an urgent echocardiogram."
     ],
     "management_principles": [
-      "First-line therapy: high-dose NSAID (e.g., ibuprofen 600mg TDS or aspirin 750mg TDS for 1-2 weeks with PPI gastroprotection) combined with colchicine 0.5mg BID for 3 months to prevent recurrence"
+      "Ibuprofen 600 mg or aspirin 750 mg three times daily for 1-2 weeks with a proton pump inhibitor, then taper as CRP falls.",
+      "Colchicine 0.5 mg twice daily for 3 months to prevent recurrence, with a lower dose for light patients.",
+      "Repeat ECG and troponin before discharge. Admit if troponin rises, or if there is arrhythmia, high fever, a large effusion or tamponade.",
+      "No running or competitive sport for at least 1 month and until symptoms, CRP, ECG and echocardiogram are normal. If the heart muscle is inflamed too (raised troponin), stop sport for 3-6 months.",
+      "Review within one week and give clear advice to return for breathlessness, fainting or neck swelling."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "High fever, slow onset, large effusion, immunosuppression, anticoagulant treatment or no response to an NSAID after a week call for admission and a search for a specific cause.",
+      "After a recent myocardial infarction aspirin is preferred to other NSAIDs.",
+      "NSAIDs and colchicine need dose changes or alternatives in kidney disease."
     ],
     "source_refs": [
       {
@@ -65,9 +68,9 @@
   },
   "reference_soap": {
     "subjective": "32M presents with acute pleuritic, postural retrosternal chest pain (worse supine, relieved by sitting forward) preceded by an upper respiratory tract infection 10 days ago.",
-    "objective": "Auscultate heart: superficial, scratchy, high-pitched pericardial friction rub heard best at the left lower sternal border with patient leaning forward in expiration. ECG: widespread, diffuse ST-segment elevations with upward concavity (saddle-shaped) across multiple leads, plus PR-segment depression in limb leads (and PR elevation in aVR). Bloods: CRP, ESR, troponin (mild elevation possible if myopericarditis), FBC. Echocardiogram to exclude pericardial effusion.",
-    "assessment": "Acute viral/idiopathic pericarditis. DDx: acute ST-elevation myocardial infarction (differentiated by diffuse vs territorial ST elevation and PR depression), pulmonary embolism, costochondritis, pneumothorax.",
-    "plan": "First-line therapy: high-dose NSAID (e.g., ibuprofen 600mg TDS or aspirin 750mg TDS for 1-2 weeks with PPI gastroprotection) combined with colchicine 0.5mg BID for 3 months to prevent recurrence. Restrict competitive sports/strenuous exercise until symptom and biomarker resolution. Baseline echocardiogram to rule out effusion."
+    "objective": "BP 120/78, HR 82, RR 16, SpO2 99%, temperature 37.5°C. Sits leaning forward. Scratchy, high-pitched pericardial friction rub at the left lower sternal border, louder leaning forward in expiration. JVP normal, lungs clear, chest wall non-tender, calves normal. ECG: diffuse concave ST elevation with PR depression, and PR elevation in aVR. CRP 86 mg/L, high-sensitivity troponin T 18 ng/L (reference 0-14). Echocardiogram: 6 mm circumferential effusion, normal biventricular function, no tamponade.",
+    "assessment": "Acute pericarditis, probably viral or idiopathic, with a small effusion and no tamponade. The troponin is only slightly raised with normal ventricular function, so mild myocardial involvement (myopericarditis) must be checked with a repeat sample. No high fever, large effusion, immunosuppression, trauma or anticoagulant use. DDx: ST-elevation myocardial infarction (territorial ST elevation with reciprocal change), pulmonary embolism, pneumothorax, costochondritis.",
+    "plan": "1. Repeat ECG and troponin before he leaves. Admit for monitoring if troponin rises, ventricular function falls, or there is arrhythmia, high fever, a larger effusion or signs of tamponade. 2. High-dose NSAID with a proton pump inhibitor: ibuprofen 600 mg three times daily or aspirin 750 mg three times daily for 1-2 weeks, then taper as symptoms and CRP settle. Check kidney function first. 3. Colchicine 0.5 mg twice daily for 3 months to prevent recurrence (a lower dose for light patients). Warn about diarrhea and drug interactions. 4. Do not use steroids first line, because they increase recurrence. 5. No running or sport for at least 1 month and while there are symptoms or raised markers, and for 3-6 months if the raised troponin means that the heart muscle is inflamed. He may return to marathon training only after symptoms have gone, CRP, ECG and echocardiogram are normal, and a clinician has agreed. 6. Review within one week with CRP and a clinical check, and repeat the echocardiogram if symptoms persist. 7. Explain that the pain is inflammation of the sac around the heart, not a blocked artery. Come back at once for breathlessness, fainting, neck swelling, palpitations or fever that climbs."
   },
   "learning_objectives": [
     "Differentiate pericarditis pain from myocardial infarction based on postural relief (sitting forward) and pleuritic nature",
@@ -167,6 +170,202 @@
           "breathless",
           "short"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 82,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37.5
+    },
+    "history": [
+      {
+        "answer": "Doctor, I have had a sharp, stabbing pain right in the middle of my chest since yesterday.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started suddenly yesterday morning, about 24 hours ago, while I was resting at home.",
+        "topic": "Onset and initial activity"
+      },
+      {
+        "answer": "It is right in the center of my chest, directly behind my breastbone.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "It feels sharp and stabbing, almost like a knife piercing into my chest.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "No, the pain stays right in the middle and does not spread to my jaw, left arm, or back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It has been constant for the past 24 hours, rather than coming and going in spells.",
+        "topic": "Duration and pattern"
+      },
+      {
+        "answer": "When I lie flat on my back it reaches an 8 out of 10, but leaning forward drops it to about a 3.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Walking around does not make it worse, but trying to lie down flat in bed makes it agonizing.",
+        "topic": "Exertion and rest"
+      },
+      {
+        "answer": "Taking a deep breath or coughing makes it much sharper, and lying flat is awful, while leaning forward brings clear relief.",
+        "topic": "Breathing and posture changes"
+      },
+      {
+        "answer": "No, pressing on my ribs or breastbone does not trigger or worsen the pain at all.",
+        "topic": "Chest wall tenderness"
+      },
+      {
+        "answer": "Eating does not affect it, and I have not had acid reflux, sour tastes, or pain when swallowing.",
+        "topic": "Relation to meals and swallowing"
+      },
+      {
+        "answer": "I feel like I cannot take a deep breath because of the sharp stab, but I am not short of breath otherwise.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I have not had any cold sweats, nausea, vomiting, dizziness, or lightheadedness.",
+        "topic": "Associated autonomic symptoms"
+      },
+      {
+        "answer": "I do not have a cough or phlegm right now, though I felt feverish and warm last week.",
+        "topic": "Fever, cough, and phlegm"
+      },
+      {
+        "answer": "About ten days ago, I had a bad sore throat, mild fever, and muscle aches all over.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "No, neither leg is swollen or sore, and I have not had surgery, long flights, or prolonged bed rest.",
+        "topic": "Leg swelling and clot risks"
+      },
+      {
+        "answer": "No, there are no rashes, redness, or blisters anywhere on my chest or back.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I am anxious about my heart, but I have not had sudden panic attacks, trembling, or numbness in my hands.",
+        "topic": "Anxiety and panic symptoms"
+      },
+      {
+        "answer": "I do not have high blood pressure, diabetes, or high cholesterol, and I have never smoked.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I have never felt chest pain like this before, and I have never had any heart tests or procedures.",
+        "topic": "Previous cardiac history"
+      },
+      {
+        "answer": "No, I have not had any chest injuries, heavy physical blows, or unusual upper-body strain.",
+        "topic": "Chest trauma or heavy strain"
+      },
+      {
+        "answer": "I wonder if that viral infection from last week somehow spread into my lungs or ribs.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I am terrified that I might be having a heart attack, even though I am young and fit.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I am hoping to get a chest X-ray and effective pain medication so I can sleep lying down.",
+        "topic": "Patient expectations for visit"
+      },
+      {
+        "answer": "I have never had any chronic medical conditions or health problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I took one gram of paracetamol yesterday and again today, but it gave me minimal relief.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially on weekends, usually two or three beers with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a secondary school teacher, live with my partner, and run marathons regularly.",
+        "topic": "Occupation and lifestyle"
+      },
+      {
+        "answer": "Both my parents are healthy, and there is no family history of early heart disease or sudden cardiac death.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 82 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 99% on ambient air, temperature 37.5°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, oriented, sitting upright and leaning forward with comfortable appearance, but visibly hesitant to recline flat; no diaphoresis or pallor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal jugular venous pressure without elevation, distension, or abnormal waveforms.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is intact with no erythema, rash, or grouped vesicles along the chest wall.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Chest expansion is symmetrical without focal tenderness or reproduction of pain upon palpation over the sternum, costochondral junctions, or ribs.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Percussion notes are resonant and symmetric across all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Vesicular breath sounds are clear bilaterally with no crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Superficial, scratchy, high-pitched pericardial friction rub heard loudest at the left lower sternal border with the patient leaning forward in expiration; regular rate and rhythm with no murmurs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender to light and deep palpation throughout the epigastrium and all quadrants, with no guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are soft, non-tender, and symmetrical without swelling, warmth, or cord-like firmness.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

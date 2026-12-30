@@ -6,48 +6,49 @@
   "patient_name": "Ms. Carter",
   "age": 42,
   "gender": "female",
-  "chief_complaint": "constant severe spinning vertigo lasting 3 days post-cold",
+  "chief_complaint": "constant, severe spinning for three days after a cold",
   "hpi_details": "42-year-old female presents with acute, constant, severe spinning vertigo accompanied by nausea and vomiting for the past 3 days. It is present even when she is completely still. She recovered from a viral upper respiratory infection 1 week ago. Denies hearing loss, tinnitus, or focal weakness.",
-  "ideas": "thinks it might be related to vestibular_neutritis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks a balance crystal came loose in her inner ear or that congestion from her recent cold backed up into her head.",
+  "concerns": "She is worried she might be having a stroke or brain aneurysm because the spinning is so constant and violent.",
+  "expectations": "She hopes to receive a quick-acting injection or pill to halt the spinning and nausea so she can get back home to care for her family.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Vestibular Neuritis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Vestibular Neuritis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes a short corticosteroid (Methylprednisolone) taper, short-term vestibular suppressants, and early vestibular rehabilitation, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "One balance nerve suddenly sends less signal, so the brain feels constant turning. Hearing stays normal because the hearing nerve is spared.",
+      "HINTS is used only while the spinning and nystagmus are present. All three signs must point to the ear: catch-up saccade, nystagmus in one direction, and no skew.",
+      "The brain learns to correct the balance within weeks. Movement helps this, and sedating medicines slow it."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: constant severe spinning vertigo lasting 3 days post-cold",
+      "Chief Complaint: constant, severe spinning for three days after a cold",
       "Key HPI features: A 42-year-old female presents with acute, constant, severe spinning vertigo accompanied by nausea and vomiting for 3 days after a viral upper respiratory infection, without hearing loss, tinnitus, or focal weakness.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Vestibular Neuritis.",
+      "Objective/Exam findings: BP 120/78 lying and 118/76 standing, HR 76, temperature 36.7 C, SpO2 99%. Ears normal, hearing equal on both sides. HINTS: nystagmus beats only to the left, catch-up saccade when the head turns to the right, no skew. Dix-Hallpike negative. Cranial nerves and limb coordination normal. Sways and drifts to the right but can walk alone.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Vestibular Neuritis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Labyrinthitis (has hearing loss) without completing a comprehensive diagnostic workup."
+      "\"An abnormal head impulse test is a bad sign.\" In constant spinning, the abnormal test points to the ear. A normal test is the worrying one.",
+      "\"It gets worse when she moves, so it is loose crystals.\" Crystal vertigo stops within about a minute when the head is still. Hers never stops.",
+      "\"A normal CT rules out a stroke.\" CT often misses strokes at the back of the brain. MRI is the right test, and even MRI can miss a small stroke in the first 48 hours."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any neurological deficit — would suggest a central cause instead."
+      "Telling her that it is the ear without doing HINTS and watching her walk.",
+      "Using the Epley maneuver for constant spinning.",
+      "Continuing meclizine or other sedating medicines for weeks.",
+      "Sending her home when she cannot drink or walk safely."
     ],
     "management_principles": [
-      "Plan for Vestibular Neuritis: Methylprednisolone, vestibular suppressants short-term, rehab",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Ondansetron and IV fluids now.",
+      "Meclizine 25 mg as needed for 2-3 days at most.",
+      "Discuss steroids today: weak evidence, best within 3 days.",
+      "Early balance exercises and vestibular physical therapy.",
+      "No driving; review within a week; emergency care for stroke signs."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "One HINTS sign that points to the brain, or being unable to stand: stroke team and MRI at once.",
+      "New hearing loss with spinning can be labyrinthitis or a stroke of the inner ear artery, and needs urgent assessment.",
+      "Avoid steroids or watch closely with diabetes, active infection, or stomach ulcers. She has none of these."
     ],
     "source_refs": [
       {
@@ -57,25 +58,25 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: constant severe spinning vertigo lasting 3 days post-cold\n\n42-year-old female presents with acute, constant, severe spinning vertigo accompanied by nausea and vomiting for the past 3 days. It is present even when she is completely still. She recovered from a viral upper respiratory infection 1 week ago. Denies hearing loss, tinnitus, or focal weakness.",
-    "objective": "Vitals normal. Positive spontaneous horizontal-torsional nystagmus beating away from the affected side. Normal hearing to gross testing. Head Impulse Test is positive (abnormal saccade) on the affected side. No focal neurological deficits.",
-    "assessment": "Vestibular Neuritis.",
-    "plan": "Prescribe a short course of oral corticosteroids (Methylprednisolone taper). Provide symptomatic vestibular suppressants (Meclizine or Promethazine) strictly for the first 48-72 hours only, then discontinue to allow central vestibular compensation. Encourage early vestibular rehabilitation."
+    "subjective": "42F with constant, severe spinning for 3 days that began suddenly on waking, about a week after a cold. It never stops, even when she lies still, and is worse when she moves her head. Nausea, vomited 3-4 times, only small sips of water. Drifts to the right and holds onto furniture. No hearing loss, ringing, headache, neck pain, double vision, slurred speech, weakness, or numbness. No stroke risk factors, migraine, medicines, or allergies. Not pregnant. Fears a stroke. Wants a fast medicine and to go home to her children.",
+    "objective": "BP 120/78 lying and 118/76 standing, HR 76, temperature 36.7 C, SpO2 99%. Ears normal, hearing equal on both sides. HINTS: nystagmus beats only to the left, catch-up saccade when the head turns to the right, no skew. Dix-Hallpike negative. Cranial nerves and limb coordination normal. Sways and drifts to the right but can walk alone.",
+    "assessment": "Vestibular neuritis of the right side. All three HINTS signs point to the ear, not the brain. No hearing loss, neurological signs, or stroke risk factors. She drinks very little and is at risk of dehydration and falls.",
+    "plan": "1. Answer her fear first: the three eye tests, normal speech, strength, and coordination point to the inner ear nerve, not to a stroke. This is why she does not need a head CT, which often misses a stroke of this kind. 2. Now: ondansetron 4 mg IV for the vomiting and IV fluids, because she takes only sips. Let her go home when she can drink and walk safely. 3. Meclizine 25 mg by mouth every 6-8 hours if needed, for 2-3 days at most, then stop. It causes sleepiness, and longer use slows the recovery of balance. 4. Steroids are optional. Methylprednisolone 100 mg a day, reduced over 3 weeks, improved balance tests in one trial when started within 3 days, so she must decide today. Studies do not show that patients feel better in the long term. 5. Start balance exercises as soon as the vomiting stops: get up, walk with help, and turn the head while looking at a fixed point. Refer her to vestibular physical therapy. 6. No driving, ladders, or bathing alone until the spinning has gone. Her husband or a teenager should walk with her at first. 7. Explain the course: the worst spinning settles in days, and unsteadiness can last for weeks. 8. Review within a week. Call 911 for new severe headache, double vision, slurred speech, weakness, numbness, new hearing loss, or if she cannot stand. Same-day care if she cannot keep fluids down."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Vestibular Neuritis",
-    "Select appropriate diagnostic workup for Vestibular Neuritis",
-    "Implement evidence-based management plan: Methylprednisolone, vestibular suppressants short-term, rehab"
+    "Tell constant spinning for days from short spinning with head movement, and ask about hearing and stroke signs",
+    "Do and explain the HINTS tests, and know when they point to a stroke",
+    "Treat the vomiting, limit meclizine to 2-3 days, start balance exercises early, and give clear danger signs"
   ],
   "teaching": {
     "diagnosis": "Vestibular Neuritis",
-    "one_liner": "Viral inflammation of the vestibular nerve causing constant, severe vertigo lasting days after a cold, without hearing loss.",
+    "one_liner": "Inflammation of the balance nerve, often after a cold, that causes constant spinning for days without hearing loss.",
     "differentials": [
-      "Labyrinthitis (has hearing loss)",
-      "Stroke"
+      "Labyrinthitis (the same spinning, but with hearing loss or ringing)",
+      "Stroke in the cerebellum or brainstem (normal head impulse test, nystagmus that changes direction, skew, cannot stand)"
     ],
     "red_flags": [
-      "Any neurological deficit — would suggest a central cause instead"
+      "A normal head impulse test, nystagmus that changes direction, skew, new severe headache, any neurological sign, or being unable to stand: suspect a stroke"
     ],
     "must_ask": [
       {
@@ -112,6 +113,187 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "The room has been spinning violently around me for the past three days, and it just will not stop.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Everything is spinning in circles around me. It feels like a true spinning sensation, not lightheadedness or feeling faint.",
+        "topic": "Vertigo characteristics"
+      },
+      {
+        "answer": "It started suddenly three days ago when I woke up in the morning. I have never had an episode like this before in my life.",
+        "topic": "Onset and prior episodes"
+      },
+      {
+        "answer": "It has been going on continuously for three full days. The spinning does not stop even for a minute, even when I keep totally still.",
+        "topic": "Duration and constancy"
+      },
+      {
+        "answer": "Turning my head or rolling in bed makes the dizziness much more intense. However, keeping my head still does not make it go away completely.",
+        "topic": "Aggravating and positional factors"
+      },
+      {
+        "answer": "I have felt terrible nausea the entire time and threw up three or four times over the past couple of days. I can barely keep any solid food down.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "No, my hearing is completely fine in both ears. I haven't noticed any muffled hearing, ear pressure, or ear pain.",
+        "topic": "Hearing loss or ear fullness"
+      },
+      {
+        "answer": "No, I haven't heard any ringing, buzzing, or hissing sounds in either of my ears.",
+        "topic": "Tinnitus or ear sounds"
+      },
+      {
+        "answer": "No, I have not had any double vision, slurred speech, trouble swallowing, facial drooping, or weakness and numbness in my arms or legs.",
+        "topic": "Focal neurological symptoms"
+      },
+      {
+        "answer": "I feel very unsteady on my feet and drift to the right when I try to walk. I have to hold onto walls and furniture so I don't fall over.",
+        "topic": "Balance and walking ability"
+      },
+      {
+        "answer": "No, I do not have any headache, and my neck is not stiff or painful at all.",
+        "topic": "Headache or neck pain"
+      },
+      {
+        "answer": "No, my heart isn't racing or fluttering, and I haven't felt any chest pressure, tightness, or shortness of breath.",
+        "topic": "Palpitations and chest pain"
+      },
+      {
+        "answer": "No, I have remained completely awake and alert the entire time without blacking out or fainting.",
+        "topic": "Syncope or loss of consciousness"
+      },
+      {
+        "answer": "Yes, about a week ago I had a bad cold with a runny nose, mild fever, and a sore throat. That had just cleared up right before this spinning began.",
+        "topic": "Preceding cold or infection"
+      },
+      {
+        "answer": "No, I haven't had any black stools, bloody vomit, or heavy menstrual bleeding, though I've only managed small sips of water due to nausea.",
+        "topic": "Bleeding and fluid intake"
+      },
+      {
+        "answer": "I don't have diabetes, and I don't take insulin or any blood sugar medications.",
+        "topic": "Diabetes and hypoglycemia"
+      },
+      {
+        "answer": "No, I have never had migraines, and I don't have any sensitivity to bright lights or loud noises.",
+        "topic": "Migraine history and photophobia"
+      },
+      {
+        "answer": "No, I don't have high blood pressure, diabetes, high cholesterol, or any heart rhythm issues like atrial fibrillation.",
+        "topic": "Stroke risk factors"
+      },
+      {
+        "answer": "I am not taking any blood pressure pills, water pills, sedatives, or sleeping medications, and I haven't started any new prescriptions.",
+        "topic": "Medications and recent changes"
+      },
+      {
+        "answer": "I had a busy week at work, but I was not feeling panicky, hyperventilating, or unusually anxious before the spinning hit.",
+        "topic": "Stress and anxiety"
+      },
+      {
+        "answer": "I thought maybe one of those inner ear balance crystals came loose, or fluid from that cold I had last week got trapped in my head.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that something burst in my brain or that I'm having a stroke since the room won't stop spinning even when I lie still.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I just want a shot or strong pill to stop this spinning and vomiting right now so I can go home to my kids.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "I have generally always been healthy and have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter medicines, or herbal supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine socially once or twice a month, and I have not had any alcohol recently.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my husband and two teenage children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of ear problems, strokes, or neurological conditions.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last period was two weeks ago and was normal and regular. There is no chance I am pregnant.",
+        "topic": "Menstrual period and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 76 beats/min, respiratory rate 16 breaths/min, body temperature 36.7°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/76 mmHg and heart rate 78 beats/min upon standing, showing no significant orthostatic change.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "External auditory canals are clear and both tympanic membranes are intact and pearly grey without erythema, effusion, or retraction.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Gross hearing is preserved bilaterally to finger rub and whisper; Weber test is midline and Rinne test is positive bilaterally.",
+        "maneuver": "hearing_test",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are intact with normal pupillary light reflexes, symmetric facial expression, and intact palate elevation.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Spontaneous horizontal-torsional nystagmus that always beats to the left, in every direction of gaze. Head Impulse Test: catch-up saccade when the head is turned to the right, normal to the left. Normal test of skew. No paroxysmal nystagmus on Dix-Hallpike testing.",
+        "maneuver": "vertigo_maneuvers",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and heel-to-shin testing are normal bilaterally; Romberg test shows sway to the right, and gait is unsteady with drift to the right, without limb ataxia. She can walk alone.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with regular rate and rhythm; no murmurs, rubs, or gallops appreciated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
       }
     ]
   }

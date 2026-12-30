@@ -8,10 +8,10 @@
   "age": 35,
   "gender": "male",
   "chief_complaint": "crushing retrosternal chest pain with diaphoresis",
-  "hpi_details": "A 35-year-old male presents to the clinic with crushing retrosternal chest pain with diaphoresis. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to stemi",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 35-year-old male presents to the ED with 1 hour of constant crushing retrosternal chest pain (8/10) that began at rest at his desk and is building. It spreads to his left arm and jaw, with drenching sweat, nausea, and mild shortness of breath. No change with breathing or position. His father collapsed from a heart problem in his early forties.",
+  "ideas": "He thinks the crushing pain is just severe acid reflux from late-night takeout or a torn muscle from lifting heavy weights at the gym.",
+  "concerns": "He is worried that he is having a sudden heart collapse like his father did in his early forties.",
+  "expectations": "He hopes to get strong antacids and pain medicine so he can get back on his feet and go to work tomorrow.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -62,37 +62,37 @@
   "clinical_knowledge": {
     "topic": "STEMI (Heart Attack) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of STEMI (Heart Attack) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate STAT ECG, aspirin, a P2Y12 inhibitor such as ticagrelor, and Cath Lab activation for STEMI (Heart Attack), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "ST elevation in II, III, and aVF with reciprocal depression in I and aVL means an acute inferior STEMI from a blocked coronary artery, usually the right. Treatment starts from the ECG, not from the troponin.",
+      "An inferior STEMI can involve the right ventricle, so record right-sided leads (V4R). These patients depend on preload and can collapse after nitrates.",
+      "Young age does not exclude a heart attack; his father's collapse in his early forties is an important risk factor, and cocaine or other stimulant use should be asked about without judgment."
     ],
     "diagnostic_clues": [
       "Chief Complaint: crushing retrosternal chest pain with diaphoresis",
-      "Key HPI features: A 35-year-old male presents to the clinic with crushing retrosternal chest pain with diaphoresis. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for STEMI Heart Attack.",
+      "Key HPI features: A 35-year-old male presents to the ED with 1 hour of constant crushing retrosternal chest pain (8/10) that began at rest at his desk and is building. It spreads to his left arm and jaw, with drenching sweat, nausea, and mild shortness of breath. No change with breathing or position. His father collapsed from a heart problem in his early forties.",
+      "Objective/Exam findings: BP 130/80 in both arms, HR 82, RR 20, T 36.7°C, SpO2 98% on room air. Pale, diaphoretic, clutching his chest. JVP normal, lungs clear, no murmur or rub, pulses equal, chest wall non-tender. ECG 7 minutes after arrival: 3 mm ST elevation in II, III, and aVF with reciprocal ST depression in I and aVL. Initial high-sensitivity troponin T 186 ng/L.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out STEMI (Heart Attack).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Aortic dissection without completing a comprehensive diagnostic workup."
+      "\"A 35-year-old non-smoker cannot be having a heart attack.\" Premature coronary disease, dissection, spasm, and stimulant use all cause STEMI in young adults.",
+      "\"Wait for the troponin before calling the cath lab.\" ST elevation with typical pain is enough; waiting costs heart muscle.",
+      "\"Every heart attack needs oxygen and nitroglycerin.\" His saturation is 98%, so oxygen does not help, and nitrates are unsafe if the right ventricle is involved."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Radiation with diaphoresis."
+      "Giving nitroglycerin before checking blood pressure, right-sided leads, and recent use of a PDE-5 inhibitor such as sildenafil.",
+      "Accepting his own explanation of heartburn or a gym strain and giving antacids instead of an immediate ECG.",
+      "Giving anticoagulant or a P2Y12 inhibitor without considering aortic dissection, which can also cause an inferior STEMI; check for tearing pain, unequal arm pressures, or a pulse deficit.",
+      "Letting him leave to go to work: he is at risk of sudden ventricular fibrillation and needs continuous monitoring with a defibrillator at hand."
     ],
     "management_principles": [
-      "Plan for STEMI Heart Attack: STAT ECG, Aspirin 324mg, Ticagrelor, activate Cath Lab",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Obtain a 12-lead ECG immediately on arrival, add right-sided leads, and place him on a cardiac monitor with IV access.",
+      "Activate the cath lab and interventional cardiology now; aim for first medical contact-to-device time <=90 minutes for primary PCI.",
+      "Give chewed aspirin 324 mg, a P2Y12 inhibitor such as ticagrelor, and parenteral anticoagulation (usually unfractionated heparin for PCI), timed with the interventional team.",
+      "Treat pain carefully, avoid nitrates if the right ventricle is involved, and treat hypotension from right ventricular infarction with fluids.",
+      "After PCI: admit to the CCU, start a high-intensity statin and secondary prevention, and explain to him and his wife what happened."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If primary PCI cannot be done within about 120 minutes of first medical contact and there is no contraindication, give fibrinolysis and transfer.",
+      "Avoid beta-blockers in the acute phase if there is hypotension, bradycardia, heart block, or signs of shock; inferior STEMI often causes AV block."
     ],
     "source_refs": [
       {
@@ -102,15 +102,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of crushing retrosternal chest pain with diaphoresis. HPI: STEMI.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for STEMI Heart Attack.",
-    "assessment": "Condition highly suspicious for STEMI Heart Attack.",
-    "plan": "Plan for STEMI Heart Attack: STAT ECG, Aspirin 324mg, Ticagrelor, activate Cath Lab. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "Chief Complaint: crushing retrosternal chest pain with diaphoresis\n\nA 35-year-old male presents to the ED with 1 hour of constant crushing retrosternal chest pain (8/10) that began at rest at his desk and is building. It spreads to his left arm and jaw, with drenching sweat, nausea, and mild shortness of breath. No change with breathing or position. His father collapsed from a heart problem in his early forties.",
+    "objective": "BP 130/80 in both arms, HR 82, RR 20, T 36.7°C, SpO2 98% on room air. Pale, diaphoretic, clutching his chest. JVP normal, lungs clear, no murmur or rub, pulses equal, chest wall non-tender. ECG 7 minutes after arrival: 3 mm ST elevation in II, III, and aVF with reciprocal ST depression in I and aVL. Initial high-sensitivity troponin T 186 ng/L.",
+    "assessment": "Acute inferior STEMI, 1 hour from onset, hemodynamically stable. Right ventricular involvement to be checked with right-sided leads. Aortic dissection is less likely with equal arm pressures and pulses and no tearing pain.",
+    "plan": "Activate the cath lab and call interventional cardiology now on the basis of the ECG; do not wait for troponin. Target first medical contact-to-device time <=90 minutes for primary PCI. Continuous monitoring with defibrillator ready, IV access, right-sided ECG leads. Aspirin 324 mg chewed, ticagrelor, and parenteral anticoagulation (unfractionated heparin) coordinated with the PCI team. No oxygen while SpO2 is normal. Avoid nitrates until right ventricular infarction and recent PDE-5 inhibitor use are excluded; IV opioid if pain is severe. Obtain consent and explain to him that this is a heart attack and that he cannot go home. After PCI: CCU admission, high-intensity statin, and secondary prevention."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of STEMI Heart Attack",
-    "Select appropriate diagnostic workup for STEMI Heart Attack",
-    "Implement evidence-based management plan: STAT ECG, Aspirin 324mg, Ticagrelor, activate Cath Lab"
+    "Recognize an acute coronary presentation in a young adult and obtain an ECG immediately",
+    "Identify an inferior STEMI and check for right ventricular involvement and for signs of aortic dissection",
+    "Start aspirin, a P2Y12 inhibitor, and anticoagulation, and activate the cath lab for primary PCI within 90 minutes"
   ],
   "teaching": {
     "diagnosis": "STEMI (Heart Attack)",
@@ -158,6 +158,194 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "130/80",
+      "hr": 82,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Doctor, I have this terrible crushing pain in the center of my chest, and I broke out in a cold sweat about an hour ago.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started abruptly about an hour ago while I was sitting quietly at my desk at work, and it has been steadily worsening.",
+        "topic": "Onset and trigger"
+      },
+      {
+        "answer": "It is right behind my breastbone in the middle of my chest, and it feels broad rather than something I can point to with a finger.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "It feels like a heavy elephant is sitting on my chest, squeezing and crushing me.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "Yes, the tightness radiates down along the inside of my left arm and up into my jaw.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It has been constant and unrelenting for the entire hour without letting up at all.",
+        "topic": "Duration and persistence"
+      },
+      {
+        "answer": "Right now it is an 8 out of 10, and the pressure feels like it is building.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "It started while I was resting, and resting has not made it any better.",
+        "topic": "Exertion and rest"
+      },
+      {
+        "answer": "No, taking a deep breath, coughing, or changing my posture does not change the pain at all.",
+        "topic": "Respiration and positional changes"
+      },
+      {
+        "answer": "No, it is not related to eating, and I haven't had acid reflux, heartburn, or pain when swallowing.",
+        "topic": "Relation to meals"
+      },
+      {
+        "answer": "Yes, I am drenched in cold sweat, feeling nauseous, extremely tired, and a bit short of breath.",
+        "topic": "Associated sweating and nausea"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, cough, or sputum.",
+        "topic": "Fever and cough"
+      },
+      {
+        "answer": "No, I haven't had a cold, flu, sore throat, or recent infection.",
+        "topic": "Recent viral infection"
+      },
+      {
+        "answer": "No, neither leg is swollen or sore, and I haven't been on any long flights or had surgery.",
+        "topic": "Leg swelling or immobilization"
+      },
+      {
+        "answer": "No, there is no rash, redness, or blisters on my chest.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I feel terrified and have an overwhelming sense that something awful is happening to me.",
+        "topic": "Sense of impending doom"
+      },
+      {
+        "answer": "I don't have diagnosed high blood pressure, diabetes, or high cholesterol, but I haven't had a checkup in a few years.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No, I have never experienced anything like this before, and I've never had any heart tests or procedures.",
+        "topic": "Past cardiac episodes"
+      },
+      {
+        "answer": "No, I haven't had any injury to my chest. I lifted some weights at the gym a couple of days ago, but nothing hurt during or after that.",
+        "topic": "Chest trauma or heavy lifting"
+      },
+      {
+        "answer": "I thought it was just really bad heartburn from late-night takeout, or maybe I tore a muscle lifting at the gym.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "My father collapsed suddenly from heart trouble in his early forties, so I am terrified the exact same thing is happening to me.",
+        "topic": "Worries and concerns"
+      },
+      {
+        "answer": "I just want some strong medicine to settle my chest so I can get back home and go to work in the morning.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "I don't have any chronic illnesses or ongoing medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never stayed in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter medicines, or health supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having one or two beers on occasion.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office employee in IT and live with my wife in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure, and he collapsed with a heart problem in his early forties. Nobody else in the family has had heart trouble that young.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 130/80 mmHg in both arms, heart rate 82 beats per minute, respiratory rate 20 breaths per minute, oxygen saturation 98% on room air, and temperature 36.7°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears in acute distress, pale, clutching his chest, and visibly diaphoretic.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal jugular venous pulsation without distension; estimated central venous pressure is within normal limits.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Chest wall shows no visible lesions, rashes, or deformities; palpation over the sternum, ribs, and costochondral junctions does not elicit tenderness or reproduce the chest pain.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resonance to percussion bilaterally across all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral vesicular breath sounds are clear to auscultation without crackles, wheezing, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal first and second heart sounds; no third or fourth heart sounds, murmurs, or pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, brachial, femoral, and pedal pulses are symmetric, strong, and equal bilaterally with no pulse deficit.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender to light and deep palpation across all quadrants including epigastrium, without guarding or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema noted in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are supple, symmetric, and non-tender without swelling, warmth, or cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

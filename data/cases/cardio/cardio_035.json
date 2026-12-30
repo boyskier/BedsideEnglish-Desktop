@@ -7,10 +7,10 @@
   "age": 47,
   "gender": "male",
   "chief_complaint": "left calf swelling, warmth, and throbbing pain after knee surgery",
-  "hpi_details": "A 47-year-old male presents to the clinic with left calf swelling, warmth, and throbbing pain after knee surgery. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to dvt",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 47-year-old office manager presents with 3 days of increasing swelling, warmth and throbbing pain in the left calf, 2 weeks after arthroscopy of the left knee. He has been mostly resting since the operation. He feels tired. He has no chest pain, breathlessness or coughing of blood.",
+  "ideas": "He thinks his calf pain and swelling are just a severe muscle strain from pushing too hard in physical therapy.",
+  "concerns": "He is worried that an infection has spread into his operated knee and will require another operation.",
+  "expectations": "He hopes to get an ultrasound to make sure the joint is intact and a temporary prescription for anti-swelling medication.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -36,37 +36,39 @@
   "clinical_knowledge": {
     "topic": "Deep Vein Thrombosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Deep Vein Thrombosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Deep Vein Thrombosis: Order compression ultrasound, start therapeutic anticoagulation for 3 months, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "One swollen, warm, tender calf within weeks of leg surgery is deep vein thrombosis until ultrasound excludes it.",
+      "A clot in the popliteal or femoral vein is proximal. It carries a real risk of pulmonary embolism and needs anticoagulation at once.",
+      "Surgery is a major temporary risk factor. Three months of anticoagulation is usually enough when the clot is provoked in this way."
     ],
     "diagnostic_clues": [
       "Chief Complaint: left calf swelling, warmth, and throbbing pain after knee surgery",
-      "Key HPI features: A 47-year-old male presents to the clinic with left calf swelling, warmth, and throbbing pain after knee surgery. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Deep Vein Thrombosis.",
+      "Key HPI features: A 47-year-old office manager presents with 3 days of increasing swelling, warmth and throbbing pain in the left calf, 2 weeks after arthroscopy of the left knee. He has been mostly resting since the operation. He feels tired. He has no chest pain, breathlessness or coughing of blood.",
+      "Objective/Exam findings: BP 125/80, HR 78, RR 16, SpO2 98%, temperature 36.8°C. Left calf 3.5 cm larger than the right, warm, tender and red without skin breakdown, with 2+ pitting edema of the left leg only. Healing incision over the left anterior knee, no knee effusion. Calf pain on dorsiflexion. Pulses symmetric. Heart, lungs and JVP normal. Compression ultrasound: non-compressible left popliteal vein with thrombus extending into the distal femoral vein.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Deep Vein Thrombosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cellulitis without completing a comprehensive diagnostic workup."
+      "\"He strained the calf in physiotherapy.\" A strain does not cause pitting edema of the whole lower leg. Recent surgery makes imaging necessary.",
+      "\"Red and warm means cellulitis.\" DVT also causes redness and warmth. He has no fever and no skin breakdown.",
+      "\"A leg clot needs bed rest.\" Walking is safe once he is anticoagulated.",
+      "\"A negative Homans sign excludes DVT.\" The sign is unreliable in both directions; ultrasound decides."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain, breathlessness, or coughing blood — pulmonary embolism."
+      "Giving an anti-inflammatory for a presumed strain and sending him home without an ultrasound.",
+      "Confirming a proximal DVT and leaving anticoagulation until a later specialist visit.",
+      "Starting an anticoagulant without checking platelets, kidney function and bleeding risk 2 weeks after surgery.",
+      "Not asking about chest pain, breathlessness or fainting, and not telling him when to call an ambulance."
     ],
     "management_principles": [
-      "Plan for Deep Vein Thrombosis: Order compression ultrasound, start therapeutic anticoagulation for 3 months",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Compression ultrasound the same day.",
+      "Start therapeutic anticoagulation today, usually a direct oral anticoagulant, after checking blood count, kidney and liver function, and bleeding risk.",
+      "Continue for 3 months, then stop if the risk factor has gone.",
+      "Inform the knee surgeon, encourage walking, and avoid NSAIDs while he is anticoagulated.",
+      "Emergency care for chest pain, breathlessness, hemoptysis, fainting or serious bleeding."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If the clot is unprovoked or he has active cancer, anticoagulation usually continues longer.",
+      "A cold, blue or severely swollen leg suggests limb-threatening thrombosis and needs emergency vascular review.",
+      "If anticoagulation is not possible because of active bleeding, discuss a temporary vena cava filter with a specialist."
     ],
     "source_refs": [
       {
@@ -76,10 +78,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of left calf swelling, warmth, and throbbing pain after knee surgery. HPI: venous stasis, hypercoagulability.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Deep Vein Thrombosis.",
-    "assessment": "Condition highly suspicious for Deep Vein Thrombosis.",
-    "plan": "Plan for Deep Vein Thrombosis: Order compression ultrasound, start therapeutic anticoagulation for 3 months. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "47M, 2 weeks after left knee arthroscopy and mostly resting since, with 3 days of increasing left calf swelling, warmth and throbbing pain. No chest pain, breathlessness or hemoptysis. No previous clot, no cancer, no family history of clots. Never smoked, no regular medicines, no allergies. He thinks it is a calf strain, fears an infection in the operated knee, and expects an ultrasound and something for the swelling.",
+    "objective": "BP 125/80, HR 78, RR 16, SpO2 98%, temperature 36.8°C. Left calf 3.5 cm larger than the right, warm, tender and red without skin breakdown, with 2+ pitting edema of the left leg only. Healing incision over the left anterior knee, no knee effusion. Calf pain on dorsiflexion. Pulses symmetric. Heart, lungs and JVP normal. Compression ultrasound: non-compressible left popliteal vein with thrombus extending into the distal femoral vein.",
+    "assessment": "Acute proximal deep vein thrombosis of the left leg (popliteal and distal femoral vein), provoked by recent knee surgery and immobility. No clinical sign of pulmonary embolism. Cellulitis, ruptured Baker's cyst and septic arthritis are unlikely: no fever, no effusion, and the ultrasound explains the swelling.",
+    "plan": "1. Start therapeutic anticoagulation today. A direct oral anticoagulant is preferred to warfarin if kidney and liver function allow it. 2. Before the first dose: blood count with platelets, kidney and liver function, bleeding history, and a call to the knee surgeon about bleeding risk after the recent operation. Do not let this delay treatment to another day. 3. Treat for 3 months, then stop, because the clot was provoked by surgery. 4. Home treatment is suitable: he is stable, has a normal oxygen level and can get help. Check that he can obtain the drug today. 5. Walking is allowed as tolerated. Elevate the leg at rest. Use acetaminophen for pain; avoid NSAIDs and aspirin with the anticoagulant. Compression stockings only if they relieve symptoms, not to prevent post-thrombotic syndrome. 6. Review within about a week for bleeding, adherence and swelling, and again at 3 months. No broad search for thrombophilia or cancer after a clearly provoked clot. 7. Explain that this is a blood clot, not a muscle strain or a knee infection, and that it does not need another knee operation. He must tell every clinician and dentist that he takes an anticoagulant. 8. Emergency care for chest pain, breathlessness, coughing blood, fainting, a head injury or bleeding that does not stop."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Deep Vein Thrombosis",
@@ -175,6 +177,203 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "125/80",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My left calf has been swollen, warm, and throbbing with pain after my knee surgery.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The swelling is only in my left calf and lower leg; my right leg, face, and belly look completely normal.",
+        "topic": "Location of swelling"
+      },
+      {
+        "answer": "It started about three days ago and has been gradually getting more swollen and painful each day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "No, it stays swollen and throbbing all day and night without going down in the morning.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "Yes, when I press my finger on my left shin or take my sock off, it leaves a noticeable indentation.",
+        "topic": "Pitting edema and sock marks"
+      },
+      {
+        "answer": "No, my body weight has stayed the same over the past few weeks.",
+        "topic": "Recent weight change"
+      },
+      {
+        "answer": "Yes, my left calf has a constant throbbing ache, feels hot to the touch, and looks slightly pinkish.",
+        "topic": "Calf pain and warmth"
+      },
+      {
+        "answer": "No, I have not had any shortness of breath, and I can lie flat comfortably at night.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I don't have any chest pain, and I haven't coughed up any blood.",
+        "topic": "Chest pain and hemoptysis"
+      },
+      {
+        "answer": "My urine looks clear and normal, with no bubbles, blood, or change in how much I produce.",
+        "topic": "Urinary changes"
+      },
+      {
+        "answer": "No, my abdomen is not bloated, my eyes and skin are not yellow, and I haven't noticed easy bruising.",
+        "topic": "Abdominal distension and jaundice"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, runny nose, or skin cut recently.",
+        "topic": "Recent sore throat or infection"
+      },
+      {
+        "answer": "I have felt unusually tired over the last few days, but I don't feel sensitive to the cold and my skin isn't dry.",
+        "topic": "Fatigue and cold intolerance"
+      },
+      {
+        "answer": "My appetite has been normal, I have had no diarrhea, and I haven't lost weight.",
+        "topic": "Diet and weight loss"
+      },
+      {
+        "answer": "I had arthroscopic surgery on my left knee two weeks ago and have stayed mostly resting on the couch since then.",
+        "topic": "Recent surgery and immobility"
+      },
+      {
+        "answer": "No, I have never had a blood clot before, and I don't have cancer.",
+        "topic": "Blood clot and cancer history"
+      },
+      {
+        "answer": "I took some prescribed pain relievers for the first three days after surgery, but I am not taking any medications now.",
+        "topic": "Edema inducing medications"
+      },
+      {
+        "answer": "No, I have never had hepatitis or liver problems, and I rarely drink alcohol.",
+        "topic": "Hepatitis and liver disease"
+      },
+      {
+        "answer": "No, I have never been diagnosed with high blood pressure, diabetes, or heart disease.",
+        "topic": "Diabetes and hypertension"
+      },
+      {
+        "answer": "I eat normal home-cooked meals without extra salt, and I haven't been on any long car or airplane trips.",
+        "topic": "Dietary salt and prolonged travel"
+      },
+      {
+        "answer": "I figured I just strained my calf muscle because my physical therapist pushed me too hard a few days ago.",
+        "topic": "Patient ideas on cause"
+      },
+      {
+        "answer": "I'm really worried that my surgical site got infected and they'll have to reopen my knee to fix it.",
+        "topic": "Patient concerns and worries"
+      },
+      {
+        "answer": "I'm hoping to get an ultrasound to make sure everything is healing right and something to bring down the swelling.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have always been healthy and have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Aside from the left knee arthroscopy two weeks ago, I have never had surgery or stayed in the hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter pills, or health supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any known allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe a beer or two once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife and son in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of blood clots, clotting disorders, heart disease, or kidney failure.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 125/80 mmHg, pulse 78 beats/min, respiratory rate 16 breaths/min, temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Left calf is noticeably swollen with circumference 3.5 cm greater than the right, warm to touch, and tender to deep palpation.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Two-plus pitting edema noted over the left lower leg and medial malleolus; no edema on the right leg.",
+        "maneuver": "extremity_edema",
+        "response": "pain"
+      },
+      {
+        "finding": "Healing surgical incision over the left anterior knee without effusion, with left calf pain elicited upon passive ankle dorsiflexion.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are palpable and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal first and second heart sounds; no murmurs, gallops, or third heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulsation is not elevated and there is no jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender with no hepatomegaly, splenomegaly, or shifting dullness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are normal pink and sclerae are non-icteric without periorbital edema.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Erythema and warmth confined to the left calf without skin breakdown, petechiae, or spider angiomas.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth with no nodules or thrills.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
       }
     ]
   }

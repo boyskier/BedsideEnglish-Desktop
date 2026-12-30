@@ -7,18 +7,19 @@
   "age": 22,
   "gender": "female",
   "chief_complaint": "cola-colored urine and swelling around my eyes",
-  "hpi_details": "22F presents with 2 days of dark, 'cola-colored' urine and swelling around her eyes in the morning. She had a severe sore throat 2 weeks ago that was not treated with antibiotics.",
+  "hpi_details": "22F presents with 2 days of dark, cola-colored urine and puffy eyes in the morning. The color is the same throughout the stream, with no clots or pain. She is passing less urine, and it looks slightly foamy. Her socks felt tight yesterday evening. She has had a dull, throbbing headache since yesterday and feels tired. No blurred vision, chest pain, or shortness of breath. Two weeks ago she had a severe sore throat with fever and swollen glands and did not take antibiotics. No rash, joint pain, coughing up blood, NSAID use, or recent hard exercise. Her last period was 2 weeks ago. She uses condoms and does not think she is pregnant.",
   "ideas": "thinks she is bleeding internally",
   "concerns": "worried about her kidneys failing",
   "expectations": "wants blood tests",
   "pmh": "None",
   "medications": "None",
-  "social_hx": "College student",
+  "social_hx": "College senior living in a dormitory. Never smoked. Alcohol once or twice a month.",
   "clinical_knowledge": {
-    "topic": "Post-Streptococcal Glomerulonephritis (PSGN)",
+    "topic": "Suspected Post-Streptococcal Glomerulonephritis evaluation and management",
     "core_concepts": [
-      "Nephritic syndrome presentation: hematuria, hypertension, edema, and mild-to-moderate proteinuria.",
-      "Typically occurs 1-3 weeks after Strep pharyngitis or 3-6 weeks after skin infection."
+      "Nephritic syndrome means blood and red cell casts in the urine with hypertension, edema, and often falling kidney function. Protein loss is usually below the nephrotic range.",
+      "Post-streptococcal disease starts about 1 to 3 weeks after a sore throat, or 3 to 6 weeks after a skin infection. IgA nephropathy usually starts within a few days of a cold.",
+      "C3 is typically low and returns to normal by about 8 weeks. A C3 that stays low points to another disease."
     ],
     "diagnostic_clues": [
       "Cola-colored urine",
@@ -26,17 +27,26 @@
       "Recent sore throat"
     ],
     "common_misconceptions": [
-      "Assuming all red/brown urine is simply a UTI or stone (must look for dysmorphic RBCs or casts)."
+      "\"Brown urine means infection or a stone.\" No pain, no burning, and red cell casts mean the blood comes from the kidney filters.",
+      "\"Antibiotics cure the kidney disease.\" They only clear remaining streptococci and stop spread.",
+      "\"Her throat looks normal now, so streptococcus is unlikely.\" The kidney disease appears after the throat has healed. ASO and anti-DNase B show the recent infection."
     ],
     "dangerous_errors": [
-      "Missing the hypertension that accompanies acute nephritic syndrome."
+      "Sending her home with BP 160/95 and a headache without knowing her creatinine and potassium.",
+      "Starting an ACE inhibitor during acute kidney inflammation, or without a pregnancy test in a 22-year-old woman.",
+      "Assuming post-streptococcal disease when creatinine is rising fast. Rapidly progressive glomerulonephritis needs biopsy and treatment within days."
     ],
     "management_principles": [
-      "Supportive care, treat hypertension and edema, check ASO titer, low C3 levels."
+      "Check creatinine and potassium at once and repeat daily until stable.",
+      "Control salt, fluid, and BP: sodium below 2 g/day, furosemide 40 mg twice daily, and amlodipine if needed.",
+      "Prove recent streptococcal infection with ASO and anti-DNase B, and measure C3 and C4.",
+      "Test for lupus, ANCA, and anti-GBM disease, and biopsy if the course is not typical.",
+      "Follow BP, urine, and creatinine until normal, and confirm that C3 has recovered."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Adults recover less completely than children. Check BP, urine protein, and creatinine for at least a year.",
+      "ASO may stay low after a skin infection. Anti-DNase B is more useful then.",
+      "In older adults or people with diabetes, fluid overload and heart failure are more common, and staphylococcal infection is a frequent cause."
     ],
     "source_refs": [
       {
@@ -46,24 +56,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "22F with recent untreated pharyngitis presents with gross hematuria and periorbital edema.",
-    "objective": "BP 160/95. Periorbital edema present. Urinalysis: large blood, 1+ protein, RBC casts.",
-    "assessment": "Acute Nephritic Syndrome, suspected PSGN.",
-    "plan": "Check ASO titer, C3/C4 complement, BMP. Treat BP with diuretics/calcium channel blockers if needed. Nephrology consult."
+    "subjective": "22F, previously healthy, with 2 days of painless cola-colored urine, less urine, slight foam, morning eye swelling, tight socks, and tiredness. Dull headache since yesterday, no visual change or breathlessness. Severe sore throat with fever 2 weeks ago, not treated. No rash, joint pain, hemoptysis, or NSAIDs. Takes no medicines, no allergies.",
+    "objective": "BP 160/95 mmHg, HR 74/min, RR 16/min, temperature 36.8°C, SpO2 99% on room air. Alert. Edema around both eyes, trace edema of both shins. Throat clear, no enlarged neck nodes. Lungs clear, no gallop or friction rub. No flank tenderness, rash, or purpura. Urinalysis: large blood, 1+ protein, RBC casts.",
+    "assessment": "1. Acute nephritic syndrome: red cell casts, hypertension, edema, and less urine. Post-streptococcal glomerulonephritis is suspected because it began about 2 weeks after an untreated sore throat. Not yet proven. 2. Other causes to exclude: IgA nephropathy (usually starts within days of a sore throat), lupus nephritis, ANCA vasculitis, and anti-GBM disease. 3. BP 160/95 mmHg with headache. Kidney function and potassium are not yet known.",
+    "plan": "1. Admit for 24 to 48 hours, because she has a BP of 160/95 mmHg with a headache, less urine, and unknown kidney function. BP every 4 hours, daily weight, and measured fluid intake and urine output. 2. Creatinine, potassium, BUN, bicarbonate, albumin, and CBC now, then daily creatinine and potassium. Same-day nephrology consult. 3. Look for the cause: ASO and anti-DNase B titers, C3 and C4, throat culture, ANA and anti-dsDNA, ANCA, anti-GBM antibody, hepatitis B and C, HIV, urine protein-to-creatinine ratio, and kidney ultrasound. 4. Pregnancy test today, even though she thinks pregnancy is not possible. It affects the choice of drugs and tests. 5. Limit sodium to below 2 g/day and limit fluids while she is swollen or passing little urine. 6. Furosemide 40 mg by mouth twice daily for edema and BP, adjusted by weight and urine output. Add amlodipine 5 mg once daily if BP stays above 130/80 mmHg. 7. No ACE inhibitor or ARB while creatinine is raised or unknown. They can raise potassium, and they harm a fetus. 8. If the throat culture or rapid test shows streptococci, penicillin V 500 mg by mouth twice daily for 10 days. This stops spread in the dormitory but does not shorten the kidney disease. 9. No steroids for typical disease, and no NSAIDs. Use acetaminophen for the headache. 10. Call nephrology the same day for a biopsy if creatinine rises quickly, urine output keeps falling, protein loss stays above 3.5 g/day, C3 is normal, or lupus, ANCA, or anti-GBM tests are positive. 11. Emergency treatment for severe headache with confusion, seizure, visual change, breathlessness, or potassium above 6.5 mEq/L. Dialysis if fluid overload or potassium does not respond to drugs. 12. Tell her: \"You are not bleeding inside your body. Your kidney filters are inflamed and are letting blood into the urine. Most young people recover well, but we need to watch your kidneys and blood pressure closely.\" 13. After discharge: BP, creatinine, and urinalysis within 1 week, then every 2 to 4 weeks until normal. Repeat C3 at 8 weeks. If it is still low at 12 weeks, biopsy to look for C3 glomerulopathy or lupus. Check BP and urine again at 6 and 12 months. Blood in the urine under the microscope can last for months."
   },
   "learning_objectives": [
-    "Identify the classic features of acute nephritic syndrome."
+    "Take a history of dark urine that separates kidney inflammation from infection, stones, and menstrual blood.",
+    "Use the time between sore throat and dark urine to compare post-streptococcal disease with IgA nephropathy.",
+    "Recognize when hypertension, headache, and falling urine output need admission.",
+    "Explain kidney inflammation in plain English to a patient who fears internal bleeding."
   ],
   "teaching": {
-    "diagnosis": "Post-Streptococcal Glomerulonephritis",
+    "diagnosis": "Suspected Post-Streptococcal Glomerulonephritis",
     "one_liner": "Cola-colored urine, periorbital edema, and hypertension following a recent sore throat, classic for nephritic syndrome.",
     "differentials": [
       "IgA nephropathy",
       "Lupus nephritis"
     ],
     "red_flags": [
-      "Oliguria",
-      "Severe hypertension"
+      "Severe headache, confusion, seizure, or visual change — hypertensive emergency",
+      "Very little urine or fast-rising creatinine — rapidly progressive glomerulonephritis, needs urgent biopsy",
+      "Breathlessness or crackles — fluid overload",
+      "Coughing up blood or purple skin spots — anti-GBM disease or vasculitis"
     ],
     "must_ask": [
       {
@@ -122,6 +137,219 @@
           "urine output",
           "oliguria"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "160/95",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My urine turned a dark cola color two days ago, and my face and eyes have been really puffy when I wake up.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started two days ago out of nowhere, and every time I have gone to the bathroom since then, it has stayed that same dark brown color.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "No, I have never had dark or bloody urine like this before in my life.",
+        "topic": "Previous episodes"
+      },
+      {
+        "answer": "It looks dark brown and tea-colored, just like Coca-Cola, and I haven't seen any blood clots or stringy bits in it.",
+        "topic": "Urine color and clots"
+      },
+      {
+        "answer": "The color is dark throughout the entire stream from start to finish.",
+        "topic": "Timing of discoloration"
+      },
+      {
+        "answer": "No, it doesn't hurt at all when I pee or when the dark urine comes out.",
+        "topic": "Pain with urination"
+      },
+      {
+        "answer": "No, I haven't felt any pain in my sides, my lower back, or down toward my groin.",
+        "topic": "Flank and groin pain"
+      },
+      {
+        "answer": "No burning, no stinging, and I don't feel a sudden urgent need to rush to the bathroom.",
+        "topic": "Urinary frequency and urgency"
+      },
+      {
+        "answer": "I don't have trouble starting to pee, the stream is normal, and my bladder feels completely empty afterwards.",
+        "topic": "Hesitancy and stream strength"
+      },
+      {
+        "answer": "Now that you mention it, I am definitely peeing less often and the amount seems smaller, plus the urine looks a bit frothy on top.",
+        "topic": "Urine volume and foaminess"
+      },
+      {
+        "answer": "My eyelids and the area around my eyes are very puffy in the mornings, and my socks felt a little tighter around my ankles yesterday evening.",
+        "topic": "Edema pattern"
+      },
+      {
+        "answer": "About two weeks ago, I had a terrible sore throat with swollen glands and fever, but I never went to the clinic or took antibiotics for it.",
+        "topic": "Recent sore throat"
+      },
+      {
+        "answer": "No, I haven't had any skin sores, scrapes, or impetigo bumps recently.",
+        "topic": "Recent skin infections"
+      },
+      {
+        "answer": "I had a fever during that throat infection two weeks ago, but right now I have no fever, chills, or night sweats.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I've had a dull throbbing headache since yesterday, but no blurry vision, chest pain, or shortness of breath.",
+        "topic": "Headache and high blood pressure symptoms"
+      },
+      {
+        "answer": "No, I haven't had any joint swelling, stiffness, or butterfly rashes across my cheeks.",
+        "topic": "Rashes and joint pain"
+      },
+      {
+        "answer": "No cough, and I certainly haven't coughed up any blood.",
+        "topic": "Cough and hemoptysis"
+      },
+      {
+        "answer": "I feel more worn out and sluggish than usual, but my weight hasn't dropped.",
+        "topic": "Fatigue and weight changes"
+      },
+      {
+        "answer": "No nosebleeds, no bleeding from my gums, and I don't bruise easily.",
+        "topic": "Easy bruising and bleeding"
+      },
+      {
+        "answer": "No, I haven't taken any blood thinners, aspirin, or anti-inflammatory drugs.",
+        "topic": "Blood thinners and medications"
+      },
+      {
+        "answer": "No, I haven't done any heavy workouts, run long distances, or had any injuries or falls lately.",
+        "topic": "Strenuous exercise and trauma"
+      },
+      {
+        "answer": "No, I haven't eaten beets, blackberries, or taken any strange vitamins or colored medications.",
+        "topic": "Foods and colored substances"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago and was normal; I am not on my period right now.",
+        "topic": "Menstrual period"
+      },
+      {
+        "answer": "My periods come every twenty-eight days like clockwork, there is no chance I could be pregnant, and I use condoms for protection.",
+        "topic": "Cycle and pregnancy possibility"
+      },
+      {
+        "answer": "I have always been healthy with no chronic medical conditions, diabetes, or kidney trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never been admitted to a hospital.",
+        "topic": "Surgical history and hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, over-the-counter pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "No one in my family has kidney disease, kidney stones, dialysis history, or early hearing loss.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I am a college senior living in a campus dormitory, and I don't work around dyes, rubbers, or industrial chemicals.",
+        "topic": "Occupation and chemical exposure"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking status"
+      },
+      {
+        "answer": "I might have a beer or glass of wine with friends once or twice a month, but nothing heavy.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I'm terrified that I might be bleeding internally somewhere inside my body.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm really worried that my kidneys might be failing or permanently damaged.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could run some blood and urine tests to figure out what's causing this.",
+        "topic": "Patient's expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 160/95 mmHg, heart rate 74 beats per minute, respiratory rate 16 breaths per minute, body temperature 36.8°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert young woman in no acute distress, with visible puffiness around both eyes.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral periorbital edema without conjunctival pallor, scleral icterus, or conjunctival injection.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior pharynx is clear without active erythema, tonsillar enlargement, or exudates.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Chest wall expansion is symmetric without tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-tender throughout; no palpable masses, organomegaly, or suprapubic distension.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Trace pitting edema over both pretibial areas.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No petechiae, purpura, ecchymoses, or active rashes noted.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

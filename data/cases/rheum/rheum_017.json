@@ -7,18 +7,19 @@
   "age": 22,
   "gender": "male",
   "chief_complaint": "lower back pain that is worse in the morning",
-  "hpi_details": "22M presents with 6 months of chronic lower back pain. It is worst when he wakes up, lasting for over an hour, and significantly improves after he works out or plays sports. NSAIDs provide great relief.",
+  "hpi_details": "22M with 6 months of slowly starting, deep pain in the lower back and buttocks that switches sides. It is 6/10 on waking and 2-3/10 later. It wakes him in the second half of the night and he has to get up and walk. Morning stiffness lasts well over an hour. Exercise helps; sitting and lying make it worse. Ibuprofen gives great relief until the next morning. The left heel was sore a few months ago. No injury, leg pain, numbness, weakness, bladder or bowel change, fever, weight loss, red eye, psoriasis, or diarrhea.",
   "ideas": "thinks he pulled a muscle lifting weights",
   "concerns": "worried about a slipped disc",
   "expectations": "wants an MRI",
-  "pmh": "None",
-  "medications": "Ibuprofen PRN",
-  "social_hx": "Active",
+  "pmh": "No chronic illness. No surgery or fractures. No drug allergies.",
+  "medications": "Ibuprofen 400-600 mg over the counter as needed.",
+  "social_hx": "Software developer, sits at a desk; lives with a roommate; goes to the gym and plays sports. Never smoked. 1-2 beers on weekends. A paternal uncle has had a spinal arthritis since his twenties.",
   "clinical_knowledge": {
-    "topic": "Ankylosing Spondylitis",
+    "topic": "Suspected Axial Spondyloarthritis (Ankylosing Spondylitis) evaluation and management",
     "core_concepts": [
-      "Inflammatory back pain typically begins before age 45 and occurs in people of all genders.",
-      "Key feature: pain improves with exercise, worsens with rest, severe morning stiffness."
+      "Inflammatory back pain starts before 45, lasts over 3 months, wakes the patient late at night, and gets better with movement but not with rest.",
+      "It affects men and women. The X-ray may be normal for years; MRI of the sacroiliac joints shows inflammation earlier.",
+      "HLA-B27 raises the likelihood when the story fits, but it neither proves nor excludes the disease."
     ],
     "diagnostic_clues": [
       "Morning stiffness",
@@ -26,17 +27,27 @@
       "Young male"
     ],
     "common_misconceptions": [
-      "Diagnosing mechanical back pain without asking if it improves with rest or exercise."
+      "'A fit 22-year-old with back pain has strained a muscle.' Ask what rest and exercise do to the pain.",
+      "'A normal lumbar MRI rules it out.' The sacroiliac joints must be imaged.",
+      "'He should rest his back.' Rest makes this pain worse."
     ],
     "dangerous_errors": [
-      "Failing to recognize uveitis as an extra-articular manifestation (red, painful eye)."
+      "Leaving him on occasional ibuprofen for years without imaging or a rheumatology visit.",
+      "Treating a painful red eye as conjunctivitis: untreated uveitis can cost vision.",
+      "Starting a TNF inhibitor without tuberculosis and hepatitis B tests.",
+      "Missing saddle numbness, leg weakness, or bladder trouble."
     ],
     "management_principles": [
-      "Obtain SI-joint radiographs; consider MRI if suspicion remains despite non-diagnostic radiographs. HLA-B27 supports but does not establish the diagnosis. Use NSAIDs only after checking renal, gastrointestinal, cardiovascular, anticoagulant, and pregnancy considerations; refer to rheumatology for disease-modifying treatment, including biologics when indicated, with infection screening and monitoring."
+      "Pelvic X-ray, then MRI of the sacroiliac joints; HLA-B27 and CRP.",
+      "Full-dose NSAID every day, one change if the first fails, with kidney and stomach checks.",
+      "Physical therapy and daily exercise from the first visit.",
+      "TNF inhibitor after two failed NSAIDs, after infection tests; no long-term steroids.",
+      "Same-day eye care for a red painful eye; urgent imaging after a small fall."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With inflammatory bowel disease, avoid etanercept and IL-17 inhibitors; use a TNF antibody. NSAIDs can make the bowel worse.",
+      "Fever, IV drug use, cancer, or constant pain at rest: MRI of the spine for infection or tumor first.",
+      "Back pain that starts after 45 is rarely this disease."
     ],
     "source_refs": [
       {
@@ -46,25 +57,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "22M with chronic inflammatory low back pain (worse in AM, improves with exercise).",
-    "objective": "Decreased lumbar flexion (positive Schober test). Tenderness over SI joints.",
-    "assessment": "Suspected Ankylosing Spondylitis.",
-    "plan": "Obtain SI-joint radiographs and HLA-B27 testing; consider MRI if radiographs are non-diagnostic. Use an NSAID only if appropriate after renal, gastrointestinal, cardiovascular, anticoagulant, and pregnancy-risk review. Refer to rheumatology; urgently assess new weakness, saddle numbness, or bladder/bowel dysfunction."
+    "subjective": "22M with 6 months of low back and alternating buttock pain, worst at night and in the morning, better with exercise, and great relief from ibuprofen. Past left heel pain; an uncle with spinal arthritis. No nerve, bladder, eye, skin, or bowel symptoms. He thinks he pulled a muscle lifting weights, fears a slipped disc and losing his sport, and wants an MRI.",
+    "objective": "BP 120/78, HR 72, RR 14, Temp 36.6°C, SpO2 99%. Forward bending of the lumbar spine reduced (Schober increase under 5 cm). Both sacroiliac joints clearly tender; no midline tenderness. Straight leg raise negative. Strength, sensation including the saddle area, and reflexes normal. Left Achilles insertion tender without swelling. No joint swelling, red eye, psoriasis, or heart murmur. No blood tests or imaging yet.",
+    "assessment": "Suspected axial spondyloarthritis: back pain since age 21-22 for over 3 months with night waking, long morning stiffness, relief from exercise and not from rest, alternating buttock pain, heel enthesitis, good NSAID response, a stiff lumbar spine, and possibly an affected uncle. Imaging and HLA-B27 are still needed. A muscle strain heals within weeks. A slipped disc would hurt down the leg and with coughing. No sign of infection, fracture, cancer, or cauda equina syndrome.",
+    "plan": "1. X-ray of the pelvis for the sacroiliac joints. It is often normal at 6 months; then MRI of the sacroiliac joints with STIR sequence, not a routine lumbar MRI. HLA-B27, CRP, ESR, CBC, creatinine, and liver tests. 2. Rheumatology visit within 2-4 weeks. Treat the pain before that visit. 3. Naproxen 500 mg twice daily with food, every day, in place of ibuprofen. First confirm no ulcer, kidney or heart disease, asthma from aspirin, or blood thinner. If it does not help enough after 2-4 weeks, change once to a second NSAID. 4. Blood pressure and creatinine after 4-8 weeks on daily naproxen. Stop it and call for black stools or stomach pain. 5. If two NSAIDs fail, rheumatology adds a TNF inhibitor such as adalimumab. Before that, a tuberculosis blood test and hepatitis B surface antigen and core antibody. 6. No long-term prednisone and no opioids. Methotrexate does not help the spine. No steroid injection into the Achilles tendon. 7. Physical therapy now with stretching of back, hips, and chest, then daily exercise at home. He can keep up sports; for now no heavy deadlifts if they hurt. Stand up from the desk every 30-60 minutes. 8. Same day to an ophthalmologist for a red, painful, light-sensitive eye. Emergency care for leg weakness, numbness in the saddle area, loss of bladder control, or severe new spine pain after even a small fall. 9. Review in 4 weeks with the results. Ask again about eyes, skin, and bowels. Tell him: 'This does not look like a slipped disc or a gym injury, but like inflammation where your spine meets your pelvis. An MRI of exactly that spot can help us. Keep moving; exercise is part of the treatment.'"
   },
   "learning_objectives": [
-    "Differentiate inflammatory back pain from mechanical back pain."
+    "Tell inflammatory from mechanical back pain by night waking, morning stiffness, and the effect of exercise",
+    "Look for heel pain, uveitis, psoriasis, bowel disease, and family history",
+    "Choose sacroiliac imaging and HLA-B27 and explain what they can and cannot show",
+    "Start a full-dose NSAID with exercise and name the emergency signs"
   ],
   "teaching": {
-    "diagnosis": "Ankylosing Spondylitis",
-    "one_liner": "Chronic inflammatory back pain in a young male that improves with exercise and worsens with rest.",
+    "diagnosis": "Suspected Axial Spondyloarthritis (Ankylosing Spondylitis)",
+    "one_liner": "Six months of back pain in a 22-year-old that wakes him at night and improves with exercise is inflammatory. Image the sacroiliac joints and start a daily NSAID and exercise.",
     "differentials": [
-      "Mechanical back pain",
-      "Herniated disc"
+      "Muscle strain",
+      "Herniated disc",
+      "Spinal infection",
+      "Psoriatic arthritis or arthritis with bowel disease"
     ],
     "red_flags": [
-      "Uveitis",
-      "Aortic regurgitation",
-      "New leg weakness, saddle numbness, or bladder/bowel dysfunction (possible cauda equina syndrome)"
+      "Red, painful, light-sensitive eye — uveitis; ophthalmologist the same day",
+      "New leg weakness, saddle numbness, or bladder or bowel trouble — cauda equina syndrome",
+      "Severe spine pain after a small fall — fracture of a stiff spine",
+      "Fever, weight loss, or constant pain at rest — spinal infection or cancer",
+      "New breathlessness or a diastolic murmur — aortic regurgitation"
     ],
     "must_ask": [
       {
@@ -87,15 +105,216 @@
       },
       {
         "objective": "Extra-articular features",
-        "say": "Have you had a painful red eye, psoriasis, persistent diarrhoea, or bowel symptoms?",
+        "say": "Have you had a painful red eye, psoriasis, persistent diarrhea, or bowel symptoms?",
         "domains": ["associated_symptoms", "pmh"],
-        "keywords": ["red eye", "painful eye", "psoriasis", "diarrhoea", "bowel"]
+        "keywords": ["red eye", "painful eye", "psoriasis", "diarrhea", "bowel"]
       },
       {
         "objective": "Family history and functional impact",
         "say": "Does anyone in your family have similar back problems, psoriasis, or inflammatory bowel disease, and how is this affecting your daily activity?",
         "domains": ["family_hx", "severity"],
         "keywords": ["family", "psoriasis", "bowel", "activity", "work"]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've had this persistent lower back pain for about six months now, and it's always at its worst and stiffest first thing in the morning.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It's located deep in my lower back and upper buttocks, and sometimes it alternates from one side to the other. It doesn't shoot down past my knees.",
+        "topic": "Pain location and radiation"
+      },
+      {
+        "answer": "It started gradually about six months ago without any sudden trauma or fall. I initially thought I had strained a muscle while lifting weights.",
+        "topic": "Onset and trigger"
+      },
+      {
+        "answer": "It feels like a deep, persistent ache with severe stiffness. It's around a 6 out of 10 when I wake up, but eases to a 2 or 3 later in the day.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Sitting still or staying in bed makes the stiffness much worse, whereas moving around, working out, or playing sports significantly relieves it. Coughing doesn't aggravate it.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Resting doesn't relieve it at all. In fact, the deep ache often wakes me up during the second half of the night, forcing me to get out of bed and walk around.",
+        "topic": "Night pain and rest"
+      },
+      {
+        "answer": "When I get out of bed in the morning, my lower back feels completely locked up, and that stiffness lasts for well over an hour before loosening up.",
+        "topic": "Morning stiffness duration"
+      },
+      {
+        "answer": "Yes, the deep ache in my buttocks frequently switches back and forth between the left and right sides.",
+        "topic": "Alternating buttock pain"
+      },
+      {
+        "answer": "No, I don't have any numbness, tingling, or weakness in my legs or feet.",
+        "topic": "Leg numbness and weakness"
+      },
+      {
+        "answer": "No issues at all. My bowel and bladder control are completely normal, and I have no numbness around my groin or buttocks.",
+        "topic": "Bowel and bladder function"
+      },
+      {
+        "answer": "No, walking doesn't make my legs heavy or numb. In fact, walking helps loosen my back, and I don't need to bend forward to find relief.",
+        "topic": "Neurogenic claudication symptoms"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, night sweats, or unexplained weight loss.",
+        "topic": "Fever and systemic symptoms"
+      },
+      {
+        "answer": "No, I have never had cancer or any malignant tumors.",
+        "topic": "Past history of cancer"
+      },
+      {
+        "answer": "No recent infections, no spinal procedures or injections, no diabetes, and I've never used intravenous drugs.",
+        "topic": "Infection and spinal risk factors"
+      },
+      {
+        "answer": "No, I have never taken steroid medications, and I don't have osteoporosis or any history of fractures.",
+        "topic": "Steroids and osteoporosis"
+      },
+      {
+        "answer": "No abdominal pain, no pulsing sensation in my belly, and no urinary problems or blood in my urine.",
+        "topic": "Abdominal and urinary symptoms"
+      },
+      {
+        "answer": "No, my eyes haven't been red or painful, and my vision has been completely normal.",
+        "topic": "Eye redness and pain"
+      },
+      {
+        "answer": "I haven't had swollen knees, but a few months ago I had noticeable tenderness and pain in my left heel where the tendon attaches.",
+        "topic": "Heel pain and joint swelling"
+      },
+      {
+        "answer": "No skin rashes, no scaly patches like psoriasis, and my bowel habits are regular with no chronic diarrhea.",
+        "topic": "Skin lesions and bowel habits"
+      },
+      {
+        "answer": "I've been taking over-the-counter ibuprofen whenever the stiffness gets bad, and it provides great relief, though the pain returns the next morning.",
+        "topic": "Painkillers and response"
+      },
+      {
+        "answer": "I assumed I pulled a back muscle while doing deadlifts or squats at the gym, but it has lasted way too long for a simple strain.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm worried that I might have a slipped disc or some permanent spinal damage that will keep me from staying active.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping to get an MRI today so we can see exactly what is wrong with my spine.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "The morning stiffness makes getting out of bed and starting my day really sluggish, but once I get moving and exercise, I can manage my work.",
+        "topic": "Functional impact"
+      },
+      {
+        "answer": "None. I don't have any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never been hospitalized.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "Just ibuprofen as needed, usually 400 to 600 milligrams when the stiffness is bad. No other medications or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or materials.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers on the weekend with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a software developer sitting at a desk during the week, and I live with a roommate in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My paternal uncle had severe chronic back stiffness starting in his twenties and was diagnosed with some kind of spinal arthritis.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 bpm, respiratory rate 14 breaths/min, body temperature 36.6 C, SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased lumbar forward flexion with a positive Schober test (under 5 cm expansion); marked tenderness on direct palpation of bilateral sacroiliac joints; negative bilateral straight-leg raise tests without vertebral midline tenderness.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Tenderness upon palpation at the left Achilles tendon insertion site without warmth or swelling; no active synovitis, effusion, or erythema in the peripheral joints.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Muscle strength is 5/5 across all lower extremity muscle groups including hip flexors, quadriceps, tibialis anterior, extensor hallucis longus, and gastrocnemius bilaterally.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and pinprick sensation throughout bilateral lower extremity dermatomes (L2 to S1) and preserved perineal sensation.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Patellar and Achilles deep tendon reflexes are 2+ and symmetric; bilateral plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "No conjunctival injection, ciliary flush, or photophobia; pupils are equal, round, and normally reactive to light.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, specifically no early diastolic murmur of aortic regurgitation, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear vesicular breath sounds bilaterally with normal respiratory excursion and no adventitious sounds.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, with no palpable pulsatile abdominal aortic mass or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness to percussion on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No erythematous scaly plaques, psoriatic lesions, or nail pitting on skin examination.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

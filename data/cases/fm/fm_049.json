@@ -1,0 +1,331 @@
+{
+  "id": "fm_049",
+  "system": "family medicine",
+  "difficulty": "intermediate",
+  "eval_template": "history_taking",
+  "patient_name": "Ms. Kim",
+  "age": 30,
+  "gender": "female",
+  "care_setting": "outpatient_clinic",
+  "chief_complaint": "planning pregnancy in 3 months and requires immunisation review",
+  "hpi_details": "30F kindergarten teacher presents for preconception counselling, planning to conceive in 3 months. She recently had a pre-marriage checkup which showed she is rubella IgG negative. She is unsure if she ever had chickenpox as a child. She is not currently pregnant; her last menstrual period was 1 week ago and she and her husband are consistently using condoms. She is seeking advice on required vaccinations and general preconception care.",
+  "ideas": "believes she needs some vaccines before getting pregnant because of her recent blood test results",
+  "concerns": "worried about catching infections from the children at her kindergarten and how it might affect a future baby",
+  "expectations": "wants to get all necessary vaccines today and advice on when it is safe to start trying to conceive",
+  "pmh": "Generally healthy. No chronic illnesses. Pre-marriage checkup showed rubella IgG negative. Unsure about childhood chickenpox history.",
+  "medications": "None. Not currently taking folic acid.",
+  "social_hx": "Works as a kindergarten teacher. Married, planning first pregnancy. No smoking, occasional alcohol (plans to stop). Uses condoms for contraception.",
+  "available_results": [
+    {
+      "collected_at": "recent pre-marriage check",
+      "flag": "abnormal",
+      "id": "res_01",
+      "reference_range": "Positive",
+      "specimen": "Serum",
+      "test": "Rubella IgG",
+      "unit": "",
+      "value": "Negative"
+    }
+  ],
+  "clinical_knowledge": {
+    "boundaries_and_exceptions": [
+      "MMR and varicella vaccines are contraindicated in pregnancy, severe immune weakness, and after a severe allergic reaction to gelatin or neomycin. She has none of these.",
+      "Inactivated flu shots are safe before and during pregnancy. The nasal flu spray is a live vaccine and is not used in pregnancy.",
+      "A recent blood transfusion or immunoglobulin can block live vaccines, and the dose must then be delayed for months."
+    ],
+    "common_misconceptions": [
+      "\"The flu shot should wait until she is pregnant.\" It is given every year in flu season, before or during pregnancy. Tdap is the vaccine that is timed to each pregnancy, at 27-36 weeks.",
+      "\"She must wait 3 to 6 months after live vaccines.\" One month after the last dose is enough.",
+      "\"Varicella vaccine needs a blood test first.\" The test is optional. An adult without a history or record can be vaccinated directly, and a dose does no harm if she is already immune."
+    ],
+    "core_concepts": [
+      "Before pregnancy, check for proof of immunity to rubella and varicella. Infection with either one in pregnancy can seriously harm the baby.",
+      "MMR and varicella are live vaccines. They are not given in pregnancy, so the months before conception are the right time.",
+      "Two live vaccines are given on the same day or at least 4 weeks apart. Varicella needs 2 doses, 4-8 weeks apart.",
+      "Pregnancy should be avoided for 1 month after each live dose. Folic acid 400-800 mcg daily should start at least 1 month before conception."
+    ],
+    "dangerous_errors": [
+      "Giving MMR or varicella vaccine without asking about her last period and birth control.",
+      "Giving MMR today and varicella 1-2 weeks later. Live vaccines too close together may not work.",
+      "Telling her about 1 month after today's shots only, although the second varicella dose starts the 1-month wait again.",
+      "Advising her to end a pregnancy because a live vaccine was given shortly before conception."
+    ],
+    "diagnostic_clues": [
+      "Patient is planning pregnancy in 3 months, which safely allows time for live vaccine administration and the required 1-month waiting period.",
+      "High-risk occupation as a kindergarten teacher significantly increases exposure to childhood infections, making varicella and rubella immunity crucial.",
+      "Confirmed non-pregnant state (LMP 1 week ago, consistent condom use) ensures it is safe to administer live vaccines today."
+    ],
+    "management_principles": [
+      "One MMR dose and the first varicella dose today, in different arms.",
+      "Second varicella dose in 4-8 weeks, then 1 month of condoms before trying.",
+      "Flu shot today, and hepatitis B record, test, or vaccine.",
+      "Folic acid 400-800 mcg daily from today.",
+      "Hand washing and no shared cups at kindergarten, for infections without a vaccine."
+    ],
+    "source_refs": [
+      {
+        "title": "CDC Guidelines for Vaccinating Pregnant Women",
+        "url": "https://www.cdc.gov/vaccines/pregnancy/hcp-guidelines.html"
+      }
+    ],
+    "topic": "Preconception Immunisation and Care"
+  },
+  "reference_soap": {
+    "assessment": "1. Preconception counseling. 2. Rubella non-immune. 3. Varicella immune status unknown. 4. High occupational exposure risk to childhood infections.",
+    "objective": "BP 118/76, HR 72, RR 14, temperature 36.6 C, SpO2 99%. Well-appearing. Throat clear, lungs clear, heart sounds normal. Both upper arms: healthy skin, no rash or infection. Outside lab report: rubella IgG negative.",
+    "plan": "1. Before the shots, confirm that she is not pregnant: last period 1 week ago, condoms every time. A routine test is not needed with this history, but offer one if she has any doubt. 2. MMR: one dose today for the negative rubella IgG. 3. Varicella: no history and no record, so give dose 1 today in the other arm. Two live vaccines are safe on the same day. If they are not given together, they must be at least 4 weeks apart. Give dose 2 in 4-8 weeks. 4. If she prefers a blood test first, draw varicella IgG today. If it is negative, the first dose must wait until 4 weeks after the MMR, and her plan moves back by about a month. 5. She must avoid pregnancy for 1 month after every live dose. If dose 2 is given at 4 weeks, she can start trying about 8 weeks from now, which fits her 3-month plan. Condoms every time until then. 6. If she gets pregnant earlier than that, she should call. It is not a reason to end the pregnancy, but no more live vaccine is given. 7. Tell her what to expect: a sore arm, and sometimes fever, a mild rash, or joint pain 1-3 weeks later. If blisters appear after the varicella shot, she stays away from pregnant women without immunity and people with weak immunity until they crust. She sits for 15 minutes today and calls 911 for trouble breathing or facial swelling. 8. Flu shot today, because it is in season and is safe before and during pregnancy. Discuss COVID-19 vaccine. Find the hepatitis B record, or test and offer the vaccine. In each pregnancy: Tdap at 27-36 weeks. RSV vaccine at 32-36 weeks in season, but in one pregnancy only; after that the baby gets an RSV antibody. 9. Start folic acid 400-800 mcg daily today, and continue through the first 2-3 months of pregnancy. Stop alcohol when she starts trying. Ask when her last Pap test was, and offer HIV and syphilis tests. 10. At kindergarten: wash hands after diapers, tissues, and saliva, and do not share food or cups. This lowers the risk of cytomegalovirus and parvovirus, which have no vaccine. Book the second varicella dose now, and give her a written timeline.",
+    "subjective": "30-year-old female kindergarten teacher planning to conceive in 3 months presents for preconception counseling. She reports a recent pre-marriage checkup showing lack of rubella immunity and is unsure of her childhood chickenpox history. Currently menstruating regularly (LMP 1 week ago) and using condoms. Denies any current medical issues."
+  },
+  "learning_objectives": [
+    "Identify the need for live attenuated vaccines (MMR, varicella) prior to conception in non-immune women.",
+    "Explain the timeline: live vaccines on the same day or 4 weeks apart, a second varicella dose, and 1 month without pregnancy after each dose",
+    "Formulate a comprehensive preconception care plan including folic acid supplementation and review of occupational risks.",
+    "Sort vaccines by timing: live vaccines before pregnancy, flu shot every season, and Tdap at 27-36 weeks of each pregnancy"
+  ],
+  "teaching": {
+    "diagnosis": "Preconception immunisation requirement (MMR and varicella)",
+    "differentials": [
+      "Routine prenatal visit (already pregnant)",
+      "Infertility evaluation",
+      "Occupational health screening"
+    ],
+    "must_ask": [
+      {
+        "domains": [
+          "pmh"
+        ],
+        "keywords": [
+          "last",
+          "menstrual",
+          "period",
+          "contraception"
+        ],
+        "objective": "Determine current pregnancy status",
+        "say": "When was your last menstrual period, and are you using contraception?"
+      },
+      {
+        "domains": [
+          "onset_duration"
+        ],
+        "keywords": [
+          "when",
+          "planning",
+          "pregnant"
+        ],
+        "objective": "Establish the timeline for conception",
+        "say": "When are you planning to start trying to get pregnant?"
+      },
+      {
+        "domains": [
+          "pmh"
+        ],
+        "keywords": [
+          "had",
+          "chickenpox",
+          "child"
+        ],
+        "objective": "Check childhood infection history",
+        "say": "Do you know if you ever had chickenpox as a child?"
+      },
+      {
+        "domains": [
+          "living_work"
+        ],
+        "keywords": [
+          "what",
+          "occupation",
+          "exposed",
+          "children"
+        ],
+        "objective": "Identify occupational risks",
+        "say": "What is your occupation, and are you exposed to children?"
+      },
+      {
+        "domains": [
+          "medications"
+        ],
+        "keywords": [
+          "taking",
+          "supplements",
+          "folic",
+          "acid"
+        ],
+        "objective": "Current preconception care",
+        "say": "Are you taking any supplements like folic acid right now?"
+      },
+      {
+        "domains": [
+          "concerns"
+        ],
+        "keywords": [
+          "specific",
+          "concerns",
+          "health",
+          "pregnant"
+        ],
+        "objective": "Explore patient concerns",
+        "say": "Do you have any specific concerns about your health before getting pregnant?"
+      }
+    ],
+    "one_liner": "A kindergarten teacher planning pregnancy needs live vaccines like MMR and varicella before conceiving, requiring strict contraception for one month post-vaccination to prevent fetal risk.",
+    "red_flags": [
+      "Unprotected intercourse or possibility of current pregnancy before giving live vaccines.",
+      "Lack of folic acid supplementation in early neural tube development."
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I am planning to try for a baby in about three months, and I came in to find out which vaccinations I need before getting pregnant.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I recently had a pre-marriage health screening, and the doctor told me my blood test showed I do not have immunity against rubella.",
+        "topic": "Reason for vaccination review"
+      },
+      {
+        "answer": "I brought my pre-marriage screening report showing rubella IgG negative, but I could not find my childhood vaccination records.",
+        "topic": "Previous vaccination records"
+      },
+      {
+        "answer": "I feel completely fine today with no fever, chills, cough, sore throat, or fatigue.",
+        "topic": "Current symptoms and wellness"
+      },
+      {
+        "answer": "No, I have never had any severe reactions, breathing problems, hives, or swelling after any shot in the past.",
+        "topic": "Previous vaccine reactions"
+      },
+      {
+        "answer": "I do not have any allergies to eggs, gelatin, neomycin, antibiotics, or latex.",
+        "topic": "Allergies to vaccine components"
+      },
+      {
+        "answer": "No, I do not have cancer, HIV, or any autoimmune disease, and I have never taken steroids or immunosuppressive medications.",
+        "topic": "Immunosuppressive conditions"
+      },
+      {
+        "answer": "No, I am definitely not pregnant right now, and we are planning to wait at least three months before we start trying.",
+        "topic": "Current pregnancy and timeline"
+      },
+      {
+        "answer": "My last menstrual period started exactly one week ago, and my cycles have always been regular every twenty-eight days.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "My husband and I have been using condoms every single time without any slips or breaks.",
+        "topic": "Contraceptive use"
+      },
+      {
+        "answer": "No, I have never received a blood transfusion, plasma, or any immunoglobulin injections.",
+        "topic": "Recent blood transfusion or immunoglobulin"
+      },
+      {
+        "answer": "No, I have never had seizures, epilepsy, nerve disorders, or Guillain-Barre syndrome.",
+        "topic": "Neurological disorders and seizures"
+      },
+      {
+        "answer": "No, I do not have any bleeding tendencies or low platelets, and I do not take blood thinners.",
+        "topic": "Bleeding tendencies and anticoagulants"
+      },
+      {
+        "answer": "I do not have any chronic medical conditions like asthma, diabetes, heart disease, kidney issues, or liver disease, and I still have my spleen.",
+        "topic": "Chronic medical conditions"
+      },
+      {
+        "answer": "I work as a kindergarten teacher, so I spend all day around young children who frequently catch childhood viruses.",
+        "topic": "Occupation and occupational risks"
+      },
+      {
+        "answer": "No, I do not have any upcoming international travel planned.",
+        "topic": "Travel plans"
+      },
+      {
+        "answer": "I live with my husband; we do not have any newborns, pregnant women, or immunocompromised individuals living with us.",
+        "topic": "Household contacts"
+      },
+      {
+        "answer": "I am worried about accidentally catching rubella or chickenpox from the children at kindergarten while pregnant and hurting my baby.",
+        "topic": "Concerns about infections"
+      },
+      {
+        "answer": "I wondered if getting multiple vaccines today is safe, and I want to be certain how long I must wait after the shots before trying to conceive.",
+        "topic": "Vaccine safety and timing concerns"
+      },
+      {
+        "answer": "I am not sure if I ever had chickenpox when I was a child, and my mother could not remember either.",
+        "topic": "Childhood chickenpox history"
+      },
+      {
+        "answer": "I have not started taking folic acid or any prenatal multivitamins yet, but I want to start whatever is recommended.",
+        "topic": "Folic acid supplementation"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any chronic illnesses or hospitalised for serious medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or inpatient hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications or food.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine on special occasions once or twice a month, but I am ready to stop drinking completely.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "There is no family history of genetic disorders, recurrent pregnancy complications, or chronic medical diseases.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.6°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable, well-nourished, and in no acute distress; no signs of dehydration or respiratory difficulty.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior oropharynx is clear without erythema or exudate; tonsils are normal size.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Both deltoid areas and upper arms show healthy skin with no redness, rashes, swelling, lesions, or active infection.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      }
+    ]
+  }
+}

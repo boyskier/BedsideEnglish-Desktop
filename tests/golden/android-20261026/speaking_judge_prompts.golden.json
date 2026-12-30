@@ -1,0 +1,271 @@
+{
+  "python_source": "app/analysis/speaking_judge.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {},
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_prompt",
+      "output_canon": "\"Act as a careful first-time listener to one short English utterance. You do NOT have a\\nreference script. Write only what the audio itself supports; do not repair grammar and do\\nnot guess a likely sentence from context.\\n\\nJudge intelligibility, not accent. A clearly non-native accent is fine when the words are\\ncomfortable to understand.\\n\\nReturn ONLY this JSON object:\\n{\\n  \\\"heard_transcript\\\": \\\"<exactly what you believe you heard>\\\",\\n  \\\"uncertain_words\\\": [\\\"<uncertain or guessed word>\\\", ...],\\n  \\\"comprehensibility\\\": 1,\\n  \\\"critical_items_clear\\\": true,\\n  \\\"confidence\\\": 0.0\\n}\\n\\ncomprehensibility is 1 (not assessable/very hard) through 5 (effortless).\\ncritical_items_clear is false if a medication, name, number, dose, negation, side, or time\\nis hard to hear. You do not know the intended wording, so judge clarity only.\""
+    },
+    {
+      "args": {
+        "heard_transcript": "I'm going to listen to your hard now",
+        "l1_lang": "ko",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": ["heart"],
+        "focus_block": "There is no preselected sound target; coach the clearest listening blocker."
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_plain",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>I'm going to listen to your hard now<\/heard>\\n\\nBlind listener uncertainty:\\nheart\\n\\nLearner's native language: Korean\\nThere is no preselected sound target; coach the clearest listening blocker.\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "hello my name is doctor kim",
+        "l1_lang": "ko",
+        "target_text": "Hello, my name is ___, and I'll be your doctor today.",
+        "uncertain_words": [],
+        "focus_block": "focus"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_cloze_target_described",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>Hello, my name is [the learner's own words], and I'll be your doctor today.<\/target>\\n\\nBlind listener heard:\\n<heard>hello my name is doctor kim<\/heard>\\n\\nBlind listener uncertainty:\\n(none)\\n\\nLearner's native language: Korean\\nfocus\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "zh",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": [],
+        "focus_block": "focus"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_no_uncertain_words",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\n(none)\\n\\nLearner's native language: Mandarin Chinese\\nfocus\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "ko",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": [
+          "heart",
+          "now"
+        ],
+        "focus_block": "focus"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_two_uncertain_words",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\nheart, now\\n\\nLearner's native language: Korean\\nfocus\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "ko",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": [
+          "heart",
+          "now",
+          "listen"
+        ],
+        "focus_block": "focus"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_three_uncertain_words",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\nheart, now, listen\\n\\nLearner's native language: Korean\\nfocus\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "de",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": ["a"],
+        "focus_block": "focus"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_unknown_l1",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\na\\n\\nLearner's native language: unknown\\nfocus\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "ko",
+        "target_text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "uncertain_words": [],
+        "focus_block": "f"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_target_truncated_at_400",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\n(none)\\n\\nLearner's native language: Korean\\nf\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "l1_lang": "ko",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": [],
+        "focus_block": "f"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_heard_truncated_at_400",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy<\/heard>\\n\\nBlind listener uncertainty:\\n(none)\\n\\nLearner's native language: Korean\\nf\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "heard_transcript": "heard",
+        "l1_lang": "ko",
+        "target_text": "I'm going to listen to your heart now.",
+        "uncertain_words": ["heart"],
+        "focus_block": "Specialist speech evidence: The blind listener missed this word.\nEarlier coaching hypothesis: r/l"
+      },
+      "fn": "build_coaching_prompt",
+      "project": "",
+      "id": "coach_specialist_focus_block",
+      "output_canon": "\"You are a conservative pronunciation coach. A separate AI listener already transcribed\\nthe audio WITHOUT seeing the target. Do not change that transcript or decide pass/fail.\\n\\nIntended sentence:\\n<target>I'm going to listen to your heart now.<\/target>\\n\\nBlind listener heard:\\n<heard>heard<\/heard>\\n\\nBlind listener uncertainty:\\nheart\\n\\nLearner's native language: Korean\\nSpecialist speech evidence: The blind listener missed this word.\\nEarlier coaching hypothesis: r/l\\n\\nGive one short actionable tip for the smallest pronunciation, stress, or rhythm change\\nlikely to make the differing/uncertain words easier to catch. Do not coach accent toward\\nnative-likeness. Name at most 3 focus words.\\n\\nReturn ONLY:\\n{\\n  \\\"verdict\\\": \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "I go hospital yesterday",
+        "focus_hint": "",
+        "target": "I went to the hospital yesterday."
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_plain",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: Korean) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\nI go hospital yesterday\\n<\/old_mistake>\\n<target_sentence>\\nI went to the hospital yesterday.\\n<\/target_sentence>\\n<pronunciation_focus>\\n\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "I go hospital yesterday",
+        "focus_hint": "final consonant clusters",
+        "target": "I went to the hospital yesterday."
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_with_focus",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: Korean) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\nI go hospital yesterday\\n<\/old_mistake>\\n<target_sentence>\\nI went to the hospital yesterday.\\n<\/target_sentence>\\n<pronunciation_focus>\\nfinal consonant clusters\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "de",
+        "original": "old",
+        "focus_hint": "",
+        "target": "new"
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_unknown_l1",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: unknown) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\nold\\n<\/old_mistake>\\n<target_sentence>\\nnew\\n<\/target_sentence>\\n<pronunciation_focus>\\n\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+        "focus_hint": "",
+        "target": "new"
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_original_truncated_at_300",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: Korean) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\noooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo\\n<\/old_mistake>\\n<target_sentence>\\nnew\\n<\/target_sentence>\\n<pronunciation_focus>\\n\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "old",
+        "focus_hint": "",
+        "target": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_target_truncated_at_400",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: Korean) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\nold\\n<\/old_mistake>\\n<target_sentence>\\ntttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\\n<\/target_sentence>\\n<pronunciation_focus>\\n\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "old",
+        "focus_hint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "target": "new"
+      },
+      "fn": "build_redo_prompt",
+      "project": "",
+      "id": "redo_focus_truncated_at_500",
+      "output_canon": "\"You are a clinical-English coach. The learner (native language: Korean) made this mistake in a\\npractice session and is now redoing it out loud:\\n\\n<old_mistake>\\nold\\n<\/old_mistake>\\n<target_sentence>\\nnew\\n<\/target_sentence>\\n<pronunciation_focus>\\nffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\n<\/pronunciation_focus>\\n\\nListen to the audio and judge whether the learner produced the TARGET sentence \u2014 the\\ncorrected form \u2014 clearly enough that a patient or examiner would comfortably understand it.\\n\\nRules:\\n- Judge intelligibility and whether the correction landed, NOT accent. A clearly foreign\\n  accent still passes.\\n- Small harmless word swaps that keep the corrected language point intact still pass.\\n- If they slipped back into the old mistake (or the specific error the correction fixes),\\n  return \\\"retry\\\" and say exactly which words to change.\\n- When pronunciation_focus is not blank, verify that specific sound/stress issue improved;\\n  context making the intended word guessable is not enough to pass the same audible error.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short, encouraging sentence. On \\\"retry\\\": name at most 3 specific words\\n  with one concrete tip each.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "I go hospital yesterday",
+        "scenario": "A patient asks why their medication changed.",
+        "target": "I went to the hospital yesterday."
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_plain",
+      "output_canon": "\"You are a clinical-English coach running a TRANSFER drill: the learner (native language: Korean)\\npreviously made a mistake, learned the corrected form, and must now use it in a NEW\\nsituation \u2014 proving they can retrieve it, not just recognise it.\\n\\n<situation>\\nA patient asks why their medication changed.\\n<\/situation>\\n<target_form>\\nI went to the hospital yesterday.\\n<\/target_form>\\n<their_old_mistake>\\nI go hospital yesterday\\n<\/their_old_mistake>\\n\\nListen to the audio: the learner responds to the situation with one sentence of their own\\nthat should use the target form (or a natural variant that keeps the same corrected\\nlanguage point \u2014 e.g. the same fixed grammar, article, or phrasing).\\n\\nRules:\\n- Judge two things only: (1) the target language point is used correctly, (2) the sentence\\n  is an understandable, plausible response to the situation. NOT accent, NOT eloquence.\\n- Repeating the old mistake, or a sentence that dodges the target form entirely, is \\\"retry\\\".\\n- A short sentence is fine. Creative variation that keeps the correction intact passes.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short sentence on what worked. On \\\"retry\\\": one concrete tip and, at most,\\n  3 focus words.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "de",
+        "original": "original",
+        "scenario": "situation",
+        "target": "target"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_unknown_l1",
+      "output_canon": "\"You are a clinical-English coach running a TRANSFER drill: the learner (native language: unknown)\\npreviously made a mistake, learned the corrected form, and must now use it in a NEW\\nsituation \u2014 proving they can retrieve it, not just recognise it.\\n\\n<situation>\\nsituation\\n<\/situation>\\n<target_form>\\ntarget\\n<\/target_form>\\n<their_old_mistake>\\noriginal\\n<\/their_old_mistake>\\n\\nListen to the audio: the learner responds to the situation with one sentence of their own\\nthat should use the target form (or a natural variant that keeps the same corrected\\nlanguage point \u2014 e.g. the same fixed grammar, article, or phrasing).\\n\\nRules:\\n- Judge two things only: (1) the target language point is used correctly, (2) the sentence\\n  is an understandable, plausible response to the situation. NOT accent, NOT eloquence.\\n- Repeating the old mistake, or a sentence that dodges the target form entirely, is \\\"retry\\\".\\n- A short sentence is fine. Creative variation that keeps the correction intact passes.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short sentence on what worked. On \\\"retry\\\": one concrete tip and, at most,\\n  3 focus words.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "original",
+        "scenario": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "target": "target"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_scenario_truncated_at_300",
+      "output_canon": "\"You are a clinical-English coach running a TRANSFER drill: the learner (native language: Korean)\\npreviously made a mistake, learned the corrected form, and must now use it in a NEW\\nsituation \u2014 proving they can retrieve it, not just recognise it.\\n\\n<situation>\\nssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\\n<\/situation>\\n<target_form>\\ntarget\\n<\/target_form>\\n<their_old_mistake>\\noriginal\\n<\/their_old_mistake>\\n\\nListen to the audio: the learner responds to the situation with one sentence of their own\\nthat should use the target form (or a natural variant that keeps the same corrected\\nlanguage point \u2014 e.g. the same fixed grammar, article, or phrasing).\\n\\nRules:\\n- Judge two things only: (1) the target language point is used correctly, (2) the sentence\\n  is an understandable, plausible response to the situation. NOT accent, NOT eloquence.\\n- Repeating the old mistake, or a sentence that dodges the target form entirely, is \\\"retry\\\".\\n- A short sentence is fine. Creative variation that keeps the correction intact passes.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short sentence on what worked. On \\\"retry\\\": one concrete tip and, at most,\\n  3 focus words.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "original",
+        "scenario": "situation",
+        "target": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_target_truncated_at_400",
+      "output_canon": "\"You are a clinical-English coach running a TRANSFER drill: the learner (native language: Korean)\\npreviously made a mistake, learned the corrected form, and must now use it in a NEW\\nsituation \u2014 proving they can retrieve it, not just recognise it.\\n\\n<situation>\\nsituation\\n<\/situation>\\n<target_form>\\ntttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\\n<\/target_form>\\n<their_old_mistake>\\noriginal\\n<\/their_old_mistake>\\n\\nListen to the audio: the learner responds to the situation with one sentence of their own\\nthat should use the target form (or a natural variant that keeps the same corrected\\nlanguage point \u2014 e.g. the same fixed grammar, article, or phrasing).\\n\\nRules:\\n- Judge two things only: (1) the target language point is used correctly, (2) the sentence\\n  is an understandable, plausible response to the situation. NOT accent, NOT eloquence.\\n- Repeating the old mistake, or a sentence that dodges the target form entirely, is \\\"retry\\\".\\n- A short sentence is fine. Creative variation that keeps the correction intact passes.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short sentence on what worked. On \\\"retry\\\": one concrete tip and, at most,\\n  3 focus words.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "original": "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+        "scenario": "situation",
+        "target": "target"
+      },
+      "fn": "build_transfer_prompt",
+      "project": "",
+      "id": "transfer_original_truncated_at_300",
+      "output_canon": "\"You are a clinical-English coach running a TRANSFER drill: the learner (native language: Korean)\\npreviously made a mistake, learned the corrected form, and must now use it in a NEW\\nsituation \u2014 proving they can retrieve it, not just recognise it.\\n\\n<situation>\\nsituation\\n<\/situation>\\n<target_form>\\ntarget\\n<\/target_form>\\n<their_old_mistake>\\noooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo\\n<\/their_old_mistake>\\n\\nListen to the audio: the learner responds to the situation with one sentence of their own\\nthat should use the target form (or a natural variant that keeps the same corrected\\nlanguage point \u2014 e.g. the same fixed grammar, article, or phrasing).\\n\\nRules:\\n- Judge two things only: (1) the target language point is used correctly, (2) the sentence\\n  is an understandable, plausible response to the situation. NOT accent, NOT eloquence.\\n- Repeating the old mistake, or a sentence that dodges the target form entirely, is \\\"retry\\\".\\n- A short sentence is fine. Creative variation that keeps the correction intact passes.\\n- If the audio is silent, empty, or clearly not an attempt, return \\\"retry\\\" with feedback\\n  saying no clear attempt was heard.\\n- On \\\"pass\\\": one short sentence on what worked. On \\\"retry\\\": one concrete tip and, at most,\\n  3 focus words.\\n\\nReturn ONLY a valid JSON object, nothing else:\\n{\\n  \\\"verdict\\\": \\\"pass\\\" | \\\"retry\\\",\\n  \\\"feedback\\\": \\\"<one or two short sentences>\\\",\\n  \\\"focus_words\\\": [\\\"<word>\\\", ...]\\n}\""
+    }
+  ],
+  "case_count": 21,
+  "module": "speaking_judge_prompts"
+}

@@ -6,11 +6,11 @@
   "patient_name": "Mr. King",
   "age": 45,
   "gender": "male",
-  "chief_complaint": "muscle cramps, decreased urination, and heart palpitations after starting leukemia treatment",
-  "hpi_details": "45M with Burkitt lymphoma 24 hours post-chemotherapy presenting with hyperkalemia, hyperphosphatemia, hypocalcemia, hyperuricemia, and acute renal failure.",
-  "ideas": "thinks this is related to tumor lysis syndrome post-chemotherapy",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "chief_complaint": "muscle cramps, decreased urination, and heart palpitations after starting lymphoma treatment",
+  "hpi_details": "45M, 24 hours after his first chemotherapy for Burkitt lymphoma, with 4-5 hours of constant fast, irregular palpitations, painful calf cramps, tingling around the mouth and in the fingers, and only drops of dark urine for 12 hours. Nausea with very little fluid intake, weakness, and lightheadedness on standing. No fainting, seizure, fever, or chest pain, but the chest feels tight. Takes lisinopril.",
+  "ideas": "He thinks the chemotherapy medications are poisoning his kidneys or that he has become dangerously dehydrated from the treatment.",
+  "concerns": "He is worried that his kidneys are permanently destroyed and that needing lifelong dialysis will prevent him from finishing his cancer treatment.",
+  "expectations": "He hopes to receive intravenous fluids and medication to flush out the chemotherapy toxins and steady his racing heart.",
   "pmh": "Hypertension, mild dyslipidemia",
   "medications": "Lisinopril 10mg daily",
   "social_hx": "Non-smoker, social drinker, employed full-time",
@@ -88,39 +88,38 @@
   "clinical_knowledge": {
     "topic": "Tumor Lysis Syndrome evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Tumor Lysis Syndrome is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes aggressive IV hydration, urate-lowering therapy, and continuous cardiac monitoring to correct the hyperkalemia, hyperphosphatemia, hypocalcemia, and hyperuricemia driving acute renal failure, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fast-growing tumors such as Burkitt lymphoma release potassium, phosphate, and nucleic acids within 12-72 hours of treatment. Phosphate binds calcium, and uric acid and calcium phosphate damage the kidneys.",
+      "Potassium kills first. Treat the ECG before waiting for repeat laboratory results.",
+      "Rasburicase breaks down existing uric acid within hours. Allopurinol only prevents new uric acid."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: muscle cramps, decreased urination, and heart palpitations after starting leukemia treatment",
-      "Key HPI features: 45M with Burkitt lymphoma 24 hours post-chemotherapy presenting with hyperkalemia, hyperphosphatemia, hypocalcemia, hyperuricemia, and acute renal failure.",
+      "Chief Complaint: muscle cramps, decreased urination, and heart palpitations after starting lymphoma treatment",
+      "Key HPI features: 45M, 24 hours after his first chemotherapy for Burkitt lymphoma, with 4-5 hours of constant fast, irregular palpitations, painful calf cramps, tingling around the mouth and in the fingers, and only drops of dark urine for 12 hours. Nausea with very little fluid intake, weakness, and lightheadedness on standing. No fainting, seizure, fever, or chest pain, but the chest feels tight. Takes lisinopril.",
       "Objective/Exam findings: Vitals: Temp 37.0C, HR 104 (irregular), BP 148/92, decreased urine output over the past 12 hours. Muscle cramping in the calves, positive Chvostek sign (facial twitching on tapping) from hypocalcemia, mild lower extremity edema. Bloods: Potassium 6.8 mEq/L, Phosphate 8.5 mg/dL, corrected Calcium 6.5 mg/dL, Uric acid 14 mg/dL, Creatinine 3.2 mg/dL (up from baseline 1.0 mg/dL), BUN elevated. ECG shows peaked T waves consistent with hyperkalemia.",
       "Relevant background/PMH: Hypertension, mild dyslipidemia",
       "Current medications: Lisinopril 10mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Tumor Lysis Syndrome.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute kidney injury from another cause without completing a comprehensive diagnostic workup."
+      "\"Low calcium must always be replaced.\" Give calcium only for ECG change, tetany, or seizure, because phosphate is high.",
+      "\"Alkalinize the urine to dissolve uric acid.\" This is no longer advised and can promote calcium phosphate crystals.",
+      "\"Calcium lowers potassium.\" It protects the heart for 30-60 minutes; insulin, albuterol, and dialysis lower the level."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Palpitations or muscle cramps from hyperkalemia — risk of fatal cardiac arrhythmia."
+      "Delaying IV calcium for a repeat potassium when the ECG shows peaked T waves and a wide QRS.",
+      "Giving rasburicase to a patient with G6PD deficiency, which causes hemolysis and methemoglobinemia.",
+      "Giving large fluid volumes to a patient who makes no urine, instead of arranging dialysis.",
+      "Giving insulin without dextrose and hourly glucose checks in kidney failure."
     ],
     "management_principles": [
-      "Continuous cardiac (telemetry) monitoring and STAT ECG given hyperkalemia; give IV calcium gluconate for cardiac membrane stabilization if ECG changes are present",
-      "Shift potassium intracellularly with insulin plus dextrose (10 units regular insulin with D50) and consider nebulized albuterol; avoid potassium-containing IV fluids",
-      "Give Rasburicase for hyperuricemia after confirming the patient is not G6PD-deficient (contraindicated in G6PD deficiency); aggressive IV normal saline hydration, avoiding phosphate-containing fluids",
-      "Hold the ACE inhibitor (Lisinopril) given hyperkalemia and acute kidney injury; obtain urgent nephrology consult for possible hemodialysis if hyperkalemia or renal failure are refractory to medical therapy"
+      "Continuous ECG monitoring, IV calcium gluconate, insulin with dextrose, and nebulized albuterol.",
+      "Rasburicase after a G6PD risk check; no allopurinol at the same time.",
+      "Potassium-free crystalloid with close checks for overload; no urine alkalinization.",
+      "Early nephrology and dialysis for oliguria, persistent hyperkalemia, or overload.",
+      "Stop lisinopril and avoid NSAIDs and contrast."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Prevention matters most: high-risk patients need fluids and rasburicase before the first chemotherapy dose, and laboratory checks every 4-6 hours.",
+      "Rasburicase continues to destroy uric acid in the sample tube at room temperature, so a falsely low result is possible."
     ],
     "source_refs": [
       {
@@ -130,16 +129,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Tumor Lysis Syndrome Post-Chemotherapy: muscle cramps, decreased urination, and heart palpitations after starting leukemia treatment. 45M with Burkitt lymphoma 24 hours post-chemotherapy presenting with hyperkalemia, hyperphosphatemia, hypocalcemia, hyperuricemia, and acute renal failure.",
+    "subjective": "45M, 24 hours after first chemotherapy for Burkitt lymphoma: palpitations for 4-5 hours, calf cramps, tingling around the mouth and fingers, almost no urine for 12 hours, nausea, and poor fluid intake. No fainting, seizure, or fever. Takes lisinopril 10 mg. No stimulants or NSAIDs reported.",
     "objective": "Vitals: Temp 37.0C, HR 104 (irregular), BP 148/92, decreased urine output over the past 12 hours. Muscle cramping in the calves, positive Chvostek sign (facial twitching on tapping) from hypocalcemia, mild lower extremity edema. Bloods: Potassium 6.8 mEq/L, Phosphate 8.5 mg/dL, corrected Calcium 6.5 mg/dL, Uric acid 14 mg/dL, Creatinine 3.2 mg/dL (up from baseline 1.0 mg/dL), BUN elevated. ECG shows peaked T waves consistent with hyperkalemia.",
-    "assessment": "Tumor Lysis Syndrome (laboratory and clinical) occurring 24 hours after chemotherapy for Burkitt lymphoma, with hyperkalemia, hyperphosphatemia, hypocalcemia, hyperuricemia, and acute renal failure.",
-    "plan": "1. Continuous cardiac monitoring and STAT ECG; give IV calcium gluconate for cardiac membrane stabilization given peaked T waves. 2. Shift potassium intracellularly with insulin/dextrose (10 units regular insulin + D50) and nebulized albuterol; avoid potassium-containing fluids. 3. Give Rasburicase for hyperuricemia after confirming the patient is not G6PD-deficient. 4. Aggressive IV normal saline hydration; avoid phosphate-containing or calcium-containing fluids together to prevent calcium-phosphate precipitation. 5. Hold Lisinopril (ACE inhibitor) given hyperkalemia and acute kidney injury. 6. Urgent nephrology consult for possible hemodialysis if hyperkalemia, oliguria, or hyperphosphatemia are refractory to medical management."
+    "assessment": "Clinical tumor lysis syndrome 24 hours after chemotherapy for Burkitt lymphoma: potassium 6.8 mEq/L with peaked T waves and a QRS of 112 ms, symptomatic hypocalcemia, phosphate 8.5 mg/dL, uric acid 14 mg/dL, and oliguric acute kidney injury (creatinine 3.2 from 1.0 mg/dL). Immediate risks are cardiac arrest and seizure. The irregular pulse may be atrial fibrillation or conduction disturbance. Lisinopril and dehydration add to the problem.",
+    "plan": "1. Life-threatening emergency: resuscitation area, continuous ECG monitoring, defibrillator nearby, and two IV lines. Call intensive care, nephrology, and oncology now. 2. Calcium gluconate 10%, 10-30 mL (1-3 g) IV over 5-10 minutes with ECG monitoring, for the ECG changes and symptomatic low calcium. Repeat in 5-10 minutes if the ECG does not improve. After that, give calcium only for symptoms or ECG change, because it can precipitate with phosphate. 3. Regular insulin IV, 5-10 units, with 25 g dextrose; use the lower dose because of kidney failure. Check glucose hourly for 6 hours. Add nebulized albuterol 10-20 mg and watch the heart rate. Repeat potassium in 1-2 hours. 4. Prepare urgent dialysis at the same time: he has passed almost no urine for 12 hours. Start it for potassium that stays high or rebounds, persistent ECG changes, fluid overload, severe acidosis, or continuing oliguria. 5. Rasburicase IV: 0.2 mg/kg once, or a fixed 6 mg dose by local protocol. A 3 mg dose is an option only for uric acid below 12 mg/dL; his is 14. Recheck uric acid and repeat the dose if it stays high. Ask about G6PD deficiency, past hemolysis, and family origin, and send a G6PD test; if deficiency is known or likely, do not give it and rely on dialysis. Put later uric acid samples on ice. Do not give allopurinol together with it. 6. Isotonic, potassium-free crystalloid, aiming for urine of at least 100 mL/hour. He is oliguric with ankle edema, so examine for overload every hour and stop fluids if urine does not increase. Bladder scan now. No urine alkalinization. 7. Stop lisinopril. No NSAIDs, potassium, phosphate, or IV contrast. Give a phosphate binder with food when he can eat. 8. ECG after each treatment to confirm the rhythm. If atrial fibrillation is present, correct potassium first. Seizure precautions. Magnesium, blood gas, and CBC now, and cultures if he has a fever. 9. Potassium, calcium, phosphate, uric acid, and creatinine every 4-6 hours for at least 24-48 hours. Oncology decides when the next chemotherapy can be given safely. 10. Tell him and his wife that the tumor is breaking down quickly, that the kidneys often recover, that dialysis may be needed for a short time, and that lymphoma treatment can usually continue."
   },
   "learning_objectives": [
     "Recognize clinical features and diagnostic criteria of Tumor Lysis Syndrome Post-Chemotherapy",
-    "Formulate prioritized differential diagnosis for muscle cramps, decreased urination, and heart palpitations after starting leukemia treatment",
-    "Select appropriate laboratory and imaging studies for hematology_oncology",
-    "Implement evidence-based acute and long-term management strategies"
+    "Formulate prioritized differential diagnosis for muscle cramps, decreased urination, and heart palpitations after starting lymphoma treatment",
+    "Interpret potassium, phosphate, calcium, uric acid, creatinine, and ECG changes in tumor lysis syndrome",
+    "Treat dangerous hyperkalemia first, use rasburicase and fluids safely, and recognize when dialysis is needed"
   ],
   "teaching": {
     "diagnosis": "Tumor Lysis Syndrome",
@@ -150,13 +149,13 @@
       "Medication-induced hyperkalemia"
     ],
     "red_flags": [
-      "Palpitations or muscle cramps from hyperkalemia — risk of fatal cardiac arrhythmia",
+      "Palpitations or ECG changes with high potassium, or cramps and tingling with low calcium — risk of fatal arrhythmia and seizure",
       "Decreased urine output — worsening renal failure"
     ],
     "must_ask": [
       {
         "objective": "Timing relative to chemotherapy",
-        "say": "How many hours or days ago did you receive your leukemia/lymphoma treatment?",
+        "say": "How many hours or days ago did you receive your lymphoma treatment?",
         "domains": [
           "onset_duration"
         ],
@@ -209,6 +208,198 @@
           "fluids",
           "hydration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "148/92",
+      "hr": 104,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 37
+    },
+    "history": [
+      {
+        "answer": "I've been having awful muscle cramps in my legs, my heart keeps fluttering and racing, and I've barely passed any urine today.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My heart feels like it is fluttering, racing fast, and skipping beats in a completely uneven rhythm.",
+        "topic": "Palpitation characteristics"
+      },
+      {
+        "answer": "I can't tap out a steady beat because the thumping jumps around and skips unpredictably.",
+        "topic": "Rhythm tapping"
+      },
+      {
+        "answer": "It started gradually about four or five hours ago and hasn't let up since.",
+        "topic": "Onset of palpitations"
+      },
+      {
+        "answer": "The fluttering began earlier this morning and has been going on continuously for the last four to five hours.",
+        "topic": "Duration and frequency"
+      },
+      {
+        "answer": "It started out of the blue while I was resting on the sofa; I haven't done any heavy lifting, exercise, or had caffeine.",
+        "topic": "Triggering factors"
+      },
+      {
+        "answer": "I tried resting quietly, taking deep breaths, and drinking cool water, but nothing has slowed it down.",
+        "topic": "Relieving factors"
+      },
+      {
+        "answer": "I felt lightheaded and dizzy when I stood up from the couch, but I haven't passed out.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "I don't have sharp chest pain, but my chest feels somewhat tight and fluttery when it beats fast.",
+        "topic": "Chest pain and breathlessness"
+      },
+      {
+        "answer": "No, I haven't had any trouble with heat, excessive sweating, or unexplained weight loss before this illness.",
+        "topic": "Heat intolerance and weight loss"
+      },
+      {
+        "answer": "I feel noticeably fatigued and weak all over, but I haven't had any nosebleeds, black stools, or unusual bruising.",
+        "topic": "Fatigue and bleeding"
+      },
+      {
+        "answer": "No, I haven't had severe headaches, pale spells, or cold sweats when hungry.",
+        "topic": "Headaches and sweating episodes"
+      },
+      {
+        "answer": "I'm frightened by how my body is feeling, and I've noticed strange numbness and tingling around my mouth and in my fingers.",
+        "topic": "Anxiety and tingling sensations"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, sore throat, or cough recently.",
+        "topic": "Fever or recent infection"
+      },
+      {
+        "answer": "I usually have a single cup of coffee in the morning but skipped it today, and I haven't had any alcohol for weeks.",
+        "topic": "Caffeine and alcohol habits"
+      },
+      {
+        "answer": "No, I haven't taken any decongestants, cold medicines, diet pills, or asthma inhalers.",
+        "topic": "Cold medicines or stimulants"
+      },
+      {
+        "answer": "I received my very first chemotherapy infusion for Burkitt lymphoma yesterday morning, exactly 24 hours ago.",
+        "topic": "Timing of chemotherapy"
+      },
+      {
+        "answer": "My calf muscles have been cramping up into painful knots, and my fingers feel stiff and twitchy.",
+        "topic": "Muscle cramps and spasms"
+      },
+      {
+        "answer": "I've barely made any urine for the past 12 hours, just a few dark drops when I tried to go.",
+        "topic": "Urine output changes"
+      },
+      {
+        "answer": "I felt nauseated so I've only managed a few small sips of water today, and my mouth feels very parched.",
+        "topic": "Fluid intake and hydration"
+      },
+      {
+        "answer": "I thought the strong chemo drugs from yesterday might be poisoning my system and shutting down my kidneys because I got dehydrated.",
+        "topic": "Thoughts on what is wrong"
+      },
+      {
+        "answer": "I'm terrified that my kidneys are ruined and that going on permanent dialysis will stop me from finishing my lymphoma therapy.",
+        "topic": "Main concerns"
+      },
+      {
+        "answer": "I'm hoping you can give me lots of IV fluids and medicine to flush this stuff out of my system and calm my heart flutter.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "I have high blood pressure and slightly high cholesterol, and I was recently diagnosed with Burkitt lymphoma.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had never been admitted to a hospital before yesterday, when I stayed for several hours to receive my chemotherapy infusion.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once every morning for my blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or latex.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one beer a month at most, and haven't had a drink since my cancer diagnosis.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time as an accountant, and I live at home with my wife and two children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure, but no one in my family had heart arrhythmias, early heart attacks, or sudden unexplained deaths.",
+        "topic": "Family history of heart problems"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 148/92 mmHg, pulse 104 beats per minute and irregular, temperature 37.0°C, respiratory rate 16 breaths per minute, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears anxious and uncomfortable in mild distress, clutching his lower legs due to spasms.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae show mild pallor; sclerae are anicteric without injection.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "The thyroid gland is normal in size, non-tender, with no palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rate with an irregularly irregular rhythm; S1 and S2 are normal without murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial and pedal pulses are palpable bilaterally, tachycardic, and irregularly irregular without pulse deficit.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with vesicular breath sounds and no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tapping lightly over the facial nerve anterior to the earlobe elicits involuntary twitching of the ipsilateral facial and lip muscles, demonstrating a positive Chvostek sign.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Mild 1+ pitting edema is present bilaterally over the pretibial areas and ankles.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral calves are visibly tense with involuntary spasms and elicit tenderness on gentle palpation.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No resting or postural hand tremor is observed, though intermittent fine twitching of perioral and finger muscles is noted.",
+        "maneuver": "tremor_observation",
+        "response": "none"
       }
     ]
   }

@@ -6,21 +6,21 @@
   "patient_name": "Mr. White",
   "age": 46,
   "gender": "male",
-  "chief_complaint": "fatigue, macrocytic anemia, and history of heavy alcohol use",
-  "hpi_details": "46-year-old male with a history of chronic heavy alcohol use presents with worsening fatigue, weakness, and mild shortness of breath on exertion over 3 months. Diet consists mostly of processed foods with minimal fresh vegetables. Denies numbness or tingling in extremities.",
-  "ideas": "thinks it might be related to folate deficiency",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "tiredness and weakness for 3 months, with breathlessness on stairs",
+  "hpi_details": "46-year-old male who has drunk 3 to 4 beers almost every night, and more on weekends, for years presents with worsening fatigue, weakness, and mild shortness of breath on exertion over 3 months. He is lightheaded when he stands up quickly. He lives on takeout, microwave meals, and instant ramen, with almost no fresh vegetables or fruit. No numbness, tingling, black stool, or chronic diarrhea.",
+  "ideas": "He thinks his constant tiredness and breathlessness are simply from drinking too much lately and living on junk food.",
+  "concerns": "He is worried that his heavy drinking has permanently damaged his liver like what happened to his uncle.",
+  "expectations": "He hopes to get a basic blood tonic or a vitamin prescription and some advice on how to cut back on alcohol.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Non-smoker; chronic heavy alcohol use (3-4 beers most nights, more on weekends, for years)",
   "clinical_knowledge": {
     "topic": "Folate Deficiency Anemia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Folate Deficiency Anemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes oral folic acid supplementation daily, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Body stores of folate last only a few months, so a poor diet and alcohol cause deficiency much faster than B12 deficiency.",
+      "Folate deficiency causes the same blood picture as B12 deficiency but not the spinal cord signs. Here B12 is normal and sensation is intact.",
+      "Alcohol raises the MCV by itself, so treat the drinking as well as the vitamin level.",
+      "People who drink heavily and eat badly may also lack thiamine and magnesium."
     ],
     "diagnostic_clues": [
       "Chronic heavy alcohol use with poor dietary intake of fresh vegetables",
@@ -28,25 +28,28 @@
       "Macrocytic anemia without neurological symptoms (no numbness or tingling)"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Folate Deficiency Anemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Vitamin B12 deficiency without completing a comprehensive diagnostic workup."
+      "\"Every macrocytic anemia can be treated with folic acid.\" If B12 is low, folic acid alone can let nerve damage progress.",
+      "\"Only beer means the liver is safe.\" The amount of alcohol matters, not the type of drink.",
+      "\"He can simply stop drinking tonight.\" Sudden stopping after heavy daily drinking can cause seizures.",
+      "\"No jaundice means a healthy liver.\" Early alcohol-related liver disease usually has no signs."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Signs of severe anemia (chest pain, breathlessness)."
+      "Giving folic acid without a B12 result.",
+      "Telling him to stop alcohol suddenly without asking about withdrawal.",
+      "Missing Wernicke encephalopathy or forgetting thiamine.",
+      "Prescribing naltrexone without checking for opioid use and liver failure."
     ],
     "management_principles": [
-      "Oral folic acid supplementation daily",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Folic acid 1 mg daily for 1 to 4 months, because B12 is normal.",
+      "Thiamine 100 mg daily.",
+      "Liver tests, hepatitis B and C, FIB-4, and ultrasound if abnormal.",
+      "Safe reduction plan, medicine for alcohol use disorder, and follow-up in 1 to 2 weeks.",
+      "Reticulocytes in 1 to 2 weeks and CBC in 4 and 8 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Poor absorption, for example celiac disease, may need folic acid up to 5 mg daily.",
+      "Low platelets or a large spleen suggests portal hypertension rather than folate deficiency alone.",
+      "Methotrexate, trimethoprim, and some seizure drugs also block or lower folate; he takes none."
     ],
     "source_refs": [
       {
@@ -56,15 +59,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "46-year-old male with a history of chronic heavy alcohol use presents with worsening fatigue, weakness, and mild shortness of breath on exertion over 3 months. Diet consists mostly of processed foods with minimal fresh vegetables. Denies numbness or tingling in extremities.",
-    "objective": "Vitals stable. Pale conjunctivae. No jaundice. Neurological exam demonstrates intact proprioception and vibratory sense. Labs: Hemoglobin 9.2 g/dL, MCV 112 fL (macrocytic), normal B12, low serum folate.",
-    "assessment": "Folate Deficiency Anemia, secondary to alcohol abuse and malnutrition.",
-    "plan": "Measure vitamin B12 (and assess for other causes of macrocytosis) before or at the time of folate replacement, because folate can correct anemia while allowing unrecognized B12-related neurologic injury to progress. Start oral folic acid when B12 deficiency is excluded or treated, counsel on alcohol cessation and dietary improvement, and follow CBC response."
+    "subjective": "46M with 3 months of worsening fatigue, weakness, and breathlessness on stairs; lightheaded on standing quickly. Drinks 3-4 beers almost every night and more on weekends, for years. Eats takeout, microwave meals, and ramen, almost no fresh vegetables or fruit. No numbness, tingling, black stool, bruising, jaundice noticed, diarrhea, weight loss, or fever. No medicines, no allergies. Never smoked. Office clerk, lives alone. Uncle had liver damage from drinking. Fears for his liver, hopes for a tonic, and wants help to cut down.",
+    "objective": "BP 120/78, HR 82, RR 16, SpO2 99%, temperature 36.6°C. Mildly tired, no distress. Pale conjunctivae, no jaundice. No enlarged nodes, thyroid, liver, or spleen. Heart, lungs, and abdomen normal. No edema. Light touch, pinprick, vibration, and position sense intact. Labs: hemoglobin 9.2 g/dL, MCV 112 fL (macrocytic), vitamin B12 normal, serum folate low.",
+    "assessment": "Folate deficiency anemia (hemoglobin 9.2 g/dL, MCV 112 fL, low folate, normal B12) from a poor diet and heavy alcohol use. No neurological signs. Alcohol itself also raises the MCV and suppresses the marrow. Probable alcohol use disorder, severity not yet assessed; other vitamin deficiencies and liver disease are possible. DDx: alcohol-related macrocytosis or liver disease, hypothyroidism, drug effect (no medicines), myelodysplastic syndrome if blood counts do not recover.",
+    "plan": "1. Vitamin B12 has been checked and is normal, so folic acid is safe to start: 1 mg by mouth once a day for 1 to 4 months, until the blood count is normal and his diet has improved. 2. Thiamine 100 mg by mouth once a day while he is drinking heavily or eating poorly. For confusion, eye movement problems, or unsteady walking, send him to the hospital for high-dose IV thiamine the same day (Wernicke encephalopathy). 3. Tests today: CBC with platelets and smear, reticulocytes, AST, ALT, GGT, bilirubin, albumin, INR, creatinine, electrolytes, magnesium, phosphate, ferritin, TSH, hepatitis B and C, and HIV. Calculate FIB-4 and arrange a liver ultrasound if liver tests are abnormal. Tell him the exam shows no sign of liver failure, but a normal exam cannot exclude early damage. 4. Alcohol: use AUDIT-C and ask about morning drinking, shaking, sweating, past seizures, and past withdrawal. He must not stop suddenly on his own if he has any of these; arrange medically supervised withdrawal. If the risk is low, agree on a gradual reduction with a date and a goal, because he asked for help. 5. Offer medicine to reduce drinking after the liver and kidney results: naltrexone 50 mg by mouth once a day (not with opioids, acute hepatitis, or liver failure) or acamprosate if his kidneys work normally. Refer to an alcohol treatment program and a mutual-help group, and see him within 1 to 2 weeks. 6. Diet: green leafy vegetables, beans, citrus fruit, eggs, and folate-fortified cereal or bread. Refer to a dietitian. A tonic will not replace folic acid. 7. Reticulocytes in 1 to 2 weeks and CBC in 4 and 8 weeks. If hemoglobin does not rise, recheck B12 with methylmalonic acid, ask about drinking and tablets, and refer to Hematology. 8. Go to the emergency department for chest pain, fainting, breathlessness at rest, black stool or vomited blood, yellow skin, confusion, or severe shaking or a seizure after cutting down. No driving after drinking."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Folate Deficiency Anemia",
-    "Select appropriate diagnostic workup for Folate Deficiency Anemia",
-    "Implement evidence-based management plan: Oral Folic Acid supplementation daily"
+    "Link macrocytic anemia to alcohol and diet, and confirm that B12 is normal before giving folic acid",
+    "Prescribe folic acid and thiamine, and look for liver disease and withdrawal risk",
+    "Talk about alcohol without judgment and agree on a safe plan to cut down"
   ],
   "teaching": {
     "diagnosis": "Folate Deficiency Anemia",
@@ -75,7 +78,9 @@
       "Hypothyroidism"
     ],
     "red_flags": [
-      "Signs of severe anemia (chest pain, breathlessness)"
+      "Chest pain, fainting, or breathlessness at rest — severe anemia",
+      "Confusion, eye movement problems, or unsteady gait — Wernicke encephalopathy, needs IV thiamine",
+      "Shaking, sweating, or a seizure after cutting down — alcohol withdrawal"
     ],
     "must_ask": [
       {
@@ -123,6 +128,198 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 82,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've been feeling completely exhausted and just don't have any energy lately.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a deep lack of energy and general body weakness. I get a bit winded when walking up stairs, but I'm not just sleepy.",
+        "topic": "Nature of fatigue"
+      },
+      {
+        "answer": "It started roughly three months ago, and it has gradually been getting worse over time.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "I can barely finish a day's work, and resting or sleeping all weekend doesn't seem to refresh me at all.",
+        "topic": "Impact on daily activities"
+      },
+      {
+        "answer": "I feel drained pretty much all day long from the moment I wake up until I go to sleep.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "I sleep around seven hours each night without waking up, and no one has ever told me that I snore or stop breathing.",
+        "topic": "Sleep quality and snoring"
+      },
+      {
+        "answer": "My mood is alright, just frustrated that I feel so weak. I have never felt depressed or had thoughts of hurting myself.",
+        "topic": "Depression and mood"
+      },
+      {
+        "answer": "I feel lightheaded when I stand up too quickly, and I get mildly short of breath when climbing stairs, but I have never fainted.",
+        "topic": "Dizziness and exertional breathlessness"
+      },
+      {
+        "answer": "No, my bowel movements look normal brown. I haven't seen any black, tarry stools or blood.",
+        "topic": "Gastrointestinal bleeding"
+      },
+      {
+        "answer": "No, I haven't noticed any unusual bruising, nosebleeds, or bleeding from my gums when brushing.",
+        "topic": "Easy bruising and bleeding"
+      },
+      {
+        "answer": "No, I do not have any numbness, pins and needles, or tingling in my fingers or toes.",
+        "topic": "Numbness and tingling"
+      },
+      {
+        "answer": "No, I haven't been sensitive to cold, my skin isn't dry, and I haven't had constipation or unexplained weight gain.",
+        "topic": "Cold intolerance and thyroid symptoms"
+      },
+      {
+        "answer": "No, I drink a normal amount of water and I am not urinating more often than usual.",
+        "topic": "Thirst and urination"
+      },
+      {
+        "answer": "My skin hasn't darkened at all, and while I get a bit dizzy standing up, my appetite has stayed about the same.",
+        "topic": "Skin pigmentation and appetite"
+      },
+      {
+        "answer": "No skin itching, no metallic or strange tastes in my mouth, and my urine color and amount are totally normal.",
+        "topic": "Itching and urinary changes"
+      },
+      {
+        "answer": "No fever, no chills, and no night sweats, and my weight has stayed steady.",
+        "topic": "Fever and weight changes"
+      },
+      {
+        "answer": "No chest pain or pressure at all, and my ankles and feet have not been swollen.",
+        "topic": "Chest pain and leg swelling"
+      },
+      {
+        "answer": "I live mostly on takeout, microwave convenience meals, and instant ramen. I almost never eat fresh vegetables, salads, or fresh fruit.",
+        "topic": "Dietary intake"
+      },
+      {
+        "answer": "No, I haven't had chronic diarrhea, belly cramps, or any trouble digesting food.",
+        "topic": "Absorption and bowel issues"
+      },
+      {
+        "answer": "I figured I've just been overdoing the drinking lately and living on junk food, so my body is feeling run down.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I'm really worried that I've wrecked my liver like my uncle did from drinking.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get some liver vitamins or a tonic to perk me up, and maybe some help cutting down on the booze.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions like diabetes, high blood pressure, or liver disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I've never been admitted to a hospital.",
+        "topic": "Surgical history and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter medicines, or daily vitamin supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or other substances.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink about three to four beers almost every night after work, and usually more on weekends. I've been drinking heavily like that for years.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I drink one cup of black coffee in the morning. Work has normal deadlines, but nothing that feels overwhelmingly stressful.",
+        "topic": "Caffeine and stress"
+      },
+      {
+        "answer": "Both of my parents are living and healthy, and there is no family history of blood disorders, anemia, or cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I work as an office clerk and live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Appears mildly fatigued but alert, comfortable, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, pulse 82 beats/min, respiratory rate 16 breaths/min, temperature 36.6°C, SpO2 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Pale palpebral conjunctivae bilaterally; sclerae are white and non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without nodules or bruit.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with normal respiratory excursion and no wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal first and second heart sounds; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatosplenomegaly; liver edge and spleen are not palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either lower extremity; calves are non-tender and symmetrical.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch, pinprick, vibration sense, and joint position proprioception bilaterally in upper and lower extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
       }
     ]
   }

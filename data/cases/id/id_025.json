@@ -7,13 +7,13 @@
   "age": 34,
   "gender": "female",
   "chief_complaint": "high fever 39.5C, severe headache, neck stiffness, and light sensitivity",
-  "hpi_details": "34F brought by family due to rapid onset of high fever, excruciating headache, stiff neck, and extreme sensitivity to light (photophobia) over the past 12 hours. Appears drowsy and slow to answer.",
-  "ideas": "family terrified she has meningitis or a brain bleed",
-  "concerns": "worried about brain damage or death",
+  "hpi_details": "34F brought in by her husband, who gives the history because she is too drowsy to do so. Over 12 hours, since late last night: sudden fever to 39.5°C with shaking chills, the worst headache of her life, stiff neck, and pain from light. Vomited once. Acetaminophen 4 hours ago did not help. Slow to answer and getting sleepier. Mild stuffy nose a week ago. No rash, seizure, or head injury known.",
+  "ideas": "husband is terrified she has meningitis or a brain bleed",
+  "concerns": "husband is worried about brain damage or death",
   "expectations": "wants immediate emergency spinal tap and antibiotics",
   "pmh": "No significant history",
   "medications": "None",
-  "social_hx": "Office worker, non-smoker",
+  "social_hx": "Office worker, lives with her husband, never smoked, rare alcohol",
   "investigation_events": [
     {
       "id": "stat_head_ct",
@@ -103,37 +103,41 @@
   "clinical_knowledge": {
     "topic": "Acute Bacterial Meningitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Bacterial Meningitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Acute bacterial meningitis is a true medical emergency: empiric IV antibiotics and dexamethasone must be started within 60 minutes of suspicion and should never be delayed for neuroimaging or lumbar puncture.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Acute bacterial meningitis is a medical emergency. IV antibiotics and dexamethasone should start within 60 minutes of suspicion and must not wait for CT or lumbar puncture.",
+      "Most adults have at least two of these four: fever, headache, stiff neck, and altered mental state. She has all four.",
+      "Her CSF is typical: high opening pressure, thousands of white cells that are mostly neutrophils, high protein, and low glucose. Gram-positive diplococci mean pneumococcus until culture proves otherwise.",
+      "CT comes before lumbar puncture for reduced alertness, a new seizure, focal signs, papilledema, a weak immune system, or known brain disease."
     ],
     "diagnostic_clues": [
       "Chief Complaint: high fever 39.5C, severe headache, neck stiffness, and light sensitivity",
-      "Key HPI features: 34F brought by family due to rapid onset of high fever, excruciating headache, stiff neck, and extreme sensitivity to light (photophobia) over the past 12 hours. Appears drowsy and slow to answer.",
-      "Objective/Exam findings: Vitals: Temp 39.6C, HR 118, BP 100/62, RR 20. Nuchal rigidity with positive Kernig's and Brudzinski's signs. GCS 13 (drowsy, oriented x2). Photophobia limiting exam. No petechial rash.",
+      "Key HPI features: 34F brought in by her husband, who gives the history because she is too drowsy to do so. Over 12 hours, since late last night: sudden fever to 39.5°C with shaking chills, the worst headache of her life, stiff neck, and pain from light. Vomited once. Acetaminophen 4 hours ago did not help. Slow to answer and getting sleepier. Mild stuffy nose a week ago. No rash, seizure, or head injury known.",
+      "Objective/Exam findings: T 39.6°C, HR 118, BP 100/62, RR 20, SpO2 98%. Drowsy, eyes closed, GCS 13, knows person and place but not time. Marked neck stiffness with positive Kernig and Brudzinski signs. No rash, petechiae, or purpura. Ears and throat normal, lungs clear, no heart murmur. Head CT: no mass, shift, bleeding, or hydrocephalus. CSF: opening pressure 290 mmH2O, WBC 2,600 cells/mcL (94% neutrophils), protein 230 mg/dL, glucose 20 mg/dL, Gram-positive diplococci on Gram stain.",
       "Relevant background/PMH: No significant history"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bacterial Meningitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Viral meningitis without completing a comprehensive diagnostic workup."
+      "\"Do the CT and lumbar puncture first, then treat.\" Delay increases death and disability. CSF cell counts and PCR stay useful for hours after antibiotics.",
+      "\"No rash means no bacterial meningitis.\" A purple rash suggests meningococcus. Pneumococcal meningitis usually has none.",
+      "\"Everyone who was near her needs antibiotics.\" That applies to meningococcus and some Haemophilus cases, not to pneumococcus.",
+      "\"Steroids are dangerous in infection.\" Early dexamethasone lowers deaths and hearing loss in adults with pneumococcal meningitis."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Drowsiness or slow responses — rapid deterioration."
+      "Holding antibiotics until the CT or lumbar puncture is done.",
+      "Giving ceftriaxone alone before the germ's sensitivity is known, because some pneumococci are resistant.",
+      "Using the 1 g once-daily pneumonia dose of ceftriaxone for meningitis.",
+      "Doing a lumbar puncture without CT in a patient whose alertness is falling.",
+      "Starting dexamethasone many hours after antibiotics and expecting the same benefit."
     ],
     "management_principles": [
-      "Immediately draw blood cultures, then start empiric IV Ceftriaxone, Vancomycin, and Dexamethasone without delay.",
-      "Assess for signs of raised intracranial pressure or focal neurologic deficit to decide whether head CT is needed before lumbar puncture.",
-      "Perform lumbar puncture as soon as safely possible for CSF analysis (cell count, protein, glucose, gram stain, culture)."
+      "Blood cultures, then dexamethasone 10 mg IV, ceftriaxone 2 g IV, and vancomycin IV within the hour.",
+      "CT because she is drowsy, then lumbar puncture as soon as it is safe.",
+      "ICU care with hourly neurologic checks, blood pressure support, and seizure treatment.",
+      "Narrow treatment by culture: pneumococcal meningitis is treated for 10-14 days, with dexamethasone for 4 days.",
+      "Look for the source, test hearing, and vaccinate after recovery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Add ampicillin for Listeria if the patient is over 50, pregnant, or immunosuppressed.",
+      "Add acyclovir when encephalitis is possible: seizure, focal signs, or odd behavior.",
+      "European guidance reserves CT for a lower GCS, focal signs, or seizure. Under either rule, the first antibiotic dose comes before the scan."
     ],
     "source_refs": [
       {
@@ -143,16 +147,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "34F brought in by family with rapid-onset (12 hours) high fever, severe headache, neck stiffness, and photophobia; appears drowsy and slow to answer.",
-    "objective": "T 39.6C, HR 118, BP 100/62, RR 20. Nuchal rigidity with positive Kernig's and Brudzinski's signs. GCS 13 (drowsy, oriented x2). No petechial rash.",
-    "assessment": "Acute Bacterial Meningitis — medical emergency requiring immediate empiric antibiotics.",
-    "plan": "Treat as a medical emergency: obtain blood cultures immediately, then administer IV ceftriaxone, vancomycin, and dexamethasone without delaying for imaging or lumbar puncture. Because drowsiness may indicate increased intracranial-pressure risk, obtain head CT before LP when clinically indicated, but do not allow CT to delay antimicrobials. Perform LP promptly once safe and involve critical care/Infectious Diseases."
+    "subjective": "History from her husband. 34F, healthy, with 12 hours of high fever, shaking chills, the worst headache of her life, stiff neck, light sensitivity, one episode of vomiting, and increasing drowsiness. Mild stuffy nose a week ago. No seizure, rash, head injury, ear infection, immune suppression, or sick contacts. No medicines, no known drug allergies. Last period 2 weeks ago, pregnancy not tested. Lives with her husband.",
+    "objective": "T 39.6°C, HR 118, BP 100/62, RR 20, SpO2 98%. Drowsy, eyes closed, GCS 13, knows person and place but not time. Marked neck stiffness with positive Kernig and Brudzinski signs. No rash, petechiae, or purpura. Ears and throat normal, lungs clear, no heart murmur. Head CT: no mass, shift, bleeding, or hydrocephalus. CSF: opening pressure 290 mmH2O, WBC 2,600 cells/mcL (94% neutrophils), protein 230 mg/dL, glucose 20 mg/dL, Gram-positive diplococci on Gram stain.",
+    "assessment": "Acute bacterial meningitis with reduced alertness, a medical emergency. The CSF (high neutrophils, high protein, low glucose, Gram-positive diplococci) points to Streptococcus pneumoniae; culture is needed to confirm it. Sepsis is likely: BP 100/62, HR 118, and altered mental state. DDx before the CSF result: viral meningitis, herpes encephalitis, subarachnoid hemorrhage, brain abscess.",
+    "plan": "1. Resuscitation area, two IV lines, continuous monitoring, and a senior doctor and the ICU team now. Take blood cultures, lactate, CBC, electrolytes, glucose, creatinine, liver tests, clotting tests, and a pregnancy test (hCG). Do not wait for any result. 2. Within the hour, before CT and before the lumbar puncture: dexamethasone 10 mg IV just before or with the first antibiotic, then every 6 hours for 4 days; ceftriaxone 2 g IV, then every 12 hours; vancomycin 15-20 mg/kg IV, then by drug level and creatinine. No known drug allergy. 3. Head CT first, because she is drowsy (a reason to scan before lumbar puncture in the US guideline). She must already have had the antibiotics. Then lumbar puncture with opening pressure, cell count, protein, glucose with a blood glucose taken at the same time, Gram stain, culture, and PCR for bacteria, HSV, and enterovirus. 4. Ampicillin 2 g IV every 4 hours for Listeria is not needed at 34 with a normal immune system; add it if the hCG is positive or immune suppression is found. Give acyclovir 10 mg/kg IV every 8 hours with IV fluids if she has a seizure, focal signs, or strange behavior, until HSV PCR is negative. 5. Droplet precautions until meningococcus is excluded, or until 24 hours of effective antibiotics. With Gram-positive diplococci, household contacts do not need preventive antibiotics. If meningococcus is found, treat close contacts at once. 6. Blood pressure: IV crystalloid in small amounts with repeated checks, up to 30 mL/kg in the first 3 hours if she becomes hypotensive or lactate is high. Norepinephrine if mean pressure stays below 65 mmHg. Avoid excess or hypotonic fluid. 7. ICU care: head of the bed at 30 degrees, GCS and pupils every hour, sodium and glucose checks, and treatment of fever. For a falling GCS, seizure, or unequal pupils: secure the airway, treat raised pressure, repeat the CT, and call neurosurgery. 8. When culture is back: stop vancomycin if the pneumococcus is sensitive to ceftriaxone. Treat pneumococcal meningitis for 10-14 days. Stop dexamethasone if another organism is found. Repeat the lumbar puncture at 48 hours if she is not improving. Infectious Diseases consult today. 9. Look for a cause: ear or sinus infection, skull fracture or CSF leak, missing spleen, HIV. Report to the health department as state rules require. 10. Hearing test before discharge, pneumococcal vaccine after recovery, and Neurology or Infectious Diseases visit 2-4 weeks later. Tell her husband: \"This is a serious infection around the brain. We have already started treatment, and the next two days are the most important.\""
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Acute Bacterial Meningitis, medical emergency.",
-    "Formulate prioritized differential diagnosis for high fever 39.5C, severe headache, neck stiffness, and light sensitivity",
-    "Select appropriate laboratory and imaging studies for infectious disease",
-    "Implement evidence-based acute and long-term management strategies for Acute Bacterial Meningitis, medical emergency."
+    "Give dexamethasone and antibiotics within the hour, before CT and lumbar puncture",
+    "List the signs that call for a head CT before lumbar puncture",
+    "Read a CSF result and name the likely organism",
+    "Take a focused history from a family member when the patient is too drowsy, and explain an emergency to him clearly"
   ],
   "teaching": {
     "diagnosis": "Acute Bacterial Meningitis",
@@ -160,15 +164,19 @@
     "differentials": [
       "Viral meningitis",
       "Subarachnoid hemorrhage",
-      "Encephalitis"
+      "Herpes simplex encephalitis",
+      "Brain abscess"
     ],
     "red_flags": [
-      "Drowsiness or slow responses — rapid deterioration"
+      "Drowsiness or slow answers — swelling of the brain or raised pressure, can worsen within hours",
+      "Seizure, unequal pupils, or weakness on one side — CT before lumbar puncture, call neurosurgery",
+      "Purple spots or a spreading rash — meningococcal sepsis",
+      "Low blood pressure, fast heart rate, or cold hands — septic shock"
     ],
     "must_ask": [
       {
         "objective": "Onset speed",
-        "say": "How quickly did this come on — over hours?",
+        "say": "How quickly did this come on? Was it over hours?",
         "domains": [
           "onset_duration"
         ],
@@ -179,7 +187,7 @@
       },
       {
         "objective": "Neck stiffness and photophobia",
-        "say": "Does moving your neck hurt, and is light bothering you?",
+        "say": "Is her neck stiff or painful to move, and does light bother her?",
         "domains": [
           "character"
         ]
@@ -197,7 +205,7 @@
       },
       {
         "objective": "Fever severity",
-        "say": "How high has the fever gone?",
+        "say": "How high has her fever gone?",
         "domains": [
           "character"
         ]
@@ -208,6 +216,203 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "100/62",
+      "hr": 118,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 39.6
+    },
+    "history": [
+      {
+        "answer": "I'm her husband. She's too drowsy to explain. She has a very high fever, a terrible headache, and a stiff neck, and she can't stand the light.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It came on suddenly late last night, about 12 hours ago, and it got worse very fast.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "I measured 39.5 degrees Celsius at home, and she was shaking hard with chills.",
+        "topic": "Fever severity and chills"
+      },
+      {
+        "answer": "I gave her some acetaminophen about four hours ago, but the fever and the headache didn't get any better.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "No, no cough or phlegm, and she didn't say anything about a sore throat or trouble breathing.",
+        "topic": "Cough and respiratory symptoms"
+      },
+      {
+        "answer": "No, she hasn't said it burns when she goes, and she hasn't had any pain in her sides.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "She felt sick to her stomach and threw up once. No diarrhea, and no belly pain that I know of.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "She said it was the worst headache of her life, all over her head. Now she can hardly bend her neck, it's so stiff.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "Yes. Even the normal light in the room hurts her, so she keeps her eyes shut.",
+        "topic": "Photophobia and light sensitivity"
+      },
+      {
+        "answer": "She's getting sleepier. She answers slowly, and this morning she got the day wrong. That's not like her at all. She hasn't had a seizure.",
+        "topic": "Alertness and mental status"
+      },
+      {
+        "answer": "No, I haven't seen any rash, purple spots, or bug bites, and her joints aren't swollen.",
+        "topic": "Rash and joint symptoms"
+      },
+      {
+        "answer": "No, she was fine until last night. No night sweats, no weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, she hasn't mentioned any lumps in her neck, armpits, or groin.",
+        "topic": "Lymph node swelling"
+      },
+      {
+        "answer": "No, we haven't left the city. No hiking, no farm work, and we don't have any animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No. I'm fine, and nobody at her office has been sick like this that I know of.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "She had a mild stuffy nose about a week ago. It seemed to clear up. She hasn't had an ear infection or hit her head.",
+        "topic": "Recent illness or infection"
+      },
+      {
+        "answer": "No, she's never had cancer treatment, and she doesn't take steroids or anything that weakens the immune system.",
+        "topic": "Immunosuppression and chemotherapy"
+      },
+      {
+        "answer": "No, she's never had a heart murmur or a valve problem, and no dental work lately.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, she hasn't started any new medicines or supplements.",
+        "topic": "New medications"
+      },
+      {
+        "answer": "It's just the two of us; we've been together for years. She's never used drugs or needles.",
+        "topic": "Sexual history and substance use"
+      },
+      {
+        "answer": "She's always been healthy. No diabetes, no high blood pressure, nothing.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She's never had surgery, and she's never been in the hospital.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "Nothing. She doesn't take any regular medicines or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, she isn't allergic to any medicine or food that I know of.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "She's never smoked or vaped.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She has a beer with friends once or twice a month. Nothing recently.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "She does office work in administration. We live in an apartment, just the two of us.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No, nobody in her family has had meningitis or a brain disease that I know of.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "Her period was about two weeks ago and it was normal. I don't think she's pregnant, but nobody has tested her.",
+        "topic": "Menstrual history and pregnancy"
+      },
+      {
+        "answer": "I'm terrified that she has meningitis or bleeding in her brain. I'm scared she'll have brain damage, or die.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "Please do the spinal tap and start whatever antibiotics she needs, right away.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 39.6 C, blood pressure 100/62 mmHg, heart rate 118 beats/min, respiratory rate 20 breaths/min, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Acutely ill-appearing female lying still with eyes closed, clearly photophobic, drowsy, and responding slowly.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Glasgow Coma Scale score is 13; drowsy and oriented to person and place but disoriented to time, answering questions with delayed latency.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Marked nuchal rigidity is present, with positive Kernig sign and positive Brudzinski sign.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Bilateral tympanic membranes are translucent and pearly gray without erythema, bulging, or middle ear fluid.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior pharynx is clear without erythema, exudates, or tonsillar swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without crackles, wheezing, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2, and no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender to light and deep palpation without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness upon percussion over either costovertebral angle.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and flushed without petechiae, purpura, maculopapular rash, or eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

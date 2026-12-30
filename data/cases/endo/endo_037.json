@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "asymptomatic low bone density on DEXA scan",
   "hpi_details": "65-year-old female presents for a routine physical exam. She is completely asymptomatic, has no history of fractures, and went through menopause at age 51. A screening dual-energy X-ray absorptiometry (DEXA) scan ordered by her PCP last week returned with a T-score of -2.9 at the lumbar spine.",
-  "ideas": "thinks it might be related to osteoporosis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks the low scan score is just natural age-related thinning that happens to everyone her age since she feels completely healthy.",
+  "concerns": "She is worried that taking strong bone drugs might cause dangerous jaw issues she heard about, or that a simple fall could shatter her hip like her mother's.",
+  "expectations": "She hopes to learn whether simple calcium supplements and walking exercises are enough to avoid taking prescription drugs.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -27,37 +27,40 @@
   "clinical_knowledge": {
     "topic": "Postmenopausal Osteoporosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Postmenopausal Osteoporosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes starting an antiresorptive agent such as alendronate, along with calcium, vitamin D, and weight-bearing exercise for Postmenopausal Osteoporosis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A T-score of -2.5 or lower at the spine or hip is osteoporosis, even without symptoms or fracture.",
+      "Osteoporosis is silent until a bone breaks. The aim of treatment is to prevent that first fracture.",
+      "Secondary causes and low vitamin D must be looked for before a bone drug is started.",
+      "Standard management emphasizes starting an antiresorptive agent such as alendronate, along with calcium, vitamin D, and weight-bearing exercise for Postmenopausal Osteoporosis, adapted to individual patient risk factors and clinical severity."
     ],
     "diagnostic_clues": [
       "Chief Complaint: asymptomatic low bone density on DEXA scan",
       "Key HPI features: A 65-year-old postmenopausal woman without prior fracture has a screening DEXA T-score of -2.9 at the lumbar spine.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Postmenopausal Osteoporosis.",
+      "Objective/Exam findings: BP 120/76 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.6°C. Normal posture, no kyphosis, no spinal tenderness, full movement. Normal thyroid, heart, lungs and abdomen. DXA lumbar spine T-score -2.9. No hip T-score or laboratory results available yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Postmenopausal Osteoporosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Osteomalacia without completing a comprehensive diagnostic workup."
+      "\"It is normal aging, so nothing is needed.\" A T-score of -2.9 carries a real fracture risk, and treatment lowers it.",
+      "\"Calcium pills and walking are enough.\" They support treatment but do not replace a drug at this score.",
+      "\"Bone drugs usually damage the jaw.\" At osteoporosis doses this is very rare and is mostly linked to tooth extraction or poor dental health.",
+      "\"No height loss means no spine fracture.\" Many spine fractures are silent."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fragility fracture history."
+      "Starting alendronate with uncorrected low calcium, creatinine clearance below 35 mL/min, or an esophageal stricture.",
+      "Not teaching how to take the tablet. Lying down after it can cause esophageal ulcers.",
+      "Stopping denosumab without another bone drug, which can cause several spine fractures.",
+      "Ignoring a new fragility fracture, sudden back pain or height loss."
     ],
     "management_principles": [
-      "Plan for Postmenopausal Osteoporosis: Alendronate, Calcium + Vitamin D, weight-bearing exercise",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Check calcium, vitamin D, kidney function and secondary causes, and complete the hip and spine assessment.",
+      "Start alendronate 70 mg once weekly if there is no contraindication, with clear instructions.",
+      "Total calcium 1200 mg and vitamin D 800 IU a day, exercise, and fall prevention.",
+      "Repeat DXA in 1 to 2 years. Review treatment after 5 years.",
+      "Discuss the jaw and thigh bone risks honestly and compare them with her fracture risk."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A recent fracture, several fractures or a very low T-score is very high risk. Consider a bone-building drug first, with specialist advice.",
+      "Bone pain, muscle weakness, low calcium or phosphate, and high alkaline phosphatase suggest osteomalacia, not osteoporosis.",
+      "Raloxifene and estrogen increase clot risk and are options for selected women only."
     ],
     "source_refs": [
       {
@@ -67,10 +70,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "65F presenting asymptomatically after a screening DEXA scan showed low bone mineral density.",
-    "objective": "Exam is unremarkable. No loss of height, kyphosis, or spinal tenderness. Labs: Calcium, Vitamin D, and TSH are within normal limits. DEXA T-score: -2.9.",
-    "assessment": "Postmenopausal Osteoporosis.",
-    "plan": "Initiate first-line antiresorptive therapy with oral Alendronate 70mg weekly (instruct to take on empty stomach, sit upright for 30 mins). Emphasize weight-bearing exercises and adequate Calcium (1200mg/day) and Vitamin D (800 IU/day) intake."
+    "subjective": "65-year-old woman with no symptoms, seen after a first screening DXA last week showed low spine density. Natural menopause at 51, no hormone therapy. No previous fracture, height loss or back pain. Mother had a hunched back and broke her hip in a simple fall. Little dairy food, no calcium or vitamin D supplements, walks twenty minutes twice a week. Never smoked, wine once or twice a month. No steroid use, thyroid disease or reflux reported. Worried about hip fracture and jaw damage from drugs.",
+    "objective": "BP 120/76 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.6°C. Normal posture, no kyphosis, no spinal tenderness, full movement. Normal thyroid, heart, lungs and abdomen. DXA lumbar spine T-score -2.9. No hip T-score or laboratory results available yet.",
+    "assessment": "Postmenopausal osteoporosis: a lumbar spine T-score of -2.9 is enough for the diagnosis without a fracture. Her mother's hip fracture, low calcium intake and little exercise add to her risk. Not at very high risk on current information, but the hip T-score and a check for silent spine fractures are missing. Secondary causes, including vitamin D deficiency, hyperparathyroidism, thyroid, kidney and celiac disease, are not yet excluded.",
+    "plan": "1. Before the first tablet: calcium with albumin, phosphate, creatinine and eGFR, 25-hydroxyvitamin D, alkaline phosphatase, PTH, TSH and CBC. Correct low calcium or low vitamin D first. 2. Obtain the hip T-score and a spine X-ray or vertebral fracture assessment. A silent fracture would put her at higher risk and may change the first drug. 3. Ask about swallowing problems, reflux, ability to sit upright, planned tooth extraction or implants. Finish major dental work first, but do not delay treatment for routine care. 4. If results allow, start alendronate 70 mg once a week. Take it on waking with a full glass of plain water, stay upright and eat or drink nothing else for at least 30 minutes. Stop and call for chest pain or painful swallowing. Do not use it with a creatinine clearance below 35 mL/min, low calcium or an esophageal stricture. 5. If tablets are not suitable, offer zoledronic acid 5 mg IV once a year (same kidney limit) or denosumab every 6 months, which must never be stopped or delayed without a replacement drug. 6. Total calcium 1200 mg a day, mostly from food, and vitamin D 800 IU a day. 7. Weight-bearing and muscle-strengthening exercise on most days, balance training, and a home and garden fall check: shoes, lighting, rugs, eyesight and medications. 8. Call at 3 months about side effects and missed doses. Repeat DXA in 1 to 2 years and review the need for a drug break after 5 years. Report new thigh or groin pain, jaw pain or sudden back pain. Tell her that calcium and walking help but are not enough at this score, and that jaw damage at this dose is very rare, about 1 to 10 cases per 100,000 patient-years, much rarer than a broken hip."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Postmenopausal Osteoporosis",
@@ -121,6 +124,177 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because my primary doctor told me that my routine bone density scan came back with very low numbers.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had a screening bone density scan last week as part of my regular checkup, and the clinic called to say my spinal bone density is significantly low.",
+        "topic": "Test results and how found"
+      },
+      {
+        "answer": "No, this was the very first time I have ever had a bone density scan done.",
+        "topic": "Previous bone density tests"
+      },
+      {
+        "answer": "Nothing unusual happened; I just lay still on the scanner table for a few minutes as instructed, and I had not taken any contrast or unusual medications.",
+        "topic": "Circumstances during the test"
+      },
+      {
+        "answer": "No, I have not had any repeat scans or re-measurements since last week.",
+        "topic": "Retesting elsewhere"
+      },
+      {
+        "answer": "No, I feel completely fine. I have not had any headaches, unusual fatigue, excessive thirst, or unexpected weight changes.",
+        "topic": "General and metabolic symptoms"
+      },
+      {
+        "answer": "No, I have never had chest tightness, shortness of breath, blurred vision, numbness, or weakness on one side of my body.",
+        "topic": "Cardiovascular and neurological symptoms"
+      },
+      {
+        "answer": "No, I do not have any back pain, aching bones, kidney stones, constipation, or trouble tolerating the cold.",
+        "topic": "Bone and endocrine symptoms"
+      },
+      {
+        "answer": "No, I have not lost any weight, and I have had no fevers, night sweats, lumps, or cough.",
+        "topic": "Constitutional symptoms"
+      },
+      {
+        "answer": "No, I have never had muscle weakness, severe muscle cramps, heart palpitations, or tremors.",
+        "topic": "Secondary causes and muscle symptoms"
+      },
+      {
+        "answer": "No, I have never taken oral steroid pills, prescription anti-inflammatories, or water pills, and I do not currently take calcium or vitamin D supplements.",
+        "topic": "Medications affecting bone density"
+      },
+      {
+        "answer": "I eat a fairly regular diet, but I rarely drink milk or eat much cheese, and I try to walk around my neighborhood for twenty minutes twice a week.",
+        "topic": "Diet and exercise habits"
+      },
+      {
+        "answer": "I went through menopause naturally around age 51, and I never took hormone replacement therapy.",
+        "topic": "Menopause status"
+      },
+      {
+        "answer": "No, I have never broken any bones in my life, even from minor slips or falls.",
+        "topic": "Fracture history"
+      },
+      {
+        "answer": "No, my height has stayed the same at five feet four inches, and my clothes still fit the exact same way.",
+        "topic": "Height loss or stooping"
+      },
+      {
+        "answer": "No, I have never had tuberculosis, had contact with anyone who had it, or had any problems with my immune system.",
+        "topic": "Tuberculosis exposure and immunity"
+      },
+      {
+        "answer": "I feel completely healthy and never broke a bone, so I thought the scan just showed normal wear-and-tear for my age.",
+        "topic": "Patient ideas on diagnosis"
+      },
+      {
+        "answer": "I'm really worried that a simple slip in the garden will shatter my hip and leave me in a nursing home like my mother. But I've also heard that the bone drugs can damage your jaw, and that scares me too.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can tell me if simple calcium vitamins and daily walks are enough without needing heavy prescription drugs.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with high blood pressure, diabetes, thyroid disease, or any chronic illness.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital except when I delivered my children.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter pain relievers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to foods or medications.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine at family dinners, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired elementary school teacher, and I live with my husband in a quiet apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had a hunched back in her eighties, and then she broke her hip in a simple fall. Nobody had early heart problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/76 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.6 C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, comfortable appearance with normal posture, no visible distress, and height and weight within normal limits.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, with no palpable nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, no murmurs, rubs, gallops, or carotid bruits.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no wheezes, rales, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, non-distended, with no hepatomegaly or splenomegaly palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, dorsalis pedis, and posterior tibial pulses are symmetric and 2+ bilaterally, with no femoral or abdominal bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No thoracic kyphosis, no midline or paraspinal tenderness along the cervical, thoracic, or lumbar spine, and full active range of motion without discomfort.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

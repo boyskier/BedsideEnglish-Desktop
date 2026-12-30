@@ -6,11 +6,11 @@
   "patient_name": "Mr. Mitchell",
   "age": 53,
   "gender": "male",
-  "chief_complaint": "left upper quadrant pain and low BP after car crash",
-  "hpi_details": "A 53-year-old male presents to the emergency department with left upper quadrant pain and low blood pressure following a car crash earlier today. He reports the pain began at the time of the crash and has persisted since.",
-  "ideas": "thinks it might be related to splenic rupture",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "severe pain under the left ribs and faintness after car crash",
+  "hpi_details": "A 53-year-old male driver arrives in the emergency department 2 hours after another car hit his door. He has constant, worsening pain under the left ribs, now 8-9/10, with an ache in the tip of the left shoulder when he lies flat. He is lightheaded, weak, and nauseated. He wore a seatbelt, the airbag opened, and he did not hit his head or pass out. He takes no blood thinners. Blood pressure is 88/56 with a heart rate of 116.",
+  "ideas": "He thinks the steering wheel or seatbelt just bruised his ribs or cracked a bone on his left side.",
+  "concerns": "He is worried that he is bleeding out internally from the impact and will not survive emergency surgery.",
+  "expectations": "He hopes to get a CT scan and intravenous fluids to stabilize his blood pressure and avoid being rushed into surgery.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -39,39 +39,41 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Traumatic Splenic Rupture evaluation and management",
+    "topic": "Suspected Traumatic Splenic Rupture evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Traumatic Splenic Rupture is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Traumatic Splenic Rupture emphasizes aggressive fluid/blood resuscitation with laparotomy or embolization as indicated, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The spleen is one of the organs most often injured in blunt abdominal trauma. Broken left lower ribs and left shoulder tip pain (Kehr's sign) point to it.",
+      "Low blood pressure after trauma is bleeding until proven otherwise. A heart rate of 116 with a pressure of 88/56 means major blood loss.",
+      "Stability decides the path: blood pressure, pulse, and response to fluids. Unstable with a positive FAST means surgery. Stable means CT, then observation or angioembolization.",
+      "Without a spleen, bacteria with capsules such as pneumococcus can kill within hours. Vaccines and fast treatment of fever protect the patient."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: left upper quadrant pain and low BP after car crash",
-      "Key HPI features: A 53-year-old male presents with left upper quadrant pain and low blood pressure following a car crash earlier today; the pain began at the time of the crash and has persisted since.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Traumatic Splenic Rupture.",
+      "Chief Complaint: severe pain under the left ribs and faintness after car crash",
+      "Key HPI features: A 53-year-old male driver arrives in the emergency department 2 hours after another car hit his door. He has constant, worsening pain under the left ribs, now 8-9/10, with an ache in the tip of the left shoulder when he lies flat. He is lightheaded, weak, and nauseated. He wore a seatbelt, the airbag opened, and he did not hit his head or pass out. He takes no blood thinners. Blood pressure is 88/56 with a heart rate of 116.",
+      "Objective/Exam findings: Vitals: BP 88/56, HR 116, RR 22, Temp 36.6 C, SpO2 98% on room air. Pale and sweating. Clear, equal breath sounds. Bruise and tenderness over left ribs 9-11, no crepitus. Seatbelt bruise and fullness in the left upper abdomen with marked tenderness, guarding, and rebound; other areas soft. Hypoactive bowel sounds. No flank tenderness; rectal exam normal, no blood. FAST: large volume of free fluid in the left upper quadrant and pelvis, consistent with hemoperitoneum.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Traumatic Splenic Rupture.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Rib fracture with pulmonary contusion without completing a comprehensive diagnostic workup."
+      "\"Get a CT first to grade the injury.\" CT is only for stable patients. In shock it costs time that he does not have.",
+      "\"Give liters of saline to bring the pressure up.\" It dilutes clotting factors and cools the patient. Give blood early.",
+      "\"The pain is only a bruised rib.\" Left lower rib injury with low blood pressure is a splenic injury until ruled out."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hypotension after trauma — assume ongoing hemorrhage until proven otherwise."
+      "Sending an unstable patient with a positive FAST to the CT scanner.",
+      "Waiting for crossmatched blood before starting transfusion.",
+      "Trusting one negative FAST. It can miss early bleeding, so repeat it.",
+      "Discharging a patient without a spleen with no vaccines or fever plan."
     ],
     "management_principles": [
-      "Plan for Traumatic Splenic Rupture: Aggressive fluid/blood resuscitation, laparotomy or embolization",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Activate the trauma team immediately and begin damage-control resuscitation with early balanced blood products rather than large crystalloid volumes, using a massive-transfusion protocol when needed.",
+      "Perform bedside FAST; an unstable patient with free fluid goes straight to emergency laparotomy, not to CT.",
+      "Reserve CT grading with observation or angioembolization for patients who are, or become, hemodynamically stable.",
+      "Give tranexamic acid within 3 hours of injury when significant hemorrhage is suspected, and vaccinate against encapsulated organisms after splenectomy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With a head injury, avoid low blood pressure; do not use permissive hypotension.",
+      "Patients on blood thinners need reversal at once.",
+      "A spleen enlarged by mononucleosis can rupture after minor trauma or none.",
+      "Bleeding can start again days after a splenic injury treated without surgery, so contact sports are off limits until the surgeon clears them."
     ],
     "source_refs": [
       {
@@ -81,18 +83,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 53-year-old male presents with left upper quadrant pain and low blood pressure following a car crash earlier today. He reports the pain began at the time of the crash and has persisted since.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Traumatic Splenic Rupture.",
-    "assessment": "Assessment consistent with Traumatic Splenic Rupture.",
-    "plan": "Initiate damage-control resuscitation and obtain immediate trauma-surgery involvement. Hemodynamically unstable patients with suspected splenic hemorrhage need operative control; stable patients may undergo CT-based grading and nonoperative management with angioembolization when indicated."
+    "subjective": "53M driver, hit on the driver's door 2 hours ago, seatbelt on, airbag opened. Constant pain under the left ribs, 6/10 rising to 8-9/10, with left shoulder tip pain lying flat (Kehr's sign). Lightheaded, weak, nauseated. No head injury or loss of consciousness, no chest pressure, no blood in urine. No illnesses, surgery, medicines, or blood thinners. No allergies. Last ate at noon. Fears he is bleeding inside and will die in surgery; hopes for a scan and fluids instead of an operation.",
+    "objective": "Vitals: BP 88/56, HR 116, RR 22, Temp 36.6 C, SpO2 98% on room air. Pale and sweating. Clear, equal breath sounds. Bruise and tenderness over left ribs 9-11, no crepitus. Seatbelt bruise and fullness in the left upper abdomen with marked tenderness, guarding, and rebound; other areas soft. Hypoactive bowel sounds. No flank tenderness; rectal exam normal, no blood. FAST: large volume of free fluid in the left upper quadrant and pelvis, consistent with hemoperitoneum.",
+    "assessment": "Hemorrhagic shock from bleeding inside the abdomen after a side-impact crash. A ruptured spleen is by far the most likely source: left lower rib injury, left shoulder tip pain, and free fluid on FAST. The exact source is confirmed at surgery. Left kidney, diaphragm, bowel, and chest injuries are still possible.",
+    "plan": "1. Trauma team activation now, with the trauma surgeon at the bedside. Work through airway, breathing, circulation, disability, and exposure, and protect the neck until it is cleared. Give oxygen if SpO2 falls below 94%. 2. He is unstable with a positive FAST, so he goes straight to the operating room for laparotomy. Do not send him to CT. 3. Two large IV lines and the massive transfusion protocol now: red cells, plasma, and platelets 1:1:1, uncrossmatched blood first. Keep saline or Ringer's to a minimum. 4. He has no head injury, so aim for a systolic pressure of 80-90 until the bleeding is controlled. 5. Tranexamic acid 1 g IV over 10 minutes now (he is 2 hours from injury; it must start within 3 hours), then 1 g over 8 hours. 6. Send type and crossmatch, CBC, coagulation tests, fibrinogen, lactate, blood gas, creatinine, and ionized calcium. Replace calcium with each transfusion round. Warm him and the blood. 7. Portable chest and pelvis X-rays only if they do not delay surgery. Fentanyl 25 mcg IV, repeated carefully, because it can lower his blood pressure. 8. Tell anesthesia that he ate at noon (full stomach) and is in shock. One dose of cefazolin 2 g plus metronidazole 500 mg IV before the incision. 9. Tell him in short, honest sentences: \"You are bleeding inside. A scan would lose time. Surgery is the safest way to stop it.\" Get consent if he is able, otherwise treat as an emergency. Call his wife. 10. At surgery: control the bleeding, usually by removing the spleen, and check the other organs. ICU afterward. Start VTE prophylaxis when the surgeon confirms that the bleeding has stopped, usually within 24-48 hours. 11. Only if he becomes and stays stable with early blood: CT with IV contrast, then ICU observation or angioembolization according to the injury grade and any active bleeding. 12. If the spleen is removed: pneumococcal (PCV20 or PCV21), meningococcal ACWY and B, and Hib vaccines at 14 days, or at discharge if he may not return. Teach him for life that a fever of 38 C or more needs antibiotics and the emergency department the same hour, and give him a medical alert card. 13. Surgical clinic 2 weeks after discharge."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Traumatic Splenic Rupture",
-    "Select appropriate diagnostic workup for Traumatic Splenic Rupture",
-    "Implement evidence-based management plan: Aggressive fluid/blood resuscitation, laparotomy or embolization"
+    "Recognize hemorrhagic shock and splenic injury from the mechanism, left shoulder tip pain, vital signs, and FAST",
+    "Explain why an unstable patient with a positive FAST goes to surgery and not to CT",
+    "Start early balanced blood products and tranexamic acid, explain urgent surgery in short, honest sentences, and plan vaccines after splenectomy"
   ],
   "teaching": {
-    "diagnosis": "Traumatic Splenic Rupture",
+    "diagnosis": "Suspected Traumatic Splenic Rupture",
     "one_liner": "Blunt abdominal trauma tears the spleen, causing left upper quadrant pain, referred left shoulder pain (Kehr's sign), and hemorrhagic shock.",
     "differentials": [
       "Rib fracture with pulmonary contusion",
@@ -157,6 +159,208 @@
           "consciousness",
           "passed out"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "88/56",
+      "hr": 116,
+      "rr": 22,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My left side... it hurts so bad. Car crash, two hours ago. I feel faint.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Right when the car hit me. Two hours ago. It keeps getting worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "Upper left belly... right under the ribs. It stays there.",
+        "topic": "Pain location and migration"
+      },
+      {
+        "answer": "Yes... the tip of my left shoulder aches. Worse lying flat.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "Deep ache... all the time. Feels full and tight on the left.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "Six out of ten at first. Now... eight or nine.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Moving, deep breaths, touching it... all worse. Lying still helps a little.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I have never had any severe abdominal pain or injuries like this before.",
+        "topic": "Prior episodes"
+      },
+      {
+        "answer": "I feel sick... but I haven't thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I had a normal bowel movement this morning before the crash, and I haven't passed stool or gas since.",
+        "topic": "Bowel movements and flatus"
+      },
+      {
+        "answer": "No, I haven't had any fever or chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I have not noticed yellowing of my eyes or skin, and my stool and urine look normal.",
+        "topic": "Jaundice or stool color change"
+      },
+      {
+        "answer": "No pain when urinating, no urinary urgency, and no blood in my urine.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "Very dizzy... and weak. Worse when the bed goes up. I didn't pass out.",
+        "topic": "Lightheadedness and fainting"
+      },
+      {
+        "answer": "No chest pressure. But a deep breath... catches under my left ribs.",
+        "topic": "Chest pain or shortness of breath"
+      },
+      {
+        "answer": "I had a light sandwich for lunch around noon, and I had no alcohol today.",
+        "topic": "Food intake and alcohol"
+      },
+      {
+        "answer": "No, I have not taken any aspirin, ibuprofen, or any pain relievers today.",
+        "topic": "Pain medications and aspirin"
+      },
+      {
+        "answer": "No, I have never had atrial fibrillation, an irregular pulse, or any vascular problems.",
+        "topic": "Arrhythmia or vascular disease"
+      },
+      {
+        "answer": "I was driving. A car ran a red light... hit my door. The door smashed into my left side.",
+        "topic": "Mechanism of injury"
+      },
+      {
+        "answer": "No. Airbag went off, seatbelt on. Didn't hit my head... didn't pass out.",
+        "topic": "Loss of consciousness"
+      },
+      {
+        "answer": "I have no chronic medical conditions, no high blood pressure, and no diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never stayed overnight in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medicines, latex, or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink one or two beers on occasional weekends with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife and high school-aged son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents are alive in their late seventies with no serious health problems, and there is no family history of bleeding issues.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought the seatbelt... just bruised my ribs. Or broke one.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm so faint... I think I'm bleeding inside. I'm scared I won't survive an operation.",
+        "topic": "Patient's main concerns"
+      },
+      {
+        "answer": "Can't you do a quick scan... and give me fluids? I don't want surgery.",
+        "topic": "Expectations for visit"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Pale, diaphoretic male lying supine in obvious moderate-to-severe distress from abdominal discomfort.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 88/56 mmHg, heart rate 116 beats per minute, respiratory rate 22 breaths per minute, temperature 36.6 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked conjunctival pallor bilaterally; sclerae are non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Contusion and focal tenderness over the left lower ribs 9 through 11 without crepitus or bony step-off.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal vesicular breath sounds bilaterally without rales, rhonchi, or diminished breath sounds.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rate with regular rhythm; normal S1 and S2 without murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild fullness and seatbelt contusion across the left upper quadrant without surgical scars or distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hypoactive bowel sounds across all four abdominal quadrants.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Exquisite tenderness and voluntary guarding localized to the left upper quadrant; the remaining quadrants are soft.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Definite rebound tenderness elicited in the left upper quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Palpation under the left costal margin causes sharp tenderness and reveals fullness; the liver edge is smooth and non-tender.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone, no tenderness or palpable mass, and no gross blood on the examining finger.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

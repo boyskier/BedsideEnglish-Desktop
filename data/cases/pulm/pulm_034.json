@@ -7,73 +7,81 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "bilateral hilar lymphadenopathy on chest X-ray and dry cough",
-  "hpi_details": "A 44-year-old female presents to the clinic with bilateral hilar lymphadenopathy on chest x-ray and dry cough. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to sarcoidosis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "hpi_details": "44F with 4 weeks of slowly increasing dry cough, not after a cold, and a few weeks of fatigue. A routine health check chest X-ray 2 weeks ago showed enlarged lymph nodes at both lung hila. Slightly breathless only with hard exercise. No fever, night sweats, weight loss, hemoptysis, chest pain, or wheeze. No eye pain or redness, rash, joint pain, palpitations, fainting, or kidney stones. No tuberculosis contact and no exposure to beryllium, silica, birds, or mold.",
+  "ideas": "She thinks the cough is just a stubborn viral bug she picked up that won't go away, with the chest shadows being leftover mucus congestion.",
+  "concerns": "She is worried that the enlarged spots in her chest mean she has lymphoma or chest cancer like her aunt died from.",
+  "expectations": "She hopes to be referred for a CT scan or specialist evaluation to confirm whether the spots are cancerous.",
+  "pmh": "No chronic disease, surgery, or hospital stay. No previous tuberculosis or positive test. No drug allergies. Last menstrual period 2 weeks ago.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office manager, lives in an apartment with her husband and two children. Never smoked. One drink once or twice a month.",
   "available_results": [{"id":"chest_xray","test":"Chest radiograph","value":"Symmetric bilateral hilar lymphadenopathy without focal consolidation","flag":"abnormal","collected_at":"Before the current assessment"}],
   "clinical_knowledge": {
-    "topic": "Sarcoidosis evaluation and management",
+    "topic": "Suspected Sarcoidosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Sarcoidosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Sarcoidosis is a diagnosis of compatible findings after excluding infection, malignancy, and exposure-related disease; treatment is based on organ involvement and severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sarcoidosis needs three things: a fitting picture, granulomas without necrosis in tissue in most cases, and exclusion of other causes.",
+      "Symmetric hilar nodes without symptoms are often sarcoidosis; one-sided nodes, weight loss, or sweats point to lymphoma, cancer, or tuberculosis.",
+      "Every patient needs calcium, creatinine, ECG, and an eye examination at the start, because heart, eye, and kidney disease can be silent.",
+      "Many patients recover without treatment. Steroids are for organ danger or troublesome symptoms, not for an X-ray picture."
     ],
     "diagnostic_clues": [
       "Chief Complaint: bilateral hilar lymphadenopathy on chest X-ray and dry cough",
-      "Key HPI features: A 44-year-old female presents to the clinic with bilateral hilar lymphadenopathy on chest x-ray and dry cough. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Sarcoidosis.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 44F with 4 weeks of slowly increasing dry cough, not after a cold, and a few weeks of fatigue. A routine health check chest X-ray 2 weeks ago showed enlarged lymph nodes at both lung hila. Slightly breathless only with hard exercise. No fever, night sweats, weight loss, hemoptysis, chest pain, or wheeze. No eye pain or redness, rash, joint pain, palpitations, fainting, or kidney stones. No tuberculosis contact and no exposure to beryllium, silica, birds, or mold.",
+      "Objective/Exam findings: BP 118/76, HR 74, RR 16, Temp 36.7°C, SpO2 98% on room air. No enlarged neck or supraclavicular nodes. Lungs resonant and clear. Heart regular, no murmur. Eyes not red, pupils round and reactive. No skin plaques or shin nodules. No edema or clubbing. Chest X-ray 2 weeks ago: symmetric bilateral hilar lymphadenopathy, no consolidation. No blood tests, CT, ECG, or biopsy yet.",
+      "Relevant background/PMH: No chronic disease, surgery, or hospital stay. No previous tuberculosis or positive test. No drug allergies. Last menstrual period 2 weeks ago."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Sarcoidosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Community-acquired pneumonia without completing a comprehensive diagnostic workup."
+      "\"Hilar nodes on both sides prove sarcoidosis.\" Lymphoma, tuberculosis, and fungal infection can look the same.",
+      "\"A normal ACE level excludes it.\" The test is neither sensitive nor specific.",
+      "\"Sarcoidosis always needs prednisone.\" Nodes with normal lung function are watched.",
+      "\"Without eye symptoms no eye check is needed.\" Silent uveitis can damage vision."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe hypoxemia (SpO2 < 90%)."
+      "Starting prednisone before tuberculosis and lymphoma are excluded.",
+      "Telling her on the X-ray alone that cancer is excluded.",
+      "Missing heart sarcoidosis by skipping the ECG or ignoring palpitations.",
+      "Prescribing vitamin D for fatigue without measuring calcium."
     ],
     "management_principles": [
-      "Assess pulmonary severity and screen for eye, skin, cardiac, neurologic, renal, and calcium-related involvement.",
-      "Refer for specialist-led confirmation and organ-specific management; corticosteroids require individualized clinician direction.",
-      "Escalate urgently for severe hypoxemia, respiratory distress, syncope, chest pain, visual loss, or sustained palpitations."
+      "CT, blood tests with calcium, tuberculosis test, ECG, lung function, and eye examination first.",
+      "EBUS biopsy with cultures through pulmonology; close follow-up only if she is well and agrees.",
+      "No steroid while lung function is normal and no vital organ is involved.",
+      "Regular follow-up for at least 2-3 years, because relapse and new organ disease are possible."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Löfgren syndrome (hilar nodes, erythema nodosum, ankle arthritis, fever) can be diagnosed without biopsy.",
+      "Methotrexate and most second-line drugs need contraception in a woman of childbearing age.",
+      "Beryllium work gives an identical picture and needs a special blood test."
     ],
     "source_refs": []
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of bilateral hilar lymphadenopathy on chest X-ray and dry cough. HPI: non-caseating granulomatous inflammation.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Sarcoidosis.",
-    "assessment": "Condition highly suspicious for Sarcoidosis.",
-    "plan": "Assess oxygenation and screen for extrapulmonary involvement, including eye and cardiac symptoms and calcium abnormalities. Refer for specialist-led confirmation and management; corticosteroids require individualized clinician direction. Seek emergency care for severe hypoxemia, respiratory distress, syncope, chest pain, visual loss, or sustained palpitations."
+    "subjective": "44F with 4 weeks of dry cough and fatigue; a screening X-ray 2 weeks ago showed enlarged nodes at both hila. No fever, night sweats, weight loss, hemoptysis, or eye, skin, joint, or heart symptoms. No tuberculosis contact, no dust exposure, no medicines. An aunt had lymphoma or another cancer. She fears lymphoma and asks for a CT or a specialist.",
+    "objective": "BP 118/76, HR 74, RR 16, Temp 36.7°C, SpO2 98% on room air. No enlarged neck or supraclavicular nodes. Lungs resonant and clear. Heart regular, no murmur. Eyes not red, pupils round and reactive. No skin plaques or shin nodules. No edema or clubbing. Chest X-ray 2 weeks ago: symmetric bilateral hilar lymphadenopathy, no consolidation. No blood tests, CT, ECG, or biopsy yet.",
+    "assessment": "Suspected sarcoidosis: symmetric enlarged hilar nodes, dry cough, and fatigue in a 44-year-old, with normal examination and oxygen. It is not proven: there is no biopsy and she does not have the typical Löfgren pattern (fever, erythema nodosum, ankle arthritis) that allows a diagnosis without one. To exclude: lymphoma (no fever, sweats, weight loss, or neck nodes, nodes symmetric, so less likely), tuberculosis (no contact), fungal infection such as histoplasmosis (ask where she has lived), and beryllium disease (no exposure). No sign of eye, heart, or skin disease, but silent disease must be looked for.",
+    "plan": "1. Contrast chest CT within 1 week. Offer a pregnancy test before it. Compare with any older chest X-ray. 2. Blood and urine: calcium, creatinine, alkaline phosphatase, liver tests, CBC with differential, HIV, a tuberculosis blood test (IGRA), and urinalysis. Histoplasmosis or coccidioidomycosis tests if she has lived in those regions. An ACE level neither proves nor excludes sarcoidosis. 3. ECG today, and ask again about palpitations and fainting. If either is abnormal: cardiology with heart MRI or PET, because heart block or arrhythmia can cause sudden death. 4. Eye examination with a slit lamp within 2-4 weeks, even without eye symptoms. 5. Spirometry with diffusing capacity. 6. Refer to pulmonology within 1-2 weeks to decide on tissue. Ultrasound-guided needle biopsy through the airways (EBUS) with tuberculosis and fungal cultures is the first choice. Close follow-up without biopsy is acceptable only if she feels well, nodes stay symmetric, and she agrees; her cough and fear of lymphoma favor biopsy. 7. Biopsy without delay if nodes are one-sided or very large, or if she has fever, sweats, weight loss, neck nodes, or an abnormal blood count. 8. No steroid now. It could hide lymphoma or tuberculosis, and nodes with normal lung function usually need no treatment; many people recover on their own. Cough: honey or dextromethorphan as on the package. 9. Treat if lung function falls, symptoms limit her life, calcium is high, or the heart, nerves, or eyes are involved. For lung disease pulmonology usually starts prednisone 20 mg daily by mouth with a taper over months, after infection is excluded. 10. No vitamin D or calcium tablets on her own; they can raise calcium in sarcoidosis. 11. Tell her: 'The most likely cause is an inflammation called sarcoidosis, which is not cancer. I cannot promise that yet, so we will do the scan now and probably a small biopsy. I will call you with each result.' 12. Phone the results within 1 week, visit in 2 weeks, then every 3-6 months with symptoms, X-ray, lung function, calcium, and creatinine. 13. Emergency care for fainting, sustained palpitations, loss of vision, breathlessness at rest, new weakness of the face, or confusion with thirst (high calcium)."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Sarcoidosis",
-    "Select appropriate diagnostic workup for Sarcoidosis",
-    "Describe diagnostic exclusion, organ screening, and clinician-directed treatment for sarcoidosis"
+    "Ask about lungs, eyes, skin, joints, heart, and exposures when hilar nodes are found",
+    "Name the diseases that must be excluded before the word sarcoidosis is used as a diagnosis",
+    "Choose baseline tests that find silent organ disease",
+    "Answer a fear of lymphoma honestly while tests are pending"
   ],
   "teaching": {
-    "diagnosis": "Sarcoidosis",
-    "one_liner": "Pulmonology case presenting with bilateral hilar lymphadenopathy on chest X-ray and dry cough.",
+    "diagnosis": "Suspected Sarcoidosis",
+    "one_liner": "A disease with granulomas in the lungs and lymph nodes and sometimes in the eyes, skin, or heart; it is proven by tissue and exclusion of infection and cancer.",
     "differentials": [
-      "Tuberculosis",
       "Lymphoma",
-      "Hypersensitivity pneumonitis"
+      "Tuberculosis",
+      "Histoplasmosis or coccidioidomycosis",
+      "Lung cancer or metastases",
+      "Chronic beryllium disease"
     ],
     "red_flags": [
-      "Severe hypoxemia (SpO2 < 90%)",
-      "Massive hemoptysis"
+      "Fainting, palpitations, or heart block — heart sarcoidosis",
+      "Red, painful eye or blurred vision — uveitis, same-day eye doctor",
+      "One-sided or fast-growing nodes, night sweats, weight loss — lymphoma or tuberculosis",
+      "Thirst, constipation, and confusion — high calcium",
+      "SpO2 below 90% or breathlessness at rest — advanced lung disease or another diagnosis"
     ],
     "must_ask": [
       {
@@ -120,7 +128,7 @@
       },
       {
         "objective": "Occupational and environmental exposure to exclude mimics",
-        "say": "Have you worked with beryllium, or been exposed to birds, mould, or organic dusts?",
+        "say": "Have you worked with beryllium, or been exposed to birds, mold, or organic dusts?",
         "domains": [
           "living_work"
         ],
@@ -145,6 +153,217 @@
           "granulomatous",
           "risk"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I have had this dry cough that won't go away, and my routine health checkup chest X-ray showed enlarged lymph nodes in both lungs.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The cough started about four weeks ago and has been gradually getting more noticeable over time.",
+        "topic": "Cough duration and course"
+      },
+      {
+        "answer": "It didn't begin after a cold or flu, and I have never had an episode like this before.",
+        "topic": "Onset trigger and prior episodes"
+      },
+      {
+        "answer": "It is completely dry with no phlegm, mucus, or foul odor at all.",
+        "topic": "Sputum and phlegm"
+      },
+      {
+        "answer": "I cough throughout the day, and it doesn't get noticeably worse at night, early morning, or when I lie down.",
+        "topic": "Timing and postural variation"
+      },
+      {
+        "answer": "Nothing specific seems to trigger it; cold air, dust, and talking don't make it much worse.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "No, they aren't severe coughing fits, there is no gasping or whooping sound, and I have never vomited from coughing.",
+        "topic": "Paroxysms and post-tussive vomiting"
+      },
+      {
+        "answer": "I haven't heard any wheezing or whistling sounds, and I only feel slightly short of breath if I push myself hard during exercise.",
+        "topic": "Wheezing and shortness of breath"
+      },
+      {
+        "answer": "No, I haven't had any fever or chills.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I have never coughed up blood or seen any blood specks.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "I haven't had drenching night sweats or noticeable weight loss, though I have felt unusually tired.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "I have been feeling generalized fatigue and low energy for the past few weeks.",
+        "topic": "Fatigue and energy levels"
+      },
+      {
+        "answer": "No, I don't feel any chest pain, tightness, or pain when I take a deep breath.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No runny nose, nasal congestion, sneezing, or sensation of mucus dripping down the back of my throat.",
+        "topic": "Nasal symptoms and post-nasal drip"
+      },
+      {
+        "answer": "No heartburn, sour fluid backing up into my mouth, or lump sensation in my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I can sleep flat without getting short of breath, and my legs have not swollen.",
+        "topic": "Orthopnea and leg edema"
+      },
+      {
+        "answer": "My vision is completely normal, with no eye pain, redness, or sensitivity to light.",
+        "topic": "Eye symptoms"
+      },
+      {
+        "answer": "I haven't noticed any new skin rashes, red bumps on my shins, or unusual patches on my face.",
+        "topic": "Skin changes"
+      },
+      {
+        "answer": "No heart flutters, racing heartbeat, lightheadedness, or blacking out.",
+        "topic": "Palpitations and syncope"
+      },
+      {
+        "answer": "My joints feel fine, with no pain, stiffness, or history of kidney stones.",
+        "topic": "Joint pain and urinary symptoms"
+      },
+      {
+        "answer": "I had a routine health screening two weeks ago, and the doctor told me the X-ray showed enlarged lymph nodes on both sides of my lungs.",
+        "topic": "Incidental chest imaging findings"
+      },
+      {
+        "answer": "I thought it was just a lingering dry cough from a bad cold I couldn't shake off, maybe with some trapped congestion.",
+        "topic": "Thoughts on cause"
+      },
+      {
+        "answer": "When they mentioned enlarged lymph nodes in my chest, I immediately panicked that it could be lymphoma or cancer like my aunt had.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "No one at home or in my office has been sick or coughing.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I have never been exposed to anyone with tuberculosis, and I have never had a positive TB test or treatment.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "I work at a desk in an office, and I have never been exposed to birds, mold, asbestos, silica, or metal dust like beryllium.",
+        "topic": "Occupational and environmental exposures"
+      },
+      {
+        "answer": "I do not have asthma, seasonal allergies, allergic rhinitis, or eczema.",
+        "topic": "Allergy history"
+      },
+      {
+        "answer": "I have never had high blood pressure and have never taken blood pressure medications or ACE inhibitors.",
+        "topic": "Blood pressure medications"
+      },
+      {
+        "answer": "I have always been healthy and have no history of chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or other substances.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one glass of wine or beer once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live in an apartment with my husband and two children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of sarcoidosis, lung diseases, autoimmune conditions, or lymphoma.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago, my cycles are regular every 28 days, and there is no chance I am pregnant.",
+        "topic": "Menstrual history and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 74 beats/min, respiratory rate 16 breaths/min, oxygen saturation 98% on ambient air, temperature 36.7 C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa pink without edema or secretions; posterior oropharynx clear without erythema or cobblestoning.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest wall expansion with normal tactile fremitus and no tenderness to palpation.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant percussion note heard symmetrically throughout both lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with vesicular breathing; no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal first and second heart sounds; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae non-injected, sclerae anicteric, pupils equally round and reactive to light with no photophobia or redness.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No skin plaques, violaceous facial lesions, or tender erythematous nodules on the lower extremities.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally; no digital clubbing or peripheral cyanosis.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

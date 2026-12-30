@@ -1,0 +1,1077 @@
+{
+  "python_source": "app/api/gemini_service.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"model": "gemini-3.6-flash"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_plain",
+      "output_canon": "\"gemini-3.6-flash\""
+    },
+    {
+      "args": {"model": "models/gemini-3.6-flash"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_models_prefix",
+      "output_canon": "\"gemini-3.6-flash\""
+    },
+    {
+      "args": {"model": "gemini-2.5-flash"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_retired_2_5_flash",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": "gemini-2.0-flash"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_retired_2_0_flash",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": "models/gemini-2.0-flash-lite"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_retired_with_prefix",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": "   "},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_blank",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": ""},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_empty",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": "models/"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_only_prefix",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {"model": "  gemini-3.1-pro  "},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_padded",
+      "output_canon": "\"gemini-3.1-pro\""
+    },
+    {
+      "args": {"model": "x/models/gemini-3.1-pro"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_prefix_not_at_start",
+      "output_canon": "\"x/models/gemini-3.1-pro\""
+    },
+    {
+      "args": {"model": "some-future-model"},
+      "fn": "normalize_gemini_analysis_model",
+      "project": "",
+      "id": "norm_unknown_model_kept",
+      "output_canon": "\"some-future-model\""
+    },
+    {
+      "args": {"model": "gemini-3.5-flash"},
+      "fn": "get_base_url",
+      "project": "",
+      "id": "base_url_default",
+      "output_canon": "\"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent\""
+    },
+    {
+      "args": {"model": "anything"},
+      "fn": "get_base_url",
+      "project": "",
+      "id": "base_url_arbitrary",
+      "output_canon": "\"https://generativelanguage.googleapis.com/v1beta/models/anything:generateContent\""
+    },
+    {
+      "args": {
+        "mime_type": "audio/wav",
+        "audio": [
+          82,
+          73,
+          70,
+          70,
+          1,
+          2
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_wav_passthrough",
+      "output_canon": "[[82,73,70,70,1,2],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/mpeg",
+        "audio": [
+          1,
+          2,
+          3
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_mp3_passthrough",
+      "output_canon": "[[1,2,3],\"audio/mpeg\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/flac",
+        "audio": [9]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_flac_passthrough",
+      "output_canon": "[[9],\"audio/flac\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm",
+        "audio": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_default_rate",
+      "output_canon": "[[82,73,70,70,40,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,4,0,0,0,1,2,3,4],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm;rate=24000",
+        "audio": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_rate_24k",
+      "output_canon": "[[82,73,70,70,40,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,192,93,0,0,128,187,0,0,2,0,16,0,100,97,116,97,4,0,0,0,1,2,3,4],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm;rate=16000",
+        "audio": [
+          255,
+          0
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_rate_16k",
+      "output_canon": "[[82,73,70,70,38,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,2,0,0,0,255,0],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/L16;rate=8000",
+        "audio": [
+          7,
+          8
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_l16",
+      "output_canon": "[[82,73,70,70,38,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,64,31,0,0,128,62,0,0,2,0,16,0,100,97,116,97,2,0,0,0,7,8],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/x-raw;rate=44100",
+        "audio": [
+          7,
+          8
+        ]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_x_raw",
+      "output_canon": "[[82,73,70,70,38,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,68,172,0,0,136,88,1,0,2,0,16,0,100,97,116,97,2,0,0,0,7,8],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "AUDIO/PCM;RATE=22050",
+        "audio": [1]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_uppercase_mime",
+      "output_canon": "[[82,73,70,70,37,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,34,86,0,0,68,172,0,0,2,0,16,0,100,97,116,97,1,0,0,0,1],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "  audio/pcm;rate=12000  ",
+        "audio": [1]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_padded_mime",
+      "output_canon": "[[82,73,70,70,37,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,224,46,0,0,192,93,0,0,2,0,16,0,100,97,116,97,1,0,0,0,1],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm;rate=99999999999",
+        "audio": [1]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_rate_overflow",
+      "output_canon": "[[82,73,70,70,37,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,1,0,0,0,1],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm;rate=0",
+        "audio": [1]
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_rate_zero",
+      "output_canon": "[[82,73,70,70,37,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,1,0,0,0,1],\"audio/wav\"]"
+    },
+    {
+      "args": {
+        "mime_type": "audio/pcm;rate=16000",
+        "audio": []
+      },
+      "fn": "containerize_inline_audio",
+      "project": "",
+      "id": "cont_pcm_empty_payload",
+      "output_canon": "[[82,73,70,70,36,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,128,62,0,0,0,125,0,0,2,0,16,0,100,97,116,97,0,0,0,0],\"audio/wav\"]"
+    },
+    {
+      "args": {"audio": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]},
+      "fn": "is_wav",
+      "project": "",
+      "id": "is_wav_too_short",
+      "output_canon": "false"
+    },
+    {
+      "args": {"audio": [
+        82,
+        73,
+        70,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]},
+      "fn": "is_wav",
+      "project": "",
+      "id": "is_wav_riff_45_bytes",
+      "output_canon": "true"
+    },
+    {
+      "args": {"audio": [
+        88,
+        73,
+        70,
+        70,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]},
+      "fn": "is_wav",
+      "project": "",
+      "id": "is_wav_wrong_magic",
+      "output_canon": "false"
+    },
+    {
+      "args": {"audio": [
+        82,
+        73,
+        70,
+        70,
+        40,
+        0,
+        0,
+        0,
+        87,
+        65,
+        86,
+        69,
+        102,
+        109,
+        116,
+        32,
+        16,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        128,
+        62,
+        0,
+        0,
+        0,
+        125,
+        0,
+        0,
+        2,
+        0,
+        16,
+        0,
+        100,
+        97,
+        116,
+        97,
+        4,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]},
+      "fn": "unwrap_wav",
+      "project": "",
+      "id": "unwrap_16k",
+      "output_canon": "[[1,2,3,4],16000]"
+    },
+    {
+      "args": {"audio": [
+        82,
+        73,
+        70,
+        70,
+        38,
+        0,
+        0,
+        0,
+        87,
+        65,
+        86,
+        69,
+        102,
+        109,
+        116,
+        32,
+        16,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        192,
+        93,
+        0,
+        0,
+        128,
+        187,
+        0,
+        0,
+        2,
+        0,
+        16,
+        0,
+        100,
+        97,
+        116,
+        97,
+        2,
+        0,
+        0,
+        0,
+        9,
+        9
+      ]},
+      "fn": "unwrap_wav",
+      "project": "",
+      "id": "unwrap_24k",
+      "output_canon": "[[9,9],24000]"
+    },
+    {
+      "args": {"audio": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]},
+      "fn": "unwrap_wav",
+      "project": "",
+      "id": "unwrap_header_only",
+      "output_canon": "[[],0]"
+    },
+    {
+      "args": {"error": "HTTP 404 not found"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_404",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "NOT_FOUND"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_not_found_underscore",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "model is no longer available"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_no_longer_available",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "429 too many"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_429",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "ResourceExhausted"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_resourceexhausted",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "QUOTA exceeded"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_quota",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "invalid argument"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_other",
+      "output_canon": "false"
+    },
+    {
+      "args": {"error": ""},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"error": null},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {"error": "resource_exhausted"},
+      "fn": "is_gemini_analysis_fallback_error",
+      "project": "",
+      "id": "fb_resource_exhausted_underscore",
+      "output_canon": "false"
+    },
+    {
+      "args": {"error": "429"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_429",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "resource_exhausted"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_resource_exhausted_underscore",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "resourceexhausted"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_resourceexhausted",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "quota"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_quota",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "rate limit"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_rate_limit_space",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "rate-limit"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_rate_limit_hyphen",
+      "output_canon": "true"
+    },
+    {
+      "args": {"error": "HTTP 404 not found"},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_404_is_not_quota",
+      "output_canon": "false"
+    },
+    {
+      "args": {"error": null},
+      "fn": "is_gemini_quota_error",
+      "project": "",
+      "id": "q_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "usage_meta": {
+          "candidatesTokenCount": 50,
+          "cachedContentTokenCount": 3,
+          "thoughtsTokenCount": 7,
+          "promptTokenCount": 100
+        },
+        "model": "gemini-3.5-flash"
+      },
+      "fn": "parse_usage_metadata",
+      "project": "",
+      "id": "usage_full",
+      "output_canon": "{\"input_tokens\":100,\"output_tokens\":57,\"cached_tokens\":3,\"model_used\":\"gemini-3.5-flash\"}"
+    },
+    {
+      "args": {
+        "usage_meta": {
+          "candidatesTokenCount": 10,
+          "thoughtsTokenCount": 90
+        },
+        "model": "m"
+      },
+      "fn": "parse_usage_metadata",
+      "project": "",
+      "id": "usage_thoughts_added_to_output",
+      "output_canon": "{\"input_tokens\":0,\"output_tokens\":100,\"cached_tokens\":0,\"model_used\":\"m\"}"
+    },
+    {
+      "args": {
+        "usage_meta": {"promptTokenCount": 5},
+        "model": "m"
+      },
+      "fn": "parse_usage_metadata",
+      "project": "",
+      "id": "usage_missing_fields",
+      "output_canon": "{\"input_tokens\":5,\"output_tokens\":0,\"cached_tokens\":0,\"model_used\":\"m\"}"
+    },
+    {
+      "args": {
+        "usage_meta": {},
+        "model": "m"
+      },
+      "fn": "parse_usage_metadata",
+      "project": "",
+      "id": "usage_empty",
+      "output_canon": "{\"input_tokens\":0,\"output_tokens\":0,\"cached_tokens\":0,\"model_used\":\"m\"}"
+    },
+    {
+      "args": {
+        "usage_meta": null,
+        "model": "m"
+      },
+      "fn": "parse_usage_metadata",
+      "project": "",
+      "id": "usage_null",
+      "output_canon": "{\"input_tokens\":0,\"output_tokens\":0,\"cached_tokens\":0,\"model_used\":\"m\"}"
+    },
+    {
+      "args": {"text": "{\"a\": 1}"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_object",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "[1, 2]"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_array",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "{}"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_empty_object",
+      "output_canon": "true"
+    },
+    {
+      "args": {"text": "{\"a\": \"b"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_truncated",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": ""},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_empty_string",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "   "},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_whitespace",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "123"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_bare_number",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "\"hello\""},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_bare_string",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "true"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_bare_true",
+      "output_canon": "false"
+    },
+    {
+      "args": {"text": "null"},
+      "fn": "is_valid_json",
+      "project": "",
+      "id": "json_null_literal",
+      "output_canon": "false"
+    },
+    {
+      "args": {"name": "free_tier"},
+      "fn": "model_chain",
+      "project": "",
+      "id": "chain_free_tier",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\"]"
+    },
+    {
+      "args": {"name": "audio"},
+      "fn": "model_chain",
+      "project": "",
+      "id": "chain_audio",
+      "output_canon": "[\"gemini-3.5-flash\",\"gemini-3.6-flash\",\"gemini-3.1-pro\",\"gemini-2.5-pro\",\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\"]"
+    },
+    {
+      "args": {"name": "coverage"},
+      "fn": "model_chain",
+      "project": "",
+      "id": "chain_coverage",
+      "output_canon": "[\"gemini-3.1-flash-lite\",\"gemini-3.5-flash-lite\",\"gemini-2.5-flash-lite\",\"gemini-3.6-flash\",\"gemini-3.5-flash\"]"
+    },
+    {
+      "args": {
+        "failing_models": [],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_first_wins",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_skips_quota",
+      "output_canon": "\"gemini-3.6-flash\""
+    },
+    {
+      "args": {
+        "failing_models": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash"
+        ],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "missing",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_skips_missing_model",
+      "output_canon": "\"gemini-3.1-pro\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "message_404",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_message_classified_404",
+      "output_canon": "\"gemini-3.6-flash\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-2.5-flash",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_retired_start_normalized",
+      "output_canon": "\"gemini-3.6-flash\""
+    },
+    {
+      "args": {
+        "failing_models": ["custom-model"],
+        "start_model": "custom-model",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_start_not_in_chain",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-2.5-pro",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_start_duplicates_later_chain_entry",
+      "output_canon": "\"gemini-2.5-pro\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-2.5-pro"],
+        "start_model": "gemini-2.5-pro",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_start_duplicates_later_entry_and_fails",
+      "output_canon": "\"gemini-3.5-flash\""
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "other",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_non_fallback_rethrown",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "failing_models": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "quota",
+        "fallback_chain": [
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.1-pro",
+          "gemini-2.5-pro",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash-lite"
+        ]
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_all_exhausted",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "failing_models": ["gemini-3.5-flash"],
+        "start_model": "gemini-3.5-flash",
+        "failure_kind": "quota",
+        "fallback_chain": []
+      },
+      "fn": "with_gemini_model_fallback",
+      "project": "",
+      "id": "walk_empty_chain_start_fails",
+      "output_canon": "{\"__raises__\":true}"
+    }
+  ],
+  "case_count": 79,
+  "module": "gemini_service"
+}

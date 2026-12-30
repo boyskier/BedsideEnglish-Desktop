@@ -8,7 +8,7 @@
   "gender": "male",
   "chief_complaint": "chest pain on walking that improves with rest and normal resting ECG",
   "hpi_details": "62M reports chest tightness and squeezing sensation over his mid-chest when walking uphill or climbing 2 flights of stairs. The pain stops completely within 5 minutes of resting. Denies chest pain at rest.",
-  "ideas": "thinks he has stable angina or heart blockages",
+  "ideas": "thinks the arteries of his heart may be blocked",
   "concerns": "worried about sudden heart attack",
   "expectations": "wants heart test and specialist check",
   "pmh": "Hypertension, Dyslipidemia, 30 pack-year smoker",
@@ -17,38 +17,41 @@
   "clinical_knowledge": {
     "topic": "Stable Angina (Coronary Artery Disease) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Stable Angina (Coronary Artery Disease) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management combines risk-factor modification (smoking cessation, statin, blood pressure control) with anti-anginal medication, guided by objective ischemia testing to determine the need for revascularization.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Central squeezing discomfort on exertion that stops within minutes of rest is typical angina. All three features are present here.",
+      "Stable angina comes from a fixed narrowing that limits flow only when demand rises. The pattern stays the same over weeks.",
+      "A normal resting ECG is common in stable angina and does not exclude coronary disease.",
+      "Treatment has two aims: relief of symptoms with nitroglycerin and a beta-blocker or calcium channel blocker, and prevention of infarction with statin, aspirin, blood pressure control and no smoking."
     ],
     "diagnostic_clues": [
       "Chief Complaint: chest pain on walking that improves with rest and normal resting ECG",
       "Key HPI features: 62M reports chest tightness and squeezing sensation over his mid-chest when walking uphill or climbing 2 flights of stairs. The pain stops completely within 5 minutes of resting. Denies chest pain at rest.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Stable Coronary Artery Disease (Angina Pectoris).",
+      "Objective/Exam findings: Vitals: BP 130/82 equal in both arms, HR 72, RR 16, SpO2 98% on room air, temperature 36.6°C. Comfortable at rest. Jugular venous pressure normal. Heart sounds normal, no murmur or rub. Lungs clear. Chest wall not tender. No edema, calves normal, pulses 2+ and symmetric. Resting ECG last week reported as normal.",
       "Relevant background/PMH: Hypertension, Dyslipidemia, 30 pack-year smoker",
       "Current medications: Lisinopril 10mg daily, Atorvastatin 20mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Stable Angina (Coronary Artery Disease).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Unstable angina/ACS without completing a comprehensive diagnostic workup."
+      "\"The ECG was normal, so the heart is fine.\" The ECG at rest misses most stable coronary disease.",
+      "\"Every narrowing needs a stent.\" In most stable patients medicines come first. Stents relieve symptoms but do not prevent most infarctions.",
+      "\"Nitroglycerin is only for heart attacks.\" It relieves each episode and can be taken before a known trigger.",
+      "\"Atorvastatin 20 mg is enough because he already takes a statin.\" Coronary disease calls for high-intensity treatment."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Pain now occurring at rest, or lasting longer than usual — would suggest progression to unstable angina."
+      "Sending him home without nitroglycerin and without telling him when to call an ambulance.",
+      "Doing a stress test when pain has started to occur at rest or is getting worse.",
+      "Combining nitrates with sildenafil or similar drugs.",
+      "Letting him carry passengers while exertional chest pain is still untested and untreated."
     ],
     "management_principles": [
-      "Confirm smoking cessation counseling is offered given the 30 pack-year history, a major modifiable risk factor",
-      "Refer for cardiac stress test or coronary CTA",
-      "Optimize anti-anginal medication and cardiovascular risk factors; use antiplatelet and statin therapy when coronary artery disease is confirmed or otherwise indicated"
+      "Prescribe sublingual nitroglycerin and explain that an ambulance is needed if pain persists after 5 minutes.",
+      "Start low-dose aspirin if there is no contraindication, a beta-blocker or calcium channel blocker, and a high-intensity statin dose.",
+      "Refer for coronary CT angiography or stress imaging, and for angiography if the result is high-risk or symptoms persist.",
+      "Offer smoking cessation with varenicline or combined nicotine replacement and counseling, and control blood pressure.",
+      "Advise him about professional driving and review him within 2 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Pain at rest, new pain on minimal effort or a rapidly worsening pattern is unstable angina: emergency department, not outpatient testing.",
+      "Avoid combining verapamil or diltiazem with a beta-blocker, because of bradycardia and heart block.",
+      "Exertional chest pain with a systolic murmur or syncope needs an echocardiogram before any stress test, to look for aortic stenosis."
     ],
     "source_refs": [
       {
@@ -58,16 +61,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Stable Coronary Artery Disease (Angina Pectoris). chest pain on walking that improves with rest and normal resting ECG. 62M reports chest tightness and squeezing sensation over his mid-chest when walking uphill or climbing 2 flights of stairs. The pain stops completely within 5 minutes of resting. Denies chest pain at rest.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Stable Coronary Artery Disease (Angina Pectoris).",
-    "assessment": "Findings consistent with stable angina from coronary artery disease, given exertional, rest-relieved chest tightness with multiple cardiac risk factors.",
-    "plan": "Refer for cardiac stress test or coronary CTA. Optimize anti-anginal medication and cardiovascular risk factors; use antiplatelet and statin therapy when coronary artery disease is confirmed or otherwise indicated. Refer for coronary angiography if symptoms persist despite medical therapy or if noninvasive testing indicates high risk."
+    "subjective": "62M taxi driver with 2 months of central squeezing chest tightness (5-6/10) on walking uphill or climbing 2 flights of stairs, 2-3 times a week, sometimes spreading to the neck and left arm. It stops within 5 minutes of rest. Never at rest or at night, and not getting worse. Mild breathlessness and sweating during episodes, no syncope. Hypertension, dyslipidemia, 30 pack-year current smoker, father had a heart attack at 58. Lisinopril 10 mg, atorvastatin 20 mg. No drug allergies. He fears a heart attack at the wheel.",
+    "objective": "Vitals: BP 130/82 equal in both arms, HR 72, RR 16, SpO2 98% on room air, temperature 36.6°C. Comfortable at rest. Jugular venous pressure normal. Heart sounds normal, no murmur or rub. Lungs clear. Chest wall not tender. No edema, calves normal, pulses 2+ and symmetric. Resting ECG last week reported as normal.",
+    "assessment": "Typical angina with a stable pattern, most likely due to obstructive coronary artery disease, in a patient with hypertension, dyslipidemia and current smoking. No pain at rest or increasing pattern, so no acute coronary syndrome at present. A normal resting ECG does not exclude coronary disease.",
+    "plan": "1. Repeat the ECG today. If he has pain now, new ECG changes, pain at rest or a clearly worsening pattern, send him to the emergency department for troponin. 2. Prescribe sublingual nitroglycerin and teach its use: stop, sit down and take one dose. If the pain is not better after 5 minutes or gets worse, call an ambulance. No sildenafil or similar drugs with nitrates. 3. Start low-dose aspirin after checking for bleeding risk, because coronary disease is very likely. 4. Start a beta-blocker or a calcium channel blocker to prevent angina. His heart rate of 72 and blood pressure of 130/82 allow either. 5. Increase atorvastatin to a high-intensity dose and repeat lipids in 1-3 months. Continue lisinopril. 6. Tests: coronary CT angiography or stress imaging within the next few weeks, echocardiogram, CBC, lipids, HbA1c, kidney function. Refer to cardiology. 7. Coronary angiography if tests show high risk, such as left main or extensive disease, or if symptoms persist despite medicines. 8. Smoking is his most important changeable risk: agree on a quit date and offer varenicline or combined nicotine replacement with counseling. Diet, weight and graded exercise after the tests. 9. Work: he should stop driving at once if pain starts, and not drive passengers until cardiology has assessed him and his angina is controlled. Check the local rules for professional drivers. 10. Tell him that this pattern is a warning that can be treated, and review him in 2 weeks."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Stable Coronary Artery Disease (Angina Pectoris).",
-    "Formulate prioritized differential diagnosis for chest pain on walking that improves with rest and normal resting ECG",
-    "Select appropriate laboratory and imaging studies for cardiothoracic surgery",
-    "Implement evidence-based acute and long-term management strategies for Stable Coronary Artery Disease (Angina Pectoris)."
+    "Recognize typical angina: central squeezing discomfort brought on by exertion and relieved by rest within minutes",
+    "Differentiate stable angina from acute coronary syndrome, reflux and chest wall pain",
+    "Choose coronary CT angiography or stress imaging, and explain why a normal resting ECG does not exclude coronary disease",
+    "Start nitroglycerin, anti-anginal and preventive treatment, help him to stop smoking, and give clear emergency and driving advice"
   ],
   "teaching": {
     "diagnosis": "Stable Angina (Coronary Artery Disease)",
@@ -125,6 +128,199 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "130/82",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've been getting this tight, squeezing pain in the middle of my chest whenever I walk uphill or climb stairs, but it goes away completely once I sit down and rest.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about two months ago and has been coming on gradually whenever I push myself physically, like walking uphill or carrying groceries up two flights of stairs.",
+        "topic": "Onset and trigger activity"
+      },
+      {
+        "answer": "It sits right behind my breastbone in the center of my chest. It feels broad and deep, not something I can pinpoint with one finger.",
+        "topic": "Location of chest pain"
+      },
+      {
+        "answer": "It feels like a heavy squeezing, tightness, or pressure, almost like someone placed a heavy weight on my chest.",
+        "topic": "Character of chest pain"
+      },
+      {
+        "answer": "Sometimes the tightness spreads slightly into my neck and down the inside of my left arm, but it does not go into my back or between my shoulder blades.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "Each spell lasts about three to five minutes. It happens two or three times a week, strictly when I exert myself.",
+        "topic": "Duration and frequency"
+      },
+      {
+        "answer": "When it is at its worst, it is about a 5 or 6 out of 10, but it completely disappears down to zero once I stop moving.",
+        "topic": "Pain severity and progression"
+      },
+      {
+        "answer": "It always starts during exertion and stops completely within five minutes of resting. I have never had this pain while sitting still, resting, or sleeping at night.",
+        "topic": "Exertion and rest pain"
+      },
+      {
+        "answer": "Taking a deep breath, coughing, or twisting my torso does not change the pain at all, and pressing on my chest does not make it hurt.",
+        "topic": "Breathing, posture, and palpation"
+      },
+      {
+        "answer": "It is not related to eating, and I do not get sour burps, heartburn, or pain when swallowing. Lying down after meals does not trigger it.",
+        "topic": "Meals and acid reflux"
+      },
+      {
+        "answer": "I feel a little short of breath and mildly sweaty when the pain happens, but I have not had drenching cold sweats, nausea, vomiting, dizziness, or blackouts.",
+        "topic": "Associated autonomic symptoms"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, cough, or phlegm.",
+        "topic": "Fever and respiratory symptoms"
+      },
+      {
+        "answer": "No, I have been feeling completely healthy otherwise and have not had a cold, flu, or sore throat recently.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "No swelling or pain in my calves, and I have not had any recent surgery, bed rest, or long airplane flights.",
+        "topic": "Leg swelling and travel history"
+      },
+      {
+        "answer": "No, my skin is completely clear with no rash, blisters, or redness on my chest.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "No, I do not get sudden panic attacks, tingling in my fingers, or a feeling of impending doom out of nowhere.",
+        "topic": "Anxiety and panic symptoms"
+      },
+      {
+        "answer": "I have had high blood pressure and high cholesterol for five years, and I have smoked for 30 years. My father had a heart attack at 58.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I have had these same brief exertional episodes for the past two months. I have never had heart surgery or a stent, and my doctor did an ECG last week while I was resting that was completely normal.",
+        "topic": "Previous cardiac tests and procedures"
+      },
+      {
+        "answer": "No, I haven't bumped my chest, had any accidents, or done any heavy unaccustomed lifting.",
+        "topic": "Chest trauma or muscle strain"
+      },
+      {
+        "answer": "I'm worried that the arteries in my heart are getting blocked.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I drive a taxi for a living, so I am terrified that I might have a sudden massive heart attack behind the wheel.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I want to get my heart tested properly, like a stress test, and find out if I need to see a cardiologist.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I was diagnosed with high blood pressure and high cholesterol about five years ago. I do not have diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or needed to be admitted to a hospital.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once a day for my blood pressure and atorvastatin 20 milligrams once a night for my cholesterol. I do not take any over-the-counter pain relievers or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have smoked about one pack of cigarettes a day for the past 30 years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink maybe one or two cans of beer on the weekend, but nothing during the workweek.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work full-time as a taxi driver, and I live with my wife in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had a heart attack when he was 58 years old. My mother is 84 and doing reasonably well with high blood pressure.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable at rest, with no pallor, diaphoresis, or signs of acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 130/82 mmHg equal in both arms, heart rate 72 beats/min, respiratory rate 16 breaths/min, oxygen saturation 98% on room air, temperature 36.6°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Internal jugular venous pulsation is not elevated, with no jugular venous distension noted at 45 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "No skin rash, erythema, or vesicular lesions over the anterior chest wall.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrical chest expansion with no tenderness on palpation of the sternum or costochondral joints; chest pain is not reproduced.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant to percussion throughout both lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, extra sounds (S3/S4), or pericardial friction rub heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-tender across all quadrants, with no tenderness or masses in the epigastrium.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either ankle or lower leg.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are equal in circumference, soft, and non-tender with no erythema or warmth.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, dorsalis pedis, and posterior tibial pulses are palpable, 2+ and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

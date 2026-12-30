@@ -7,47 +7,51 @@
   "age": 30,
   "gender": "male",
   "chief_complaint": "fever that keeps getting higher every day, stomach pain, and a pink rash on my chest after coming back from India",
-  "hpi_details": "30M returning from India 2 weeks ago presenting with a continuous, stepwise rising high fever, constipation alternating with diarrhea, diffuse abdominal pain, and a newly developed pink rash on his trunk.",
-  "ideas": "thinks this is related to typhoid fever salmonella enterica serotype typhi",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "hpi_details": "30M who came home 2 weeks ago from a 2-week business trip to India, where he ate street food and had drinks with local ice. One week of fever that rose higher each day and is now constant, with shaking chills and night sweats. Dull cramps over the whole belly, first constipation and now loose, watery stools. Nausea, no appetite, 2-3 lb weight loss, dull frontal headache, tiredness, and a slight dry cough early on. For 2 days, faint pink spots on the chest and belly that do not itch. No vomiting, confusion, or known mosquito bites.",
+  "ideas": "He thinks he picked up a stubborn stomach bug or parasite from eating street food while traveling in India.",
+  "concerns": "He is worried that his climbing daily fever will keep him sick for weeks and cause him to lose his job for taking too much unpaid time off.",
+  "expectations": "He hopes to receive a prescription for effective antibiotics and stomach medicine so he can recover quickly at home.",
   "pmh": "No significant chronic medical history",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker, employed full-time",
   "clinical_knowledge": {
-    "topic": "Typhoid Fever (Salmonella enterica serotype Typhi) evaluation and management",
+    "topic": "Suspected Typhoid Fever (Salmonella enterica serotype Typhi) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Typhoid Fever (Salmonella enterica serotype Typhi) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Typhoid Fever Salmonella enterica serotype Typhi, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Typhoid spreads through food or water that contains human stool. Symptoms usually start 1-3 weeks after exposure.",
+      "In the first week bacteria are in the blood, so blood culture is the main test. Stool culture is more often positive later.",
+      "Rose spots and relative bradycardia are helpful but absent in many patients.",
+      "Peyer patches in the small bowel can ulcerate, usually in the second or third week, and then bleed or perforate."
     ],
     "diagnostic_clues": [
       "Chief Complaint: fever that keeps getting higher every day, stomach pain, and a pink rash on my chest after coming back from India",
-      "Key HPI features: 30M with recent travel to India presenting with a 2-week history of stepwise rising fever, GI disturbances, and a pink rash.",
-      "Objective/Exam findings: Vitals show high fever with relative bradycardia (Faget sign). Abdominal exam reveals diffuse tenderness and hepatosplenomegaly. Skin exam shows blanching, salmon-colored macules (rose spots) on the trunk.",
+      "Key HPI features: 30M back 2 weeks from India (street food, local ice) with 1 week of stepwise rising fever, constipation then diarrhea, and pink spots on the trunk for 2 days.",
+      "Objective/Exam findings: Temperature 39.5°C with HR 68 (relative bradycardia, also called the Faget sign). Diffuse abdominal tenderness without guarding, hepatosplenomegaly, and blanching salmon-colored macules (rose spots) on the trunk.",
       "Relevant background/PMH: No significant chronic medical history"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Typhoid Fever (Salmonella enterica serotype Typhi).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Malaria without completing a comprehensive diagnostic workup."
+      "\"Typhoid always causes diarrhea.\" Constipation is common in adults, most of all at the start.",
+      "\"Ciprofloxacin is the standard drug.\" Most strains from South Asia are now resistant.",
+      "\"Fever on day 3 means the antibiotic has failed.\" Fever often needs 4-5 days to settle.",
+      "\"A positive Widal test proves typhoid.\" It is unreliable and often falsely positive."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe abdominal pain or rigidity — risk of intestinal perforation, a feared complication."
+      "Not testing for malaria because the rash looks like typhoid.",
+      "Sending him home with ciprofloxacin or an antiparasitic drug.",
+      "Starting antibiotics before blood cultures when he is stable.",
+      "Giving loperamide or laxatives, which can add to the risk of bowel injury.",
+      "Missing a perforation because fever and pain were already present."
     ],
     "management_principles": [
-      "Admit to hospital for IV antibiotics (e.g., Ceftriaxone) pending blood, stool, and urine cultures.",
-      "Monitor closely for severe complications such as intestinal perforation or hemorrhage.",
-      "Provide supportive care with IV fluids and antipyretics."
+      "Malaria smear and blood cultures first, then ceftriaxone 2 g IV daily.",
+      "Meropenem if he is severely ill after travel to Pakistan or Iraq; no fluoroquinolone.",
+      "Abdominal exam every 4-6 hours, with a surgeon called at once for a rigid belly.",
+      "Azithromycin tablets when improving and susceptible.",
+      "Stool precautions, no food handling, and a report to the health department."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A stable patient who can drink, has a negative malaria test, and has someone at home can take azithromycin as an outpatient.",
+      "About 1-4% carry the bacteria for more than a year; food handlers and health workers need negative stool cultures before work.",
+      "Vaccination lowers the risk but does not exclude typhoid."
     ],
     "source_refs": [
       {
@@ -57,18 +61,19 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: fever that keeps getting higher every day, stomach pain, and a pink rash on my chest after coming back from India\n\n30M returning from India 2 weeks ago presenting with a continuous, stepwise rising high fever, constipation alternating with diarrhea, diffuse abdominal pain, and a newly developed pink rash on his trunk.",
-    "objective": "Vitals: Temp 39.5C, HR 68 (relative bradycardia), BP 110/70. Abdomen: Mildly distended with diffuse tenderness, hepatosplenomegaly palpable. Skin: Faint blanching, salmon-colored macules (rose spots) on the anterior chest and abdomen.",
-    "assessment": "Typhoid Fever (Salmonella enterica serotype Typhi infection).",
-    "plan": "1. Admit to medicine/infectious disease. 2. Obtain blood, stool, and urine cultures immediately. 3. Start empiric IV Ceftriaxone. 4. Monitor strictly for acute abdominal changes indicative of intestinal perforation."
+    "subjective": "30M, home 2 weeks from a 2-week business trip to India with street food and iced drinks. One week of fever rising daily, now constant, with chills and night sweats. Dull cramps over the whole belly, constipation then watery diarrhea, nausea, no appetite, 2-3 lb weight loss, frontal headache, and body aches. Painless pink spots on the chest and belly for 2 days. No vomiting, confusion, neck stiffness, or sick travel companions; does not recall mosquito bites. Acetaminophen hardly helps. No regular medicines or allergies. Lives alone. Blames a stomach bug or parasite, fears losing his job, and hopes to be treated at home with antibiotics.",
+    "objective": "Temperature 39.5°C, HR 68 (relative bradycardia), BP 110/70, RR 18, SpO2 98%. Acutely ill and tired but alert. White-coated tongue. Abdomen mildly distended with diffuse tenderness, no guarding, rigidity, or rebound; liver and spleen palpable and mildly tender. Faint blanching salmon-colored macules, 2-4 mm (rose spots), on the chest and upper abdomen. Lungs clear, neck supple. No laboratory results yet.",
+    "assessment": "Suspected typhoid fever after travel to India: stepwise fever, relative bradycardia, rose spots, abdominal pain, and enlarged liver and spleen. No sign of perforation, bleeding, or shock now, but the risk of these rises in the second and third weeks. Malaria can look the same and can kill within a day, so it must be excluded today. DDx: malaria, dengue, paratyphoid fever, viral hepatitis, rickettsial infection, amebic liver abscess.",
+    "plan": "1. Malaria smear and rapid test today, repeated every 12-24 hours up to three sets if negative. Treat at once if positive. 2. Two or three sets of blood cultures before the first antibiotic dose, with plenty of blood in each bottle. Stool culture too. Blood cultures miss many cases; bone marrow culture is more sensitive if doubt remains. Do not use the Widal test. Also CBC, creatinine, potassium, liver tests, glucose, a dengue test, and hepatitis A and E tests. 3. Admit to a medical bed: fever 39.5°C, possible malaria, and he lives alone. Explain why: \"I know you hoped to go home. But typhoid can make a hole in the bowel, so we need to watch you for the first days.\" 4. Ceftriaxone 2 g IV once daily, starting right after the cultures. India is not a region where ceftriaxone usually fails, but confirm that he did not visit Pakistan or Iraq; after those countries use meropenem 1 g IV every 8 hours if he is severely ill, or azithromycin if not. No ciprofloxacin: most strains are resistant. 5. Change to azithromycin 1 g on day 1, then 500 mg daily, when he can eat, is improving, and the lab shows it will work. Total 7-14 days by drug and response. Fever often lasts 4-5 days on the right drug. If it lasts longer or he looks worse, check resistance results and look for an abscess. 6. Check pulse, BP, and the belly every 4-6 hours. Sudden severe pain, a rigid belly, a fast pulse, or falling BP: upright chest X-ray or CT, surgeon at once, and add metronidazole. Black or bloody stool: hemoglobin and type and crossmatch. Confusion or shock: ICU, and ask Infectious Diseases about dexamethasone. 7. Oral rehydration or IV fluid with potassium as needed, light food, and acetaminophen 650 mg every 6 hours as needed. No aspirin, NSAIDs, laxatives, or loperamide. 8. Hand washing with soap after the toilet and before food. Gloves and gown for contact with stool. He must not prepare food for others until the health department clears him. Report the case today and ask about the coworkers who traveled with him. 9. Give him a work letter, and ask Social Work about sick leave and job protection. 10. Visit within 1 week of discharge. Typhoid comes back in some patients 1-3 weeks after they recover: fever again means new blood cultures. Before the next trip, typhoid vaccine and safe food and water advice; the illness does not protect him fully."
   },
   "learning_objectives": [
-    "Recognize the classic tetrad of Typhoid fever: stepwise fever, relative bradycardia, rose spots, and abdominal symptoms.",
-    "Formulate a prioritized differential diagnosis for a returning traveler with an undifferentiated acute febrile illness.",
-    "Identify the appropriate empiric antibiotic therapy and key complications (e.g., intestinal perforation) of enteric fever."
+    "Recognize typhoid fever: stepwise fever, relative bradycardia, rose spots, and abdominal symptoms",
+    "Exclude malaria on the same day in every traveler with fever",
+    "Take blood cultures, start ceftriaxone, and use the travel country to judge resistance",
+    "Recognize intestinal perforation and bleeding early"
   ],
   "teaching": {
-    "diagnosis": "Typhoid Fever (Salmonella enterica serotype Typhi)",
+    "diagnosis": "Suspected Typhoid Fever (Salmonella enterica serotype Typhi)",
     "one_liner": "A systemic bacterial infection from contaminated food or water in endemic regions, causing a stepwise rising fever, relative bradycardia, rose spots, and hepatosplenomegaly.",
     "differentials": [
       "Malaria",
@@ -76,7 +81,10 @@
       "Viral hepatitis"
     ],
     "red_flags": [
-      "Severe abdominal pain or rigidity — risk of intestinal perforation, a feared complication"
+      "Sudden severe belly pain or a rigid belly — intestinal perforation; surgeon now",
+      "Black or bloody stool, a fast pulse, or falling blood pressure — intestinal bleeding",
+      "Confusion or extreme sleepiness — severe typhoid or cerebral malaria",
+      "Any fever after travel to a malaria area — malaria until a smear excludes it"
     ],
     "must_ask": [
       {
@@ -134,6 +142,208 @@
           "water",
           "street food"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "110/70",
+      "hr": 68,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 39.5
+    },
+    "history": [
+      {
+        "answer": "I've had a fever that keeps getting higher every day, along with stomach pain and a pink rash on my chest after coming back from India.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started about a week ago, roughly a week after I returned from my trip.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "It started out mild and went up a bit more every day. Now it's high all the time, and I get shaking chills.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I took over-the-counter acetaminophen, but it barely brought the temperature down and the fever quickly surged back.",
+        "topic": "Response to antipyretics"
+      },
+      {
+        "answer": "I had a slight dry cough early on, but I don't have any sore throat, runny nose, or shortness of breath.",
+        "topic": "Cough and respiratory symptoms"
+      },
+      {
+        "answer": "No, I don't have any burning pain when I urinate, no need to pee frequently, and no flank pain.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "My whole belly aches with a dull, crampy pain. I was constipated for the first few days, but now I have loose, watery diarrhea.",
+        "topic": "Abdominal pain and bowel habits"
+      },
+      {
+        "answer": "I feel nauseated and have completely lost my appetite, but I haven't vomited.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I've had a constant, dull frontal headache for a few days, but my neck isn't stiff and my thinking is clear.",
+        "topic": "Headache and mental status"
+      },
+      {
+        "answer": "A couple of days ago, I noticed faint pink spots showing up on my chest and belly. They don't itch or hurt.",
+        "topic": "Rash and skin lesions"
+      },
+      {
+        "answer": "My whole body feels tired and achy, but none of my joints are swollen or specifically painful.",
+        "topic": "Joint and muscle aches"
+      },
+      {
+        "answer": "I wake up drenched in sweat during the night, and I've lost about two or three pounds because I can't eat much.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't noticed any swollen glands or lumps in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "I traveled to India for two weeks on a business trip and returned home exactly two weeks ago.",
+        "topic": "Travel history"
+      },
+      {
+        "answer": "I did eat some food from local street vendors and had iced drinks made with local water while I was there.",
+        "topic": "Food and water exposure"
+      },
+      {
+        "answer": "I don't remember getting bitten by mosquitoes or ticks, and I didn't have any contact with farm animals.",
+        "topic": "Insect bites and animal contact"
+      },
+      {
+        "answer": "None of the coworkers who traveled with me are sick, and no one around me at home has a fever.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I've never received chemotherapy and I don't take any steroids or immune-suppressing medications.",
+        "topic": "Chemotherapy and immunosuppression"
+      },
+      {
+        "answer": "I don't have any heart murmur or artificial heart valve, and I haven't had any dental procedures recently.",
+        "topic": "Heart disease and dental work"
+      },
+      {
+        "answer": "No, I haven't started any new prescription drugs or herbal supplements recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I haven't had any new sexual partners, and I have never used intravenous or recreational drugs.",
+        "topic": "Sexual history and illicit drugs"
+      },
+      {
+        "answer": "I ate a lot of street food in India, so I figured I'd caught a nasty stomach bug or a parasite.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "The fever is higher every single day. I'm afraid I'll be sick for weeks. I'm out of sick days, and I could lose my job.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses like high blood pressure, diabetes, or asthma.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never been admitted to a hospital before.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any daily prescription medications, just the acetaminophen I took over the past few days.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else that I know of.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers on the weekend.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time in an office and live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents are alive and healthy, and there are no major hereditary illnesses in my family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 110/70 mmHg, heart rate 68 beats per minute, respiratory rate 18 breaths per minute, temperature 39.5°C, oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears acutely ill, febrile, and fatigued, but is alert and responsive.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Oropharynx is clear without mucosal erythema, tonsillar enlargement, or exudates; tongue has a mild white coat.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal heart sounds S1 and S2 with regular rhythm and no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is mildly distended and symmetrical without surgical scars or visible caput medusae.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild abdominal distension with diffuse tenderness across all four quadrants, without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited across any abdominal quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Palpable hepatosplenomegaly with mild tenderness upon palpation of the liver and spleen edges.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Faint blanching, salmon-colored macules measuring 2 to 4 mm are scattered on the anterior chest and upper abdomen.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive flexion, and Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

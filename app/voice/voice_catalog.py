@@ -143,7 +143,10 @@ def gender_constraint_for(mode: str, case_json: str | Mapping[str, Any]) -> Voic
             return None
     if not isinstance(data, Mapping):
         return None
-    if mode in ("encounter", "follow_up"):
+    if mode == 'kmle_cpx':
+        from app.analysis.kmle_cpx import speaker_gender
+        raw = speaker_gender(data)
+    elif mode in ("encounter", "follow_up"):
         raw = data.get("gender")
     elif mode == "survival":
         raw = data.get("voice_gender_preference")

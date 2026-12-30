@@ -7,12 +7,12 @@
   "age": 65,
   "gender": "male",
   "chief_complaint": "recurrent bacterial pneumonias and low IgG levels",
-  "hpi_details": "A 65-year-old male presents to the clinic with recurrent bacterial pneumonias and low igg levels. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to cvid",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
+  "hpi_details": "A 65-year-old male presents with three bacterial pneumonias and two severe sinus infections in the past year. One pneumonia needed four days of IV antibiotics in the hospital about five months ago. Each infection responds to antibiotics, but his energy never fully returns. Blood tests by his primary doctor showed very low IgG. He was healthy until his sixties.",
+  "ideas": "He thinks his lungs were permanently scarred by a terrible bout of flu last winter that he never completely bounced back from.",
+  "concerns": "He is worried that these constant chest infections mean he has hidden lung cancer like the one that took his older brother.",
+  "expectations": "He hopes to be sent for a chest CT scan and given a prescription for stronger antibiotics to finally clear out his chest.",
+  "pmh": "Three pneumonias and two severe sinus infections in the past year (one 4-day admission); appendectomy at age 25",
+  "medications": "Occasional multivitamin",
   "social_hx": "Non-smoker, social drinker",
   "available_results": [
     {"id": "serum_igg", "test": "IgG", "value": "380", "unit": "mg/dL", "reference_range": "700-1600", "flag": "critical", "specimen": "Blood", "collected_at": "Before today's visit"},
@@ -23,37 +23,39 @@
   "clinical_knowledge": {
     "topic": "Common Variable Immunodeficiency (CVID) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Common Variable Immunodeficiency (CVID) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Two or more serious bacterial lung or sinus infections in a year should prompt immunoglobulin levels. The pattern matters more than any one infection.",
+      "CVID needs low IgG with low IgA or IgM, a poor vaccine response, and no other cause. His pneumococcal titers were protective for only 3 of 23 serotypes.",
       "CVID evaluation requires repeat quantitative immunoglobulins, assessment of specific vaccine antibody responses, and exclusion of secondary causes; immunoglobulin replacement is indicated after diagnosis when clinically appropriate.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Late onset raises the suspicion of a secondary cause. In adults, blood cancers and immunosuppressive drugs are the most common ones."
     ],
     "diagnostic_clues": [
       "Chief Complaint: recurrent bacterial pneumonias and low IgG levels",
-      "Key HPI features: A 65-year-old male presents to the clinic with recurrent bacterial pneumonias and low igg levels. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for CVID.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: A 65-year-old male presents with three bacterial pneumonias and two severe sinus infections in the past year. One pneumonia needed four days of IV antibiotics in the hospital about five months ago. Each infection responds to antibiotics, but his energy never fully returns. Blood tests by his primary doctor showed very low IgG. He was healthy until his sixties.",
+      "Objective/Exam findings: Afebrile, SpO2 98%, comfortable. Lungs clear, percussion resonant. No sinus tenderness, enlarged lymph nodes, liver, or spleen. No rash or edema. IgG 380 mg/dL (700-1600), IgA 18 mg/dL (70-400), IgM 25 mg/dL (40-230). Protective pneumococcal titers to 3 of 23 serotypes 4 weeks after vaccination.",
+      "Relevant background/PMH: Three pneumonias and two severe sinus infections in the past year (one 4-day admission); appendectomy at age 25"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Common Variable Immunodeficiency (CVID).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Secondary immunodeficiency (medication, malignancy) without completing a comprehensive diagnostic workup."
+      "\"The flu scarred his lungs.\" Flu does not lower IgG, IgA, and IgM. The antibody deficiency explains the infections.",
+      "\"Primary immunodeficiency is a childhood disease.\" CVID is usually found in adults, and some are over 60.",
+      "\"Stronger antibiotics will clear it.\" Each pneumonia already responded to antibiotics. New ones come because he lacks antibodies."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Pneumonia requiring hospitalization."
+      "Labeling him with CVID without looking for chronic lymphocytic leukemia, lymphoma, myeloma, protein loss, or thymoma.",
+      "Telling him to wait at home with a fever. Pneumonia can worsen quickly with an IgG of 380 mg/dL.",
+      "Measuring antibody levels after immunoglobulin has started. The donor antibodies make the results unreliable.",
+      "Giving a live vaccine before the immune work-up is complete."
     ],
     "management_principles": [
       "Refer to clinical immunology for repeat quantitative immunoglobulins, specific vaccine antibody responses, and exclusion of secondary causes; initiate immunoglobulin replacement when criteria are met",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Send CBC with differential, protein electrophoresis, free light chains, albumin, and urine protein",
+      "Order chest CT for bronchiectasis and thymoma, and spirometry for lung function",
+      "Give a same-day plan for fever or new purulent sputum",
+      "Avoid live vaccines and give the inactivated flu vaccine"
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Normal IgG does not end the search if infections continue. Check vaccine responses and IgG subclasses with an immunologist.",
+      "Low albumin with edema or chronic diarrhea suggests that antibodies are being lost through the gut or kidneys.",
+      "Enlarged nodes, a large spleen, weight loss, or night sweats need prompt review for lymphoma, which is more common in CVID."
     ],
     "source_refs": [
       {
@@ -63,15 +65,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of recurrent bacterial pneumonias and low IgG levels. HPI: common variable immunodeficiency.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for CVID.",
-    "assessment": "Condition highly suspicious for CVID.",
-    "plan": "Refer to clinical immunology for repeat quantitative immunoglobulins, specific vaccine antibody responses, and exclusion of secondary causes. Initiate immunoglobulin replacement when diagnostic criteria are met and clinically appropriate."
+    "subjective": "65M with 3 bacterial pneumonias and 2 severe sinus infections in 1 year, one treated in the hospital with IV antibiotics. Fever and cough clear with antibiotics, but fatigue persists. No fever, purulent sputum, or hemoptysis now. No diarrhea, weight loss, or night sweats. No infections of this kind before his sixties. No immunosuppressive drugs. Never smoked. No family history of immune deficiency; brother died of lung cancer. Wants a chest CT.",
+    "objective": "Afebrile, SpO2 98%, comfortable. Lungs clear, percussion resonant. No sinus tenderness, enlarged lymph nodes, liver, or spleen. No rash or edema. IgG 380 mg/dL (700-1600), IgA 18 mg/dL (70-400), IgM 25 mg/dL (40-230). Protective pneumococcal titers to 3 of 23 serotypes 4 weeks after vaccination.",
+    "assessment": "Probable CVID: recurrent bacterial infections, low IgG, IgA, and IgM, and a poor vaccine response. Because it began in his sixties, secondary causes such as chronic lymphocytic leukemia, lymphoma, myeloma, protein loss, and thymoma must be excluded first. No active infection today.",
+    "plan": "1. Refer to clinical immunology urgently, and send the IgG, IgA, IgM, and vaccine titer results. Repeat the immunoglobulin levels once, before any immunoglobulin is given. 2. Look for a secondary cause now: CBC with differential, serum and urine protein electrophoresis, serum free light chains, albumin, urine protein, and lymphocyte subsets. New antibody deficiency at 65 can be the first sign of a blood cancer. 3. Order a chest CT, as he hoped. It looks for bronchiectasis from repeated infection and for a thymoma, and it also addresses his fear of lung cancer. Add spirometry. 4. Explain that stronger antibiotics will not fix the cause. He has no active infection today, so do not give antibiotics now. 5. When the diagnosis is confirmed, immunology starts immunoglobulin replacement, usually 400-600 mg/kg per month, by IV infusion every 3-4 weeks or by smaller subcutaneous doses at home. It is usually lifelong. 6. Tell him: 'Your body makes too few antibodies, so chest infections keep coming back. The treatment replaces those antibodies.' The flu may have made him ill, but it does not explain low IgG. 7. Give a fever plan: for a temperature of 38 C (100.4 F) or higher, new colored sputum, or breathlessness, he must be seen the same day for a chest X-ray, sputum culture, and early antibiotics. He should call emergency services for confusion, blue lips, or severe breathlessness. 8. Avoid live vaccines until immunology advises. He and his wife should have the inactivated flu vaccine each year. 9. Review in 2 weeks with the blood and CT results. Refer to Hematology at once if there is a monoclonal protein, a high lymphocyte count, or a mass."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of CVID",
-    "Select appropriate diagnostic workup for CVID",
-    "Implement evidence-based management plan: Confirm antibody deficiency with quantitative immunoglobulins and vaccine responses, exclude secondary causes, then initiate immunoglobulin replacement when appropriate"
+    "Recognize antibody deficiency in an adult with recurrent bacterial pneumonias and sinus infections",
+    "Interpret low IgG, IgA, and IgM with a poor vaccine response, and exclude secondary causes such as blood cancer, protein loss, and thymoma",
+    "Arrange immunology referral, chest CT, and immunoglobulin replacement, and give a clear plan for fever"
   ],
   "teaching": {
     "diagnosis": "Common Variable Immunodeficiency (CVID)",
@@ -138,6 +140,214 @@
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I keep coming down with pneumonia over and over again, and my regular doctor said my immune antibody levels were found to be low.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "This all started about a year ago with my first bout of pneumonia, and the episodes have become more frequent and gradually worse since then.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "When the infection flares up, I feel a heavy congestion and dull aching deep in both sides of my chest.",
+        "topic": "Symptom location"
+      },
+      {
+        "answer": "Between illnesses I just feel worn out, but during an infection I get a terrible productive cough, chest tightness, and severe fatigue.",
+        "topic": "Symptom character and severity"
+      },
+      {
+        "answer": "Each pneumonia lasts two to three weeks, but lately I barely feel back to normal before another one hits, and my fatigue has gotten steadily worse.",
+        "topic": "Duration and progression"
+      },
+      {
+        "answer": "I have had three confirmed episodes of bacterial pneumonia in the past year, as well as two severe sinus infections.",
+        "topic": "Infection frequency"
+      },
+      {
+        "answer": "I was very healthy in my youth and throughout adulthood; I never had recurrent ear or lung infections until my sixties.",
+        "topic": "Onset earlier in life"
+      },
+      {
+        "answer": "Physical exertion and chilly weather make me feel more exhausted and short of breath, while resting and taking prescribed antibiotics help clear it up.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Every time my doctor gave me a course of antibiotics, the fever and bad cough resolved, but I never fully regained my original energy.",
+        "topic": "Response to antibiotic treatment"
+      },
+      {
+        "answer": "I have had persistent generalized fatigue and recurrent sinus stuffiness, but no joint pain, skin rashes, or muscle aches.",
+        "topic": "Associated symptoms"
+      },
+      {
+        "answer": "I had high fevers reaching 102 degrees during the pneumonia episodes, but right now I don't have any fever or chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "During the infections I coughed up thick yellow-green phlegm, but currently I only have a mild, dry throat clearing without any blood.",
+        "topic": "Cough and sputum"
+      },
+      {
+        "answer": "No chronic diarrhea, nausea, or abdominal cramping; my digestion and bowel habits have been completely normal.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "No, my weight has been steady and I haven't experienced drenching night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "One of the three pneumonia bouts was quite bad about five months ago, and I had to be admitted to the hospital for four days on IV antibiotics.",
+        "topic": "Hospitalizations and red flags"
+      },
+      {
+        "answer": "My primary doctor ran some blood tests after my last infection and told me my immunoglobulin G level was very low.",
+        "topic": "Previous testing and results"
+      },
+      {
+        "answer": "I tried taking over-the-counter multivitamins and vitamin C supplements, but they didn't stop the infections from coming back.",
+        "topic": "Self-care and remedies tried"
+      },
+      {
+        "answer": "I haven't traveled overseas, haven't been around farm animals or birds, and don't have mold exposure in my home.",
+        "topic": "Triggers and exposures"
+      },
+      {
+        "answer": "The constant fatigue has made it tough to do my daily yard work or enjoy my hobbies, and I find myself needing naps every afternoon.",
+        "topic": "Impact on daily life"
+      },
+      {
+        "answer": "I've been thinking that awful flu I caught last winter must have permanently scarred my lungs, because every little cold goes straight to my chest now.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm honestly scared this constant chest trouble might actually be lung cancer, which is what took my older brother a few years back.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping to get a chest CT scan and a prescription for some stronger antibiotics to finally clear this out of my lungs.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had good health most of my life with no history of diabetes, asthma, or heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty-five, but no other operations or hospital stays until that pneumonia.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any regular prescription medications, only an occasional multivitamin.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or other substances.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having one or two beers a couple of times a month.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "I am a retired accountant and live quietly at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had primary immune deficiencies, early unexplained deaths, or frequent lung infections.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Well-nourished older male appearing comfortable and in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 124/78 mmHg, pulse 72 beats per minute, respiratory rate 16 breaths per minute, temperature 36.7 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are clear without jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa is pink without polyps or discharge, and posterior pharynx is clear without erythema or tonsillar enlargement.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness elicited on palpation over the maxillary or frontal sinuses.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with normal tactile fremitus and no chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Percussion is resonant throughout all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds throughout all lung fields bilaterally without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal heart sounds S1 and S2, and no murmurs or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and non-distended with a healed appendectomy scar in the right lower quadrant.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender across all four quadrants with no guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is non-tender and not enlarged, and the spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema or calf swelling in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No rashes, eczema, petechiae, or cutaneous lesions noted on inspection.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

@@ -7,10 +7,10 @@
   "age": 32,
   "gender": "female",
   "chief_complaint": "sudden generalized swelling with heavy proteinuria",
-  "hpi_details": "A 32-year-old female presents with sudden onset of generalized swelling (face, legs, abdomen) that developed over just a few days, along with foamy urine and unintentional weight gain. She denies recent infection, new medications, or NSAID use, and otherwise feels well aside from mild fatigue.",
-  "ideas": "thinks it might be related to minimal_change",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 32-year-old female presents with sudden swelling that began around her eyes and face and spread to her belly and both legs within 3-4 days. She has foamy urine, slightly less urine than usual, a tight bloated abdomen, and a weight gain of 4 kg. She is mildly tired. She denies breathlessness, fever, abdominal pain, one-sided leg pain, blood in the urine, recent infection, new foods or medicines, or NSAID use.",
+  "ideas": "She thinks her sudden puffiness and weight gain might be a severe allergic reaction to something she ate or an acute thyroid issue.",
+  "concerns": "She is worried her heart is failing and that she will collapse while looking after her toddler alone at home.",
+  "expectations": "She hopes to receive a fast-acting water pill today to drain the fluid and make her shoes and clothes fit again.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -19,39 +19,41 @@
     {"id": "serum_albumin", "test": "Serum albumin", "value": "1.9", "unit": "g/dL", "reference_range": "3.5-5.0", "flag": "low"}
   ],
   "clinical_knowledge": {
-    "topic": "Minimal Change Disease evaluation and management",
+    "topic": "Suspected Minimal Change Disease evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Minimal Change Disease is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for adult minimal change disease involves nephrology referral and generally a kidney biopsy to confirm the diagnosis before starting therapy (unlike in children, where empiric steroids are standard), followed by oral corticosteroids and monitoring of urine protein, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Nephrotic syndrome is urine protein above 3.5 g/day, albumin below 3.0 g/dL, and edema. Hers came on within days, which is typical of minimal change disease.",
+      "In children steroids are started without a biopsy. In adults other diseases are common, so a biopsy comes first.",
+      "Light microscopy looks normal; electron microscopy shows flattened podocyte foot processes.",
+      "Adults respond more slowly than children: remission can take up to 16 weeks, and relapses are common."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden generalized swelling in child with heavy proteinuria",
-      "Key HPI features: A 32-year-old female presents with sudden onset of generalized swelling (face, legs, abdomen) that developed over just a few days, along with foamy urine and unintentional weight gain. She denies recent infection, new medications, or NSAID use, and otherwise feels well aside from mild fatigue.",
-      "Objective/Exam findings: Vitals: BP 118/76, HR 88, afebrile, weight up 4kg from baseline. 3+ pitting edema of face, legs, and abdomen (ascites). Labs: serum albumin 1.9 g/dL, 24-hour urine protein 6.5g, urinalysis with no hematuria, normal complement levels, normal renal function.",
+      "Chief Complaint: sudden generalized swelling with heavy proteinuria",
+      "Key HPI features: A 32-year-old female presents with sudden swelling that began around her eyes and face and spread to her belly and both legs within 3-4 days. She has foamy urine, slightly less urine than usual, a tight bloated abdomen, and a weight gain of 4 kg. She is mildly tired. She denies breathlessness, fever, abdominal pain, one-sided leg pain, blood in the urine, recent infection, new foods or medicines, or NSAID use.",
+      "Objective/Exam findings: Vitals: BP 118/76, HR 88, RR 16, SpO2 99%, afebrile, weight up 4 kg from baseline. Periorbital and facial edema, symmetric 3+ pitting edema to mid-shin, ascites with shifting dullness, soft non-tender abdomen. Neck veins normal, no S3, clear lungs, calves symmetric and non-tender. Labs: serum albumin 1.9 g/dL, 24-hour urine protein 6.5 g, urinalysis with no hematuria, normal complement levels, normal renal function.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Minimal Change Disease.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to FSGS without completing a comprehensive diagnostic workup."
+      "\"Puffy eyes mean an allergy.\" Allergy does not cause pitting leg edema, foamy urine, or low albumin.",
+      "\"A strong water pill will solve it.\" Diuretics only remove fluid; the protein leak needs treatment, and too much diuretic can cause clots or kidney injury.",
+      "\"Swelling with weight gain means heart failure.\" Normal neck veins, clear lungs, and 6.5 g/day of urine protein point to the kidney."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever or abdominal pain — increased infection risk with nephrotic syndrome."
+      "Giving antihistamines or steroids for \"allergy\" and sending her home without a urine test.",
+      "Missing a clot: one-sided leg swelling, chest pain, or flank pain with blood in the urine needs a scan the same day.",
+      "Missing peritonitis: fever or abdominal pain with ascites and low albumin needs ascitic fluid tests and antibiotics.",
+      "Starting high-dose prednisone without checking hepatitis B, glucose, and pregnancy."
     ],
     "management_principles": [
-      "Involve nephrology and obtain a kidney biopsy to confirm the diagnosis before starting corticosteroids in this adult patient",
-      "Start oral Prednisone once biopsy-confirmed, and monitor daily urine protein",
-      "Counsel patient on infection risk, edema management, and thrombosis precautions"
+      "Nephrology today and biopsy within days.",
+      "Low-salt diet and furosemide with weight, BP, creatinine, and potassium checks.",
+      "Prednisone 1 mg/kg daily (maximum 80 mg) after biopsy proof, then a slow taper.",
+      "Prevent infection, bone loss, and high glucose during steroids; assess clot risk.",
+      "Follow urine protein-to-creatinine ratio every 1-2 weeks at first."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Blood in the urine, high BP, low complement, or raised creatinine makes minimal change disease less likely.",
+      "Look for a trigger such as NSAIDs, lithium, or lymphoma if the history or CBC suggests one.",
+      "If anti-PLA2R is positive with normal kidney function, membranous nephropathy can be diagnosed without a biopsy."
     ],
     "source_refs": [
       {
@@ -61,25 +63,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "32F presents with sudden onset of generalized swelling (face, legs, abdomen) that developed over just a few days, along with foamy urine and unintentional weight gain. Denies recent infection, new medications, or NSAID use.",
-    "objective": "Vitals: BP 118/76, HR 88, afebrile, weight up 4kg from baseline. 3+ pitting edema of face, legs, and abdomen (ascites). Labs: serum albumin 1.9 g/dL, 24-hour urine protein 6.5g, urinalysis with no hematuria, normal complement levels, normal renal function.",
-    "assessment": "Nephrotic syndrome with heavy proteinuria, hypoalbuminemia, and normal complement/renal function, most consistent with minimal change disease — though in an adult, biopsy confirmation is needed before treatment, unlike the empiric steroid approach used in children.",
-    "plan": "Confirm nephrotic syndrome and evaluate secondary causes with serum albumin, kidney function, urine protein quantification, and appropriate serologies. In an adult with suspected minimal change disease, involve Nephrology and generally obtain a kidney biopsy before initiating glucocorticoids unless a clear alternative pathway applies. Monitor edema, kidney function, thrombotic risk, and response to treatment."
+    "subjective": "32F with sudden swelling over 3-4 days, first around the eyes, then belly and both legs. Foamy urine, slightly less urine than usual, weight up 4 kg, mild tiredness. No breathlessness, orthopnea, fever, abdominal pain, one-sided leg pain, or blood in the urine. No recent infection, new foods or drugs, or NSAIDs. Previously healthy, no family kidney disease. Last period 2 weeks ago; says she cannot be pregnant. Suspects an allergy or thyroid problem, fears heart failure and collapsing while alone with her toddler, and wants a fast-acting water pill today.",
+    "objective": "Vitals: BP 118/76, HR 88, RR 16, SpO2 99%, afebrile, weight up 4 kg from baseline. Periorbital and facial edema, symmetric 3+ pitting edema to mid-shin, ascites with shifting dullness, soft non-tender abdomen. Neck veins normal, no S3, clear lungs, calves symmetric and non-tender. Labs: serum albumin 1.9 g/dL, 24-hour urine protein 6.5 g, urinalysis with no hematuria, normal complement levels, normal renal function.",
+    "assessment": "New nephrotic syndrome: 24-hour protein 6.5 g, albumin 1.9 g/dL, and edema, with normal kidney function, normal complement, and no blood in the urine. The sudden start makes minimal change disease the leading diagnosis, but FSGS and membranous nephropathy look the same at first in an adult, so a biopsy is needed before steroids. Heart failure is unlikely (normal neck veins, clear lungs, no S3), and so is allergy, because pitting edema with protein loss is not angioedema. Albumin 1.9 g/dL puts her at risk of clots and infection.",
+    "plan": "1. Call nephrology today for a visit and kidney biopsy within days. Admit her if she becomes breathless, has fever or abdominal pain, passes very little urine, or creatinine rises. 2. Today: creatinine, potassium, sodium, CBC, clotting tests, lipids, glucose, TSH, and a urine pregnancy test. For causes: ANA, anti-PLA2R, hepatitis B and C, HIV, and syphilis. Kidney ultrasound before the biopsy. 3. Edema: sodium under 2 g/day and furosemide 40 mg by mouth once daily, raised to twice daily if needed, aiming to lose 0.5-1 kg a day. Check BP, creatinine, and potassium in 3-5 days. Explain that faster fluid loss can cause dizziness, clots, and kidney injury. 4. Clot risk: keep her walking and avoid dehydration. Discuss preventive anticoagulation with nephrology around the biopsy, because albumin is below 2.5 g/dL. No estrogen-containing contraception. 5. After biopsy proof: prednisone 1 mg/kg by mouth every morning (maximum 80 mg), based on her weight before the swelling, for at least 4 weeks and until 2 weeks after remission, but no longer than 16 weeks at high dose. Then taper slowly, so that the whole steroid course lasts about 24 weeks; she must not stop suddenly. 6. Before steroids: check hepatitis B and tuberculosis results, chickenpox immunity (she has a toddler), and glucose. During treatment: BP and glucose at each visit, calcium and vitamin D, and trimethoprim-sulfamethoxazole to prevent Pneumocystis while the dose is high. A calcineurin inhibitor is an option if she cannot take steroids. 7. Give inactivated pneumococcal and influenza vaccines. No live vaccines for her while on high-dose steroids. No NSAIDs. 8. Emergency department for fever, abdominal pain, one-sided leg pain or swelling, chest pain, breathlessness, or flank pain with bloody urine. 9. Tell her that her heart and thyroid do not explain this: the kidneys are leaking protein, and most adults with this disease respond to steroids within weeks, although relapses are common. Suggest that her husband or another adult helps with the toddler this week. 10. Review in 3-5 days, then every 1-2 weeks with weight, BP, creatinine, albumin, and urine protein-to-creatinine ratio. If there is no clear response by 16 weeks, review the biopsy for FSGS."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Minimal Change Disease",
-    "Select appropriate diagnostic workup for Minimal Change Disease",
-    "Implement evidence-based management plan: Oral Prednisone, monitor daily urine protein"
+    "Recognize nephrotic syndrome and separate it from heart failure, allergy, and thyroid disease",
+    "Explain why an adult needs a kidney biopsy before steroids",
+    "Treat edema safely and prevent clots, infection, and steroid harm"
   ],
   "teaching": {
-    "diagnosis": "Minimal Change Disease",
-    "one_liner": "The most common cause of nephrotic syndrome in children, with sudden generalized swelling and heavy proteinuria from podocyte injury not visible on light microscopy — usually very steroid-responsive.",
+    "diagnosis": "Suspected Minimal Change Disease",
+    "one_liner": "Podocyte injury that light microscopy cannot show causes sudden swelling and heavy proteinuria; it usually responds to steroids, but in adults a biopsy comes first.",
     "differentials": [
       "FSGS",
       "Allergic angioedema"
     ],
     "red_flags": [
-      "Fever or abdominal pain — increased infection risk with nephrotic syndrome"
+      "Fever or abdominal pain — infection, including peritonitis",
+      "One-sided leg swelling, chest pain, or sudden breathlessness — deep vein thrombosis or pulmonary embolism",
+      "Flank pain with blood in the urine — renal vein thrombosis",
+      "Very little urine or rising creatinine — acute kidney injury"
     ],
     "must_ask": [
       {
@@ -116,6 +121,203 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My whole body swelled up out of nowhere over the last few days, and my clothes and shoes suddenly feel way too tight.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started around my eyes and face, but within three or four days my belly and both of my legs puffed up as well.",
+        "topic": "Swelling location"
+      },
+      {
+        "answer": "It happened very fast, just over three or four days, and it seems to get worse each day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "My eyes and face look puffiest when I wake up in the morning, and my legs and feet feel heavier by nighttime.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "Yes, when I press my shins, deep dents stay there for a long time, and my socks leave deep grooves.",
+        "topic": "Pitting and clothing marks"
+      },
+      {
+        "answer": "I weighed myself yesterday and I am up about 4 kilograms from my usual weight, even though I have not eaten more.",
+        "topic": "Recent weight gain"
+      },
+      {
+        "answer": "Yes, I noticed lots of white bubbles and foam in the toilet when I pee, and they do not flush away easily.",
+        "topic": "Foamy urine"
+      },
+      {
+        "answer": "The color looks pale yellow, not red or cola-colored, but I feel like I am peeing slightly less volume than usual.",
+        "topic": "Urine color and volume"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or stomach pain at all.",
+        "topic": "Fever or pain"
+      },
+      {
+        "answer": "No, I can breathe fine, and I do not get winded when lying flat on my back or waking up at night.",
+        "topic": "Shortness of breath and orthopnea"
+      },
+      {
+        "answer": "No, both legs look the same and neither calf feels warm, red, or sore.",
+        "topic": "Unilateral leg symptoms"
+      },
+      {
+        "answer": "Yes, my stomach feels tight and bloated, like it is filled with fluid, but it does not hurt.",
+        "topic": "Abdominal swelling and bloating"
+      },
+      {
+        "answer": "No, my eyes and skin are not yellow, and I have not had nosebleeds, bleeding gums, or easy bruising.",
+        "topic": "Jaundice and bleeding tendency"
+      },
+      {
+        "answer": "No, I have not had a sore throat, skin boils, or any colds recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I did not get any bee stings, start any new foods or laundry detergents, or take any painkillers like ibuprofen.",
+        "topic": "Recent triggers and allergies"
+      },
+      {
+        "answer": "I feel a little tired, but I do not feel unusually sensitive to the cold, my skin is not dry, and my bowels are normal.",
+        "topic": "Cold intolerance and bowel habits"
+      },
+      {
+        "answer": "My appetite is about the same, and I have had no nausea, chronic diarrhea, or poor nutrition.",
+        "topic": "Dietary intake and chronic diarrhea"
+      },
+      {
+        "answer": "I do not eat particularly salty food, and my job does not require standing on my feet all day.",
+        "topic": "Salt intake and prolonged standing"
+      },
+      {
+        "answer": "No, I have not had any surgery, long airplane flights, bed rest, or cancer.",
+        "topic": "Immobilization and travel history"
+      },
+      {
+        "answer": "I thought maybe I was having an extreme allergic reaction to some new food, or that my thyroid just completely shut down overnight.",
+        "topic": "Suspected cause"
+      },
+      {
+        "answer": "I'm really scared my heart is giving out and that I might collapse while taking care of my toddler alone at home.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can give me some kind of water pill today to quickly get rid of all this fluid so I can fit into my clothes again.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have always been healthy and have never had high blood pressure, diabetes, kidney issues, or heart trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescription medications, birth control pills, herbal remedies, or over-the-counter pain relievers.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of wine or beer socially once or twice a month, and I have never had hepatitis.",
+        "topic": "Alcohol and hepatitis history"
+      },
+      {
+        "answer": "I work in an office at a desk and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had kidney disease, autoimmune disorders, dialysis, or early heart problems.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period was two weeks ago on schedule, my cycles are regular, and there is no chance I am pregnant.",
+        "topic": "Menstrual history and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 118/76 mmHg, pulse 88 bpm, respiratory rate 16 breaths/min, oxygen saturation 99% on room air, temperature 36.7 C, with a 4 kg weight gain.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly fatigued female with visible periorbital swelling and facial puffiness, in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink and sclerae are anicteric without pallor or jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, non-tender, and moves freely with deglutition without nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is within normal limits at approximately 2 cm above the sternal angle; no distended neck veins.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 heart sounds with regular rhythm; no third heart sound (S3), friction rub, or murmurs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with equal vesicular breath sounds and no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrically distended abdomen without prominent superficial veins, spider angiomas, or caput medusae.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender to light and deep palpation, with no guarding, rigidity, hepatomegaly, or splenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Demonstrates shifting dullness and a perceptible fluid wave consistent with ascites.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric 3+ pitting edema extending up both pretibial surfaces to mid-shin, leaving persistent indentations on release.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are symmetric in circumference without localized warmth, erythema, cord-like induration, or calf tenderness.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

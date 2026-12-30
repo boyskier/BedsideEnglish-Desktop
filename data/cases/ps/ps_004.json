@@ -6,21 +6,21 @@
   "patient_name": "Ms. Davis",
   "age": 48,
   "gender": "female",
-  "chief_complaint": "stage IV ischial pressure ulcer with exposed bone in paraplegic patient requiring rotational muscle flap coverage",
-  "hpi_details": "48F with T10 paraplegia from a motor vehicle accident 12 years ago presents with a chronic, foul-smelling, deep Stage IV pressure ulcer over the right ischial tuberosity. Developed after sitting in her wheelchair for 16 hours daily without pressure-relief cushions during a 3-week illness. Reports low-grade fevers and increased spasticity.",
+  "chief_complaint": "a deep, foul-smelling open sore on the right buttock that is getting deeper",
+  "hpi_details": "48F with complete T10 paraplegia since a car crash 12 years ago. Three weeks ago she had the flu and sat in her wheelchair up to 16 hours a day without her pressure-relief cushion and without shifting her weight. A sore opened over the right sitting bone and has become much deeper in the last 2 weeks; she can see white bone. Foul yellow drainage and red skin around it, low-grade fevers at home, and more frequent, stronger leg spasms for a week. She feels no pain there. Very poor appetite with little protein. Her family has cleaned it with saline and covered it with gauze.",
   "ideas": "thinks the sore is getting deeper because bone is visible inside the cavity",
   "concerns": "worried about serious bone infection (osteomyelitis) and sepsis",
   "expectations": "wants surgical debridement and skin/muscle flap closure so she can sit safely again after healing",
   "pmh": "T10 Paraplegia, Neurogenic bladder on intermittent self-catheterization, Chronic muscle spasms",
   "medications": "Baclofen 20mg TID, Oxybutynin 5mg BID",
-  "social_hx": "Former accountant, wheelchair-bound, non-smoker, albumin 3.2 g/dL",
+  "social_hx": "Former accountant. Lives with her husband, who helps her. Uses a manual wheelchair. Never smoked, no alcohol.",
   "investigation_events": [
     {
       "id": "pressure_ulcer_pelvic_mri",
       "title": "Urgent pelvic MRI for osteomyelitis extent",
       "order_terms": ["pelvic MRI", "MRI pelvis", "MRI for osteomyelitis", "ischial MRI"],
       "availability_message": "The pelvic MRI result is now available. Definitive antibiotics should be based on deep bone sampling rather than a superficial wound culture.",
-      "results": [{"id": "pelvic_mri", "test": "Contrast-enhanced pelvic MRI", "value": "Marrow edema, enhancement, and cortical erosion of the right ischial tuberosity contiguous with the ulcer, consistent with acute-on-chronic osteomyelitis; no drainable deep abscess", "flag": "critical"}]
+      "results": [{"id": "pelvic_mri", "test": "Contrast-enhanced pelvic MRI", "value": "Marrow edema, enhancement, and cortical erosion of the right ischial tuberosity contiguous with the ulcer, consistent with osteomyelitis; no drainable deep abscess", "flag": "critical"}]
     },
     {
       "id": "pressure_ulcer_nutrition_markers",
@@ -34,40 +34,45 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Stage IV Right Ischial Tuberosity Pressure Ulcer with underlying Osteomyelitis in a paraplegic host evaluation and management",
+    "topic": "Stage 4 Right Ischial Pressure Injury with MRI Evidence of Osteomyelitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Stage IV Right Ischial Tuberosity Pressure Ulcer with underlying Osteomyelitis in a paraplegic host is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes multidisciplinary optimization (nutrition, pressure offloading, targeted antibiotics) followed by radical debridement and vascularized flap reconstruction, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Stage 4 means full-thickness loss with bone, tendon, or muscle visible or palpable. Sitting injures the ischium, lying on the back the sacrum, and lying on the side the hip.",
+      "She has no pain because of the T10 injury. Fever and stronger spasms are the alarm signs instead.",
+      "Bone that is exposed or touched with a probe makes osteomyelitis likely, and MRI shows its extent. Only a deep bone sample names the bacteria.",
+      "A flap covers a clean wound; it does not cure infection, pressure, or poor nutrition."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: stage IV ischial pressure ulcer with exposed bone in paraplegic patient requiring rotational muscle flap coverage",
-      "Key HPI features: 48F with T10 paraplegia from a motor vehicle accident 12 years ago presents with a chronic, foul-smelling, deep Stage IV pressure ulcer over the right ischial tuberosity. Developed after sitting in her wheelchair for 16 hours daily without pressure-relief cushions during a 3-week illness. Reports low-grade fevers and increased spasticity.",
-      "Objective/Exam findings: Vitals: HR 94, BP 110/70, Temp 38.1C. Right ischial region reveals a 6 x 5 cm Stage IV pressure ulcer with undermining margins and necrotic slough at base. Probe-to-bone test is strongly positive with bone directly visible and palpable at the ischial tuberosity. Pelvic MRI with contrast confirms underlying acute and chronic osteomyelitis of the right ischial tuberosity. Nutritional assessment shows mild protein-calorie malnutrition (prealbumin 14 mg/dL).",
+      "Chief Complaint: a deep, foul-smelling open sore on the right buttock that is getting deeper",
+      "Key HPI features: 48F with complete T10 paraplegia since a car crash 12 years ago. Three weeks ago she had the flu and sat in her wheelchair up to 16 hours a day without her pressure-relief cushion and without shifting her weight. A sore opened over the right sitting bone and has become much deeper in the last 2 weeks; she can see white bone. Foul yellow drainage and red skin around it, low-grade fevers at home, and more frequent, stronger leg spasms for a week. She feels no pain there. Very poor appetite with little protein. Her family has cleaned it with saline and covered it with gauze.",
+      "Objective/Exam findings: Temp 38.1C, HR 94, BP 110/70, RR 18, SpO2 98%. Right ischial tuberosity: 6 x 5 cm stage 4 pressure injury with undermined edges, slough, foul pus, redness around it, and exposed bone that can be touched with a probe. No feeling below T10; legs 0/5 with increased tone, brisk reflexes, and clonus; arms 5/5. Foot pulses 2+. Abdomen soft, bladder not full. Pelvic MRI with contrast: marrow edema, enhancement, and cortical erosion of the right ischial tuberosity next to the wound, consistent with osteomyelitis; no abscess that can be drained. Albumin 3.2 g/dL and prealbumin 14 mg/dL, both low.",
       "Relevant background/PMH: T10 Paraplegia, Neurogenic bladder on intermittent self-catheterization, Chronic muscle spasms",
       "Current medications: Baclofen 20mg TID, Oxybutynin 5mg BID"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Stage IV Right Ischial Tuberosity Pressure Ulcer with underlying Osteomyelitis in a paraplegic host.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Soft tissue infection without completing a comprehensive diagnostic workup."
+      "\"Prealbumin must be above 20 before surgery.\" Prealbumin and albumin fall with inflammation; use intake, weight, and healing instead.",
+      "\"Swab the wound and treat what grows.\" Every open wound carries bacteria; bone culture guides treatment.",
+      "\"Six weeks of IV antibiotics will heal the bone.\" Without debridement, closure, and pressure relief it does not.",
+      "\"No pain means no serious infection.\" She has no feeling below T10."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Flap ischemia or tissue necrosis."
+      "Sending her home with oral antibiotics and dressings although she has fever, spreading infection, and exposed bone.",
+      "Letting her sit in the wheelchair 'just for meals' during treatment.",
+      "Stopping baclofen suddenly while she is fasting for surgery.",
+      "Closing the wound with a flap while it is still infected and she has no proper cushion.",
+      "Waiting for bone culture before antibiotics if she becomes septic."
     ],
     "management_principles": [
-      "Multidisciplinary three-stage management: optimize the patient, surgically debride the wound, and reconstruct with a vascularized flap.",
-      "Optimization: aggressive nutritional repletion (high protein supplements to target prealbumin > 20), strict bed rest on Clinitron air-fluidized bed with zero sitting pressure, and targeted IV antibiotic therapy based on deep bone biopsy cultures",
-      "Surgery: Radical surgical debridement including partial ischiectomy (removal of infected bursa and prominent ischial bone spur), followed by reconstruction using a regional vascularized pedicled muscle/myocutaneous flap (Gluteus Maximus rotation flap or Hamstring V-Y advancement flap) to fill the dead space and provide durable padding"
+      "Check for sepsis today, take blood and deep cultures, and start vancomycin plus piperacillin-tazobactam.",
+      "Debride with deep bone culture and pathology; antibiotics up to 6 weeks when closure is planned.",
+      "No sitting, special mattress, turning, and spasm control.",
+      "Energy 30-35 kcal/kg and protein 1.25-1.5 g/kg per day, without prealbumin targets.",
+      "Flap only when infection, nutrition, spasms, and seating are under control; then 4-6 weeks without sitting."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Crepitus, skin turning gray or black, or rapid decline means necrotizing infection: surgery now, before imaging.",
+      "Injuries at T6 or above can react to this wound with autonomic dysreflexia; it is uncommon at T10.",
+      "If closure is impossible or she does not want surgery, the goals are comfort, odor control, and local care, and long antibiotic courses are not useful.",
+      "A wound open for many years that suddenly grows needs a biopsy for squamous cell carcinoma."
     ],
     "source_refs": [
       {
@@ -77,34 +82,37 @@
     ]
   },
   "reference_soap": {
-    "subjective": "48F paraplegic presenting with deep Stage IV right ischial decubitus ulcer with exposed bone and systemic inflammatory signs.",
-    "objective": "Vitals: HR 94, BP 110/70, Temp 38.1C. Right ischial region reveals a 6 x 5 cm Stage IV pressure ulcer with undermining margins and necrotic slough at base. Probe-to-bone test is strongly positive with bone directly visible and palpable at the ischial tuberosity. Pelvic MRI with contrast confirms underlying acute and chronic osteomyelitis of the right ischial tuberosity. Nutritional assessment shows mild protein-calorie malnutrition (prealbumin 14 mg/dL).",
-    "assessment": "Stage IV Right Ischial Tuberosity Pressure Ulcer with underlying Osteomyelitis in a paraplegic host.",
-    "plan": "Multidisciplinary three-stage management: 1. Optimization: aggressive nutritional repletion (high protein supplements to target prealbumin > 20), strict bed rest on Clinitron air-fluidized bed with zero sitting pressure, and targeted IV antibiotic therapy based on deep bone biopsy cultures. 2. Surgery: Radical surgical debridement including partial ischiectomy (removal of infected bursa and prominent ischial bone spur), followed by reconstruction using a regional vascularized pedicled muscle/myocutaneous flap (Gluteus Maximus rotation flap or Hamstring V-Y advancement flap) to fill the dead space and provide durable padding. 3. Post-op: strict flat bed rest for 4-6 weeks before gradual progressive seating protocol."
+    "subjective": "48F with T10 paraplegia for 12 years. Three weeks of a deepening right buttock sore after sitting up to 16 hours a day without a cushion during the flu. Foul drainage, visible bone, low-grade fevers, more leg spasms, poor appetite. No pain because of absent feeling. Baclofen 20 mg three times daily, oxybutynin 5 mg twice daily; catheterizes herself. No allergies, no diabetes, never smoked. Last period 2 months ago. She fears bone infection and sepsis and wants the wound cleaned and closed.",
+    "objective": "Temp 38.1C, HR 94, BP 110/70, RR 18, SpO2 98%. Right ischial tuberosity: 6 x 5 cm stage 4 pressure injury with undermined edges, slough, foul pus, redness around it, and exposed bone that can be touched with a probe. No feeling below T10; legs 0/5 with increased tone, brisk reflexes, and clonus; arms 5/5. Foot pulses 2+. Abdomen soft, bladder not full. Pelvic MRI with contrast: marrow edema, enhancement, and cortical erosion of the right ischial tuberosity next to the wound, consistent with osteomyelitis; no abscess that can be drained. Albumin 3.2 g/dL and prealbumin 14 mg/dL, both low.",
+    "assessment": "Stage 4 right ischial pressure injury with active soft tissue infection (fever, pus, redness) and MRI changes of osteomyelitis in the exposed bone. A deep bone sample is still needed to prove it and to choose the antibiotic. Sepsis must be checked today. Stronger spasms are her warning sign, because she cannot feel pain. Causes to correct before any flap: 16 hours of sitting without a cushion, infection, and poor intake. Low albumin and prealbumin fit with infection as much as with poor nutrition.",
+    "plan": "1. Admit her today. Sepsis check: blood pressure, breathing, and alertness every 1-2 hours at first, lactate, two blood cultures, CBC, creatinine, CRP, glucose, urine culture if her urine changes or the wound does not explain the fever (she cannot feel bladder pain), and a urine pregnancy test (last period 2 months ago). 2. Call plastic surgery and infectious diseases today. Sharp debridement of dead tissue in the next 24 hours, with deep bone for culture and pathology. A surface swab only shows what lives on the skin. 3. Antibiotics: take the cultures first, then start because she has fever and spreading redness; do not wait for the bone sample if lactate is high, pressure falls, or she becomes confused. Vancomycin 15 mg/kg IV every 12 hours (adjusted to blood levels and kidney function) plus piperacillin-tazobactam 3.375 g IV every 6 hours. Narrow to the bone culture. 4. Duration: up to 6 weeks after debridement when the wound will be covered; shorter if the surgeon removes all infected bone. Antibiotics alone, without debridement and closure, do not heal this wound. 5. Pressure: no sitting at all. Air-fluidized or low-air-loss bed, turned at least every 2 hours, side-lying or prone, heels free. Check the whole skin twice a day. 6. Wound: fill the cavity loosely with a moist dressing and change it daily. Negative pressure therapy only after dead tissue is removed and the bone infection is being treated. 7. Nutrition: dietitian today, 30-35 kcal/kg and 1.25-1.5 g/kg protein per day, weekly weight. Do not use albumin or prealbumin to decide when she is ready. 8. Continue baclofen 20 mg three times daily, also around surgery; stopping it suddenly can cause seizures and high fever. Continue oxybutynin and clean self-catheterization, and keep stool and urine away from the wound. Preventive low-molecular-weight heparin while she is in bed, if kidney function allows. Tetanus booster now, because this is a dirty wound and the last one was about 5 years ago. 9. Flap later, when infection is controlled, she is eating, spasms are quiet, and the cushion is ready: a posterior thigh (hamstring V-Y) or gluteal flap after removing infected bone, but not the whole sitting bone, because that moves the pressure to the other side. After the flap: 4-6 weeks without sitting, then short sitting periods that increase slowly while the skin is checked. 10. Tell her and her husband: 'The infection has reached the bone. First we clean it and treat the infection. The flap comes later, and it only lasts if the pressure stays off.' Be honest that these wounds often come back. 11. Before discharge: pressure mapping and a new cushion, weight shifts every 15-30 minutes, daily skin check with a mirror, and a sick-day plan (stay in bed, not in the chair). Wound clinic weekly. Return the same day for fever, spreading redness, more spasms, bleeding, or confusion."
   },
   "learning_objectives": [
-    "Staging of pressure ulcers (National Pressure Injury Advisory Panel Grades I through IV and Unstageable)",
-    "Interpret the probe-to-bone clinical test and MRI findings in diagnosing contiguous osteomyelitis beneath decubitus ulcers",
-    "Understand mandatory pre-operative optimization prerequisites (nutritional markers prealbumin/albumin, eradication of infection, relief of spasticity, pressure redistribution beds)",
-    "Select appropriate vascularized regional muscle/myocutaneous flaps for sacral (gluteal), ischial (hamstring/gluteal), and trochanteric (tensor fascia lata) reconstruction"
+    "Stage a pressure injury with the current NPIAP stages (1 to 4, unstageable, and deep tissue).",
+    "Recognize infection in a person without feeling: fever, more spasms, odor, and drainage.",
+    "Explain why bone culture, and not a surface swab, guides antibiotics.",
+    "List what must be right before a flap: infection, pressure relief, nutrition, spasms, and continence.",
+    "Teach pressure relief and a sick-day plan without blaming the patient."
   ],
   "teaching": {
-    "diagnosis": "Stage IV Right Ischial Tuberosity Pressure Ulcer with underlying Osteomyelitis in a paraplegic host.",
-    "one_liner": "Plastic and reconstructive surgical case presenting with stage IV ischial pressure ulcer with exposed bone in paraplegic patient requiring rotational muscle flap coverage.",
+    "diagnosis": "Stage 4 Right Ischial Pressure Injury with MRI Evidence of Osteomyelitis",
+    "one_liner": "48F with T10 paraplegia and a 3-week-old stage 4 right ischial pressure injury with fever, exposed bone, and MRI changes of osteomyelitis after sitting 16 hours a day without a cushion.",
     "differentials": [
-      "Untreated stage III pressure ulcer without bone involvement",
+      "Stage 3 pressure injury with soft tissue infection only",
       "Necrotizing soft tissue infection",
       "Perianal or perirectal abscess",
-      "Malignant (Marjolin) degeneration of a chronic wound"
+      "Squamous cell carcinoma in a long-standing wound"
     ],
     "red_flags": [
-      "Fever, spreading redness, foul drainage, or systemic illness suggesting deep infection",
-      "New wound deterioration or exposed bone despite pressure relief"
+      "Fever, low blood pressure, or confusion — sepsis",
+      "Exposed bone or bone felt with a probe — osteomyelitis",
+      "Crepitus, gray or black skin, or fast spread — necrotizing infection",
+      "More frequent or stronger spasms — a problem below the injury that she cannot feel"
     ],
     "must_ask": [
       {
         "objective": "Turning and pressure-relief schedule",
-        "say": "How often are you repositioned or do you shift your weight in the wheelchair each day?",
+        "say": "How often do you change position or lift yourself off the seat during the day?",
         "domains": [
           "living_work",
           "social_hx"
@@ -175,6 +183,167 @@
           "wound care",
           "surgery"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "110/70",
+      "hr": 94,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.1
+    },
+    "history": [
+      {
+        "answer": "I came in because I have a deep open sore on my right buttock that has been getting deeper and won't heal.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "About three weeks ago I got sick with a bad flu and ended up sitting in my wheelchair for up to 16 hours a day without my usual pressure-relief cushion.",
+        "topic": "Mechanism of injury"
+      },
+      {
+        "answer": "It started about three weeks ago during my illness, and over the past two weeks it has broken open and gotten much deeper.",
+        "topic": "Onset and timeline"
+      },
+      {
+        "answer": "It is on the right side of my seat bone, right where I sit; it looks like a large crater and I can actually see hard white bone inside.",
+        "topic": "Wound location and depth"
+      },
+      {
+        "answer": "No, it did not come from an injury, a cut, dirty rust, or an animal bite; it just broke open from prolonged pressure.",
+        "topic": "Wound contamination"
+      },
+      {
+        "answer": "It does not have sudden or spurting bleeding, but there is a steady yellowish, foul-smelling fluid draining onto my dressings.",
+        "topic": "Bleeding or drainage"
+      },
+      {
+        "answer": "I've been paralyzed since a car accident 12 years ago. I can't feel or move anything from about my belly button down.",
+        "topic": "Sensation and movement below wound"
+      },
+      {
+        "answer": "Because of my spinal cord injury, I have no feeling in my buttocks and do not feel any pain from the wound at all.",
+        "topic": "Pain at the wound site"
+      },
+      {
+        "answer": "It has been there for three weeks and keeps widening; my family has only been washing it with normal saline and putting gauze over it at home.",
+        "topic": "Prior wound care and progression"
+      },
+      {
+        "answer": "Yes, there is red skin around the edges, thick foul-smelling drainage, and I have been feeling flushed with low-grade fevers at home.",
+        "topic": "Infection signs and fevers"
+      },
+      {
+        "answer": "Over the last week, the spasms in my legs have become much more frequent and violent than usual.",
+        "topic": "Increased muscle spasms"
+      },
+      {
+        "answer": "I normally use a specialized pressure-relieving cushion and do weight-shifting lifts every 30 minutes, but while sick I stayed seated for 16 hours straight without shifting.",
+        "topic": "Sitting time and pressure relief"
+      },
+      {
+        "answer": "I do not have diabetes or poor circulation in my legs, and I have never smoked.",
+        "topic": "Diabetes and vascular history"
+      },
+      {
+        "answer": "I had a tetanus booster shot about five years ago after a minor kitchen cut.",
+        "topic": "Tetanus vaccination"
+      },
+      {
+        "answer": "I don't take blood thinners or steroids, but my appetite has been very poor lately and I've barely been eating any protein.",
+        "topic": "Nutritional intake and medications"
+      },
+      {
+        "answer": "No, this was not caused by any domestic violence, physical assault, or self-harm.",
+        "topic": "Trauma or self-harm screening"
+      },
+      {
+        "answer": "I think the sore has eaten through all the flesh because I can clearly see the white bone sitting right at the bottom of the hole.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I'm terrified it has gone into the bone, or that it will get into my blood and kill me.",
+        "topic": "Patient fears and concerns"
+      },
+      {
+        "answer": "I am hoping the doctors can surgically clean out the dead tissue and cover it with a muscle flap so I can sit up in my wheelchair safely again.",
+        "topic": "Patient expectations for surgery"
+      },
+      {
+        "answer": "I have T10 paraplegia from a car accident 12 years ago, a neurogenic bladder that I catheterize myself for, and chronic leg spasticity.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had spinal stabilization surgery 12 years ago right after the accident, but no other operations since then.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take baclofen 20 mg three times daily for spasms and oxybutynin 5 mg twice daily for my bladder, with no over-the-counter herbs or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, latex, or foods.",
+        "topic": "Allergies to medications"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products, and I don't drink alcohol.",
+        "topic": "Smoking and alcohol history"
+      },
+      {
+        "answer": "I used to work as an accountant; I live at home with my spouse who helps me, and I get around using a manual wheelchair.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had high blood pressure, but there is no family history of early heart disease, diabetes, or other chronic conditions.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My periods have been irregular over the past year, and my last menstrual period was about two months ago; there is no possibility of pregnancy because my husband had a vasectomy.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature is 38.1°C, blood pressure is 110/70 mmHg, heart rate is 94 beats per minute, respiratory rate is 18 breaths per minute, and oxygen saturation is 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "A 48-year-old woman resting comfortably in bed, appearing mildly chronically ill and fatigued, with normal unlabored breathing.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Over the right ischial tuberosity, there is a 6 x 5 cm stage 4 pressure injury with undermined edges, foul-smelling purulent discharge, necrotic slough, surrounding erythema, and exposed white bone at the base that is palpable on probing.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Complete absence of light touch, pinprick, and temperature sensation below the T10 dermatome bilaterally.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral lower extremities show 0/5 spastic paralysis (no voluntary movement) with increased tone, while upper extremity motor strength is 5/5 bilaterally.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral patellar and Achilles reflexes are hyperactive (3+) with inducible ankle clonus and extensor plantar responses bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral dorsalis pedis and posterior tibial pulses are palpable and 2+, and capillary refill is under 2 seconds in both feet.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "The abdomen is soft, non-tender, and non-distended without palpable masses, organomegaly, or suprapubic bladder fullness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
       }
     ]
   }

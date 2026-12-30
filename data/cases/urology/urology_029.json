@@ -6,39 +6,39 @@
   "patient_name": "Mr. Moore",
   "age": 29,
   "gender": "male",
-  "chief_complaint": "sudden excruciating testicular pain, high-riding testis",
-  "hpi_details": "A 29-year-old male presents with sudden-onset excruciating testicular pain that began 3 hours ago, with a high-riding testis noted on exam.",
-  "ideas": "thinks it might be related to testicular_torsion",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "sudden unbearable pain in the left testicle for 3 hours",
+  "hpi_details": "A 29-year-old man has had sudden, sharp, twisting pain in the left testicle for 3 hours, 9-10/10. It began while he was sitting and watching television and goes up to the left groin and lower belly. He feels sick and vomited once. The left side looks a little swollen, slightly red, and higher than the right. Lifting the scrotum does not help. No injury, exercise, or sex before it began. No fever, burning, frequency, or discharge. He has never had this pain before, and both testicles have always been in the scrotum.",
+  "ideas": "He thinks he pulled a groin muscle or tore something when he turned over in bed last night.",
+  "concerns": "He is terrified that his testicle is dying from a lack of blood flow and will have to be surgically removed.",
+  "expectations": "He hopes for immediate IV pain relief and an urgent scan to save his testicle before it is too late.",
+  "pmh": "No chronic illness, surgery, undescended testicle, or earlier testicular pain. No drug or latex allergy.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Accountant, lives with his girlfriend of 2 years; they use condoms. Never smoked. One or two beers on some weekends.",
   "clinical_knowledge": {
-    "topic": "Testicular Torsion evaluation and management",
+    "topic": "Suspected acute left testicular torsion evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Testicular Torsion is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Torsion of the cord stops blood flow; the testicle can die within hours, so time since onset decides the outcome.",
+      "Sudden pain, vomiting, a high horizontal testis, and no cremasteric reflex are enough to operate.",
       "Standard management emphasizes proceeding directly to emergent surgical exploration for a classic presentation without delaying for imaging, since testicular salvage is time-critical, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The same loose attachment is often present on the other side, so both testicles are fixed."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden excruciating testicular pain, high-riding testis",
-      "Key HPI features: A 29-year-old male presents with sudden-onset excruciating testicular pain that began 3 hours ago, with a high-riding testis noted on exam.",
-      "Objective/Exam findings: Afebrile, possible mild tachycardia from pain. Affected testis is high-riding, horizontally oriented, and exquisitely tender to palpation. Absent cremasteric reflex on the affected side. Negative Prehn sign. No inguinal hernia on exam.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: sudden unbearable pain in the left testicle for 3 hours",
+      "Key HPI features: A 29-year-old man has had sudden, sharp, twisting pain in the left testicle for 3 hours, 9-10/10. It began while he was sitting and watching television and goes up to the left groin and lower belly. He feels sick and vomited once. The left side looks a little swollen, slightly red, and higher than the right. Lifting the scrotum does not help. No injury, exercise, or sex before it began. No fever, burning, frequency, or discharge. He has never had this pain before, and both testicles have always been in the scrotum.",
+      "Objective/Exam findings: BP 130/82, HR 98, RR 18, T 36.8°C, SpO2 99%. Pale, sweating, writhing. Abdomen soft, mild left lower tenderness, no guarding. Left testis high, lying horizontally, extremely tender; left cremasteric reflex absent; lifting does not relieve pain; does not transilluminate. Right testis normal. No hernia or enlarged groin nodes. Urinalysis and ultrasound not done.",
+      "Relevant background/PMH: No chronic illness, surgery, undescended testicle, or earlier testicular pain. No drug or latex allergy."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Testicular Torsion.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute epididymitis without completing a comprehensive diagnostic workup."
+      "'He is 29, so it cannot be torsion.' It is most common in teenagers but occurs in adults.",
+      "'Torsion needs an injury.' It often starts at rest or during sleep.",
+      "'A present cremasteric reflex or some blood flow on Doppler excludes torsion.' Both can occur in partial or early torsion.",
+      "'The pain has eased, so it is over.' The testicle may be untwisted, or it may be dying."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Absent cremasteric reflex."
+      "Waiting for an ultrasound while the picture is clear.",
+      "Treating as epididymitis with antibiotics and sending him home.",
+      "Canceling surgery after a successful manual detorsion.",
+      "Fixing only the painful side."
     ],
     "management_principles": [
       "For a classic clinical presentation (sudden severe pain, high-riding testis, absent cremasteric reflex), proceed directly to emergent surgical exploration without delaying for Doppler ultrasound; testicular salvage is time-critical",
@@ -47,8 +47,9 @@
       "Perform orchiectomy if the testis is found non-viable at exploration."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Slow onset over days with fever, burning, or discharge suggests epididymitis; ultrasound is useful there.",
+      "Pain at the upper pole with a small blue dot under the skin is torsion of an appendage, but explore if in doubt.",
+      "Pain that comes suddenly and goes away by itself may be intermittent torsion; refer urgently for fixation."
     ],
     "source_refs": [
       {
@@ -58,27 +59,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 29-year-old male presents with sudden-onset excruciating testicular pain that began 3 hours ago, with a high-riding testis noted on exam.",
-    "objective": "Afebrile, possible mild tachycardia from pain. Affected testis is high-riding, horizontally oriented, and exquisitely tender to palpation. Absent cremasteric reflex on the affected side. Negative Prehn sign. No inguinal hernia on exam.",
-    "assessment": "Classic presentation of acute testicular torsion (sudden severe pain, high-riding testis, absent cremasteric reflex); this is a surgical emergency.",
-    "plan": "This is a surgical emergency: with a classic clinical presentation, proceed directly to emergent surgical exploration and detorsion without delaying for imaging, since testicular salvage is time-critical (ideally within 6 hours of symptom onset). Obtain immediate urologic consultation. Reserve Doppler ultrasound only for equivocal presentations, and never let imaging delay definitive surgical treatment. At surgery, perform detorsion and bilateral orchiopexy, with orchiectomy if the testis is non-viable."
+    "subjective": "29M with sudden 9-10/10 left testicular pain for 3 hours, starting at rest, going to the groin and lower belly, with nausea and one vomit. No injury, fever, urinary symptoms, or discharge. He is terrified of losing the testicle and wants strong pain relief and an urgent scan.",
+    "objective": "BP 130/82, HR 98, RR 18, T 36.8°C, SpO2 99%. Pale, sweating, writhing. Abdomen soft, mild left lower tenderness, no guarding. Left testis high, lying horizontally, extremely tender; left cremasteric reflex absent; lifting does not relieve pain; does not transilluminate. Right testis normal. No hernia or enlarged groin nodes. Urinalysis and ultrasound not done.",
+    "assessment": "Suspected acute left testicular torsion, 3 hours old: sudden severe pain at rest, vomiting, a high horizontal testis, and no cremasteric reflex. The picture is clear enough to go straight to surgery. Epididymitis is unlikely without fever, urinary symptoms, or slow onset. Hernia is excluded on exam.",
+    "plan": "1. Call the urologist and the operating room now. Write down the time the pain started. The aim is surgery within 6 hours of onset, so about 3 hours are left. About 90% of testicles are saved within 6 hours, about 50% at 12 hours, and fewer than 10% after 24 hours. 2. Do not wait for an ultrasound, urine test, or blood test. Explain this to him, because he expects a scan. Color Doppler is only for an unclear case, and only if it does not delay surgery. 3. Nothing to eat or drink. Ask when he last ate. IV line, IV opioid titrated to pain, and an antiemetic. Pain relief does not hide the diagnosis. 4. While the operating room is prepared, and with his consent and a chaperone, try manual detorsion: turn the left testis outward, like opening a book, by 180 degrees, and repeat if the pain eases. If the pain gets worse, turn the other way. Sudden relief and a lower testis mean success. 5. He still needs surgery today even if detorsion works, because some twist can remain. 6. Consent for scrotal exploration, untwisting, fixing both testicles with stitches, and removal of the left one only if it is dead. Explain that one healthy testicle usually gives normal hormones and fertility, and that a prosthesis can be placed later. 7. No urologist here: transfer by the fastest route after a direct phone call, or ask the general surgeon to operate. Do not refuse surgery because more than 6 hours have passed. 8. After surgery: ibuprofen and acetaminophen, scrotal support, no sport or sex until the surgeon agrees, and a wound check in 1-2 weeks with an exam of testicular size after about 3 months. 9. Offer to call his girlfriend. Speak calmly and in private. 10. Tell him: 'The cord that carries blood to your left testicle has probably twisted. You came early, and that gives us a good chance to save it. A scan would cost time, so we are going to the operating room now.'"
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Testicular Torsion",
-    "Select appropriate diagnostic workup for Acute Testicular Torsion",
-    "Implement evidence-based management: proceed to emergent surgical exploration for classic presentations without delaying for imaging, reserving Doppler ultrasound for equivocal cases"
+    "Recognize torsion from sudden pain, vomiting, a high horizontal testis, and an absent cremasteric reflex",
+    "Ask for the exact time of onset and call urology before any test",
+    "Explain to a frightened patient why surgery comes before the scan he expects",
+    "Obtain consent for exploration, fixation of both sides, and possible removal"
   ],
   "teaching": {
-    "diagnosis": "Testicular Torsion",
-    "one_liner": "Surgical emergency caused by twisting of the spermatic cord, producing acute testicular ischemia.",
+    "diagnosis": "Suspected acute left testicular torsion",
+    "one_liner": "Sudden severe testicular pain with a high testis and no cremasteric reflex is torsion until surgery shows otherwise. Go to the operating room without waiting for imaging.",
     "differentials": [
-      "Acute epididymitis",
-      "Torsion of testicular appendage",
-      "Inguinal hernia strangulation"
+      "Acute epididymitis or epididymo-orchitis",
+      "Torsion of a testicular appendage",
+      "Incarcerated inguinal hernia",
+      "Referred pain from a ureteral stone",
+      "Testicular rupture or bleeding into a tumor"
     ],
     "red_flags": [
-      "Absent cremasteric reflex",
-      "High-riding horizontal testis (Bell-clapper deformity)"
+      "Sudden pain with a high horizontal testis — torsion; surgery within 6 hours",
+      "Absent cremasteric reflex — supports torsion and a poor blood supply",
+      "Pain that stops suddenly in a swollen testicle — may be a dying testicle, not recovery",
+      "Tender groin lump with vomiting — strangulated hernia"
     ],
     "must_ask": [
       {
@@ -151,6 +157,168 @@
           "fevers",
           "dysuria"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "130/82",
+      "hr": 98,
+      "rr": 18,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Doctor, my left testicle suddenly started hurting terribly about three hours ago, and the pain is completely unbearable.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started completely out of nowhere about three hours ago while I was just sitting at home watching television.",
+        "topic": "Onset and timing"
+      },
+      {
+        "answer": "The pain is centered right in my left testicle, and that side looks pulled up higher than the right.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "It is an excruciating, sharp, twisting pain, easily a nine or ten out of ten in severity.",
+        "topic": "Pain severity and character"
+      },
+      {
+        "answer": "The pain shoots upward into my left groin and the lower left part of my belly.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "I tried gently lifting and supporting my scrotum with my hand, but it did not relieve the pain at all and actually felt worse.",
+        "topic": "Effect of scrotal elevation"
+      },
+      {
+        "answer": "No, I have never experienced any sudden pain like this before in my life.",
+        "topic": "Prior episodes of pain"
+      },
+      {
+        "answer": "I feel really sick to my stomach from the intense pain, and I threw up once right before coming here.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "The left side looks a little puffy, and changing between standing and lying down does not change the size or relieve the pain.",
+        "topic": "Scrotal swelling and position"
+      },
+      {
+        "answer": "No, it is not a heavy, dragging, or dull ache; it is a sharp, agonizing pain.",
+        "topic": "Heaviness or dragging sensation"
+      },
+      {
+        "answer": "No, I have never felt any painless, hard lump or bump in either testicle.",
+        "topic": "Painless scrotal lump"
+      },
+      {
+        "answer": "No fever, no burning when I urinate, no need to pee often, and no discharge from my penis.",
+        "topic": "Fever and urinary symptoms"
+      },
+      {
+        "answer": "The skin on the left side is slightly red, but there are no black spots, blisters, or foul odor.",
+        "topic": "Scrotal skin changes"
+      },
+      {
+        "answer": "No, I did not get kicked or injured down there, and I was not exercising or having sex when it began.",
+        "topic": "Preceding trauma or exertion"
+      },
+      {
+        "answer": "No, I have never had mumps, and I have not had any swelling or pain in my cheeks or jaw.",
+        "topic": "Parotid swelling or mumps"
+      },
+      {
+        "answer": "Both testicles have always been down in the scrotum since I was a baby, and I have never had any groin surgeries.",
+        "topic": "Undescended testis or surgery"
+      },
+      {
+        "answer": "No, I have not lost weight, my back does not hurt, I have no cough, and my chest has not enlarged.",
+        "topic": "Systemic symptoms and back pain"
+      },
+      {
+        "answer": "I have been in a committed relationship with my girlfriend for two years, and we consistently use condoms.",
+        "topic": "Sexual history and condoms"
+      },
+      {
+        "answer": "No, I have never had a urinary catheter, a camera put into my bladder, or any prostate treatment.",
+        "topic": "Recent urologic procedures"
+      },
+      {
+        "answer": "We have not tried having children yet, and I do not have diabetes or any immune system issues.",
+        "topic": "Fertility and medical conditions"
+      },
+      {
+        "answer": "I have always been healthy and have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no allergies to any medications, foods, or materials like latex.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I do not smoke and have never used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having one or two beers with friends on occasional weekends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an accountant in an office and live in an apartment with my girlfriend.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents and sister are all healthy, and there is no family history of testicular or urological problems.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I thought maybe I pulled a groin muscle or tore something down there when I turned over in bed last night.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that it isn't getting any blood and they're going to have to cut my testicle off.",
+        "topic": "Patient concerns and recovery"
+      },
+      {
+        "answer": "I just need an immediate shot for this unbearable pain and an urgent ultrasound to see if it can be saved.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 130/82 mmHg, heart rate 98 beats/min, respiratory rate 18 breaths/min, temperature 36.8°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears in acute distress, pale, sweating, and writhing uncomfortably from severe pain.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-distended with mild referred tenderness in the left lower quadrant, but no guarding, rigidity, or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Left testis is high-riding, horizontally oriented, and exquisitely tender to touch, with an absent left cremasteric reflex, negative Prehn sign, and negative transillumination; right testis and scrotum are normal.",
+        "maneuver": "genital_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No inguinal bulge, cough impulse, or hernia palpable bilaterally, and no inguinal lymphadenopathy.",
+        "maneuver": "hernia_exam",
+        "response": "none"
       }
     ]
   }

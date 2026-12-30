@@ -7,13 +7,13 @@
   "age": 28,
   "gender": "female",
   "chief_complaint": "severe right upper quadrant pain, fever, and vomiting in a pregnant patient",
-  "hpi_details": "A 28-year-old female presents to the clinic with severe right upper quadrant pain, fever, and vomiting; she is currently pregnant. The patient states the symptoms started recently and have been gradually worsening.",
-  "ideas": "thinks it might be related to cholecystitis in pregnancy",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "hpi_details": "A 28-year-old female, 20 weeks pregnant with her first baby, presents with 18 hours of constant, worsening right upper quadrant pain (8/10) that spreads to the right shoulder blade. It began about 2 hours after fried chicken. She has a fever of 38.1°C with shivering and has vomited three times. No jaundice, dark urine, or vaginal bleeding, and the baby is moving normally. She had milder pain after greasy food over the past few months.",
+  "ideas": "She thinks the intense pain under her ribs is severe acid reflux or delayed morning sickness caused by the growing baby pressing against her stomach.",
+  "concerns": "She is terrified that the severe abdominal pain and fever might harm her unborn baby or trigger premature labor.",
+  "expectations": "She hopes to have an ultrasound to confirm that her baby's heartbeat is safe and to receive pregnancy-safe medicine to relieve the pain and nausea.",
+  "pmh": "No chronic illness or surgery. 20 weeks pregnant with her first baby. Mother had gallstones.",
+  "medications": "Prenatal vitamin and folic acid daily",
+  "social_hx": "Never smoked; stopped alcohol when she learned that she was pregnant",
   "investigation_events": [
     {
       "id": "urgent_cholecystitis_workup",
@@ -75,37 +75,39 @@
   "clinical_knowledge": {
     "topic": "Acute Cholecystitis in Pregnancy evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Cholecystitis in Pregnancy is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes performing an RUQ ultrasound, starting IV fluids and pregnancy-safe antibiotics, and consulting OB/GYN and surgery, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Pregnancy hormones make bile more concentrated in cholesterol and slow the gallbladder, so stones form more easily.",
+      "Ultrasound is the first test: it is safe, and it shows stones, wall thickening, fluid, and a tender gallbladder.",
+      "Fever, high WBC, and constant pain for many hours separate cholecystitis from biliary colic.",
+      "Treating the mother protects the baby. Uncontrolled infection can cause miscarriage or preterm labor."
     ],
     "diagnostic_clues": [
       "Chief Complaint: severe right upper quadrant pain, fever, and vomiting in a pregnant patient",
-      "Key HPI features: A 28-year-old female presents to the clinic with severe right upper quadrant pain, fever, and vomiting; she is currently pregnant. The patient states the symptoms started recently and have been gradually worsening.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Acute Cholecystitis in Pregnancy.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: A 28-year-old female, 20 weeks pregnant with her first baby, presents with 18 hours of constant, worsening right upper quadrant pain (8/10) that spreads to the right shoulder blade. It began about 2 hours after fried chicken. She has a fever of 38.1°C with shivering and has vomited three times. No jaundice, dark urine, or vaginal bleeding, and the baby is moving normally. She had milder pain after greasy food over the past few months.",
+      "Objective/Exam findings: BP 118/74, HR 102, RR 18, SpO2 99%, temperature 38.1°C. No jaundice. Right upper quadrant tenderness with guarding, mild local rebound, and a positive Murphy sign. No tenderness at McBurney's point or over the kidneys. Uterus consistent with the second trimester. WBC 15,800/mcL, bilirubin 1.0 mg/dL, lipase 31 U/L. Ultrasound: gallstones, gallbladder wall 5 mm, trace fluid around it, positive sonographic Murphy sign, common bile duct 4 mm.",
+      "Relevant background/PMH: No chronic illness or surgery. 20 weeks pregnant with her first baby. Mother had gallstones."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Cholecystitis in Pregnancy.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Biliary colic without completing a comprehensive diagnostic workup."
+      "\"Surgery must wait until after birth.\" Laparoscopic cholecystectomy is recommended in any trimester, and delay raises fetal risk.",
+      "\"Upper abdominal pain in pregnancy is reflux.\" Fever and a positive Murphy sign need urgent tests.",
+      "\"A high WBC is always normal in pregnancy.\" WBC does rise in pregnancy, but 15,800 with fever and these ultrasound signs means infection.",
+      "\"No strong pain relief is allowed in pregnancy.\" Acetaminophen and short-term opioids can be used."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever with right-upper-quadrant pain in pregnancy — needs urgent assessment given risk to both mother and baby."
+      "Giving ketorolac or ibuprofen at 20 weeks or later.",
+      "Missing HELLP syndrome or acute fatty liver because blood pressure, platelets, and liver tests were not checked.",
+      "Sending her home with antacids although she has fever, guarding, and vomiting.",
+      "Starting surgery without telling Obstetrics or checking the fetal heart rate."
     ],
     "management_principles": [
-      "Perform RUQ ultrasound, start IV fluids, safe antibiotics, consult OB/GYN and surgery",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Perform RUQ ultrasound, start IV fluids, analgesia, and pregnancy-safe antibiotics, and admit under joint surgical and obstetric care from the outset.",
+      "Plan early laparoscopic cholecystectomy, which can be done in any trimester, because delay raises the risk of recurrence and pregnancy complications.",
+      "Assess the fetus according to gestational age, and check blood pressure, platelets, and liver tests so that preeclampsia with severe features or HELLP is not missed.",
+      "Escalate at once for sepsis, jaundice, peritonitis, contractions, or vaginal bleeding."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Once the fetus could survive outside the womb (about 22 to 24 weeks, depending on the hospital), electronic fetal heart and contraction monitoring is added before and after surgery.",
+      "A gallbladder attack without fever or wall thickening is biliary colic, but surgery is still advised in pregnancy because attacks often return.",
+      "Jaundice or a wide bile duct changes the plan to MRCP or ERCP first. A high lipase means pancreatitis: treat it first, then remove the gallbladder."
     ],
     "source_refs": [
       {
@@ -115,15 +117,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of severe right upper quadrant pain, fever, and vomiting in a pregnant patient.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Acute Cholecystitis in Pregnancy.",
-    "assessment": "Condition highly suspicious for Acute Cholecystitis in Pregnancy.",
-    "plan": "Perform an RUQ ultrasound (preferred imaging in pregnancy) and start IV fluids with pregnancy-safe antibiotics. Consult OB/GYN and surgery jointly given the risk to both mother and fetus; escalate promptly if symptoms worsen."
+    "subjective": "28F, 20 weeks pregnant (first baby), with 18 hours of constant right upper quadrant pain, now 8/10, spreading to the right shoulder blade. Began 2 hours after fried chicken. Fever 38.1°C at home with shivering; vomited three times, yellow, no blood. Worse with deep breaths and movement. Milder pain after greasy food in recent months. No jaundice, dark urine, urinary symptoms, chest pain, or vaginal bleeding. Baby moving normally. Takes prenatal vitamins only, no painkillers. No allergies. Mother had her gallbladder removed. Fears harm to the baby and early labor.",
+    "objective": "BP 118/74, HR 102, RR 18, SpO2 99%, temperature 38.1°C. No jaundice. Right upper quadrant tenderness with guarding, mild local rebound, and a positive Murphy sign. No tenderness at McBurney's point or over the kidneys. Uterus consistent with the second trimester. WBC 15,800/mcL, bilirubin 1.0 mg/dL, lipase 31 U/L. Ultrasound: gallstones, gallbladder wall 5 mm, trace fluid around it, positive sonographic Murphy sign, common bile duct 4 mm.",
+    "assessment": "Acute calculous cholecystitis at 20 weeks of pregnancy, confirmed by fever, Murphy sign, WBC 15,800/mcL, and ultrasound. No sign of bile duct obstruction (bilirubin 1.0 mg/dL, duct 4 mm), pancreatitis (lipase normal), or organ failure. HELLP syndrome and preeclampsia are unlikely with BP 118/74, but platelets, AST, ALT, and urine protein are not yet available. DDx: appendicitis with a displaced appendix, pyelonephritis, acute fatty liver of pregnancy, right lower lobe pneumonia.",
+    "plan": "1. Admit today under Surgery together with Obstetrics. Nothing by mouth, IV balanced crystalloid, and urine output monitoring. 2. Ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 12 hours, started now after blood cultures. Piperacillin-tazobactam is an alternative. Avoid fluoroquinolones and tetracyclines in pregnancy. Stop within 24 hours after surgery if there is no perforation. 3. Pain: acetaminophen 1 g every 8 hours, plus morphine 2 to 4 mg IV if needed. No ibuprofen, ketorolac, or other NSAIDs from 20 weeks: they can harm the baby's kidneys and reduce amniotic fluid. 4. Nausea: metoclopramide 10 mg IV slowly, up to every 8 hours. 5. Blood tests still missing: platelets, AST, ALT, creatinine, electrolytes, glucose, INR, blood group with Rh, and urine for protein and culture. High AST or ALT with low platelets, high blood pressure, or headache: urgent obstetric review for HELLP or preeclampsia. 6. Baby: Doppler heart rate now, and before and after surgery. At 20 weeks the baby is not yet able to survive outside the womb, so continuous monitoring is not used. Ask about contractions, bleeding, and fluid loss every shift. 7. Early laparoscopic cholecystectomy in this admission, ideally within 72 hours. The second trimester is a good time, but surgery is recommended in any trimester. Tilt her to the left during surgery to keep the uterus off the large veins. Compression devices and early walking; Obstetrics and Surgery decide on heparin. 8. Bilirubin rises or the bile duct is wide: MRCP without gadolinium, then ERCP with as little X-ray exposure as possible if a stone is found. Too ill for surgery: gallbladder drainage as a bridge. 9. Call the senior surgeon and obstetrician at once for spreading pain or rigidity, jaundice, systolic pressure below 100, pulse above 120, confusion, contractions, vaginal bleeding, or reduced fetal movement. 10. Explain: \"This is an infected, blocked gallbladder, not reflux or morning sickness. We will check your baby's heartbeat now. Treating you quickly is the best way to protect your baby. Waiting carries a higher risk than surgery.\" 11. After discharge: obstetric visit within 1 week and surgical visit in 2 weeks. Return for fever, yellow skin, worse pain, wound redness, contractions, bleeding, or fluid loss."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Cholecystitis in Pregnancy",
-    "Select appropriate diagnostic workup for Acute Cholecystitis in Pregnancy",
-    "Implement evidence-based management plan: Perform RUQ ultrasound, start IV fluids, safe antibiotics, consult OB/GYN and surgery"
+    "Recognize acute cholecystitis in pregnancy from right upper quadrant pain, fever, and Murphy sign, and ask about gestational age and fetal movement",
+    "Use ultrasound and blood tests to confirm cholecystitis and to exclude HELLP syndrome, bile duct obstruction, and pancreatitis",
+    "Start fluids, pregnancy-safe antibiotics and pain relief, avoid NSAIDs from 20 weeks, and plan early surgery with Obstetrics"
   ],
   "teaching": {
     "diagnosis": "Acute Cholecystitis in Pregnancy",
@@ -219,6 +221,221 @@
           "gallbladder",
           "diagnosed"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 102,
+      "rr": 18,
+      "spo2": 99,
+      "temp_c": 38.1
+    },
+    "history": [
+      {
+        "answer": "I'm pregnant, and I've been having this terrible pain in my upper right belly along with a fever and throwing up.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The pain started around yesterday evening, maybe 18 hours ago, and it has been gradually getting worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "It is mainly in the upper right side of my stomach, right under my ribs, and it hasn't shifted anywhere else.",
+        "topic": "Pain location and migration"
+      },
+      {
+        "answer": "Yes, the pain radiates around to my right shoulder blade and the right side of my back.",
+        "topic": "Radiation to shoulder"
+      },
+      {
+        "answer": "It's a constant, deep, severe ache that occasionally throbs, rather than coming and going in waves.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "Right now it is an 8 out of 10, and it has definitely become much more intense since last night.",
+        "topic": "Pain severity and progression"
+      },
+      {
+        "answer": "It came on a couple of hours after I ate dinner last night, and deep breaths or moving around also aggravate it. Nothing really relieves it.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "About two hours before the pain started, I ate fried chicken for dinner. I haven't had any alcohol.",
+        "topic": "Preceding meal and alcohol"
+      },
+      {
+        "answer": "I've had a couple of milder stomach aches after greasy foods over the past few months, but nothing ever this severe or lasting this long.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "I've been feeling nauseous and threw up three times since last night. It was mostly stomach fluid and yellowish bile, no blood.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "Yes, I checked my temperature at home earlier this morning and it was 38.1 degrees Celsius, and I had shivers.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "My bowel movements have been normal, no diarrhea, and I'm still passing gas. I haven't seen any blood or black or pale stools.",
+        "topic": "Bowel habits and stool appearance"
+      },
+      {
+        "answer": "No, my skin and eyes look normal, and my urine hasn't turned dark or tea-colored.",
+        "topic": "Jaundice and urine color"
+      },
+      {
+        "answer": "No pain or burning when I pee, and I haven't noticed any blood in my urine.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't felt faint or dizzy, even when standing up.",
+        "topic": "Dizziness or lightheadedness"
+      },
+      {
+        "answer": "No vaginal bleeding, spotting, or unusual discharge at all.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "No chest pain, palpitations, or shortness of breath, other than it hurting to take a very deep breath.",
+        "topic": "Chest pain and breathing"
+      },
+      {
+        "answer": "I'm currently 20 weeks pregnant with my first baby.",
+        "topic": "Gestational age"
+      },
+      {
+        "answer": "Yes, I've felt the baby moving normally today, just like usual.",
+        "topic": "Fetal movement"
+      },
+      {
+        "answer": "No, I've never been told I had gallstones, and I haven't had an abdominal ultrasound before.",
+        "topic": "Known gallstones"
+      },
+      {
+        "answer": "I thought this terrible pain under my ribs was just really bad acid reflux or delayed morning sickness from the baby crowding my stomach.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm so scared that this high fever and uncontrollable vomiting will hurt my baby or cause me to go into early labor.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I really hope you can do a quick scan to make sure my baby is safe and give me something pregnancy-safe to stop this pain and vomiting.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I've always been healthy without any chronic medical illnesses like hypertension or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries or hospital stays before.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I only take my daily prenatal vitamins and folic acid. I haven't taken any NSAIDs, aspirin, or painkillers.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I used to have an occasional drink socially, but I completely stopped drinking alcohol once I found out I was pregnant.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "I work as an office administrator and live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had her gallbladder removed in her forties because of gallstones, but no other major illnesses in the family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "Before becoming pregnant my periods were regular every 28 days, and my last menstrual period was about 20 weeks ago.",
+        "topic": "Last menstrual period and cycle"
+      },
+      {
+        "answer": "No heart rhythm issues, palpitations, or vascular diseases.",
+        "topic": "Cardiac and vascular history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, visibly uncomfortable and guarding her right upper abdomen, but in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 102 beats/min, respiratory rate 18 breaths/min, body temperature 38.1°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae are anicteric and conjunctivae are pink without pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Gravid abdomen consistent with second trimester; no surgical scars, visible distension, or caput medusae.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds heard in all four quadrants; no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanitic throughout except dullness over the right upper quadrant; no shifting dullness.",
+        "maneuver": "abdominal_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Marked focal tenderness and involuntary guarding in the right upper quadrant; left side and lower abdomen are soft without tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild localized rebound tenderness in the right upper quadrant; no generalized peritonitis.",
+        "maneuver": "rebound_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Inspiratory arrest upon deep palpation beneath the right costal margin.",
+        "maneuver": "murphy_sign",
+        "response": "pain"
+      },
+      {
+        "finding": "No tenderness at McBurney's point; negative psoas and obturator signs.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No lower extremity edema or calf tenderness bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

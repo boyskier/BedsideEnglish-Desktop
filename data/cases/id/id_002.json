@@ -6,8 +6,8 @@
   "patient_name": "Ms. Davis",
   "age": 29,
   "gender": "female",
-  "chief_complaint": "high fever, severe headache, confusion, and stiff neck developing over 24 hours",
-  "hpi_details": "29F brought to emergency room by roommate due to rapid onset of high fever (39.8C), pounding frontal headache, photophobia, nausea, projectile vomiting, and severe neck stiffness developing over the past 18 hours. Over the last 2 hours, she has become increasingly drowsy and confused.",
+  "chief_complaint": "high fever, severe headache, confusion, and stiff neck over the past 18 hours",
+  "hpi_details": "29F brought to the emergency room by her roommate, who answers for her because she is drowsy and confused. Sudden high fever 18 hours ago (nearly 40°C at home) with shaking chills, then a pounding headache across the forehead, dislike of light, a very stiff neck, and three episodes of forceful vomiting. For the last 2 hours she has been drifting off and not making sense. No rash seen. Ibuprofen 10 hours ago did not help. No drug allergies known.",
   "ideas": "roommate thinks she has a lethal brain infection or meningitis",
   "concerns": "roommate terrified by how rapidly she became drowsy and stiff-necked today",
   "expectations": "wants immediate spinal tap and emergency IV antibiotics right now",
@@ -97,37 +97,41 @@
   "clinical_knowledge": {
     "topic": "Acute Bacterial Meningitis (Meningococcal) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Bacterial Meningitis (Meningococcal) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes a CRITICAL EMERGENCY PROTOCOL of adjunctive dexamethasone given with or before immediate empiric broad-spectrum IV antibiotics, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever, headache, stiff neck, and confusion within hours mean bacterial meningitis until proven otherwise.",
+      "Her CSF is typical: thousands of neutrophils, high protein, and very low glucose. Gram-negative diplococci point to Neisseria meningitidis.",
+      "Antibiotic delay raises the risk of death. Blood cultures take minutes and come first; scans do not.",
+      "Meningococcus spreads by droplets and saliva, so isolation, reporting, and treatment of contacts are part of care."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: high fever, severe headache, confusion, and stiff neck developing over 24 hours",
-      "Key HPI features: 29F brought to emergency room by roommate due to rapid onset of high fever (39.8C), pounding frontal headache, photophobia, nausea, projectile vomiting, and severe neck stiffness developing over the past 18 hours. Over the last 2 hours, she has become increasingly drowsy and confused.",
-      "Objective/Exam findings: Vitals: Temp 39.6C, HR 122, BP 100/60, RR 22. Lethargic, photophobic, rigid nuchal rigidity. Positive Kernig's sign (pain on knee extension when hip flexed) and positive Brudzinski's sign (neck flexion induces involuntary hip/knee flexion). No papilledema or focal neurological deficits. Bloods: WBC 22,000 /uL with 88% neutrophils, CRP 185 mg/L. Lumbar Puncture (performed immediately after blood cultures since no signs of increased ICP): CSF Opening pressure elevated at 280 mmH2O; CSF appearance cloudy/turbid; CSF WBC 2,800 /uL (>90% neutrophils); CSF Protein markedly elevated at 240 mg/dL; CSF Glucose markedly low at 18 mg/dL (simultaneous serum glucose 95 mg/dL, CSF/Serum ratio < 0.2). Gram stain reveals Gram-negative diplococci (Neisseria meningitidis).",
+      "Chief Complaint: high fever, severe headache, confusion, and stiff neck over the past 18 hours",
+      "Key HPI features: 29F brought to the emergency room by her roommate, who answers for her because she is drowsy and confused. Sudden high fever 18 hours ago (nearly 40°C at home) with shaking chills, then a pounding headache across the forehead, dislike of light, a very stiff neck, and three episodes of forceful vomiting. For the last 2 hours she has been drifting off and not making sense. No rash seen. Ibuprofen 10 hours ago did not help. No drug allergies known.",
+      "Objective/Exam findings: Temperature 39.6°C, HR 122, BP 100/60, RR 22, SpO2 98%. Lethargic, disoriented to time, answers slowly to voice. Severe neck stiffness, positive Kernig and Brudzinski signs, photophobia. Pupils equal and reactive, no papilledema, no focal deficit. No petechiae or purpura. Throat, lungs, heart, and abdomen normal. WBC 22.0 x10^3/mcL with 88% neutrophils, CRP 185 mg/L. Lumbar puncture: opening pressure 280 mmH2O, cloudy fluid, WBC 2,800 cells/mcL (more than 90% neutrophils), protein 240 mg/dL, glucose 18 mg/dL with blood glucose 95 mg/dL (ratio below 0.2). Gram stain: Gram-negative diplococci.",
       "Relevant background/PMH: No prior health issues"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bacterial Meningitis (Meningococcal).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Viral meningitis (less severe, slower progression) without completing a comprehensive diagnostic workup."
+      "\"No rash, so it is not meningococcal.\" Many patients with meningococcal meningitis have no rash at first.",
+      "\"Everyone needs a CT before lumbar puncture.\" Only patients with specific risks do, and treatment is given first.",
+      "\"Negative Kernig and Brudzinski signs exclude meningitis.\" They miss many cases.",
+      "\"The whole office needs antibiotics.\" Only close contacts do."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Declining consciousness or confusion — a sign of rapid deterioration."
+      "Delaying antibiotics for CT, lumbar puncture, or a transfer.",
+      "Giving antibiotics without dexamethasone when the organism is still unknown.",
+      "Sending the roommate home without preventive treatment.",
+      "Caring for her without droplet precautions.",
+      "Leaving her on a ward without ICU review while she becomes drowsier."
     ],
     "management_principles": [
-      "CRITICAL EMERGENCY PROTOCOL: adjunctive dexamethasone must be given with or before the first dose of antibiotics, without delaying antibiotic administration",
-      "Administer adjunctive IV Dexamethasone (10mg IV) 15-20 minutes BEFORE or simultaneously with the first dose of antibiotics to prevent sensorineural hearing loss and neurological sequelae",
-      "Immediately infuse empiric broad-spectrum IV antibiotics: Ceftriaxone 2g IV q12h + Vancomycin 15-20 mg/kg IV q8h (add Ampicillin if age > 50 or immunocompromised for Listeria)"
+      "Blood cultures, dexamethasone, ceftriaxone, and vancomycin within the first hour.",
+      "Droplet isolation for the first 24 hours of effective treatment.",
+      "ICU care with hourly checks of consciousness, skin, and blood pressure.",
+      "Narrow to ceftriaxone when meningococcus is confirmed, 7 days in total.",
+      "Report to the health department and treat close contacts within 24 hours."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "At 50 or older, in pregnancy, or with weak immunity, add ampicillin 2 g IV every 4 hours for Listeria.",
+      "In viral meningitis the patient is usually alert, and CSF shows mostly lymphocytes with normal glucose.",
+      "Confusion or seizures with a lymphocytic CSF: add acyclovir for herpes encephalitis."
     ],
     "source_refs": [
       {
@@ -137,15 +141,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "29F presenting with acute fulminant bacterial meningitis triad: fever, severe headache/neck stiffness (meningismus), and altered mental status over 24 hours.",
-    "objective": "Vitals: Temp 39.6C, HR 122, BP 100/60, RR 22. Lethargic, photophobic, rigid nuchal rigidity. Positive Kernig's sign (pain on knee extension when hip flexed) and positive Brudzinski's sign (neck flexion induces involuntary hip/knee flexion). No papilledema or focal neurological deficits. Bloods: WBC 22,000 /uL with 88% neutrophils, CRP 185 mg/L. Lumbar Puncture (performed immediately after blood cultures since no signs of increased ICP): CSF Opening pressure elevated at 280 mmH2O; CSF appearance cloudy/turbid; CSF WBC 2,800 /uL (>90% neutrophils); CSF Protein markedly elevated at 240 mg/dL; CSF Glucose markedly low at 18 mg/dL (simultaneous serum glucose 95 mg/dL, CSF/Serum ratio < 0.2). Gram stain reveals Gram-negative diplococci (Neisseria meningitidis).",
-    "assessment": "Acute Bacterial Meningitis secondary to Neisseria meningitidis (Meningococcal Meningitis).",
-    "plan": "CRITICAL EMERGENCY PROTOCOL: 1. Administer adjunctive IV Dexamethasone (10mg IV) 15-20 minutes BEFORE or simultaneously with the first dose of antibiotics to prevent sensorineural hearing loss and neurological sequelae. 2. Immediately infuse empiric broad-spectrum IV antibiotics: Ceftriaxone 2g IV q12h + Vancomycin 15-20 mg/kg IV q8h (add Ampicillin if age > 50 or immunocompromised for Listeria). 3. Isolate patient on droplet precautions. Provide immediate ciprofloxacin or rifampin chemoprophylaxis for close contacts/roommates."
+    "subjective": "29F, history from her roommate because she is drowsy and confused. Sudden fever 18 hours ago (nearly 40°C at home) with shaking chills, pounding frontal headache 10/10, photophobia, severe neck stiffness, and forceful vomiting three times. Confused and drifting off for 2 hours. No rash seen. No cough, travel, animal contact, or sick contacts. Ibuprofen 10 hours ago without relief. Previously healthy, no regular medicines, no known allergies. Last period about 2 weeks ago; pregnancy not certain. Lives with one roommate, who fears she will die and wants a spinal tap and antibiotics at once.",
+    "objective": "Temperature 39.6°C, HR 122, BP 100/60, RR 22, SpO2 98%. Lethargic, disoriented to time, answers slowly to voice. Severe neck stiffness, positive Kernig and Brudzinski signs, photophobia. Pupils equal and reactive, no papilledema, no focal deficit. No petechiae or purpura. Throat, lungs, heart, and abdomen normal. WBC 22.0 x10^3/mcL with 88% neutrophils, CRP 185 mg/L. Lumbar puncture: opening pressure 280 mmH2O, cloudy fluid, WBC 2,800 cells/mcL (more than 90% neutrophils), protein 240 mg/dL, glucose 18 mg/dL with blood glucose 95 mg/dL (ratio below 0.2). Gram stain: Gram-negative diplococci.",
+    "assessment": "Acute bacterial meningitis, almost certainly meningococcal: Gram-negative diplococci, neutrophils, high protein, and low glucose in the CSF. Culture and susceptibility are pending. She is getting worse fast: drowsy for 2 hours, heart rate 122, and BP 100/60, so sepsis is possible. No rash now, but purpura can appear within hours. DDx, now unlikely: viral meningitis, herpes encephalitis, subarachnoid hemorrhage.",
+    "plan": "1. Resuscitation bay now: airway check, oxygen if needed, two IV lines, two sets of blood cultures, lactate, and glucose. Droplet isolation from the door until 24 hours after the first effective antibiotic dose; masks for staff. Call the ICU now. 2. Treat at once, within the first hour. Dexamethasone 10 mg IV just before or with the first antibiotic dose, then ceftriaxone 2 g IV every 12 hours plus vancomycin 15-20 mg/kg IV every 8-12 hours, adjusted to levels and kidney function. No ampicillin: she is under 50 and has no immune problem. 3. Never hold this for a scan or lumbar puncture. IDSA advises CT before lumbar puncture for weak immunity, known brain disease, a new seizure, papilledema, a focal deficit, or an abnormal level of consciousness. In such a patient take blood cultures and give dexamethasone and antibiotics first, then do the CT. Her puncture is already done. 4. With Gram-negative diplococci, continue ceftriaxone; stop vancomycin when culture or PCR confirms meningococcus. Treat for 7 days. Dexamethasone is of proven benefit mainly in pneumococcal disease, so stop it when meningococcus is confirmed. 5. Watch for shock: if systolic BP falls below 90, mean pressure below 65, or lactate is 4 mmol/L or higher, give 30 mL/kg of balanced crystalloid within 3 hours, and norepinephrine if pressure stays low. Check the whole skin every hour for purpura. Send CBC, PT, fibrinogen, electrolytes, creatinine, and a pregnancy test. 6. Head of bed at 30 degrees, neurologic checks every hour, and sodium watched. Falling consciousness, a seizure, an unequal pupil, or a slow pulse with high blood pressure: secure the airway, urgent CT, and call Neurosurgery. 7. Call the health department today; do not wait for culture. The roommate needs preventive treatment today, ideally within 24 hours, although she feels well: rifampin 600 mg every 12 hours for 2 days, ceftriaxone 250 mg IM once, or ciprofloxacin 500 mg once by mouth if the health department reports no local resistance. Partners, anyone who had contact with her saliva, and staff who intubated her without a mask also need it; the whole office does not. 8. Tell the roommate that this is a dangerous infection of the lining of the brain, that treatment has already started, and that she must come back at once for fever, headache, or rash even after her preventive medicine. Reach the parents. 9. Hearing test before discharge or within 4 weeks, a check that her meningococcal vaccines are up to date, and a clinic visit 2 weeks after discharge for memory, mood, and hearing."
   },
   "learning_objectives": [
     "Identify classical meningeal irritation signs (nuchal rigidity, Kernig's sign, Brudzinski's sign)",
     "Interpret cerebrospinal fluid (CSF) profiles distinguishing acute bacterial vs viral vs fungal meningitis",
-    "Enforce administration of IV Dexamethasone prior to or with the first antibiotic dose in bacterial meningitis",
+    "Give dexamethasone and antibiotics at once, before any scan or delayed lumbar puncture",
     "Coordinate immediate droplet isolation and close-contact antibiotic chemoprophylaxis for meningococcal disease"
   ],
   "teaching": {
@@ -157,13 +161,15 @@
       "Encephalitis"
     ],
     "red_flags": [
-      "Declining consciousness or confusion — a sign of rapid deterioration",
-      "Non-blanching rash — suggests meningococcemia"
+      "Drowsiness or confusion — brain swelling or sepsis; ICU now",
+      "Non-blanching rash — meningococcal bloodstream infection, which can kill within hours",
+      "Low blood pressure, cold hands, or high lactate — septic shock",
+      "Seizure, unequal pupils, or weakness on one side — raised pressure or a focal lesion; antibiotics first, then CT before lumbar puncture"
     ],
     "must_ask": [
       {
         "objective": "Onset speed",
-        "say": "How quickly did the fever, headache, and stiff neck come on?",
+        "say": "How quickly did her fever, headache, and stiff neck come on?",
         "domains": [
           "onset_duration"
         ],
@@ -175,7 +181,7 @@
       },
       {
         "objective": "Neck stiffness and photophobia",
-        "say": "Is it painful to move your neck, and does light bother your eyes?",
+        "say": "Does it hurt her to move her neck, and does light bother her eyes?",
         "domains": [
           "character"
         ],
@@ -186,7 +192,7 @@
       },
       {
         "objective": "Level of consciousness",
-        "say": "Have you been feeling more drowsy or confused than usual?",
+        "say": "Is she more drowsy or confused than usual? When did that start?",
         "domains": [
           "associated_symptoms"
         ],
@@ -197,7 +203,7 @@
       },
       {
         "objective": "Rash",
-        "say": "Have you noticed any new rash on your skin?",
+        "say": "Have you noticed any new rash or purple spots on her skin?",
         "domains": [
           "associated_symptoms"
         ],
@@ -208,13 +214,218 @@
       },
       {
         "objective": "Vomiting",
-        "say": "Have you been vomiting?",
+        "say": "Has she been vomiting?",
         "domains": [
           "associated_symptoms"
         ],
         "keywords": [
           "vomiting"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "100/60",
+      "hr": 122,
+      "rr": 22,
+      "spo2": 98,
+      "temp_c": 39.6
+    },
+    "history": [
+      {
+        "answer": "I'm her roommate. She's burning up, her head is killing her, and she can't bend her neck. And now she's not making sense. She can barely keep her eyes open.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It came on suddenly yesterday afternoon, about eighteen hours ago. She's been getting worse ever since.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "I took her temperature and it was almost forty. She's been shivering so hard her teeth chatter.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "She took some ibuprofen about ten hours ago. It didn't do anything for the fever or the headache.",
+        "topic": "Antipyretics and relief"
+      },
+      {
+        "answer": "She kept holding her forehead and saying it was pounding, like her head would explode. She called it a ten out of ten.",
+        "topic": "Headache characteristics"
+      },
+      {
+        "answer": "Yes, she cries out if she tries to bend her neck. And she made me turn off all the lights because they hurt her eyes.",
+        "topic": "Neck stiffness and photophobia"
+      },
+      {
+        "answer": "For about two hours now. She keeps drifting off, and when I talk to her, what she says doesn't make sense.",
+        "topic": "Level of consciousness"
+      },
+      {
+        "answer": "Yes, three times today. It just shot out of her.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I haven't seen any spots on her skin. I didn't look everywhere, though. No bug bites that I know of.",
+        "topic": "Skin rash and bites"
+      },
+      {
+        "answer": "No cough, and she didn't say anything about a sore throat or trouble breathing.",
+        "topic": "Cough and respiratory symptoms"
+      },
+      {
+        "answer": "She never said anything about burning when she pees or pain in her side.",
+        "topic": "Urinary and flank symptoms"
+      },
+      {
+        "answer": "No diarrhea, and she didn't complain about her stomach. Just the vomiting.",
+        "topic": "Abdominal symptoms and diarrhea"
+      },
+      {
+        "answer": "She said her whole body ached, but I didn't see any swollen joints.",
+        "topic": "Joint pain and swelling"
+      },
+      {
+        "answer": "No. She was totally fine until yesterday. No weight loss or night sweats that I know of.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, she never mentioned any lumps.",
+        "topic": "Lumps and swollen glands"
+      },
+      {
+        "answer": "No, she hasn't gone anywhere lately. No hiking or camping either.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "We don't have any pets, and I don't think she's been around animals.",
+        "topic": "Animal contact"
+      },
+      {
+        "answer": "No one's been sick, not me or anyone at her work that I heard of. Could I catch this?",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, she's never had cancer or anything like that. She doesn't take steroids.",
+        "topic": "Immunosuppression and chemotherapy"
+      },
+      {
+        "answer": "Not that I know of. No heart problems, and she hasn't been to the dentist lately.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, nothing new. Just that ibuprofen.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "She's never done drugs. I don't think she's seeing anyone new.",
+        "topic": "Substance use and sexual history"
+      },
+      {
+        "answer": "I think it's meningitis, or some terrible brain infection. She got so stiff and sleepy so fast. I'm terrified she's going to die.",
+        "topic": "Ideas and concerns (roommate)"
+      },
+      {
+        "answer": "Please, do the spinal tap right now and start the antibiotics. Don't wait.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "She's always been healthy. No conditions that I know of.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never heard of any surgery or hospital stay.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "No, she doesn't take anything every day, not even vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "None that I know of. She's never mentioned one.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "She doesn't smoke. She has a glass of wine now and then.",
+        "topic": "Smoking and alcohol"
+      },
+      {
+        "answer": "She's a marketing manager. It's just the two of us in the apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Her parents are both healthy, as far as I know.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I think it was about two weeks ago, but I'm not certain.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I don't think she's pregnant, but I can't say for sure. You should test her.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 100/60 mmHg, heart rate 122 beats/min, respiratory rate 22 breaths/min, body temperature 39.6 C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is lethargic, drowsy, and disoriented to time, but responds slowly to verbal stimuli.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Marked nuchal rigidity with positive Kernig sign and positive Brudzinski sign.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Pupils equal and reactive to light with prominent photophobia; no papilledema on fundoscopic examination.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with no focal neurological deficits.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Oropharynx is clear without mucosal erythema, tonsillar exudate, or posterior pharyngeal injection.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical lymphadenopathy; thyroid gland is normal size and non-tender.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender without guarding, rigidity, or palpable hepatosplenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and flushed skin without petechiae, purpura, rash, or insect bite eschars.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

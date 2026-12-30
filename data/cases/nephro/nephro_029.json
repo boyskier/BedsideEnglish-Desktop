@@ -7,10 +7,10 @@
   "age": 29,
   "gender": "male",
   "chief_complaint": "recurrent gross hematuria following upper respiratory infection",
-  "hpi_details": "A 29-year-old male presents with a third episode of gross, cola-colored hematuria in the past year, this time appearing within a day of developing a sore throat and nasal congestion. The hematuria resolves on its own after a few days between episodes, and he otherwise feels well, denying joint pain, rash, or abdominal pain.",
-  "ideas": "thinks it might be related to iga_nephropathy",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 29-year-old male presents with a third episode of painless, cola-colored urine in the past year, starting this morning, within a day of a sore throat and runny nose. The color is the same from start to finish of the stream and there are no clots. Earlier episodes cleared on their own after 3-4 days, and he is well in between. He denies flank pain, burning, urinary frequency, foamy urine, swelling, reduced urine volume, fever, joint pain, rash, or coughing blood. An uncle had bladder cancer.",
+  "ideas": "He thinks the severe cold spread into his urinary tract or that coughing hard broke a blood vessel down there.",
+  "concerns": "He is worried he might have bladder cancer like his uncle did, especially with the dark blood returning multiple times.",
+  "expectations": "He hopes to get a urine test and some strong antibiotics today so this infection finally stops flaring up.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -26,39 +26,40 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "IgA Nephropathy evaluation and management",
+    "topic": "Suspected IgA Nephropathy evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of IgA Nephropathy is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management centers on confirming the diagnosis and optimizing supportive care with blood pressure and proteinuria control (ACEi/ARB); routine corticosteroids are reserved for selected high-risk patients after optimized supportive therapy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Blood in the urine within 1-2 days of a cold, coming back several times, is the classic pattern of IgA nephropathy.",
+      "Red cell casts mean the blood comes from the glomeruli. Clots, or blood only at the start or end of the stream, point to the bladder or urethra.",
+      "Urine protein predicts the future better than the color of the urine. The goal is under 0.5 g/day, and ideally under 0.3 g/day.",
+      "Only a biopsy proves IgA nephropathy. Serum IgA is not a reliable test."
     ],
     "diagnostic_clues": [
       "Chief Complaint: recurrent gross hematuria following upper respiratory infection",
-      "Key HPI features: A 29-year-old male presents with a third episode of gross, cola-colored hematuria in the past year, this time appearing within a day of developing a sore throat and nasal congestion. The hematuria resolves on its own after a few days between episodes, and he otherwise feels well, denying joint pain, rash, or abdominal pain.",
+      "Key HPI features: A 29-year-old male presents with a third episode of painless, cola-colored urine in the past year, starting this morning, within a day of a sore throat and runny nose. The color is the same from start to finish of the stream and there are no clots. Earlier episodes cleared on their own after 3-4 days, and he is well in between. He denies flank pain, burning, urinary frequency, foamy urine, swelling, reduced urine volume, fever, joint pain, rash, or coughing blood. An uncle had bladder cancer.",
       "Objective/Exam findings: Vitals: BP 128/82, HR 74, afebrile. Mild pharyngeal erythema consistent with recent URI. No rash, no joint swelling, no peripheral edema. Urinalysis: 2+ blood, few RBC casts, trace protein. Serum creatinine and complement levels normal.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out IgA Nephropathy.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Post-streptococcal glomerulonephritis without completing a comprehensive diagnostic workup."
+      "\"The cold spread to the bladder, so antibiotics will stop it.\" The immune reaction in the kidney causes the blood; antibiotics do not prevent it.",
+      "\"It is harmless because it goes away.\" Some patients slowly lose kidney function, so urine protein, BP, and creatinine need regular checks.",
+      "\"Every sore throat with brown urine is post-streptococcal.\" That disease starts 1-3 weeks later and lowers C3."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rising creatinine or heavy proteinuria."
+      "Treating as a urinary infection each time and never checking urine protein, creatinine, and BP.",
+      "Giving steroids without a biopsy or before supportive care.",
+      "Recommending ibuprofen for his sore throat.",
+      "Waiting for a routine visit when creatinine is rising, which may be crescentic disease."
     ],
     "management_principles": [
-      "Optimize supportive care with an ACE inhibitor or ARB for blood pressure and proteinuria control, and monitor protein excretion",
-      "Consult nephrology; consider corticosteroids only in selected high-risk patients after optimized supportive therapy, not routinely",
-      "Counsel patient"
+      "Quantify urine protein and creatinine now and again after the episode.",
+      "Kidney and bladder ultrasound, then nephrology within 2-4 weeks.",
+      "Biopsy considered at 0.5 g/day of protein or more, or with a falling eGFR.",
+      "ACE inhibitor or ARB at the highest tolerated dose for proven disease or lasting proteinuria; no routine steroids.",
+      "No antibiotics or NSAIDs for the cold."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Purpura, joint pain, or abdominal pain with the same urine findings suggests IgA vasculitis.",
+      "Family history of kidney failure or hearing loss suggests Alport syndrome; think of genetic testing."
     ],
     "source_refs": [
       {
@@ -68,25 +69,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "29M presents with a third episode of gross, cola-colored hematuria in the past year, this time appearing within a day of developing a sore throat and nasal congestion. The hematuria resolves on its own after a few days between episodes. Denies joint pain, rash, or abdominal pain.",
+    "subjective": "29M with painless cola-colored urine since this morning, within 24 hours of a sore throat and runny nose. Third episode in a year; the others cleared in 3-4 days and he is well in between. No clots, flank pain, burning, foamy urine, swelling, rash, joint pain, or coughing blood. No NSAIDs or regular medicines, never smoked, no exposure to industrial dyes. No family history of kidney disease or hearing loss; an uncle had bladder cancer. He fears bladder cancer and asks for a urine test and strong antibiotics.",
     "objective": "Vitals: BP 128/82, HR 74, afebrile. Mild pharyngeal erythema consistent with recent URI. No rash, no joint swelling, no peripheral edema. Urinalysis: 2+ blood, few RBC casts, trace protein. Serum creatinine and complement levels normal.",
-    "assessment": "Recurrent synpharyngitic gross hematuria with RBC casts and normal complement levels, classic for IgA nephropathy.",
-    "plan": "Confirm diagnosis and risk-stratify with urinalysis, kidney function, quantified proteinuria, and nephrology assessment; biopsy is often needed when the diagnosis or prognosis is uncertain. Optimize supportive therapy with blood-pressure/proteinuria control. Do not use systemic corticosteroids routinely; consider them only in selected high-risk patients after optimized supportive care and specialist review."
+    "assessment": "Recurrent visible blood in the urine within a day of a cold, with red cell casts, normal creatinine, and normal complement: IgA nephropathy is the leading diagnosis, but only a kidney biopsy can prove it. Post-streptococcal disease is unlikely because it starts 1-3 weeks after the infection and lowers C3. Thin basement membrane disease and Alport syndrome are less likely without a family history. Casts and painless brown urine without clots point to the kidney filters, not to bladder cancer or infection.",
+    "plan": "1. Measure urine protein-to-creatinine ratio, creatinine, potassium, and CBC today, and send a urine culture. Exclude infection before calling this glomerular only. 2. Kidney and bladder ultrasound. Refer to urology for cystoscopy if he has clots, if the urine has no casts, or if visible blood continues without a cold. 3. Refer to nephrology within 2-4 weeks. Repeat urinalysis, urine protein, creatinine, and BP 2-4 weeks after this episode clears, because protein can rise for a short time during it. 4. Kidney biopsy should be considered if protein is 0.5 g/day or more, creatinine rises, or BP becomes high. If these stay normal, yearly checks are reasonable. 5. If protein stays at 0.5 g/day or more, or IgA nephropathy is proven, start an ACE inhibitor or ARB (for example losartan 50 mg by mouth once daily), raise it to the highest dose he tolerates, and check creatinine and potassium after 2-4 weeks. BP goal is 120/70 or lower. 6. No steroids now. Nephrology considers targeted-release budesonide or reduced-dose steroids only for proven disease with lasting protein of 0.5 g/day or more. 7. No antibiotics: this looks like a viral cold, and there are no signs of a urine infection. Rapid strep test only if he gets fever or tonsil exudate. 8. During colds: fluids, rest, and acetaminophen. No ibuprofen or naproxen. Keep sodium under 2 g/day and do not smoke. 9. Same-day nephrology if creatinine is raised, urine output falls, brown urine lasts more than 1 week, he swells, has a severe headache, or coughs blood. Add ANCA and anti-GBM tests in that case. 10. Tell him that brown urine with casts, no clots, and age 29 make bladder cancer very unlikely, and that the ultrasound will look at the bladder too. Tonsil removal is not advised for this."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of IgA Nephropathy",
-    "Select appropriate diagnostic workup for IgA Nephropathy",
-    "Implement evidence-based management plan: ACEi/ARB, monitor protein excretion, steroid trial if severe"
+    "Recognize glomerular bleeding from brown urine without clots, red cell casts, and timing within a day of a cold",
+    "Order urine protein, creatinine, and an ultrasound, and explain when a biopsy is needed",
+    "Explain why antibiotics and steroids are not given now, and answer his fear of bladder cancer"
   ],
   "teaching": {
-    "diagnosis": "IgA Nephropathy",
+    "diagnosis": "Suspected IgA Nephropathy",
     "one_liner": "IgA immune complex deposition in the glomerular mesangium causes recurrent visible blood in the urine, classically within a day or two of an upper respiratory infection.",
     "differentials": [
       "Post-streptococcal glomerulonephritis",
       "Thin basement membrane disease"
     ],
     "red_flags": [
-      "Rising creatinine or heavy proteinuria"
+      "Rising creatinine or falling urine output — crescentic, rapidly progressive disease",
+      "Heavy proteinuria or new high blood pressure — higher risk of losing kidney function",
+      "Clots, or visible blood without a cold — a urology cause such as a stone or tumor",
+      "Coughing blood — pulmonary-renal syndrome"
     ],
     "must_ask": [
       {
@@ -123,6 +127,179 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I caught a cold yesterday, and starting this morning my urine turned dark red like cola.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "This started earlier today. It's actually the third time this has happened over the past year, and the previous episodes went away on their own after three or four days.",
+        "topic": "Onset and previous episodes"
+      },
+      {
+        "answer": "It looks dark brown and cola-colored, not bright red, and I haven't seen any blood clots.",
+        "topic": "Urine color and clots"
+      },
+      {
+        "answer": "The dark color is present throughout the entire time I pee, from start to finish.",
+        "topic": "Timing in urine stream"
+      },
+      {
+        "answer": "No, I haven't felt any pain when the blood appears or while urinating.",
+        "topic": "Pain with hematuria"
+      },
+      {
+        "answer": "No, I don't have any pain in my flank, back, or groin area.",
+        "topic": "Flank or groin pain"
+      },
+      {
+        "answer": "No burning sensation when I urinate, and I am not going to the bathroom more frequently or urgently than usual.",
+        "topic": "Dysuria and urinary frequency"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my stream is strong and normal, with no trouble starting or feeling like urine is left behind.",
+        "topic": "Hesitancy and weak stream"
+      },
+      {
+        "answer": "No swelling in my eyelids or legs, no frothy bubbles in the toilet, and the total amount of urine seems normal.",
+        "topic": "Swelling and urinary volume"
+      },
+      {
+        "answer": "My sore throat and runny nose started yesterday, and the cola-colored urine appeared within twenty-four hours. I haven't had any skin infections or sores.",
+        "topic": "Timing relative to infection"
+      },
+      {
+        "answer": "No rashes, no joint pain or swelling, and no cough or coughing up blood.",
+        "topic": "Rash, joint pain, or cough"
+      },
+      {
+        "answer": "No, my weight has been completely steady and I have not felt unusually fatigued.",
+        "topic": "Weight loss and fatigue"
+      },
+      {
+        "answer": "No nosebleeds, no bleeding gums, and I don't bruise easily.",
+        "topic": "Bleeding tendency or bruising"
+      },
+      {
+        "answer": "No, I do not take aspirin, blood thinners, or any medications that affect clotting.",
+        "topic": "Blood thinning medications"
+      },
+      {
+        "answer": "No intense workouts lately, no trauma or blows to my back, and I haven't eaten beets or taken rifampin.",
+        "topic": "Strenuous exercise, trauma, or foods"
+      },
+      {
+        "answer": "I work in an office, so I haven't had any exposure to industrial dyes, rubber, or toxic chemicals.",
+        "topic": "Occupational chemical exposure"
+      },
+      {
+        "answer": "Between these episodes I feel completely healthy and normal, and my urine clears up completely.",
+        "topic": "Health between episodes"
+      },
+      {
+        "answer": "My blood pressure has always been normal whenever I've had checkups.",
+        "topic": "Past blood pressure"
+      },
+      {
+        "answer": "I thought maybe this awful cold spread down to my bladder, or I strained so hard coughing that I burst a blood vessel.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified this might actually be bladder cancer like my uncle had, since seeing that dark blood keep coming back really scares me.",
+        "topic": "Patient's main concern"
+      },
+      {
+        "answer": "I'm hoping you can check my urine and give me a course of strong antibiotics so this stops happening every time I catch a bug.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have no history of chronic medical conditions, kidney disease, or kidney stones.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter pain relievers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known drug allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, about one or two beers on occasion.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work an office job in IT and live in an apartment with a roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has kidney disease, kidney failure, dialysis, or early hearing problems.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, heart rate 74 beats per minute, afebrile at 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild pharyngeal erythema without tonsillar exudate; nasal mucosa is mildly congested.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender throughout, with no palpable mass or suprapubic fullness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial edema or periorbital puffiness noted.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No purpura, petechiae, ecchymoses, or active rashes on the skin.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No swelling, warmth, tenderness, or limitation of motion in peripheral joints.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Prostate is normal in size, smooth, and non-tender without palpable nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

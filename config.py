@@ -149,6 +149,25 @@ DEFAULT_VOICE_BACKEND = "gemini"
 FEEDBACK_BACKENDS = ["gemini", "claude", "openai"]
 DEFAULT_FEEDBACK_BACKEND = "gemini"
 
+# ── Nursing track (Beta) ──────────────────────────────────────────────────────
+# One switch for every Nursing-track entry point (practice tile, History filter).
+# Android gates the same track with BuildConfig.NURSING_TRACK_ENABLED (debug on,
+# release off until launch); the desktop ships it ON, labelled Beta. Force it
+# either way with MVT_NURSING_TRACK=true|false — any other value is ignored, as
+# with Android's strict NURSING_TRACK override. Read it through
+# app.analysis.nursing_track.is_enabled().
+def _strict_bool_env(name: str, default: bool) -> bool:
+    value = os.environ.get(name, "").strip()
+    if value == "true":
+        return True
+    if value == "false":
+        return False
+    return default
+
+
+NURSING_TRACK_ENABLED = _strict_bool_env("MVT_NURSING_TRACK", True)
+NURSING_TRACK_BETA = True
+
 # ── Spaced-repetition error tracker (SRS) tunables ─────────────────────────────
 # Days between reviews as the correct-streak grows (SM-2-lite ladder).
 SRS_INTERVALS = [1, 3, 7, 14, 30]

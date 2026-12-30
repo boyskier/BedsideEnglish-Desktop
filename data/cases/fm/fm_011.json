@@ -6,11 +6,11 @@
   "patient_name": "Mr. Moore",
   "age": 55,
   "gender": "male",
-  "chief_complaint": "routine cholesterol screening reveals LDL 168 mg/dL and 10-year ASCVD risk of 12.5% in 55-year-old smoker",
+  "chief_complaint": "routine cholesterol screening reveals LDL 168 mg/dL and 10-year ASCVD risk of 16.7% in 55-year-old smoker",
   "hpi_details": "55M presents for review of cholesterol labs drawn at his annual physical. He feels entirely well and denies chest pain, dyspnea, or leg pain with walking. He has smoked about one pack of cigarettes per day for the past 30 years and has tried to quit twice without success. He eats a diet high in red meat and fried food, exercises only occasionally, and drinks socially. His father had a heart attack at age 60. He has never taken cholesterol medication before.",
   "ideas": "assumed his cholesterol was fine since he has never had any symptoms",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "concerns": "He is worried that he is following directly in his father's footsteps, who suffered a heart attack at age sixty.",
+  "expectations": "He hopes for actionable dietary guidance and support to help him quit smoking before committing to long-term medication.",
   "pmh": "No significant chronic medical history",
   "medications": "None",
   "social_hx": "Current smoker (1 pack/day for 30 years, has attempted to quit twice), sedentary lifestyle, occasional alcohol use",
@@ -18,7 +18,7 @@
     {
       "id": "total_cholesterol",
       "test": "Total cholesterol",
-      "value": "248",
+      "value": "239",
       "unit": "mg/dL",
       "reference_range": "<200",
       "flag": "high",
@@ -54,7 +54,7 @@
     {
       "id": "ascvd_risk",
       "test": "Calculated 10-year ASCVD risk",
-      "value": "12.5",
+      "value": "16.7",
       "unit": "%",
       "reference_range": "<7.5",
       "flag": "high",
@@ -64,38 +64,40 @@
   "clinical_knowledge": {
     "topic": "Hyperlipidemia with elevated ASCVD risk evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hyperlipidemia with elevated ASCVD risk is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for intermediate ASCVD risk (10-year risk 7.5-19.9%) emphasizes shared decision-making about initiating moderate-to-high intensity statin therapy, incorporating risk-enhancing factors such as smoking and family history alongside lifestyle counseling, per ACC/AHA cholesterol guidelines.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "In someone without heart disease, the statin decision depends on total risk (age, smoking, blood pressure, HDL, LDL), not on LDL alone.",
+      "Thirty pack-years and current smoking at 55 also mean a yearly low-dose chest CT.",
+      "LDL of 160 mg/dL or higher that persists is a risk enhancer and favors a statin. His father's heart attack at 60 does not count as early disease, which means before 55 in a male relative.",
+      "The Pooled Cohort Equations gave 16.7%. The newer PREVENT calculator uses different cutoffs (5% to under 10% is intermediate, 10% or more is high), so do not mix the two scales."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: routine cholesterol screening reveals LDL 168 mg/dL and 10-year ASCVD risk of 12.5% in 55-year-old smoker",
+      "Chief Complaint: routine cholesterol screening reveals LDL 168 mg/dL and 10-year ASCVD risk of 16.7% in 55-year-old smoker",
       "Key HPI features: 55M presents for review of cholesterol labs drawn at his annual physical. He feels entirely well and denies chest pain, dyspnea, or leg pain with walking. He has smoked about one pack of cigarettes per day for the past 30 years and has tried to quit twice without success. He eats a diet high in red meat and fried food, exercises only occasionally, and drinks socially. His father had a heart attack at age 60. He has never taken cholesterol medication before.",
-      "Objective/Exam findings: Vitals: BP 132/84, HR 78, BMI 27.6 kg/m2. Cardiovascular exam: regular rate and rhythm, no murmurs, no carotid bruits, peripheral pulses 2+ and symmetric bilaterally (no evidence of peripheral arterial disease). No xanthomas, xanthelasma, or corneal arcus on exam. Fasting Lipid Panel: Total Cholesterol 248 mg/dL, LDL 168 mg/dL, HDL 38 mg/dL, Triglycerides 165 mg/dL. Calculated 10-year ASCVD (Pooled Cohort Equations) risk score: 12.5% (intermediate risk).",
+      "Objective/Exam findings: Vitals: BP 132/84, HR 78, BMI 27.6 kg/m2. Cardiovascular exam: regular rate and rhythm, no murmurs, no carotid bruits, peripheral pulses 2+ and symmetric bilaterally (no evidence of peripheral arterial disease). No xanthomas, xanthelasma, or corneal arcus on exam. Fasting Lipid Panel: Total Cholesterol 239 mg/dL, LDL 168 mg/dL, HDL 38 mg/dL, Triglycerides 165 mg/dL. Calculated 10-year ASCVD (Pooled Cohort Equations) risk score: 16.7% (intermediate risk).",
       "Relevant background/PMH: No significant chronic medical history"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hyperlipidemia with elevated ASCVD risk.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Familial hypercholesterolemia (if very high LDL or early family history) without completing a comprehensive diagnostic workup."
+      "\"No symptoms means the cholesterol is harmless.\" High LDL causes no symptoms until an artery blocks.",
+      "\"Willpower is enough to quit smoking.\" He failed twice that way. Medicine plus counseling gives a much better chance.",
+      "\"Statins often damage the liver and muscles.\" Serious harm is rare, and routine repeat liver tests are not needed.",
+      "\"If he takes a statin, smoking matters less.\" Smoking stays the larger risk, and it also causes lung cancer."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain or exertional symptoms — would suggest existing coronary disease needing urgent workup."
+      "Not offering lung cancer screening to a 55-year-old who smokes and has 30 pack-years.",
+      "Treating chest pressure on exertion as a cholesterol visit instead of arranging an urgent cardiac evaluation.",
+      "Starting a statin without asking about liver disease, muscle disease, and drugs that interact, such as clarithromycin.",
+      "Telling him to quit smoking without medicine, a date, or a follow-up call."
     ],
     "management_principles": [
-      "Calculate the 10-year ASCVD risk using the Pooled Cohort Equations (or a newer validated calculator); at intermediate risk (7.5-19.9%), engage in shared decision-making about statin initiation, factoring in risk-enhancing factors such as smoking and family history of premature coronary disease.",
-      "Initiate moderate-intensity statin therapy (Atorvastatin 20 mg or Rosuvastatin 10 mg daily) targeting a 30-49% LDL reduction; consider a high-intensity statin (Atorvastatin 40-80 mg) given the additional risk-enhancing factor of current smoking.",
-      "Strongly counsel and offer pharmacologic support (varenicline, nicotine replacement therapy, or bupropion) for smoking cessation, since continued smoking is a major modifiable ASCVD risk factor independent of statin therapy.",
-      "Recommend a Mediterranean-style diet and regular aerobic exercise, and recheck a fasting lipid panel in 4-12 weeks after starting therapy to assess response and adherence."
+      "Quit date plus varenicline for 12 weeks, or a nicotine patch with gum or lozenges, with quitline support and a call in the first week.",
+      "Atorvastatin 20 mg daily after shared decision-making. LDL goal below 100 mg/dL, or below 70 mg/dL if his PREVENT risk is 10% or higher.",
+      "HbA1c, TSH, creatinine, liver enzymes, and one lipoprotein(a) test. Lipid panel 4-12 weeks after starting, then every year.",
+      "Low-dose chest CT every year, colorectal cancer screening, and pneumococcal, influenza, and shingles vaccines.",
+      "Mediterranean-style diet, 150 minutes of exercise a week, and home blood pressure readings."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "LDL of 190 mg/dL or higher needs a high-intensity statin without a risk calculation, and a check for familial hypercholesterolemia.",
+      "Known heart disease, stroke, or peripheral artery disease calls for high-intensity treatment and a lower LDL goal.",
+      "Triglycerides of 500 mg/dL or higher carry a risk of pancreatitis and change the first treatment step."
     ],
     "source_refs": [
       {
@@ -105,16 +107,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "55M presenting for review of an elevated LDL (168 mg/dL) found on routine screening, with an intermediate calculated 10-year ASCVD risk of 12.5%. Currently asymptomatic without chest pain, dyspnea, or claudication; significant smoking history (1 pack/day x 30 years).",
-    "objective": "Vitals: BP 132/84, HR 78, BMI 27.6 kg/m2. Cardiovascular exam: regular rate and rhythm, no murmurs, no carotid bruits, peripheral pulses 2+ and symmetric bilaterally (no evidence of peripheral arterial disease). No xanthomas, xanthelasma, or corneal arcus on exam. Fasting Lipid Panel: Total Cholesterol 248 mg/dL, LDL 168 mg/dL, HDL 38 mg/dL, Triglycerides 165 mg/dL. Calculated 10-year ASCVD (Pooled Cohort Equations) risk score: 12.5% (intermediate risk).",
-    "assessment": "Hyperlipidemia (LDL 168 mg/dL) with Intermediate 10-Year ASCVD Risk (12.5%), risk-enhanced by current tobacco use.",
-    "plan": "1. Shared decision-making regarding statin initiation given intermediate ASCVD risk plus the risk-enhancing factor of current smoking: start moderate-to-high intensity statin therapy (Atorvastatin 20-40 mg PO daily), targeting at least a 30-49% LDL reduction. 2. Strongly recommend smoking cessation with pharmacologic support (varenicline, nicotine replacement therapy, or bupropion) and counseling/quitline referral. 3. Lifestyle counseling: Mediterranean-style diet, reducing saturated fat and red meat intake, and at least 150 minutes/week of aerobic exercise. 4. Recheck fasting lipid panel and liver function in 4-12 weeks to assess response and tolerability; screen for statin-associated muscle symptoms."
+    "subjective": "55M office manager here to discuss LDL cholesterol 168 mg/dL from his annual checkup. No chest pain, breathlessness, leg pain on walking, or stroke symptoms. Smokes a pack a day for 30 years; two attempts to quit by willpower failed within weeks. Red meat and fried food, few vegetables, little exercise, 2-3 beers on weekends. No diabetes or hypertension known, no medicines. Father had a heart attack at 60. He is scared of the same, wants help with diet and quitting smoking, and worries about statin side effects and lifelong pills.",
+    "objective": "Vitals: BP 132/84, HR 78, BMI 27.6 kg/m2. Cardiovascular exam: regular rate and rhythm, no murmurs, no carotid bruits, peripheral pulses 2+ and symmetric bilaterally (no evidence of peripheral arterial disease). No xanthomas, xanthelasma, or corneal arcus on exam. Fasting Lipid Panel: Total Cholesterol 239 mg/dL, LDL 168 mg/dL, HDL 38 mg/dL, Triglycerides 165 mg/dL. Calculated 10-year ASCVD (Pooled Cohort Equations) risk score: 16.7% (intermediate risk).",
+    "assessment": "1. High LDL cholesterol (168 mg/dL) with low HDL and mildly raised triglycerides, without known cardiovascular disease. 10-year risk is 16.7% by the Pooled Cohort Equations. 2. Tobacco use, 30 pack-years, his most important risk he can change; he qualifies for yearly lung cancer screening. 3. Blood pressure 132/84, in the stage 1 range, to be confirmed. 4. Overweight, BMI 27.6. No tendon xanthomas and no early heart disease in the family, so familial hypercholesterolemia is unlikely.",
+    "plan": "1. Smoking first, because he asked for help and it lowers his risk most: set a quit date within 2 weeks. Offer varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily, 12 weeks in total, starting 1 week before the quit date. Take it with food and water; it can cause nausea and vivid dreams, and he should stop and call if his mood changes badly. The alternative is a nicotine patch plus gum or lozenges. Refer to a quitline (1-800-QUIT-NOW) and call him within a week of the quit date. 2. Statin, as a shared decision: explain that about 17 of 100 people like him have a heart attack or stroke within 10 years, and that a statin lowers this by about a quarter. Recommend atorvastatin 20 mg daily (moderate intensity), aiming for LDL at least 30% lower and below 100 mg/dL. Newer US guidelines use the PREVENT calculator, which usually gives a lower number. Recalculate with it: at 10% or higher, aim for LDL below 70 mg/dL and use a higher dose. 3. Answer his fears: most people have no side effects. Muscle pain is usually mild and goes away when the dose or drug is changed. He should call at once for severe muscle pain, weakness, or dark urine. If he wants to try diet and quitting first, agree on a repeat lipid panel in 3 months and decide then. A coronary calcium scan can help if he stays unsure, but a score of zero is less reassuring in a smoker. 4. Diet plan: fish, beans, or chicken in place of red meat most days, olive oil in place of frying, vegetables at two meals a day, nuts instead of snacks. Build up to 150 minutes of brisk walking a week. 5. Tests: HbA1c, TSH, creatinine, and liver enzymes before the statin, and lipoprotein(a) once in his life. Repeat the lipid panel 4-12 weeks after starting, then every year. Repeat liver enzymes only if he has symptoms. 6. Blood pressure 132/84: home readings for 1-2 weeks, then review. 7. Screening he is due for: a yearly low-dose CT scan for lung cancer (age 50-80, 20 or more pack-years, still smoking), after a talk about benefits and false alarms, and colorectal cancer screening. Vaccines: one pneumococcal dose (PCV20 or PCV21), yearly influenza, and the shingles series. 8. Review in 4 weeks for smoking and the statin. He should call emergency services for chest pressure, sudden breathlessness, face droop, or arm weakness."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Hyperlipidemia Statin Risk Assessment",
-    "Formulate prioritized differential diagnosis for routine cholesterol screening reveals LDL 168 mg/dL and 10-year ASCVD risk of 12.5% in 55-year-old smoker",
-    "Select appropriate laboratory and imaging studies for family medicine",
-    "Implement evidence-based acute and long-term management strategies"
+    "Assess cardiovascular risk from age, smoking, blood pressure, and lipids, and explain a 10-year risk to a patient in plain words",
+    "Ask about chest pain, leg pain on walking, stroke symptoms, family history with ages, and causes of high LDL such as hypothyroidism, diabetes, and drugs",
+    "Agree on a statin dose and an LDL goal with the patient, address fears about side effects, and repeat the lipid panel in 4-12 weeks",
+    "Treat tobacco use with medicine, a quit date, and follow-up, and offer yearly low-dose CT at age 50-80 with 20 or more pack-years"
   ],
   "teaching": {
     "diagnosis": "Hyperlipidemia with elevated ASCVD risk",
@@ -161,6 +163,212 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/84",
+      "hr": 78,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I'm here because the clinic called me after my routine checkup and said my cholesterol came back high.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had blood drawn at my annual physical a couple of weeks ago, and they told me my bad cholesterol was 168.",
+        "topic": "Screening test details"
+      },
+      {
+        "answer": "In past checkups, my doctors always said my numbers were borderline or fine, so this is the first time it was flagged as high.",
+        "topic": "Previous screening comparison"
+      },
+      {
+        "answer": "I fasted for twelve hours overnight before the blood draw, though I did smoke a cigarette right before heading into the clinic.",
+        "topic": "Circumstances during screening"
+      },
+      {
+        "answer": "I haven't rechecked my cholesterol or blood pressure anywhere else since that test.",
+        "topic": "Home measurements or rechecks"
+      },
+      {
+        "answer": "I feel completely fine with no headaches, unusual fatigue, excessive thirst, or changes in how often I pee.",
+        "topic": "Associated general symptoms"
+      },
+      {
+        "answer": "I don't have any chest pain, chest tightness, or trouble breathing, even when I climb stairs.",
+        "topic": "Chest and breathing symptoms"
+      },
+      {
+        "answer": "My legs feel fine and I don't get any calf pain or cramping when I walk.",
+        "topic": "Walking and leg symptoms"
+      },
+      {
+        "answer": "I haven't had any vision changes, dizziness, one-sided weakness, or trouble with my speech.",
+        "topic": "Neurological symptom check"
+      },
+      {
+        "answer": "I haven't noticed any cold intolerance, unexplained weight gain, chronic constipation, or bone aches.",
+        "topic": "Endocrine and metabolic symptoms"
+      },
+      {
+        "answer": "No fevers, chills, night sweats, unexpected weight loss, or swollen glands.",
+        "topic": "General red flag symptoms"
+      },
+      {
+        "answer": "I have no pain with urination, no blood in my urine, and no difficulty emptying my bladder.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "I haven't had muscle cramps, heart palpitations, heavy sweating spells, or loud snoring at night.",
+        "topic": "Secondary causes and symptoms"
+      },
+      {
+        "answer": "I don't take any steroids, anti-inflammatory painkillers, water pills, or cold medicines.",
+        "topic": "Medications affecting cholesterol"
+      },
+      {
+        "answer": "I eat a lot of red meat and fried food, and I rarely eat vegetables or salads.",
+        "topic": "Diet and nutrition"
+      },
+      {
+        "answer": "I live a pretty sedentary life and only get light exercise once in a while.",
+        "topic": "Physical activity level"
+      },
+      {
+        "answer": "I've smoked about a pack of cigarettes a day for the past thirty years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I tried quitting twice before on my own using willpower, but I ended up starting again within a couple of weeks each time.",
+        "topic": "Smoking cessation attempts"
+      },
+      {
+        "answer": "I work at an office desk all day, so I've never been exposed to asbestos, dust, or industrial chemicals.",
+        "topic": "Occupational exposures"
+      },
+      {
+        "answer": "I've never broken any bones, lost height, or taken steroid medications long term.",
+        "topic": "Bone health and fractures"
+      },
+      {
+        "answer": "I've never had tuberculosis, haven't been around anyone sick with it, and have a healthy immune system.",
+        "topic": "Infectious exposure history"
+      },
+      {
+        "answer": "My father had a heart attack when he was sixty years old, but no one in my family had strokes or early heart disease.",
+        "topic": "Family cardiovascular history"
+      },
+      {
+        "answer": "I've never taken cholesterol pills before, and I'm worried about potential side effects and having to take medication for the rest of my life.",
+        "topic": "Concerns about cholesterol medication"
+      },
+      {
+        "answer": "I assumed my cholesterol was totally fine because I have never felt sick or had any symptoms.",
+        "topic": "Thoughts on the condition"
+      },
+      {
+        "answer": "I'm really scared that I'm headed down the exact same road as my dad, who had a sudden heart attack when he was only sixty.",
+        "topic": "Main concerns"
+      },
+      {
+        "answer": "I was hoping to leave with a realistic diet plan and something to help me finally kick the cigarettes before we talk about statins.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions like diabetes or high blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had surgery and I've never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter medicines, or dietary supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any allergies to medications or foods.",
+        "topic": "Allergies to medications"
+      },
+      {
+        "answer": "I drink socially on weekends, usually just two or three beers.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife.",
+        "topic": "Occupation and living situation"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 132/84 mmHg, heart rate is 78 beats per minute, respiratory rate is 14 breaths per minute, oxygen saturation is 98% on room air, and temperature is 36.7 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-appearing, mildly overweight male resting comfortably in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal and reactive to light, with no corneal arcus or xanthelasma identified.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy noted.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, and no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezes, rales, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender with no hepatomegaly, splenomegaly, or palpable masses.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Carotid, radial, femoral, and dorsalis pedis pulses are 2+ and symmetric bilaterally with no carotid or femoral bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No tendon xanthomas over the Achilles tendons or hands, and no eruptive xanthomas on the skin.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature without kyphosis or tenderness to palpation along the spine.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema observed in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Smooth, symmetric, normal-sized prostate without tenderness or palpable nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

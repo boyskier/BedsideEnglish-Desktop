@@ -7,7 +7,7 @@
   "age": 24,
   "gender": "male",
   "chief_complaint": "acute abdominal pain starting around belly button and moving to the right lower side",
-  "hpi_details": "24M presents with 18 hours of abdominal pain that began as a dull ache around his umbilicus and has since migrated to the right lower quadrant, becoming sharp and constant. Reports loss of appetite and mild nausea.",
+  "hpi_details": "24M with 18 hours of abdominal pain that began as a dull ache around the navel and moved overnight to the right lower quadrant; now constant, sharp, and 7/10, worse with walking and coughing. No appetite, mild nausea, no vomiting. Feels feverish today, without shaking chills. No diarrhea and no urinary symptoms. Never had this before.",
   "ideas": "thinks he has appendicitis or food poisoning",
   "concerns": "worried about appendix rupture and surgery",
   "expectations": "wants ultrasound/CT and pain relief",
@@ -52,37 +52,38 @@
   "clinical_knowledge": {
     "topic": "Acute Appendicitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Appendicitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes keeping the patient NPO, IV fluid resuscitation, IV analgesia, pre-operative antibiotics, and urgent surgical consultation for appendectomy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The early ache around the navel comes from the swollen appendix itself. The sharp pain in the right lower quadrant begins when the peritoneum becomes irritated.",
+      "Loss of appetite, migrating pain, localized tenderness, low fever, and a raised WBC together make appendicitis likely. CT confirms it and looks for perforation, abscess, and an appendicolith.",
+      "Standard management emphasizes keeping the patient NPO, IV fluid resuscitation, IV analgesia, one pre-operative antibiotic dose, and appendectomy within 24 hours."
     ],
     "diagnostic_clues": [
       "Chief Complaint: acute abdominal pain starting around belly button and moving to the right lower side",
-      "Key HPI features: 24M presents with 18 hours of abdominal pain that began as a dull ache around his umbilicus and has since migrated to the right lower quadrant, becoming sharp and constant. Reports loss of appetite and mild nausea.",
-      "Objective/Exam findings: Vitals: Temp 37.8C, HR 92, BP 122/76. Abdominal exam reveals localized tenderness and voluntary guarding at McBurney's point with a positive Rovsing's sign, no rebound or diffuse rigidity. Bloods: WBC 13,200 /uL with left shift. Abdominal CT with IV contrast shows a dilated, non-compressible appendix (9 mm) with periappendiceal fat stranding.",
+      "Key HPI features: 24M with 18 hours of abdominal pain that began as a dull ache around the navel and moved overnight to the right lower quadrant; now constant, sharp, and 7/10, worse with walking and coughing. No appetite, mild nausea, no vomiting. Feels feverish today, without shaking chills. No diarrhea and no urinary symptoms. Never had this before.",
+      "Objective/Exam findings: Vitals: Temp 37.8 C, HR 92, BP 122/76, RR 16, SpO2 99%. Lies still with hips slightly flexed. Marked tenderness and voluntary guarding at McBurney's point, positive Rovsing and psoas signs, no rebound or rigidity; rest of the abdomen non-tender. No flank tenderness; rectal exam normal. WBC 13,200/uL. Abdominal CT with IV contrast: 9 mm appendix with periappendiceal fat stranding, no abscess or perforation.",
       "Relevant background/PMH: No prior surgeries"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Appendicitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gastroenteritis without completing a comprehensive diagnostic workup."
+      "\"It must be food poisoning, because he ate a sandwich.\" Without vomiting or diarrhea, and with pain that moved, gastroenteritis is unlikely.",
+      "\"No rebound means no appendicitis.\" Rebound often comes late.",
+      "\"Antibiotics must continue for a week after surgery.\" They stop after the preoperative dose if the appendix was not perforated."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Diffuse rigidity or rebound tenderness — suggests perforation."
+      "Leaving out the testicular exam in a young man with lower abdominal pain.",
+      "Withholding pain relief until the surgeon has come.",
+      "Missing perforation: rigidity, spreading pain, tachycardia, or sudden relief followed by general pain.",
+      "Offering antibiotics alone without explaining recurrence and checking for an appendicolith."
     ],
     "management_principles": [
-      "Perform a focused abdominal exam (check McBurney point tenderness, Rovsing's sign, psoas sign)",
-      "Order CBC, CMP, and abdominal CT",
-      "Keep NPO, give IV fluids and analgesia, start pre-operative IV antibiotics, and refer urgently to general surgery for appendectomy"
+      "Titrated morphine, acetaminophen, ondansetron, NPO, and IV fluids.",
+      "Testicular exam and urinalysis.",
+      "Laparoscopic appendectomy within 24 hours, with one antibiotic dose within 60 minutes before the incision.",
+      "Antibiotics for 3-5 days only if the appendix is perforated.",
+      "Shared decision about antibiotics-first treatment; clear return advice."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In thin young adults, ultrasound can come first to avoid radiation; an unclear result still needs CT or MRI.",
+      "In women, a pregnancy test and ovarian causes come first.",
+      "With an abscess or phlegmon, antibiotics with drainage may come before surgery."
     ],
     "source_refs": [
       {
@@ -92,16 +93,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "24M presents with 18 hours of abdominal pain that began as a dull ache around his umbilicus and has since migrated to the right lower quadrant, becoming sharp and constant. Reports loss of appetite and mild nausea.",
-    "objective": "Vitals: Temp 37.8C, HR 92, BP 122/76. Abdominal exam reveals localized tenderness and voluntary guarding at McBurney's point with a positive Rovsing's sign, no rebound or diffuse rigidity. Bloods: WBC 13,200 /uL with left shift. Abdominal CT with IV contrast shows a dilated, non-compressible appendix (9 mm) with periappendiceal fat stranding.",
-    "assessment": "Acute uncomplicated appendicitis.",
-    "plan": "Perform a focused abdominal exam (check McBurney point tenderness, Rovsing's sign, psoas sign). Order CBC, CMP, and abdominal CT. Keep NPO, give IV fluids and analgesia, start pre-operative IV antibiotics, and refer urgently to general surgery for appendectomy. Counsel the patient on the diagnosis, the need for surgery, and return precautions."
+    "subjective": "24M with 18 hours of pain that began as a dull ache around the navel (3-4/10) and moved overnight to the right lower quadrant; now constant, sharp, 7/10. Worse with walking and coughing, slightly better lying still with knees bent. No appetite since yesterday, mild nausea, no vomiting. Feverish today, no shaking chills. Passed gas this morning, no diarrhea or blood. No urinary symptoms. No painkillers taken. No illness, surgery, medicines, or drug allergies. Not sexually active. College student living in an apartment. Fears that the appendix will burst and that he will need emergency surgery.",
+    "objective": "Vitals: Temp 37.8 C, HR 92, BP 122/76, RR 16, SpO2 99%. Lies still with hips slightly flexed. Marked tenderness and voluntary guarding at McBurney's point, positive Rovsing and psoas signs, no rebound or rigidity; rest of the abdomen non-tender. No flank tenderness; rectal exam normal. WBC 13,200/uL. Abdominal CT with IV contrast: 9 mm appendix with periappendiceal fat stranding, no abscess or perforation.",
+    "assessment": "Acute uncomplicated appendicitis: migrating pain, localized tenderness, WBC 13,200/uL, and CT without abscess or perforation.",
+    "plan": "1. Titrated IV morphine (0.1 mg/kg) and acetaminophen now, with ondansetron. He has had no pain relief yet, and it does not hide the diagnosis. 2. NPO and IV lactated Ringer's. General surgery now for laparoscopic appendectomy during this admission, within 24 hours. 3. Examine the testes before surgery. This has not been done, and testicular torsion in a young man can present as lower abdominal pain. Add a urinalysis and creatinine. 4. One dose of cefoxitin 2 g IV, or cefazolin 2 g plus metronidazole 500 mg IV, within 60 minutes before the incision. None after surgery if the appendix is not perforated; 3-5 days if it is. 5. Offer him the choice. Surgery cures it, usually with a short hospital stay. Antibiotics alone are possible because the CT shows no perforation or abscess, but up to 39% have it again within 5 years. Ask radiology about an appendicolith, which makes antibiotics fail more often. He decides after hearing both. 6. Answer his fear: the CT shows that the appendix has not burst, and surgery today or tomorrow is meant to prevent that. 7. Check vitals and the abdomen every 2-4 hours. Rigid abdomen, pain spreading everywhere, HR above 110, or falling blood pressure: call the surgeon at once, start piperacillin-tazobactam 4.5 g IV every 6 hours, and operate without delay. 8. Consent: infection, abscess, bleeding, change to open surgery. After surgery: walk and eat early, acetaminophen and ibuprofen, few or no opioids. 9. He lives in an apartment near campus: ask a friend or relative to stay for the first night, and write a letter for the college. Clinic visit in about 2 weeks with the pathology result. Return for fever, vomiting, increasing pain, or a red or draining wound."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Acute Appendicitis.",
-    "Formulate prioritized differential diagnosis for acute abdominal pain starting around belly button and moving to the right lower side",
-    "Select appropriate laboratory and imaging studies for general surgery",
-    "Implement evidence-based acute and long-term management strategies for Acute Appendicitis."
+    "Recognize appendicitis from migrating pain, loss of appetite, and localized tenderness.",
+    "Separate appendicitis from gastroenteritis, mesenteric adenitis, and testicular torsion in a young man.",
+    "Choose CT or ultrasound and read the result for perforation, abscess, and appendicolith.",
+    "Plan analgesia, one preoperative antibiotic dose, and appendectomy within 24 hours, and explain the antibiotics-first option."
   ],
   "teaching": {
     "diagnosis": "Acute Appendicitis",
@@ -163,6 +164,194 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/76",
+      "hr": 92,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "My lower right belly has been hurting really badly since yesterday.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about 18 hours ago, yesterday afternoon, and it has been getting steadily worse.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "At first it was a dull ache right around my belly button, but overnight it shifted down to the lower right side of my belly.",
+        "topic": "Location and migration of pain"
+      },
+      {
+        "answer": "No, it does not radiate to my back, shoulder, or down toward my groin.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It started as a dull ache, but now it is a constant, sharp pain.",
+        "topic": "Character of pain"
+      },
+      {
+        "answer": "Right now it is around a 7 out of 10. It was about a 3 or 4 when it started around my belly button.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "It hurts much more when I walk, cough, or move around. Lying completely still with my knees bent makes it a tiny bit better.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I have completely lost my appetite since yesterday and have not felt like eating anything.",
+        "topic": "Appetite changes"
+      },
+      {
+        "answer": "I felt mildly nauseous starting last night, but I have not actually vomited.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I have not had a bowel movement today, but I do not have diarrhea and there is no blood. I was able to pass gas this morning.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "I have been feeling somewhat warm and feverish today, but I have not had shaking chills.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, my skin and eyes look normal, and my urine is not dark nor are my stools pale.",
+        "topic": "Jaundice or stool color"
+      },
+      {
+        "answer": "No burning or pain when I urinate, no blood in my urine, and I do not have to pee more often than usual.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I have not felt lightheaded, dizzy, or like I might faint.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "No chest pain, shortness of breath, or cough.",
+        "topic": "Chest pain or shortness of breath"
+      },
+      {
+        "answer": "I just had a regular sandwich for lunch yesterday before this started; nothing greasy, spoiled, or unusual.",
+        "topic": "Recent meals and diet"
+      },
+      {
+        "answer": "No, I have not taken any ibuprofen, aspirin, or other pain relievers.",
+        "topic": "Pain medication use"
+      },
+      {
+        "answer": "No, I have never had an irregular heart rhythm, atrial fibrillation, or vascular disease.",
+        "topic": "Heart conditions or arrhythmia"
+      },
+      {
+        "answer": "No, I have never had abdominal pain like this before.",
+        "topic": "Prior similar episodes"
+      },
+      {
+        "answer": "I wonder if it could be appendicitis or maybe severe food poisoning. I am really worried that my appendix might burst and that I will need emergency surgery.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "I hope you can do a CT scan or ultrasound to find out what is wrong and give me something for the pain.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have no chronic medical conditions and have always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or other substances.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink occasionally with friends on weekends, but I have not had any alcohol in the past week.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a 24-year-old college student living in an apartment near campus.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has serious gastrointestinal problems, though my cousin had his appendix removed a few years ago.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I am not currently sexually active and have no history of sexually transmitted infections.",
+        "topic": "Sexual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/76 mmHg, heart rate 92 bpm, respiratory rate 16 breaths/min, body temperature 37.8 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Lying still in bed appearing uncomfortable with hips slightly flexed, alert and oriented, no severe distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Flat, symmetric contour with no surgical scars, distension, caput medusae, or rashes.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased, hypoactive bowel sounds throughout all four quadrants; no bruits heard.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanic to percussion throughout; no shifting dullness or hepatosplenomegaly.",
+        "maneuver": "abdominal_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Soft abdomen with marked localized tenderness and voluntary guarding in the right lower quadrant; other quadrants non-tender.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness and no involuntary muscular rigidity.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Positive McBurney point tenderness, positive Rovsing sign with right lower quadrant pain upon left lower quadrant palpation, and positive psoas sign.",
+        "maneuver": "appendicitis_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Negative Murphy sign with no tenderness or inspiratory arrest during deep palpation of the right upper quadrant.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone, no palpable mass, no tenderness on rectal shelf, and no gross blood on examining glove.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

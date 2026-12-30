@@ -1,0 +1,214 @@
+{
+  "python_source": "app/analysis/progress_report.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "error_stats": {},
+        "sessions": []
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_no_sessions",
+      "output_canon": "{\"has_data\":false,\"headline\":\"No progress report yet\",\"summary\":\"Complete at least two analyzed sessions to see improvement evidence.\",\"bullets\":[],\"session_count\":0,\"recent_average_score\":null,\"score_delta\":null,\"active_errors\":0,\"mastered_errors\":0}"
+    },
+    {
+      "args": {
+        "error_stats": {},
+        "sessions": [{
+          "mode": "encounter",
+          "clinical_reasoning_score": 7,
+          "grammar_score": 7,
+          "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":120.0}}",
+          "fluency_score": 7,
+          "professionalism_score": 7,
+          "created_at": "2026-08-01T10:00:00",
+          "medical_accuracy_score": 7
+        }]
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_single_session",
+      "output_canon": "{\"has_data\":true,\"headline\":\"Your clinical English is building evidence\",\"summary\":\"1 analyzed session(s). Recent average: 7.0/10.\",\"bullets\":[\"Keep practicing: trend metrics need more sessions before they become meaningful.\"],\"session_count\":1,\"recent_average_score\":7,\"score_delta\":null,\"active_errors\":0,\"mastered_errors\":0}"
+    },
+    {
+      "args": {
+        "error_stats": {},
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":110.0}}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-01T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":120.0}}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-05T10:00:00",
+            "medical_accuracy_score": 7
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 8,
+            "grammar_score": 8,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":130.0}}",
+            "fluency_score": 8,
+            "professionalism_score": 8,
+            "created_at": "2026-08-10T10:00:00",
+            "medical_accuracy_score": 8
+          }
+        ]
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_improving_trend",
+      "output_canon": "{\"has_data\":true,\"headline\":\"Your clinical English is improving\",\"summary\":\"3 analyzed session(s). Recent average: 7.0/10.\",\"bullets\":[\"Average practice score is up 2.0 points from your early sessions.\"],\"session_count\":3,\"recent_average_score\":7,\"score_delta\":2,\"active_errors\":0,\"mastered_errors\":0}"
+    },
+    {
+      "args": {
+        "error_stats": {},
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 8,
+            "grammar_score": 8,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":130.0}}",
+            "fluency_score": 8,
+            "professionalism_score": 8,
+            "created_at": "2026-08-01T10:00:00",
+            "medical_accuracy_score": 8
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":120.0}}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-05T10:00:00",
+            "medical_accuracy_score": 7
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":110.0}}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-10T10:00:00",
+            "medical_accuracy_score": 6
+          }
+        ]
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_declining_trend",
+      "output_canon": "{\"has_data\":true,\"headline\":\"Recent sessions show a dip to review\",\"summary\":\"3 analyzed session(s). Recent average: 7.0/10.\",\"bullets\":[\"Average practice score is down 2.0 points from your early sessions.\"],\"session_count\":3,\"recent_average_score\":7,\"score_delta\":-2,\"active_errors\":0,\"mastered_errors\":0}"
+    },
+    {
+      "args": {
+        "error_stats": {
+          "articles": 5,
+          "verb_tense": 3
+        },
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":110.0}}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-01T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":120.0}}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-05T10:00:00",
+            "medical_accuracy_score": 7
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 8,
+            "grammar_score": 8,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":130.0}}",
+            "fluency_score": 8,
+            "professionalism_score": 8,
+            "created_at": "2026-08-10T10:00:00",
+            "medical_accuracy_score": 8
+          }
+        ]
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_with_error_stats",
+      "output_canon": "{\"has_data\":true,\"headline\":\"Your clinical English is improving\",\"summary\":\"3 analyzed session(s). Recent average: 7.0/10.\",\"bullets\":[\"Average practice score is up 2.0 points from your early sessions.\"],\"session_count\":3,\"recent_average_score\":7,\"score_delta\":2,\"active_errors\":0,\"mastered_errors\":0}"
+    },
+    {
+      "args": {
+        "error_stats": {},
+        "sessions": [
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 6,
+            "grammar_score": 6,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":110.0}}",
+            "fluency_score": 6,
+            "professionalism_score": 6,
+            "created_at": "2026-08-01T10:00:00",
+            "medical_accuracy_score": 6
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 7,
+            "grammar_score": 7,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":120.0}}",
+            "fluency_score": 7,
+            "professionalism_score": 7,
+            "created_at": "2026-08-05T10:00:00",
+            "medical_accuracy_score": 7
+          },
+          {
+            "mode": "encounter",
+            "clinical_reasoning_score": 8,
+            "grammar_score": 8,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":130.0}}",
+            "fluency_score": 8,
+            "professionalism_score": 8,
+            "created_at": "2026-08-10T10:00:00",
+            "medical_accuracy_score": 8
+          },
+          {
+            "mode": "survival",
+            "clinical_reasoning_score": 9,
+            "grammar_score": 9,
+            "raw_claude_response": "{\"fluency_metrics\":{\"filler_rate\":2.0,\"words_per_minute\":140.0}}",
+            "fluency_score": 9,
+            "professionalism_score": 9,
+            "created_at": "2026-08-11T10:00:00",
+            "medical_accuracy_score": 9
+          }
+        ]
+      },
+      "fn": "build_progress_report",
+      "project": "",
+      "id": "report_ignores_everyday_sessions",
+      "output_canon": "{\"has_data\":true,\"headline\":\"Your clinical English is improving\",\"summary\":\"3 analyzed session(s). Recent average: 7.0/10.\",\"bullets\":[\"Average practice score is up 2.0 points from your early sessions.\"],\"session_count\":3,\"recent_average_score\":7,\"score_delta\":2,\"active_errors\":0,\"mastered_errors\":0}"
+    }
+  ],
+  "case_count": 6,
+  "module": "progress_report"
+}

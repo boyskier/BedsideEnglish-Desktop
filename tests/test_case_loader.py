@@ -17,6 +17,10 @@ NON_ENCOUNTER_FOLDERS = {
     "teachback",            # teachback_tab
     "follow_up",            # LOG-10 / UI-09
     "team_communication",   # UI-10
+    # Nursing track: not an encounter system. Its cases are listed by
+    # app.analysis.nursing_track.load_cards() (covered in tests/test_nursing_track.py)
+    # and gated by config.NURSING_TRACK_ENABLED; the picker screen sits on top of that.
+    "nursing",
 }
 
 

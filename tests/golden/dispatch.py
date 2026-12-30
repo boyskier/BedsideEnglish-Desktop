@@ -120,6 +120,23 @@ MODULES: dict[str, str] = {
     "reconnect_policy": "app.voice.reconnect_policy",
     "learning_roadmap": "app.analysis.learning_roadmap",
     "phase_tracker": "app.analysis.phase_tracker",
+    # `current_*` vectors come from CurrentTrackContractTest.kt (captured at
+    # Android a39adacf): camelCase Kotlin function names, so every case goes
+    # through an override below. Six files, three nursing modules.
+    "current_nursing_track": "app.analysis.nursing_track",
+    "current_nursing_content": "app.analysis.nursing_track",
+    "current_nursing_signals": "app.analysis.nursing_signals",
+    "current_nursing_scorecard": "app.analysis.nursing_scorecard",
+    "current_nursing_verdict": "app.analysis.nursing_scorecard",
+    "current_nursing_progress": "app.analysis.nursing_scorecard",
+    "current_free_talk": "app.analysis.free_talk",
+    "current_free_talk_guard": "app.analysis.free_talk",
+    "current_track_routing": "app.analysis.score_domains",
+    # Korean CPX track, same contract test. Four files, two modules.
+    "current_kmle_content": "app.analysis.kmle_cpx",
+    "current_kmle_patient": "app.analysis.kmle_cpx",
+    "current_kmle_session": "app.analysis.kmle_cpx",
+    "current_kmle_scorecard": "app.analysis.kmle_cpx_scorecard",
 }
 
 
@@ -535,6 +552,10 @@ def _evaluation_result(module: Any, args: dict) -> Any:
     """
     result = module.to_evaluation_result(**args)
     metrics = result.get("fluency_metrics")
+    # `nursing_scorecard_json` postdates these vectors (Android d900d301) and the
+    # exporter's projection never included it; it is "{}" for every recorded
+    # session anyway. The card itself is pinned by current_nursing_scorecard.
+    result = {k: v for k, v in result.items() if k != "nursing_scorecard_json"}
     return {
         **result,
         "corrections": [c.as_dict() for c in result["corrections"]],
@@ -2333,6 +2354,345 @@ def _transfer_prompt(module: Any, args: dict) -> Any:
         args["pattern_id"],
     ).as_dict()
 
+# ── current_* : Nursing track, Free Talk, track routing ─────────────────────
+def _java_string_hash(text: str) -> int:
+    """`java.lang.String.hashCode()` — over UTF-16 code units, wrapping at 32 bits."""
+    h = 0
+    data = text.encode("utf-16-be", "surrogatepass")
+    for index in range(0, len(data), 2):
+        h = (31 * h + ((data[index] << 8) | data[index + 1])) & 0xFFFFFFFF
+    return h
+
+
+def _java_hash_order(value: Any) -> Any:
+    """Re-key dicts into the order a JVM `HashMap<String, _>` iterates them.
+
+    `NursingScorecard.toJson` builds an `org.json.JSONObject`, which on the JVM
+    (where the vectors were captured) is HashMap-backed, and the exporter
+    recorded keys in that iteration order rather than sorting them. The order is
+    a property of the JVM's map, not of the port — on a device the same object
+    is insertion-ordered — so the desktop's insertion-ordered dict is permuted
+    here to match instead of teaching production code a hash function.
+
+    HashMap iterates buckets in index order; a bucket keeps insertion order
+    (no bucket here approaches the 8-entry treeify threshold). The table starts
+    at 16 and doubles whenever the size passes 0.75 of capacity.
+    """
+    if isinstance(value, list):
+        return [_java_hash_order(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    capacity = 16
+    while len(value) > capacity * 0.75:
+        capacity *= 2
+
+    def bucket(key: str) -> int:
+        h = _java_string_hash(key)
+        return (h ^ (h >> 16)) & (capacity - 1)
+
+    keys = sorted(value, key=bucket)  # stable: insertion order within a bucket
+    return {key: _java_hash_order(value[key]) for key in keys}
+
+
+def _nursing_card(card: Any) -> Any:
+    if card is None:
+        return None
+    return {
+        "id": card.id, "title": card.title, "description": card.description,
+        "taskFamily": card.task_family, "difficulty": card.difficulty,
+        "assetPath": card.asset_path, "pathways": list(card.pathways),
+        "counterpart": card.counterpart, "stationMinutes": card.station_minutes,
+    }
+
+
+def _nursing_parse_pathways(module: Any, args: dict) -> Any:
+    return module.parse_pathways(args["raw"])
+
+
+def _nursing_framework_and_counterpart(module: Any, args: dict) -> Any:
+    case = args["case"]
+    family = case.get("nursing_task", "")
+    counterpart = module.counterpart_of(case)
+    return {
+        "framework": module.framework_of(case),
+        "counterpart": counterpart,
+        "rank": module.task_family_rank(family),
+        "scoringNote": module.scoring_note(case),
+        "rules": module.live_role_play_rules(counterpart, family),
+    }
+
+
+def _nursing_card_from(module: Any, args: dict) -> Any:
+    return _nursing_card(module.card_from(args["row"]))
+
+
+def _nursing_assessment_contract(module: Any, args: dict) -> Any:
+    """`args["eval"]` holds the metrics in the JVM HashMap order Kotlin iterated
+    them in, and Python's json keeps that order on load — so the port, which
+    lists metric keys in the order it is given, reproduces the recorded string."""
+    return module.assessment_contract(args["case"], args["eval"])
+
+
+def _nursing_is_learner_role(module: Any, args: dict) -> Any:
+    return module.is_learner_role(args["role"])
+
+
+def _nursing_analyze(module: Any, args: dict) -> Any:
+    result = module.analyze(
+        [(role, text) for role, text in args["transcript"]],
+        args["family"], args["counterpart"], args.get("urgency", ""),
+    )
+    return {
+        "checks": [
+            {"id": c.id, "label": c.label, "passed": c.passed, "detail": c.detail, "tip": c.tip}
+            for c in result.checks
+        ],
+        "jargon": [{"term": j.term, "plain": j.plain, "count": j.count} for j in result.jargon],
+        "softeners": dict(result.softeners),
+        "learnerWords": result.learner_words,
+        "counterpartWords": result.counterpart_words,
+        "talkShare": result.talk_share,
+    }
+
+
+def _nursing_scaled(module: Any, args: dict) -> Any:
+    return module.oet_scaled_estimate(args["raw"])
+
+
+def _nursing_grade(module: Any, args: dict) -> Any:
+    return module.oet_grade(args["scaled"])
+
+
+def _nursing_normalize_status(module: Any, args: dict) -> Any:
+    return module.normalize_status(args["raw"])
+
+
+def _nursing_build(module: Any, args: dict) -> Any:
+    card = module.build(
+        args["case"], args["analysis"], [(role, text) for role, text in args["transcript"]]
+    )
+    return _java_hash_order(module.to_json(card))
+
+
+def _nursing_verdict(module: Any, args: dict) -> Any:
+    """Kotlin builds one synthetic 0-100 criterion and at most one safety flag."""
+    criteria = [module.Criterion("a", "A", float(args["score"]), 100, "")]
+    severity = args.get("severity") or ""
+    flags = [module.SafetyFlag("Synthetic", severity, "")] if severity else []
+    verdict = module.verdict(
+        args["framework"], criteria, None, args.get("taskCompletion"), flags, args["learnerWords"]
+    )
+    return {"level": verdict.level, "headline": verdict.headline}
+
+
+def _nursing_progress(module: Any, args: dict) -> Any:
+    attempts = [
+        module.Attempt(row["caseId"], row["createdAt"], row["scorecardJson"])
+        for row in args["attempts"]
+    ]
+    progress = module.progress_by_case(attempts)
+    return {
+        "progress": {
+            case_id: {
+                "attempts": p.attempts, "lastLevel": p.last_level,
+                "lastOetGrade": p.last_oet_grade, "lastOetScaled": p.last_oet_scaled,
+                "bestOetScaled": p.best_oet_scaled, "label": module.progress_label(p),
+            }
+            for case_id, p in progress.items()
+        },
+        "recent": module.recent_oet_estimate(attempts),
+    }
+
+
+def _free_talk_is(module: Any, args: dict) -> Any:
+    return module.is_free_talk(args["case"])
+
+
+def _free_talk_prompt(module: Any, args: dict) -> Any:
+    return module.build_prompt(args["case"], args["topic"])
+
+
+def _free_talk_share(module: Any, args: dict) -> Any:
+    share = module.compute_talk_share(args["transcript"])
+    if share is None:
+        return None
+    return {
+        "learnerWords": share.learner_words, "learnerTurns": share.learner_turns,
+        "partnerWords": share.partner_words, "partnerTurns": share.partner_turns,
+        "longestLearnerTurnWords": share.longest_learner_turn_words,
+        "longPartnerTurns": share.long_partner_turns,
+        "learnerShare": share.learner_share,
+        "avgLearnerWordsPerTurn": share.avg_learner_words_per_turn,
+        "avgPartnerWordsPerTurn": share.avg_partner_words_per_turn,
+    }
+
+
+def _free_talk_note(module: Any, args: dict) -> Any:
+    return module.analysis_note(args["case"], args["transcript"])
+
+
+def _free_talk_guard(module: Any, args: dict) -> Any:
+    """One fresh guard per case, fed every recorded partner turn in order."""
+    guard = module.BrevityGuard()
+    notes = [guard.on_partner_turn(turn) for turn in args["turns"]]
+    return {"notes": notes, "nudgesSent": guard.nudges_sent}
+
+
+def _routing_experience(module: Any, args: dict) -> Any:
+    from app import practice_experience
+
+    from_storage = getattr(practice_experience, "from_storage", None)
+    if from_storage is None:
+        raise NotImplementedError("app.practice_experience has no 'from_storage'")
+    return from_storage(args["raw"])
+
+
+def _routing_domain(module: Any, args: dict) -> Any:
+    return module.infer_analysis_domain(mode=args["mode"])
+
+
+def _routing_is_kmle_session(module: Any, args: dict) -> Any:
+    """Korean CPX routing lives in the KMLE port, not in score_domains."""
+    try:
+        kmle_cpx = importlib.import_module("app.analysis.kmle_cpx")
+    except ImportError as exc:
+        raise NotImplementedError(f"app.analysis.kmle_cpx is missing: {exc}") from exc
+    return kmle_cpx.is_kmle_session(args["mode"], args["analysisDomain"])
+
+
+# ── current_kmle_* : Korean CPX track ───────────────────────────────────────
+def _kmle_capture_common() -> Any:
+    """The `common.json` the content vectors were captured against.
+
+    `parsePresentationAndCasePool` read the rubric from disk and recorded only the
+    presentation and the index, so its checklist depends on a file that has since
+    changed (the ICE lines were rewritten, PPI moved to the exam's 4-level scale).
+    The compose vectors of the same capture run recorded that rubric as an
+    argument; reading it from there replays the content vectors against the bytes
+    Kotlin actually saw instead of against today's `data/`.
+    """
+    from tests.golden import runner
+
+    return runner.load_module("current_kmle_session")["cases"][0]["args"]["common"]
+
+
+def _kmle_content(module: Any, args: dict) -> Any:
+    presentation = module.parse_presentation(args["presentation"])
+    index = module.parse_case_index(args["index"])
+    common = module.parse_common(_kmle_capture_common())
+    return {
+        "id": presentation.id,
+        "title": presentation.title,
+        "category": presentation.category,
+        "doorComplaint": presentation.door_complaint,
+        "caseIds": module.case_pool(presentation, index),
+        "scoreCaseMustAsk": presentation.score_case_must_ask,
+        "checklist": [
+            {
+                "key": section.key,
+                "label": section.label,
+                "items": [
+                    {
+                        "key": ci.key, "text": ci.item.text, "say": ci.item.say,
+                        "critical": ci.item.key, "conditional": ci.item.conditional,
+                        "tags": list(ci.item.tags),
+                    }
+                    for ci in section.items
+                ],
+            }
+            for section in module.checklist(common, presentation, 45, "female")
+        ],
+    }
+
+
+def _kmle_applies(module: Any, args: dict) -> Any:
+    item = module.Item("x", "항목", applies=args["condition"])
+    return module.applies(item, args["age"], args["gender"])
+
+
+def _kmle_compose(module: Any, args: dict) -> Any:
+    import json
+
+    result = module.compose_case_json(
+        args["base"], args["presentation"], args["common"], args["doorComplaint"], args["speaker"],
+    )
+    session = module.session_case(result)
+    return {
+        # JSONObject is HashMap-backed on the JVM used by this exporter.
+        # Reproduce its serialized key order without dropping any content.
+        "case": _java_hash_order(json.loads(result)),
+        "patientPrompt": module.build_patient_prompt(result),
+        "doorNote": session.door_note,
+        "sessionTitle": module.session_title(
+            session.presentation, session.age, session.gender, session.door_complaint,
+        ),
+    }
+
+
+def _kmle_status_and_credit(module: Any, args: dict) -> Any:
+    status = module.normalize_status(args["raw"])
+    return {"status": status, "credit": module.credit(status), "label": module.status_label(status)}
+
+
+def _kmle_ppi_credit(module: Any, args: dict) -> Any:
+    return module.ppi_credit(args["score"])
+
+
+def _kmle_percent_of(module: Any, args: dict) -> Any:
+    return module.percent_of(args["credits"])
+
+
+def _kmle_build(module: Any, args: dict) -> Any:
+    """The card reduced to the fields `cpxCard` exported at capture time.
+
+    The stored strings are what production passes, so the recorded maps go back
+    through `to_json` first. Fields the card has gained since (override marks, the
+    PPI level name and scale, the scope label, the problem sheet) are not in the
+    vector and are pinned by tests/test_kmle_cpx_scorecard.py instead.
+    """
+    from app.analysis import org_json
+
+    card = module.build(org_json.to_json(args["case"]), org_json.to_json(args["response"]))
+    return {
+        "presentationTitle": card.presentation_title,
+        "doorNote": card.door_note,
+        "disclaimer": card.disclaimer,
+        "overall": card.overall,
+        "locked": card.locked,
+        "sections": [
+            {
+                "key": s.key, "label": s.label, "weight": s.weight, "percent": s.percent,
+                "items": [
+                    {
+                        "key": i.key, "section": i.section, "text": i.text, "say": i.say,
+                        "critical": i.critical, "status": i.status, "evidence": i.evidence,
+                    }
+                    for i in s.items
+                ],
+            }
+            for s in card.sections
+        ],
+        "ppi": [
+            {"id": p.id, "label": p.label, "description": p.description, "score": p.score, "comment": p.comment}
+            for p in card.ppi
+        ],
+        "content": [
+            {"id": c.id, "label": c.label, "description": c.description, "rating": c.rating, "comment": c.comment}
+            for c in card.content
+        ],
+        "studentDiagnosis": card.student_diagnosis,
+        "actualDiagnosis": card.actual_diagnosis,
+        "safetyFlags": [
+            {"issue": f.issue, "severity": f.severity, "quote": f.quote} for f in card.safety_flags
+        ],
+        "summary": card.summary,
+        "strengths": list(card.strengths),
+        "improvements": list(card.improvements),
+        "modelLines": [{"situation": m.situation, "better": m.better} for m in card.model_lines],
+        "missedKeyItems": [i.key for i in card.missed_key_items],
+    }
+
+
 def _soap_subjective_arg(fn: str) -> Callable[[Any, dict], Any]:
     """Kotlin records the raw JSON *text* it fed to `JSONObject(...)`.
 
@@ -2527,6 +2887,33 @@ OVERRIDES: dict[tuple[str, str], Callable[[Any, dict], Any]] = {
     ("redo_transfer", "select_redo_targets"): _redo_targets,
     ("redo_transfer", "select_redo_targets_default"): _redo_targets_default,
     ("redo_transfer", "build_transfer_prompt"): _transfer_prompt,
+    ("current_nursing_track", "parsePathways"): _nursing_parse_pathways,
+    ("current_nursing_track", "frameworkAndCounterpart"): _nursing_framework_and_counterpart,
+    ("current_nursing_track", "cardFrom"): _nursing_card_from,
+    ("current_nursing_content", "assessmentContract"): _nursing_assessment_contract,
+    ("current_nursing_signals", "isLearnerRole"): _nursing_is_learner_role,
+    ("current_nursing_signals", "analyze"): _nursing_analyze,
+    ("current_nursing_scorecard", "oetScaledEstimate"): _nursing_scaled,
+    ("current_nursing_scorecard", "oetGrade"): _nursing_grade,
+    ("current_nursing_scorecard", "normalizeStatus"): _nursing_normalize_status,
+    ("current_nursing_scorecard", "build"): _nursing_build,
+    ("current_nursing_verdict", "verdict"): _nursing_verdict,
+    ("current_nursing_progress", "progressByCaseAndRecentEstimate"): _nursing_progress,
+    ("current_free_talk", "isFreeTalk"): _free_talk_is,
+    ("current_free_talk", "buildPrompt"): _free_talk_prompt,
+    ("current_free_talk", "computeTalkShare"): _free_talk_share,
+    ("current_free_talk", "analysisNote"): _free_talk_note,
+    ("current_free_talk_guard", "BrevityGuard.onPartnerTurn"): _free_talk_guard,
+    ("current_track_routing", "PracticeExperience.fromStorage"): _routing_experience,
+    ("current_track_routing", "inferAnalysisDomain"): _routing_domain,
+    ("current_track_routing", "isKmleSession"): _routing_is_kmle_session,
+    ("current_kmle_content", "parsePresentationAndCasePool"): _kmle_content,
+    ("current_kmle_patient", "applies"): _kmle_applies,
+    ("current_kmle_session", "composeCaseAndPatientPrompt"): _kmle_compose,
+    ("current_kmle_scorecard", "normalizeStatusAndCredit"): _kmle_status_and_credit,
+    ("current_kmle_scorecard", "ppiCredit"): _kmle_ppi_credit,
+    ("current_kmle_scorecard", "percentOf"): _kmle_percent_of,
+    ("current_kmle_scorecard", "build"): _kmle_build,
 }
 
 

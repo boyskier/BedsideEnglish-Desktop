@@ -7,18 +7,20 @@
   "age": 35,
   "gender": "male",
   "chief_complaint": "chronic diarrhea, severe weight loss, and oral thrush",
-  "hpi_details": "35M presents with a 2-month history of non-bloody watery diarrhea, extreme fatigue, and a 20-pound weight loss. He also complains that his mouth hurts and he has thick white patches on his tongue and inner cheeks.",
+  "hpi_details": "35M presents with a 2-month history of daily, large-volume, non-bloody watery diarrhea, 5-6 times a day and 2-3 times at night, with mild cramps, extreme fatigue, and a 20-pound weight loss. He has had low fevers off and on and drenching night sweats for the past month. His mouth is painful, with thick white patches on the tongue and inner cheeks, and swallowing hurts a lot. He is lightheaded on standing and passes little, dark urine. No cough, breathlessness, or vision problems. No recent travel or antibiotics.",
   "ideas": "thinks he has a bad stomach bug",
   "concerns": "terrified about his rapid weight loss",
   "expectations": "wants a cure for his diarrhea",
-  "pmh": "None",
+  "pmh": "No known chronic illness, surgery, or hospital stay. No HIV test result is known. No drug allergies.",
   "medications": "None",
-  "social_hx": "History of IV drug use, multiple sexual partners",
+  "social_hx": "Injected drugs and shared needles in the past, not recently. Several sexual partners in recent years, condoms not always used. Smokes half a pack a day for 10 years. Two or three beers on an occasional weekend. Retail clerk, lives alone.",
   "clinical_knowledge": {
-    "topic": "Advanced HIV Infection (AIDS)",
+    "topic": "Suspected Advanced HIV Infection (AIDS) with Chronic Diarrhea and Oral Thrush evaluation and management",
     "core_concepts": [
-      "Oral candidiasis (thrush) in a young, otherwise healthy adult without recent antibiotics is a major red flag for severe immunosuppression (HIV).",
-      "Chronic diarrhea and wasting are AIDS-defining conditions."
+      "Oral thrush in a young adult without recent antibiotics, inhaled steroids, or diabetes suggests a weak immune system, first of all HIV.",
+      "Chronic diarrhea in advanced HIV is often an opportunistic infection. Cryptosporidium and Microsporidia cause large watery stools, usually with CD4 below 100.",
+      "Esophageal candidiasis and wasting syndrome are AIDS-defining. Oral thrush alone is not.",
+      "Weeks of watery diarrhea lead to loss of water, potassium, magnesium, and bicarbonate."
     ],
     "diagnostic_clues": [
       "Oral thrush",
@@ -26,17 +28,29 @@
       "Weight loss"
     ],
     "common_misconceptions": [
-      "Treating the thrush without investigating the underlying cause of immunosuppression."
+      "\"Treat the thrush and he is done.\" The thrush is a sign of the disease behind it.",
+      "\"HIV itself explains the diarrhea.\" This is accepted only after infections are excluded.",
+      "\"A routine stool parasite test finds everything.\" Cryptosporidium and Microsporidia often need to be ordered by name.",
+      "\"HIV testing needs a long discussion with a specialist first.\" Any doctor can offer it, with simple consent."
     ],
     "dangerous_errors": [
-      "Failing to offer HIV testing in patients presenting with opportunistic infections."
+      "Not offering an HIV test.",
+      "Missing low potassium or phosphate, or feeding a wasted patient at full calories on day 1.",
+      "Giving loperamide before C. difficile and invasive infection are excluded.",
+      "Starting antiretroviral treatment without looking for TB and cryptococcal infection.",
+      "Telling family or friends about the HIV test."
     ],
     "management_principles": [
-      "HIV screening (4th gen Ag/Ab test), CD4 count, viral load, treat opportunistic infections, initiate ART when appropriate."
+      "Fluids and electrolytes first, with ECG.",
+      "HIV antigen/antibody test today, then RNA and CD4 count.",
+      "Named stool tests, blood cultures, and endoscopy if they are negative.",
+      "Fluconazole 200 mg a day for 14-21 days for esophageal disease.",
+      "Prophylaxis by CD4 count and early antiretroviral treatment with Infectious Diseases."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If the HIV test is negative, repeat it with HIV RNA, then look for celiac disease, inflammatory bowel disease, hyperthyroidism, cancer, and other immune problems.",
+      "Nitazoxanide may be added for Cryptosporidium, but it works poorly without immune recovery.",
+      "Simple oral thrush without pain on swallowing needs only 7-14 days of treatment."
     ],
     "source_refs": [
       {
@@ -46,23 +60,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "35M with chronic diarrhea, significant weight loss, and painful white oral plaques.",
-    "objective": "Cachectic. Oropharynx shows thick white removable plaques on erythematous bases (Candidiasis).",
-    "assessment": "Suspected advanced HIV infection (AIDS) with oral candidiasis and HIV enteropathy/wasting.",
-    "plan": "Offer and perform HIV 1/2 Ag/Ab screening. Start oral Fluconazole for thrush. Order stool studies for opportunistic pathogens (Cryptosporidium, MAC). Infectious disease consult."
+    "subjective": "35M with 2 months of large-volume watery diarrhea (5-6 a day, 2-3 at night), 20-pound weight loss, exhaustion, low fevers, and a month of drenching night sweats. Painful white patches in the mouth and marked pain on swallowing. Lightheaded on standing, little dark urine. No blood in stool, cough, breathlessness, vision change, travel, or recent antibiotics. Past injection drug use with shared needles; several partners, condoms not always used; never tested for HIV as far as he knows. No medicines or allergies. Smokes half a pack a day; lives alone. Thinks it is a stomach bug; terrified by the weight loss.",
+    "objective": "BP 108/70, HR 88, RR 16, temperature 37.3°C, SpO2 98%. Cachectic with temporal wasting. Dry mouth, poor skin turgor. Thick white plaques on the tongue and cheeks that scrape off to a raw red base. Several nontender, mobile neck nodes on both sides. Mild conjunctival pallor. Lungs and heart normal. Abdomen scaphoid, hyperactive bowel sounds, mild diffuse tenderness, no guarding or rebound. Watery stool, negative for occult blood. Old needle marks at both elbows, no skin infection. No blood tests yet.",
+    "assessment": "Suspected advanced HIV infection, not yet tested: oral thrush without another reason, wasting, a month of night sweats, enlarged neck nodes, and past exposure through needles and sex. Marked pain on swallowing suggests that the Candida infection also involves the esophagus. The 2-month watery diarrhea is probably an opportunistic infection of the small bowel (Cryptosporidium, Microsporidia, Cystoisospora, Giardia, MAC); CMV and C. difficile must also be excluded. HIV itself is accepted as the cause only when these tests are negative. He is dehydrated and at high risk of low potassium and of refeeding syndrome. DDx: disseminated TB, lymphoma, inflammatory bowel disease, celiac disease, hyperthyroidism.",
+    "plan": "1. Admit today with contact precautions: dehydration, severe wasting, and lives alone. Measure lying and standing BP, weight, urine output, and stool volume. 2. Balanced crystalloid 1 L IV over 2-4 hours, then by standing BP and urine; oral rehydration solution as he can swallow. 3. Blood now: sodium, potassium, magnesium, phosphate, bicarbonate, creatinine, glucose, CBC, liver tests, lactate, and an ECG. Replace low potassium and magnesium with ECG monitoring. 4. HIV antigen/antibody test today, in private and with his consent: \"With these white patches and the weight loss, I'm worried about your immune system. I'd like to test you for HIV today. If it is positive, there is good treatment.\" Add HIV RNA, CD4 count, and resistance test if positive. 5. Stool: bacterial culture or PCR panel, C. difficile, ova and parasites, Giardia antigen, and by name Cryptosporidium, Cyclospora, Cystoisospora, and Microsporidia, because a routine parasite test can miss them. Blood cultures, including mycobacterial cultures. If all are negative or CD4 is below 100: colonoscopy with biopsies for CMV, and upper endoscopy. 6. Fluconazole 200 mg by mouth once a day (IV if he cannot swallow) for 14-21 days for probable esophageal candidiasis, after checking the QT interval and liver tests. Endoscopy if swallowing is not better after 7 days. 7. Feeding: thiamine 100 mg before the first calories and then daily; start low (about 10-20 kcal/kg on day 1) and build up over several days with a dietitian. Potassium, phosphate, and magnesium every day for the first week. 8. Loperamide only after C. difficile and invasive infection are excluded. 9. If HIV is confirmed: chest X-ray and TB test, cryptococcal antigen, hepatitis B and C, syphilis, and toxoplasma IgG before antiretroviral treatment (ART). Trimethoprim-sulfamethoxazole double strength once a day if CD4 is below 200. Dilated eye exam if CD4 is below 50 or vision changes. 10. Infectious Diseases review today. ART early, usually within 2 weeks, but later if TB or cryptococcal meningitis is found. ART is also the main treatment for Cryptosporidium and Microsporidia. 11. Call the senior doctor or ICU for systolic BP below 90, potassium below 3.0 mEq/L, heart rhythm change, confusion, severe belly pain, bloody stool, or new breathlessness. 12. Harm reduction without blame: condoms, never share needles, naloxone and treatment for drug use if he wants it. Offer help with telling partners so that they can be tested and offered PrEP. HIV clinic within 1 week of discharge."
   },
   "learning_objectives": [
-    "Recognize oral thrush in an adult as a potential indicator of HIV infection."
+    "Recognize thrush with wasting as a reason to test for HIV today",
+    "Ask for HIV test consent in plain, kind words",
+    "Order stool tests by name and treat dehydration first",
+    "Plan the checks needed before starting antiretroviral treatment"
   ],
   "teaching": {
-    "diagnosis": "Advanced HIV (AIDS) with Opportunistic Infections",
-    "one_liner": "Young adult with severe weight loss, chronic diarrhea, and oral candidiasis highly suspicious for advanced HIV.",
+    "diagnosis": "Suspected Advanced HIV Infection (AIDS) with Chronic Diarrhea and Oral Thrush",
+    "one_liner": "Young adult with thrush, painful swallowing, wasting, and 2 months of watery diarrhea: test for HIV today, rehydrate, and look for the infection behind the diarrhea.",
     "differentials": [
       "Inflammatory Bowel Disease",
       "Hyperthyroidism"
     ],
     "red_flags": [
-      "Opportunistic infections"
+      "Lightheaded on standing with little dark urine — serious fluid and potassium loss",
+      "Pain on swallowing with thrush — esophageal candidiasis, or CMV or herpes ulcers",
+      "Severe belly pain, blood in stool, or a swollen abdomen — CMV colitis or perforation",
+      "New headache, confusion, vision change, or breathlessness — cryptococcal meningitis, CMV retinitis, or Pneumocystis pneumonia",
+      "Swelling, weakness, or irregular pulse after feeding starts — refeeding syndrome"
     ],
     "must_ask": [
       {
@@ -124,6 +145,218 @@
           "shortness of breath",
           "vision"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "108/70",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 37.3
+    },
+    "history": [
+      {
+        "answer": "I've had severe diarrhea that just won't stop for the past two months, and I've lost a shocking amount of weight.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started around two months ago and has been going on continuously every single day without any breaks.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "Five or six times a day. It's a lot, and it's just water. It isn't oily or greasy.",
+        "topic": "Stool frequency and character"
+      },
+      {
+        "answer": "No, I have never seen any blood or mucus in the toilet or on the toilet paper.",
+        "topic": "Blood or mucus in stool"
+      },
+      {
+        "answer": "Yes, it wakes me up from my sleep two or three times every night with an urgent need to run to the bathroom.",
+        "topic": "Nocturnal diarrhea"
+      },
+      {
+        "answer": "I get mild cramping all over my stomach right before I have to go, but it eases up afterward and I don't feel like I still have to push when I'm done.",
+        "topic": "Abdominal pain and tenesmus"
+      },
+      {
+        "answer": "I have had low fevers off and on, and I've been waking up drenched in night sweats several nights a week for the past month.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "My mouth is very dry, I feel lightheaded whenever I stand up fast, and I'm peeing much less than usual and it's very dark.",
+        "topic": "Dehydration symptoms"
+      },
+      {
+        "answer": "I haven't eaten any raw meat, seafood, or buffet food, and nobody I know or live near has had any stomach issues.",
+        "topic": "Suspect food and sick contacts"
+      },
+      {
+        "answer": "No, I haven't traveled out of town, gone hiking or camping, or drunk any unfiltered or stream water.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "No, I haven't taken any antibiotics, started any new medications, or been admitted to the hospital recently.",
+        "topic": "Recent medications and antibiotics"
+      },
+      {
+        "answer": "I've lost about 20 pounds over these past two months without trying at all, and all my clothes are falling off me.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "No, avoiding milk or bread doesn't change anything; everything I eat or drink turns right into watery diarrhea.",
+        "topic": "Dietary triggers"
+      },
+      {
+        "answer": "I am stressed because of how sick I feel, but this isn't from stress, and I never get constipated.",
+        "topic": "Stress and bowel pattern"
+      },
+      {
+        "answer": "My joints don't ache, my eyes aren't red, and I don't have a new rash. But my mouth really hurts.",
+        "topic": "Extraintestinal symptoms"
+      },
+      {
+        "answer": "No, my heart doesn't race, and heat doesn't bother me more than other people.",
+        "topic": "Thyroid and flushing symptoms"
+      },
+      {
+        "answer": "It hurts a lot to eat or swallow, and I have these thick white creamy patches all over my tongue and inside both cheeks.",
+        "topic": "Oral symptoms"
+      },
+      {
+        "answer": "I've been feeling completely drained and exhausted all day long, but I haven't had a persistent cough, trouble breathing, or vision problems.",
+        "topic": "Other opportunistic symptoms"
+      },
+      {
+        "answer": "I used to shoot up, and I shared needles with other people. I haven't done that in a long time.",
+        "topic": "Substance use and needle sharing"
+      },
+      {
+        "answer": "I've been with several people over the past few years, and we didn't always use condoms. I've never had an HIV test that I know of.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I thought I caught a really bad stomach bug, or maybe a parasite my body can't get rid of.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am terrified by how fast I'm losing weight and how weak I am getting; I feel like my body is wasting away.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I really hope you can find out what is causing this, stop the diarrhea, and help me regain my strength.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "No, I've never been told I have a long-term illness. No diabetes, no high blood pressure, no bowel disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never been admitted to a hospital before.",
+        "topic": "Past surgery and hospitalizations"
+      },
+      {
+        "answer": "I'm not taking any prescription drugs, over-the-counter medications, or herbal supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I smoke about half a pack of cigarettes a day and have smoked for the past ten years.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I only have two or three beers on the weekend once in a while.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I work as a retail clerk at a local shop and live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had bowel disease, colon cancer, or thyroid problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient appears chronically ill, fatigued, and visibly cachectic with temporal wasting.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 108/70 mmHg, heart rate 88 beats per minute, respiratory rate 16 breaths per minute, temperature 37.3°C, SpO2 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor noted bilaterally; sclerae are non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Dry oral mucosa with thick, white, curd-like plaques covering the tongue and buccal surfaces that scrape off leaving raw, erythematous bases.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Multiple discrete, nontender, rubbery, mobile lymph nodes palpable in the anterior and posterior cervical chains bilaterally.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal thyroid size and consistency, smooth without palpable nodules or tenderness.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezing, rales, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm, normal S1 and S2, with no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Scaphoid and wasted abdominal contour with prominent bony landmarks; no surgical scars, caput medusae, or distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperactive, rushing bowel sounds auscultated in all four quadrants; no vascular bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and scaphoid with mild diffuse non-localized tenderness to deep palpation, without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal anal sphincter tone, empty rectal vault without masses or hemorrhoids, and loose watery stool on glove that tests negative for occult blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased skin turgor with delayed skin recoil, dry skin, and visible venous track marks in the bilateral antecubital fossae without active cellulitis.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in bilateral lower extremities; capillary refill time is mildly delayed at approximately two seconds.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

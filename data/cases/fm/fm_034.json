@@ -7,47 +7,49 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "knee pain on stairs, morning stiffness <30 minutes",
-  "hpi_details": "A 44-year-old female presents to the clinic with knee pain on stairs, morning stiffness <30 minutes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to knee_oa_fm",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 44-year-old female has had two months of slowly worsening pain on the inner side of the right knee, worst on stairs and long walks and better with rest. Morning stiffness lasts 10-15 minutes. No injury, swelling, redness, fever, locking, or giving way. Other joints are normal.",
+  "ideas": "She thinks she might have torn some cartilage or pulled a tendon from rushing up and down the subway stairs on her daily commute.",
+  "concerns": "She is worried that the pain will keep worsening until she needs knee surgery and can no longer climb the stairs to her apartment.",
+  "expectations": "She hopes to get an X-ray of her knee today and a prescription for pain relief so she can walk without hurting.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Knee Osteoarthritis (rehabilitation focus) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Knee Osteoarthritis (rehabilitation focus) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes a structured weight-loss program, physical therapy focused on quadriceps strengthening, and topical NSAIDs, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Pain with activity, stiffness under 30 minutes, bony crepitus, and no warmth are enough to diagnose knee osteoarthritis. Blood tests are not needed.",
+      "Exercise and weight loss, if overweight, work about as well as pain tablets and have no drug side effects.",
+      "Topical diclofenac is the first drug for one knee. It relieves pain about as well as tablets, with much less drug in the blood."
     ],
     "diagnostic_clues": [
       "Chief Complaint: knee pain on stairs, morning stiffness <30 minutes",
-      "Key HPI features: A 44-year-old female presents to the clinic with knee pain on stairs, morning stiffness <30 minutes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Bony crepitus and tenderness along the joint line, no erythema or warmth, no significant effusion; weight-bearing X-ray shows joint space narrowing.",
+      "Key HPI features: A 44-year-old female has had two months of slowly worsening pain on the inner side of the right knee, worst on stairs and long walks and better with rest. Morning stiffness lasts 10-15 minutes. No injury, swelling, redness, fever, locking, or giving way. Other joints are normal.",
+      "Objective/Exam findings: Afebrile (36.6°C), BP 120/78. Right knee: bony crepitus and medial joint-line tenderness, no redness or warmth, no significant effusion, range of motion preserved. Mild limp, full weight-bearing without support. No rash, tophi, or nail changes. Straight-leg raise negative. Calves symmetrical and non-tender.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Knee Osteoarthritis (rehabilitation focus).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Rheumatoid arthritis without completing a comprehensive diagnostic workup."
+      "\"Rest protects the knee.\" Rest weakens the thigh muscles and makes the pain worse. Regular exercise is safe.",
+      "\"The X-ray shows how bad the pain is.\" X-ray changes and pain often do not match, and early disease can look normal.",
+      "\"Clicking means torn cartilage.\" Crepitus without locking, giving way, or effusion is typical of osteoarthritis.",
+      "\"Osteoarthritis always ends in a knee replacement.\" Most people manage without surgery."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hot, red, swollen joint or fever — suggests septic or inflammatory arthritis rather than osteoarthritis."
+      "Calling a hot, swollen knee with fever osteoarthritis and not drawing fluid from it the same day.",
+      "Giving oral NSAIDs without asking about ulcers, kidney disease, high blood pressure, blood thinners, or pregnancy.",
+      "Using oral and topical NSAIDs together.",
+      "Ordering MRI or arthroscopy for ordinary osteoarthritis without mechanical symptoms."
     ],
     "management_principles": [
-      "Plan for Knee Osteoarthritis rehab: Weight loss program, physical therapy for quadriceps, topical NSAID",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Physical therapy with thigh and hip strengthening, then a home program and low-impact exercise.",
+      "Weight loss of at least 5% if she is overweight.",
+      "Diclofenac 1% gel 4 g four times daily on the knee.",
+      "A short course of naproxen with food if the gel fails and there is no contraindication.",
+      "One weight-bearing X-ray at most, and review in 6-8 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Stiffness over an hour, several swollen joints, or raised inflammatory markers points to rheumatoid arthritis.",
+      "Night pain, weight loss, or a history of cancer needs an early X-ray.",
+      "NSAIDs, including the gel, should be avoided from 20 weeks of pregnancy."
     ],
     "source_refs": [
       {
@@ -57,15 +59,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of knee pain on stairs, morning stiffness <30 minutes. HPI: Gradually worsening knee pain worse with stair climbing, morning stiffness lasting under 30 minutes, no trauma or joint swelling.",
-    "objective": "Bony crepitus and joint-line tenderness, no erythema, warmth, or significant effusion; weight-bearing X-ray shows joint space narrowing consistent with osteoarthritis.",
-    "assessment": "Knee osteoarthritis, given activity-related pain, brief morning stiffness under 30 minutes, and crepitus without inflammatory signs.",
-    "plan": "Plan for Knee Osteoarthritis rehab: Weight loss program, physical therapy for quadriceps, topical NSAID. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "44-year-old female with two months of slowly worsening right inner knee pain, 3-4 out of 10, on stairs and long walks, relieved by rest. Morning stiffness 10-15 minutes. No injury, swelling, warmth, locking, giving way, or fever. No other joints, rash, or back pain. More tired than usual lately, no weight loss. Weight 68 kg. No medicines, kidney disease, ulcer, or allergies known. Uses condoms, regular periods. Mother had knee arthritis in her sixties.",
+    "objective": "Afebrile (36.6°C), BP 120/78. Right knee: bony crepitus and medial joint-line tenderness, no redness or warmth, no significant effusion, range of motion preserved. Mild limp, full weight-bearing without support. No rash, tophi, or nail changes. Straight-leg raise negative. Calves symmetrical and non-tender.",
+    "assessment": "Early medial osteoarthritis of the right knee: pain with activity, stiffness under 30 minutes, bony crepitus, joint-line tenderness, and no inflammation. A meniscus tear is less likely without injury, locking, or effusion. Rheumatoid, gouty, or septic arthritis does not fit one cool knee without swelling.",
+    "plan": "1. Explain that this is early wear and irritation of the joint, not a torn cartilage. Most people never need surgery, and walking does not damage the knee. 2. X-ray: osteoarthritis can be diagnosed from the history and exam. At 44, one weight-bearing X-ray of the knee is reasonable to confirm it. An early X-ray may be normal, and it will not change the treatment. MRI is not needed without locking, giving way, or a large effusion. 3. Exercise is the main treatment: refer to physical therapy for thigh and hip strengthening, with home exercises on most days for at least 6-8 weeks. Add walking on flat ground, cycling, or swimming. Mild pain that settles within a day is acceptable. 4. Measure her height and calculate BMI. If she is overweight, losing 5% or more (about 3-4 kg) reduces pain. 5. Diclofenac 1% gel, 4 g on the right knee four times daily, measured with the dosing card, for 2-4 weeks and then as needed. She should wash her hands afterward and not use heat or a bandage over it. 6. If the gel is not enough: naproxen 250-500 mg twice daily with food for the shortest time that helps. First ask about ulcers, kidney disease, blood pressure, blood thinners, and pregnancy. She must not use it together with the gel. Acetaminophen helps only a little. Opioids are not used. 7. Daily life: use the elevator at work for now, hold the handrail, go up with the good leg and down with the painful one, and wear cushioned shoes. A knee brace or a cane in the left hand can help. 8. Tiredness: ask about sleep and mood, and check CBC and TSH if it lasts. 9. Review in 6-8 weeks. A steroid injection is an option for a painful flare, but relief lasts only weeks. Refer to Orthopedics for locking, giving way, or severe pain in spite of treatment. 10. Same-day care for a hot, red, or very swollen knee, fever, or being unable to put weight on the leg."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Knee Osteoarthritis rehab",
-    "Select appropriate diagnostic workup for Knee Osteoarthritis rehab",
-    "Implement evidence-based management plan: Weight loss program, physical therapy for quadriceps, topical NSAID"
+    "Separate osteoarthritis from inflammatory, infectious, and mechanical knee disease with focused questions",
+    "Answer a request for an X-ray honestly and explain what it can and cannot show",
+    "Agree on an exercise plan, topical diclofenac, safe use of NSAIDs, and warning signs"
   ],
   "teaching": {
     "diagnosis": "Knee Osteoarthritis (rehabilitation focus)",
@@ -113,6 +115,182 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My right knee has been aching, especially whenever I go up or down stairs.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The pain is located in my right knee, mostly on the inner side. My other joints feel completely fine.",
+        "topic": "Location and joint involvement"
+      },
+      {
+        "answer": "It started gradually about two months ago and has been slowly getting worse.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It is a dull, deep ache. On a scale of one to ten, it usually sits around a three or four.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "No, I haven't noticed any visible swelling, redness, or heat in the knee joint.",
+        "topic": "Joint swelling and warmth"
+      },
+      {
+        "answer": "My knee feels stiff when I first get out of bed in the morning, but it loosens up within ten to fifteen minutes.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "Climbing stairs and walking for long periods make it ache more, while sitting down and resting relieves it.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Going up and down stairs at work has become really uncomfortable, but I can still walk on flat surfaces and bear weight.",
+        "topic": "Functional limitation and stairs"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or sweating episodes.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I haven't fallen or twisted the knee, and it doesn't pop, lock, or give way on me.",
+        "topic": "Trauma or mechanical symptoms"
+      },
+      {
+        "answer": "No, this is the very first time I have experienced joint trouble like this.",
+        "topic": "Previous joint episodes"
+      },
+      {
+        "answer": "I have felt more tired than usual lately, but I haven't had any fevers or lost any weight.",
+        "topic": "Fatigue and weight changes"
+      },
+      {
+        "answer": "No, I do not have any skin rashes, mouth sores, unusual hair shedding, or dry eyes or mouth.",
+        "topic": "Rashes and systemic symptoms"
+      },
+      {
+        "answer": "No, I don't suffer from morning lower back stiffness, heel pain, or swollen fingers.",
+        "topic": "Back or heel pain"
+      },
+      {
+        "answer": "No, I haven't had any diarrhea, burning with urination, discharge, or recent sore throats.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "I eat regular home-cooked meals without bingeing on red meat or seafood, and I don't take any water pills.",
+        "topic": "Diet and diuretic use"
+      },
+      {
+        "answer": "No, I have never had steroid injections in my joints, and I don't take immune-suppressing medications.",
+        "topic": "Joint injections and immunosuppressants"
+      },
+      {
+        "answer": "I have been monogamous with my husband for fifteen years and have no new sexual partners.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "My weight has been stable around sixty-eight kilograms, though I have been meaning to lose a little weight.",
+        "topic": "Body weight"
+      },
+      {
+        "answer": "I was thinking I might have torn some cartilage or pulled a tendon from rushing up and down the subway stairs every day on my way to work.",
+        "topic": "Patient ideas on cause"
+      },
+      {
+        "answer": "I'm really terrified that this will get worse until I end up needing knee surgery and won't even be able to get up the stairs to my apartment.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get an X-ray of my knee today and some pain medicine so I can take the stairs without this ache.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have no chronic medical conditions such as high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications or over-the-counter pain relievers.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medicines, foods, or environmental triggers.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe a single glass of beer or wine once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work in an administrative office, and I live with my family in a third-floor apartment without an elevator.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had some knee arthritis in her sixties, but nobody in my family has rheumatoid arthritis or autoimmune diseases.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My menstrual cycles are regular every twenty-eight days, and my last period began two weeks ago.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "We use condoms consistently for birth control, and there is no chance that I am pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Well-appearing woman in no acute distress, sitting comfortably on the examination table.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 bpm, respiratory rate 14 breaths/min, body temperature 36.6 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Bony crepitus and tenderness along the medial joint line of the right knee; no erythema, warmth, or significant effusion, with preserved range of motion.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild antalgic gait favoring the right knee when walking; able to bear full weight without assistive devices.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No rashes, psoriatic plaques, or tophi; nails are normal without pitting or onycholysis.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No lumbar spinal or sacroiliac tenderness; straight-leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either lower extremity; calves are symmetrical and non-tender.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

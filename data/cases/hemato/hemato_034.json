@@ -6,11 +6,11 @@
   "patient_name": "Mr. Moore",
   "age": 55,
   "gender": "male",
-  "chief_complaint": "burning sensation in fingers and platelet count 850k",
-  "hpi_details": "55-year-old male presents with a burning sensation and redness in his fingertips and toes (erythromelalgia), accompanied by occasional throbbing headaches. Routine blood work done by his PCP showed an isolated platelet count of 850,000/uL.",
-  "ideas": "thinks it might be related to essential_thrombocythemia",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "burning pain and redness in the fingertips and toes for 2 to 3 months",
+  "hpi_details": "55-year-old male presents with 2 to 3 months of attacks of burning, redness, and heat in his fingertips and toes. They are worse with warmth and exercise, eased by cool water, and more frequent in recent weeks. He also has dull, throbbing headaches a few times a week with normal vision. Routine blood work by his PCP last week showed a platelet count of 850 x10^3/mcL. No previous clot or bleeding, recent infection, weakness, or speech trouble.",
+  "ideas": "He thinks the burning and redness in his fingertips and toes are caused by poor circulation or nerve irritation from sitting at a computer all day.",
+  "concerns": "He is worried the persistent burning in his fingers will prevent him from typing and force him out of his desk job.",
+  "expectations": "He hopes to receive a prescription for nerve pain medication or anti-inflammatory tablets to calm the burning sensation.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -27,39 +27,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Essential Thrombocythemia evaluation and management",
+    "topic": "Suspected Essential Thrombocythemia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Essential Thrombocythemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Essential Thrombocythemia emphasizes low-dose aspirin and hydroxyurea if high risk for thrombosis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Most high platelet counts are reactive, from iron deficiency, infection, inflammation, or cancer. Exclude these first.",
+      "About 9 in 10 people with ET have a JAK2, CALR, or MPL mutation.",
+      "Burning, red, hot fingertips and toes come from platelets blocking tiny vessels, and low-dose aspirin usually helps quickly.",
+      "Risk of clots depends on age over 60, a past clot, and the JAK2 mutation, not on the platelet number itself."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: burning sensation in fingers and platelet count 850k",
-      "Key HPI features: 55-year-old male presents with a burning sensation and redness in his fingertips and toes (erythromelalgia), accompanied by occasional throbbing headaches. Routine blood work done by his PCP showed an isolated platelet count of 850,000/uL.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Essential Thrombocythemia.",
+      "Chief Complaint: burning pain and redness in the fingertips and toes for 2 to 3 months",
+      "Key HPI features: 55-year-old male presents with 2 to 3 months of attacks of burning, redness, and heat in his fingertips and toes. They are worse with warmth and exercise, eased by cool water, and more frequent in recent weeks. He also has dull, throbbing headaches a few times a week with normal vision. Routine blood work by his PCP last week showed a platelet count of 850 x10^3/mcL. No previous clot or bleeding, recent infection, weakness, or speech trouble.",
+      "Objective/Exam findings: BP 120/78, HR 72, RR 14, SpO2 98%, temperature 36.6°C. Fingers and toes red and warm at the tips, no ulcers. Radial and foot pulses 2+, normal capillary refill. Spleen tip palpable 2 cm below the left costal margin, liver not enlarged. Cranial nerves, strength, sensation, and reflexes normal. Phalen, Tinel, and Spurling tests negative; joints normal. Labs: platelets 850 x10^3/mcL (critical); hemoglobin and white cells reported as normal.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Essential Thrombocythemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Reactive (secondary) thrombocytosis without completing a comprehensive diagnostic workup."
+      "\"Burning fingers in a desk worker is a pinched nerve.\" Attacks with redness and heat and a normal nerve exam point away from it.",
+      "\"The higher the platelets, the higher the clot risk.\" Counts above 1,000 x10^3/mcL raise the bleeding risk.",
+      "\"Every patient with ET needs hydroxyurea.\" It is for high-risk patients or symptoms not controlled by aspirin.",
+      "\"A negative JAK2 test excludes ET.\" Test CALR and MPL too."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Symptoms of stroke, heart attack, or clot — thrombosis is the main risk."
+      "Prescribing an anti-inflammatory tablet or nerve pain medicine without explaining the platelet count.",
+      "Giving aspirin when he is bleeding or platelets are above 1,000 x10^3/mcL without a von Willebrand test.",
+      "Missing chronic myeloid leukemia because BCR-ABL1 was not tested.",
+      "Ignoring new headache with speech or vision trouble."
     ],
     "management_principles": [
-      "Plan for Essential Thrombocythemia: Low-dose Aspirin, Hydroxyurea if high risk for thrombosis",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Repeat CBC and smear, iron studies, CRP, and mutation tests including BCR-ABL1.",
+      "Hematology referral and bone marrow biopsy.",
+      "Aspirin 81 mg daily for the burning if there is no bleeding risk.",
+      "Hydroxyurea or interferon only for high risk or uncontrolled symptoms.",
+      "Control blood pressure, lipids, and glucose; no smoking."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Low ferritin can cause a high count, and it can also hide polycythemia vera.",
+      "In pregnancy hydroxyurea is not used; interferon is the usual choice if treatment is needed.",
+      "Sudden stroke signs with a very high count need emergency care and may need platelet removal."
     ],
     "source_refs": [
       {
@@ -69,26 +72,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "55M presenting with erythromelalgia and incidentally discovered extreme thrombocytosis.",
-    "objective": "Vitals normal. Erythema and warmth over distal phalanges. Spleen is mildly palpable (splenomegaly). CBC: Platelets 850,000/uL. Normal WBC and Hemoglobin.",
-    "assessment": "Essential Thrombocythemia (ET).",
-    "plan": "Order JAK2 V617F mutation assay. Start daily low-dose aspirin (75-100mg) for microvascular symptoms (erythromelalgia) and thrombosis prophylaxis. Refer to hematology for consideration of cytoreductive therapy (e.g., Hydroxyurea)."
+    "subjective": "55M with 2-3 months of attacks of burning, tingling, redness, and heat in the fingertips and toes, worse with warmth and exercise, eased by cool water, more frequent recently. Dull throbbing headaches a few times a week, normal vision. PCP blood test last week: platelets 850. No weakness, speech trouble, chest pain reported, clot, nosebleed, or bruising. No recent infection. No surgery. No medicines or allergies. Never smoked, 1-2 beers a month. No high blood pressure, diabetes, or high cholesterol. No family blood disease or clots. Accountant, lives with his wife. Thinks it is poor circulation from sitting, fears he cannot type and will lose his job, hopes for nerve pain or anti-inflammatory tablets.",
+    "objective": "BP 120/78, HR 72, RR 14, SpO2 98%, temperature 36.6°C. Fingers and toes red and warm at the tips, no ulcers. Radial and foot pulses 2+, normal capillary refill. Spleen tip palpable 2 cm below the left costal margin, liver not enlarged. Cranial nerves, strength, sensation, and reflexes normal. Phalen, Tinel, and Spurling tests negative; joints normal. Labs: platelets 850 x10^3/mcL (critical); hemoglobin and white cells reported as normal.",
+    "assessment": "Platelets 850 x10^3/mcL with erythromelalgia (burning red fingertips and toes), headaches, and a mildly enlarged spleen: a myeloproliferative neoplasm is likely, most probably essential thrombocythemia. Not confirmed: the high count must be repeated, reactive causes (iron deficiency, inflammation, infection, cancer) excluded, and mutations tested. DDx: polycythemia vera, chronic myeloid leukemia (BCR-ABL1), early primary myelofibrosis. The enlarged spleen makes these worth excluding. He is under 60 with no past clot, so if ET is confirmed he is very low risk without a JAK2 mutation and low risk with one.",
+    "plan": "1. Tests this week: repeat CBC with differential and smear, ferritin, transferrin saturation, CRP, LDH, uric acid, creatinine, liver tests, JAK2 V617F, then CALR and MPL if negative, and BCR-ABL1 to exclude chronic myeloid leukemia. 2. Refer to Hematology within 1 to 2 weeks. A bone marrow biopsy is needed to confirm ET and to tell it from early myelofibrosis, especially with an enlarged spleen. 3. Aspirin 81 mg by mouth once a day with food, after asking about bleeding, ulcers, asthma, and aspirin allergy (none known). Burning usually improves within days, which also supports the diagnosis. If symptoms continue, Hematology may use it twice a day. 4. If platelets go above 1,000 x10^3/mcL or he has any bleeding or bruising, stop aspirin and test von Willebrand factor activity and antigen first, because very high counts can cause acquired von Willebrand syndrome. 5. Hydroxyurea is not needed now if he is confirmed as very low or low risk. It or interferon is for a past clot, for age over 60 with a JAK2 mutation, or for symptoms or counts that aspirin does not control. If used: CBC every 1 to 2 weeks at first, folate and MCV checks, skin protection from the sun, and contraception. 6. No ibuprofen, naproxen, or other anti-inflammatory tablets with aspirin, because of bleeding. Nerve pain medicine would not treat the cause. Acetaminophen for headache. 7. Relief: keep hands and feet cool and raise them; no ice directly on the skin. He can keep typing and working; offer a letter for short breaks. Check blood pressure, lipids, and glucose, and stay active. 8. Call 911 for weakness, face droop, speech or vision loss, or chest pain. Same-day care for a painful swollen leg, blue or black fingertips, black stool, or bleeding that does not stop. Tell surgeons and dentists about the platelet count and aspirin before any procedure. 9. Visit in 1 to 2 weeks for results and response to aspirin, then CBC every 3 months if stable. Explain: \"This is probably a slow bone marrow condition. Many people live with it for decades, and our main job is to prevent clots.\""
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Essential Thrombocythemia",
-    "Select appropriate diagnostic workup for Essential Thrombocythemia",
-    "Implement evidence-based management plan: Low-dose Aspirin, Hydroxyurea if high risk for thrombosis"
+    "Recognize attacks of burning, red, warm fingers and toes as a sign of high platelets",
+    "Exclude iron deficiency, inflammation, and chronic myeloid leukemia before calling it ET",
+    "Choose aspirin alone or added treatment by age, past clots, and JAK2 status"
   ],
   "teaching": {
-    "diagnosis": "Essential Thrombocythemia",
-    "one_liner": "A myeloproliferative disorder (JAK2 or CALR mutated) causing markedly elevated platelet counts, which paradoxically can cause both clotting and bleeding, including burning pain in the fingers (erythromelalgia).",
+    "diagnosis": "Suspected Essential Thrombocythemia",
+    "one_liner": "A slow marrow disease, usually with a JAK2, CALR, or MPL mutation, makes too many platelets. It can cause clots, bleeding, headaches, and burning red fingers and toes.",
     "differentials": [
       "Reactive (secondary) thrombocytosis",
       "Polycythemia vera",
       "Chronic myeloid leukemia"
     ],
     "red_flags": [
-      "Symptoms of stroke, heart attack, or clot — thrombosis is the main risk"
+      "Face droop, weakness, speech or vision loss, or chest pain — stroke or heart attack",
+      "Blue or black fingertips or toes — blocked small vessels",
+      "Bleeding with platelets above 1,000 x10^3/mcL — acquired von Willebrand syndrome, stop aspirin",
+      "Falling hemoglobin, growing spleen, weight loss, or night sweats — myelofibrosis or leukemia"
     ],
     "must_ask": [
       {
@@ -133,6 +139,193 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My fingertips have been burning and tingling, and it feels like they are on fire.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is definitely a burning and tingling sensation, not true weakness in my hands or legs.",
+        "topic": "Sensation type and weakness"
+      },
+      {
+        "answer": "It affects the tips of my fingers on both hands and also the tips of my toes.",
+        "topic": "Location and distribution"
+      },
+      {
+        "answer": "It started gradually about two or three months ago, and my hands felt completely normal before then.",
+        "topic": "Onset and timing"
+      },
+      {
+        "answer": "The burning comes and goes in flares, but the episodes have become more frequent over the last few weeks.",
+        "topic": "Progression and episodes"
+      },
+      {
+        "answer": "During the attacks, my fingertips and toes turn bright red, feel hot to the touch, and burn intensely.",
+        "topic": "Extremity burning and redness"
+      },
+      {
+        "answer": "Warm temperatures or exercising make the burning much worse, while soaking them in cool water gives some relief.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I can still button my shirts, handle keys, and walk without dropping things or stumbling.",
+        "topic": "Daily function and dexterity"
+      },
+      {
+        "answer": "I don't have any neck pain, lower back pain, or radiating pain shooting down my limbs.",
+        "topic": "Neck and back pain"
+      },
+      {
+        "answer": "I have been having dull, throbbing headaches a few times a week, but my vision has been completely normal.",
+        "topic": "Headache and visual symptoms"
+      },
+      {
+        "answer": "I haven't had any slurred speech, facial drooping, sudden clumsiness, or loss of balance.",
+        "topic": "Neurological red flags"
+      },
+      {
+        "answer": "My bowel and bladder habits are normal, and I have no numbness around my groin area.",
+        "topic": "Bowel and bladder function"
+      },
+      {
+        "answer": "I have no difficulty breathing, trouble swallowing, chewing weakness, or drooping eyelids.",
+        "topic": "Shortness of breath and swallowing"
+      },
+      {
+        "answer": "I haven't seen any muscles twitching or shrinking in my arms or legs.",
+        "topic": "Muscle twitching or wasting"
+      },
+      {
+        "answer": "I haven't had any colds, fevers, or stomach bugs recently.",
+        "topic": "Preceding illness or infection"
+      },
+      {
+        "answer": "I've never had a deep vein clot, a pulmonary embolism, unusual nosebleeds, or easy bruising.",
+        "topic": "History of clots or bleeding"
+      },
+      {
+        "answer": "My primary care doctor ran routine lab work last week and told me my platelet count was 850,000, which is extremely high.",
+        "topic": "Incidental blood test results"
+      },
+      {
+        "answer": "I don't have high blood pressure, diabetes, high cholesterol, or any heart rhythm problems.",
+        "topic": "Vascular risk factors"
+      },
+      {
+        "answer": "I've never had stomach surgery, and I eat a regular diet with plenty of meat and vegetables.",
+        "topic": "Nutritional and surgical risks"
+      },
+      {
+        "answer": "I do not take water pills, chemotherapy, steroids, or any regular prescription medications.",
+        "topic": "Medications affecting nerves or muscles"
+      },
+      {
+        "answer": "My work doesn't require heavy repetitive wrist motions, and I don't lean on my elbows or squat for long periods.",
+        "topic": "Repetitive motions and habits"
+      },
+      {
+        "answer": "I figured I might have pinched a nerve or developed poor circulation in my extremities from sitting at my desk all day.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "My fingers throb and burn so much that I'm scared I won't be able to type or do my office work anymore.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I have never been diagnosed with any chronic medical illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter pain relievers, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having a beer once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an accountant in an office, and I live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had blood disorders, early heart attacks, or abnormal blood clots.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, pulse 72 beats per minute regular, respiratory rate 14 breaths per minute, temperature 36.6°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent erythema and warmth over the distal phalanges of the fingers and toes bilaterally, without ulcers or tissue breakdown.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Liver is not enlarged and non-tender; spleen tip is mildly palpable 2 cm below the left costal margin on deep inspiration.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII intact, facial sensation and movement symmetric, extraocular movements intact without nystagmus, and visual fields full.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone without fasciculations; motor strength is 5/5 in all proximal and distal muscle groups bilaterally.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sensory modalities including light touch, pinprick, vibration, and position sense are intact symmetrically across all four extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ and symmetric at the biceps, triceps, patellar, and Achilles tendons; plantar responses are flexor bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral wrist and hand joints show full active range of motion without synovitis; Phalen and Tinel signs are negative bilaterally.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cervical and lumbar spine have full range of motion without tenderness; Spurling and straight leg raise tests are negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, dorsalis pedis, and posterior tibial pulses are 2+ and symmetric bilaterally with normal capillary refill.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

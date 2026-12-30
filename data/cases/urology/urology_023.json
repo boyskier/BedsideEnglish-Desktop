@@ -7,12 +7,12 @@
   "age": 58,
   "gender": "male",
   "chief_complaint": "high fever, shaking chills, severe pain in lower pelvic area, and painful urination",
-  "hpi_details": "58M presents with sudden high fever, shaking chills, painful urination (dysuria), and severe pain in his perineum/pelvic area. Urination is extremely difficult, and he feels like his bladder is full.",
+  "hpi_details": "58M with BPH presents with sudden high fever (over 39°C at home) and violent shaking chills since yesterday evening, burning urination, and severe throbbing pain in the pelvis and perineum that is worse when sitting. He feels the urge every 10-15 minutes but passes only drops after hard straining, was up 7-8 times last night, and his lower belly feels completely full. Urine is cloudy, dark, and foul-smelling, without blood. He is nauseated, lightheaded, and exhausted. No flank pain, vomiting, or urethral discharge. No recent catheter, cystoscopy, or biopsy. No diabetes or immunosuppressants.",
   "ideas": "thinks he has a severe bladder or prostate infection",
   "concerns": "worried about urinary retention and sepsis",
   "expectations": "wants IV antibiotics and catheter",
-  "pmh": "BPH",
-  "medications": "Tamsulosin 0.4mg daily",
+  "pmh": "BPH, diagnosed about 4 years ago. No surgery, kidney stones, or diabetes. No drug allergies.",
+  "medications": "Tamsulosin 0.4 mg orally once daily at bedtime",
   "social_hx": "Retired, non-smoker",
   "investigation_events": [
     {
@@ -49,7 +49,7 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Acute Bacterial Prostatitis, high risk for acute urinary retention evaluation and management",
+    "topic": "Acute bacterial prostatitis with sepsis and acute urinary retention evaluation and management",
     "core_concepts": [
       "Acute bacterial prostatitis with rigors, severe pain, and retention risk is a potential sepsis emergency requiring rapid assessment, cultures, resuscitation when needed, and empiric antibiotics.",
       "Obtain urine culture before antibiotics when this does not delay treatment; obtain blood cultures, CBC, creatinine, and lactate in febrile/systemically ill patients. Do not massage the prostate.",
@@ -58,16 +58,16 @@
     ],
     "diagnostic_clues": [
       "Chief Complaint: high fever, shaking chills, severe pain in lower pelvic area, and painful urination",
-      "Key HPI features: 58M presents with sudden high fever, shaking chills, painful urination (dysuria), and severe pain in his perineum/pelvic area. Urination is extremely difficult, and he feels like his bladder is full.",
-      "Objective/Exam findings: Record sepsis physiology and bladder distension; perform one gentle DRE only. Obtain urinalysis/culture, blood cultures before antibiotics when feasible, CBC, renal function, and lactate; assess post-void residual/retention.",
-      "Relevant background/PMH: BPH",
-      "Current medications: Tamsulosin 0.4mg daily"
+      "Key HPI features: 58M with BPH presents with sudden high fever (over 39°C at home) and violent shaking chills since yesterday evening, burning urination, and severe throbbing pain in the pelvis and perineum that is worse when sitting. He feels the urge every 10-15 minutes but passes only drops after hard straining, was up 7-8 times last night, and his lower belly feels completely full. Urine is cloudy, dark, and foul-smelling, without blood. He is nauseated, lightheaded, and exhausted. No flank pain, vomiting, or urethral discharge. No recent catheter, cystoscopy, or biopsy. No diabetes or immunosuppressants.",
+      "Objective/Exam findings: T 39.2°C, HR 110, BP 102/66, RR 22, SpO2 97% on room air. Acutely ill, flushed, sweating. Tender, distended bladder, dull halfway to the umbilicus. No CVA tenderness. Normal genitals, no discharge, epididymides not tender. One gentle rectal exam: warm, swollen, very tender prostate; no massage. WBC 19.6, creatinine 1.5 mg/dL, eGFR 53, lactate 3.1 mmol/L. Urinalysis: leukocyte esterase 3+, nitrite positive, WBC >50/HPF. Post-void residual 680 mL. Urine and blood cultures pending.",
+      "Relevant background/PMH: BPH, diagnosed about 4 years ago. No surgery, kidney stones, or diabetes. No drug allergies.",
+      "Current medications: Tamsulosin 0.4 mg orally once daily at bedtime"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bacterial Prostatitis, high risk for acute urinary retention.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Urinary tract infection without completing a comprehensive diagnostic workup."
+      "'Prostate massage helps to get a sample.' In acute prostatitis it hurts and can push bacteria into the blood; a urine culture is enough.",
+      "'He passes some urine, so he is not in retention.' Frequent drops with a full lower belly are overflow; his scan shows 680 mL.",
+      "'A high PSA now means cancer.' Acute infection raises PSA for weeks, so it is not measured now.",
+      "'Seven days of antibiotics is enough, as in other urinary infections.' Prostatitis needs at least 14 days, commonly 2-4 weeks."
     ],
     "dangerous_errors": [
       "Delaying sepsis treatment or urgent urology review for retention, hypotension, altered mental status, rising lactate, or organ dysfunction.",
@@ -81,8 +81,9 @@
       "Assess retention and obtain urgent urology input for drainage; arrange reassessment and imaging for abscess if fever or symptoms persist despite appropriate treatment."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A sexually active man under 35, or an older man with a new partner, also needs gonorrhea and chlamydia tests; he has been with one partner for 30 years.",
+      "Prostatitis after a biopsy or catheter is more often caused by resistant bacteria and may need a carbapenem.",
+      "A stable man without sepsis, vomiting, or retention can be treated at home with tablets and a visit in 2-3 days."
     ],
     "source_refs": [
       {
@@ -92,28 +93,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Acute Bacterial Prostatitis, high risk for acute urinary retention. high fever, shaking chills, severe pain in lower pelvic area, and painful urination. 58M presents with sudden high fever, shaking chills, painful urination (dysuria), and severe pain in his perineum/pelvic area. Urination is extremely difficult, and he feels like his bladder is full.",
-    "objective": "Assess for sepsis and bladder distension; perform a single gentle DRE without massage. Obtain urinalysis/culture, blood cultures when febrile/systemically ill, CBC, renal function, lactate, and retention assessment; image for abscess if not improving.",
-    "assessment": "Clinical presentation highly suggestive of Acute Bacterial Prostatitis, high risk for acute urinary retention.",
-    "plan": "Urgently evaluate and treat possible sepsis: obtain cultures when feasible without delaying antibiotics, start local-guideline empiric IV therapy and supportive care, and tailor therapy to culture/renal function. Do not massage the prostate. Assess retention; seek urgent urology input for drainage, particularly if urethral catheterization is difficult. Admit/observe given rigors, severe pain, and retention risk; evaluate for abscess if response is inadequate."
+    "subjective": "58M with BPH on tamsulosin has had high fever, shaking chills, burning urination, and severe perineal pain since yesterday evening. He passes only drops, his lower belly feels ready to burst, and he is lightheaded and nauseated. No recent urinary procedure, no new sexual partner, no drug allergy. He fears a blocked bladder and infection in his blood, and he asks for IV antibiotics and a catheter.",
+    "objective": "T 39.2°C, HR 110, BP 102/66, RR 22, SpO2 97% on room air. Acutely ill, flushed, sweating. Tender, distended bladder, dull halfway to the umbilicus. No CVA tenderness. Normal genitals, no discharge, epididymides not tender. One gentle rectal exam: warm, swollen, very tender prostate; no massage. WBC 19.6, creatinine 1.5 mg/dL, eGFR 53, lactate 3.1 mmol/L. Urinalysis: leukocyte esterase 3+, nitrite positive, WBC >50/HPF. Post-void residual 680 mL. Urine and blood cultures pending.",
+    "assessment": "Acute bacterial prostatitis: fever, perineal pain, infected urine, and a swollen, very tender prostate. It is complicated by sepsis (HR 110, RR 22, WBC 19.6, lactate 3.1) and by acute urinary retention (680 mL) on top of BPH. The raised creatinine may come from sepsis, the obstruction, or both. Pyelonephritis is less likely without flank pain or CVA tenderness. A prostatic abscess is still possible.",
+    "plan": "1. Treat as sepsis now. Take 2 sets of blood cultures and a urine culture, then start the antibiotic within 1 hour. Do not wait for results. 2. Piperacillin-tazobactam 3.375 g IV every 6 hours (no penicillin allergy; no dose change while creatinine clearance is above 40 mL/min). Use a carbapenem if he has had a resistant organism. Avoid gentamicin with creatinine 1.5 unless he goes into shock. 3. Balanced crystalloid IV, at least 30 mL/kg in the first 3 hours, with checks of BP, breathing, and urine output. Repeat the lactate within 2-4 hours. 4. Drain the bladder now and call urology. An experienced clinician makes one gentle attempt with a thin urethral catheter; if it does not pass easily, stop and ask urology for a suprapubic catheter. Record the volume, and watch for a very high urine output afterward. 5. No prostate massage and no repeat rectal exam. No PSA now; infection raises it. Measure it about 2 months after recovery if he wants screening. 6. Acetaminophen for fever and pain, and an IV opioid in small doses if needed. No NSAID while creatinine is raised. Skip tamsulosin while his systolic BP is low; restart 0.4 mg once daily after a meal once BP is stable, before the catheter trial. 7. Admit. Vital signs every hour at first, creatinine daily. Call the ICU for systolic BP below 90 or MAP below 65 after fluids, rising lactate, or confusion. Fever beyond 36-48 hours: CT or transrectal ultrasound for an abscess, which urology drains. 8. When he has been without fever and can eat, change to a pill that the culture supports, such as ciprofloxacin 500 mg twice daily or trimethoprim-sulfamethoxazole 160/800 mg twice daily, for 2-4 weeks in total. With a fluoroquinolone, warn about tendon pain, nerve symptoms, confusion, low blood sugar, and aortic aneurysm. With trimethoprim, check potassium and creatinine. 9. Trial without catheter with urology after the infection settles, usually within 1-2 weeks. Clinic visit at 1 week. Return at once for fever, chills, no urine, or a blocked catheter. 10. Tell him: 'Your prostate is infected, the infection is affecting your whole body, and your bladder is blocked. We are giving you a strong antibiotic through the vein and draining your bladder now.'"
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Acute Bacterial Prostatitis, high risk for acute urinary retention.",
-    "Formulate prioritized differential diagnosis for high fever, shaking chills, severe pain in lower pelvic area, and painful urination",
-    "Select appropriate laboratory and imaging studies for urology",
-    "Implement evidence-based acute and long-term management strategies for Acute Bacterial Prostatitis, high risk for acute urinary retention."
+    "Recognize acute bacterial prostatitis from fever, perineal pain, voiding trouble, infected urine, and a tender swollen prostate on one gentle exam",
+    "Identify sepsis and urinary retention from vital signs, lactate, creatinine, and a bladder scan",
+    "Start cultures, IV antibiotics within 1 hour, fluids, and safe bladder drainage with urology",
+    "Explain why prostate massage and PSA testing are avoided, and when to image for an abscess"
   ],
   "teaching": {
-    "diagnosis": "Acute Bacterial Prostatitis, high risk for acute urinary retention.",
-    "one_liner": "Urology evaluation for patient presenting with high fever, shaking chills, severe pain in lower pelvic area, and painful urination.",
+    "diagnosis": "Acute bacterial prostatitis with sepsis and acute urinary retention",
+    "one_liner": "Fever, perineal pain, and trouble passing urine with a swollen, very tender prostate is acute bacterial prostatitis. This man also has sepsis and 680 mL in his bladder, so he needs IV antibiotics and drainage now.",
     "differentials": [
-      "Acute cystitis / urinary tract infection",
-      "Prostate abscess",
-      "Acute urinary retention from benign prostatic obstruction"
+      "Prostatic abscess",
+      "Acute pyelonephritis",
+      "Acute cystitis",
+      "Acute retention from BPH alone",
+      "Epididymo-orchitis"
     ],
     "red_flags": [
-      "Acute total urinary retention",
-      "Urosepsis with high fever"
+      "Cannot pass urine, with a distended bladder — acute retention; drain now",
+      "Lactate 3.1 with fast pulse and breathing — sepsis",
+      "Fever lasting more than 36-48 hours on the right antibiotic — prostatic abscess",
+      "Low blood pressure or confusion — possible septic shock; call the ICU"
     ],
     "must_ask": [
       {
@@ -189,6 +194,196 @@
           "sepsis",
           "systemic"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "102/66",
+      "hr": 110,
+      "rr": 22,
+      "spo2": 97,
+      "temp_c": 39.2
+    },
+    "history": [
+      {
+        "answer": "Burning when I pee... since yesterday. High fever... and shaking chills I can't stop.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It burns... a sharp sting inside, every time I try to push urine out.",
+        "topic": "Pain character during urination"
+      },
+      {
+        "answer": "Yesterday evening. Shivering first. By this morning... high fever, and the pain got unbearable.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "Never like this. Just a slow stream... from my big prostate.",
+        "topic": "Previous episodes"
+      },
+      {
+        "answer": "As soon as I try to go. Then a deep, throbbing ache... even after I stop.",
+        "topic": "Timing of dysuria"
+      },
+      {
+        "answer": "Very cloudy. Dark. No blood that I could see.",
+        "topic": "Urine color and hematuria"
+      },
+      {
+        "answer": "Yes. A strong, bad smell. Not normal.",
+        "topic": "Foul urine odor"
+      },
+      {
+        "answer": "Every ten or fifteen minutes I have to go. Almost nothing comes out.",
+        "topic": "Urinary frequency and urgency"
+      },
+      {
+        "answer": "Seven or eight times last night. Just drops.",
+        "topic": "Nocturia"
+      },
+      {
+        "answer": "I wait... I push hard... and get a weak trickle.",
+        "topic": "Hesitancy and weak stream"
+      },
+      {
+        "answer": "My lower belly is so tight and full. It feels ready to burst.",
+        "topic": "Urinary retention and fullness"
+      },
+      {
+        "answer": "Over 39 at home. My teeth were chattering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No. No pain in my sides or back.",
+        "topic": "Flank pain"
+      },
+      {
+        "answer": "Deep in my pelvis... between my scrotum and my bottom. Heavy, throbbing. Sitting is terrible.",
+        "topic": "Pelvic and perineal pain"
+      },
+      {
+        "answer": "I feel sick to my stomach. I haven't thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "No discharge. No itching.",
+        "topic": "Urethral discharge and itching"
+      },
+      {
+        "answer": "No stones. No kidney problems.",
+        "topic": "History of urinary stones"
+      },
+      {
+        "answer": "No. Never had a catheter, or a scope, or a prostate procedure.",
+        "topic": "Recent catheterization or procedures"
+      },
+      {
+        "answer": "No diabetes. No steroids or anything like that.",
+        "topic": "Immunocompromised state or diabetes"
+      },
+      {
+        "answer": "Lightheaded. Worn out. My heart is pounding.",
+        "topic": "Systemic sepsis screening"
+      },
+      {
+        "answer": "Only my wife. Thirty years. Nobody else.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "Usually plenty of water. Today almost nothing... it hurts too much to pee.",
+        "topic": "Fluid intake and holding habits"
+      },
+      {
+        "answer": "I think it's a bad prostate or bladder infection.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm scared my bladder is blocked... and that the infection is getting into my blood.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Antibiotics through the vein, please. And a tube to empty my bladder.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "An enlarged prostate. They found it about four years ago.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No operations. Never stayed in a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Tamsulosin, 0.4 milligrams. Once a day, at bedtime.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol other than a rare glass of wine on holidays.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "Retired accountant. I live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had a big prostate in his seventies. No prostate cancer. No kidney disease.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient appears acutely ill, flushed, and diaphoric, sitting uncomfortably and shifting weight to avoid direct perineal pressure.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 102/66 mmHg, heart rate 110 beats/min, respiratory rate 22 breaths/min, body temperature 39.2°C, and oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tenderness over the suprapubic area; a smooth, tense, distended bladder is palpable rising several centimeters above the pubic symphysis.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Dullness to percussion extending from the suprapubic region midway to the umbilicus, indicating acute bladder distension.",
+        "maneuver": "abdominal_percussion",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal circumcised male genitalia without penile discharge or skin lesions; scrotal contents and epididymides are non-tender and symmetric without swelling.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "A single gentle examination reveals a warm, swollen, tense, and exquisitely tender prostate gland; massage was avoided.",
+        "maneuver": "digital_rectal_exam",
+        "response": "pain"
       }
     ]
   }

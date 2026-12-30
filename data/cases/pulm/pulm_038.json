@@ -6,49 +6,52 @@
   "patient_name": "Ms. Rodriguez",
   "age": 56,
   "gender": "female",
-  "chief_complaint": "positive IGRA / PPD test with completely normal chest X-ray",
-  "hpi_details": "A 56-year-old female presents after a positive IGRA or PPD screening test with a normal chest X-ray. She denies cough, fever, night sweats, weight loss, and hemoptysis.",
-  "ideas": "thinks it might be related to ltbi",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "positive tuberculosis blood test with a normal chest X-ray",
+  "hpi_details": "56F with a positive tuberculosis blood test (IGRA) at an employee screening last week and a normal chest X-ray after it. A coworker who sits near her was diagnosed with active pulmonary tuberculosis about 2 months ago. First test ever. No cough, fever, night sweats, weight loss, or hemoptysis; a little more tired than usual for 2 weeks. No previous tuberculosis or treatment. No HIV, diabetes, kidney or liver disease, or immune-suppressing drugs. She babysits her newborn granddaughter.",
+  "ideas": "She thinks the screening result was an error or cross-reaction because she has no symptoms whatsoever and her chest X-ray showed clear lungs.",
+  "concerns": "She is worried that she might pass a dangerous contagious infection to her newborn grandchild or be forced into quarantine.",
+  "expectations": "She hopes to get the test repeated to prove it was a mistake or receive a medical note certifying she is safe around others.",
+  "pmh": "No chronic disease, no liver or kidney disease, no HIV. No surgery; hospital stays only for childbirth. Menopause at age 51. No drug allergies.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Administrative office worker, lives in an apartment with her husband. Never smoked. A glass of wine once or twice a month. Close work contact with active tuberculosis 2 months ago.",
   "available_results": [{"id":"igra","test":"Interferon-gamma release assay","value":"Positive","flag":"abnormal","specimen":"Blood","collected_at":"During screening before the current assessment"},{"id":"chest_xray","test":"Chest radiograph","value":"No focal opacity, cavitation, or other radiographic evidence of active tuberculosis","flag":"normal","collected_at":"Before the current assessment"}],
   "clinical_knowledge": {
     "topic": "Latent Tuberculosis Infection evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Latent Tuberculosis Infection is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Exclude active tuberculosis before preventive treatment; regimen choice and monitoring depend on drug interactions, liver risk, pregnancy status, prior treatment, and local public-health guidance.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Latent infection means a positive test, no symptoms, and a normal X-ray. The person is not ill and not contagious.",
+      "Active disease must be excluded before preventive treatment, because one or two drugs are not enough for it.",
+      "Without treatment about 5-10% become ill during life, with the highest risk in the first 2 years after infection.",
+      "Short rifamycin regimens (3 or 4 months) are preferred to isoniazid for 6-9 months."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: positive IGRA / PPD test with completely normal chest X-ray",
-      "Key HPI features: A 56-year-old female presents to the clinic with positive igra / ppd test with completely normal chest x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Latent Tuberculosis.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: positive tuberculosis blood test with a normal chest X-ray",
+      "Key HPI features: 56F with a positive tuberculosis blood test (IGRA) at an employee screening last week and a normal chest X-ray after it. A coworker who sits near her was diagnosed with active pulmonary tuberculosis about 2 months ago. First test ever. No cough, fever, night sweats, weight loss, or hemoptysis; a little more tired than usual for 2 weeks. No previous tuberculosis or treatment. No HIV, diabetes, kidney or liver disease, or immune-suppressing drugs. She babysits her newborn granddaughter.",
+      "Objective/Exam findings: BP 120/78, HR 72, RR 14, Temp 36.6°C, SpO2 99% on room air. BMI 22.4. No enlarged nodes. Lungs clear and resonant. Heart normal. Abdomen soft, liver and spleen not enlarged. IGRA positive. Chest X-ray: no sign of active tuberculosis. HIV test and liver tests not done yet.",
+      "Relevant background/PMH: No chronic disease, no liver or kidney disease, no HIV. No surgery; hospital stays only for childbirth. Menopause at age 51. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that a positive IGRA or PPD alone establishes active tuberculosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Failing to distinguish latent infection from active tuberculosis before starting preventive therapy."
+      "\"A positive IGRA means active tuberculosis.\" It shows infection, not disease.",
+      "\"A normal X-ray and no symptoms mean that treatment is unnecessary.\" Treatment prevents later disease, above all after a recent contact.",
+      "\"She must stay away from the baby.\" Latent infection is not contagious.",
+      "\"The test can be repeated after treatment to check success.\" It usually stays positive."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring symptoms such as cough, fever, night sweats, or weight loss that may indicate active tuberculosis."
+      "Starting rifampin alone in someone with an untested cough, fever, or weight loss.",
+      "Giving rifampin without checking for blood thinners, birth control pills, HIV drugs, or other interactions.",
+      "Continuing the drugs in a patient with vomiting, dark urine, or yellow eyes.",
+      "Dismissing the result as a laboratory error in spite of a close contact."
     ],
     "management_principles": [
-      "Confirm that there is no evidence of active tuberculosis and assess risks for progression and medication toxicity.",
-      "Select and monitor preventive therapy through a clinician or tuberculosis program when indicated.",
-      "Promptly reassess new cough, fever, night sweats, weight loss, hemoptysis, or abnormal imaging for active disease."
+      "Exclude active disease by symptoms, examination, and X-ray.",
+      "HIV test, medicine review, and liver risk before the start.",
+      "Rifampin 600 mg daily for 4 months, or once-weekly isoniazid plus rifapentine for 12 weeks.",
+      "Monthly check of side effects and missed doses.",
+      "Letter for work and clear reassurance about the baby."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "HIV treatment, warfarin, or hormonal contraception: rifamycin interactions decide the regimen.",
+      "Contact with a resistant strain: expert advice before any drug.",
+      "A positive test in a low-risk person without contact: repeat the test before treatment."
     ],
     "source_refs": [
       {
@@ -58,26 +61,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of positive IGRA / PPD test with completely normal chest X-ray. HPI: exposure to TB.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Latent Tuberculosis.",
-    "assessment": "Condition highly suspicious for Latent Tuberculosis.",
-    "plan": "Confirm no evidence of active tuberculosis, assess progression and medication-toxicity risks, and refer to a clinician or tuberculosis program for regimen selection and monitoring when preventive therapy is indicated. Promptly reassess symptoms suggesting active disease."
+    "subjective": "56F with a first positive IGRA last week at an employee screening and a normal X-ray. Coworker near her had active pulmonary tuberculosis 2 months ago. No cough, fever, sweats, weight loss, or blood; mildly tired for 2 weeks. No immune, liver, or kidney disease, no medicines. Thinks the test is wrong; fears infecting her newborn granddaughter; asks for a repeat test or a letter for work.",
+    "objective": "BP 120/78, HR 72, RR 14, Temp 36.6°C, SpO2 99% on room air. BMI 22.4. No enlarged nodes. Lungs clear and resonant. Heart normal. Abdomen soft, liver and spleen not enlarged. IGRA positive. Chest X-ray: no sign of active tuberculosis. HIV test and liver tests not done yet.",
+    "assessment": "Latent tuberculosis infection: positive IGRA, no symptoms of active disease, normal examination, and a normal X-ray, after close contact with a coworker with active disease. The infection is probably recent, and the risk of active disease is highest in the first 2 years, so treatment is recommended. A false-positive result is unlikely after a real contact. Two weeks of mild tiredness alone, with stable weight and no fever, does not suggest active disease but must be asked about again. She is not contagious.",
+    "plan": "1. Ask every symptom of active tuberculosis again: cough, fever, night sweats, weight loss, blood, enlarged nodes. If any is present or the X-ray is abnormal, send three sputum samples and give no preventive treatment. One or two drugs in active disease create resistance. 2. No repeat IGRA. A repeat test after a known contact would not change the decision; explain this to her. 3. HIV test. Liver tests and hepatitis B and C before treatment are reasonable at 56, but not required without liver disease or regular alcohol. No pregnancy test needed (menopause at 51). 4. Preferred: rifampin 600 mg by mouth once daily for 4 months (10 mg/kg, maximum 600 mg), on an empty stomach. She takes no medicines, so there is no interaction now; she must ask before any new one, especially blood thinners, statins, or hormones. 5. Alternatives: isoniazid 15 mg/kg (maximum 900 mg) plus rifapentine 900 mg (50 kg or more) once weekly for 12 weeks, or isoniazid 300 mg plus rifampin 600 mg daily for 3 months, with pyridoxine 25-50 mg. Isoniazid alone for 6-9 months is the last choice because of the liver and poor completion. 6. Before starting, ask the health department for the coworker's drug resistance result. If the strain resists rifampin or isoniazid, a specialist chooses the regimen. 7. Orange urine, sweat, and tears are harmless; do not wear soft contact lenses. Avoid alcohol. Stop the drug and call the same day for vomiting, dark urine, yellow eyes, fever, rash, or easy bruising. 8. Monthly visit or call: symptoms, missed doses, side effects. Liver tests only if they were abnormal at the start or she has symptoms. 9. Tell her: 'The bacteria are asleep in your body. You cannot pass them to your granddaughter or anyone else. The treatment lowers the chance that they wake up.' She may babysit, work, and travel; no quarantine. 10. Give her a letter for work today: infection without active disease, not contagious, no restriction. Report to the health department if state law requires it for latent infection. 11. Written proof of the test, X-ray, and completed treatment. The IGRA stays positive for years, so she does not repeat it; later checks are by symptoms, and an X-ray only if symptoms appear. 12. First visit after 1 month, last visit at the end of treatment. Same-week visit for cough beyond 3 weeks, fever, night sweats, weight loss, or blood."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Latent Tuberculosis",
-    "Select appropriate diagnostic workup for Latent Tuberculosis",
-    "Describe exclusion of active disease and clinician-directed preventive treatment for latent tuberculosis infection"
+    "Separate latent infection from active tuberculosis by history, examination, and X-ray",
+    "Explain a positive IGRA to a patient who feels healthy",
+    "Offer a short preventive regimen with dose, side effects, and interactions",
+    "Answer worries about a newborn grandchild, quarantine, and work"
   ],
   "teaching": {
     "diagnosis": "Latent Tuberculosis Infection",
-    "one_liner": "A positive IGRA or PPD with no symptoms and a normal chest radiograph indicates TB infection without evidence of active disease.",
+    "one_liner": "Infection with tuberculosis bacteria without symptoms and with a normal X-ray; it is not contagious, and 3-4 months of treatment lower the risk of later disease.",
     "differentials": [
       "Active tuberculosis",
-      "False-positive test result"
+      "False-positive test result",
+      "Infection with some nontuberculous mycobacteria"
     ],
     "red_flags": [
-      "Cough, fever, night sweats, or weight loss suggesting active tuberculosis",
-      "Abnormal chest imaging or sputum testing suggesting active tuberculosis"
+      "Cough for more than 3 weeks, fever, night sweats, or weight loss — active tuberculosis, isolate and test sputum",
+      "Abnormal X-ray or enlarged neck nodes — active disease until excluded",
+      "Dark urine, yellow eyes, or vomiting on treatment — liver damage, stop the drug",
+      "New immune-suppressing treatment — the risk of active disease rises sharply"
     ],
     "must_ask": [
       {
@@ -151,6 +158,199 @@
           "latent TB",
           "medication"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told my tuberculosis screening test came back positive, so I came in to find out what I need to do.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had a blood test called an IGRA done during an employee screening last week, and they called me to say it came back positive.",
+        "topic": "Reason for testing and results"
+      },
+      {
+        "answer": "They took a chest X-ray right after the blood test, and they told me the X-ray was completely clear and normal.",
+        "topic": "Chest X-ray result"
+      },
+      {
+        "answer": "I have had general checkups every year, but I have never had a tuberculosis blood test or a positive result before.",
+        "topic": "Previous screening results"
+      },
+      {
+        "answer": "I was well-rested and not feeling sick when they drew my blood.",
+        "topic": "Circumstances of testing"
+      },
+      {
+        "answer": "No, I have not had any repeat blood tests or checkups done anywhere else since receiving the result.",
+        "topic": "Repeat testing at home"
+      },
+      {
+        "answer": "I have felt a bit more tired than usual over the past couple of weeks, but nothing severe.",
+        "topic": "General fatigue"
+      },
+      {
+        "answer": "No, I do not have any cough, shortness of breath, or chest discomfort.",
+        "topic": "Cough and breathing symptoms"
+      },
+      {
+        "answer": "No, I have never coughed up blood or rust-colored phlegm.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or sweating at night that soaked my clothes.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "No, my weight has been completely steady and my appetite has been normal.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No chest tightness, palpitations, sudden shortness of breath, or swelling in my legs.",
+        "topic": "Cardiovascular symptoms"
+      },
+      {
+        "answer": "No headaches, blurred vision, dizziness, numbness, or weakness on either side of my body.",
+        "topic": "Neurologic symptoms"
+      },
+      {
+        "answer": "No bone aches, joint pain, kidney stones, constipation, or cold intolerance.",
+        "topic": "Endocrine and bone symptoms"
+      },
+      {
+        "answer": "A colleague who sits near me at work was diagnosed with active pulmonary tuberculosis about two months ago.",
+        "topic": "Tuberculosis exposure history"
+      },
+      {
+        "answer": "I have never had tuberculosis before, and I have never taken any tuberculosis medications.",
+        "topic": "Previous tuberculosis treatment"
+      },
+      {
+        "answer": "I do not have HIV, kidney disease, or rheumatoid arthritis, and I do not take any immunosuppressant medications.",
+        "topic": "Immunosuppression and progression risks"
+      },
+      {
+        "answer": "I went through menopause around age 51, have never broken a bone, and have never taken steroid pills.",
+        "topic": "Bone health and menopause"
+      },
+      {
+        "answer": "I eat balanced home-cooked meals, walk for 30 minutes three times a week, and do not drink sugary sodas.",
+        "topic": "Diet and exercise habits"
+      },
+      {
+        "answer": "I feel completely healthy and my chest X-ray was totally clear, so I honestly thought the test must have been a false positive or mixed up at the lab.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I babysit my newborn granddaughter, and I'm terrified that I might unknowingly pass a contagious germ to her.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping you could re-run the blood test to confirm it was wrong, or give me a clearance note for my job.",
+        "topic": "Expectations of today visit"
+      },
+      {
+        "answer": "I do not have high blood pressure, diabetes, liver disease, or any other chronic conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized except for childbirth.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not currently taking any prescription drugs, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or environmental triggers.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a single glass of wine at social gatherings once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an administrative office worker and live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has a history of early heart disease, stroke, diabetes, cancer, or kidney problems.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg in right arm and 122/80 mmHg in left arm, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.6 degrees Celsius, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, alert female in no acute distress; body mass index is 22.4 kg/m2 with normal waist circumference.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with normal tactile fremitus and no chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant to percussion throughout both lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, rubs, or carotid bruits audible.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender throughout with normal active bowel sounds and no abdominal bruits.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, posterior tibial, dorsalis pedis, and femoral pulses are symmetric and 2+ bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal thoracic and lumbar spinal curvature with no midline bony tenderness or kyphosis.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

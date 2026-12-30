@@ -7,49 +7,52 @@
   "age": 55,
   "gender": "male",
   "chief_complaint": "severe shortness of breath, chest pain, and coughing up blood 4 weeks after starting chemotherapy",
-  "hpi_details": "55-year-old male with a history of advanced non-small cell lung cancer presenting via emergency ambulance with acute, severe, rapidly worsening shortness of breath over the past 24 hours. Accompanied by right-sided pleuritic chest pain and coughing up fresh blood-streaked sputum (haemoptysis). Four weeks ago, he began systemic outpatient chemotherapy combined with immunotherapy. Has felt increasingly weak and immobilized, spending most of the past 2 weeks resting in bed at home due to cancer fatigue. His wife noticed his right leg looking slightly puffy and swollen yesterday morning. On arrival, he is extremely distressed, gasping for air while sitting upright, and complains of lightheadedness.",
-  "ideas": "thinks his lung cancer has suddenly doubled in size overnight blocking off his main windpipe",
-  "concerns": "terrified he is dying from respiratory failure and wants to know if the chemotherapy caused a blood clot",
-  "expectations": "wants immediate high-pressure oxygen, urgent CT scans, and emergency blood thinning injections",
-  "pmh": "metastatic adenocarcinoma of the right lung diagnosed 2 months ago, hypertension",
-  "medications": "carboplatin/pemetrexed/pembrolizumab chemotherapy regimen, amlodipine 5mg OD, prophylactic ondansetron",
-  "social_hx": "ex-smoker (40 pack-years, quit 2 months ago), zero alcohol, retired engineer, bedbound secondary to fatigue",
-  "investigation_events": [{"id":"cancer_associated_pe_workup","title":"STAT cancer-associated PE results","order_terms":["ctpa","ct pulmonary angiogram","ct pulmonary angiography","bedside echo","echocardiogram","troponin","platelet count","cbc","creatinine","renal function"],"availability_message":"The STAT results confirm high-risk pulmonary embolism with right-heart strain; oxygenation support and PE/ICU consultation should not be delayed.","results":[{"id":"ctpa","test":"CT pulmonary angiography","value":"Saddle embolus across the main pulmonary artery bifurcation with extensive bilateral pulmonary-artery clot burden","flag":"critical","collected_at":"During emergency assessment"},{"id":"bedside_echo","test":"Bedside echocardiogram","value":"Severe right-ventricular dilatation, RV:LV ratio 1.3, systolic dysfunction, and septal flattening","flag":"critical","collected_at":"During emergency assessment"},{"id":"troponin","test":"High-sensitivity troponin I","value":"186","unit":"ng/L","reference_range":"<20","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"platelets","test":"Platelet count","value":"118","unit":"x10^9/L","reference_range":"150-400","flag":"low","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"creatinine","test":"Serum creatinine","value":"1.0","unit":"mg/dL","reference_range":"0.7-1.3","flag":"normal","specimen":"Blood","collected_at":"At emergency presentation"}]}],
+  "hpi_details": "55-year-old man with metastatic lung cancer, brought by ambulance. Sudden severe shortness of breath for 24 hours, getting worse every hour, now even at rest; he cannot lie flat. Sharp right-sided chest pain on breathing in, racing heart, lightheaded, no fainting. This morning he began coughing up phlegm streaked with fresh blood. Chemotherapy and immunotherapy through an implanted chest port began 4 weeks ago. He has spent most of the past 2 weeks in bed because of exhaustion. Yesterday morning his wife noticed that his right calf was swollen. No fever, wheeze, black stools, or other bleeding.",
+  "ideas": "thinks his lung cancer has doubled in size overnight and is blocking his windpipe",
+  "concerns": "terrified he is suffocating and dying, and worried that the chemotherapy caused a blood clot",
+  "expectations": "wants oxygen, an urgent CT scan, and blood thinner injections",
+  "pmh": "Metastatic adenocarcinoma of the right lung, diagnosed by biopsy 2 months ago; hypertension; implanted chest port. No major surgery, no earlier blood clots, no asthma, COPD, or heart failure. No drug allergies.",
+  "medications": "IV carboplatin, pemetrexed, and pembrolizumab, started 4 weeks ago; amlodipine 5 mg once daily; ondansetron as needed. No aspirin, NSAIDs, or blood thinners.",
+  "social_hx": "Smoked 1 pack a day for 40 years, stopped 2 months ago. No alcohol. Retired engineer, lives with his wife, mostly in bed for 2 weeks.",
+  "investigation_events": [{"id":"cancer_associated_pe_workup","title":"STAT cancer-associated PE results","order_terms":["ctpa","ct pulmonary angiogram","ct pulmonary angiography","bedside echo","echocardiogram","troponin","platelet count","cbc","creatinine","renal function"],"availability_message":"The STAT results confirm a saddle pulmonary embolism with right-heart strain and raised troponin; with systolic pressure above 90 this is intermediate-high risk, but he can collapse suddenly. Oxygen, anticoagulation, and a call to the PE team and ICU should not be delayed.","results":[{"id":"ctpa","test":"CT pulmonary angiography","value":"Saddle embolus across the main pulmonary artery bifurcation with extensive bilateral pulmonary-artery clot burden","flag":"critical","collected_at":"During emergency assessment"},{"id":"bedside_echo","test":"Bedside echocardiogram","value":"Severe right-ventricular dilatation, RV:LV ratio 1.3, systolic dysfunction, and septal flattening","flag":"critical","collected_at":"During emergency assessment"},{"id":"troponin","test":"High-sensitivity troponin I","value":"186","unit":"ng/L","reference_range":"<20","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"platelets","test":"Platelet count","value":"118","unit":"x10^9/L","reference_range":"150-400","flag":"low","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"creatinine","test":"Serum creatinine","value":"1.0","unit":"mg/dL","reference_range":"0.7-1.3","flag":"normal","specimen":"Blood","collected_at":"At emergency presentation"}]}],
   "clinical_knowledge": {
     "topic": "Acute Pulmonary Embolism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Pulmonary Embolism is essential for appropriate diagnostic workup and treatment.",
-      "Clinical history, severity assessment, and targeted testing must be interpreted together rather than relying on one symptom alone.",
-      "Stabilize oxygenation and circulation, then assess haemodynamic risk and right-ventricular strain.",
-      "Management should follow local pathways and account for patient-specific comorbidity and clinical severity."
+      "Cancer, chemotherapy, a port, and bed rest together greatly raise the risk of blood clots.",
+      "A large clot overloads the right ventricle. It enlarges, pushes the septum to the left, and blood pressure falls late and suddenly.",
+      "Risk depends on blood pressure, right heart, and troponin, not only on clot size on CT.",
+      "Anticoagulation prevents new clots. Clot removal is for shock or worsening."
     ],
     "diagnostic_clues": [
       "Chief complaint: severe shortness of breath, chest pain, and coughing up blood 4 weeks after starting chemotherapy",
-      "Key HPI features: 55-year-old male with a history of advanced non-small cell lung cancer presenting via emergency ambulance with acute, severe, rapidly worsening shortness of breath over the past 24 hours. Accompanied by right-sided pleuritic chest pain and coughing up fresh blood-streaked sputum (haemoptysis). Four weeks ago, he began systemic outpatient chemotherapy combined with immunotherapy. Has felt increasingly weak and immobilized, spending most of the past 2 weeks resting in bed at home due to cancer fatigue. His wife noticed his right leg looking slightly puffy and swollen yesterday morning. On arrival, he is extremely distressed, gasping for air while sitting upright, and complains of lightheadedness.",
-      "Objective/examination findings: Perform focused examination, vital-sign assessment, and diagnosis-specific investigations.",
-      "Relevant background/PMH: metastatic adenocarcinoma of the right lung diagnosed 2 months ago, hypertension",
-      "Current medications: carboplatin/pemetrexed/pembrolizumab chemotherapy regimen, amlodipine 5mg OD, prophylactic ondansetron"
+      "Key HPI features: 55-year-old man with metastatic lung cancer, brought by ambulance. Sudden severe shortness of breath for 24 hours, getting worse every hour, now even at rest; he cannot lie flat. Sharp right-sided chest pain on breathing in, racing heart, lightheaded, no fainting. This morning he began coughing up phlegm streaked with fresh blood. Chemotherapy and immunotherapy through an implanted chest port began 4 weeks ago. He has spent most of the past 2 weeks in bed because of exhaustion. Yesterday morning his wife noticed that his right calf was swollen. No fever, wheeze, black stools, or other bleeding.",
+      "Objective/examination findings: BP 108/68, HR 126, RR 32, SpO2 84% on room air, Temp 36.8°C. Gasping, sweating, sitting upright, using accessory muscles, slightly bluish fingers, mild pallor. Neck veins 4 cm above the sternal angle. Loud P2, no murmur. Reduced breath sounds and pleural rub at the right base, percussion resonant, no crackles or wheeze. Right calf 3.5 cm larger than the left, warm, and very tender; left leg normal.",
+      "Relevant background/PMH: Metastatic adenocarcinoma of the right lung, diagnosed by biopsy 2 months ago; hypertension; implanted chest port. No major surgery, no earlier blood clots, no asthma, COPD, or heart failure. No drug allergies.",
+      "Current medications: IV carboplatin, pemetrexed, and pembrolizumab, started 4 weeks ago; amlodipine 5 mg once daily; ondansetron as needed. No aspirin, NSAIDs, or blood thinners."
     ],
     "common_misconceptions": [
-      "Assuming a mild or atypical presentation rules out Acute Pulmonary Embolism.",
-      "Relying on a single normal test result to prematurely exclude serious pathology.",
-      "Equating transient symptom improvement with resolution of the underlying condition.",
-      "Failing to consider clinically important alternative diagnoses."
+      "\"A saddle embolus always needs alteplase.\" Blood pressure decides, not the shape of the clot.",
+      "\"Coughing up blood forbids a blood thinner.\" Streaks from a lung infarct are usual and he needs treatment.",
+      "\"A normal D-dimer would exclude it.\" With a Wells score of 11, go to CT directly.",
+      "\"108/68 is reassuring.\" With hypertension and HR 126 it can be the last step before shock."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation.",
-      "Prematurely discharging or reassuring the patient before appropriate assessment.",
-      "Starting treatment without considering contraindications, interactions, or organ function.",
-      "Ignoring critical warning signs: Hypotension or shock."
+      "Giving liters of fluid for a low blood pressure.",
+      "Waiting for CT without anticoagulation although PE is very likely.",
+      "Giving alteplase without asking about brain metastases.",
+      "Sending him to CT without monitor and medical escort."
     ],
     "management_principles": [
-      "Stabilize oxygenation and circulation, then assess haemodynamic risk and right-ventricular strain.",
-      "Obtain urgent CTPA when appropriate; do not delay anticoagulation in a high-probability patient when imaging is delayed and bleeding risk permits.",
-      "Select anticoagulation with attention to cancer, renal function, thrombocytopenia, and drug interactions."
+      "Oxygen, monitor, PE team, and little fluid.",
+      "Enoxaparin 1 mg/kg every 12 hours at once after a quick bleeding check.",
+      "Rescue plan for shock: norepinephrine and catheter removal, alteplase only without contraindications.",
+      "Platelet checks and dose limits during chemotherapy.",
+      "Apixaban or enoxaparin for at least 6 months and as long as the cancer is active."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With bleeding cancers of the stomach, bowel, or bladder, enoxaparin is often safer than an oral blood thinner.",
+      "With creatinine clearance below 30 mL/min, enoxaparin is given once daily or replaced by unfractionated heparin.",
+      "In cardiac arrest from proven PE, alteplase may be given despite contraindications."
     ],
     "source_refs": [
       {
@@ -59,28 +62,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: severe shortness of breath, chest pain, and coughing up blood 4 weeks after starting chemotherapy\n\n55-year-old male with a history of advanced non-small cell lung cancer presenting via emergency ambulance with acute, severe, rapidly worsening shortness of breath over the past 24 hours. Accompanied by right-sided pleuritic chest pain and coughing up fresh blood-streaked sputum (haemoptysis). Four weeks ago, he began systemic outpatient chemotherapy combined with immunotherapy. Has felt increasingly weak and immobilized, spending most of the past 2 weeks resting in bed at home due to cancer fatigue. His wife noticed his right leg looking slightly puffy and swollen yesterday morning. On arrival, he is extremely distressed, gasping for air while sitting upright, and complains of lightheadedness.",
-    "objective": "Vitals: severe tachypnoea RR 32, marked tachycardia HR 126, severe hypoxaemia O2 sat 84% on room air (improving to 92% on 15L non-rebreather mask), BP 108/68 mmHg. Physical exam: right calf swollen (measured +3.5 cm larger than left), warm, and tender along deep vein. Chest auscultation: diminished breath sounds over right lower lung base with pleural rub. Calculate Two-Level Wells Score: Active cancer (1 point) + Bedridden recently >3 days (1.5 points) + Clinical signs of DVT (3 points) + PE #1 diagnosis or equally likely (3 points) + HR >100 (1.5 points) -> Total Wells Score = 10.0 points (High Risk / PE Likely). In this high-probability, unstable-appearing presentation, do not use D-dimer to rule out PE; arrange urgent CTPA if safe for transfer, or bedside echocardiography/leg ultrasound if too unstable. 12-lead ECG: sinus tachycardia, S1Q3T3 pattern, and right precordial T-wave inversions. Bloods: FBC, U&Es, coagulation, baseline troponin (elevated indicating right ventricular myocardial injury), and arterial blood gas. CTPA: confirms large saddle pulmonary embolism straddling the main pulmonary artery bifurcation with extensive occlusive clots extending into both right and left pulmonary arteries. Bedside echocardiogram: confirms severe right ventricular dilation (RV:LV ratio >1.3), RV systolic dysfunction, and septal flattening.",
-    "assessment": "Acute Submassive (Intermediate-High Risk) Pulmonary Embolism with acute right ventricular strain and myocardial necrosis, secondary to cancer-associated thrombosis (Trousseau syndrome / hypercoagulability of malignancy exacerbated by chemotherapy and immobilization). DDx: acute malignant pericardial effusion / cardiac tamponade (ruled out by echo), acute post-obstructive pneumonia, pneumothorax, chemotherapy-induced pneumonitis.",
-    "plan": "Immediate emergency medical stabilization: give supplemental oxygen, urgently involve senior emergency/PE and ICU teams, and admit to a monitored high-dependency setting for continuous ECG and blood-pressure observation. Start therapeutic anticoagulation promptly only after a clinician assesses active haemoptysis, platelet count, renal function, interactions, and other bleeding contraindications; in this potentially deteriorating patient, parenteral anticoagulation is generally preferred initially because it can be rapidly adjusted. Select longer-term LMWH or a DOAC with oncology/haematology input after bleeding-risk assessment. If systolic BP falls below 90 mmHg, shock develops, or there is other haemodynamic collapse, activate ICU/interventional PE pathways immediately to assess reperfusion (systemic thrombolysis, catheter-directed treatment, or thrombectomy); the choice must balance the major bleeding risk."
+    "subjective": "55M with metastatic lung adenocarcinoma, 4 weeks after starting chemotherapy and immunotherapy, with 24 hours of sudden, worsening breathlessness, right-sided pain on breathing in, blood-streaked phlegm since this morning, racing heart, and lightheadedness. Two weeks mostly in bed, right calf swollen since yesterday, implanted port. No fainting. Fears the tumor is blocking his windpipe.",
+    "objective": "BP 108/68, HR 126, RR 32, SpO2 84% on room air, Temp 36.8°C. Gasping, sweating, sitting upright, using accessory muscles, slightly bluish fingers, mild pallor. Neck veins 4 cm above the sternal angle. Loud P2, no murmur. Reduced breath sounds and pleural rub at the right base, percussion resonant, no crackles or wheeze. Right calf 3.5 cm larger than the left, warm, and very tender; left leg normal. Wells score 11 (signs of leg clot 3, PE most likely 3, heart rate over 100 1.5, bed rest 1.5, coughing blood 1, cancer 1): PE likely, no D-dimer needed. When requested: CT pulmonary angiography with a saddle embolus and extensive clots on both sides; echocardiogram with severely enlarged right ventricle, RV:LV ratio 1.3, reduced function, and septal flattening; high-sensitivity troponin I 186 ng/L (normal below 20); platelets 118 x10^9/L; creatinine 1.0 mg/dL. ECG, lactate, blood gas, hemoglobin, and clotting not available yet.",
+    "assessment": "Acute saddle pulmonary embolism with right heart strain and heart muscle injury, probably from a right leg clot, provoked by cancer, chemotherapy, and bed rest. Systolic pressure 108 means intermediate-high risk, not high risk with shock (AHA/ACC 2026: about category C3 with severe breathing problems). But HR 126, lightheadedness, and SpO2 84% in a man with hypertension mean he can collapse at any time; a raised lactate would mean hidden shock. Echo and CT make tamponade and a blocked windpipe unlikely. Pneumothorax and pneumonia after a blocked airway do not fit the symmetric percussion and absent fever.",
+    "plan": "1. Resuscitation area now, senior emergency doctor, PE response team, ICU, and oncologist. Non-rebreather mask 15 L/min, then high-flow oxygen, target SpO2 at least 90-92%. Sit him up. Avoid intubation if possible, because blood pressure can collapse; if needed, the most experienced team with norepinephrine running. 2. Continuous ECG and blood pressure, two IV lines, 12-lead ECG, lactate, blood gas, hemoglobin, clotting, blood type, repeat troponin. Stop amlodipine. At most one 250-500 mL fluid bolus, because more fluid stretches the right heart. 3. Anticoagulate now, even before CT if CT is delayed: enoxaparin 1 mg/kg under the skin every 12 hours. Creatinine 1.0 and platelets 118 allow the full dose; blood-streaked phlegm is no reason to withhold it, but larger amounts of blood are. If a catheter procedure or shock is near, agree on unfractionated heparin with the PE team. 4. First ask about brain metastases, recent stroke, surgery, and other bleeding. If brain imaging from the staging is missing, CT of the head as soon as he is stable enough. A brain metastasis with bleeding changes the plan. 5. Systolic below 90, need for vasopressors, or cardiac arrest: norepinephrine and clot removal at once. Alteplase 100 mg IV over 2 hours is the usual drug, but a brain tumor or active bleeding forbids it. In his case prefer mechanical catheter removal or surgery if it is available quickly. 6. No routine alteplase while blood pressure is stable: it causes major bleeding. The PE team decides now about catheter treatment if he does not improve within hours. 7. Ultrasound of both leg veins and of the port side if the arm or neck is swollen. No vena cava filter if he can take a blood thinner. 8. Platelets every 1-2 days, because carboplatin and heparin can lower them. Full dose above 50,000/µL; at 25,000-50,000 half dose or platelet transfusion with the hematologist; below 25,000 stop. A fall of 50% or more after 5-10 days: check for heparin-induced low platelets. 9. When stable for 24-48 hours: apixaban 10 mg twice daily for 7 days, then 5 mg twice daily, or stay on enoxaparin if he vomits, eats poorly, or has drug interactions. At least 6 months, and as long as the cancer or its treatment is active. 10. Delay the next chemotherapy until oncologists have checked him. If breathlessness remains after treatment, consider lung inflammation from pembrolizumab. No ibuprofen or aspirin for pain; acetaminophen or a small opioid dose. Make sure he gets folic acid and vitamin B12 with pemetrexed. 11. Tell him simply: 'Your cancer did not double overnight. A blood clot from your leg is blocking blood flow in your lungs. The cancer, the treatment, and bed rest together made the clot more likely. It is dangerous, but we are treating it now.' Then ask what he would want if his heart stops, with his wife present, and offer palliative care support. 12. After discharge: clinic within 1 week, blood count and kidney function with every chemotherapy visit, walk several times a day. At 3 months ask about breathlessness and repeat the echocardiogram. 911 for more breathlessness, fainting, more than a teaspoon of blood, black stools, or a severe headache."
   },
   "learning_objectives": [
-    "Calculate and interpret the Two-Level Wells Score (>4 points High Risk) in active oncology patients mandating direct transition to CTPA without D-dimer",
-    "Identify the prothrombotic pathophysiology of cancer-associated thrombosis (Trousseau syndrome exacerbated by chemotherapy and immobilization)",
-    "Select evidence-based anticoagulation for cancer-associated thrombosis (LMWH or DOACs apixaban/rivaroxaban) while screening for luminal bleeding risks",
-    "Monitor continuous hemodynamic and echocardiographic parameters to catch submassive-to-massive PE progression requiring immediate thrombolytic/interventional rescue"
+    "Recognize PE in a cancer patient from sudden breathlessness, pain on breathing in, and one swollen calf",
+    "Calculate the Wells score and explain why CT is done without a D-dimer",
+    "Separate intermediate-high risk from shock and prepare the rescue plan",
+    "Choose a blood thinner with platelets, kidney function, brain metastases, and chemotherapy in mind"
   ],
   "teaching": {
     "diagnosis": "Acute Pulmonary Embolism",
-    "one_liner": "Acute thromboembolism of the pulmonary arteries causing pleuritic chest pain, hypoxaemia, right-heart strain, and possible haemodynamic collapse.",
+    "one_liner": "A blood clot in the lung arteries that causes sudden breathlessness, pain on breathing in, low oxygen, and strain of the right heart.",
     "differentials": [
-      "Malignant pericardial effusion or tamponade",
+      "Malignant pericardial effusion with tamponade",
       "Pneumothorax",
-      "Post-obstructive pneumonia"
+      "Pneumonia behind a blocked airway",
+      "Lung inflammation from pembrolizumab"
     ],
     "red_flags": [
-      "Hypotension or shock",
-      "Syncope or worsening hypoxaemia"
+      "Systolic pressure below 90 or fainting — shock from right heart failure",
+      "Raised lactate or cold skin with normal blood pressure — hidden shock",
+      "Falling oxygen despite a mask — new clot or exhaustion",
+      "Large amounts of blood in the phlegm — bleeding from tumor or lung",
+      "Severe headache or weakness on one side — bleeding in the brain"
     ],
     "must_ask": [
       {
@@ -128,14 +135,14 @@
         ]
       },
       {
-        "objective": "Haemoptysis and hemodynamic instability signs",
+        "objective": "Hemoptysis and hemodynamic instability signs",
         "say": "Have you felt lightheaded or faint along with coughing up blood?",
         "domains": [
           "associated_symptoms",
           "severity"
         ],
         "keywords": [
-          "haemoptysis",
+          "hemoptysis",
           "lightheaded",
           "syncope",
           "hemodynamic",
@@ -156,6 +163,181 @@
           "thrombosis risk",
           "immunotherapy"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "108/68",
+      "hr": 126,
+      "rr": 32,
+      "spo2": 84,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Can't... breathe. Since yesterday. Chest hurts. Now... blood.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Yesterday... all at once. Worse... every hour.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "Even... lying still. Hard to... talk.",
+        "topic": "Severity of breathlessness"
+      },
+      {
+        "answer": "All the time. Never... like this before.",
+        "topic": "Course and past episodes"
+      },
+      {
+        "answer": "Can't... lie flat. I'd... suffocate.",
+        "topic": "Orthopnea and nocturnal dyspnea"
+      },
+      {
+        "answer": "Breathing in. Moving. Nothing... helps.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No... no wheezing.",
+        "topic": "Wheezing or stridor"
+      },
+      {
+        "answer": "Dry cough... it hurts. No fever.",
+        "topic": "Cough, sputum, and fever"
+      },
+      {
+        "answer": "Sharp. Right side... when I breathe in.",
+        "topic": "Chest pain characteristics"
+      },
+      {
+        "answer": "Heart's... racing. Dizzy. Didn't... pass out.",
+        "topic": "Palpitations, dizziness, or fainting"
+      },
+      {
+        "answer": "Yes... this morning. Phlegm... streaked with blood.",
+        "topic": "Coughing up blood"
+      },
+      {
+        "answer": "Left leg's... normal. No weight gain.",
+        "topic": "Bilateral leg swelling and weight gain"
+      },
+      {
+        "answer": "Right calf... swollen. My wife saw it... yesterday. Two weeks... in bed.",
+        "topic": "Unilateral leg swelling and immobility"
+      },
+      {
+        "answer": "So... tired. No black stools. No other... bleeding.",
+        "topic": "Fatigue, pallor, and bleeding"
+      },
+      {
+        "answer": "No tingling. Just... scared.",
+        "topic": "Tingling and anxiety"
+      },
+      {
+        "answer": "No asthma. No... heart trouble.",
+        "topic": "Underlying cardiopulmonary conditions"
+      },
+      {
+        "answer": "Port... in my chest. Chemo... four weeks ago. Immunotherapy, too.",
+        "topic": "Chemotherapy and central line"
+      },
+      {
+        "answer": "Blood pressure pill. Nausea pill. Chemo. No aspirin... no ibuprofen.",
+        "topic": "Medication-related dyspnea triggers"
+      },
+      {
+        "answer": "The cancer... it's doubled. It's... choking my windpipe.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm... dying. Did the chemo... cause a clot?",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "Lung cancer... two months ago. It's... advanced. High blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "In the hospital... two months ago. A biopsy. No big surgery.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "Amlodipine... five, once a day. Ondansetron. Carboplatin... pemetrexed... pembrolizumab.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No... allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "A pack a day... forty years. Quit... two months ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No... alcohol.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "Retired... engineer. Live with my wife. Mostly... in bed now.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No clots... in the family. Dad had... high blood pressure.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 108/68 mmHg, heart rate 126 beats per minute, respiratory rate 32 breaths per minute, oxygen saturation 84% on room air, temperature 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "In severe acute respiratory distress, gasping for air while sitting upright, diaphoresis, and visibly anxious.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor with mild peripheral duskiness; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Elevated jugular venous pulsation at approximately 4 cm above the sternal angle with prominent waves.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tachypnea with intercostal retractions and accessory muscle use; no chest wall tenderness or subcutaneous crepitus.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrical resonance to percussion across all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Diminished breath sounds at the right lung base accompanied by an audible pleural friction rub; no crackles or wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tachycardia with regular rhythm, an accentuated pulmonic component of the second heart sound (loud P2), and no murmurs or third heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No edema over the left lower leg; asymmetric swelling isolated to the right lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Right calf is warm, noticeably swollen measuring 3.5 cm greater in circumference than the left, with exquisite tenderness along the deep posterior calf veins.",
+        "maneuver": "calf_exam",
+        "response": "pain"
       }
     ]
   }

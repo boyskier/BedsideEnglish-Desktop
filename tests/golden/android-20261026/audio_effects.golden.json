@@ -1,0 +1,207 @@
+{
+  "python_source": "app/voice/audio_effects.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": []
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 1,
+        "spec": []
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_single_byte",
+      "output_canon": "\"fw==\""
+    },
+    {
+      "args": {
+        "sample_rate": 0,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          900,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_non_positive_rate",
+      "output_canon": "\"hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/IQDhAOEA4QDfPx8/Hz8fPyEA4QDhAOEA3z8fPx8/Hz8hAOEA4QDhAN8/Hz8fPx8/A==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          199,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_below_floor",
+      "output_canon": "\"xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/8cAxwDHAMcAOf85/zn/Of/HAMcAxwDHADn/Of85/zn/xwDHAMcAxwA5/zn/Of85/w==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          200,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_exactly_at_floor",
+      "output_canon": "\"YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9mAJYAlgCWAJoPag9qD2oPZgCWAJYAlgCaD2oPag9qD2YAlgCWAJYAmg9qD2oPag9g==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          22000,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_exactly_at_target",
+      "output_canon": "\"8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqg==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          30000,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_above_target",
+      "output_canon": "\"MHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQijB1MHUwdTB10IrQitCK0IowdTB1MHUwddCK0IrQitCKMHUwdTB1MHXQitCK0IrQig==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          21000,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_gain_under_cutoff",
+      "output_canon": "\"CFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQhSCFIIUghS+K34rfit+K0IUghSCFIIUvit+K34rfitCFIIUghSCFL4rfit+K34rQ==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          20900,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_gain_just_over_cutoff",
+      "output_canon": "\"8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqvBV8FXwVfBVEKoQqhCqEKrwVfBV8FXwVRCqEKoQqhCq8FXwVfBV8FUQqhCqEKoQqg==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          1000,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_gain_clamped",
+      "output_canon": "\"4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0Q==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [[
+          2,
+          4000,
+          6
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_typical_quiet_mic",
+      "output_canon": "\"8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCq8FXwVfBV8FU=\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 1,
+        "spec": [[
+          1,
+          1000,
+          4
+        ]]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_odd_length_input",
+      "output_canon": "\"4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0eAu4C7gLuAuINEg0SDRINHgLuAu4C7gLiDRINEg0SDR4C7gLuAu4C4g0SDRINEg0Q==\""
+    },
+    {
+      "args": {
+        "sample_rate": 16000,
+        "extra_bytes": 0,
+        "spec": [
+          [
+            1,
+            300,
+            4
+          ],
+          [
+            1,
+            5000,
+            8
+          ],
+          [
+            1,
+            300,
+            4
+          ]
+        ]
+      },
+      "fn": "normalize_for_speech",
+      "project": "",
+      "id": "normalize_mixed_levels",
+      "output_canon": "\"KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+vBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKrwVfBV8FXwVfBV8FXwVfBVEKoQqhCqEKoQqhCqEKoQqvBV8FXwVfBV8FXwVfBV8FUQqhCqEKoQqhCqEKoQqhCq8FXwVfBV8FXwVfBV8FXwVRCqEKoQqhCqEKoQqhCqEKooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6KAUoBSgFKAXY+tj62PrY+igFKAUoBSgF2PrY+tj62PooBSgFKAUoBdj62PrY+tj6\""
+    }
+  ],
+  "case_count": 13,
+  "module": "audio_effects"
+}

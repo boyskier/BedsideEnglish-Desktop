@@ -1,0 +1,397 @@
+{
+  "python_source": "app/voice/capabilities.py + mic_level.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "requested": 1,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_neutral",
+      "output_canon": "{\"requested\":1,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"OpenAI native speed\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_slow",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":0.75,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"OpenAI native speed\"}"
+    },
+    {
+      "args": {
+        "requested": 1.5,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_at_native_ceiling_is_not_experimental",
+      "output_canon": "{\"requested\":1.5,\"provider_speed\":1.5,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"OpenAI native speed\"}"
+    },
+    {
+      "args": {
+        "requested": 1.55,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_just_above_native_ceiling",
+      "output_canon": "{\"requested\":1.55,\"provider_speed\":1.5,\"local_speed\":1.033333,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"OpenAI 1.5x native speed plus experimental local residual\"}"
+    },
+    {
+      "args": {
+        "requested": 2.5,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_at_outer_ceiling",
+      "output_canon": "{\"requested\":2.5,\"provider_speed\":1.5,\"local_speed\":1.666667,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"OpenAI 1.5x native speed plus experimental local residual\"}"
+    },
+    {
+      "args": {
+        "requested": 3,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_above_outer_ceiling_clamps",
+      "output_canon": "{\"requested\":2.5,\"provider_speed\":1.5,\"local_speed\":1.666667,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"OpenAI 1.5x native speed plus experimental local residual\"}"
+    },
+    {
+      "args": {
+        "requested": 0.5,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_at_outer_floor",
+      "output_canon": "{\"requested\":0.5,\"provider_speed\":0.5,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"OpenAI native speed\"}"
+    },
+    {
+      "args": {
+        "requested": 0.25,
+        "backend": "openai"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "openai_below_outer_floor_clamps",
+      "output_canon": "{\"requested\":0.5,\"provider_speed\":0.5,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"OpenAI native speed\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": "gemini"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "gemini_slow",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":1,\"local_speed\":0.75,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"Low-latency streaming local speed; Gemini has no native speed field\"}"
+    },
+    {
+      "args": {
+        "requested": 1,
+        "backend": "gemini"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "gemini_neutral",
+      "output_canon": "{\"requested\":1,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"Low-latency streaming local speed; Gemini has no native speed field\"}"
+    },
+    {
+      "args": {
+        "requested": 2,
+        "backend": "gemini"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "gemini_experimental",
+      "output_canon": "{\"requested\":2,\"provider_speed\":1,\"local_speed\":2,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"Low-latency streaming local speed; Gemini has no native speed field\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": "demo"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "demo_slow_is_local",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":1,\"local_speed\":0.75,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"Demo backend local speed\"}"
+    },
+    {
+      "args": {
+        "requested": 2,
+        "backend": "demo"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "demo_experimental_is_local",
+      "output_canon": "{\"requested\":2,\"provider_speed\":1,\"local_speed\":2,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"Demo backend local speed\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": "mock"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "mock_slow_has_no_local_speed",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"No live audio output\"}"
+    },
+    {
+      "args": {
+        "requested": 2,
+        "backend": "mock"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "mock_experimental_has_no_local_speed",
+      "output_canon": "{\"requested\":2,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":true,\"explanation\":\"No live audio output\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": "sonos"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "unknown_backend_falls_back_to_mock",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"No live audio output\"}"
+    },
+    {
+      "args": {
+        "requested": 0.75,
+        "backend": ""
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "empty_backend_falls_back_to_mock",
+      "output_canon": "{\"requested\":0.75,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"No live audio output\"}"
+    },
+    {
+      "args": {
+        "requested": "nan",
+        "backend": "gemini"
+      },
+      "fn": "plan_playback_speed",
+      "project": "",
+      "id": "nan_returns_neutral_not_slowest",
+      "output_canon": "{\"requested\":1,\"provider_speed\":1,\"local_speed\":1,\"buffer_full_turn\":false,\"experimental\":false,\"explanation\":\"Default speed due to NaN input\"}"
+    },
+    {
+      "args": {"backend": "openai"},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_openai",
+      "output_canon": "{\"backend\":\"openai\",\"display_name\":\"OpenAI Realtime\",\"native_speed_min\":0.25,\"native_speed_max\":1.5,\"native_speed_turn_boundary_only\":true,\"accent_control\":\"prompt_or_custom_voice\",\"voice_control\":\"built_in_or_custom_voice\",\"local_speed_buffering\":\"residual_above_native_limit\",\"has_native_speed\":true}"
+    },
+    {
+      "args": {"backend": "gemini"},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_gemini",
+      "output_canon": "{\"backend\":\"gemini\",\"display_name\":\"Gemini Live\",\"native_speed_min\":null,\"native_speed_max\":null,\"native_speed_turn_boundary_only\":false,\"accent_control\":\"prompt_best_effort\",\"voice_control\":\"prebuilt_voice\",\"local_speed_buffering\":\"streaming_jitter_buffer\",\"has_native_speed\":false}"
+    },
+    {
+      "args": {"backend": "demo"},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_demo",
+      "output_canon": "{\"backend\":\"demo\",\"display_name\":\"Typed demo\",\"native_speed_min\":null,\"native_speed_max\":null,\"native_speed_turn_boundary_only\":false,\"accent_control\":\"none\",\"voice_control\":\"none\",\"local_speed_buffering\":\"none\",\"has_native_speed\":false}"
+    },
+    {
+      "args": {"backend": "mock"},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_mock",
+      "output_canon": "{\"backend\":\"mock\",\"display_name\":\"Mock\",\"native_speed_min\":null,\"native_speed_max\":null,\"native_speed_turn_boundary_only\":false,\"accent_control\":\"none\",\"voice_control\":\"none\",\"local_speed_buffering\":\"none\",\"has_native_speed\":false}"
+    },
+    {
+      "args": {"backend": "sonos"},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_unknown_falls_back_to_mock",
+      "output_canon": "{\"backend\":\"mock\",\"display_name\":\"Mock\",\"native_speed_min\":null,\"native_speed_max\":null,\"native_speed_turn_boundary_only\":false,\"accent_control\":\"none\",\"voice_control\":\"none\",\"local_speed_buffering\":\"none\",\"has_native_speed\":false}"
+    },
+    {
+      "args": {"backend": ""},
+      "fn": "capabilities_for",
+      "project": "",
+      "id": "caps_empty_falls_back_to_mock",
+      "output_canon": "{\"backend\":\"mock\",\"display_name\":\"Mock\",\"native_speed_min\":null,\"native_speed_max\":null,\"native_speed_turn_boundary_only\":false,\"accent_control\":\"none\",\"voice_control\":\"none\",\"local_speed_buffering\":\"none\",\"has_native_speed\":false}"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          0,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_silence_reads_zero",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": []
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_empty_chunk",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "extra_bytes": 1,
+        "spec": []
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_single_byte_is_not_a_sample",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          375,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_quarter_scale",
+      "output_canon": "0.25"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          1500,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_half_scale",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          60,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_very_quiet",
+      "output_canon": "0.1"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          3000,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_irrational_midpoint",
+      "output_canon": "0.707107"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          6000,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_full_scale_exact",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          24000,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_above_full_scale_clamps",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "extra_bytes": 1,
+        "spec": [[
+          1,
+          1500,
+          4
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_odd_trailing_byte_dropped",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [[
+          1,
+          1500,
+          1
+        ]]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_alternating_sign_every_sample",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {
+        "extra_bytes": 0,
+        "spec": [
+          [
+            1,
+            6000,
+            4
+          ],
+          [
+            1,
+            0,
+            4
+          ]
+        ]
+      },
+      "fn": "pcm16_mic_level",
+      "project": "",
+      "id": "level_loud_then_silent",
+      "output_canon": "0.840896"
+    }
+  ],
+  "case_count": 36,
+  "module": "voice_capabilities"
+}

@@ -7,18 +7,19 @@
   "age": 35,
   "gender": "female",
   "chief_complaint": "morning stiffness and pain in my hands",
-  "hpi_details": "35F presents with a 4-month history of pain, swelling, and stiffness in the small joints of both hands (MCPs and PIPs). The stiffness is worst in the morning and lasts for 2 hours.",
+  "hpi_details": "35F with 4 months of slowly worsening pain, swelling, and stiffness in the knuckles (MCP) and middle joints (PIP) of both hands. The joints are puffy and warm, not red. Dull ache, 4-5/10. Morning stiffness lasts 2 hours and eases with gentle movement and warm water. She struggles with jars, door knobs, and buttons. Unusually tired for months; weight stable. No fever, injury, psoriasis, rash, mouth sores, dry or red eyes, back stiffness, heel pain, or recent infection. She hopes to have a baby in the next year or two.",
   "ideas": "thinks she has arthritis",
   "concerns": "worried her hands will become deformed",
   "expectations": "wants a diagnosis and treatment",
-  "pmh": "None",
-  "medications": "Ibuprofen PRN",
-  "social_hx": "Smoker (10 pack-years)",
+  "pmh": "No chronic illness. No surgery. No drug allergies.",
+  "medications": "Ibuprofen 400 mg over the counter as needed; it helps for a few hours.",
+  "social_hx": "Office administrator, types all day. Lives with her husband. Smokes half a pack a day (10 pack-years). A glass of wine once or twice a month. Uses condoms; hopes for a pregnancy in the next year or two. Last period 2 weeks ago. Maternal grandmother had rheumatoid arthritis.",
   "clinical_knowledge": {
-    "topic": "Rheumatoid Arthritis",
+    "topic": "Suspected Rheumatoid Arthritis evaluation and management",
     "core_concepts": [
-      "Symmetric polyarthritis involving small joints (MCP, PIP, sparing DIP).",
-      "Prolonged morning stiffness >1 hour."
+      "Soft, warm swelling of MCP and PIP joints on both sides with stiffness over 1 hour means inflammatory arthritis. DIP joints are usually spared.",
+      "Anti-CCP is more specific than rheumatoid factor. Both can be negative in early disease.",
+      "The wish for pregnancy is asked before the first prescription, because the usual first drug, methotrexate, harms a fetus."
     ],
     "diagnostic_clues": [
       "MCP/PIP involvement",
@@ -26,17 +27,27 @@
       "Symmetry"
     ],
     "common_misconceptions": [
-      "Assuming osteoarthritis (which affects DIPs and has brief morning stiffness)."
+      "'At 35, sore hands are from typing.' Typing does not cause warm swelling and 2 hours of stiffness.",
+      "'A negative rheumatoid factor rules it out.' About 1 in 5 patients has no antibodies.",
+      "'She must stop all medicines to have a baby.' Active disease harms the pregnancy; safe drugs exist."
     ],
     "dangerous_errors": [
-      "Delaying DMARD therapy, leading to irreversible joint destruction."
+      "Prescribing methotrexate to a woman who uses only condoms and plans a baby, without discussing contraception.",
+      "Writing methotrexate daily instead of once a week.",
+      "Giving painkillers or prednisone for months without a disease-modifying drug.",
+      "Starting immunosuppression without hepatitis B and tuberculosis tests."
     ],
     "management_principles": [
-      "Prompt rheumatology referral for clinician-directed DMARD therapy; methotrexate or a steroid bridge require pregnancy, infection, liver/kidney function, interaction, and monitoring review. NSAIDs require gastrointestinal, renal, cardiovascular, and anticoagulant-risk assessment."
+      "Confirm with anti-CCP, rheumatoid factor, CRP, and X-rays; see rheumatology within 2 weeks.",
+      "Choose the first drug with her pregnancy plan: sulfasalazine and hydroxychloroquine, or weekly methotrexate with reliable contraception.",
+      "Bridge with naproxen or prednisone 5-10 mg for less than 3 months.",
+      "Treat to remission with reviews every 1-3 months.",
+      "Stop smoking, update vaccines, and check rubella and varicella immunity before pregnancy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If she becomes pregnant by accident on methotrexate: stop it at once and call maternal-fetal medicine the same day.",
+      "Arthritis for less than 6 weeks after a fever or rash is often viral; test before labeling it rheumatoid.",
+      "Neck pain with tingling hands in long-standing disease needs neck X-rays in flexion and an urgent review."
     ],
     "source_refs": [
       {
@@ -46,25 +57,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "35F with symmetric pain and swelling in hand joints and 2-hour morning stiffness.",
-    "objective": "Bilateral MCP and PIP synovitis (swelling, warmth, tenderness). DIPs spared.",
-    "assessment": "Suspected Rheumatoid Arthritis.",
-    "plan": "Order RF, anti-CCP, ESR/CRP, CBC, renal/liver function, and hand radiographs; refer promptly to rheumatology for individualized DMARD planning. Screen pregnancy plans, infection risk, comorbidities, and medication interactions before immunosuppression; urgently assess an acutely hot joint with fever for septic arthritis."
+    "subjective": "35F with 4 months of symmetrical pain and swelling of the MCP and PIP joints, 2 hours of morning stiffness, weak grip, and fatigue. Ibuprofen helps briefly. No psoriasis, back pain, or recent infection. Smokes; her grandmother had rheumatoid arthritis. She suspects the same disease, fears deformed fingers and losing her work, and wants a treatment that stops it. She plans a pregnancy.",
+    "objective": "BP 120/78, HR 74, RR 16, Temp 36.8°C, SpO2 99%. Second and third MCP and PIP joints of both hands swollen, warm, and tender; she cannot make a full fist. DIP joints normal, no bony enlargement or deformity. Neck and back movement full and painless. No nodules, psoriasis, nail pitting, facial rash, or tophi. Gait normal. No blood tests or X-rays yet.",
+    "assessment": "Suspected rheumatoid arthritis: symmetrical swelling of eight small hand joints for 4 months, morning stiffness for 2 hours, and spared DIP joints. Smoking and her grandmother's disease raise the risk. Antibodies, CRP, and X-rays are still needed. Osteoarthritis does not fit warm, soft swelling at 35. Nothing suggests psoriatic arthritis or lupus so far. Parvovirus and hepatitis B arthritis usually settle within weeks; hepatitis C arthritis can last, so it must be tested.",
+    "plan": "1. Today: rheumatoid factor, anti-CCP, CRP, ESR, CBC, creatinine, AST/ALT, ANA, urinalysis, hepatitis B surface antigen and core antibody, hepatitis C antibody, tuberculosis blood test, and pregnancy test. X-rays of hands, feet, and chest. 2. Rheumatology visit within 2 weeks, with treatment started within 3 months of the first symptoms wherever possible; she is already at 4 months. Negative antibodies do not rule the disease out. 3. Ask first when she wants to become pregnant. If she wants to start trying within the year: sulfasalazine 500 mg daily, raised weekly to 1 g twice daily, with folic acid, plus hydroxychloroquine at no more than 5 mg/kg daily. Both are compatible with pregnancy. No sulfasalazine with a sulfa or aspirin allergy. 4. If she prefers to wait and accepts reliable contraception (IUD or implant, not condoms alone): methotrexate 10 mg by mouth ONCE A WEEK, raised to at least 15 mg within 4-6 weeks, with folic acid 1 mg daily. Never daily. It harms a fetus: stop it 6 months before trying to conceive. 5. Until these drugs work: naproxen 500 mg twice daily with food instead of ibuprofen, if creatinine is normal. If the hands still do not function, prednisone 5-10 mg daily for less than 3 months, after infection is excluded. She asks us before taking any NSAID while trying to conceive, and takes none after 20 weeks of pregnancy. 6. CBC and liver tests every 2 weeks (sulfasalazine) or every 2-4 weeks (methotrexate) for the first 3 months, then less often. Eye exam at the start of hydroxychloroquine. 7. Score disease activity every 1-3 months, aiming for remission. If active after 3 months: add a TNF inhibitor; certolizumab suits a woman who plans pregnancy. No JAK inhibitor in that case. 8. Offer help to stop smoking today (nicotine patch and gum, counseling): smoking worsens the disease and weakens treatment. Influenza, pneumococcal, and recombinant zoster vaccines; check rubella and varicella immunity before pregnancy and before immunosuppression, because those vaccines are live. Hand therapy. 9. Phone results within 1 week, visit in 4 weeks. Same-day care for one very hot joint, fever, mouth sores, rash, or new breathlessness. Tell her: 'You may be right about the arthritis. Treated early, most people keep their hands working well. We can choose medicines that are safe while you plan a baby.'"
   },
   "learning_objectives": [
-    "Differentiate RA from osteoarthritis based on joint pattern and morning stiffness."
+    "Tell rheumatoid arthritis from osteoarthritis by joint pattern, swelling, and length of morning stiffness",
+    "Order antibodies, inflammatory markers, X-rays, and infection screening before treatment",
+    "Ask about pregnancy plans and choose a disease-modifying drug that fits them",
+    "Explain weekly methotrexate, monitoring, and warning signs in plain words"
   ],
   "teaching": {
-    "diagnosis": "Rheumatoid Arthritis",
-    "one_liner": "Symmetric polyarthritis of the small hand joints with prolonged morning stiffness in a young female.",
+    "diagnosis": "Suspected Rheumatoid Arthritis",
+    "one_liner": "Symmetrical warm swelling of the small hand joints with 2 hours of morning stiffness suggests rheumatoid arthritis. Treatment starts early, and the wish for a baby decides which drug comes first.",
     "differentials": [
       "Osteoarthritis",
       "Psoriatic arthritis",
-      "Systemic lupus erythematosus"
+      "Systemic lupus erythematosus",
+      "Viral arthritis (parvovirus B19, hepatitis B or C)"
     ],
     "red_flags": [
-      "An acutely hot, severely painful joint with fever or systemic illness may be septic arthritis and needs urgent assessment.",
-      "New neurologic symptoms or neck pain after trauma in established RA warrants urgent assessment for cervical spine involvement."
+      "One very hot, painful joint with fever — septic arthritis; aspirate the same day",
+      "New cough or breathlessness — lung disease from the arthritis or the drug",
+      "Fever, mouth sores, or bruising on treatment — low blood counts; CBC the same day",
+      "Missed period on methotrexate — possible fetal harm; stop and call",
+      "Neck pain with tingling or clumsy hands — unstable upper neck joint"
     ],
     "must_ask": [
       {
@@ -123,6 +141,178 @@
           "grip",
           "function"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My hands have been really stiff and painful every morning, and it is making it difficult to do my daily routines.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It hurts in both of my hands equally, especially the knuckles and the middle joints of my fingers.",
+        "topic": "Location and symmetry of joint pain"
+      },
+      {
+        "answer": "It started gradually about four months ago and has been steadily worsening.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It is a continuous, dull aching pain in the finger joints, usually about a 4 or 5 out of 10.",
+        "topic": "Pain characteristics and severity"
+      },
+      {
+        "answer": "My knuckles and middle finger joints look puffy and feel warm to touch, but the skin is not red.",
+        "topic": "Joint swelling warmth and redness"
+      },
+      {
+        "answer": "The stiffness is worst right when I wake up and takes about two hours of moving around to loosen up.",
+        "topic": "Morning stiffness duration"
+      },
+      {
+        "answer": "Moving my hands gently eases the stiffness over time, but heavy use makes the aching worse. Warm water showers give temporary relief.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "In the mornings I struggle to open jars, turn door knobs, or button my work shirts because my grip feels so weak and stiff.",
+        "topic": "Functional impact"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or night sweats.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I never injured my hands, and I haven't heard any popping sounds or felt joints catching.",
+        "topic": "Trauma or mechanical symptoms"
+      },
+      {
+        "answer": "No, I have never experienced joint pain or swelling like this before in my life.",
+        "topic": "Previous joint episodes"
+      },
+      {
+        "answer": "I have been feeling unusually tired and drained over the past few months, but my weight has been stable.",
+        "topic": "Constitutional symptoms"
+      },
+      {
+        "answer": "No, I do not have any skin rashes, scaly patches, mouth sores, hair loss, red eyes, or dry mouth.",
+        "topic": "Rash ulcers and eye symptoms"
+      },
+      {
+        "answer": "No, I do not have any morning back stiffness, heel tenderness, or swelling of my whole toes or fingers.",
+        "topic": "Spine and tendon pain"
+      },
+      {
+        "answer": "No, I have not had any diarrhea, painful urination, vaginal discharge, or sore throats recently.",
+        "topic": "Preceding infections"
+      },
+      {
+        "answer": "No, I do not eat a lot of red meat or seafood, and I do not take water pills.",
+        "topic": "Dietary triggers and diuretics"
+      },
+      {
+        "answer": "No, I have never had joint injections, joint surgeries, or taken steroid medications.",
+        "topic": "Prior joint procedures and steroids"
+      },
+      {
+        "answer": "I have been in a faithful monogamous marriage with my husband for eight years and have no other partners.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I think I might be developing arthritis, maybe rheumatoid arthritis like my grandmother had.",
+        "topic": "Patient thoughts on diagnosis"
+      },
+      {
+        "answer": "I am really frightened that my finger joints will become permanently deformed and prevent me from working.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I hope to find out what is causing this swelling and start an effective treatment to stop it from getting worse.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have no history of chronic medical conditions like diabetes, hypertension, or heart problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Surgical and hospitalization history"
+      },
+      {
+        "answer": "I take over-the-counter ibuprofen 400 milligrams as needed, which takes the edge off the pain for a few hours.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have no known allergies to any medications, foods, or materials.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have smoked about half a pack of cigarettes a day for roughly 20 years, so about 10 pack-years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional glass of wine socially, maybe once or twice a month.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work as an office administrator doing a lot of computer typing, and I live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My maternal grandmother had rheumatoid arthritis, but my parents and brother do not have any joint conditions.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period started two weeks ago, and my monthly cycles are regular every 28 days.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "We currently use condoms for birth control and I am not pregnant, though we are hoping to have a baby in the next year or two.",
+        "topic": "Contraception and pregnancy plans"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "A well-nourished woman appearing comfortable at rest, in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 74 beats per minute, respiratory rate 16 breaths per minute, temperature 36.8°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor or injection, and sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric soft-tissue swelling, warmth, and tenderness across bilateral second and third MCP and PIP joints with painful limitation of full fist closure; DIP joints are spared without bony enlargements or deformities.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Full cervical and thoracolumbar spine range of motion without midline tenderness or pain on movement.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No subcutaneous nodules, psoriatic plaques, malar erythema, nail pitting, or tophi identified.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Gait is smooth, steady, and symmetric without antalgia.",
+        "maneuver": "coordination_gait",
+        "response": "none"
       }
     ]
   }

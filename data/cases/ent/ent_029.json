@@ -7,12 +7,12 @@
   "age": 29,
   "gender": "male",
   "chief_complaint": "throat pain, high fever, fatigue, tonsil exudates",
-  "hpi_details": "A 29-year-old male presents to the clinic with throat pain, high fever, fatigue, tonsil exudates. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to mononucleosis (mono) pharyngitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "29M accountant with four days of sore throat that gets worse each day, 8 out of 10 and equal on both sides. He has a fever of about 39 C with chills, white patches on the tonsils, tender lumps on both sides of the neck, and exhaustion that keeps him in bed. Solid food hurts, but he can swallow water and saliva and breathes normally. No cough, runny nose, rash, or belly pain.",
+  "ideas": "He thinks he contracted a severe case of strep throat from sharing drinks with an unwell coworker.",
+  "concerns": "He is worried that his throat will swell shut to the point where he cannot swallow liquids or breathe comfortably.",
+  "expectations": "He hopes the doctor will perform a throat swab and prescribe strong antibiotics or a steroid shot to knock out the infection fast.",
   "pmh": "Unremarkable",
-  "medications": "None",
+  "medications": "No regular medicine; acetaminophen for the fever",
   "social_hx": "Non-smoker, social drinker",
   "investigation_events": [
     {
@@ -52,37 +52,38 @@
   "clinical_knowledge": {
     "topic": "Infectious Mononucleosis (pharyngitis) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Infectious Mononucleosis (pharyngitis) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management follows a stepwise approach for infectious mononucleosis (pharyngitis): symptomatic care, rest, and avoiding contact sports due to splenic-rupture risk, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Epstein-Barr virus causes a strong immune response in the tonsils, lymph nodes, and spleen. This explains the exudate, posterior nodes, fatigue, and enlarged spleen.",
+      "A positive heterophile test with this picture confirms the diagnosis. The illness takes weeks to appear after contact.",
+      "Splenic rupture is rare but can kill. It happens mostly in the first 3-4 weeks, sometimes without injury."
     ],
     "diagnostic_clues": [
       "Chief Complaint: throat pain, high fever, fatigue, tonsil exudates",
-      "Key HPI features: A 29-year-old male presents to the clinic with throat pain, high fever, fatigue, tonsil exudates. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Fever, exudative tonsillar pharyngitis, tender bilateral posterior cervical lymphadenopathy; abdomen assessed for hepatosplenomegaly.",
+      "Key HPI features: 29M accountant with four days of sore throat that gets worse each day, 8 out of 10 and equal on both sides. He has a fever of about 39 C with chills, white patches on the tonsils, tender lumps on both sides of the neck, and exhaustion that keeps him in bed. Solid food hurts, but he can swallow water and saliva and breathes normally. No cough, runny nose, rash, or belly pain.",
+      "Objective/Exam findings: Vitals: temperature 38.8 C, HR 98, RR 18, BP 118/76, SpO2 98%. Ill and tired but sitting comfortably. Large red tonsils on both sides with thick white exudate; uvula midline, soft palate equal. Tender posterior and anterior neck nodes on both sides. Abdomen soft, not tender; spleen edge felt 1 cm below the left rib margin; liver not felt. No rash. Point-of-care tests, when ordered: rapid strep negative, heterophile antibody positive.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Infectious Mononucleosis (pharyngitis).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Streptococcal pharyngitis without completing a comprehensive diagnostic workup."
+      "\"White patches need an antibiotic.\" The strep test is negative, and antibiotics do not help a virus.",
+      "\"No belly pain means that the spleen is safe.\" His spleen is enlarged without any pain.",
+      "\"Steroids speed recovery for everyone.\" They are for a threatened airway or another serious complication."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Splenic symptoms."
+      "Not examining the spleen, or finding it enlarged and not telling the patient.",
+      "Giving amoxicillin for white tonsils.",
+      "Clearing him for contact sport after one week because the fever has gone.",
+      "Sending a patient with stridor, drooling, or a muffled voice home."
     ],
     "management_principles": [
-      "Evaluate for streptococcal pharyngitis and infectious mononucleosis with appropriate testing, provide supportive care, and restrict contact/collision sports while splenic enlargement or acute illness is a concern",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Rapid strep and heterophile antibody tests; no antibiotic when strep is negative.",
+      "No sport or heavy lifting for at least 3 weeks, and no contact sport for at least 4 weeks and until examined again.",
+      "Acetaminophen or ibuprofen, fluids, rest, and no alcohol.",
+      "A daily check by a friend or partner, because he lives alone, and a phone call in 2-3 days.",
+      "Emergency care for left upper belly or shoulder pain, fainting, or breathing trouble."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In the first week the heterophile test can be falsely negative. Repeat it or order EBV antibodies.",
+      "One-sided throat swelling with trismus suggests a peritonsillar abscess, which can follow mononucleosis.",
+      "Jaundice, easy bruising, or marked pallor needs blood tests for hepatitis, low platelets, or hemolysis."
     ],
     "source_refs": [
       {
@@ -92,24 +93,24 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with throat pain, high fever, fatigue, and tonsil exudates. 29M reports symptoms started recently and have been gradually worsening.",
-    "objective": "Fever, exudative tonsillar pharyngitis, tender bilateral posterior cervical lymphadenopathy; abdomen assessed for hepatosplenomegaly.",
-    "assessment": "Infectious mononucleosis (pharyngitis), with streptococcal pharyngitis as the key differential to exclude.",
-    "plan": "Evaluate for streptococcal pharyngitis and infectious mononucleosis with appropriate testing, and assess for hepatosplenomegaly. Provide hydration, analgesia/antipyretics, and rest. Restrict contact/collision sports during acute illness and until clinically cleared because of splenic-rupture risk. Seek urgent evaluation for airway compromise, severe abdominal pain, or marked dehydration."
+    "subjective": "29M accountant with 4 days of worsening sore throat (8/10, both sides), fever around 39 C with chills, and exhaustion that keeps him in bed. Tender lumps on both sides of the neck, mostly at the back. White patches on the tonsils. Solids hurt, but he swallows water and saliva; breathing, voice, and mouth opening are normal. No cough, runny nose, rash, or belly pain. A coworker had a sore throat two weeks ago. Took penicillin before without problems. Lives alone. One partner for six months. Fears that his throat will close.",
+    "objective": "Vitals: temperature 38.8 C, HR 98, RR 18, BP 118/76, SpO2 98%. Ill and tired but sitting comfortably. Large red tonsils on both sides with thick white exudate; uvula midline, soft palate equal. Tender posterior and anterior neck nodes on both sides. Abdomen soft, not tender; spleen edge felt 1 cm below the left rib margin; liver not felt. No rash. Point-of-care tests, when ordered: rapid strep negative, heterophile antibody positive.",
+    "assessment": "Infectious mononucleosis with a mildly enlarged spleen: fever, exudate, posterior neck nodes, marked fatigue, and a positive heterophile antibody. The rapid strep test is negative. No airway narrowing, abscess, or dehydration now.",
+    "plan": "1. Do both point-of-care tests today and explain the results: this is mononucleosis, not strep. No antibiotic and no routine backup culture. Above all, no amoxicillin or ampicillin, because they often cause a widespread rash in this illness. 2. Tell him that his spleen is enlarged and can tear. No sport, heavy lifting, or straining for at least 3 weeks from the first symptom. No contact sport for at least 4 weeks and until he is well and has been examined again. Nobody should press hard on his belly. 3. Answer his fear: his breathing, voice, and oxygen are normal today, and the swelling usually settles within 1-2 weeks. Steroids are kept for a threatened airway. 4. Relief: regular acetaminophen or ibuprofen within the label dose, cold fluids, and soft food. No alcohol until he has recovered. 5. He lives alone, so ask a friend or his partner to call or visit daily this week. Phone him in 2-3 days to check that he is drinking. Write a sick note. 6. Do not share drinks or cutlery, and avoid kissing while he is ill. Offer an HIV antigen/antibody test with HIV RNA if there is any recent risk. 7. Review in 1-2 weeks, and again before he returns to contact sport. A routine ultrasound is not needed. 8. Call 911 for sudden pain in the upper left belly or left shoulder, fainting, or trouble breathing. Go to the emergency department for noisy breathing, drooling, a muffled voice, or not being able to drink."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Infectious Mononucleosis pharyngitis",
-    "Select appropriate diagnostic workup for Infectious Mononucleosis pharyngitis",
-    "Implement evidence-based management plan: Symptomatic care, rest, avoid contact sports"
+    "Recognize infectious mononucleosis: fever, exudative tonsillitis, posterior neck nodes, marked fatigue, and an enlarged spleen",
+    "Choose a rapid strep test and a heterophile antibody test, and examine the airway and the spleen",
+    "Explain care without antibiotics, the risk of splenic rupture, and clear time limits for sport and lifting"
   ],
   "teaching": {
     "diagnosis": "Infectious Mononucleosis (pharyngitis)",
     "one_liner": "EBV infection causing throat pain, high fever, fatigue, and tonsillar exudates.",
     "differentials": [
-      "Streptococcal pharyngitis"
+      "Streptococcal pharyngitis (anterior neck nodes, no enlarged spleen, positive rapid test)"
     ],
     "red_flags": [
-      "Severe left upper quadrant abdominal pain — may indicate splenic enlargement or rupture risk"
+      "Sudden pain in the upper left belly or left shoulder, or fainting: possible splenic rupture, call 911"
     ],
     "must_ask": [
       {
@@ -146,6 +147,166 @@
         "domains": [
           "character"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 98,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.8
+    },
+    "history": [
+      {
+        "answer": "My throat hurts terribly, I've had a high fever for the past few days, and I feel completely exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about four days ago with a mild scratchy throat and low energy, and it has become much worse since then.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "The pain is severe, around an 8 out of 10, and it feels equally intense on both sides of my throat.",
+        "topic": "Pain severity and laterality"
+      },
+      {
+        "answer": "Swallowing anything solid hurts badly, but I can still swallow water and I am not drooling.",
+        "topic": "Pain with swallowing and drooling"
+      },
+      {
+        "answer": "My breathing is completely normal, with no noisy sounds, and my voice sounds the same as usual.",
+        "topic": "Breathing difficulty and voice changes"
+      },
+      {
+        "answer": "No, I can open my mouth all the way without any stiffness or spasm in my jaw.",
+        "topic": "Difficulty opening mouth"
+      },
+      {
+        "answer": "I have had a high fever reaching around 39 degrees Celsius and frequent chills since this began.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I haven't had any cough, runny nose, stuffy nose, or red eyes.",
+        "topic": "Cough and cold symptoms"
+      },
+      {
+        "answer": "Yes, I noticed tender, swollen lumps on both sides of my neck, particularly toward the back of my neck.",
+        "topic": "Neck swelling and lymph nodes"
+      },
+      {
+        "answer": "No, I haven't seen any rash or rough skin anywhere on my body.",
+        "topic": "Skin rash"
+      },
+      {
+        "answer": "I feel totally drained and have barely been able to get out of bed, but I don't have any pain in my upper left belly.",
+        "topic": "Severe fatigue and abdominal pain"
+      },
+      {
+        "answer": "No, the pain stays right in my throat and does not radiate up into my ears.",
+        "topic": "Referred ear pain"
+      },
+      {
+        "answer": "A coworker had a bad sore throat a couple of weeks ago, but no one at home is sick.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I rarely ever get sick and have not had a sore throat or tonsil infection like this since high school.",
+        "topic": "Previous episodes of pharyngitis"
+      },
+      {
+        "answer": "No, I don't suffer from heartburn, acid reflux, or a constant urge to clear my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "I checked in the mirror with my phone flashlight and saw my tonsils look swollen, bright red, and covered in white patches.",
+        "topic": "Tonsil appearance"
+      },
+      {
+        "answer": "I thought I must have caught a severe case of strep throat from my coworker who had that bad sore throat.",
+        "topic": "Ideas on cause"
+      },
+      {
+        "answer": "The pain is so unbearable that I'm terrified my throat will swell shut and I won't even be able to breathe or drink water.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "No, I don't have any immune deficiency, HIV, or chronic medical conditions that weaken my immune system.",
+        "topic": "Immunocompromised status"
+      },
+      {
+        "answer": "My past medical history is completely unremarkable.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I only took some over-the-counter acetaminophen for the fever, which brought it down just a little.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any drug allergies, and I've taken penicillin antibiotics in the past without problems.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink alcohol socially, perhaps one or two beers on the weekend.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I am in a monogamous relationship with my partner for the past six months and have no new sexual partners.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "There is no significant family history of chronic illness or recurrent infections; my parents are both healthy.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 38.8°C, heart rate 98 beats per minute, respiratory rate 18 breaths per minute, blood pressure 118/76 mmHg, oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears fatigued and acutely ill with flushed cheeks, but is alert, sitting upright, and in no respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral tonsils are markedly enlarged and erythematous with thick white exudates; uvula is midline without soft palate asymmetry.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tender, enlarged bilateral posterior and anterior cervical lymphadenopathy, mobile and without overlying erythema.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender throughout, with no involuntary guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild splenomegaly with a palpable splenic edge 1 cm below the left costal margin on deep inspiration; liver edge is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No maculopapular rash, petechiae, or sandpapery skin lesions are observed on the trunk or extremities.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

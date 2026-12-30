@@ -7,48 +7,51 @@
   "age": 68,
   "gender": "male",
   "chief_complaint": "progressive dyspnea, increased sputum volume, and coughing",
-  "hpi_details": "68-year-old male with severe baseline COPD (GOLD Stage 3) presents to the ED with a 3-day history of progressively worsening shortness of breath at rest, increased cough frequency, and a change in sputum from clear to thick, yellow-green. He is using his albuterol inhaler every 2 hours without relief.",
-  "ideas": "thinks it might be related to copd",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Severe COPD (GOLD stage 3)",
-  "medications": "Albuterol inhaler as needed; maintenance inhaler not documented",
-  "social_hx": "Former smoker; alcohol use not documented",
+  "hpi_details": "68M with severe COPD (GOLD grade 3) comes to the emergency department with 3 days of worsening breathlessness, now even at rest. Constant cough, and the sputum has increased and changed from clear to thick yellow-green. Feverish and sweaty, chest tight and wheezing. Albuterol every 2 hours today gives almost no relief; he takes no daily maintenance inhaler. Two hospital admissions for exacerbations in the last 5 years, never ventilated. No hemoptysis, sharp chest pain, leg swelling, recent surgery, or long travel. He can speak only a few words at a time.",
+  "ideas": "He thinks he picked up a nasty chest bug that has triggered a severe flare-up of his chronic lung disease.",
+  "concerns": "He is worried that his lungs are failing completely and that he will end up placed on a breathing machine in the intensive care unit.",
+  "expectations": "He hopes to receive strong breathing treatments and antibiotics so he can get his breath back without being admitted to the hospital.",
+  "pmh": "Severe COPD (GOLD grade 3) for about 10 years, two hospital admissions for exacerbations in the last 5 years, never ventilated. No hypertension, diabetes, or known heart disease. No surgery. No drug allergies.",
+  "medications": "Albuterol inhaler as needed (every 2 hours today); no maintenance inhaler",
+  "social_hx": "Retired office clerk, lives with his wife. Former smoker, 1 pack a day for 40 years (40 pack-years), quit 5 years ago. Alcohol once or twice a year.",
   "investigation_events": [{"id":"copd_ed_results","title":"Urgent COPD exacerbation results","order_terms":["abg","arterial blood gas","chest x ray","chest x-ray","cxr"],"availability_message":"The urgent results are now available; controlled oxygen and bronchodilator treatment should not be delayed.","results":[{"id":"arterial_blood_gas","test":"Arterial blood gas on room air","value":"pH 7.33; PaCO2 55 mmHg; PaO2 57 mmHg; HCO3 28 mEq/L","flag":"critical","specimen":"Arterial blood","collected_at":"At emergency presentation"},{"id":"chest_xray","test":"Chest radiograph","value":"Hyperinflation without focal consolidation or pneumothorax","flag":"abnormal","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
     "topic": "Acute Exacerbation of COPD evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Exacerbation of COPD is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for COPD Exacerbation: Inhaled bronchodilators, oral steroids, antibiotics if purulent, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "An exacerbation is worse breathlessness, cough, or sputum within 14 days. All three are worse here, and purulent sputum supports an antibiotic.",
+      "The blood gas decides the level of care: pH below 7.35 with PaCO2 above 45 mmHg is acute respiratory acidosis and an indication for noninvasive ventilation.",
+      "Oxygen is a drug with a target. In COPD 88-92% is enough; more can raise CO2 further.",
+      "Inhaled bronchodilators, prednisone 40 mg for 5 days, and 5 days of antibiotic for purulent sputum are the standard drug treatment."
     ],
     "diagnostic_clues": [
       "Chief Complaint: progressive dyspnea, increased sputum volume, and coughing",
-      "Key HPI features: 68-year-old man with severe baseline COPD has 3 days of worsening dyspnoea at rest, increased cough, and new thick yellow-green sputum despite using albuterol every 2 hours.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for COPD Exacerbation.",
-      "Relevant background/PMH: Severe COPD (GOLD stage 3)"
+      "Key HPI features: 68M with severe COPD (GOLD grade 3) comes to the emergency department with 3 days of worsening breathlessness, now even at rest. Constant cough, and the sputum has increased and changed from clear to thick yellow-green. Feverish and sweaty, chest tight and wheezing. Albuterol every 2 hours today gives almost no relief; he takes no daily maintenance inhaler. Two hospital admissions for exacerbations in the last 5 years, never ventilated. No hemoptysis, sharp chest pain, leg swelling, recent surgery, or long travel. He can speak only a few words at a time.",
+      "Objective/Exam findings: BP 135/85, HR 110, RR 26, Temp 37.8°C, SpO2 88% on room air. Moderate distress, neck muscle use, pursed-lip breathing, mild cyanosis. Neck veins flat. Barrel chest, hyperresonant on both sides, reduced breath sounds, wheeze on both sides with very long expiration, no crackles. No edema, calves normal. Arterial blood gas on room air: pH 7.33, PaCO2 55 mmHg, PaO2 57 mmHg, HCO3 28 mEq/L. Chest X-ray: hyperinflation, no consolidation or pneumothorax.",
+      "Relevant background/PMH: Severe COPD (GOLD grade 3) for about 10 years, two hospital admissions for exacerbations in the last 5 years, never ventilated. No hypertension, diabetes, or known heart disease. No surgery. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Exacerbation of COPD.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Congestive heart failure exacerbation without completing a comprehensive diagnostic workup."
+      "\"SpO2 88% in COPD is his normal, so it is no emergency.\" The pH of 7.33 shows a new failure to clear CO2.",
+      "\"Give high-flow oxygen until the saturation is 98%.\" This can raise CO2 and cause drowsiness; the target is 88-92%.",
+      "\"A mask is the same as being put on a ventilator.\" Noninvasive ventilation is given while he is awake, and it lowers the need for a tube.",
+      "\"Steroids should be continued for two weeks with a taper.\" Five days are enough and cause less harm."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute hypercapnic respiratory failure (pH < 7.35, PaCO2 > 45)."
+      "Sending him home because he hopes to avoid admission, although the blood gas shows acidosis.",
+      "Giving uncontrolled high-flow oxygen without repeating the blood gas.",
+      "Giving a benzodiazepine for air hunger, or waiting to call for help until he is drowsy.",
+      "Discharging him again with only albuterol after a third admission."
     ],
     "management_principles": [
-      "Plan for COPD Exacerbation: Inhaled bronchodilators, oral steroids, antibiotics if purulent",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Controlled oxygen to 88-92% and a repeat blood gas within 1 hour.",
+      "Albuterol plus ipratropium by nebulizer, prednisone 40 mg for 5 days.",
+      "Noninvasive ventilation if pH stays below 7.35 with high CO2; intensive care if it fails.",
+      "Amoxicillin-clavulanate for 5 days because of purulent sputum.",
+      "Start two long-acting bronchodilators before discharge; review in 1-2 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Consolidation on X-ray changes the diagnosis to pneumonia with its own antibiotics.",
+      "No noninvasive ventilation if he vomits, cannot protect his airway, has facial injury, or has an undrained pneumothorax.",
+      "If he refuses intubation, a mask can still be offered as the highest level of treatment, with good symptom control."
     ],
     "source_refs": [
       {
@@ -58,27 +61,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "68M with severe COPD presenting with acute worsening of dyspnea, increased sputum purulence, and increased sputum volume.",
-    "objective": "Vitals: HR 110, RR 26, SpO2 88% on room air, Temp 37.8C. Exam reveals accessory muscle use, barrel chest, and diffuse expiratory wheezing with prolonged expiratory phase. CXR shows hyperinflation but no focal consolidation.",
-    "assessment": "Acute Exacerbation of COPD (AECOPD), cardinal symptom presentation.",
-    "plan": "Urgently assess blood gas, mental status, work of breathing, and response to initial therapy; involve senior/critical-care support if respiratory failure is suspected. Give controlled oxygen, generally targeting SpO2 88-92% pending blood gases, and short-acting bronchodilators according to local protocol. A clinician should prescribe systemic corticosteroids when appropriate and decide on antibiotics based on purulence plus clinical severity, pneumonia assessment, allergies, QT risk, renal function, and local guidance rather than automatically using broad-spectrum therapy. Consider non-invasive ventilation for acute hypercapnic respiratory acidosis when appropriate, with escalation for deterioration."
+    "subjective": "68M with severe COPD and 3 days of worsening breathlessness, now at rest, with more sputum that has turned yellow-green, and a feverish feeling. Albuterol every 2 hours hardly helps; no maintenance inhaler. Two admissions in 5 years, never ventilated. 40 pack-years, quit 5 years ago. No chest pain, hemoptysis, leg swelling, or clot risk. Fears a ventilator and hopes to avoid admission.",
+    "objective": "BP 135/85, HR 110, RR 26, Temp 37.8°C, SpO2 88% on room air. Moderate distress, neck muscle use, pursed-lip breathing, mild cyanosis. Neck veins flat. Barrel chest, hyperresonant on both sides, reduced breath sounds, wheeze on both sides with very long expiration, no crackles. No edema, calves normal. Arterial blood gas on room air: pH 7.33, PaCO2 55 mmHg, PaO2 57 mmHg, HCO3 28 mEq/L. Chest X-ray: hyperinflation, no consolidation or pneumothorax.",
+    "assessment": "Severe exacerbation of COPD with acute respiratory acidosis (pH 7.33, PaCO2 55 mmHg) and low oxygen, probably from an airway infection: breathlessness, sputum volume, and sputum color have all increased. Bicarbonate of 28 suggests some CO2 retention before this illness. No pneumonia or pneumothorax on the X-ray. Heart failure is less likely (flat neck veins, no edema or crackles). Pulmonary embolism remains possible if his oxygen need stays out of proportion. He needs hospital admission and noninvasive ventilation if the acidosis does not clear quickly. He had two admissions while on no maintenance treatment, which can be prevented.",
+    "plan": "1. Resuscitation area, sitting up, continuous SpO2 and ECG monitoring. Call the respiratory or intensive care team now. 2. Controlled oxygen: 24-28% Venturi mask or 1-2 L/min nasal cannula, target SpO2 88-92%. Repeat the blood gas within 1 hour and after every oxygen change. 3. Albuterol 2.5 mg plus ipratropium 0.5 mg by nebulizer, every 20 minutes up to 3 times, then every 4-6 hours. Drive it with air, and keep the nasal oxygen on. 4. Prednisone 40 mg by mouth once daily for 5 days, no taper; intravenous steroid if he cannot swallow safely. Check glucose. 5. Noninvasive ventilation (BiPAP): prepare it now, because pH is below 7.35 with PaCO2 above 45 mmHg. Start it if the acidosis persists on the repeat gas after up to 1 hour of full treatment, or at once if he tires. Start low and raise the inspiratory pressure as he tolerates; repeat the gas 1-2 hours later. 6. Intensive care for intubation if pH falls below 7.25, he becomes drowsy or confused, or the mask fails. Ask him and his wife about intubation while he can still decide. Tell him: 'This is a mask, not a tube. You stay awake, and we stay with you.' No sedatives for anxiety. 7. Antibiotic for 5 days, because the sputum is purulent and increased: amoxicillin-clavulanate 875/125 mg by mouth twice daily (no allergy known). Sputum culture first; previous Pseudomonas needs a different drug. Read the QT interval on the ECG before any macrolide or fluoroquinolone. 8. ECG, troponin, BNP, CBC with eosinophils (before the steroid if possible), potassium, creatinine, and influenza, COVID-19, and RSV tests. If influenza is positive, add oseltamivir. CT pulmonary angiography if low oxygen is out of proportion or he does not improve. 9. Admit to a monitored bed. Enoxaparin or heparin prophylaxis unless contraindicated. Explain honestly that he cannot go home today: his blood is becoming acidic because the lungs cannot clear CO2. 10. Before discharge: one inhaler with two long-acting bronchodilators, for example tiotropium-olodaterol 2.5/2.5 mcg, 2 inhalations once daily; add an inhaled steroid if eosinophils are 300 or higher. Watch his technique. Check oxygen at rest and on walking. 11. Review in 1-2 weeks and at 3 months with spirometry and oxygen. Pulmonary rehabilitation within 4 weeks. Influenza, COVID-19, pneumococcal (PCV20 or PCV21), and RSV vaccines if missing. Alpha-1 antitrypsin once if never tested. Annual low-dose CT once recovered: 68 years, 40 pack-years, quit 5 years ago. 12. Written plan for him and his wife: call the same day for more breathlessness or a change in sputum color; call 911 for breathlessness at rest, sleepiness, confusion, or blue lips."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of COPD Exacerbation",
-    "Select appropriate diagnostic workup for COPD Exacerbation",
-    "Implement evidence-based management plan: Inhaled bronchodilators, oral steroids, antibiotics if purulent"
+    "Recognize a severe COPD exacerbation in a patient who can say only a few words",
+    "Interpret pH, PaCO2, and bicarbonate, and decide on noninvasive ventilation",
+    "Prescribe controlled oxygen, bronchodilators, prednisone, and an antibiotic with dose and duration",
+    "Explain admission and mask ventilation honestly to a frightened patient"
   ],
   "teaching": {
     "diagnosis": "Acute Exacerbation of COPD",
-    "one_liner": "Acute worsening of respiratory symptoms beyond normal day-to-day variations in a patient with underlying COPD, triggered by infection or air pollution.",
+    "one_liner": "Acute worsening of breathlessness, cough, and sputum in a patient with COPD, usually after an airway infection; a low pH with high CO2 shows ventilatory failure.",
     "differentials": [
-      "Congestive heart failure exacerbation",
+      "Pneumonia",
+      "Acute heart failure",
       "Pulmonary embolism",
-      "Pneumonia"
+      "Pneumothorax",
+      "Acute coronary syndrome"
     ],
     "red_flags": [
-      "Acute hypercapnic respiratory failure (pH < 7.35, PaCO2 > 45)",
-      "Use of accessory muscles at rest"
+      "pH below 7.35 with PaCO2 above 45 mmHg — acute ventilatory failure, prepare noninvasive ventilation",
+      "Drowsiness or confusion — CO2 narcosis, call intensive care",
+      "Use of neck muscles at rest or a silent chest — exhaustion is near",
+      "SpO2 below 88% despite controlled oxygen — look for pneumonia, embolism, or pneumothorax"
     ],
     "must_ask": [
       {
@@ -113,14 +121,14 @@
       },
       {
         "objective": "Rescue inhaler responsiveness",
-        "say": "Is your quick-relief salbutamol inhaler working as well as usual or failing to give relief?",
+        "say": "Is your quick-relief albuterol inhaler working as well as usual, or is it failing to give relief?",
         "domains": [
           "medications",
           "relieving"
         ],
         "keywords": [
           "inhaler",
-          "salbutamol",
+          "albuterol",
           "relief",
           "working",
           "reliever"
@@ -153,6 +161,172 @@
           "ventilation",
           "intensive"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "135/85",
+      "hr": 110,
+      "rr": 26,
+      "spo2": 88,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "Can't... catch my breath. Three days now. Coughing up... thick stuff.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Three days ago. Like a chest cold. Worse... every day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Bad. Even just... sitting here.",
+        "topic": "Severity and resting breathlessness"
+      },
+      {
+        "answer": "It's constant. I've had flare-ups. This one's... worse.",
+        "topic": "Course and prior episodes"
+      },
+      {
+        "answer": "Two pillows... always. No, I don't wake up gasping.",
+        "topic": "Orthopnea and nighttime symptoms"
+      },
+      {
+        "answer": "Any walking... wipes me out. No dust, no pets... no cold air.",
+        "topic": "Aggravating and environmental factors"
+      },
+      {
+        "answer": "Yeah. Chest's tight. I hear it whistle... when I breathe out.",
+        "topic": "Wheezing and noisy breathing"
+      },
+      {
+        "answer": "Coughing all the time. It was clear. Now it's... yellow-green. A lot more, too.",
+        "topic": "Cough and sputum changes"
+      },
+      {
+        "answer": "Hot, sweaty... feverish. Couple of days.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No sharp pain. No crushing. Just tight... from the work of breathing.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "Heart's racing. Not dizzy. Haven't... passed out.",
+        "topic": "Palpitations and dizziness"
+      },
+      {
+        "answer": "No blood. No.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No swelling. Weight's... the same.",
+        "topic": "Bilateral leg swelling"
+      },
+      {
+        "answer": "Legs are fine. No surgery... no long trips.",
+        "topic": "Unilateral leg swelling and DVT risks"
+      },
+      {
+        "answer": "Worn out. Just from... breathing. No bleeding, no black stools.",
+        "topic": "Fatigue and bleeding signs"
+      },
+      {
+        "answer": "I'm nervous... can't get air. No tingling.",
+        "topic": "Anxiety and tingling sensations"
+      },
+      {
+        "answer": "Severe COPD. My albuterol... every two hours today. Hardly helps.",
+        "topic": "Underlying lung disease and inhaler use"
+      },
+      {
+        "answer": "In the hospital twice. Never had... the tube. Never a breathing machine.",
+        "topic": "Prior intubation or breathing machine"
+      },
+      {
+        "answer": "Bad chest cold... set off my COPD. I'm scared. Don't want to end up... on a ventilator.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "COPD... ten years or so. No blood pressure trouble. No diabetes. Heart's OK.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Twice in five years... for my lungs. No surgeries.",
+        "topic": "Past hospitalizations and surgeries"
+      },
+      {
+        "answer": "Just the albuterol. The rescue one. Nothing... every day.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "A pack a day... forty years. Quit five years ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Hardly ever. A glass of wine... once or twice a year.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "Retired. Office clerk. I live... with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Dad had high blood pressure... died of his heart. Seventies. Mom had arthritis. No lung trouble.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 135/85 mmHg, heart rate 110 beats per minute, respiratory rate 26 breaths per minute, oxygen saturation 88% on room air, and temperature 37.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is in moderate respiratory distress with prominent accessory neck muscle use, pursed-lip breathing, and mild peripheral cyanosis without digital clubbing.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal with no visible jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Increased anteroposterior chest diameter consistent with a barrel chest, with symmetric expansion and no chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse hyperresonance to percussion throughout both lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse bilateral expiratory wheezing with a markedly prolonged expiratory phase and diminished vesicular breath sounds, without focal crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with distant heart sounds; no murmurs, rubs, or third heart sound heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No bilateral pitting edema noted in the lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calves are symmetric, soft, and non-tender bilaterally without swelling or cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

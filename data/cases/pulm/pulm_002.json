@@ -7,50 +7,53 @@
   "age": 29,
   "gender": "female",
   "chief_complaint": "coughing up blood twice this morning",
-  "hpi_details": "two episodes of haemoptysis — approximately 2 tablespoons each time, bright red blood mixed with sputum, associated mild right-sided pleuritic chest pain, 3-week history of dry cough and fever, 4kg weight loss over 2 months, night sweats",
+  "hpi_details": "29F who moved from the Philippines 6 months ago and works in an outpatient clinic. This morning she coughed up blood twice for the first time, about 2 tablespoons each time, bright red and mixed with sputum. Dry cough for 3 weeks, slowly worse, with evening fevers, drenching night sweats, tiredness, and 4 kg weight loss over 2 months. Mild sharp right-sided chest pain on deep breaths. Not short of breath. No nosebleed, dark urine, leg swelling, or easy bruising. Uncle treated for tuberculosis 2 years ago.",
   "ideas": "she recently moved from the Philippines, thinks maybe it's a bad infection from the plane",
   "concerns": "very frightened, never coughed blood before, worried about TB because her uncle had it",
   "expectations": "wants to know what's wrong urgently and if she needs to be isolated",
-  "pmh": "asthma as a child, nil current medical conditions",
-  "medications": "salbutamol PRN (rarely uses), oral contraceptive pill",
-  "social_hx": "non-smoker, non-drinker, immigrated from Philippines 6 months ago, healthcare worker (clinic assistant), lives with 4 family members",
-  "investigation_events": [{"id":"urgent_hemoptysis_imaging","title":"Urgent haemoptysis imaging","order_terms":["chest x ray","chest x-ray","cxr"],"availability_message":"The urgent chest radiograph is now available; airborne isolation and microbiologic sampling should continue without delay.","results":[{"id":"chest_xray","test":"Chest radiograph","value":"Right upper-lobe cavitary opacity with adjacent apical infiltrate; no pleural effusion","flag":"critical","collected_at":"During urgent assessment"}]}],
+  "pmh": "Mild asthma as a child. No HIV by her own report, no diabetes, no immunosuppression. No surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago; she sees no chance of pregnancy.",
+  "medications": "Combined oral contraceptive pill daily, albuterol inhaler as needed (rarely used)",
+  "social_hx": "Never smoked, no alcohol. Moved from the Philippines 6 months ago. Works as an assistant in an outpatient clinic. Shares an apartment with 4 family members.",
+  "investigation_events": [{"id":"urgent_hemoptysis_imaging","title":"Urgent hemoptysis imaging","order_terms":["chest x ray","chest x-ray","cxr"],"availability_message":"The urgent chest radiograph is now available; airborne isolation and microbiologic sampling should continue without delay.","results":[{"id":"chest_xray","test":"Chest radiograph","value":"Right upper-lobe cavitary opacity with adjacent apical infiltrate; no pleural effusion","flag":"critical","collected_at":"During urgent assessment"}]}],
   "clinical_knowledge": {
-    "topic": "Pulmonary Tuberculosis evaluation and management",
+    "topic": "Suspected Pulmonary Tuberculosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Pulmonary Tuberculosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Management includes respiratory isolation and public-health notification according to local protocol, appropriate sputum testing and imaging, HIV counselling and testing, and contact tracing. Specialist-directed multidrug treatment is started when indicated after diagnostic assessment and drug-susceptibility considerations.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Cough of 3 weeks or more, fever, night sweats, weight loss, and hemoptysis in a person from a high-burden country are tuberculosis until sputum tests say otherwise. Isolation starts on suspicion, not on proof.",
+      "Diagnosis rests on three sputum samples for smear and culture plus NAAT. A positive IGRA shows infection, not active disease, and a negative one does not exclude it.",
+      "Standard treatment is isoniazid, rifampin, pyrazinamide, and ethambutol for 2 months, then isoniazid and rifampin for 4 months, under direct observation.",
+      "Suspected tuberculosis is reportable. The health department protects 4 household members, coworkers, and clinic patients."
     ],
     "diagnostic_clues": [
       "Chief Complaint: coughing up blood twice this morning",
-      "Key HPI features: two episodes of haemoptysis — approximately 2 tablespoons each time, bright red blood mixed with sputum, associated mild right-sided pleuritic chest pain, 3-week history of dry cough and fever, 4kg weight loss over 2 months, night sweats",
-      "Objective/Exam findings: O2 saturation, CXR (apical shadowing, cavitation?), sputum AFB x3, Mantoux/IGRA, HIV test, FBC, CRP. ISOLATE pending results.",
-      "Relevant background/PMH: asthma as a child, nil current medical conditions",
-      "Current medications: salbutamol PRN (rarely uses), oral contraceptive pill"
+      "Key HPI features: 29F who moved from the Philippines 6 months ago and works in an outpatient clinic. This morning she coughed up blood twice for the first time, about 2 tablespoons each time, bright red and mixed with sputum. Dry cough for 3 weeks, slowly worse, with evening fevers, drenching night sweats, tiredness, and 4 kg weight loss over 2 months. Mild sharp right-sided chest pain on deep breaths. Not short of breath. No nosebleed, dark urine, leg swelling, or easy bruising. Uncle treated for tuberculosis 2 years ago.",
+      "Objective/Exam findings: BP 118/74, HR 84, RR 18, Temp 37.8°C, SpO2 98% on room air. Anxious, full sentences, no distress. Nose and throat without a bleeding source. No enlarged nodes. Dull percussion, bronchial breath sounds, and inspiratory crackles over the right upper lobe; other zones clear. Heart, abdomen, calves, and skin normal, no clubbing. Chest X-ray, once requested: right upper-lobe cavitary opacity with adjacent apical infiltrate, no effusion. Sputum tests, HIV test, and blood tests not done yet.",
+      "Relevant background/PMH: Mild asthma as a child. No HIV by her own report, no diabetes, no immunosuppression. No surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago; she sees no chance of pregnancy.",
+      "Current medications: Combined oral contraceptive pill daily, albuterol inhaler as needed (rarely used)"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Pulmonary Tuberculosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bronchiectasis without completing a comprehensive diagnostic workup."
+      "\"One negative smear excludes tuberculosis.\" Smear misses many culture-positive cases; three samples, NAAT, and culture are needed.",
+      "\"She probably caught it on the plane 6 months ago.\" Reactivation of an infection acquired earlier in the Philippines is much more likely; a flight is a rare source.",
+      "\"The BCG vaccine protects adults, so tuberculosis is unlikely.\" BCG mainly prevents severe disease in young children.",
+      "\"Her pill is enough contraception during treatment.\" Rifampin speeds up the breakdown of the hormones, and she can become pregnant."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Massive hemoptysis (> 300 mL/24h)."
+      "Leaving her unmasked in the waiting room of a clinic while results are pending.",
+      "Giving levofloxacin or moxifloxacin for presumed pneumonia before sputum samples are collected.",
+      "Treating with one or two drugs, which selects resistant bacteria within weeks.",
+      "Sending her home after a bleed of about 60 mL without observation; a larger bleed from a cavity can follow and suffocate her.",
+      "Starting ethambutol without an eye test, or continuing the tablets when she has jaundice."
     ],
     "management_principles": [
-      "Respiratory isolation, notify public health, sputum AFB x3 on consecutive days, CXR, IGRA, HIV counselling and testing, contact tracing (4 household contacts + workplace), RIPE therapy if confirmed",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines.",
-      "Provide clear patient education, address patient concerns, and establish explicit follow-up and safety-netting instructions."
+      "Mask and airborne isolation now; watch for further hemoptysis in hospital.",
+      "X-ray, three sputum samples with NAAT and resistance testing, HIV test, liver tests, and pregnancy test.",
+      "Four-drug treatment by weight with a tuberculosis specialist, directly observed, with monthly review.",
+      "Switch to contraception that rifampin does not affect.",
+      "Report today; the health department tests contacts and decides on return to work."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If NAAT shows rifampin resistance, the standard regimen is not enough; an expert center chooses the drugs.",
+      "If HIV is positive, the timing of antiretroviral drugs and rifampin interactions need specialist advice.",
+      "In pregnancy treatment is not delayed; the regimen is chosen with the health department."
     ],
     "source_refs": [
       {
@@ -60,29 +63,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: coughing up blood twice this morning\n\ntwo episodes of haemoptysis — approximately 2 tablespoons each time, bright red blood mixed with sputum, associated mild right-sided pleuritic chest pain, 3-week history of dry cough and fever, 4kg weight loss over 2 months, night sweats",
-    "objective": "O2 saturation, CXR (apical shadowing, cavitation?), sputum AFB x3, Mantoux/IGRA, HIV test, FBC, CRP. ISOLATE pending results.",
-    "assessment": "Pulmonary tuberculosis until proven otherwise. DDx: community acquired pneumonia, bronchiectasis, PE with pulmonary infarction, lung malignancy (less likely at 29).",
-    "plan": "Assess airway, breathing, circulation, haemoptysis volume, and oxygenation urgently; seek emergency care for increasing bleeding, respiratory distress, hypoxemia, hemodynamic instability, or concerning chest pain. Use respiratory isolation and notify public health according to local protocol, obtain appropriate microbiologic testing and imaging, and arrange specialist-guided treatment and contact tracing once indicated."
+    "subjective": "29F, clinic assistant, from the Philippines 6 months ago. Two first episodes of hemoptysis this morning (about 60 mL in total) after 3 weeks of cough, evening fevers, drenching night sweats, and 4 kg weight loss in 2 months. Mild right pleuritic pain, no breathlessness. Uncle treated for tuberculosis 2 years ago. Takes a combined pill. Frightened; asks whether she must stay away from others.",
+    "objective": "BP 118/74, HR 84, RR 18, Temp 37.8°C, SpO2 98% on room air. Anxious, full sentences, no distress. Nose and throat without a bleeding source. No enlarged nodes. Dull percussion, bronchial breath sounds, and inspiratory crackles over the right upper lobe; other zones clear. Heart, abdomen, calves, and skin normal, no clubbing. Chest X-ray, once requested: right upper-lobe cavitary opacity with adjacent apical infiltrate, no effusion. Sputum tests, HIV test, and blood tests not done yet.",
+    "assessment": "Suspected pulmonary tuberculosis, probably infectious: subacute cough, night sweats, weight loss, hemoptysis, right upper-lobe signs, recent arrival from a high-burden country, and an affected relative. A cavity on the X-ray would mean a high bacterial load. It is not confirmed until sputum NAAT or culture is positive. Other causes: necrotizing pneumonia or lung abscess, nontuberculous mycobacteria or fungal infection, vasculitis (normal urine and nose make it less likely), and pulmonary embolism (combined pill, pleuritic pain), which rises on the list if the X-ray does not explain the picture. About 60 mL of blood today is not massive but can be a warning bleed.",
+    "plan": "1. Surgical mask on her now, private airborne infection isolation (negative-pressure) room, and fitted N95 respirators for staff. Do this before the X-ray and before any result. 2. Admit for observation of the hemoptysis. Two large-bore IV lines, type and screen, CBC, coagulation tests. Measure all blood. If bleeding exceeds about 100 mL at once, or she becomes breathless: right side down, oxygen, and call anesthesia, pulmonology, and interventional radiology (bronchial artery embolization) at once. 3. Chest X-ray today. CT of the chest if the X-ray is unclear; CT pulmonary angiography if it does not explain her pain and blood. 4. Three sputum samples at least 8 hours apart, one in the early morning, for acid-fast smear and mycobacterial culture, with NAAT including rifampin resistance on at least one. Resistance matters because drug-resistant tuberculosis is common in the Philippines. Do not give a fluoroquinolone for 'pneumonia' before the samples: it can hide tuberculosis and create resistance. 5. HIV test, hepatitis B and C, liver tests, bilirubin, creatinine, glucose or A1c, pregnancy test, weight, and baseline visual acuity and color vision. An IGRA can support the diagnosis, but a negative result does not exclude active disease. 6. With the tuberculosis specialist, start treatment once the samples are taken if the X-ray shows the cavity or NAAT is positive. Daily: isoniazid 5 mg/kg (maximum 300 mg), rifampin 10 mg/kg (maximum 600 mg), and pyrazinamide and ethambutol by weight band, for 2 months; then isoniazid plus rifampin for 4 months. Extend this second phase to 7 months if she has a cavity and the 2-month culture is still positive. The 4-month rifapentine-moxifloxacin regimen is an option only when the strain is susceptible. Add pyridoxine 25-50 mg daily if she has a risk of neuropathy. 7. Rifampin makes her pill unreliable. Offer a copper or levonorgestrel IUD, or condoms plus another nonhormonal method, during treatment and for 28 days afterwards. 8. Report the suspected case to the local health department today. It arranges directly observed therapy (video is possible) and testing of her 4 household members and of clinic staff and patients who were exposed. 9. Off work until the health department clears her. After discharge she isolates at home; most people on effective treatment are unlikely to be infectious after at least 5 days, but the health department decides because she works with patients. 10. Review at least monthly: weight, side effects, vision, adherence, and sputum culture. Repeat the X-ray at 2 months. She stops all tablets and calls the same day for vomiting, dark urine, yellow eyes, or blurred vision or color change. Orange urine and tears are harmless. 11. Tell her that tuberculosis is likely but not proven, that it is curable, that catching it is nobody's fault, and that treatment is offered whatever her immigration status. Offer a professional interpreter if she wishes."
   },
   "learning_objectives": [
-    "Elicit TB risk factors systematically: immigration, contacts, occupation, HIV status",
-    "Handle haemoptysis history sensitively in a frightened patient",
-    "Explain isolation and public health notification appropriately",
-    "Demonstrate cultural sensitivity with an immigrant patient"
+    "Elicit tuberculosis risk factors: country of origin, contacts, work, HIV status, and immunosuppression",
+    "Measure hemoptysis and state when it becomes life-threatening",
+    "Explain mask, isolation, sputum tests, and reporting without blame to a frightened patient",
+    "Name the four first-line drugs, their main toxicities, and the interaction of rifampin with her pill"
   ],
   "teaching": {
-    "diagnosis": "Pulmonary Tuberculosis",
-    "one_liner": "Mycobacterium tuberculosis infection causing chronic cough, fever, night sweats, weight loss, and hemoptysis.",
+    "diagnosis": "Suspected Pulmonary Tuberculosis",
+    "one_liner": "Airborne infection with Mycobacterium tuberculosis that destroys lung tissue and causes chronic cough, fever, night sweats, weight loss, and hemoptysis.",
     "differentials": [
+      "Necrotizing pneumonia or lung abscess",
+      "Nontuberculous mycobacterial or fungal infection",
       "Bronchiectasis",
-      "Lung adenocarcinoma",
-      "Aspergilloma"
+      "Pulmonary embolism with infarction",
+      "Granulomatosis with polyangiitis"
     ],
     "red_flags": [
-      "Massive hemoptysis (> 300 mL/24h)",
-      "Severe hypoxemia, respiratory distress, or hemodynamic instability",
-      "Increasing bleeding, syncope, or pleuritic chest pain with PE or ACS concern"
+      "Bleeding of more than about 100 mL at once, or repeated bleeding — airway blockage and death by suffocation",
+      "Low oxygen, breathlessness, or low blood pressure — large bleed or advanced disease",
+      "Headache, confusion, or stiff neck — tuberculous meningitis",
+      "Jaundice, dark urine, or vomiting on treatment — drug-induced hepatitis",
+      "Blurred vision or loss of color vision on ethambutol — optic neuritis"
     ],
     "must_ask": [
       {
@@ -158,6 +165,212 @@
           "hiv",
           "diabetes"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 84,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "I started coughing up blood twice this morning, and it really terrified me.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It definitely came up when I was coughing; I did not throw up, and it was not dripping down the back of my throat.",
+        "topic": "Cough versus vomiting or nosebleed"
+      },
+      {
+        "answer": "It happened twice this morning, about two tablespoons each time.",
+        "topic": "Volume and frequency of bleeding"
+      },
+      {
+        "answer": "It was bright red blood mixed together with some phlegm, not frothy pink or dark brown.",
+        "topic": "Color and appearance of blood"
+      },
+      {
+        "answer": "This morning was the very first time in my life that I have ever coughed up blood.",
+        "topic": "Onset and prior bleeding episodes"
+      },
+      {
+        "answer": "I have had a nagging dry cough for the past three weeks that gradually became worse.",
+        "topic": "Duration and course of cough"
+      },
+      {
+        "answer": "No, I have never had chronic daily yellow phlegm or bad-smelling sputum, and I have never had repeated bouts of pneumonia.",
+        "topic": "Chronic phlegm and recurrent infections"
+      },
+      {
+        "answer": "I have felt warm and had a low fever on and off for the last three weeks, usually worse in the evenings.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "Yes, I wake up drenched in sweat at night so badly that I have to change my clothes, and I have felt unusually tired.",
+        "topic": "Night sweats and fatigue"
+      },
+      {
+        "answer": "I have lost about 4 kilograms over the past two months without trying to diet.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "I feel a mild, sharp pain on the right side of my chest whenever I take a deep breath or cough, but I am not short of breath right now.",
+        "topic": "Chest pain and shortness of breath"
+      },
+      {
+        "answer": "No, neither leg is swollen, red, or painful.",
+        "topic": "Leg swelling and pain"
+      },
+      {
+        "answer": "I take birth control pills and took a flight when I moved here six months ago, but I have not had any surgery or been stuck in bed.",
+        "topic": "Blood clot risk factors"
+      },
+      {
+        "answer": "No, I can lie flat comfortably and I do not wake up gasping for air.",
+        "topic": "Orthopnea and paroxysmal nocturnal dyspnea"
+      },
+      {
+        "answer": "No nosebleeds, no crusting in my nose, and no facial or sinus pain.",
+        "topic": "Nosebleeds and sinus symptoms"
+      },
+      {
+        "answer": "My urine looks normal light yellow, never dark like tea or cola, and I make normal amounts.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I do not have bleeding gums, unexplained bruises, or skin spots, and I do not take blood thinners.",
+        "topic": "Bleeding tendency and anticoagulants"
+      },
+      {
+        "answer": "No nausea, no stomach pain, no vomiting, and my bowel movements are normal brown without any black tarry stools.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I do not have HIV, I do not take steroids or immune-suppressing drugs, and I do not have diabetes.",
+        "topic": "Immunosuppression screen"
+      },
+      {
+        "answer": "I wondered if I caught a severe lung bug during my plane flight six months ago.",
+        "topic": "Patient ideas about illness"
+      },
+      {
+        "answer": "I am terrified because I have never coughed blood before, and I worry it could be tuberculosis because my uncle had it back home.",
+        "topic": "Patient concerns about illness"
+      },
+      {
+        "answer": "I want to find out what is causing this bleeding right away and whether I need to stay away from other people.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I had mild asthma as a child, but I have no other chronic medical problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never stayed overnight in a hospital.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I take an oral contraceptive pill every day, and I have an albuterol inhaler for asthma, but I rarely ever need to use it.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used electronic cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol at all.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an assistant in an outpatient medical clinic, and I share an apartment with four family members.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I moved here from the Philippines six months ago.",
+        "topic": "Travel and immigration history"
+      },
+      {
+        "answer": "My uncle in the Philippines was diagnosed with and treated for tuberculosis two years ago, but my parents and siblings are healthy.",
+        "topic": "Family history and contact"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago, my cycles are regular 28-day intervals on the pill, and there is no chance I could be pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, mildly anxious, speaking in full sentences without overt respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 84 beats/min, respiratory rate 18 breaths/min, body temperature 37.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa pink without bleeding or crusting; pharynx clear with no blood pooling or active bleeding seen.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulse is not elevated; carotid pulses are normal.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Chest expansion is symmetric without chest wall or rib tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion over the right upper posterior and anterior chest; resonant over all other lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Tubular bronchial breath sounds and inspiratory crackles over the right upper lobe; clear breath sounds bilaterally in the lower zones.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm, normal S1 and S2, no heart murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-tender throughout, non-distended, with normal bowel sounds.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No calf swelling, erythema, warmth, or tenderness bilaterally.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, petechiae, or palmar erythema.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

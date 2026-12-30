@@ -1,0 +1,1437 @@
+{
+  "source_commit": "0648d335470be09f79b185dc06a6fe130d75ab84",
+  "source_manifest_sha256": "a7473f397592c46c0be808e0098a9f22001c5975750261ecbd8867a1aaab98d8",
+  "jvm_receipt_sha256": "fc9b27503d28dfeef51d42bd5934b7a952bf6ab82cb0a4d59422a4cdcbad589d",
+  "modules": [
+    {
+      "module": "api_error",
+      "path": "api_error.golden.json",
+      "sha256": "2484194fee661d6b03c874052dbf78c94481c4a28d2263850619ce71f637ff46",
+      "case_count": 61,
+      "source": "app/build/golden-export/api_error.golden.json",
+      "functions": [
+        "all_models_unavailable",
+        "classify",
+        "is_quota_http",
+        "is_temporary",
+        "is_temporary_http",
+        "message_for",
+        "user_message",
+        "user_message_http"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "audio_effects",
+      "path": "audio_effects.golden.json",
+      "sha256": "765ec164b81d5153c7b8d18e16fc39426cd820cab521b4d3ba65674e7b5119ae",
+      "case_count": 13,
+      "source": "app/build/golden-export/audio_effects.golden.json",
+      "functions": [
+        "normalize_for_speech"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "audio_environment",
+      "path": "audio_environment.golden.json",
+      "sha256": "ea7202c7ffcbbb6ead0a46ba0549fa647670c8ff815e5362268b214b923fd4b0",
+      "case_count": 24,
+      "source": "app/build/golden-export/audio_environment.golden.json",
+      "functions": [
+        "environment_is_passthrough",
+        "measure_pcm",
+        "profile_metadata",
+        "telephone_bandlimit"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "azure_speech",
+      "path": "azure_speech.golden.json",
+      "sha256": "887c689c9146026e29b9313f101003a2fb09e148e292d74a826f728976e9ba3e",
+      "case_count": 50,
+      "source": "app/build/golden-export/azure_speech.golden.json",
+      "functions": [
+        "assessment_config",
+        "endpoint",
+        "normalize_region",
+        "parse_blind_response",
+        "parse_pronunciation_response"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "checkin_prompt",
+      "path": "checkin_prompt.golden.json",
+      "sha256": "e20c740e773c725a237bac1883eec9b800ff04a03737fcfc65552a1be6bbe9ed",
+      "case_count": 14,
+      "source": "app/build/golden-export/checkin_prompt.golden.json",
+      "functions": [
+        "parse_checkin_history",
+        "should_ask_testimonial",
+        "should_show_checkin"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "claude_service",
+      "path": "claude_service.golden.json",
+      "sha256": "53ab47bf9e37814c59eacef7b6714b733f0ec1314a9eae9121caa2199ebc3497",
+      "case_count": 8,
+      "source": "app/build/golden-export/claude_service.golden.json",
+      "functions": [
+        "build_payload"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "commitment_results",
+      "path": "commitment_results.golden.json",
+      "sha256": "69a35d625c38f449c14f3ede4d18d032e50279d64a76f98eaf4eff4bf4c2034f",
+      "case_count": 8,
+      "source": "app/build/golden-export/commitment_results.golden.json",
+      "functions": [
+        "planned_checks"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "correction_evidence",
+      "path": "correction_evidence.golden.json",
+      "sha256": "ec0a133da5ddd29c4567876d6aee3bb2d626bcc0a8f8c7a7c5f35f7da1db132f",
+      "case_count": 74,
+      "source": "app/build/golden-export/correction_evidence.golden.json",
+      "functions": [
+        "derive_pattern_id",
+        "grounded_turn_index",
+        "is_atomic_minimal_edit",
+        "is_learner_role",
+        "normalize_for_evidence",
+        "sanitize_feedback_type",
+        "sanitize_pattern_id",
+        "sanitize_text_category"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "correction_feedback_memory",
+      "path": "correction_feedback_memory.golden.json",
+      "sha256": "df40410f49f6560a0546cc98c9983b5bae9861f66f420de8cf86c41c92a8ceb8",
+      "case_count": 15,
+      "source": "app/build/golden-export/correction_feedback_memory.golden.json",
+      "functions": [
+        "prompt_note",
+        "record"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "cost_pricing",
+      "path": "cost_pricing.golden.json",
+      "sha256": "3590738cdf6a53af845fe58ce193c7f834525f05eaa1a4ca313a0bbf3bc0f4e1",
+      "case_count": 58,
+      "source": "app/build/golden-export/cost_pricing.golden.json",
+      "functions": [
+        "compute_analysis_cost",
+        "compute_gemini_voice_cost_v2",
+        "compute_voice_cost",
+        "estimate_gemini_live_cost",
+        "gemini_audio_tokens_per_second",
+        "lookup_model_pricing",
+        "lookup_voice_model_pricing",
+        "system_prompt_chars_for"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "cost_tracker",
+      "path": "cost_tracker.golden.json",
+      "sha256": "8319955b357821b054926e56bb4716452c09770ee80599b3e47db0ebdca5f1fe",
+      "case_count": 15,
+      "source": "app/src/test/resources/golden/cost_tracker.golden.json",
+      "functions": [
+        "compute_analysis_cost",
+        "compute_claude_cost",
+        "compute_gemini_voice_cost",
+        "compute_openai_voice_cost"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "coverage_engine",
+      "path": "coverage_engine.golden.json",
+      "sha256": "190e29b4e45c0826230297040f1194534255dcd0af3179cafab2e5c6e44ed75a",
+      "case_count": 45,
+      "source": "app/build/golden-export/coverage_engine.golden.json",
+      "functions": [
+        "content_tokens",
+        "evaluate_transcript",
+        "rule_for",
+        "rules_for"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "coverage_signals",
+      "path": "coverage_signals.golden.json",
+      "sha256": "0a51c71c99a3dd05a858adf4cebf61d7cdd7bbd2ee954765ae8a40ee8a183a39",
+      "case_count": 46,
+      "source": "app/build/golden-export/coverage_signals.golden.json",
+      "functions": [
+        "learner_source",
+        "merged_with",
+        "patient_evidence",
+        "short_quote"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "coverage_tracker",
+      "path": "coverage_tracker.golden.json",
+      "sha256": "b90108c4b7f231da7c7ab62fac181d8a7b0af90142a01c458ec42f7316356082",
+      "case_count": 29,
+      "source": "app/build/golden-export/coverage_tracker.golden.json",
+      "functions": [
+        "domain_phase",
+        "phase_items",
+        "replay",
+        "supports_history_coverage"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_free_talk",
+      "path": "current_free_talk.golden.json",
+      "sha256": "ce629a17b54e9314747028f20cbad6da9ab1a08caa141bba50d5fb0724d059cf",
+      "case_count": 24,
+      "source": "app/build/pwa-current-golden/current_free_talk.golden.json",
+      "functions": [
+        "analysisNote",
+        "buildPrompt",
+        "computeTalkShare",
+        "isFreeTalk"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_free_talk_guard",
+      "path": "current_free_talk_guard.golden.json",
+      "sha256": "d30254de414ae62afa2648d41d871bff721f243a67749c644cbae0ba20e24848",
+      "case_count": 15,
+      "source": "app/build/pwa-current-golden/current_free_talk_guard.golden.json",
+      "functions": [
+        "BrevityGuard.onPartnerTurn"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_kmle_content",
+      "path": "current_kmle_content.golden.json",
+      "sha256": "62decd3c052becca8f4aff6659dc55c6f7cb0dae73b287f0731ab2c0079fe83a",
+      "case_count": 72,
+      "source": "app/build/pwa-current-golden/current_kmle_content.golden.json",
+      "functions": [
+        "parsePresentationAndCasePool"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_kmle_patient",
+      "path": "current_kmle_patient.golden.json",
+      "sha256": "fabadf49e9ce667e837e4a6c09ca872fdfc5f14347821cb905dbf7ad28526ca7",
+      "case_count": 168,
+      "source": "app/build/pwa-current-golden/current_kmle_patient.golden.json",
+      "functions": [
+        "applies"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_kmle_scorecard",
+      "path": "current_kmle_scorecard.golden.json",
+      "sha256": "4042816ae9f401fa76768fe8c80fc9ebc9d227eec5058e3f2988f26b3e39d358",
+      "case_count": 43,
+      "source": "app/build/pwa-current-golden/current_kmle_scorecard.golden.json",
+      "functions": [
+        "build",
+        "normalizeStatusAndCredit",
+        "percentOf",
+        "ppiCredit"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_kmle_session",
+      "path": "current_kmle_session.golden.json",
+      "sha256": "7a2945ae4f705a5053d96e99413d2f53fe19910cc045402d1c634697a27ac1da",
+      "case_count": 4,
+      "source": "app/build/pwa-current-golden/current_kmle_session.golden.json",
+      "functions": [
+        "composeCaseAndPatientPrompt"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_content",
+      "path": "current_nursing_content.golden.json",
+      "sha256": "95d68353c2663ebb345f5b7b2a804a670db4d848207e2b29fc90fd17aefb84b4",
+      "case_count": 45,
+      "source": "app/build/pwa-current-golden/current_nursing_content.golden.json",
+      "functions": [
+        "assessmentContract"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_progress",
+      "path": "current_nursing_progress.golden.json",
+      "sha256": "8d76297d0af3cecd243ebbe29f5c84d5133b238ef29b8212987d68f8be560935",
+      "case_count": 4,
+      "source": "app/build/pwa-current-golden/current_nursing_progress.golden.json",
+      "functions": [
+        "progressByCaseAndRecentEstimate"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_scorecard",
+      "path": "current_nursing_scorecard.golden.json",
+      "sha256": "e1d5317d90fbf64ce8b49b3ef3aa160fa7228529db86cedd4a14888999083f0c",
+      "case_count": 77,
+      "source": "app/build/pwa-current-golden/current_nursing_scorecard.golden.json",
+      "functions": [
+        "build",
+        "normalizeStatus",
+        "oetGrade",
+        "oetScaledEstimate"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_signals",
+      "path": "current_nursing_signals.golden.json",
+      "sha256": "3379fc9002b6d357572911649baa05772c41f2e97ca1bb53675b90051c993ef9",
+      "case_count": 16,
+      "source": "app/build/pwa-current-golden/current_nursing_signals.golden.json",
+      "functions": [
+        "analyze",
+        "isLearnerRole"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_track",
+      "path": "current_nursing_track.golden.json",
+      "sha256": "5a83431ce3fbdc27868d189674c491c706d964028089002325ba2d8b5ba79273",
+      "case_count": 18,
+      "source": "app/build/pwa-current-golden/current_nursing_track.golden.json",
+      "functions": [
+        "cardFrom",
+        "frameworkAndCounterpart",
+        "parsePathways"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_nursing_verdict",
+      "path": "current_nursing_verdict.golden.json",
+      "sha256": "7aeb0e137c640007563e17945ac6c0bbfd4184456a9da50b797960bd8e22d102",
+      "case_count": 150,
+      "source": "app/build/pwa-current-golden/current_nursing_verdict.golden.json",
+      "functions": [
+        "verdict"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "current_track_routing",
+      "path": "current_track_routing.golden.json",
+      "sha256": "2c988f0c59245da79238ae9ebace22ec69a992c569e2e6ce4664186ff72a9c62",
+      "case_count": 22,
+      "source": "app/build/pwa-current-golden/current_track_routing.golden.json",
+      "functions": [
+        "PracticeExperience.fromStorage",
+        "inferAnalysisDomain",
+        "isKmleSession"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "daily_mission",
+      "path": "daily_mission.golden.json",
+      "sha256": "1e0eb97c6bbaac3fbf27604dbcc8e932fb72c5ff06f6c9971098e1237b5b72ce",
+      "case_count": 6,
+      "source": "app/build/golden-export/daily_mission.golden.json",
+      "functions": [
+        "build_daily_mission"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "debrief_engine",
+      "path": "debrief_engine.golden.json",
+      "sha256": "4828f22ec53a4159fbafd00b836148b62f55dc8d6446275107157816937926de",
+      "case_count": 7,
+      "source": "app/src/test/resources/golden/debrief_engine.golden.json",
+      "functions": [
+        "learner_engagement",
+        "worth_extracting"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "demo_tour",
+      "path": "demo_tour.golden.json",
+      "sha256": "7bd618afc735e7bf0a8a2cbf297362f48f2ab8bc5ab8770491188099a16ad809",
+      "case_count": 11,
+      "source": "app/src/test/resources/golden/demo_tour.golden.json",
+      "functions": [
+        "get_first_unseen_demo_case_id",
+        "is_tour_complete",
+        "tour_progress"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "diagnostic",
+      "path": "diagnostic.golden.json",
+      "sha256": "417daa6ef2d1988201ca539b8f54a6150999c610203e05285a436e9f0b25c53d",
+      "case_count": 9,
+      "source": "app/src/test/resources/golden/diagnostic.golden.json",
+      "functions": [
+        "build_diagnostic_profile"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "encounter_case_search",
+      "path": "encounter_case_search.golden.json",
+      "sha256": "b33aef380cb0040fb9860330070ac458006c0d8a76ce52ee476357835c74b388",
+      "case_count": 22,
+      "source": "app/build/golden-export/encounter_case_search.golden.json",
+      "functions": [
+        "encounter_search_score",
+        "normalize_encounter_search_text"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "error_identity",
+      "path": "error_identity.golden.json",
+      "sha256": "acab811a34f500a2dbaeb22232d68ccedf2a78cf1f4531a6e389d87629dd6cbc",
+      "case_count": 12,
+      "source": "app/src/test/resources/golden/error_identity.golden.json",
+      "functions": [
+        "best_match",
+        "normalize",
+        "similarity"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "eval_prompt_builder",
+      "path": "eval_prompt_builder.golden.json",
+      "sha256": "386b454a792991908766a6a67b038c811b3eb814bd23eba12dd67bb886026fb3",
+      "case_count": 24,
+      "source": "app/build/golden-export/eval_prompt_builder.golden.json",
+      "functions": [
+        "build_eval_prompts",
+        "is_everyday_domain",
+        "normalize_transcript"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "everyday_phrasebook",
+      "path": "everyday_phrasebook.golden.json",
+      "sha256": "2cb53d72eedb399ead3fdf587ee5cadd31b94c7426d30350c1dce5c5639f5850",
+      "case_count": 140,
+      "source": "app/build/golden-export/everyday_phrasebook.golden.json",
+      "functions": [
+        "aids_from_case_json",
+        "card_for",
+        "gloss_for",
+        "is_supported_mode",
+        "level_of",
+        "mark_previewed",
+        "next_level",
+        "parse_bank",
+        "preview",
+        "register_of",
+        "rules_for",
+        "scene_expressions",
+        "seed_of",
+        "session_snapshot",
+        "should_hold_mic",
+        "skeleton_for",
+        "spread_across_categories",
+        "with_session_snapshot",
+        "with_session_usage"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "exam_mode",
+      "path": "exam_mode.golden.json",
+      "sha256": "a8eac8a580c4cc7848c17b7da4ba2e7e420c7bd8d5a2aff9e9670bdd55ffc8f1",
+      "case_count": 6,
+      "source": "app/src/test/resources/golden/exam_mode.golden.json",
+      "functions": [
+        "build_exam_prompt",
+        "list_exam_scenarios"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "feedback_engine",
+      "path": "feedback_engine.golden.json",
+      "sha256": "86b66e046c128f49a0b33cee488bf3bed7b959b3a8d1e0e497ade81a4f777919",
+      "case_count": 9,
+      "source": "app/src/test/resources/golden/feedback_engine.golden.json",
+      "functions": [
+        "_compute_self_delta"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "fluency_metrics",
+      "path": "fluency_metrics.golden.json",
+      "sha256": "ac4967c6f56dc43596e280b3edc11dbef7ec7e3fae17bc45a01f3ddca3d62171",
+      "case_count": 8,
+      "source": "app/src/test/resources/golden/fluency_metrics.golden.json",
+      "functions": [
+        "compute_fluency_metrics"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "follow_up_evaluation",
+      "path": "follow_up_evaluation.golden.json",
+      "sha256": "b40c580040f577b9f260be236bb104c77cc23d9d38392933d265c29b314a27c7",
+      "case_count": 28,
+      "source": "app/build/golden-export/follow_up_evaluation.golden.json",
+      "functions": [
+        "bounded_legacy_completeness",
+        "canonical_checklist",
+        "completeness",
+        "is_follow_up"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "follow_up_flow",
+      "path": "follow_up_flow.golden.json",
+      "sha256": "456a399130e0f64a3b5bde3b0e7582e21be6881f1b176cd8f59787ffdd6bad7d",
+      "case_count": 20,
+      "source": "app/build/golden-export/follow_up_flow.golden.json",
+      "functions": [
+        "derive"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "gemini_analysis_walk",
+      "path": "gemini_analysis_walk.golden.json",
+      "sha256": "9ff1eccd8ef0abf9f18166c08c4344f038d8625692cca88fc1bfef84d131eb78",
+      "case_count": 13,
+      "source": "app/build/golden-export/gemini_analysis_walk.golden.json",
+      "functions": [
+        "evaluate_prompts_with_usage"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "gemini_live_usage",
+      "path": "gemini_live_usage.golden.json",
+      "sha256": "f9db9488d786570905e8aca7fbbf0890d2b63c93a43411ddc998a42a711e878b",
+      "case_count": 21,
+      "source": "app/build/golden-export/gemini_live_usage.golden.json",
+      "functions": [
+        "parse_gemini_live_usage"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "gemini_service",
+      "path": "gemini_service.golden.json",
+      "sha256": "9c5ffcdd2072d68cda454e20cb9cbeb6b2aedbd6147eb3a27cb957e37b662cb5",
+      "case_count": 79,
+      "source": "app/build/golden-export/gemini_service.golden.json",
+      "functions": [
+        "containerize_inline_audio",
+        "get_base_url",
+        "is_gemini_analysis_fallback_error",
+        "is_gemini_quota_error",
+        "is_valid_json",
+        "is_wav",
+        "model_chain",
+        "normalize_gemini_analysis_model",
+        "parse_usage_metadata",
+        "unwrap_wav",
+        "with_gemini_model_fallback"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "guided_cue_engine",
+      "path": "guided_cue_engine.golden.json",
+      "sha256": "39f5f2d7171a99d769bd423fe6a1db0a17d775dccc9fc3e6661171e880858c0b",
+      "case_count": 26,
+      "source": "app/build/golden-export/guided_cue_engine.golden.json",
+      "functions": [
+        "cloze_of",
+        "next_cue",
+        "skill_key_for",
+        "stage_for_success_count"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "guided_path",
+      "path": "guided_path.golden.json",
+      "sha256": "57cdecd7b381cc69cd0cc7162daeaf467bc2208fe1c20127b9e1249b96b39567",
+      "case_count": 7,
+      "source": "app/src/test/resources/golden/guided_path.golden.json",
+      "functions": [
+        "build_guided_path"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "intelligibility",
+      "path": "intelligibility.golden.json",
+      "sha256": "bf49d9308784eec25573c9e2ccf06b18bdf54288bf3f223f10b16ab553986f4d",
+      "case_count": 8,
+      "source": "app/src/test/resources/golden/intelligibility.golden.json",
+      "functions": [
+        "compute_intelligibility_metrics"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "intelligibility_assessment",
+      "path": "intelligibility_assessment.golden.json",
+      "sha256": "933cfc137cd8e0e31e47923f9a8bb195f159c9fd2b8c22e985b00d03e355f58b",
+      "case_count": 39,
+      "source": "app/build/golden-export/intelligibility_assessment.golden.json",
+      "functions": [
+        "assess",
+        "compare_critical_meaning",
+        "token_match_rate"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "interview_rules",
+      "path": "interview_rules.golden.json",
+      "sha256": "b478809b8d76e5bb09e36a7e5b180760bec8ad6cf53c9ecbaeb4705a8d8a221f",
+      "case_count": 30,
+      "source": "app/src/test/resources/golden/interview_rules.golden.json",
+      "functions": [
+        "kw_hit",
+        "normalize_transcript",
+        "patient_domain_evidence",
+        "student_domain_hit",
+        "student_keyword_hit"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "korean_l1_catalog",
+      "path": "korean_l1_catalog.golden.json",
+      "sha256": "76c8387fa49e6e3821b1f5e8cb65827e237a1a485c15584e4c9c0e6c2fee041f",
+      "case_count": 38,
+      "source": "app/build/golden-export/korean_l1_catalog.golden.json",
+      "functions": [
+        "classify",
+        "is_korean",
+        "prompt_note"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "l1_stats",
+      "path": "l1_stats.golden.json",
+      "sha256": "0f3f9613c92c2ad0cc74bf98c9fcfa87b0d0d5c3e290cff985596cf690980288",
+      "case_count": 14,
+      "source": "app/src/test/resources/golden/l1_stats.golden.json",
+      "functions": [
+        "_normalize",
+        "aggregate_categories"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "learner_audio_store",
+      "path": "learner_audio_store.golden.json",
+      "sha256": "c501d4da5c4676a7cc6e278efba8e3abb7bcaa51ff84fd7a2771f83c9864dcbe",
+      "case_count": 24,
+      "source": "app/build/golden-export/learner_audio_store.golden.json",
+      "functions": [
+        "build_pcm",
+        "slot_dir_name",
+        "trim_edge_silence"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "learner_profile",
+      "path": "learner_profile.golden.json",
+      "sha256": "1ab169db4921110e6d7bdf6538c7d01461450c9947fb323f0e9b2f6cd6edba98",
+      "case_count": 6,
+      "source": "app/build/golden-export/learner_profile.golden.json",
+      "functions": [
+        "distill"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "learning_roadmap",
+      "path": "learning_roadmap.golden.json",
+      "sha256": "475dfc8d23ddee0e7b936ecced2aacd0311576c1350b31382424cfac6174e323",
+      "case_count": 18,
+      "source": "app/build/golden-export/learning_roadmap.golden.json",
+      "functions": [
+        "build_us_clinical_english_roadmap"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "listening_drill",
+      "path": "listening_drill.golden.json",
+      "sha256": "215cc6b63f1a061599de409af57a6eff6046a13089946c04fd53502ea933ffb7",
+      "case_count": 20,
+      "source": "app/build/golden-export/listening_drill.golden.json",
+      "functions": [
+        "detect_repair_strategies",
+        "normalize_heard_text",
+        "progress_summary",
+        "score_detail_recall"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "milestones",
+      "path": "milestones.golden.json",
+      "sha256": "1dc9ff686b13e9bc06bff6e93258a930a01ca3a2c389e88dc76ec89bbee18d3b",
+      "case_count": 7,
+      "source": "app/src/test/resources/golden/milestones.golden.json",
+      "functions": [
+        "crossed"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "misconception_review",
+      "path": "misconception_review.golden.json",
+      "sha256": "d97d0e81d2ef15b210bb5776ebeed425a450e7e968f10f0e9d90888360c0b41c",
+      "case_count": 37,
+      "source": "app/build/golden-export/misconception_review.golden.json",
+      "functions": [
+        "build_deep_review_prompts",
+        "parse",
+        "sanitize_deep_review",
+        "sanitize_evaluation_array"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "mistake_genome",
+      "path": "mistake_genome.golden.json",
+      "sha256": "9649f1193458d412b7f68e6f79f01e10d1086f733c8d539eff3bf778b35c0b03",
+      "case_count": 5,
+      "source": "app/src/test/resources/golden/mistake_genome.golden.json",
+      "functions": [
+        "build_mistake_genome"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "mock_voice_script",
+      "path": "mock_voice_script.golden.json",
+      "sha256": "c1eaf0b296405c68acf67da00643a4e47c5aa9be9ffb3a56ebd465294f268ebf",
+      "case_count": 35,
+      "source": "app/build/golden-export/mock_voice_script.golden.json",
+      "functions": [
+        "lounge_script",
+        "pick_script",
+        "prompt_opener",
+        "prompt_rapid_questions",
+        "survival_script"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "models_fetcher",
+      "path": "models_fetcher.golden.json",
+      "sha256": "19514d54b70fc48e91f84183f21d6dfb4a6982c34c84123c246194eed026d9a5",
+      "case_count": 16,
+      "source": "app/build/golden-export/models_fetcher.golden.json",
+      "functions": [
+        "filter_analysis_models",
+        "filter_live_voice_models",
+        "verify_and_fetch_models"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "my_phrasebook",
+      "path": "my_phrasebook.golden.json",
+      "sha256": "888f2fd52ff24dcde632769e0f00be79b72d2ea33a8ac19e5647e012ea3e8842",
+      "case_count": 32,
+      "source": "app/build/golden-export/my_phrasebook.golden.json",
+      "functions": [
+        "add",
+        "as_category",
+        "contains",
+        "read",
+        "remove",
+        "write"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "open_book",
+      "path": "open_book.golden.json",
+      "sha256": "3488272045b0c6c96138a31b0a114848d3066c0567040534c1b3293c3e48e001",
+      "case_count": 8,
+      "source": "app/build/golden-export/open_book.golden.json",
+      "functions": [
+        "mic_policy_of"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "open_book_engine",
+      "path": "open_book_engine.golden.json",
+      "sha256": "4b99dfd24a0ce0ff70bbbde0e3ebdafb887275fe211a08ca014192c41d3e5008",
+      "case_count": 74,
+      "source": "app/build/golden-export/open_book_engine.golden.json",
+      "functions": [
+        "card_for",
+        "chart_plan_note",
+        "extract_diagnosis",
+        "extract_differentials",
+        "is_supported_mode",
+        "level_of",
+        "next_closing_level",
+        "next_level",
+        "remembered_level_after_reveal",
+        "shortlist_for",
+        "should_gate_briefing",
+        "should_hold_mic",
+        "should_leave_mic_unmanaged",
+        "spoken_red_flag"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "openai_realtime_usage",
+      "path": "openai_realtime_usage.golden.json",
+      "sha256": "f7978ae5d59f95fcb4706d76787b7d6707b55aa997e2f3339c86d323c9456567",
+      "case_count": 17,
+      "source": "app/build/golden-export/openai_realtime_usage.golden.json",
+      "functions": [
+        "parse_openai_realtime_usage"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "phase_tracker",
+      "path": "phase_tracker.golden.json",
+      "sha256": "704deaa4b42a7d0e87d8d7314beab707e1845b8db3a1eabb5dfbe33a81b5534c",
+      "case_count": 23,
+      "source": "app/build/golden-export/phase_tracker.golden.json",
+      "functions": [
+        "rescue_hint_options",
+        "walk_turns"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "phrase_blanks",
+      "path": "phrase_blanks.golden.json",
+      "sha256": "e60cdc062e974009d1bf8c3cce31125f4877187efd0b7c7c46d5ca4dd8801932",
+      "case_count": 35,
+      "source": "app/build/golden-export/phrase_blanks.golden.json",
+      "functions": [
+        "comparison_target",
+        "described_for_prompt",
+        "has_blank",
+        "segments",
+        "speech_text"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "presentation_builder",
+      "path": "presentation_builder.golden.json",
+      "sha256": "a6e0129151be77fc83d1d04653d4e0d34af397c661b9ba7ece455204fe419c18",
+      "case_count": 5,
+      "source": "app/src/test/resources/golden/presentation_builder.golden.json",
+      "functions": [
+        "is_presentable"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "progress_report",
+      "path": "progress_report.golden.json",
+      "sha256": "f5da15607976f642ada9462263c86c2747a5dd213a148c6fef58df4c7764c1a0",
+      "case_count": 6,
+      "source": "app/build/golden-export/progress_report.golden.json",
+      "functions": [
+        "build_progress_report"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "prompt_builder",
+      "path": "prompt_builder.golden.json",
+      "sha256": "9c48b70647d25d1d27f7aec1e875c5a0fd02882e969ee0f1eb75f7b593e097c8",
+      "case_count": 25,
+      "source": "app/build/golden-export/prompt_builder.golden.json",
+      "functions": [
+        "accent_and_style_suffix",
+        "accent_label",
+        "build_custom_prompt",
+        "build_interview_prompt",
+        "build_lounge_prompt",
+        "build_patient_prompt",
+        "narration_instruction"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_audio_quality",
+      "path": "pronunciation_audio_quality.golden.json",
+      "sha256": "57120e4251f606c102d56186d7f7e790de988d46b78322f84acdeef391f75702",
+      "case_count": 12,
+      "source": "app/build/golden-export/pronunciation_audio_quality.golden.json",
+      "functions": [
+        "analyze"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_drill_builder",
+      "path": "pronunciation_drill_builder.golden.json",
+      "sha256": "9a8413d7cac8be18398a5acdc7cd68399956dd8db60854edb301aeeeaf6995ac",
+      "case_count": 22,
+      "source": "app/build/golden-export/pronunciation_drill_builder.golden.json",
+      "functions": [
+        "build",
+        "minimal_pair_of"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_evidence_policy",
+      "path": "pronunciation_evidence_policy.golden.json",
+      "sha256": "10a44acbbb2c69946400e698f9cfedffe2a861fe3037ac49d1eb0e05aa622b31",
+      "case_count": 35,
+      "source": "app/build/golden-export/pronunciation_evidence_policy.golden.json",
+      "functions": [
+        "evidence_key",
+        "has_prior_session_evidence",
+        "is_pronunciation",
+        "pattern"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_lab_azure",
+      "path": "pronunciation_lab_azure.golden.json",
+      "sha256": "9e2463482ec343067a7dfd607be7b0382c569186d6f90c0696dfd61fde50e776",
+      "case_count": 24,
+      "source": "app/build/golden-export/pronunciation_lab_azure.golden.json",
+      "functions": [
+        "corrections_from_azure_evidence"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_lab_parsing",
+      "path": "pronunciation_lab_parsing.golden.json",
+      "sha256": "96ff596cdeef99e80a471399559db6c689323856533677b4905f6bdb9ed65c51",
+      "case_count": 66,
+      "source": "app/build/golden-export/pronunciation_lab_parsing.golden.json",
+      "functions": [
+        "acoustic_metrics",
+        "batch_sources",
+        "parse_batch_response",
+        "parse_blind_response",
+        "rank_corrections"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_lab_prompts",
+      "path": "pronunciation_lab_prompts.golden.json",
+      "sha256": "5cb26cad08f9027d611213156eb2cabe38c5d1a0b032ab05dcb8f8fdd7f2afa2",
+      "case_count": 16,
+      "source": "app/build/golden-export/pronunciation_lab_prompts.golden.json",
+      "functions": [
+        "build_azure_text_coaching_prompt",
+        "build_batch_prompt",
+        "build_blind_prompt"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_lab_text",
+      "path": "pronunciation_lab_text.golden.json",
+      "sha256": "8104ec8894b05a9d9fd6370713808409f0e65aeb5c2444f11c0f200db22a3488",
+      "case_count": 40,
+      "source": "app/build/golden-export/pronunciation_lab_text.golden.json",
+      "functions": [
+        "azure_comprehensibility",
+        "build_indexed_user_transcript",
+        "coaching_language_note",
+        "l1_name",
+        "parse_turn_index",
+        "schema"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "pronunciation_progress_tracker",
+      "path": "pronunciation_progress_tracker.golden.json",
+      "sha256": "b116147a98421b78664bddca8c6dd454d0553a78e59658c03ce803f7d7ad1bcc",
+      "case_count": 21,
+      "source": "app/build/golden-export/pronunciation_progress_tracker.golden.json",
+      "functions": [
+        "append",
+        "summarize"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "reconnect_policy",
+      "path": "reconnect_policy.golden.json",
+      "sha256": "fd0dbc3166a590da55e53719896ed44bf2cfb2df96a142b5322b2f3f3ca61777",
+      "case_count": 18,
+      "source": "app/build/golden-export/reconnect_policy.golden.json",
+      "functions": [
+        "attempt_status",
+        "backoff_schedule",
+        "delay_before_attempt",
+        "exhausted_status",
+        "should_retry"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "redo_transfer",
+      "path": "redo_transfer.golden.json",
+      "sha256": "39d3e6419136917e9d4e87cc699d45e7b92ca6a458f33faa86eec255476d25c7",
+      "case_count": 56,
+      "source": "app/build/golden-export/redo_transfer.golden.json",
+      "functions": [
+        "build_transfer_prompt",
+        "select_redo_targets",
+        "select_redo_targets_default"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "review_builder",
+      "path": "review_builder.golden.json",
+      "sha256": "5dade7723b1bdacd2050a76281eba348cdabb6cd88d7831a1b3b7405bbfec5cb",
+      "case_count": 8,
+      "source": "app/build/golden-export/review_builder.golden.json",
+      "functions": [
+        "aggregate_corrections"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "safety_disclaimer_filter",
+      "path": "safety_disclaimer_filter.golden.json",
+      "sha256": "d6b55f543faefcc4e5392b9dc0f98dfbdb287d056b3e22b6f6e6a27e9ffb8780",
+      "case_count": 15,
+      "source": "app/build/golden-export/safety_disclaimer_filter.golden.json",
+      "functions": [
+        "is_entirely_disclaimer",
+        "strip"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "say_it",
+      "path": "say_it.golden.json",
+      "sha256": "635cce9b0c93176ce2bf998791e6a38c00ffaf8d26c5bb8338d10554cad20283",
+      "case_count": 33,
+      "source": "app/build/golden-export/say_it.golden.json",
+      "functions": [
+        "add_take",
+        "phrase_id",
+        "priority",
+        "read_progress",
+        "read_takes",
+        "record_attempt",
+        "remove_take",
+        "tag_latest"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "scene_transition",
+      "path": "scene_transition.golden.json",
+      "sha256": "eb2f6df3c5b0acf719d22966718adbbc523798faf4788ee90f1ebbd96ed029ac",
+      "case_count": 97,
+      "source": "app/build/golden-export/scene_transition.golden.json",
+      "functions": [
+        "build_tool_response",
+        "compress_seed_turns",
+        "gate_replay",
+        "outcome_detail",
+        "parse_tool_call",
+        "parse_tool_call_cancellation",
+        "rejection_reason_for",
+        "scene_recap_for",
+        "stage_direction_for",
+        "supports_scene_transitions",
+        "tools_declaration",
+        "transcript_line_for",
+        "type_from_wire"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "scene_transition_catalog",
+      "path": "scene_transition_catalog.golden.json",
+      "sha256": "664493e01d0bcd25793a094187380f024f1620ff2ae171fa550dfe37e4179827",
+      "case_count": 32,
+      "source": "app/build/golden-export/scene_transition_catalog.golden.json",
+      "functions": [
+        "errand_facts",
+        "fill_slots",
+        "menu_for",
+        "prompt_block_for",
+        "scripted_random",
+        "shuffled"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "score_domains",
+      "path": "score_domains.golden.json",
+      "sha256": "56240d5ba1d220fa81c40b33962a48421ef21b7c7cecf65a3a572a48ed46f21c",
+      "case_count": 25,
+      "source": "app/src/test/resources/golden/score_domains.golden.json",
+      "functions": [
+        "clinical_sessions",
+        "infer_analysis_domain",
+        "is_everyday_case",
+        "is_everyday_session",
+        "is_survival_case",
+        "is_survival_session",
+        "normalize_survival_scores"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "scoring_calibration",
+      "path": "scoring_calibration.golden.json",
+      "sha256": "0672b4f1d2919da629489dd4b9beee385246977c9e2087c96eb92fb4652f500f",
+      "case_count": 7,
+      "source": "app/src/test/resources/golden/scoring_calibration.golden.json",
+      "functions": [
+        "build_score_reliability"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "session_evaluation_mapper",
+      "path": "session_evaluation_mapper.golden.json",
+      "sha256": "48cb1ae836e799ffebbec33eab9a86893095ed5639dd7c26aaa9bfd66e87eb68",
+      "case_count": 42,
+      "source": "app/build/golden-export/session_evaluation_mapper.golden.json",
+      "functions": [
+        "parsed_history_corrections",
+        "to_evaluation_result"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "session_mapper",
+      "path": "session_mapper.golden.json",
+      "sha256": "eabe9db61a1d72ddea81991b839f67c83b09f2674ffa382c323349c5f9f8bd10",
+      "case_count": 16,
+      "source": "app/build/golden-export/session_mapper.golden.json",
+      "functions": [
+        "to_analysis_map",
+        "to_python_role_transcript_json",
+        "to_python_role_transcript_maps",
+        "transcript_with_python_roles"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "session_recovery",
+      "path": "session_recovery.golden.json",
+      "sha256": "f0c9022630a939520b36b6c97f7fd655e0fc24a12d851ea929fa258e7edd99e4",
+      "case_count": 14,
+      "source": "app/build/golden-export/session_recovery.golden.json",
+      "functions": [
+        "is_recoverable"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "session_reflection",
+      "path": "session_reflection.golden.json",
+      "sha256": "4d220abeb0e7bc9f53eeebbdb9d1e956745438bd167373f78cdbdcbc2862450d",
+      "case_count": 28,
+      "source": "app/build/golden-export/session_reflection.golden.json",
+      "functions": [
+        "automatic_prompt_reason",
+        "parse_history",
+        "record"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "soap_note_formatter",
+      "path": "soap_note_formatter.golden.json",
+      "sha256": "d29ac442e42dbd5f24893028758620619fb6977d4b850cdad1734bc32d26d873",
+      "case_count": 21,
+      "source": "app/build/golden-export/soap_note_formatter.golden.json",
+      "functions": [
+        "format_soap_for_display"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "soap_subjective_subsections",
+      "path": "soap_subjective_subsections.golden.json",
+      "sha256": "495b617b9ee96233c6933e6a7aedb71bd7cc7a4d82ecddfeeb8bbe0a4c245c75",
+      "case_count": 10,
+      "source": "app/build/golden-export/soap_subjective_subsections.golden.json",
+      "functions": [
+        "flatten_soap_note",
+        "format_soap_subjective"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "speaking_judge_parsing",
+      "path": "speaking_judge_parsing.golden.json",
+      "sha256": "e0d5eac1b1bd34ff3747b1db03c6df836b4f8075efda678831b666db01f39dda",
+      "case_count": 34,
+      "source": "app/build/golden-export/speaking_judge_parsing.golden.json",
+      "functions": [
+        "audio_caps",
+        "parse_blind_observation",
+        "parse_judgment"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "speaking_judge_prompts",
+      "path": "speaking_judge_prompts.golden.json",
+      "sha256": "04224e7dea35c712f481b3fc91d6499edf39cd5ed77faaae7b1ec54ed1ca0234",
+      "case_count": 21,
+      "source": "app/build/golden-export/speaking_judge_prompts.golden.json",
+      "functions": [
+        "build_blind_prompt",
+        "build_coaching_prompt",
+        "build_redo_prompt",
+        "build_transfer_prompt"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "srs_engine",
+      "path": "srs_engine.golden.json",
+      "sha256": "137420a891991403266ab469ea7b126b4cccde30922d1388581bf026b3ded109",
+      "case_count": 12,
+      "source": "app/build/golden-export/srs_engine.golden.json",
+      "functions": [
+        "review_verdict"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "stats_engine",
+      "path": "stats_engine.golden.json",
+      "sha256": "96470f5bfb81282e0d3ef6356c01db3c7492548755cd2e8d4627bdf30ee963b9",
+      "case_count": 50,
+      "source": "app/build/golden-export/stats_engine.golden.json",
+      "functions": [
+        "compute_lifetime_stats",
+        "compute_streak",
+        "due_str",
+        "error_item_stats",
+        "is_leech",
+        "mistake_line",
+        "pct_delta",
+        "progress_dots",
+        "sorted_for_display",
+        "state_icon",
+        "total_sessions_analyzed",
+        "window_stats"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "survival_composer",
+      "path": "survival_composer.golden.json",
+      "sha256": "321462126fa07ca97d9fee1c6850b2462e3d2ffbc1928cd6a948de2b54c983b7",
+      "case_count": 25,
+      "source": "app/src/test/resources/golden/survival_composer.golden.json",
+      "functions": [
+        "compatible_goals",
+        "compatible_personas",
+        "compatible_roles",
+        "compatible_twists",
+        "compatible_user_states",
+        "public_brief_for",
+        "surprise_reveal_for",
+        "survival_variant_key",
+        "validate_survival_realization"
+      ],
+      "provenance": "inherited immutable a39adacf fixture; source delta audit + PWA execution required"
+    },
+    {
+      "module": "teachback",
+      "path": "teachback.golden.json",
+      "sha256": "ab161c6fdc4404eba8736538e98f099df7fbcbfd9b74df5a7eec457b2db49d77",
+      "case_count": 8,
+      "source": "app/build/golden-export/teachback.golden.json",
+      "functions": [
+        "build_clipboard_prompt",
+        "build_teachback_case"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "tomorrow_toast",
+      "path": "tomorrow_toast.golden.json",
+      "sha256": "eb9c868b7ba12a65c7de6813a47e54b09a8a1a48a15a08295d9805c379a73fda",
+      "case_count": 15,
+      "source": "app/build/golden-export/tomorrow_toast.golden.json",
+      "functions": [
+        "build_toast_content",
+        "should_show"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "transcript_import_parser",
+      "path": "transcript_import_parser.golden.json",
+      "sha256": "0475f472da8dcb407caf44acf06dc770e9cbddaf7209fae41988163e72fe19d1",
+      "case_count": 14,
+      "source": "app/build/golden-export/transcript_import_parser.golden.json",
+      "functions": [
+        "has_speaker_labels",
+        "parse"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "tutor_prompt_builder",
+      "path": "tutor_prompt_builder.golden.json",
+      "sha256": "ae1f5d295348a49a8fdfec21f200982adeddd2dbf9375c5df24a30e1af09c86d",
+      "case_count": 15,
+      "source": "app/build/golden-export/tutor_prompt_builder.golden.json",
+      "functions": [
+        "opener",
+        "standalone_opener",
+        "system_instruction",
+        "turn_prompt"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "unlock_sheet",
+      "path": "unlock_sheet.golden.json",
+      "sha256": "8da8f7a9da052f7ab6f50b7b48b194107d77d6e1a537cb2071908a4b25482000",
+      "case_count": 31,
+      "source": "app/build/golden-export/unlock_sheet.golden.json",
+      "functions": [
+        "looks_like_claude_key",
+        "looks_like_gemini_key",
+        "looks_like_openai_key",
+        "normalize_pasted_gemini_key"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "voice_capabilities",
+      "path": "voice_capabilities.golden.json",
+      "sha256": "2d3c0f1396b13090fa532517e857ee4eaa789f2250a3eb9e667b00898ab83b40",
+      "case_count": 36,
+      "source": "app/build/golden-export/voice_capabilities.golden.json",
+      "functions": [
+        "capabilities_for",
+        "pcm16_mic_level",
+        "plan_playback_speed"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "voice_session_core",
+      "path": "voice_session_core.golden.json",
+      "sha256": "57929f1d0a85487eb49290993e933524c92ec3a4e50a668a605d312b3a8503a9",
+      "case_count": 69,
+      "source": "app/build/golden-export/voice_session_core.golden.json",
+      "functions": [
+        "gender_constraint_for",
+        "normalize_gemini_live_model",
+        "normalize_openai_realtime_model",
+        "ordered_gemini_live_candidates",
+        "safety_timeline",
+        "turn_transcript_buffer",
+        "voice_for_key",
+        "voices_for"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "wrap_up_detector",
+      "path": "wrap_up_detector.golden.json",
+      "sha256": "7134a2bd535ba9131ce34fee406c44260d3a65b925c46751c867cc29e9a1d08e",
+      "case_count": 10,
+      "source": "app/build/golden-export/wrap_up_detector.golden.json",
+      "functions": [
+        "should_suggest_wrap_up"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    },
+    {
+      "module": "wsola",
+      "path": "wsola.golden.json",
+      "sha256": "82bebbe61d1d1a6a8a63c8ec2b983add3114bb0002643d47715028f81d2299b9",
+      "case_count": 45,
+      "source": "app/build/golden-export/wsola.golden.json",
+      "functions": [
+        "geometry",
+        "speed_snap",
+        "streamed",
+        "stretch",
+        "stretch_then_finish",
+        "trim_flush_padding"
+      ],
+      "provenance": "2026-10-26 actual Android JVM export"
+    }
+  ],
+  "excluded_pwa_platform_contracts": [
+    "pwa_backup_ui",
+    "pwa_correction_pattern",
+    "pwa_correction_policy",
+    "pwa_error_tracker",
+    "pwa_locale",
+    "pwa_portable_settings",
+    "pwa_recovery_matrix",
+    "pwa_recovery_selection",
+    "pwa_session_ownership",
+    "pwa_srs_verdict",
+    "pwa_transcript_events",
+    "pwa_voice_backend",
+    "pwa_voice_safety_events"
+  ],
+  "case_count": 3131
+}

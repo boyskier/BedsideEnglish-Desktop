@@ -77,6 +77,16 @@ class VoiceClient(ABC):
             "(ledger LOG-29d / LOG-29e)"
         )
 
+    async def seed_history(self, turns=None) -> bool:
+        """Make ``(role, text)`` turns available to the model as inert history.
+
+        Must never trigger a reply. Default no-op (returns False), exactly as in
+        Kotlin's ``VoiceClient.seedHistory``: the mock has no model context to
+        seed. Gemini and OpenAI override it. Callers: a context-less reconnect
+        (Gemini) and Free Talk's brevity guard (``app.analysis.free_talk``).
+        """
+        return False
+
     async def request_output_speed(self, speed: float) -> None:
         """Ask the backend to change its own audio output speed, server-side.
 

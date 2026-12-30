@@ -1,0 +1,493 @@
+{
+  "python_source": "app/analysis/intelligibility_assessment.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_exact",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "expected": "",
+        "heard": "anything"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_empty_expected",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "heard": ""
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_empty_heard",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "expected": "take fifteen milligrams",
+        "heard": "take 15 mg"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_number_word_equals_digit",
+      "output_canon": "0.666667"
+    },
+    {
+      "args": {
+        "expected": "take twenty five milligrams",
+        "heard": "take 25 mg"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_compound_number",
+      "output_canon": "0.666667"
+    },
+    {
+      "args": {
+        "expected": "take one hundred milligrams",
+        "heard": "take 100 mg"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_hundred",
+      "output_canon": "0.666667"
+    },
+    {
+      "args": {
+        "expected": "take 2.5 milligrams",
+        "heard": "take 2.5 mg"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_decimal_kept_verbatim",
+      "output_canon": "0.666667"
+    },
+    {
+      "args": {
+        "expected": "take two point five mg",
+        "heard": "take 2.5 mg"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_point_run_stays_words",
+      "output_canon": "0.666667"
+    },
+    {
+      "args": {
+        "expected": "lisinopril tomorrow",
+        "heard": "lisinoprill tomorrow"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_fuzzy_long_token",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "expected": "left arm",
+        "heard": "lft arm"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_no_fuzzy_short_token",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {
+        "expected": "take take take",
+        "heard": "take"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_pool_consumed_once",
+      "output_canon": "0.333333"
+    },
+    {
+      "args": {
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "heard": "Please take fifty milligrams tomorrow"
+      },
+      "fn": "token_match_rate",
+      "project": "",
+      "id": "rate_partial",
+      "output_canon": "0.5"
+    },
+    {
+      "args": {
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_identical",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "expected": "take fifteen milligrams",
+        "heard": "take fifty milligrams",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_dose_swapped",
+      "output_canon": "[{\"type\":\"dose_or_number\",\"expected\":\"fifteen milligrams\",\"heard\":\"fifty milligrams\"}]"
+    },
+    {
+      "args": {
+        "expected": "take fifteen milligrams",
+        "heard": "take fifteen micrograms",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_unit_swapped",
+      "output_canon": "[{\"type\":\"dose_or_number\",\"expected\":\"fifteen milligrams\",\"heard\":\"fifteen micrograms\"}]"
+    },
+    {
+      "args": {
+        "expected": "pain in the left arm",
+        "heard": "pain in the right arm",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_laterality_flipped",
+      "output_canon": "[{\"type\":\"laterality\",\"expected\":\"left\",\"heard\":\"right\"}]"
+    },
+    {
+      "args": {
+        "expected": "you have a fever",
+        "heard": "you do not have a fever",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_negation_added",
+      "output_canon": "[{\"type\":\"negation\",\"expected\":\"(none)\",\"heard\":\"not\"}]"
+    },
+    {
+      "args": {
+        "expected": "you do not have a fever",
+        "heard": "you have a fever",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_negation_dropped",
+      "output_canon": "[{\"type\":\"negation\",\"expected\":\"not\",\"heard\":null}]"
+    },
+    {
+      "args": {
+        "expected": "take it tomorrow morning",
+        "heard": "take it tomorrow evening",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_time_swapped",
+      "output_canon": "[{\"type\":\"time\",\"expected\":\"morning\",\"heard\":\"evening\"}]"
+    },
+    {
+      "args": {
+        "expected": "take lisinopril",
+        "heard": "take lisinoprill",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_medication_fuzzy_ok",
+      "output_canon": "[{\"type\":\"medication_or_name\",\"expected\":\"lisinopril\",\"heard\":null}]"
+    },
+    {
+      "args": {
+        "expected": "take lisinopril",
+        "heard": "take metformin",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_medication_different",
+      "output_canon": "[{\"type\":\"medication_or_name\",\"expected\":\"lisinopril\",\"heard\":\"metformin\"}]"
+    },
+    {
+      "args": {
+        "expected": "take the tablet",
+        "heard": "take 2 tablets",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_added_number_flagged",
+      "output_canon": "[{\"type\":\"dose_unit\",\"expected\":\"tablet\",\"heard\":null},{\"type\":\"dose_or_number\",\"expected\":\"(none)\",\"heard\":\"2 tablets\"}]"
+    },
+    {
+      "args": {
+        "expected": "take the tablet",
+        "heard": "take 2 tablets",
+        "open_ended": true
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_open_ended_ignores_additions",
+      "output_canon": "[{\"type\":\"dose_unit\",\"expected\":\"tablet\",\"heard\":null}]"
+    },
+    {
+      "args": {
+        "expected": "take fifteen milligrams",
+        "heard": "take fifty milligrams",
+        "open_ended": true
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_open_ended_still_checks_frame",
+      "output_canon": "[{\"type\":\"dose_or_number\",\"expected\":\"fifteen milligrams\",\"heard\":\"fifty milligrams\"}]"
+    },
+    {
+      "args": {
+        "expected": "call Dr Smith",
+        "heard": "call Dr Jones",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_capitalized_name",
+      "output_canon": "[{\"type\":\"medication_or_name\",\"expected\":\"Smith\",\"heard\":\"Jones\"}]"
+    },
+    {
+      "args": {
+        "expected": "",
+        "heard": "",
+        "open_ended": false
+      },
+      "fn": "compare_critical_meaning",
+      "project": "",
+      "id": "compare_empty_both",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_comfortable",
+      "output_canon": "{\"outcome\":\"comfortable\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "Please take the medicine sometime",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_effortful_low_match",
+      "output_canon": "{\"outcome\":\"critical_mismatch\",\"word_match_rate\":0.25,\"critical_differences\":[{\"type\":\"dose_or_number\",\"expected\":\"fifteen milligrams\",\"heard\":null},{\"type\":\"medication_or_name\",\"expected\":\"lisinopril\",\"heard\":null},{\"type\":\"time\",\"expected\":\"tomorrow\",\"heard\":null},{\"type\":\"time\",\"expected\":\"morning\",\"heard\":null}]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "take fifteen milligrams",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "take fifty milligrams",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_critical_mismatch_outranks_comfort",
+      "output_canon": "{\"outcome\":\"critical_mismatch\",\"word_match_rate\":0.666667,\"critical_differences\":[{\"type\":\"dose_or_number\",\"expected\":\"fifteen milligrams\",\"heard\":\"fifty milligrams\"}]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "   ",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_blank_transcript",
+      "output_canon": "{\"outcome\":\"could_not_assess\",\"word_match_rate\":0,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "unclear inaudible",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_unusable_tokens",
+      "output_canon": "{\"outcome\":\"could_not_assess\",\"word_match_rate\":0,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.4,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_low_confidence",
+      "output_canon": "{\"outcome\":\"could_not_assess\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 1,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_comprehensibility_floor",
+      "output_canon": "{\"outcome\":\"could_not_assess\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": ["lisinopril"],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_uncertain_word_allowance",
+      "output_canon": "{\"outcome\":\"comfortable\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [
+          "lisinopril",
+          "fifteen"
+        ],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_two_uncertain_words_not_comfortable",
+      "output_canon": "{\"outcome\":\"effortful\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": false
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_critical_items_not_clear",
+      "output_canon": "{\"outcome\":\"effortful\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": ["lisinopril"],
+        "strict": true,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_strict_raises_bar",
+      "output_canon": "{\"outcome\":\"effortful\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "confidence": 0.9,
+        "uncertain_words": [],
+        "strict": true,
+        "heard": "Please take fifteen milligrams of lisinopril tomorrow morning",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_strict_clean_pass",
+      "output_canon": "{\"outcome\":\"comfortable\",\"word_match_rate\":1,\"critical_differences\":[]}"
+    },
+    {
+      "args": {
+        "comprehensibility": 5,
+        "expected": "take fifteen milligrams",
+        "confidence": 0.4,
+        "uncertain_words": [],
+        "strict": false,
+        "heard": "unclear",
+        "open_ended": false,
+        "critical_items_clear": true
+      },
+      "fn": "assess",
+      "project": "",
+      "id": "assess_could_not_assess_drops_differences",
+      "output_canon": "{\"outcome\":\"could_not_assess\",\"word_match_rate\":0,\"critical_differences\":[]}"
+    }
+  ],
+  "case_count": 39,
+  "module": "intelligibility_assessment"
+}

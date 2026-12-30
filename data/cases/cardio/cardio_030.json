@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "sudden brief fainting episode (syncope) while walking up stairs",
   "hpi_details": "A 32-year-old female presents to the clinic after a sudden, brief fainting episode (syncope) while walking up stairs. She has also noticed increasing exertional breathlessness and fatigue over recent weeks. She has never been told she has a heart murmur, but has not had a check-up in years.",
-  "ideas": "thinks it might be related to aortic_stenosis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks she fainted because of severe anemia and low blood sugar from skipping breakfast.",
+  "concerns": "She is terrified that she might pass out again while carrying her toddler down the stairs and drop him.",
+  "expectations": "She hopes to get blood tests to check her iron levels and a doctor's note clearing her to return to work safely.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -36,38 +36,40 @@
   "clinical_knowledge": {
     "topic": "Severe Aortic Stenosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Severe Aortic Stenosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes urgent evaluation with a transthoracic echocardiogram, and, in a patient this young, considering a congenital bicuspid aortic valve with premature calcification as the likely underlying cause, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Syncope during exertion is cardiac until proved otherwise. The narrowed valve cannot let output rise when the vessels in the legs dilate.",
+      "A slow-rising carotid pulse, a harsh systolic murmur to the carotids and a soft S2 are the bedside signs of severe aortic stenosis.",
+      "At 32 the usual cause is a congenital bicuspid valve that has thickened and calcified early.",
+      "Once syncope, angina or breathlessness appears, survival without valve replacement is short. No drug opens the valve."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden brief fainting episode (syncope) while walking up stairs",
       "Key HPI features: A 32-year-old female presents to the clinic after a sudden, brief fainting episode (syncope) while walking up stairs. She has also noticed increasing exertional breathlessness and fatigue over recent weeks. She has never been told she has a heart murmur, but has not had a check-up in years.",
-      "Objective/Exam findings: Vitals, including for hypotension or narrow pulse pressure. Cardiac auscultation for a harsh ejection systolic murmur radiating to the carotids, with a slow-rising carotid pulse. Transthoracic echocardiogram to grade valve severity and assess for a congenital bicuspid valve morphology.",
+      "Objective/Exam findings: BP 105/80 (narrow pulse pressure), HR 76, RR 16, SpO2 98%, temperature 36.8°C. Standing BP 102/78, HR 80, no orthostatic drop. Abrasion on the left forearm. Slow-rising carotid pulse. Harsh grade 3/6 ejection systolic murmur at the right upper sternal border radiating to the carotids, soft S2. Lungs clear. Neurological examination normal. Echocardiogram: bicuspid aortic valve with severe stenosis, peak velocity 4.3 m/s, mean gradient 46 mmHg, valve area 0.8 cm2, LVEF 58%.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Severe Aortic Stenosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Assuming aortic stenosis in a young adult must be senile/calcific rather than considering a congenital bicuspid aortic valve with premature calcification.",
-      "Misattributing symptoms exclusively to Hypertrophic cardiomyopathy without completing a comprehensive diagnostic workup."
+      "\"She fainted because she skipped breakfast.\" Low sugar does not cause a sudden collapse on the stairs with full recovery within seconds, and she often skips breakfast.",
+      "\"Aortic stenosis is a disease of old age.\" In a young adult, think of a bicuspid valve with early calcification.",
+      "\"Normal LVEF means surgery can wait.\" Symptoms alone are the indication for valve replacement.",
+      "\"No murmur was ever mentioned, so it must be new.\" She has had no check-up for years; the valve has been abnormal since birth."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Syncope on exertion — refer urgently."
+      "Sending her home to wait for an outpatient appointment, or signing her back to work.",
+      "Ordering an exercise stress test in a patient with symptomatic severe stenosis.",
+      "Giving a nitrate, another vasodilator or a strong diuretic, which can cause collapse.",
+      "Stopping at anemia or low blood sugar without listening to the heart."
     ],
     "management_principles": [
-      "Order a transthoracic echocardiogram urgently to confirm severity and assess for a congenital bicuspid valve, the most likely underlying cause at this age",
-      "If severe symptomatic aortic stenosis is confirmed, refer to a multidisciplinary valve team to determine timing and type of valve replacement",
-      "Consult specialist if symptoms worsen"
+      "Admit to a monitored bed and involve cardiology at this visit, because exertional syncope is a high-risk symptom.",
+      "Transthoracic echocardiogram urgently, which shows a severely stenotic bicuspid valve; then CT or MRI of the thoracic aorta.",
+      "Refer now to the multidisciplinary valve team for aortic valve replacement; surgical replacement is usually preferred at this age.",
+      "Restrict exertion, and avoid vasodilators, over-diuresis and exercise testing.",
+      "Discuss valve type with her pregnancy plans, and advise screening of first-degree relatives."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Pregnancy is contraindicated until the valve has been treated; a positive pregnancy test needs an urgent cardio-obstetric team.",
+      "Transcatheter replacement is mainly for older patients; long-term durability and bicuspid anatomy argue against it at 32.",
+      "In an asymptomatic patient with severe stenosis, a supervised exercise test can be useful. It is contraindicated once symptoms exist."
     ],
     "source_refs": [
       {
@@ -77,15 +79,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "32F with a sudden, brief exertional syncopal episode while climbing stairs, plus recent exertional breathlessness and fatigue; no known murmur. HPI: likely congenital bicuspid aortic valve with premature calcification, given her young age.",
-    "objective": "Vitals, including for hypotension or narrow pulse pressure. Cardiac auscultation for a harsh ejection systolic murmur radiating to the carotids, with a slow-rising carotid pulse. Transthoracic echocardiogram to grade valve severity and assess for a congenital bicuspid valve morphology.",
-    "assessment": "Exertional syncope requires urgent cardiac assessment; severe aortic stenosis is an important possibility but requires examination, ECG, and echocardiographic confirmation.",
-    "plan": "Urgently assess exertional syncope with vital signs, ECG, focused cardiac examination, and transthoracic echocardiogram. If severe symptomatic aortic stenosis is confirmed, refer to a multidisciplinary valve team to determine timing and type of valve replacement; in a young patient, surgical AVR is often favored, subject to anatomy and shared decision-making. Counsel patient to avoid strenuous exertion pending assessment."
+    "subjective": "32F who suddenly lost consciousness for about 20 seconds while climbing stairs. Breathlessness on exertion and fatigue have increased over recent weeks. Never told of a murmur, but no check-up for years. No sudden death or fainting in the family. No diabetes, no medication. She skipped breakfast and suspects anemia or low sugar. She fears fainting while carrying her two-year-old son downstairs, and wants a note to return to work.",
+    "objective": "BP 105/80 (narrow pulse pressure), HR 76, RR 16, SpO2 98%, temperature 36.8°C. Standing BP 102/78, HR 80, no orthostatic drop. Abrasion on the left forearm. Slow-rising carotid pulse. Harsh grade 3/6 ejection systolic murmur at the right upper sternal border radiating to the carotids, soft S2. Lungs clear. Neurological examination normal. Echocardiogram: bicuspid aortic valve with severe stenosis, peak velocity 4.3 m/s, mean gradient 46 mmHg, valve area 0.8 cm2, LVEF 58%.",
+    "assessment": "Severe symptomatic aortic stenosis of a congenital bicuspid valve, with exertional syncope and breathlessness and preserved LVEF. This is an indication for valve replacement now. Hypertrophic cardiomyopathy is excluded by the echocardiogram; vasovagal or orthostatic syncope does not fit; arrhythmia still needs monitoring. Skipping breakfast does not explain it.",
+    "plan": "1. Admit today to a monitored bed and call cardiology now: syncope from severe aortic stenosis carries a risk of sudden death. 2. ECG, blood count, ferritin, glucose, kidney function and a pregnancy test. No exercise stress test, because it is contraindicated in symptomatic severe stenosis. 3. Rest, and avoid nitrates, other vasodilators, over-diuresis and dehydration. 4. Refer to the heart valve team and cardiac surgery now for aortic valve replacement in this admission or as soon as it can be arranged. CT or MRI of the thoracic aorta first, because a bicuspid valve is often accompanied by a dilated aorta. 5. Valve choice at her age is a shared decision that includes plans for pregnancy: a mechanical valve lasts longer but needs lifelong warfarin, which harms a fetus; a tissue valve needs no long-term warfarin but wears out; a Ross procedure is an option in an expert center. Reliable contraception until the valve has been treated. 6. She must not drive, exercise or carry her son on the stairs. Do not sign a return-to-work note yet; offer a note for sick leave and ask who can help at home. 7. Echocardiogram for first-degree relatives, and good dental care. 8. Any new fainting, chest pain or breathlessness at rest needs an immediate review."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Severe Aortic Stenosis",
     "Select appropriate diagnostic workup for Severe Aortic Stenosis",
-    "Implement evidence-based management plan: urgently assess exertional syncope, obtain echocardiography, and refer confirmed severe symptomatic aortic stenosis to a valve team"
+    "Implement the management plan: admit exertional syncope with confirmed severe aortic stenosis, involve cardiology and the valve team immediately, and plan valve replacement"
   ],
   "teaching": {
     "diagnosis": "Severe Aortic Stenosis",
@@ -173,6 +175,197 @@
           "concerns",
           "ideas"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "105/80",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I passed out suddenly while walking up the stairs at my office earlier today.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I was halfway up a flight of stairs on my way to a meeting when it happened.",
+        "topic": "Posture and activity at syncope"
+      },
+      {
+        "answer": "Yes, it happened right in the middle of climbing the stairs, not while resting or lying down.",
+        "topic": "Exertional onset"
+      },
+      {
+        "answer": "I felt slightly dizzy for just a couple of seconds while climbing, but there was no nausea, sweating, or blurred vision before I dropped.",
+        "topic": "Warning symptoms"
+      },
+      {
+        "answer": "No, I did not feel my heart racing, fluttering, or pounding in my chest before I fell.",
+        "topic": "Preceding palpitations"
+      },
+      {
+        "answer": "I have noticed a mild tightness in the middle of my chest when climbing stairs over the past couple of weeks.",
+        "topic": "Exertional chest discomfort"
+      },
+      {
+        "answer": "Yes, over the past few weeks I have been getting noticeably short of breath and tired whenever I walk up hills or stairs.",
+        "topic": "Exertional shortness of breath"
+      },
+      {
+        "answer": "No, I was not standing still for a long time, in a hot crowded room, straining, coughing, or emotionally upset.",
+        "topic": "Situational triggers"
+      },
+      {
+        "answer": "A coworker who saw me fall said I was completely unconscious for only about twenty seconds.",
+        "topic": "Duration of unconsciousness"
+      },
+      {
+        "answer": "My coworker told me that my body went limp and I slumped down, with no jerking or shaking movements.",
+        "topic": "Witness observations"
+      },
+      {
+        "answer": "No, I did not bite my tongue or lose control of my bladder.",
+        "topic": "Incontinence or tongue biting"
+      },
+      {
+        "answer": "I woke up quickly and remembered what happened, with no confusion or grogginess afterwards.",
+        "topic": "Recovery and confusion"
+      },
+      {
+        "answer": "I scraped my left forearm against the stair railing, but I did not hit my head.",
+        "topic": "Injuries from the fall"
+      },
+      {
+        "answer": "No, I have had no weakness on one side, numbness, slurred speech, or vision problems.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, this is the very first time in my life that I have ever fainted.",
+        "topic": "Previous fainting episodes"
+      },
+      {
+        "answer": "No vomiting, diarrhea, or dark black stools, and I drank plenty of water today.",
+        "topic": "Dehydration or bleeding"
+      },
+      {
+        "answer": "I skipped breakfast that morning. I often do, though, and I've never fainted from it. I don't have diabetes or take insulin.",
+        "topic": "Meal intake before episode"
+      },
+      {
+        "answer": "No, I have not started or changed any blood pressure pills, water pills, or sleeping medications.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "I have never been told I have a heart murmur or valve problem, but I have not had a routine health check-up in several years.",
+        "topic": "Known heart murmur or disease"
+      },
+      {
+        "answer": "No one in my family died suddenly at a young age or had unexplained fainting.",
+        "topic": "Family history of sudden death"
+      },
+      {
+        "answer": "I assumed my iron was low or my blood sugar crashed because I skipped breakfast before heading out.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that I might black out again while carrying my two-year-old down the stairs and hurt him.",
+        "topic": "Patient main worry"
+      },
+      {
+        "answer": "I hope you can check my blood counts and give me a medical note for work so my supervisor knows what happened.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have always been generally healthy and have no history of high blood pressure, diabetes, or other chronic conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink one or two glasses of wine socially on weekends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last menstrual period began two weeks ago, and my cycles are regular every 28 days.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "There is no chance of pregnancy; my partner and I consistently use condoms.",
+        "topic": "Contraception and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 105/80 mmHg, pulse 76 beats per minute regular, respiratory rate 16 breaths per minute, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Supine blood pressure 105/80 mmHg with pulse 76 bpm; standing blood pressure 102/78 mmHg with pulse 80 bpm; no orthostatic drop.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented young woman resting comfortably in no acute distress, with a minor superficial abrasion on the left forearm.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Oropharynx clear without mucosal pallor; tongue is moist and intact without lateral bite marks or lacerations.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Harsh crescendo-decrescendo ejection systolic murmur (grade 3/6) heard loudest at the right upper sternal border, radiating to both carotids, with a soft second heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Carotid pulses are slow-rising with diminished pulse volume (pulsus parvus et tardus); radial, femoral, and dorsalis pedis pulses are symmetrical.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Clear vesicular breath sounds bilaterally on auscultation without crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and fully oriented to person, place, and time; speech is fluent and coherent with normal immediate recall.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial movements and full extraocular motion.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength is 5/5 across all muscle groups in both upper and lower extremities with normal muscle tone.",
+        "maneuver": "motor_exam",
+        "response": "none"
       }
     ]
   }

@@ -9,7 +9,9 @@ import config
 from app.i18n import t
 from app.ui.session_base import SessionBase
 from app.ui.phrasebook_session_mixin import PhrasebookSessionMixin
-from app.ui.widgets import PlaceholderText
+from app.ui.widgets import PlaceholderText, SegmentedControl
+from app.ui.free_talk_panel import FreeTalkPanel
+from app.analysis import free_talk
 from app.analysis.prompt_builder import build_lounge_prompt
 from app.utils.youtube import extract_video_id, fetch_transcript
 
@@ -20,6 +22,12 @@ class LoungeTab(PhrasebookSessionMixin, SessionBase):
         super().__init__(self.frame, dev_mode=dev_mode)
         self.mode = "lounge"
         self._scenarios: dict[str, dict] = {}
+        # Free Talk rides on the Lounge plumbing (mode "lounge", the everyday
+        # score domain, History's Lounge filter) but is not one of the Lounge's
+        # scenarios: Android lifts it out of the scenario list and gives it its
+        # own tile + panel, and so does this tab (the segment switch below).
+        self._free_talk_scenario = free_talk.load_scenario()
+        self._free_talk_active = False
         self._load_scenarios()
         self._build_ui()
         self._on_scenario_change()
@@ -34,7 +42,9 @@ class LoungeTab(PhrasebookSessionMixin, SessionBase):
                 try:
                     with open(path, encoding="utf-8") as f:
                         data = json.load(f)
-                        self._scenarios[data["name"]] = data
+                    if free_talk.is_free_talk(data):
+                        continue  # has its own entry — see FreeTalkPanel
+                    self._scenarios[data["name"]] = data
                 except Exception:
                     pass
 
@@ -46,9 +56,30 @@ class LoungeTab(PhrasebookSessionMixin, SessionBase):
         return None
 
     def _build_ui(self) -> None:
+        # Two ways into this tab: an authored Lounge scenario, or Free Talk.
+        switch_row = tk.Frame(self.frame, bg=theme.PALETTE["bg"])
+        switch_row.pack(fill=tk.X, padx=6, pady=(6, 0))
+        self._segment = SegmentedControl(
+            switch_row,
+            [t("lounge.segment_scenarios", "Lounge scenarios"),
+             t("tab.free_talk", free_talk.TILE_LABEL)],
+            command=self._on_segment,
+        )
+        self._segment.pack(side=tk.LEFT)
+        self._segment_hint = tk.Label(
+            switch_row, text=t("free_talk.tile_description", free_talk.TILE_DESCRIPTION),
+            font=theme.font(9), bg=theme.PALETTE["bg"], fg=theme.PALETTE["text_muted"])
+        self._segment_hint.pack(side=tk.LEFT, padx=(12, 0))
+
+        self._setup_host = tk.Frame(self.frame, bg=theme.PALETTE["bg"])
+        self._setup_host.pack(fill=tk.X)
+        self._free_talk_panel = FreeTalkPanel(
+            self._setup_host, self._free_talk_scenario, on_start=self._on_start)
+
         # Header controls
-        ctrl_frame = tk.Frame(self.frame, bg="#f3f4f6", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
+        ctrl_frame = tk.Frame(self._setup_host, bg="#f3f4f6", relief=tk.FLAT, bd=0, highlightbackground="#e5e7eb", highlightthickness=1)
         ctrl_frame.pack(fill=tk.X, padx=6, pady=4)
+        self._scenario_ctrl_frame = ctrl_frame
 
         tk.Label(ctrl_frame, text=t("lounge.scenario_label", "Scenario:"), bg="#f3f4f6", font=("Segoe UI", 10)).grid(
             row=0, column=0, padx=8, pady=6, sticky="w")
@@ -82,6 +113,82 @@ class LoungeTab(PhrasebookSessionMixin, SessionBase):
         session_container = tk.Frame(self.frame)
         session_container.pack(fill=tk.BOTH, expand=True)
         self._build_session_ui(session_container)
+
+    # ── Free Talk (Android: PracticeTabKey.FREE_TALK + FreeTalkPanel) ────────
+
+    def show_free_talk(self) -> None:
+        """Switch the setup area to the Free Talk panel (Everyday home card)."""
+        self._segment.select(1)
+
+    def show_scenarios(self) -> None:
+        self._segment.select(0)
+
+    def _on_segment(self, index: int) -> None:
+        want_free_talk = index == 1
+        if getattr(self, "_running", False):
+            # The setup is locked while a conversation is live.
+            self._segment.select(1 if self._free_talk_active else 0, invoke=False)
+            return
+        self._free_talk_active = want_free_talk
+        if want_free_talk:
+            self._scenario_ctrl_frame.pack_forget()
+            self._free_talk_panel.pack(fill=tk.X, padx=6, pady=4)
+            self._load_free_talk_case()
+        else:
+            self._free_talk_panel.pack_forget()
+            self._scenario_ctrl_frame.pack(fill=tk.X, padx=6, pady=4)
+            self._on_scenario_change()
+
+    def _load_free_talk_case(self) -> None:
+        """Compose the session case from the panel's current topic.
+
+        ``compose_session_case`` puts the built prompt in ``persona_override``,
+        the title in ``case_name`` and the topic in ``free_talk_topic`` — the
+        snapshot the analysis note later reads the topic from.
+        """
+        scenario = self._free_talk_scenario
+        # The scene-phrases preview lives in the panel for Free Talk, so the
+        # shared aids-pane preview must not show a second copy.
+        self._clear_phrasebook_frame()
+        if not scenario:
+            self.current_case = None
+            self.current_eval = None
+            return
+        _case_id, _case_name, case = free_talk.compose_session_case(
+            scenario, self._free_talk_panel.topic,
+            previewed=self._free_talk_panel.preview_opened,
+        )
+        self.current_case = case
+        self.current_eval = self._load_eval(
+            scenario.get("eval_template") or free_talk.EVAL_TEMPLATE)
+
+    def _on_start(self) -> None:
+        if self._free_talk_active:
+            # Re-compose at the last moment: the topic box may have changed
+            # since the panel was opened.
+            self._load_free_talk_case()
+        super()._on_start()
+
+    def _session_display_name(self, case_snapshot: dict) -> str:
+        if free_talk.is_free_talk(case_snapshot) and case_snapshot.get("case_name"):
+            return str(case_snapshot["case_name"])
+        return super()._session_display_name(case_snapshot)
+
+    def _on_session_running_changed(self, running: bool) -> None:
+        super()._on_session_running_changed(running)
+        try:
+            self._free_talk_panel.set_enabled(not running)
+            # The setup folds to one line while the conversation is live, so
+            # the transcript gets the tab's height.
+            self._free_talk_panel.set_compact(running and self._free_talk_active)
+        except (AttributeError, tk.TclError):
+            pass
+
+    def _transcript_role_label(self, role: str) -> str:
+        # The Lounge partner is a conversation partner, never a patient.
+        if role in ("patient", "interviewer"):
+            return t("session.partner_label", "PARTNER")
+        return super()._transcript_role_label(role)
 
     def _on_scenario_change(self, event=None) -> None:
         name = self._scenario_var.get()
@@ -149,7 +256,9 @@ class LoungeTab(PhrasebookSessionMixin, SessionBase):
         if not self.current_case:
             return "You are a helpful conversational partner."
 
-        context_text = self._context_text.get_text().strip()
+        # Free Talk carries its whole prompt (topic included) in the composed
+        # case; the Lounge context box belongs to the authored scenarios.
+        context_text = "" if self._free_talk_active else self._context_text.get_text().strip()
 
         return build_lounge_prompt(self.current_case, context_text)
 

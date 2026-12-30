@@ -1,0 +1,103 @@
+{
+  "python_source": "app/analysis/review_builder.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sessions": [],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_empty",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sessions": [{"corrections": "[{\"original\":\"I have pain since 3 day\",\"corrected\":\"I have had pain for three days\",\"category\":\"verb_tense\"}]"}],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_single_session",
+      "output_canon": "[{\"id\":\"I have had pain for three days\"}]"
+    },
+    {
+      "args": {
+        "sessions": [
+          {"corrections": "[{\"original\":\"I have pain since 3 day\",\"corrected\":\"I have had pain for three days\",\"category\":\"verb_tense\"}]"},
+          {"corrections": "[{\"original\":\"he take medicine\",\"corrected\":\"he takes medicine\",\"category\":\"verb_tense\"},{\"original\":\"a apple\",\"corrected\":\"an apple\",\"category\":\"articles\"}]"}
+        ],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_two_sessions",
+      "output_canon": "[{\"id\":\"I have had pain for three days\"},{\"id\":\"he takes medicine\"},{\"id\":\"an apple\"}]"
+    },
+    {
+      "args": {
+        "sessions": [
+          {"corrections": "[{\"original\":\"he take medicine\",\"corrected\":\"he takes medicine\",\"category\":\"verb_tense\"},{\"original\":\"a apple\",\"corrected\":\"an apple\",\"category\":\"articles\"}]"},
+          {"corrections": "[{\"original\":\"a apple\",\"corrected\":\"An Apple\",\"category\":\"articles\"}]"}
+        ],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_dedupes_case_insensitively",
+      "output_canon": "[{\"id\":\"an apple\"},{\"id\":\"he takes medicine\"}]"
+    },
+    {
+      "args": {
+        "sessions": [{"corrections": "[{\"original\":\"x\",\"corrected\":\"   \",\"category\":\"other\"}]"}],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_skips_blank_corrected",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "sessions": [
+          {"corrections": "not json"},
+          {"corrections": "[{\"original\":\"I have pain since 3 day\",\"corrected\":\"I have had pain for three days\",\"category\":\"verb_tense\"}]"}
+        ],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_skips_unparseable_json",
+      "output_canon": "[{\"id\":\"I have had pain for three days\"}]"
+    },
+    {
+      "args": {
+        "sessions": [
+          {"corrections": ""},
+          {"corrections": "[{\"original\":\"I have pain since 3 day\",\"corrected\":\"I have had pain for three days\",\"category\":\"verb_tense\"}]"}
+        ],
+        "max_items": 8
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_skips_blank_field",
+      "output_canon": "[{\"id\":\"I have had pain for three days\"}]"
+    },
+    {
+      "args": {
+        "sessions": [
+          {"corrections": "[{\"original\":\"I have pain since 3 day\",\"corrected\":\"I have had pain for three days\",\"category\":\"verb_tense\"}]"},
+          {"corrections": "[{\"original\":\"he take medicine\",\"corrected\":\"he takes medicine\",\"category\":\"verb_tense\"},{\"original\":\"a apple\",\"corrected\":\"an apple\",\"category\":\"articles\"}]"}
+        ],
+        "max_items": 2
+      },
+      "fn": "aggregate_corrections",
+      "project": "",
+      "id": "aggregate_respects_max_items",
+      "output_canon": "[{\"id\":\"I have had pain for three days\"},{\"id\":\"he takes medicine\"}]"
+    }
+  ],
+  "case_count": 8,
+  "module": "review_builder"
+}

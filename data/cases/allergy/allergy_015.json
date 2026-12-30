@@ -12,7 +12,7 @@
   "concerns": "worried this will affect her ability to work as a surgical nurse",
   "expectations": "wants allergy testing and an exemption note for certain gloves at work",
   "pmh": "No chronic medical conditions. Multiple childhood surgeries for an orthopedic issue.",
-  "medications": "None",
+  "medications": "None regularly; one dose of Benadryl and two puffs of her husband's albuterol yesterday",
   "social_hx": "Operating Room Nurse. Non-smoker.",
   "clinical_knowledge": {
     "topic": "Latex Allergy and Latex-Fruit Syndrome",
@@ -25,9 +25,9 @@
     "diagnostic_clues": [
       "Chief Complaint: lip swelling, hives, and wheezing after blowing up balloons",
       "Key HPI features: 35F healthcare worker with prior glove-related contact urticaria, presenting with acute anaphylaxis symptoms after oral contact with latex (balloons). Positive history for oral allergy symptoms with bananas/avocados.",
-      "Objective/Exam findings: Vitals stable today. Exam is unremarkable as symptoms have resolved, but history is classic for anaphylaxis.",
+      "Objective/Exam findings: BP 118/76, HR 72, RR 14, temperature 36.7 C, SpO2 99% on room air. Well appearing, no distress. No lip, tongue, or uvula swelling. Lungs clear with no wheeze. No hives; mild dryness of the hands without active dermatitis.",
       "Relevant background/PMH: Multiple childhood surgeries, OR Nurse",
-      "Current medications: None"
+      "Current medications: None regularly; one dose of Benadryl and two puffs of her husband's albuterol yesterday"
     ],
     "common_misconceptions": [
       "Confusing irritant contact dermatitis or allergic contact dermatitis (Type IV) with true IgE-mediated (Type I) latex allergy.",
@@ -35,17 +35,21 @@
       "Underestimating the risk of airborne anaphylaxis in high-latex environments."
     ],
     "dangerous_errors": [
-      "Failing to provide an Epinephrine auto-injector to a patient with a history of latex-induced airway symptoms.",
-      "Allowing the patient to continue using latex products in the workplace, risking a fatal occupational exposure."
+      "Failing to prescribe an epinephrine auto-injector after a latex reaction with wheeze.",
+      "Letting her return to the operating room before latex gloves are replaced, including powdered latex gloves worn by colleagues.",
+      "Telling her that Benadryl and an inhaler are enough for the next reaction. Hives with wheeze is anaphylaxis and needs epinephrine.",
+      "Clearing her because one latex IgE blood test is negative."
     ],
     "management_principles": [
-      "Strict avoidance of all natural rubber latex products (gloves, balloons, condoms, certain medical supplies).",
-      "Prescribe Epinephrine auto-injectors (2-pack) and instruct on use.",
-      "Recommend a medical alert bracelet.",
-      "Occupational health referral for latex-safe workplace accommodations."
+      "Strict avoidance of natural rubber latex: gloves, balloons, condoms, and some medical and dental supplies.",
+      "Prescribe epinephrine auto-injectors 0.3 mg (2-pack) with a written action plan and hands-on training.",
+      "Contact occupational health before her next shift for non-latex gloves and a latex-safe operating room.",
+      "Refer to allergy for latex-specific IgE and skin testing.",
+      "Medical alert identification, and latex precautions for any future surgery or dental work."
     ],
     "boundaries_and_exceptions": [
-      "Latex-fruit syndrome cross-reactivity does not always guarantee systemic anaphylaxis to the foods, but they should be avoided if they cause symptoms."
+      "Latex-fruit syndrome does not always mean severe reactions to the foods. Avoid the ones that cause symptoms.",
+      "An itchy rash that appears a day or more after wearing gloves suggests allergic contact dermatitis to rubber chemicals (type IV), which patch testing can confirm. She may have both."
     ],
     "source_refs": [
       {
@@ -56,9 +60,9 @@
   },
   "reference_soap": {
     "subjective": "35F OR nurse presents with a history of acute lip swelling, urticaria, and wheezing after blowing up balloons, resolving with antihistamines and albuterol. Reports prior hand pruritus with surgical gloves and oral pruritus with bananas/avocados.",
-    "objective": "Patient is asymptomatic today. Vitals stable. Chest is clear. No active skin lesions.",
-    "assessment": "IgE-mediated Latex Allergy with prior anaphylactic reaction and suspected Latex-Fruit syndrome.",
-    "plan": "1. Strict avoidance of all natural rubber latex products. 2. Prescribed Epinephrine auto-injector (0.3mg) 2-pack; counselled on indications and technique. 3. Refer to Allergy/Immunology for serum specific IgE testing (ImmunoCAP) for latex. 4. Provide a letter for Occupational Health requesting a strict latex-free environment. 5. Avoid bananas and avocados, which cause oral symptoms; assess other potentially cross-reactive foods based on symptoms. 6. Obtain medical alert identification."
+    "objective": "BP 118/76, HR 72, RR 14, temperature 36.7 C, SpO2 99% on room air. Well appearing, no distress. No lip, tongue, or uvula swelling. Lungs clear with no wheeze. No hives; mild dryness of the hands without active dermatitis.",
+    "assessment": "Anaphylaxis yesterday (hives, lip swelling, and wheeze within minutes of blowing up rubber balloons), now resolved. Most likely IgE-mediated latex allergy with latex-fruit syndrome, to be confirmed by testing. The powder on the balloon is not the likely cause; it carries latex protein.",
+    "plan": "1. Avoid all natural rubber latex from today: gloves, balloons, condoms, and rubber medical and dental items. Nitrile and other synthetic gloves are safe. 2. Prescribe an epinephrine auto-injector 0.3 mg, 2-pack, and practice with a trainer before she leaves. 3. Written action plan: for trouble breathing, throat tightness, faintness, or hives with any other symptom, inject the outer thigh at once, call 911, lie down (sit up if breathing is hard), and use the second pen after 5 minutes if not better. Benadryl and an inhaler alone were not enough treatment yesterday. 4. Work: give her a letter today and call occupational health before her next shift. She needs non-latex gloves and a latex-safe operating room, and nobody near her should wear powdered latex gloves. Reassure her that most nurses with latex allergy can keep working. 5. Refer to allergy now for latex-specific IgE and skin testing. A negative blood test does not cancel these precautions, because her history is convincing. 6. Avoid bananas and avocados, which make her mouth itch. Ask about kiwi and chestnut; foods she eats without symptoms do not need to be stopped. 7. Record the allergy in her chart, advise medical alert identification, and tell her to warn every dentist, surgeon, and hospital. 8. Follow up in 2 weeks to check that the workplace changes are in place."
   },
   "learning_objectives": [
     "Identify risk factors for latex allergy, including healthcare occupation and multiple past surgeries",
@@ -117,6 +121,201 @@
           "cough",
           "throat"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Yesterday, my lips swelled up and I started wheezing right after blowing up balloons for my child's birthday party.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It came on suddenly within ten minutes of blowing up rubber balloons yesterday afternoon, and it lasted about an hour until the medication kicked in.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It was scary; I felt very tight in my chest and struggled to catch my breath even while sitting down.",
+        "topic": "Severity of shortness of breath"
+      },
+      {
+        "answer": "The wheezing happened suddenly after the balloons, but today my breathing feels completely back to normal.",
+        "topic": "Course of symptoms"
+      },
+      {
+        "answer": "No, I have never had sudden wheezing or trouble breathing like this before.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "No, I didn't have any problem lying flat, and I didn't wake up gasping for air at night.",
+        "topic": "Orthopnea and nighttime breathing"
+      },
+      {
+        "answer": "It started right while I was blowing up rubber balloons; cold air, exercise, and dust have never bothered my breathing.",
+        "topic": "Triggers and provoking factors"
+      },
+      {
+        "answer": "Yes, my chest was whistling with a distinct high-pitched wheeze when I breathed out.",
+        "topic": "Wheezing sounds"
+      },
+      {
+        "answer": "No, I have not had a cough, phlegm, or any fever.",
+        "topic": "Cough, sputum, and fever"
+      },
+      {
+        "answer": "My lips puffed up huge within minutes, and my hands and arms broke out in itchy red hives.",
+        "topic": "Lip swelling and hives"
+      },
+      {
+        "answer": "No, I didn't have any crushing or sharp chest pain, just difficulty moving air in and out.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "My heart was racing because I was frightened, but I did not feel faint or dizzy.",
+        "topic": "Palpitations and dizziness"
+      },
+      {
+        "answer": "No, I haven't coughed up any blood.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No, I haven't noticed any swelling in my feet or legs, and my weight has been steady.",
+        "topic": "Leg swelling and weight changes"
+      },
+      {
+        "answer": "No, neither leg is swollen or tender, and I haven't been on any long trips or stuck in bed.",
+        "topic": "Unilateral leg pain and travel"
+      },
+      {
+        "answer": "No, I don't feel unusually fatigued or pale, and I have not had any unusual bleeding.",
+        "topic": "Fatigue, pallor, and bleeding"
+      },
+      {
+        "answer": "I was very anxious because I couldn't breathe, but I didn't have any tingling or numbness around my mouth or fingers.",
+        "topic": "Numbness and anxiety"
+      },
+      {
+        "answer": "No, I have never been diagnosed with asthma, chronic bronchitis, or any heart condition.",
+        "topic": "Underlying heart and lung conditions"
+      },
+      {
+        "answer": "I took a dose of Benadryl and used two puffs of my husband's albuterol inhaler, which eased the wheezing within thirty minutes.",
+        "topic": "Inhaler and medication response"
+      },
+      {
+        "answer": "Now that you mention it, my lips and mouth get itchy and tingle whenever I eat fresh bananas or avocados.",
+        "topic": "Food and fruit reactions"
+      },
+      {
+        "answer": "Yes, I frequently get an itchy, red rash on my hands after wearing surgical gloves during long procedures at work.",
+        "topic": "Glove reactions at work"
+      },
+      {
+        "answer": "I wonder if I might have developed an allergy to the powder coating on the balloons.",
+        "topic": "Patient's thoughts and ideas"
+      },
+      {
+        "answer": "I am very worried that this might be an allergy that could jeopardize my job as an operating room nurse.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I hope to get proper allergy testing and an official note recommending latex-free gloves for my hospital unit.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have no chronic medical conditions like diabetes or high blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had multiple orthopedic surgeries on my legs during childhood, but no surgeries as an adult.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any daily prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to penicillin or any other medications.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink one glass of wine on occasional weekends, nothing heavy.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time as an operating room nurse, and I live at home with my husband and young child.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my immediate family has asthma, severe allergies, or early heart disease.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago and completely normal; I have an intrauterine device and cannot be pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.7 degrees Celsius, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-appearing, alert, and in no acute distress, with no accessory muscle use or cyanosis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Lips and tongue appear normal without swelling; posterior pharynx is clear with no uvular edema.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal with no visible neck vein engorgement.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant to percussion across all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with good air entry and no wheezing, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with a regular rhythm, and no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema noted in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are symmetric, soft, and non-tender, with no warmth or cord-like induration.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No active urticaria, wheals, or facial swelling; hands show mild dryness but no acute dermatitis.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

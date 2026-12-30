@@ -7,47 +7,49 @@
   "age": 50,
   "gender": "female",
   "chief_complaint": "severe hot flashes and night sweats, intact uterus",
-  "hpi_details": "A 50-year-old female presents to the clinic with severe hot flashes and night sweats, intact uterus. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to menopause_hrt",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 50-year-old woman has had hot flashes 5-6 times a day, each lasting 3-4 minutes, and night sweats that wake her 2-3 times a night. Her last period was about 14 months ago, and she has had no bleeding since. She also has vaginal dryness and painful intercourse. She has not had a hysterectomy.",
+  "ideas": "She thinks she might have an overactive thyroid because her sister had similar sudden sweating spells and exhaustion.",
+  "concerns": "She is worried that the constant lack of sleep will cause her to make critical mistakes at her job.",
+  "expectations": "She hopes to get blood work done today and receive a prescription to help stop the night sweats.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Natural Menopause (HRT candidate) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Natural Menopause (HRT candidate) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes a transdermal estradiol patch combined with oral micronized progesterone (since the uterus is intact), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Menopause is a clinical diagnosis after 12 months without a period at the usual age. FSH helps mainly in younger women or when the diagnosis is unclear.",
+      "Hormone therapy is the most effective treatment for hot flashes. The best candidates are healthy women under 60 or within 10 years of menopause.",
+      "A woman with a uterus needs a progestogen with systemic estrogen, because estrogen alone can cause endometrial hyperplasia and cancer. A patch avoids the first pass through the liver."
     ],
     "diagnostic_clues": [
       "Chief Complaint: severe hot flashes and night sweats, intact uterus",
-      "Key HPI features: A 50-year-old female presents to the clinic with severe hot flashes and night sweats, intact uterus. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Normal vital signs and general exam; no postmenopausal vaginal bleeding; FSH elevated consistent with menopause if checked.",
+      "Key HPI features: A 50-year-old woman has had hot flashes 5-6 times a day, each lasting 3-4 minutes, and night sweats that wake her 2-3 times a night. Her last period was about 14 months ago, and she has had no bleeding since. She also has vaginal dryness and painful intercourse. She has not had a hysterectomy.",
+      "Objective/Exam findings: BP 120/78, HR 72. Thyroid, breast, heart, and abdominal exams normal. Vaginal mucosa slightly pale and dry, with no bleeding or tenderness.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Natural Menopause (HRT candidate).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Thyroid dysfunction without completing a comprehensive diagnostic workup."
+      "\"Hormone therapy is too dangerous for everyone.\" In 2026 the FDA removed the boxed warnings on heart disease, breast cancer, and dementia. The choice depends on age, time since menopause, and personal risk.",
+      "\"Every woman with hot flashes needs an FSH test.\" At 50, with no period for 14 months, it does not change the plan.",
+      "\"Vaginal dryness goes away like hot flashes.\" Without treatment it usually persists or gets worse.",
+      "\"Low-dose vaginal estrogen treats hot flashes.\" It treats the vagina, and very little reaches the blood."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: postmenopausal bleeding, which must be evaluated to exclude endometrial pathology before starting hormone therapy."
+      "Giving systemic estrogen without a progestogen to a woman who has a uterus.",
+      "Starting hormones before unexplained bleeding after menopause has been investigated.",
+      "Prescribing estrogen without asking about breast cancer, blood clots, stroke, heart attack, and liver disease.",
+      "Starting fezolinetant without liver blood tests."
     ],
     "management_principles": [
-      "Exclude postmenopausal bleeding and contraindications (breast cancer, unprovoked VTE, active liver disease) before starting; then use a transdermal estradiol patch plus oral micronized progesterone",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Estradiol patch 0.025-0.05 mg/day twice weekly plus micronized progesterone 100 mg every night.",
+      "TSH only, because of her sister and her worry; no FSH.",
+      "Moisturizer and lubricant for dryness, then low-dose vaginal estrogen.",
+      "Review at 6-12 weeks, then yearly, with continued mammograms.",
+      "Ultrasound or endometrial biopsy for heavy, persistent, or new bleeding."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "After breast cancer, a blood clot, or a stroke, use a non-hormonal treatment and involve the specialist who treats that disease.",
+      "After a hysterectomy, estrogen alone is usually enough.",
+      "Periods that stop before 40 suggest primary ovarian insufficiency. This needs FSH and other tests, and usually hormones until the normal age of menopause."
     ],
     "source_refs": [
       {
@@ -57,15 +59,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of severe hot flashes and night sweats, intact uterus. HPI: Amenorrhea for over a year with worsening vasomotor symptoms disrupting sleep, no postmenopausal bleeding.",
-    "objective": "Normal vital signs and general exam; no postmenopausal vaginal bleeding noted.",
-    "assessment": "Natural menopause with bothersome vasomotor symptoms, candidate for combined estrogen-progestogen hormone therapy given an intact uterus.",
-    "plan": "After excluding postmenopausal bleeding and contraindications (breast cancer history, unprovoked VTE, active liver disease), start a transdermal estradiol patch plus oral micronized progesterone given the intact uterus. Consult specialist if symptoms worsen. Counsel patient on risks and benefits."
+    "subjective": "50-year-old woman with 5-6 hot flashes a day and drenching night sweats that wake her 2-3 times a night. Last period 14 months ago, no bleeding since. Vaginal dryness and painful intercourse. Uterus and ovaries in place. No breast cancer, blood clots, liver disease, or bad migraines. Never smoked. Mammogram and Pap smear were normal 6 months ago. Takes only a multivitamin. She suspects a thyroid problem, fears that hormones cause breast cancer, and wants blood tests and a prescription.",
+    "objective": "BP 120/78, HR 72. Thyroid, breast, heart, and abdominal exams normal. Vaginal mucosa slightly pale and dry, with no bleeding or tenderness.",
+    "assessment": "Menopause with frequent, bothersome hot flashes and night sweats, and vaginal dryness (genitourinary syndrome of menopause). The diagnosis is clinical, because she is 50 and has had no period for over 12 months. She has a uterus, no contraindication to hormone therapy, and is within 10 years of menopause. Hyperthyroidism is unlikely with a normal pulse, stable weight, and normal thyroid exam.",
+    "plan": "1. Explain that this is menopause and that FSH is not needed at her age. Check TSH, because her sister has thyroid disease and she is worried about it. 2. Before prescribing, confirm again that she has no unexplained bleeding, breast cancer, blood clot, stroke, heart attack, or active liver disease. 3. Offer an estradiol patch, 0.025-0.05 mg/day, changed twice a week, plus micronized progesterone 100 mg by mouth every night. The progesterone protects the lining of the uterus from cancer and must not be skipped. She takes it at bedtime because it causes drowsiness. 4. Answer her fear. For a healthy woman under 60 or within 10 years of menopause, benefits usually outweigh risks. Breast cancer risk rises a little with several years of combined treatment. Continue yearly mammograms. 5. For dryness, start with a vaginal moisturizer and a lubricant. Add low-dose vaginal estrogen if this is not enough. 6. If she prefers no hormones, discuss a low-dose SSRI or SNRI, gabapentin at night, or fezolinetant 45 mg daily, which needs liver blood tests before and during treatment. 7. Suggest a cool bedroom, light layers, and less alcohol and hot drinks if they trigger flashes. Offer the 2-dose shingles vaccine. 8. Review in 6-12 weeks for symptoms, blood pressure, and side effects, then every year. Light spotting can occur in the first months. Heavy bleeding, bleeding after 6 months, or new bleeding later needs an ultrasound or endometrial biopsy. 9. She should get emergency care for one-sided leg swelling, chest pain, sudden breathlessness, or stroke signs such as face droop, weakness, or trouble speaking."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Natural Menopause HRT",
-    "Select appropriate diagnostic workup for Natural Menopause HRT",
-    "Implement evidence-based management plan: Transdermal Estradiol patch plus oral micronized Progesterone"
+    "Take a menopause history that covers hot flashes, sleep, mood, vaginal symptoms, bleeding, and contraindications to estrogen",
+    "Explain why the diagnosis is clinical and answer the fear that hormones cause breast cancer",
+    "Prescribe an estradiol patch with progesterone, name non-hormonal options, and plan follow-up and bleeding rules"
   ],
   "teaching": {
     "diagnosis": "Natural Menopause (HRT candidate)",
@@ -112,6 +114,185 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "My face has been flushing hot suddenly, and I keep waking up drenched in sweat at night.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I'm hoping to get some blood tests done today and walk out with a prescription to stop these night sweats.",
+        "topic": "Reason for consultation and goals"
+      },
+      {
+        "answer": "I feel drained during the day. I wondered if my thyroid is overactive, because my sister has that.",
+        "topic": "Fatigue and ideas about the cause"
+      },
+      {
+        "answer": "I get sudden waves of intense heat over my face and chest five or six times a day, lasting three to four minutes each time.",
+        "topic": "Hot flash frequency and duration"
+      },
+      {
+        "answer": "I wake up two or three times every night soaked in sweat and have to change my clothes, which ruins my sleep.",
+        "topic": "Night sweats and sleep disruption"
+      },
+      {
+        "answer": "My last menstrual period was about fourteen months ago, and I have not had any bleeding since then.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I have had noticeable vaginal dryness and irritation, which makes intercourse quite uncomfortable.",
+        "topic": "Vaginal dryness and discomfort"
+      },
+      {
+        "answer": "No, I have not had any vaginal bleeding, spotting, or dark discharge since my periods stopped.",
+        "topic": "Postmenopausal bleeding"
+      },
+      {
+        "answer": "I had a general checkup six months ago where my mammogram and Pap smear were completely normal, and my colonoscopy three years ago was clear.",
+        "topic": "Recent health and cancer screening"
+      },
+      {
+        "answer": "I get an annual flu shot and completed my hepatitis B series years ago, but I have not received the shingles shot yet.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "I have never had breast cancer, blood clots in my legs or lungs, liver disease, or bad migraines.",
+        "topic": "Contraindications to estrogen therapy"
+      },
+      {
+        "answer": "I'm really worried that being this tired will make me mess up badly at work. And I've heard that hormones cause breast cancer, so I'd want to know if they're safe for me.",
+        "topic": "Concerns about work and hormone therapy"
+      },
+      {
+        "answer": "No, I do not get chest tightness, dizziness, severe breathlessness, or heart palpitations when I exert myself.",
+        "topic": "Exertional chest symptoms"
+      },
+      {
+        "answer": "No one in my family died suddenly or had heart problems at an early age.",
+        "topic": "Family history of premature heart disease"
+      },
+      {
+        "answer": "I'm more irritable than usual because I sleep so badly, but I don't feel depressed, and I've never thought about hurting myself.",
+        "topic": "Mood and irritability"
+      },
+      {
+        "answer": "My weight has been stable around sixty kilograms for the past few years without any sudden changes.",
+        "topic": "Weight changes and history"
+      },
+      {
+        "answer": "No, I have not had cold sensitivity, severe constipation, facial swelling, or easy bruising.",
+        "topic": "Secondary causes of weight change"
+      },
+      {
+        "answer": "I do not snore loudly or stop breathing at night, and I do not have knee pain or extreme thirst.",
+        "topic": "Snoring and joint symptoms"
+      },
+      {
+        "answer": "I eat three regular meals a day, drink one cup of coffee in the morning, and walk for thirty minutes three times a week.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I am sexually active with my husband, but intimacy has become painful lately because of dryness.",
+        "topic": "Sexual activity and comfort"
+      },
+      {
+        "answer": "I do not have any chronic medical illnesses like high blood pressure, diabetes, or thyroid disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had my appendix removed when I was twenty, but I have never had surgery on my uterus or ovaries.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, only an over-the-counter daily multivitamin.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I do not have any known allergies to medications or foods.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink an occasional glass of wine once or twice a month at social gatherings.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work as an office administrator and live with my husband; our two adult children live on their own.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents have mild high blood pressure, and my sister has an overactive thyroid. No one in the family has had cancer or blood clots.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I had two normal vaginal deliveries in my late twenties, and since I have been without a period for over a year, pregnancy is not possible.",
+        "topic": "Obstetric and reproductive history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.6°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, well-nourished woman appearing somewhat tired, with normal facial features and no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender, with no palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs heard in supine or standing positions.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, dorsalis pedis, and femoral pulses are symmetric, strong, and intact bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal breast contours with no palpable breast or axillary masses, skin dimpling, or nipple discharge.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-tender abdomen with no masses, organomegaly, or abnormal abdominal striae.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Slightly pale and dry vaginal mucosa without active bleeding, cervical discharge, or pelvic tenderness.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and dry skin with no active erythema, rashes, easy bruising, or thinning.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Full active and passive range of motion in all major joints with no joint effusions or tenderness.",
+        "maneuver": "joint_exam",
+        "response": "none"
       }
     ]
   }

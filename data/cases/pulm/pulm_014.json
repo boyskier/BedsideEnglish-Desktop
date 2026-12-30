@@ -7,49 +7,52 @@
   "age": 71,
   "gender": "female",
   "chief_complaint": "sudden sharp chest pain, coughing blood, and extreme shortness of breath 10 days after knee surgery",
-  "hpi_details": "Presents via emergency ambulance with acute, sudden-onset, severe right-sided pleuritic chest pain, acute profound dyspnoea, and coughing up bright red blood-streaked sputum (haemoptysis). Symptoms began abruptly 2 hours ago while sitting resting at home. Underwent an elective right Total Knee Replacement (arthroplasty) 10 days ago, and was discharged home 4 days ago. Over the past 3 days, noticed her right calf becoming swollen, tender, and warm compared to the left, but assumed it was normal post-operative swelling. Complains of lightheadedness, heart racing, and feeling terrified she is dying.",
+  "hpi_details": "Brought by ambulance. Sudden, severe, stabbing right lower chest pain (8/10) that began 2 hours ago while she sat resting at home. It is worse on breathing in and coughing and does not spread. Severe shortness of breath at rest, coughing with bright red blood streaks, racing heart, cold sweat, and dizziness on standing; no fainting. Right total knee replacement 10 days ago, home for 4 days and mostly sitting. For 3 days her right calf has been swollen, warm, and tender; she thought this was normal after surgery. She missed several doses of the blood-thinner injections. No fever, cold, or chest injury.",
   "ideas": "thinks a blood clot from her operated right leg has broken off and travelled into her lungs",
   "concerns": "terrified she will collapse and die from a massive cardiac arrest",
-  "expectations": "wants emergency oxygen, immediate blood thinning injections, and an urgent lung clot scan",
-  "pmh": "right total knee arthroplasty 10 days ago, obesity (BMI 33), varicose veins",
-  "medications": "paracetamol/codeine PRN for knee pain (reports missing several doses of prescribed post-op prophylactic enoxaparin)",
-  "social_hx": "non-smoker, zero alcohol, retired bank teller, sedentary recovering at home",
+  "expectations": "wants oxygen, immediate blood-thinning medicine, and an urgent lung scan",
+  "pmh": "Right total knee replacement 10 days ago, obesity (BMI 33), varicose veins, gallbladder removal about 20 years ago. No previous clot, heart disease, hypertension, or diabetes. No drug allergies. No family history of clots.",
+  "medications": "Acetaminophen with codeine as needed for knee pain. Enoxaparin injections prescribed once daily after surgery, several doses missed.",
+  "social_hx": "Never smoked, no alcohol. Retired bank teller, lives with her husband, mostly sitting since surgery.",
   "investigation_events": [{"id":"high_risk_pe_workup","title":"STAT pulmonary embolism results","order_terms":["ctpa","ct pulmonary angiogram","ct pulmonary angiography","ecg","ekg","bedside echo","echocardiogram"],"availability_message":"The STAT PE results are now available; oxygenation support and specialist assessment should not be delayed.","results":[{"id":"ctpa","test":"CT pulmonary angiography","value":"Large emboli in the right main pulmonary artery and right lower-lobe segmental branches","flag":"critical","collected_at":"During emergency assessment"},{"id":"ecg","test":"12-lead ECG","value":"Sinus tachycardia at 118 bpm with S1Q3T3 and anterior right-heart strain","flag":"abnormal","collected_at":"During emergency assessment"},{"id":"bedside_echo","test":"Bedside echocardiogram","value":"Dilated right ventricle with RV:LV ratio 1.1 and McConnell sign; no pericardial effusion","flag":"critical","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
-    "topic": "Acute pulmonary embolism evaluation and management",
+    "topic": "Acute Pulmonary Embolism evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of acute pulmonary embolism is essential for rapid risk stratification and treatment.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate emergency assessment, resuscitation, and oxygen titrated by trained clinicians to the patient's oxygenation and local protocol, adapted to individual risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sudden pleuritic pain, breathlessness, and low oxygen after surgery is pulmonary embolism until excluded. The risk is highest in the first weeks after knee replacement.",
+      "Risk is set by blood pressure, right ventricle, troponin, lactate, and severity score, not by the size of the clot on CT.",
+      "Anticoagulation is the main treatment and starts before imaging when PE is likely and bleeding risk is acceptable.",
+      "Thrombolysis is for shock. Recent major surgery moves the choice toward catheter or surgical removal."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden sharp chest pain, coughing blood, and extreme shortness of breath 10 days after knee surgery",
-      "Key HPI features: Presents via emergency ambulance with acute, sudden-onset, severe right-sided pleuritic chest pain, acute profound dyspnoea, and coughing up bright red blood-streaked sputum (haemoptysis). Symptoms began abruptly 2 hours ago while sitting resting at home. Underwent an elective right Total Knee Replacement (arthroplasty) 10 days ago, and was discharged home 4 days ago. Over the past 3 days, noticed her right calf becoming swollen, tender, and warm compared to the left, but assumed it was normal post-operative swelling. Complains of lightheadedness, heart racing, and feeling terrified she is dying.",
-      "Objective/Exam findings: Vitals: sinus tachycardia HR 118, tachypnoea RR 28, O2 sat 89% on room air, low-normal BP 102/65 mmHg. Physical exam: right calf markedly swollen (measured >3cm larger than left calf at 10cm below tibial tuberosity), warm, and tender to palpation along deep venous system. Chest auscultation: pleural rub audible over right lower zone. Calculate Two-Level Wells Score for PE: Clinical signs of DVT (3 points) + PE #1 diagnosis OR equally likely (3 points) + Surgery/immobilization within 4 weeks (1.5 points) + HR >100 (1.5 points) -> Total Wells Score = 9.0 points (High Risk / PE Likely score >4 points). CRITICAL DIAGNOSTIC PATHWAY: when Wells score >4 (PE Likely), DO NOT ORDER A D-DIMER BLOOD TEST (D-dimer is useless when high pre-test probability or post-surgery); proceed directly to immediate Computed Tomography Pulmonary Angiography (CTPA). 12-lead ECG: sinus tachycardia, S1Q3T3 McGinn-White pattern (deep S in lead I, Q wave and inverted T in lead III indicating acute right ventricular strain), and right precordial T-wave inversions (V1-V4). CTPA: confirms large filling defects occluding the right main pulmonary artery and segmental branches to the lower lobe. Bedside Echocardiogram: shows right ventricular dilatation (RV:LV ratio >1.0) and McConnell's sign (akinesia of RV free wall with normal apical contraction).",
-      "Relevant background/PMH: right total knee arthroplasty 10 days ago, obesity (BMI 33), varicose veins",
-      "Current medications: paracetamol/codeine PRN for knee pain (reports missing several doses of prescribed post-op prophylactic enoxaparin)"
+      "Key HPI features: Brought by ambulance. Sudden, severe, stabbing right lower chest pain (8/10) that began 2 hours ago while she sat resting at home. It is worse on breathing in and coughing and does not spread. Severe shortness of breath at rest, coughing with bright red blood streaks, racing heart, cold sweat, and dizziness on standing; no fainting. Right total knee replacement 10 days ago, home for 4 days and mostly sitting. For 3 days her right calf has been swollen, warm, and tender; she thought this was normal after surgery. She missed several doses of the blood-thinner injections. No fever, cold, or chest injury.",
+      "Objective/Exam findings: BP 102/65, HR 118, RR 28, Temp 36.8°C, SpO2 89% on room air. Pale, sweating, marked respiratory distress. Neck veins mildly raised, loud P2, no murmur. Pleural rub over the right lower lung, no wheeze or crackles, percussion resonant. Right calf 3.5 cm larger than the left, warm, very tender; knee wound clean. Wells score 10 (signs of leg clot 3, PE most likely 3, surgery 1.5, HR over 100 1.5, coughing blood 1): PE likely. When requested, CT pulmonary angiogram: large emboli in the right main artery and right lower-lobe branches. ECG: sinus tachycardia 118, S1Q3T3, anterior right heart strain. Bedside echo: dilated right ventricle, RV:LV ratio 1.1, McConnell sign, no pericardial effusion. Troponin, lactate, platelets, creatinine, and leg ultrasound not done yet.",
+      "Relevant background/PMH: Right total knee replacement 10 days ago, obesity (BMI 33), varicose veins, gallbladder removal about 20 years ago. No previous clot, heart disease, hypertension, or diabetes. No drug allergies. No family history of clots.",
+      "Current medications: Acetaminophen with codeine as needed for knee pain. Enoxaparin injections prescribed once daily after surgery, several doses missed."
     ],
     "common_misconceptions": [
-      "Using D-dimer testing to delay definitive imaging in a patient with high clinical probability of pulmonary embolism.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pulmonary embolism without completing a comprehensive diagnostic workup."
+      "\"A negative D-dimer would exclude PE.\" Not with a high Wells score, and it is raised after surgery anyway.",
+      "\"Calf swelling is normal after knee replacement.\" New one-sided calf swelling and tenderness needs an ultrasound.",
+      "\"Blood pressure 102/65 means she is safe.\" The right ventricle is already failing, and pressure falls late.",
+      "\"S1Q3T3 is needed for the diagnosis.\" It is present in a minority; sinus tachycardia is most common."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as hypotension or shock indicating high-risk pulmonary embolism."
+      "Waiting for CT or D-dimer before giving an anticoagulant.",
+      "Giving 1-2 liters of IV fluid for low blood pressure, which stretches the right ventricle further.",
+      "Giving alteplase while blood pressure is stable, 10 days after joint replacement.",
+      "Continuing enoxaparin when platelets have halved since surgery."
     ],
     "management_principles": [
-      "Immediate emergency assessment, continuous monitoring, and clinician-titrated oxygen/supportive care for hypoxaemia.",
-      "For high clinical probability, arrange urgent definitive imaging when stable; if imaging is delayed, a clinician should weigh empiric anticoagulation against bleeding risk, including the recent operation, renal function, and contraindications.",
-      "If hypotension, shock, or worsening respiratory failure develops, activate critical-care/PE-response support and individualise reperfusion treatment after urgent contraindication review."
+      "Oxygen, monitoring, anticoagulant before imaging when bleeding risk is acceptable.",
+      "Enoxaparin 1 mg/kg every 12 hours; lower frequency when kidney function is poor; platelets first.",
+      "Response team early; reperfusion only if she deteriorates, preferably by catheter or surgery.",
+      "Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily, 3 months in total.",
+      "Contact at 1 week, clinic at 3 months."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Active bleeding or a wound hematoma: no anticoagulant until controlled; consider a temporary vena cava filter.",
+      "PE without a temporary cause usually needs treatment beyond 3-6 months.",
+      "Pregnancy: low-molecular-weight heparin, no direct oral anticoagulant."
     ],
     "source_refs": [
       {
@@ -59,29 +62,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "71F 10 days post-total knee replacement presents with acute pleuritic chest pain, haemoptysis, acute dyspnoea, and unilateral right calf swelling/tenderness.",
-    "objective": "Vitals: sinus tachycardia HR 118, tachypnoea RR 28, O2 sat 89% on room air, low-normal BP 102/65 mmHg. Physical exam: right calf markedly swollen (measured >3cm larger than left calf at 10cm below tibial tuberosity), warm, and tender to palpation along deep venous system. Chest auscultation: pleural rub audible over right lower zone. Calculate Two-Level Wells Score for PE: Clinical signs of DVT (3 points) + PE #1 diagnosis OR equally likely (3 points) + Surgery/immobilization within 4 weeks (1.5 points) + HR >100 (1.5 points) -> Total Wells Score = 9.0 points (High Risk / PE Likely score >4 points). CRITICAL DIAGNOSTIC PATHWAY: when Wells score >4 (PE Likely), DO NOT ORDER A D-DIMER BLOOD TEST (D-dimer is useless when high pre-test probability or post-surgery); proceed directly to immediate Computed Tomography Pulmonary Angiography (CTPA). 12-lead ECG: sinus tachycardia, S1Q3T3 McGinn-White pattern (deep S in lead I, Q wave and inverted T in lead III indicating acute right ventricular strain), and right precordial T-wave inversions (V1-V4). CTPA: confirms large filling defects occluding the right main pulmonary artery and segmental branches to the lower lobe. Bedside Echocardiogram: shows right ventricular dilatation (RV:LV ratio >1.0) and McConnell's sign (akinesia of RV free wall with normal apical contraction).",
-    "assessment": "Acute Intermediate-High Risk (Submassive) Pulmonary Embolism with acute right ventricular dysfunction secondary to deep vein thrombosis post-total knee arthroplasty. DDx: acute myocardial infarction, post-operative pneumonia, pneumothorax, pericarditis.",
-    "plan": "This presentation requires immediate emergency-department assessment, continuous cardiac/oxygenation/blood-pressure monitoring, and clinician-titrated oxygen/supportive care. With high PE probability, arrange urgent CTPA when stable rather than using D-dimer to delay imaging; if imaging is delayed, the treating clinician must balance empiric anticoagulation against bleeding risk and contraindications, especially her recent surgery. Consult critical care and a PE-response/appropriate specialist team for RV strain or deterioration. Hypotension, shock, syncope, worsening hypoxaemia, or respiratory failure require immediate escalation; any thrombolysis, catheter-directed therapy, or thrombectomy must follow urgent specialist contraindication review."
+    "subjective": "71F, 10 days after right total knee replacement, with sudden stabbing right chest pain on breathing, severe breathlessness at rest, blood-streaked sputum, racing heart, and dizziness for 2 hours. Right calf swollen and tender for 3 days. Missed several doses of enoxaparin. No fainting, no previous clot. Terrified of dying; suspects a clot from the leg herself.",
+    "objective": "BP 102/65, HR 118, RR 28, Temp 36.8°C, SpO2 89% on room air. Pale, sweating, marked respiratory distress. Neck veins mildly raised, loud P2, no murmur. Pleural rub over the right lower lung, no wheeze or crackles, percussion resonant. Right calf 3.5 cm larger than the left, warm, very tender; knee wound clean. Wells score 10 (signs of leg clot 3, PE most likely 3, surgery 1.5, HR over 100 1.5, coughing blood 1): PE likely. When requested, CT pulmonary angiogram: large emboli in the right main artery and right lower-lobe branches. ECG: sinus tachycardia 118, S1Q3T3, anterior right heart strain. Bedside echo: dilated right ventricle, RV:LV ratio 1.1, McConnell sign, no pericardial effusion. Troponin, lactate, platelets, creatinine, and leg ultrasound not done yet.",
+    "assessment": "Acute pulmonary embolism with right ventricular strain and low oxygen, after knee replacement and missed preventive injections; the swollen right calf is the likely source. Blood pressure is 102/65, so she is not in shock now, but heart rate 118 and SpO2 89% give a simplified PESI of 2: at least intermediate risk. Raised troponin would make it intermediate-high risk (AHA/ACC 2026 category C3 with respiratory problem); raised lactate or poor organ perfusion with normal blood pressure would mean category D. She can worsen within hours. Heart attack, pneumothorax, pneumonia, and pericarditis do not explain the CT and leg findings.",
+    "plan": "1. Resuscitation bay, sit up, oxygen now to keep SpO2 at 92% or higher, monitor, two IV lines. Avoid intubation if possible: sedation and positive pressure can stop a strained right heart. 2. Blood now: CBC with platelets, creatinine, troponin, BNP, lactate, coagulation tests, type and screen. Do not order a D-dimer: with a Wells score of 10 a normal result would not exclude PE. 3. Do not wait for the CT to give an anticoagulant, because PE is very likely. First ask about bleeding, the time of her last injection, and check the wound and platelets. Surgery 10 days ago with a clean wound is not a reason to withhold it. Call the knee surgeon at the same time. 4. Enoxaparin 1 mg/kg actual weight under the skin every 12 hours; once every 24 hours if creatinine clearance is below 30 mL/min. If a procedure is likely within hours, the team may choose IV unfractionated heparin instead. 5. She had heparin-type injections for up to 10 days. If platelets have fallen by half or more, suspect heparin-induced thrombocytopenia: no heparin or enoxaparin; use argatroban and call hematology. 6. CT pulmonary angiogram as soon as she can lie flat safely. Bedside echo if she is too unstable to move. Ultrasound of the right leg. 7. Call the pulmonary embolism response team and admit to intensive or step-down care. No routine thrombolysis while blood pressure holds: it prevents collapse in some patients but causes major and brain bleeding. 8. Shock (systolic below 90 for 15 minutes, a vasopressor, or cardiac arrest): norepinephrine, no large fluid volumes. Surgery 10 days ago makes full-dose alteplase very risky, so catheter or surgical clot removal is preferred. If she is dying and neither is available, alteplase 100 mg IV over 2 hours after a team decision. 9. Pain: acetaminophen 1,000 mg up to 3 times daily. Stop codeine while breathing is unstable. No ibuprofen or other NSAID with an anticoagulant. 10. When stable for 24-48 hours without a planned procedure: apixaban 10 mg twice daily for the first 7 days, then 5 mg twice daily, after checking kidney and liver function and interactions. Treat for 3 months; then stop if she has recovered, because surgery was a major temporary cause. 11. Tell her simply: 'You have a clot in your lung. We have started treatment that stops it from growing. We are watching your heart all the time, and your husband can stay with you.' Avoid a long explanation now. 12. Before discharge: teach-back on doses and bleeding, no missed tablets, walk early, knee therapy with the surgeon's agreement. Contact within 1 week and clinic at 3 months; if still breathless then, V/Q scan and echo for chronic clots. Call 911 for fainting, worse breathlessness, black stools, head injury, or a rapidly swelling knee."
   },
   "learning_objectives": [
-    "Calculate and interpret the Two-Level Wells Score for PE confirming High pre-test probability (>4 points)",
-    "Explain why D-dimer testing should not delay definitive imaging when pre-test probability is high",
-    "Identify ECG signs of acute right ventricular strain including S1Q3T3 pattern and right precordial T-wave inversions",
-    "Recognise that anticoagulation and reperfusion decisions require bleeding-risk and contraindication assessment, with urgent escalation for haemodynamic collapse"
+    "Recognize pulmonary embolism after surgery and calculate the Wells score, including coughing blood",
+    "Explain why D-dimer is not used here and why anticoagulation starts before the CT",
+    "Judge severity from blood pressure, oxygen, right ventricular strain, troponin, and lactate",
+    "Explain when thrombolysis is used and why recent surgery changes the choice"
   ],
   "teaching": {
     "diagnosis": "Acute Pulmonary Embolism",
-    "one_liner": "Acute thromboembolism of the pulmonary arteries causing pleuritic chest pain, hypoxaemia, right-heart strain, and possible haemodynamic collapse.",
+    "one_liner": "A clot, usually from a leg vein, blocks the lung arteries and causes sudden breathlessness, pain on breathing, low oxygen, and right heart strain.",
     "differentials": [
       "Acute myocardial infarction",
       "Pneumothorax",
+      "Pneumonia with pleurisy",
       "Pericarditis"
     ],
     "red_flags": [
-      "Hypotension, shock, syncope, or altered mental status",
-      "Worsening hypoxaemia, cyanosis, severe breathlessness, or respiratory failure",
-      "Increasing haemoptysis or cardiac arrest"
+      "Systolic pressure below 90, fainting, or confusion — obstructive shock",
+      "Rising oxygen need or exhaustion — respiratory failure",
+      "Raised neck veins with a dilated right ventricle — right heart failure",
+      "Platelets halved since surgery — heparin-induced thrombocytopenia",
+      "Large amounts of blood coughed up or a swelling knee — bleeding"
     ],
     "must_ask": [
       {
@@ -144,7 +150,7 @@
         ]
       },
       {
-        "objective": "Haemodynamic instability screen",
+        "objective": "Hemodynamic instability screen",
         "say": "Have you fainted, felt severely lightheaded, or noticed your heart racing?",
         "domains": [
           "associated_symptoms",
@@ -157,6 +163,206 @@
           "fainting",
           "tension"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "102/65",
+      "hr": 118,
+      "rr": 28,
+      "spo2": 89,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Terrible pain... right side of my chest. It came suddenly. I can't... catch my breath.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Two hours ago. Out of nowhere. I was just... sitting in my armchair.",
+        "topic": "Pain onset and activity"
+      },
+      {
+        "answer": "Lower right side. Here... under my ribs.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "Sharp. Like a knife... every time I breathe.",
+        "topic": "Pain quality"
+      },
+      {
+        "answer": "No. It stays... on the right. Not my arm, jaw, or back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It came on at once. Two hours now... it hasn't let up.",
+        "topic": "Duration and progression"
+      },
+      {
+        "answer": "Eight out of ten. Worse... when I breathe in.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Yes. Breathing in, coughing... both make it much worse.",
+        "topic": "Effect of breathing and coughing"
+      },
+      {
+        "answer": "No. Leaning forward doesn't help. Pressing there... no difference.",
+        "topic": "Posture and chest wall pressure"
+      },
+      {
+        "answer": "No. Nothing to do with food. No heartburn... I swallow fine.",
+        "topic": "Relationship to meals and swallowing"
+      },
+      {
+        "answer": "Yes. I can't get enough air... even sitting still.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "Yes, I'm coughing. There was blood... bright red streaks.",
+        "topic": "Cough and hemoptysis"
+      },
+      {
+        "answer": "No fever. No chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "My heart is racing. I got dizzy... when I stood up. I didn't pass out.",
+        "topic": "Lightheadedness and palpitations"
+      },
+      {
+        "answer": "I broke out in a cold sweat. No nausea... no vomiting.",
+        "topic": "Cold sweats and nausea"
+      },
+      {
+        "answer": "No. No cold, no sore throat.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "My right calf. Swollen, warm, sore... three days now. Much bigger than the left.",
+        "topic": "Leg swelling and calf pain"
+      },
+      {
+        "answer": "New right knee... ten days ago. Home for four days. Mostly sitting.",
+        "topic": "Recent surgery and immobility"
+      },
+      {
+        "answer": "No. No rash on my chest.",
+        "topic": "Rash or blisters"
+      },
+      {
+        "answer": "I'm terrified... I think I'm going to die.",
+        "topic": "Anxiety and impending doom"
+      },
+      {
+        "answer": "No. No fall. I didn't lift anything.",
+        "topic": "Chest trauma or physical strain"
+      },
+      {
+        "answer": "No, never like this. No heart attack... no stent.",
+        "topic": "Prior chest pain or cardiac history"
+      },
+      {
+        "answer": "No. No blood pressure problem, no diabetes... no heart trouble.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I think it's a clot... from my leg. It went to my lungs.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm scared my heart will stop. Please... oxygen, a blood thinner, a scan.",
+        "topic": "Concerns and expectations"
+      },
+      {
+        "answer": "Varicose veins, for years. And my weight. Nothing else.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "The knee, ten days ago. My gallbladder... twenty years ago.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Acetaminophen with codeine, for the knee. And blood-thinner shots... I missed several.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No. No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No. Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No. No alcohol.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "Retired. I was a bank teller. I live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No. No clots in my family. No early heart attacks.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient is diaphoretic, pale, and in marked respiratory distress, clenching her right chest with visible apprehension.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 102/65 mmHg, heart rate 118 bpm, respiratory rate 28 breaths/min, oxygen saturation 89% on room air, temperature 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Diaphoretic skin with no rashes, vesicular lesions, or petechiae over the thoracic wall.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild jugular venous distension visualized at approximately 4 cm above the sternal angle at 45 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with no chest wall tenderness, crepitus, or reproduction of pain on palpation.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resonant percussion notes bilaterally with no areas of dullness or hyperresonance.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Pleural friction rub audible over the right lower lung base; tachypneic breath sounds with no focal wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with accentuated pulmonic component of S2; no murmurs, gallops, or pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Obese abdomen, soft and non-tender throughout, with no guarding, rebound tenderness, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Asymmetric right lower limb swelling with clean, healing surgical dressing over the right anterior knee.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Right calf is visibly swollen measuring 3.5 cm larger than the left, warm to touch, and exquisitely tender along the deep calf veins.",
+        "maneuver": "calf_exam",
+        "response": "pain"
       }
     ]
   }

@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "acute diarrhea and abdominal pain 1 week after completing antibiotics",
   "hpi_details": "62-year-old female presents with frequent, watery, foul-smelling diarrhea, lower abdominal cramping, and low-grade fever for 3 days. She completed a 10-day course of oral clindamycin for a dental infection one week ago.",
-  "ideas": "thinks it might be related to C. diff infection",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks the dental antibiotics wiped out all her good gut bacteria and allowed a common stomach bug to take over.",
+  "concerns": "She is worried that the persistent diarrhea will make her too weak and dehydrated to travel to her daughter's wedding next weekend.",
+  "expectations": "She hopes to get a prescription for a strong anti-diarrheal medicine or medical-grade probiotics so she can stop having to rush to the toilet.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -78,36 +78,40 @@
   "clinical_knowledge": {
     "topic": "Clostridioides difficile Infection evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Clostridioides difficile Infection is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes ordering a stool C. diff toxin test, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Antibiotics kill protective gut bacteria, and C. difficile then grows and makes toxins that inflame the colon. Clindamycin carries a high risk.",
+      "Test only unformed stool from patients with symptoms. GDH and toxin both positive confirm active infection.",
+      "WBC of 15,000/mcL or more, or creatinine above 1.5 mg/dL, means severe disease. Shock, ileus, or megacolon means fulminant disease.",
+      "Fidaxomicin leads to fewer relapses than vancomycin."
     ],
     "diagnostic_clues": [
       "Chief Complaint: acute diarrhea and abdominal pain 1 week after completing antibiotics",
       "Key HPI features: 62-year-old female presents with frequent, watery, foul-smelling diarrhea, lower abdominal cramping, and low-grade fever for 3 days. She completed a 10-day course of oral clindamycin for a dental infection one week ago.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Clostridioides difficile Infection.",
+      "Objective/Exam findings: BP 110/70, HR 110 sitting; BP 100/65, HR 122 standing. RR 18, SpO2 98%, temperature 38.0°C. Tired but alert, dry mouth. Abdomen mildly distended, soft, with diffuse lower tenderness, no guarding or rebound. Watery yellow stool without blood. C. difficile GDH and toxin A/B positive. WBC 18,000/mcL, creatinine 1.3 mg/dL.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Clostridioides difficile Infection.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Antibiotic-associated diarrhoea (non-C. diff) without completing a comprehensive diagnostic workup."
+      "\"She finished the antibiotic a week ago, so it is not the cause.\" The risk lasts for weeks to months after antibiotics.",
+      "\"IV vancomycin is stronger.\" It does not reach the inside of the colon; the drug must be given by mouth or into the rectum.",
+      "\"Alcohol hand gel is enough.\" It does not kill spores, so use soap and water.",
+      "\"A repeat stool test shows cure.\" The test can stay positive; judge by symptoms."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Ten or more stools a day, or signs of dehydration — features of severe colitis needing urgent review."
+      "Giving loperamide because she asks for it.",
+      "Treating severe disease with metronidazole alone.",
+      "Taking a sudden stop of diarrhea with a swollen abdomen as improvement; it can mean ileus or megacolon.",
+      "Sending her home without fluids although her pulse is 110 and she is dizzy on standing."
     ],
     "management_principles": [
-      "Order stool C. diff toxin test, discontinue offending drug, start oral Vancomycin",
-      "Consult specialist if symptoms worsen"
+      "Fidaxomicin 200 mg twice daily, or oral vancomycin 125 mg four times daily, for 10 days.",
+      "IV fluids, potassium and magnesium checks, and daily WBC and creatinine.",
+      "Contact precautions, own toilet, and hand washing with soap and water.",
+      "Stop unnecessary antibiotics and all drugs that slow the bowel.",
+      "Urgent CT and surgical review for ileus, shock, or megacolon."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Fulminant disease needs vancomycin 500 mg four times daily plus IV metronidazole, not the usual dose.",
+      "A first relapse is treated with fidaxomicin or a tapered course of vancomycin. Repeated relapse is a reason for microbiota treatment.",
+      "People without diarrhea who test positive are carriers and need no treatment."
     ],
     "source_refs": [
       {
@@ -117,15 +121,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "62F presenting with acute severe watery diarrhea and abdominal cramps one week post-antibiotic therapy.",
-    "objective": "Vitals: Temp 38.0C, HR 110. Abdomen is mildly distended with diffuse lower abdominal tenderness but no rebound or guarding. WBC is elevated (18,000/uL).",
-    "assessment": "Clostridioides difficile Infection (CDI), associated with recent Clindamycin use.",
-    "plan": "Discontinue any unnecessary offending antibiotics. Send stool for C. difficile toxin A/B EIA and PCR. Start oral Vancomycin 125 mg QID or oral Fidaxomicin for 10 days. Implement contact precautions. Avoid anti-motility agents."
+    "subjective": "62F with 3 days of watery, foul-smelling diarrhea, 7-8 times a day and 2-3 times at night, with cramps, chills, and fever of about 38°C. Finished 10 days of oral clindamycin for a dental infection 1 week ago. Dry mouth, dizzy on standing, mild nausea, no vomiting or blood. Husband eats the same food and is well. No recent hospital stay, regular drugs, or allergies. No earlier episode. Asks for a strong anti-diarrheal drug or probiotics. Worried about traveling to her daughter's wedding next Saturday.",
+    "objective": "BP 110/70, HR 110 sitting; BP 100/65, HR 122 standing. RR 18, SpO2 98%, temperature 38.0°C. Tired but alert, dry mouth. Abdomen mildly distended, soft, with diffuse lower tenderness, no guarding or rebound. Watery yellow stool without blood. C. difficile GDH and toxin A/B positive. WBC 18,000/mcL, creatinine 1.3 mg/dL.",
+    "assessment": "First episode of severe Clostridioides difficile infection after clindamycin: GDH and toxin positive, WBC 18,000/mcL (15,000 or more is severe). Creatinine 1.3 mg/dL is below the 1.5 limit but probably shows dehydration. Not fulminant: no shock, ileus, or megacolon. Moderate dehydration with dizziness on standing. DDx: other antibiotic-related diarrhea, infectious gastroenteritis, inflammatory bowel disease; the positive toxin with typical symptoms makes these unlikely.",
+    "plan": "1. Admit for IV fluids and monitoring: severe infection, HR 110, and dizziness on standing. Balanced crystalloid 1 L over 1 to 2 hours, then by pulse, blood pressure, and urine output. 2. The toxin test is positive, so start treatment now: fidaxomicin 200 mg by mouth twice daily for 10 days, preferred because fewer patients relapse. If not available: oral vancomycin 125 mg four times daily for 10 days. IV vancomycin does not work. Do not use metronidazole alone for severe disease. 3. No loperamide, opioids, or other drugs that slow the bowel. Explain: \"The diarrhea is caused by a toxin. Stopping the bowel can trap the toxin and make you very ill.\" Probiotics are not proven to treat it. 4. Clindamycin is finished. Tell her dentist, and avoid clindamycin and other unnecessary antibiotics. Avoid acid-suppressing drugs without a clear reason. 5. Private room and toilet, gown and gloves. Wash hands with soap and water, because alcohol gel does not kill spores. At home: own bathroom if possible and a bleach-based cleaner. 6. Potassium, magnesium, bicarbonate, albumin, and lactate today. CBC, creatinine, and electrolytes daily. Examine the abdomen twice a day. Drug prevention of clots while in hospital. 7. CT of the abdomen and a surgical review at once if distension or pain increases, diarrhea suddenly stops, or she has low blood pressure, confusion, lactate above 2.2 mmol/L, or WBC above 25,000/mcL. Fulminant disease: ICU, vancomycin 500 mg four times daily by mouth or tube plus IV metronidazole 500 mg every 8 hours, and rectal vancomycin if there is ileus. 8. Expect improvement in 3 to 5 days. Discharge when she drinks well, has no fever, and WBC and creatinine are falling. No test of cure: the test can stay positive after recovery. 9. Wedding: possible if she has had no diarrhea for 48 hours and drinks normally. She must finish the drug, carry fluids, and wash her hands with soap. Decide by phone 2 days before the trip. 10. Relapse is most likely in the first 8 weeks. She must call for 3 or more loose stools a day and say \"I had C. diff\" before any new antibiotic. Clinic in 1 to 2 weeks with creatinine."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Clostridioides difficile Infection",
-    "Select appropriate diagnostic workup for Clostridioides difficile Infection",
-    "Implement evidence-based management plan: Order stool C. diff toxin test, discontinue offending drug, start oral Vancomycin"
+    "Recognize C. difficile infection from watery diarrhea, cramps, and fever soon after clindamycin",
+    "Use WBC and creatinine to grade severity, and look for signs of fulminant disease",
+    "Give fidaxomicin or oral vancomycin, replace fluids, use contact precautions with soap and water, and avoid loperamide"
   ],
   "teaching": {
     "diagnosis": "Clostridioides difficile Infection",
@@ -211,6 +215,189 @@
           "hospital",
           "admitted"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "110/70",
+      "hr": 110,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38
+    },
+    "history": [
+      {
+        "answer": "Doctor, I have had terrible watery diarrhea and lower belly cramps for the past three days, and it started about a week after I finished a course of antibiotics.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It began suddenly three days ago, a few days after I took my last antibiotic pill, and it has not let up since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "I am going about seven to eight times a day; it is completely watery and has a really foul, distinct odor.",
+        "topic": "Stool frequency and character"
+      },
+      {
+        "answer": "I have not seen any bright red blood or black tarry stool, just loose watery bowel movements with maybe a little clear mucus.",
+        "topic": "Blood or mucus in stool"
+      },
+      {
+        "answer": "Yes, the stomach cramps and urgency wake me up two or three times during the night to use the bathroom.",
+        "topic": "Nocturnal diarrhea"
+      },
+      {
+        "answer": "The pain is a cramping sensation across my lower abdomen that comes in waves right before I have to go.",
+        "topic": "Abdominal pain and cramping"
+      },
+      {
+        "answer": "I feel a sudden, painful urge to rush to the toilet, and the cramping eases up a little bit right after I move my bowels.",
+        "topic": "Tenesmus and relief after defecation"
+      },
+      {
+        "answer": "I have felt warm and feverish with some chills, and my home thermometer showed around 38 degrees Celsius.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I feel mildly nauseous from the belly cramps, but I have not vomited at all.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My mouth feels quite dry and I feel a little dizzy when I stand up quickly, though I have been trying to drink water and broth.",
+        "topic": "Hydration and dizziness"
+      },
+      {
+        "answer": "I haven't eaten any raw seafood, undercooked meats, or buffet food, and my husband eats the same meals at home and feels completely fine.",
+        "topic": "Dietary triggers and sick contacts"
+      },
+      {
+        "answer": "No, I have not traveled anywhere recently, have not been camping, and only drink treated tap water at home.",
+        "topic": "Travel history and water exposure"
+      },
+      {
+        "answer": "I took a ten-day course of oral clindamycin for an infected tooth, which I finished exactly one week ago.",
+        "topic": "Recent antibiotic use"
+      },
+      {
+        "answer": "No, I have not been admitted to any hospital or nursing facility; my dental treatment was done at a local dental clinic.",
+        "topic": "Recent hospitalization"
+      },
+      {
+        "answer": "No, my weight has been steady at around sixty kilograms with no unintentional weight loss.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "No, milk and wheat products have never bothered my stomach, and this came on completely out of the blue.",
+        "topic": "Food intolerances"
+      },
+      {
+        "answer": "I have not had any unusual stress, and my bowel habits were completely regular every morning before this began.",
+        "topic": "Stress and bowel habit changes"
+      },
+      {
+        "answer": "No, I don't have any joint aches, skin rashes, mouth ulcers, or eye pain.",
+        "topic": "Extraintestinal symptoms"
+      },
+      {
+        "answer": "No, I haven't had any heart fluttering, unusual heat intolerance, trembling, or flushing in my face.",
+        "topic": "Hyperthyroid and carcinoid symptoms"
+      },
+      {
+        "answer": "I thought the strong antibiotics from my dentist just threw off my normal gut bacteria and left me with a bad stomach bug.",
+        "topic": "Patient ideas about illness"
+      },
+      {
+        "answer": "I'm terrified that this constant diarrhea will leave me so dehydrated that I won't be able to travel to my daughter's wedding next Saturday.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping you could give me some strong anti-diarrheal medication or probiotics so I can stop running to the bathroom every hour.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have generally been very healthy and do not have any chronic medical conditions like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions in the past.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any regular medications, over-the-counter pain relievers, or anti-diarrhea pills right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional glass of wine at social gatherings, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office administrative assistant and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has inflammatory bowel disease, celiac disease, or colon cancer.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient appears fatigued and mildly uncomfortable due to lower abdominal cramps, but is alert and oriented.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 110/70 mmHg, heart rate 110 beats/min, respiratory rate 18 breaths/min, body temperature 38.0°C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Sitting blood pressure is 110/70 mmHg with pulse 110 beats/min; standing blood pressure drops to 100/65 mmHg with pulse increasing to 122 beats/min, demonstrating mild orthostasis.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa and tongue appear dry; pharynx is normal without erythema or lesions.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Slightly decreased skin turgor with capillary refill under 2 seconds; no skin rash or jaundice.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is mildly distended and symmetric with no surgical scars or visible peristalsis.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperactive, frequent bowel sounds audible in all four quadrants; no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild distension with diffuse lower abdominal tenderness to palpation, but the abdomen is soft without guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any abdominal quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone, no hemorrhoids or anal fissures, and watery yellowish stool on the glove with no gross blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

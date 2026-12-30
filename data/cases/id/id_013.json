@@ -7,7 +7,7 @@
   "age": 40,
   "gender": "male",
   "chief_complaint": "high fever, severe headache, and neck stiffness",
-  "hpi_details": "40M presents with 24 hours of rapidly worsening headache, a fever of 39.5C, nausea, and severe pain in his neck when trying to look down. He also complains that bright lights hurt his eyes.",
+  "hpi_details": "40M with 24 hours of fever (39.5°C at home) and shaking chills, and a pounding headache over the whole head that came on suddenly and quickly reached 9/10, the worst of his life. His neck is so stiff that he cannot put his chin to his chest, bright light hurts his eyes, and he vomited once this morning. Clear head, no rash. Ibuprofen a few hours ago hardly helped.",
   "ideas": "thinks he has the flu",
   "concerns": "worried about his extreme headache",
   "expectations": "wants strong painkillers",
@@ -81,9 +81,12 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Acute Bacterial Meningitis",
+    "topic": "Acute Bacterial Meningitis evaluation and management",
     "core_concepts": [
-      "Classic triad: Fever, nuchal rigidity, altered mental status (though not all present simultaneously). Photophobia is common."
+      "Most adults have at least two of these four: headache, fever, stiff neck, and changed mental state. Many are still alert, as he is.",
+      "Bacterial CSF shows many neutrophils, high protein, and low glucose. Gram-positive diplococci point to Streptococcus pneumoniae.",
+      "Pneumococcus is the most common cause in adults and often leaves hearing loss.",
+      "Dexamethasone lowers deaths and hearing loss in pneumococcal meningitis when it starts before or with the first antibiotic."
     ],
     "diagnostic_clues": [
       "Fever",
@@ -91,17 +94,28 @@
       "Photophobia"
     ],
     "common_misconceptions": [
-      "Waiting for LP results before starting antibiotics."
+      "\"Every patient needs a CT before lumbar puncture.\" An alert patient without risk factors does not.",
+      "\"Antibiotics must wait for the lumbar puncture.\" CSF cells and chemistry stay abnormal for many hours, and blood cultures can show the organism.",
+      "\"All contacts need antibiotics.\" This is true for meningococcus, not for pneumococcus.",
+      "\"No confusion means it is not bacterial.\" An alert patient can still die within a day."
     ],
     "dangerous_errors": [
-      "Delaying empiric antibiotics to get a CT scan or LP."
+      "Sending him home with strong painkillers for the flu or a migraine.",
+      "Waiting for CT or CSF results before dexamethasone and antibiotics.",
+      "Using ceftriaxone without vancomycin before resistance is excluded.",
+      "Starting dexamethasone hours after the first antibiotic dose and expecting the same benefit."
     ],
     "management_principles": [
-      "STAT blood cultures, then immediate empiric IV antibiotics (Ceftriaxone, Vancomycin, +/- Ampicillin) and Dexamethasone."
+      "Blood cultures, dexamethasone 10 mg IV, ceftriaxone 2 g IV, and vancomycin within the first hour.",
+      "Lumbar puncture at once when no CT is needed.",
+      "Dexamethasone every 6 hours for 4 days and antibiotics for 10-14 days in pneumococcal disease.",
+      "ICU or step-down care with neurologic checks every hour.",
+      "Hearing test and pneumococcal vaccine after recovery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Add ampicillin 2 g IV every 4 hours at age 50 or older, or with a weak immune system or alcohol use disorder, to cover Listeria.",
+      "After neurosurgery or open head injury, use cefepime or meropenem with vancomycin.",
+      "Add acyclovir if there is confusion, a seizure, or a focal sign, until herpes encephalitis is excluded."
     ],
     "source_refs": [
       {
@@ -111,13 +125,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "40M with acute onset severe headache, fever, neck stiffness, and photophobia.",
-    "objective": "T 39.5C, HR 110. Positive Brudzinski and Kernig signs. Alert but uncomfortable.",
-    "assessment": "Acute Bacterial Meningitis.",
-    "plan": "Blood cultures STAT. Immediate IV Ceftriaxone, Vancomycin, and Dexamethasone. Head CT then Lumbar Puncture."
+    "subjective": "40M with 24 hours of fever (39.5°C at home), shaking chills, and a pounding headache over the whole head, sudden in onset and 9/10, the worst of his life. Severe neck stiffness, photophobia, nausea, and one episode of vomiting. No confusion, rash, cough, travel, or sick contacts. Ibuprofen a few hours ago hardly helped. No chronic illness, surgery, immune problem, regular medicines, or allergies. Lives with his wife. Thinks it is the flu, is frightened by the headache, and wants strong pain relief.",
+    "objective": "Temperature 39.5°C, HR 110, BP 124/78, RR 20, SpO2 98%. Looks acutely ill, shields his eyes; alert, fully oriented, fluent speech. Marked neck stiffness, positive Kernig and Brudzinski signs. No petechiae or purpura. Ears, throat, lungs, heart, and abdomen normal. Lumbar puncture: opening pressure 270 mmH2O, WBC 2,400 cells/mcL (92% neutrophils), protein 210 mg/dL, glucose 22 mg/dL. Gram stain: Gram-positive diplococci.",
+    "assessment": "Acute bacterial meningitis, most likely pneumococcal: Gram-positive diplococci with neutrophils, high protein, and low glucose in the CSF. Culture and susceptibility are pending. Alert and not in shock now, but this can change within hours. A sudden worst-ever headache also raises subarachnoid hemorrhage, but fever and this CSF explain the picture. DDx, now unlikely: viral meningitis, herpes encephalitis.",
+    "plan": "1. Emergency department, resuscitation area: two sets of blood cultures, lactate, glucose, CBC, creatinine, electrolytes, and clotting tests. Do not wait for the results. 2. Within the first hour: dexamethasone 10 mg IV just before or with the first antibiotic, then ceftriaxone 2 g IV every 12 hours and vancomycin 15-20 mg/kg IV every 8-12 hours, adjusted to levels and kidney function. No ampicillin: he is 40 with a normal immune system. For a severe penicillin allergy in another patient, ask Infectious Diseases. 3. Lumbar puncture without a CT first: he is alert, with no seizure, focal deficit, papilledema, immune problem, or known brain disease. If any of these were present: blood cultures, dexamethasone, and antibiotics first, then CT, then the puncture. 4. Because the Gram stain suggests pneumococcus, give dexamethasone 10 mg IV every 6 hours for 4 days. Keep both antibiotics until susceptibility is known; stop vancomycin if the strain is sensitive to ceftriaxone. Treat for 10-14 days. Repeat the puncture if he is not better after 48 hours. 5. Droplet precautions until meningococcus is excluded; standard precautions after that. If pneumococcus is confirmed, his wife and coworkers need no preventive antibiotic. If it is meningococcus, call the health department and treat close contacts the same day. 6. Admit to ICU or step-down. Neurologic checks every hour for the first day, head of bed at 30 degrees. Falling alertness, a seizure, an unequal pupil, or a slow pulse with high BP: secure the airway, urgent CT, and Neurosurgery. Systolic BP below 90 or lactate 4 mmol/L or higher: crystalloid 30 mL/kg and sepsis care. 7. Pain: acetaminophen 1 g IV every 6 hours, a dark quiet room, and a small dose of IV morphine 2 mg if needed, with checks of alertness. Tell him: \"This is not the flu. It is an infection around the brain. We have already started the treatment, and we will treat your pain too.\" 8. Look for the reason: ask about head injury, clear fluid from the nose, ear or sinus infection, and spleen problems. Offer an HIV test. 9. Hearing test before discharge or within 4 weeks. Pneumococcal conjugate vaccine (PCV20 or PCV21) after recovery. Clinic visit 2 weeks after discharge for memory, mood, balance, and return to work; return at once for fever, headache, or confusion."
   },
   "learning_objectives": [
-    "Recognize meningeal signs and prioritize immediate empiric antibiotics."
+    "Recognize meningitis from fever, headache, neck stiffness, and photophobia, even in an alert patient",
+    "Give dexamethasone and antibiotics at once, before any scan or delayed lumbar puncture",
+    "Decide who needs CT before lumbar puncture",
+    "Read the CSF and Gram stain, and adjust the treatment"
   ],
   "teaching": {
     "diagnosis": "Acute Bacterial Meningitis",
@@ -127,8 +144,10 @@
       "Subarachnoid hemorrhage"
     ],
     "red_flags": [
-      "Altered mental status",
-      "Petechial rash"
+      "Drowsiness, confusion, or a seizure — brain swelling; ICU now",
+      "Petechial or purple rash — meningococcal bloodstream infection",
+      "Low blood pressure or cold hands — septic shock",
+      "Weakness on one side or unequal pupils — antibiotics first, then CT before lumbar puncture"
     ],
     "must_ask": [
       {
@@ -187,6 +206,203 @@
           "rash",
           "petechiae"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 110,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 39.5
+    },
+    "history": [
+      {
+        "answer": "My head is killing me. I have a high fever, and my neck is so stiff I can't look down.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started yesterday morning about twenty-four hours ago and has stayed high since.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "My thermometer read thirty-nine point five degrees yesterday evening, and I've been shivering with intense chills.",
+        "topic": "Peak temperature and chills"
+      },
+      {
+        "answer": "I took ibuprofen a few hours ago, but it barely brought the fever down and didn't touch the headache.",
+        "topic": "Fever medication response"
+      },
+      {
+        "answer": "It came on suddenly about a day ago and got really bad fast. It's a nine out of ten. My whole head is pounding.",
+        "topic": "Headache onset and severity"
+      },
+      {
+        "answer": "My neck is so stiff and rigid that bending my chin toward my chest causes sharp, agonizing pain.",
+        "topic": "Neck pain and stiffness"
+      },
+      {
+        "answer": "Yes, bright lights hurt my eyes terribly, so I have to keep my eyes squeezed shut.",
+        "topic": "Light sensitivity"
+      },
+      {
+        "answer": "No, I haven't had any cough, phlegm, sore throat, or trouble breathing.",
+        "topic": "Cough and breathing symptoms"
+      },
+      {
+        "answer": "I felt very nauseous and threw up once earlier this morning, but I don't have diarrhea or belly pain.",
+        "topic": "Digestive symptoms"
+      },
+      {
+        "answer": "No burning when I pee, no need to go frequently, and no flank or lower back pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "I feel awful and worn out, but my head is clear. I know where I am and what's going on.",
+        "topic": "Confusion and alertness"
+      },
+      {
+        "answer": "No, I haven't noticed any purple spots, rashes, or black scabs from bug bites on my skin.",
+        "topic": "Rashes and insect bites"
+      },
+      {
+        "answer": "No, I haven't had night sweats or lost any weight before getting sick yesterday.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't felt any swollen lumps or glands in my neck, armpits, or groin.",
+        "topic": "Swollen glands"
+      },
+      {
+        "answer": "No recent travel abroad, no hiking in the woods or fields, and no contact with animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No one at home or around me at the office has had a fever or severe headache recently.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I've never had chemo, and I don't take steroids or anything like that.",
+        "topic": "Immunosuppressive therapy"
+      },
+      {
+        "answer": "No artificial heart valves or heart murmurs, and I haven't had any dental work or medical procedures done recently.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, I haven't started any new prescription drugs or supplements recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I'm married, and my wife is my only partner. I've never injected drugs.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "I honestly thought I had come down with a severe case of the flu.",
+        "topic": "Patient thoughts on illness"
+      },
+      {
+        "answer": "I'm terrified because this is the most severe and intense headache of my entire life.",
+        "topic": "Patient main concern"
+      },
+      {
+        "answer": "I just want strong pain relief so this pounding agony in my head stops.",
+        "topic": "Patient expectation"
+      },
+      {
+        "answer": "I don't have any chronic illnesses like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular daily medications, only the over-the-counter ibuprofen I took earlier today.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or latex.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I do not smoke and have never used tobacco or vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink one or two beers on the weekend occasionally.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office clerk at an IT firm and live in an apartment with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents are healthy and there is no family history of neurologic or serious genetic disorders.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, pulse 110 beats/min, respiratory rate 20 breaths/min, body temperature 39.5°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Acutely ill-appearing and flushed, lying still with eyes shielded from ambient light, alert but in evident distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are intact and pearly gray without erythema, fluid, or bulging.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior oropharynx is pink and moist without exudate, erythema, or tonsillar swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No lymphadenopathy palpable in the anterior or posterior cervical chains.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Vesicular breath sounds clear bilaterally with no rales, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic with regular rhythm, normal S1 and S2 present, no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and flushed skin without petechiae, purpura, maculopapular rash, or eschars.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, fully oriented to person, place, and time, with intact attention and fluent speech.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent nuchal rigidity with severe resistance to passive neck flexion; positive Brudzinski and Kernig signs.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
       }
     ]
   }

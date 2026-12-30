@@ -17,6 +17,7 @@ from typing import Optional
 import wave
 
 import config
+from app.analysis.safety_disclaimer_filter import strip as strip_disclaimer
 from app.analysis import score_scale
 from app.db import queries
 from app.i18n import t
@@ -1530,8 +1531,7 @@ class SessionBase:
         self._on_speed_plan_changed(self._speed_plan)
         self._session_id = queries.create_session(
             mode=self.mode,
-            case_name=(self._active_case_snapshot.get("patient_name")
-                       or self._active_case_snapshot.get("id", "custom")),
+            case_name=self._session_display_name(self._active_case_snapshot),
             case_id=self._active_case_snapshot.get("id"),
             eval_template=(self._active_eval_snapshot.get("name")
                            if self._active_eval_snapshot else None),
@@ -1582,6 +1582,11 @@ class SessionBase:
         if self._active_case_snapshot.get("advanced_beta"):
             voice_config["scene_transition_enabled"] = True
             self._scene_previous_role = str(self._active_case_snapshot.get("counterpart_role") or "")
+
+        # Free Talk only (None everywhere else): watches each finished partner
+        # turn and nudges the live model back to one short line (_handle_event).
+        from app.analysis import free_talk
+        self._brevity_guard = free_talk.brevity_guard_for(self._active_case_snapshot)
 
         from app.voice.factory import create_voice_client
         voice_client = create_voice_client(
@@ -2351,6 +2356,11 @@ class SessionBase:
             text = event.get("text", "")
             if role != "user":
                 self._acknowledge_turn_response("assistant_transcript")
+                # A safety notice the provider bolted onto the patient's line is
+                # not something the patient said: keep it out of the transcript.
+                text = strip_disclaimer(text)
+                if not text:
+                    return
             # UI-18: the first real turn is "seen" the opening scaffold —
             # a learner who has started talking doesn't need the card anymore.
             # getattr (not self._opening_scaffold_card): several tests build a
@@ -2406,6 +2416,14 @@ class SessionBase:
             else:
                 self._update_phase_tracking_from_patient_turn(text)
                 self._on_patient_turn(text)
+                # Free Talk brevity guard (no-op unless this session has one).
+                from app.voice import brevity_nudge
+                brevity_nudge.after_partner_turn(
+                    getattr(self, "_brevity_guard", None),
+                    getattr(self, "_voice_client", None),
+                    getattr(self, "_voice_loop", None),
+                    role, text,
+                )
 
         elif etype == "status":
             from app.voice import reconnect_policy
@@ -2996,7 +3014,7 @@ class SessionBase:
         if role == "patient" and self._is_warmup_case(self.current_case):
             label = t("session.partner_label", "PARTNER")
         else:
-            label = role.upper()
+            label = self._transcript_role_label(role)
         if audio_path:
             label += "  " + t("session.mic_listening", "🔊 (Click to listen)")
 
@@ -3346,7 +3364,7 @@ class SessionBase:
             mic_muted=self._user_muted,
             ai_speaking=self._mic_state in ("speaking", "waiting"),
         )
-        badge = turn_state.BADGES[state]
+        badge = turn_state.badge_for(state, getattr(self, "mode", ""))
         widget.config(
             text=f"{badge.emoji} {t(badge.text_key, badge.text_default)}",
             foreground=badge.color,
@@ -4042,6 +4060,20 @@ class SessionBase:
 
     def _add_extra_controls(self, ctrl_frame: tk.Frame) -> None:
         """Subclasses may add mode-specific buttons to the controls bar."""
+
+    def _transcript_role_label(self, role: str) -> str:
+        """The speaker label drawn above a live transcript turn.
+
+        Subclasses whose two voices are not "user" and "patient" (the Nursing
+        track's nurse and "the other person") override this."""
+        return role.upper()
+
+    def _session_display_name(self, case_snapshot: dict) -> str:
+        """The ``case_name`` a session is stored — and listed in History — under.
+
+        Subclasses override it when the case authors a better title than its
+        ``patient_name`` (a nursing card's title, a Free Talk topic)."""
+        return case_snapshot.get("patient_name") or case_snapshot.get("id", "custom")
 
     def _extra_voice_config(self) -> dict:
         """Subclasses may contribute voice_config entries (e.g. a per-session

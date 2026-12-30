@@ -7,12 +7,12 @@
   "age": 31,
   "gender": "female",
   "chief_complaint": "severe bone and joint pain, fatigue, and hand swelling in known sickle cell patient",
-  "hpi_details": "31F with Sickle Cell Disease presents with excruciating, throbbing pain in her lower back, thighs, and knees for 24 hours. Reports having a mild cold 3 days ago. Pain is unresponsive to her home oral pain medications.",
+  "hpi_details": "31F with Sickle Cell Disease presents with excruciating, throbbing pain (9/10) in her lower back, thighs, and knees and puffy, swollen hands for 24 hours, like her usual severe crises. Had a mild cold 3 days ago. No fever, chest pain, cough, or shortness of breath. Oxycodone and acetaminophen at home have not helped. She had acute chest syndrome once before.",
   "ideas": "knows she is having a sickle cell pain crisis",
   "concerns": "worried about lung complications (acute chest syndrome)",
   "expectations": "wants IV fluids and strong pain control",
   "pmh": "Sickle Cell Disease (HbSS)",
-  "medications": "Hydroxyurea 1000mg daily, Folic acid 1mg daily",
+  "medications": "Hydroxyurea 1000mg daily, Folic acid 1mg daily, oxycodone and acetaminophen as needed for pain (doses not known)",
   "social_hx": "Unemployed, non-smoker",
   "investigation_events": [
     {
@@ -56,10 +56,10 @@
   "clinical_knowledge": {
     "topic": "Acute Vaso-Occlusive Crisis (Sickle Cell Pain Crisis) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Vaso-Occlusive Crisis (Sickle Cell Pain Crisis) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management prioritizes rapid, individualized opioid analgesia, cautious hydration, and monitoring for evolving acute chest syndrome, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Pain in her usual places without fever, joint effusion, or chest signs is an uncomplicated vaso-occlusive crisis. The diagnosis is clinical, and no blood test proves it.",
+      "Compare hemoglobin with her own baseline. Here it is 8.0 g/dL, near baseline, with reticulocytes of 10.6%, which means the marrow is responding.",
+      "Acute chest syndrome often starts a few days into a pain crisis. Her past episode raises her risk.",
+      "An adult with HbSS usually has little working spleen, so fever needs urgent antibiotics."
     ],
     "diagnostic_clues": [
       "Known Sickle Cell Disease (HbSS) with acute, severe bone and joint pain",
@@ -68,25 +68,28 @@
       "Currently on hydroxyurea and folic acid"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Vaso-Occlusive Crisis (Sickle Cell Pain Crisis).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute chest syndrome (if respiratory symptoms present) without completing a comprehensive diagnostic workup."
+      "\"Nearly normal vital signs mean the pain is not real.\" Believe her report of 9/10 and treat it.",
+      "\"Give large amounts of IV fluid to wash out the sickled cells.\" Extra fluid can cause lung edema and acute chest syndrome.",
+      "\"Transfuse because hemoglobin is 8.0.\" That is near her baseline. Transfusion is for complications.",
+      "\"She asks for hydromorphone by name, so she must be addicted.\" Patients with sickle cell disease know which drug works for them."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain, cough, or hypoxia — suggests evolving acute chest syndrome."
+      "Leaving her more than an hour without an effective opioid.",
+      "Giving fast or prolonged IV fluids when she is not dehydrated.",
+      "Giving ketorolac without checking kidney function and pregnancy.",
+      "Missing acute chest syndrome because the first chest exam was clear."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Acute Vaso-occlusive Crisis (Sickle Cell Pain Crisis)",
-      "Provide rapid, individualized opioid analgesia (e.g., Morphine or Hydromorphone), assess oxygenation, and give IV or oral fluids only to correct dehydration while avoiding fluid overload",
-      "Monitor SpO2, and check CBC and reticulocyte count"
+      "Individualized IV opioid within 60 minutes, reassessment every 30 to 60 minutes, then patient-controlled analgesia.",
+      "Acetaminophen, plus a short NSAID course only if the kidneys are normal and she is not pregnant.",
+      "Oral fluids; IV fluid only to correct dehydration.",
+      "Incentive spirometry, walking, laxative, and enoxaparin when admitted.",
+      "Transfusion only for an indication such as acute chest syndrome, stroke, or a sharp fall in hemoglobin."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Pain in one bone or one hot, swollen joint with fever suggests osteomyelitis or septic arthritis and needs imaging or joint fluid, not only analgesia.",
+      "If opioids alone do not control the pain in the hospital, a low-dose ketamine infusion can be added by an experienced team.",
+      "In pregnancy, stop hydroxyurea and involve Hematology and Obstetrics together."
     ],
     "source_refs": [
       {
@@ -96,27 +99,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "31F with Sickle Cell Disease presents with excruciating, throbbing pain in her lower back, thighs, and knees for 24 hours. Reports having a mild cold 3 days ago. Pain is unresponsive to her home oral pain medications.",
-    "objective": "Diffuse tenderness to palpation over the lumbar spine, thighs, and knees without joint effusion, erythema, or warmth. Mild tachycardia; afebrile; SpO2 normal on room air. No focal neurologic deficits.",
-    "assessment": "Acute Vaso-occlusive Crisis (Sickle Cell Pain Crisis) in a patient with known HbSS, likely triggered by recent viral illness.",
-    "plan": "Provide rapid, individualized opioid analgesia using the patient’s established plan when available, assess oxygenation, and give IV or oral fluids only to correct dehydration while avoiding fluid overload. Check CBC and reticulocyte count and evaluate for infection, acute chest syndrome, severe anemia, or other complications."
+    "subjective": "31F with HbSS disease and 24 hours of 9/10 throbbing pain in the lower back, thighs, and knees with puffy hands, typical of her usual crises (1-2 a year). Cold 3 days ago. Oxycodone and acetaminophen at home did not help. No fever, chest pain, cough, dyspnea, injury, or urinary symptoms. Past acute chest syndrome once; gallbladder removed. Hydroxyurea 1,000 mg and folic acid 1 mg daily. No drug allergies, tolerates morphine. Last period 2 weeks ago, no contraception, not recently sexually active. Fears acute chest syndrome and asks for IV fluids and strong pain medicine.",
+    "objective": "Temperature 37.0°C, BP 118/74, HR 104, RR 18, SpO2 98% on room air. In pain, grimacing with movement. Mild conjunctival pallor and mild scleral jaundice. Lungs clear. Tenderness over the lumbar spine, thighs, and knees without joint effusion, redness, or warmth. Puffy backs of both hands without redness. Strength 5/5, sensation and reflexes normal. Slow gait because of pain. Hemoglobin 8.0 g/dL (near her baseline), reticulocytes 10.6%.",
+    "assessment": "Acute vaso-occlusive crisis in HbSS disease, probably triggered by a recent cold. Hemoglobin is near her baseline and reticulocytes are high, so aplastic crisis and splenic sequestration are unlikely and there is no reason to transfuse now. No fever, chest symptoms, low oxygen, or focal weakness, so there is no sign of acute chest syndrome, serious infection, or stroke at present. Acute chest syndrome can appear days later, and she has had it before. DDx: osteomyelitis, septic arthritis, avascular necrosis of the hip.",
+    "plan": "1. First IV opioid dose within 60 minutes of arrival. Use her own written pain plan if there is one. If not, give IV morphine or hydromorphone in a weight-based dose, allowing for the oxycodone she already takes. Check pain, sedation, breathing rate, and SpO2 every 30 to 60 minutes and repeat the dose until the pain is controlled; then patient-controlled analgesia. Avoid meperidine. 2. Add acetaminophen by mouth after counting what she took at home. Ketorolac 15 to 30 mg IV every 6 hours, for no more than 5 days, only if creatinine is normal, she is not dehydrated, and the pregnancy test is negative. No steroids for pain. 3. Fluids: drinking is best. Give IV fluid only to replace a deficit or if she cannot drink, not faster than maintenance, and stop when she drinks. Too much fluid can cause lung edema and acute chest syndrome. Explain this, because she asked for IV fluids. 4. Tests: creatinine, electrolytes, liver tests and bilirubin, LDH, blood type and antibody screen, urinalysis, and a pregnancy test. Chest X-ray if she gets fever, cough, chest pain, or low oxygen. 5. Oxygen only if SpO2 is below 95%. Incentive spirometry while awake, early walking, heat packs, and a laxative with the opioid (senna each night). If admitted: enoxaparin 40 mg under the skin once daily if kidney function is normal. 6. No transfusion for pain alone. Call Hematology and the ICU at once for chest pain, new infiltrate, SpO2 below 95%, or fast breathing (acute chest syndrome), or for a sudden fall in hemoglobin. For new weakness, speech trouble, or severe headache, activate the stroke team and ask for exchange transfusion. 7. Temperature of 38.5°C or higher: blood cultures and ceftriaxone IV without delay, because her spleen probably no longer works. Check pneumococcal, meningococcal, influenza, and COVID-19 vaccines. 8. Call her hematologist today. Admit if pain is not controlled after several IV doses. Continue hydroxyurea and folic acid if blood counts allow and she is not pregnant. She uses no contraception: hydroxyurea can harm a fetus, so offer effective contraception and ask her to tell the team before planning a pregnancy. 9. At discharge: pain controlled with tablets, a written pain plan, naloxone at home with the opioid, no driving while taking it, and a visit within a week. Return at once for fever, chest pain, breathlessness, weakness, or severe headache."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Acute Vaso-occlusive Crisis (Sickle Cell Pain Crisis).",
-    "Formulate prioritized differential diagnosis for severe bone and joint pain, fatigue, and hand swelling in known sickle cell patient",
-    "Select appropriate laboratory and imaging studies for hematology & oncology",
-    "Implement evidence-based acute and long-term management strategies for Acute Vaso-occlusive Crisis (Sickle Cell Pain Crisis)."
+    "Give an individualized IV opioid within 60 minutes and reassess every 30 to 60 minutes",
+    "Look for acute chest syndrome, infection, stroke, and a fall in hemoglobin in every pain crisis",
+    "Explain why IV fluid is limited and why transfusion is not given for pain alone",
+    "Discuss hydroxyurea, pregnancy testing, and contraception with a woman of childbearing age"
   ],
   "teaching": {
     "diagnosis": "Acute Vaso-Occlusive Crisis (Sickle Cell Pain Crisis)",
-    "one_liner": "Sickled red cells obstruct microvasculature, causing severe ischemic bone and joint pain, often triggered by infection, dehydration, or cold — managed with aggressive hydration and opioid analgesia.",
+    "one_liner": "Sickled red cells obstruct microvasculature, causing severe ischemic bone and joint pain, often triggered by infection, dehydration, or cold — managed with rapid, individualized opioid analgesia and cautious hydration only to correct dehydration (avoiding fluid overload).",
     "differentials": [
       "Acute chest syndrome (if respiratory symptoms present)",
       "Osteomyelitis",
       "Septic arthritis"
     ],
     "red_flags": [
-      "Chest pain, cough, or hypoxia — suggests evolving acute chest syndrome"
+      "Chest pain, cough, or hypoxia — suggests evolving acute chest syndrome",
+      "New weakness, speech trouble, or severe headache — possible stroke",
+      "Fever of 38.5°C or higher — treat as serious infection because the spleen does not work"
     ],
     "must_ask": [
       {
@@ -176,6 +181,189 @@
         "keywords": [
           "HbSS"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 104,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 37
+    },
+    "history": [
+      {
+        "answer": "My lower back, thighs, and knees are killing me, and my hands feel swollen and puffy. I know this is another sickle cell pain crisis.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The pain is all over my lower back, both of my thighs, and both knees. It is pretty symmetric on both sides.",
+        "topic": "Location and symmetry of pain"
+      },
+      {
+        "answer": "It started suddenly yesterday morning, about 24 hours ago, and it has been getting worse and worse.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It is a deep, agonizing, throbbing ache down in the bones. It is easily a 9 out of 10.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "My hands are puffy and swollen, but there is no redness or hot feeling around my knees or back.",
+        "topic": "Joint swelling, redness, and warmth"
+      },
+      {
+        "answer": "No, I'm not stiff in the mornings. It just aches terribly all the time, day and night.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "Moving around makes the throbbing so much worse, but resting in bed still does not make it go away.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I can barely walk or put weight on my legs because the bone pain in my thighs and knees is unbearable.",
+        "topic": "Functional limitation and weight bearing"
+      },
+      {
+        "answer": "I have not had any fever or chills today or yesterday.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I did not fall, twist anything, or hear any pops. This came on by itself.",
+        "topic": "Trauma or mechanical symptoms"
+      },
+      {
+        "answer": "Yes, I have had many pain crises before because of my sickle cell disease, usually once or twice a year. This feels just like my usual severe crises.",
+        "topic": "Comparison to previous crises"
+      },
+      {
+        "answer": "I have been feeling exhausted and wiped out since this started, but my weight has been steady.",
+        "topic": "Fatigue and weight loss"
+      },
+      {
+        "answer": "No rashes, no mouth sores, no hair loss, and my eyes are not red or dry.",
+        "topic": "Systemic autoimmune symptoms"
+      },
+      {
+        "answer": "My lower back aches terribly right now, but I don't have back trouble between crises, and my heels are fine.",
+        "topic": "Back and heel pain"
+      },
+      {
+        "answer": "I had a runny nose, mild sore throat, and a cold about three days ago. I think that virus probably triggered this crisis.",
+        "topic": "Recent infection or cold"
+      },
+      {
+        "answer": "No, I have not had any chest pain, shortness of breath, or cough, but I am terrified of developing acute chest syndrome since that happened to me once before.",
+        "topic": "Respiratory symptoms and chest pain"
+      },
+      {
+        "answer": "I took my prescribed oral oxycodone and acetaminophen at home, but they have not touched the pain at all.",
+        "topic": "Response to home pain medications"
+      },
+      {
+        "answer": "I drink plenty of water when I can, but I have not had alcohol, heavy meat feasts, or any water pills.",
+        "topic": "Diet, alcohol, and diuretics"
+      },
+      {
+        "answer": "I have never had joint surgery, steroid injections, or artificial joints.",
+        "topic": "Joint injections or surgeries"
+      },
+      {
+        "answer": "I have not been sexually active recently, and I have no unusual discharge or burning when I pee.",
+        "topic": "Sexual and urinary history"
+      },
+      {
+        "answer": "I am really hoping you can start IV fluids and give me strong IV pain medicine like morphine or hydromorphone to break this cycle.",
+        "topic": "Patient ideas and expectations"
+      },
+      {
+        "answer": "I was diagnosed with Sickle Cell Disease, the homozygous HbSS type, in early childhood.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had my gallbladder removed several years ago, and I have been admitted to the hospital a few times for pain crises and once for acute chest syndrome.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take hydroxyurea 1,000 mg once a day and folic acid 1 mg once a day. I also have oxycodone and acetaminophen for when the pain is bad, but I can't remember the exact doses.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No known drug allergies. I tolerate pain medicines like morphine and acetaminophen fine.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used drugs.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink any alcohol.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I live in an apartment with my sister, and I am currently unemployed due to frequent health flare-ups.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents carried the sickle cell trait, and one of my cousins also has sickle cell disease.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period started about two weeks ago. My cycles are regular, I am not on contraception, and there is no chance of pregnancy.",
+        "topic": "Menstrual history and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Afebrile at 37.0°C; mild tachycardia with heart rate 104 bpm; blood pressure 118/74 mmHg; respiratory rate 18 breaths/min; SpO2 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Appears fatigued and in acute discomfort from pain, lying still and grimacing with movement.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor and mild scleral icterus present; no conjunctival injection.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with good air entry; no crackles, wheezes, or dullness.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular tachycardic rhythm with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse tenderness to palpation across the lower lumbar spine without midline deformity; straight-leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Diffuse tenderness over bilateral thighs and knees without joint effusion, erythema, or warmth; range of motion is intact but guarded due to pain.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Puffiness over the dorsum of both hands without erythema, warmth, or active synovitis; no nail changes or tophi.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone; motor strength is 5/5 throughout, though limited by pain during effort; sensation and reflexes intact.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Gait is slow and antalgic due to severe knee and thigh pain, but able to bear weight without falling.",
+        "maneuver": "coordination_gait",
+        "response": "pain"
       }
     ]
   }

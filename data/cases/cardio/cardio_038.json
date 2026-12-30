@@ -7,10 +7,10 @@
   "age": 56,
   "gender": "female",
   "chief_complaint": "incidental finding of irregular heartbeat (palpitations) on routine check",
-  "hpi_details": "A 56-year-old female presents to the clinic with incidental finding of irregular heartbeat (palpitations) on routine check. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to pvcs",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 56-year-old woman comes because an irregular pulse was found at a routine check-up 2 weeks ago. For about a month she has noticed occasional skipped beats or thumps that last a split second, mostly at rest and at night, and that disappear when she is active. She is tired and sleeps only about 5 hours. No fainting, chest pain or breathlessness.",
+  "ideas": "She thinks the fluttering in her chest is just caused by drinking too much coffee and stress from caring for her elderly mother.",
+  "concerns": "She is worried that her heart skipping beats means she could suddenly throw a blood clot and have a stroke like her sister had.",
+  "expectations": "She hopes to have an electrocardiogram done today to confirm her heart rhythm is safe and to be reassured that she does not need lifelong heart medicine.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -45,37 +45,40 @@
   "clinical_knowledge": {
     "topic": "Benign Premature Ventricular Contractions evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Benign Premature Ventricular Contractions is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "PVCs should be documented with ECG and, when needed, ambulatory monitoring; reassurance is appropriate only after assessing symptoms, PVC burden, and structural heart disease, with lifestyle measures or a beta-blocker considered for persistent symptoms.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "PVCs should be documented with ECG and, when needed, ambulatory monitoring; reassurance is appropriate only after assessing symptoms, PVC burden, and structural heart disease.",
+      "Beats that disappear with exercise, have one shape and make up a small share of all beats are usually benign in a normal heart.",
+      "A high burden can weaken the left ventricle over time. The risk is low below about 10%; her burden is 2.6%.",
+      "A premature beat fills the ventricle less, and the stronger beat after the pause is the thump that she feels."
     ],
     "diagnostic_clues": [
       "Chief Complaint: incidental finding of irregular heartbeat (palpitations) on routine check",
-      "Key HPI features: A 56-year-old female presents to the clinic with incidental finding of irregular heartbeat (palpitations) on routine check. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Benign PVCs.",
+      "Key HPI features: A 56-year-old woman comes because an irregular pulse was found at a routine check-up 2 weeks ago. For about a month she has noticed occasional skipped beats or thumps that last a split second, mostly at rest and at night, and that disappear when she is active. She is tired and sleeps only about 5 hours. No fainting, chest pain or breathlessness.",
+      "Objective/Exam findings: BP 120/78, HR 68 with occasional irregularity, RR 14, SpO2 99%, temperature 36.6°C. No pallor, normal thyroid, no tremor. Normal S1 and S2, no murmur, isolated premature beats followed by a pause. Lungs clear, no edema. ECG: sinus rhythm 68/min with isolated monomorphic premature ventricular complexes, QTc 424 ms. 24-hour monitor: PVC burden 2.6% (low burden: below 10%).",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Benign Premature Ventricular Contractions.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Atrial ectopics without completing a comprehensive diagnostic workup."
+      "\"An irregular pulse means atrial fibrillation and stroke risk.\" The ECG shows sinus rhythm with single ventricular beats; anticoagulation has no role.",
+      "\"Every PVC needs a drug.\" Treatment is for troublesome symptoms or a high burden.",
+      "\"It must be the coffee.\" Caffeine is only a possible trigger. Moderate intake is not proven to be the cause.",
+      "\"A normal ECG at one moment excludes PVCs.\" Isolated beats come and go, so a longer recording may be needed."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Ectopics with syncope, or a family history of sudden cardiac death."
+      "Telling her that it is only stress before the heart structure and the burden are checked.",
+      "Starting an anticoagulant for PVCs because she fears a stroke.",
+      "Giving flecainide or a similar drug without excluding coronary or structural heart disease.",
+      "Not asking about fainting, symptoms during exercise and sudden death in the family."
     ],
     "management_principles": [
-      "Document rhythm with ECG and, when needed, ambulatory monitoring; assess for structural heart disease and PVC burden before reassurance, then address triggers and consider a beta-blocker for persistent symptoms",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Document rhythm with ECG and ambulatory monitoring; assess for structural heart disease and PVC burden before reassurance.",
+      "Check potassium, magnesium, thyroid function and blood count.",
+      "Improve sleep and stress, and moderate caffeine and alcohol; no drug if symptoms are mild.",
+      "Beta-blocker for persistent troublesome symptoms.",
+      "Cardiology for a burden above about 10%, reduced ventricular function, several shapes, exercise-related beats, ventricular tachycardia or syncope."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "PVCs after a heart attack or with a reduced ejection fraction are not benign and need cardiology care.",
+      "PVCs that increase during exercise need further tests even if the resting ECG is normal.",
+      "With a very high burden, catheter ablation is an option."
     ],
     "source_refs": [
       {
@@ -85,10 +88,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of incidental finding of irregular heartbeat (palpitations) on routine check. HPI: ectopic ventricular beats.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Benign PVCs.",
-    "assessment": "Condition highly suspicious for Benign PVCs.",
-    "plan": "Document rhythm with ECG and, when needed, ambulatory monitoring. Assess for structural heart disease and PVC burden before reassurance; address triggers and consider a beta-blocker for persistent symptoms."
+    "subjective": "56F with an irregular pulse found at a check-up 2 weeks ago and about a month of brief skipped beats at rest and at night, gone with activity. No syncope, chest pain or breathlessness. Two cups of coffee a day, poor sleep, stress from work and from caring for her mother. Wine once or twice a month, never smoked, no medicines. Menopause 4 years ago. Sister had a stroke; no sudden death or cardiomyopathy in the family. She fears a clot and a stroke, and hopes to avoid lifelong medicine.",
+    "objective": "BP 120/78, HR 68 with occasional irregularity, RR 14, SpO2 99%, temperature 36.6°C. No pallor, normal thyroid, no tremor. Normal S1 and S2, no murmur, isolated premature beats followed by a pause. Lungs clear, no edema. ECG: sinus rhythm 68/min with isolated monomorphic premature ventricular complexes, QTc 424 ms. 24-hour monitor: PVC burden 2.6% (low burden: below 10%).",
+    "assessment": "Isolated monomorphic premature ventricular complexes with a low burden (2.6%), no syncope, no family history of sudden death and a normal examination: probably benign. Structural heart disease still has to be excluded with an echocardiogram. This is not atrial fibrillation, so it does not cause the kind of clot and stroke that she fears.",
+    "plan": "1. Explain the results: extra beats from the lower chambers, few in number, in a regular underlying rhythm. They are not atrial fibrillation and do not form clots, so she needs no anticoagulant or aspirin for them. 2. Echocardiogram once to confirm a normal heart before calling them benign. 3. Potassium, magnesium, TSH and blood count. 4. Work on sleep and stress, and ask about help with her mother's care. Try less coffee for a few weeks to see whether the beats decrease. 5. No drug now. If symptoms become troublesome, a beta-blocker is the first choice. Do not give flecainide or a similar drug before structural heart disease is excluded. 6. Refer to cardiology if the echocardiogram is abnormal, the burden is above about 10%, the beats have several shapes or appear with exercise, or there are runs of ventricular tachycardia. 7. Repeat the monitor and echocardiogram if the beats become more frequent or she becomes breathless. 8. Review with the results in a few weeks. Check her blood pressure and other stroke risks, because her sister had a stroke. 9. Emergency care for fainting, racing that does not stop, chest pain, or sudden weakness, facial droop or speech trouble."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Benign PVCs",
@@ -183,6 +186,193 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 68,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because the doctor at my routine health check told me my pulse was irregular, and lately I have felt an occasional skipped beat and fatigue.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like my heart skips a beat or gives a sudden thump in my chest, rather than a rapid fluttering or racing rhythm.",
+        "topic": "Palpitation character"
+      },
+      {
+        "answer": "It goes thump, thump, then a brief pause and a slightly stronger beat, happening every couple of minutes or so.",
+        "topic": "Tapping rhythm"
+      },
+      {
+        "answer": "The individual skipped beats come on out of nowhere and last just a split second each time.",
+        "topic": "Onset and termination"
+      },
+      {
+        "answer": "They noticed it at my check-up two weeks ago, but looking back, I have felt these occasional pauses for about a month, becoming slightly more noticeable recently.",
+        "topic": "Duration and course"
+      },
+      {
+        "answer": "Actually, when I walk briskly or stay active, my heartbeat feels completely regular; the skipped beats mostly happen when I am resting or sitting quietly.",
+        "topic": "Effect of exercise"
+      },
+      {
+        "answer": "I notice them more when I lie down to sleep at night or when I have had a busy, stressful day.",
+        "topic": "Triggers and positions"
+      },
+      {
+        "answer": "Resting calmly or taking slow, deep breaths sometimes helps me relax, but nothing makes them stop completely on demand.",
+        "topic": "Relieving factors"
+      },
+      {
+        "answer": "No, I have never fainted, passed out, or felt like I was about to lose consciousness.",
+        "topic": "Syncope and dizziness"
+      },
+      {
+        "answer": "No, I have not had any chest pain, tightness, or pressure.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No, I do not get short of breath, even when climbing stairs.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "I have felt more tired and worn out than usual over the past few weeks, but no weakness or fever.",
+        "topic": "Fatigue and weakness"
+      },
+      {
+        "answer": "No, I have not had any heat intolerance, excessive sweating, shaking hands, or unintended weight loss.",
+        "topic": "Thyroid symptoms"
+      },
+      {
+        "answer": "No, no bleeding, no heavy bleeding before, and my stools have been normal brown without black or red blood.",
+        "topic": "Bleeding and anemia symptoms"
+      },
+      {
+        "answer": "No, I do not get sudden headaches, profuse sweating, pale spells, or shakiness before meals.",
+        "topic": "Headache sweating and pallor"
+      },
+      {
+        "answer": "No, I have not had sudden intense panic, feelings of doom, tingling in my fingers, or rapid breathing spells.",
+        "topic": "Panic and anxiety attacks"
+      },
+      {
+        "answer": "No, I have not had a cold, flu, fever, or any viral illness recently.",
+        "topic": "Recent fever or infection"
+      },
+      {
+        "answer": "I drink about two cups of brewed coffee each morning and do not drink energy drinks.",
+        "topic": "Caffeine intake"
+      },
+      {
+        "answer": "I have been under quite a bit of pressure at work lately and have only been sleeping around five hours a night.",
+        "topic": "Stress and sleep habits"
+      },
+      {
+        "answer": "I figured the little skipped beats were just from drinking too much coffee and being stressed out caring for my elderly mom.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "I'm scared that my heart skipping like this means a clot could travel to my brain and give me a stroke like my sister had.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can run a heart trace today to confirm it's safe and reassure me that I don't need to go on heart medications.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have no history of high blood pressure, diabetes, thyroid issues, or heart conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery, and I have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications, over-the-counter cold drugs, diet pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having perhaps one glass of wine once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my husband and grown daughter.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My sister had a stroke, but no one in my family has died suddenly at a young age or had a heart attack or a weak heart muscle.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through menopause four years ago and have had no vaginal bleeding since.",
+        "topic": "Menstrual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable middle-aged woman in no acute cardiopulmonary distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 68 beats per minute with occasional irregularity, respiratory rate 14 breaths per minute, body temperature 36.6°C, oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Pink conjunctivae without pallor; anicteric sclerae bilaterally.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils equal and reactive; no exophthalmos, lid lag, or abnormal eye signs.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size and texture, without palpable nodules, goiter, or tenderness.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No resting or postural tremor seen in outstretched hands.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with no murmurs, gallops, or friction rubs; occasional isolated premature beats heard with compensatory pauses.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally throughout all lung fields without wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial pulses are symmetrical and full, with occasional missed beats noted during prolonged palpation.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema on either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

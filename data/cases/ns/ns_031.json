@@ -6,48 +6,51 @@
   "patient_name": "Mr. Hall",
   "age": 35,
   "gender": "male",
-  "chief_complaint": "progressive bitemporal hemianopsia and headaches",
-  "hpi_details": "A 35-year-old male presents to the clinic with progressive bitemporal hemianopsia and headaches. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to a pituitary tumor",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "gradual loss of side vision and headaches",
+  "hpi_details": "35M with 2 months of gradual, painless, constant loss of the outer side vision in both eyes; central vision is clear. He bumps into door frames and people and has stopped driving. Constant dull pressure over the forehead and temples, worse in the morning; acetaminophen helps little. For a few months he has been very tired and his sex drive has dropped. No sudden severe headache, double vision, nipple discharge, change in ring or shoe size, or cold or heat sensitivity.",
+  "ideas": "He thinks his blurred peripheral vision and headaches are caused by severe eye strain and an outdated glasses prescription from staring at dual computer monitors.",
+  "concerns": "He is worried that he is gradually going blind and will lose his driver's license, leaving him unable to commute to his job.",
+  "expectations": "He hopes to be referred to an eye specialist and get a prescription for stronger corrective lenses today.",
   "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "medications": "None regularly; occasional acetaminophen for headache",
+  "social_hx": "Office accountant, lives with his wife; never smoked; one or two beers every couple of weeks",
   "clinical_knowledge": {
-    "topic": "Pituitary Adenoma evaluation and management",
+    "topic": "Suspected Pituitary Adenoma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Pituitary Adenoma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Pituitary Adenoma: Brain MRI, hormone panel, transsphenoidal resection, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Loss of both outer visual fields means a lesion at the optic chiasm; a pituitary adenoma is the most common cause in adults.",
+      "Prolactin before surgery: a prolactinoma is treated first with a dopamine agonist, even with vision loss.",
+      "A large tumor also presses on the normal gland, so test cortisol, thyroid, growth, and sex hormones.",
+      "Most other adenomas that press on the chiasm need transsphenoidal surgery."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: progressive bitemporal hemianopsia and headaches",
-      "Key HPI features: A 35-year-old male presents to the clinic with progressive bitemporal hemianopsia and headaches. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Pituitary Adenoma.",
+      "Chief Complaint: gradual loss of side vision and headaches",
+      "Key HPI features: 35M with 2 months of gradual, painless, constant loss of the outer side vision in both eyes; central vision is clear. He bumps into door frames and people and has stopped driving. Constant dull pressure over the forehead and temples, worse in the morning; acetaminophen helps little. For a few months he has been very tired and his sex drive has dropped. No sudden severe headache, double vision, nipple discharge, change in ring or shoe size, or cold or heat sensitivity.",
+      "Objective/Exam findings: Vitals normal (BP 120/80, HR 72). Visual acuity 20/20 in both eyes. Confrontation testing: loss of both outer (temporal) fields. Pupils equal and reactive, no afferent defect. Optic discs sharp. Eye movements full, no ptosis. No features of acromegaly. Thyroid normal. Strength, sensation, and gait normal. No MRI, hormone tests, or formal visual fields yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Pituitary Adenoma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Craniopharyngioma without completing a comprehensive diagnostic workup."
+      "\"20/20 means the eyes are fine.\" Acuity tests only the center; he has lost both sides.",
+      "\"A mildly raised prolactin proves a prolactinoma.\" A tumor pressing on the stalk also raises it, and a very high level can read falsely low.",
+      "\"No papilledema rules out a tumor.\" Chiasm compression often leaves the discs normal early on.",
+      "\"Low sex drive is just stress.\" With field loss it points to the pituitary."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rapid vision loss."
+      "Prescribing new glasses or booking a routine eye visit without testing the visual fields.",
+      "Giving levothyroxine before cortisol has been checked and replaced.",
+      "Operating without a prolactin result.",
+      "Missing pituitary apoplexy: sudden headache, vision loss, double vision, and collapse."
     ],
     "management_principles": [
-      "Plan for Pituitary Adenoma: Brain MRI, hormone panel, transsphenoidal resection",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "MRI within days and referral now to neurosurgery, endocrinology, and neuro-ophthalmology.",
+      "Full hormone panel today, with prolactin diluted if the tumor is large.",
+      "Cabergoline first for a prolactinoma; transsphenoidal surgery for other compressing tumors.",
+      "Hydrocortisone before levothyroxine when both are low.",
+      "No driving; emergency care for sudden headache or vision loss."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A small adenoma without symptoms or hormone excess is watched with MRI; field loss is not.",
+      "Drugs such as antipsychotics and metoclopramide, and low thyroid function, also raise prolactin.",
+      "In a woman, a pregnancy test and pregnancy plans come before drug treatment."
     ],
     "source_refs": [
       {
@@ -57,24 +60,30 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of progressive bitemporal hemianopsia and headaches. HPI: optic chiasm compression by pituitary tumor.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Pituitary Adenoma.",
-    "assessment": "Condition highly suspicious for Pituitary Adenoma.",
-    "plan": "Plan for Pituitary Adenoma: Brain MRI, hormone panel, transsphenoidal resection. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "35M accountant with 2 months of worsening loss of side vision in both eyes and a constant dull headache, worse in the morning, plus a few months of fatigue and low sex drive. Stopped driving because he cannot see cars beside him. No eye pain, floaters, double vision, nipple discharge, or growth of hands or feet. Healthy, no regular drugs, no allergies, no family history of brain or hormone tumors. Asks for an eye referral and stronger glasses.",
+    "objective": "Vitals normal (BP 120/80, HR 72). Visual acuity 20/20 in both eyes. Confrontation testing: loss of both outer (temporal) fields. Pupils equal and reactive, no afferent defect. Optic discs sharp. Eye movements full, no ptosis. No features of acromegaly. Thyroid normal. Strength, sensation, and gait normal. No MRI, hormone tests, or formal visual fields yet.",
+    "assessment": "Suspected pituitary adenoma pressing on the optic chiasm: loss of both temporal fields points to the chiasm, and fatigue with low sex drive suggests hormone deficiency or a high prolactin. In a man a prolactinoma is often large when found, and it is treated with tablets first, so prolactin decides the next step. Craniopharyngioma, meningioma, and aneurysm near the chiasm are alternatives; MRI must exclude an aneurysm before any surgery. Vision is already affected, so this is urgent.",
+    "plan": "1. Pituitary-protocol MRI with contrast within a few days. Same day if vision is falling quickly, or if there is a sudden severe headache or double vision. 2. Blood tests today: prolactin, 8 AM cortisol with ACTH, free T4 with TSH, IGF-1, LH, FSH, morning testosterone, and sodium. Ask the lab to dilute the prolactin sample if the tumor is large and the level is only mildly raised, because a very high level can read falsely low (hook effect). 3. Call neurosurgery, endocrinology, and neuro-ophthalmology now, with formal visual fields and OCT of the optic nerves this week and before any treatment. 4. Cortisol comes first: if it is low and he is well, start hydrocortisone (usually 15-20 mg a day by mouth in 2-3 doses) before any levothyroxine, since thyroid hormone alone can bring on an adrenal crisis. Vomiting, faintness, or low blood pressure may already be an adrenal crisis: hydrocortisone 100 mg IV and saline in the emergency department at once, without waiting for the result. 5. If prolactin is clearly high (usually above 200 ng/mL with a large tumor): cabergoline 0.25-0.5 mg by mouth twice a week with food, raised by endocrinology by prolactin level. It is the first treatment even with vision loss. Repeat visual fields within 1-2 weeks; if vision does not improve or gets worse, surgery. 6. Before cabergoline, ask about gambling, compulsive behavior, and mental illness, and about heart valve disease. Warn him and his wife about nausea, dizziness on standing, and changes in behavior. 7. If prolactin does not fit a prolactinoma: transsphenoidal surgery to free the chiasm, planned by the pituitary team within weeks, with cortisol checked and steroid cover arranged first. 8. Glasses: explain that central vision is 20/20 and that the missing sides come from pressure behind the eyes, so stronger lenses will not help and should not delay the scan. 9. No driving until formal visual fields meet the state rule and the specialist agrees. Give a work and commuting note. 10. Ask whether he wants children: low hormones can lower fertility, and testosterone treatment suppresses sperm. Do not start testosterone before prolactin is back. 11. Emergency department at once for a sudden severe headache, fast vision loss, double vision, vomiting, fainting, or drowsiness: pituitary apoplexy, treated with hydrocortisone 100 mg IV and urgent neurosurgical review. 12. We phone him with the blood results within 2 days and see him again within 1 week."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Pituitary Adenoma",
-    "Select appropriate diagnostic workup for Pituitary Adenoma",
-    "Implement evidence-based management plan: Brain MRI, hormone panel, transsphenoidal resection"
+    "Take a history of side vision loss and ask about sex drive, fatigue, and other hormone symptoms",
+    "Localize loss of both temporal fields to the optic chiasm",
+    "Order MRI and a full hormone panel, with prolactin deciding between tablets and surgery",
+    "Explain why new glasses will not help, and give clear driving and emergency advice"
   ],
   "teaching": {
-    "diagnosis": "Pituitary Adenoma",
-    "one_liner": "A pituitary tumor compressing the optic chiasm, causing progressive bitemporal vision loss and headaches.",
+    "diagnosis": "Suspected Pituitary Adenoma",
+    "one_liner": "Gradual loss of both outer visual fields with headache, fatigue, and low sex drive suggests a pituitary tumor on the optic chiasm; prolactin and MRI decide between tablets and surgery.",
     "differentials": [
-      "Craniopharyngioma"
+      "Craniopharyngioma",
+      "Meningioma near the sella",
+      "Aneurysm near the optic chiasm",
+      "Glaucoma"
     ],
     "red_flags": [
-      "Rapid vision loss"
+      "Fast loss of vision — chiasm at risk of lasting damage; same-day MRI and neurosurgery",
+      "Sudden severe headache with double vision or collapse — pituitary apoplexy; IV hydrocortisone and emergency care",
+      "Low blood pressure, vomiting, or low sodium — cortisol deficiency; treat before waiting for results"
     ],
     "must_ask": [
       {
@@ -93,7 +102,7 @@
       },
       {
         "objective": "Hormonal symptoms",
-        "say": "Any changes in your sex drive, erections, or breast discharge?",
+        "say": "Have you noticed any change in your sex drive, erections, or energy, or any discharge from your nipples?",
         "domains": [
           "associated_symptoms"
         ]
@@ -107,10 +116,196 @@
       },
       {
         "objective": "Prior diagnosis",
-        "say": "Have you been told about a pituitary tumor before?",
+        "say": "Have you ever had a thyroid, hormone, or eye problem before?",
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/80",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because I've been having trouble seeing things off to both sides, and I keep having these dull headaches.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about two months ago very gradually, and my side vision has been getting progressively worse since then.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It affects both of my eyes on the outer sides; when I cover one eye at a time, I still can't see things on the outside edge.",
+        "topic": "Laterality and both eyes"
+      },
+      {
+        "answer": "No, it does not come and go. The vision loss is constant throughout the entire day.",
+        "topic": "Duration and persistence"
+      },
+      {
+        "answer": "The center of my vision is clear, but it feels like I'm wearing blinders because the outer side edges are completely missing.",
+        "topic": "Pattern of vision loss"
+      },
+      {
+        "answer": "Straight ahead is clear whether I look close up or far away. It's only the sides that are missing.",
+        "topic": "Near and distant vision"
+      },
+      {
+        "answer": "No glare or halos around lights, but driving at night is scary because I cannot see other cars in my peripheral vision.",
+        "topic": "Glare and night vision"
+      },
+      {
+        "answer": "No, I haven't seen any floating specks, bright flashes of light, or dark curtains over my eyes.",
+        "topic": "Floaters flashes and curtains"
+      },
+      {
+        "answer": "No, I haven't experienced any double vision.",
+        "topic": "Double vision"
+      },
+      {
+        "answer": "No, my eyelids haven't been drooping, and I have no trouble chewing or swallowing food.",
+        "topic": "Drooping eyelids or weakness"
+      },
+      {
+        "answer": "No, my eyes don't hurt at all, even when I look around, and they haven't been red.",
+        "topic": "Eye pain and redness"
+      },
+      {
+        "answer": "It is a constant, dull aching pressure across my forehead and temples, worse in the morning, but my temples are not tender to the touch.",
+        "topic": "Headache and temple tenderness"
+      },
+      {
+        "answer": "No weakness or numbness in my arms or legs, and no slurred speech or dizziness.",
+        "topic": "Limb weakness or numbness"
+      },
+      {
+        "answer": "No, I have never had any head injuries or trauma to my eyes.",
+        "topic": "Head or eye trauma"
+      },
+      {
+        "answer": "No, I don't have diabetes or high blood pressure, and my last routine checkup was normal.",
+        "topic": "Diabetes and blood pressure"
+      },
+      {
+        "answer": "No history of heart conditions, palpitations, or problems with the arteries in my neck.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No, I don't have severe nearsightedness, glaucoma, or cataracts, and I've never had eye surgery.",
+        "topic": "Prior eye conditions"
+      },
+      {
+        "answer": "No, I do not take steroids, hydroxychloroquine, or any antibiotics for tuberculosis.",
+        "topic": "Medications affecting vision"
+      },
+      {
+        "answer": "No one in my family has glaucoma, macular degeneration, or unexplained vision problems.",
+        "topic": "Family eye history"
+      },
+      {
+        "answer": "I've bumped into door frames and pedestrians on the street recently, and I had to stop driving because changing lanes was too dangerous.",
+        "topic": "Daily life impact"
+      },
+      {
+        "answer": "I've been feeling unusually worn out and fatigued lately, and my sex drive has dropped noticeably over the last few months.",
+        "topic": "Hormonal symptoms and fatigue"
+      },
+      {
+        "answer": "My ring and shoe sizes are the same, and I haven't had nipple discharge, voice changes, or sensitivity to cold or heat.",
+        "topic": "Other endocrine symptoms"
+      },
+      {
+        "answer": "I thought my glasses prescription had just worn off or that staring at two computer monitors all day was straining my side vision.",
+        "topic": "Thoughts on the cause"
+      },
+      {
+        "answer": "I'm terrified that I'm losing my eyesight completely and won't be able to drive my car to work anymore.",
+        "topic": "Worries and concerns"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or stays in the hospital.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, just an occasional acetaminophen tablet for the headaches, which doesn't help much.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink alcohol socially, usually one or two beers every couple of weeks.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents are healthy in their 60s, and there's no family history of brain tumors or endocrine disorders.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/80 mmHg, heart rate 72 beats per minute, respiratory rate 16 breaths per minute, temperature 36.6 degrees Celsius, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears well-nourished, alert, and oriented, with normal facial features and no signs of acromegaly.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae are non-icteric and conjunctivae are pink without injection or discharge.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Visual acuity is 20/20 in both eyes, but confrontation visual field testing reveals a clear bitemporal hemianopsia; pupils are equal, round, and briskly reactive with no afferent pupillary defect, and fundoscopic exam shows sharp optic disc margins with no papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Extraocular eye movements are intact without diplopia, nystagmus, or ptosis, and facial sensation and movements are symmetric.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone with 5/5 strength throughout all upper and lower muscle groups bilaterally.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and pinprick sensation bilaterally without dermatomal sensory deficits.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal finger-to-nose testing, smooth rapid alternating movements, and steady tandem gait.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, mobile on swallowing, and free of palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
       }
     ]
   }

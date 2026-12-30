@@ -1,0 +1,376 @@
+{
+  "id": "pulm_046",
+  "system": "pulmonology",
+  "difficulty": "advanced",
+  "eval_template": "history_taking",
+  "patient_name": "Ms. Lee",
+  "age": 66,
+  "gender": "female",
+  "care_setting": "outpatient_clinic",
+  "chief_complaint": "dry cough for 2 months; here for her biopsy results",
+  "hpi_details": "66F, never smoker, comes with her daughter Sarah for biopsy results. Dry cough for 2 months. CT one week ago: 4.5 cm mass in the right upper lobe, pleural effusion, and several bone lesions in the thoracic spine, which means stage IV disease. The biopsy shows adenocarcinoma; the gene test shows an EGFR exon 19 deletion. For 1-2 weeks she has had a dull ache in the mid-back and is winded on stairs. She lost 5 pounds in a month. No leg weakness, numbness, bladder or bowel trouble, fever, or blood. Very anxious and sleeping badly. Her first question: 'Is it cancer? How long do I have?'",
+  "ideas": "suspects the news is bad because the clinic requested she bring a family member to this appointment",
+  "concerns": "worried about how much time she has left and whether she will suffer or be a burden to her daughter",
+  "expectations": "wants honest answers about her diagnosis and to know if any treatments are available",
+  "pmh": "Healthy, no lung disease or earlier cancer. Appendectomy in college. No drug allergies. Her older sister died of breast cancer.",
+  "medications": "Daily multivitamin and vitamin D",
+  "social_hx": "never-smoker, retired school teacher, lives with her daughter",
+  "available_results": [
+    {
+      "collected_at": "1 week ago",
+      "flag": "abnormal",
+      "id": "res_01",
+      "reference_range": "",
+      "specimen": "imaging",
+      "test": "Chest and Abdomen CT",
+      "unit": "",
+      "value": "Right upper lobe mass (4.5 cm) with malignant-appearing pleural effusion and multiple osteolytic lesions in the thoracic spine."
+    },
+    {
+      "collected_at": "4 days ago",
+      "flag": "positive",
+      "id": "res_02",
+      "reference_range": "",
+      "specimen": "tissue",
+      "test": "Lung Biopsy Pathology",
+      "unit": "",
+      "value": "Invasive adenocarcinoma of the lung."
+    },
+    {
+      "collected_at": "2 days ago",
+      "flag": "positive",
+      "id": "res_03",
+      "reference_range": "",
+      "specimen": "tissue",
+      "test": "Molecular Testing (EGFR)",
+      "unit": "",
+      "value": "Exon 19 deletion detected."
+    }
+  ],
+  "clinical_knowledge": {
+    "boundaries_and_exceptions": [
+      "If the patient explicitly states they do not want to know the prognosis or exact diagnosis details, respect their wishes and ask who should receive the information.",
+      "Targeted therapy eligibility depends strictly on specific molecular profiling; not all non-smokers or adenocarcinomas will have actionable mutations."
+    ],
+    "common_misconceptions": [
+      "Assuming that a never-smoker cannot have lung cancer, leading to delayed diagnosis.",
+      "Believing that stage IV lung cancer always means an immediate, rapid decline without viable treatment options.",
+      "Giving a specific, rigid timeline (e.g., 'you have 6 months to live') without explaining the variability and the impact of targeted treatments."
+    ],
+    "core_concepts": [
+      "Breaking bad news requires a structured approach like the SPIKES protocol to assess the patient's readiness, provide information clearly, and respond to emotions.",
+      "Never-smokers, particularly East Asian females, have a higher incidence of EGFR mutations in non-small cell lung cancer (NSCLC), which fundamentally changes the treatment paradigm.",
+      "Stage IV NSCLC is generally considered incurable, but targeted therapies such as osimertinib can provide significant progression-free and overall survival benefits with a good quality of life.",
+      "Prognostication should be individualized, avoiding overly precise numbers early on, while acknowledging the uncertainty and focusing on manageable milestones."
+    ],
+    "dangerous_errors": [
+      "Sending her home without a spine MRI although she has new back pain and thoracic bone lesions.",
+      "Giving the diagnosis bluntly without first asking what she knows and wants to know.",
+      "Leaving out that a targeted tablet exists, so that she loses hope without reason.",
+      "Starting immunotherapy first in an EGFR-positive cancer."
+    ],
+    "diagnostic_clues": [
+      "Persistent unexplained cough in a healthy never-smoker",
+      "CT showing primary lung mass with pleural effusion and osteolytic bone lesions (Stage IV)",
+      "Biopsy confirming adenocarcinoma with EGFR exon 19 deletion"
+    ],
+    "management_principles": [
+      "Use the SPIKES steps (Setting, Perception, Invitation, Knowledge, Empathy, Strategy/Summary) to give the diagnosis.",
+      "Spine MRI today or tomorrow; emergency care for leg weakness or bladder trouble.",
+      "Oncologist within 3 days; explain that the cancer is not curable but is treatable with osimertinib, with or without chemotherapy.",
+      "Brain MRI, ECG, and blood tests with calcium around the start of treatment.",
+      "Begin palliative care early, together with cancer treatment."
+    ],
+    "source_refs": [
+      {
+        "title": "NCCN Clinical Practice Guidelines in Oncology: Non-Small Cell Lung Cancer",
+        "url": "https://www.nccn.org/professionals/physician_gls/pdf/nscl.pdf"
+      },
+      {
+        "title": "ESMO Clinical Practice Guidelines: Metastatic Non-Small-Cell Lung Cancer",
+        "url": "https://www.esmo.org/guidelines/lung-and-chest-tumours/metastatic-non-small-cell-lung-cancer"
+      }
+    ],
+    "topic": "Metastatic EGFR-mutant Lung Adenocarcinoma evaluation and management"
+  },
+  "reference_soap": {
+    "assessment": "Stage IV lung adenocarcinoma with an EGFR exon 19 deletion. It cannot be cured, but it can often be controlled for years with targeted treatment. New back ache with tenderness over known thoracic bone lesions means a painful spinal metastasis with a risk of fracture or cord compression; there is no nerve sign today. The effusion explains the breathlessness on stairs; a clot must be considered if this gets worse. She now knows the diagnosis and that it cannot be cured, and has support from her daughter. Severe anxiety is an expected reaction, but it needs follow-up.",
+    "objective": "BP 124/78, HR 82, RR 16, Temp 36.6°C, SpO2 97% on room air. Alert, tearful, anxious. No enlarged nodes. Dullness and reduced breath sounds at the right base, in keeping with the effusion. Mild tenderness over the mid-thoracic spine. Strength 5/5 in arms and legs, sensation normal. Calves not tender. CT: 4.5 cm right upper-lobe mass, effusion, lytic thoracic spine lesions. Biopsy: adenocarcinoma. EGFR exon 19 deletion detected.",
+    "plan": "1. Told her the diagnosis step by step (SPIKES): asked what she knew and wanted to know, gave a warning, said 'It is lung cancer, and it has spread to the bones', and stopped for her feelings before the treatment. 2. MRI of the whole spine today or tomorrow because of the new back ache, tenderness, and bone lesions. No heavy lifting or bending until the result. Radiation oncology and spine surgery look at the result the same day. 3. Weak or numb legs, trouble walking, or loss of bladder or bowel control: call 911. Emergency MRI, dexamethasone 16 mg at once, and surgery or radiation. 4. Medical oncology visit within 3 days. Brain MRI with contrast and PET/CT before or soon after the start; treatment should not wait long for them. 5. Osimertinib 80 mg by mouth once daily is the core treatment. Explain the choice with the oncologist: alone, or with pemetrexed and carboplatin, which gave longer survival in a trial but more side effects. Her memory of her sister's chemotherapy matters here. 6. Before the first tablet: ECG for the QT interval, potassium and magnesium, echocardiogram, CBC, creatinine, liver tests, and calcium because of the bone lesions. Avoid St. John's wort. 7. Explain side effects: rash, dry skin, diarrhea, sore mouth, and nail changes are common. New breathlessness, dry cough, or fever can be lung inflammation: stop the tablet and call the same day. 8. No immunotherapy as first treatment: it works poorly in this type, and osimertinib after it can cause severe lung inflammation. 9. Bones: zoledronic acid or denosumab after a dental check, with calcium and vitamin D. Radiation if the pain or MRI needs it. 10. Back pain: acetaminophen 1,000 mg up to three times daily; call if it is not enough, and a small dose of an opioid with a laxative will be added. Fluid around the lung: drain it if she becomes breathless. 11. Question about time: 'I can't give you an exact number. It cannot be cured, but with these tablets many people live for years, and some do not do as well. Next spring is a realistic hope, and we will plan for it.' Give trial figures only if she asks. 12. Palliative care visit within 2-3 weeks alongside the cancer treatment, for pain, sleep, worry, and planning. Ask who should decide for her if she cannot. Offer a social worker, her church contacts, and support for Sarah. 13. Written summary and one phone number. A nurse calls tomorrow; visit here in 1 week. Call 911 also for sudden breathlessness, chest pain, a seizure, or coughing up more than a tablespoon of blood. Same day: one swollen leg, confusion, or severe thirst.",
+    "subjective": "66F, never smoker, here with her daughter for biopsy results after 2 months of dry cough. New dull mid-back ache for 1-2 weeks, breathless on stairs, 5 pounds lost in a month. No weakness, numbness, or bladder or bowel trouble. Asks 'Is it cancer? How long do I have?' Wants the honest truth with her daughter present. Fears suffering like her sister during chemotherapy and becoming a burden. Hopes to see her grandson graduate next spring."
+  },
+  "learning_objectives": [
+    "Demonstrate breaking bad news using the SPIKES protocol",
+    "Explain the implications of a targetable mutation (EGFR) in advanced lung cancer in plain language",
+    "Address patient fears and prognostic questions empathetically without providing rigid timelines",
+    "Incorporate family members into difficult clinical conversations appropriately"
+  ],
+  "teaching": {
+    "diagnosis": "Metastatic EGFR-mutant Lung Adenocarcinoma",
+    "differentials": [
+      "Pulmonary tuberculosis",
+      "Metastatic malignancy from another primary site",
+      "Fungal pneumonia"
+    ],
+    "must_ask": [
+      {
+        "domains": [
+          "ideas",
+          "opening"
+        ],
+        "keywords": [
+          "understand",
+          "results",
+          "condition"
+        ],
+        "objective": "Assess patient's current understanding (SPIKES - Perception)",
+        "say": "Before we look at the results, could you tell me what you understand about your lung condition so far?"
+      },
+      {
+        "domains": [
+          "expectations",
+          "opening"
+        ],
+        "keywords": [
+          "details",
+          "picture",
+          "prefer",
+          "kind",
+          "person"
+        ],
+        "objective": "Determine information preferences (SPIKES - Invitation)",
+        "say": "Are you the kind of person who likes to know all the medical details, or would you prefer just the big picture?"
+      },
+      {
+        "domains": [
+          "concerns",
+          "expectations"
+        ],
+        "keywords": [
+          "exact",
+          "number",
+          "treatments",
+          "discussing"
+        ],
+        "objective": "Address the direct prognosis question empathetically",
+        "say": "You asked about time. While it is hard to give an exact number, are you open to discussing how our new treatments can help?"
+      },
+      {
+        "domains": [
+          "associated_symptoms",
+          "progression"
+        ],
+        "keywords": [
+          "pain",
+          "weight",
+          "loss",
+          "shortness"
+        ],
+        "objective": "Assess physical symptoms of the advanced disease",
+        "say": "Since your cough started, have you noticed any new back pain, shortness of breath, or unintended weight loss?"
+      },
+      {
+        "domains": [
+          "family_hx",
+          "living_work"
+        ],
+        "keywords": [
+          "daughter",
+          "family",
+          "coping",
+          "illness",
+          "glad"
+        ],
+        "objective": "Explore the patient's support system",
+        "say": "I am glad your daughter is here. How have you and your family been coping with your illness recently?"
+      }
+    ],
+    "one_liner": "A never-smoker presenting with advanced lung cancer carrying an EGFR mutation, requiring empathetic disclosure and an explanation of targeted therapy.",
+    "red_flags": [
+      "New back pain, leg weakness, or bladder or bowel trouble — spinal cord compression, MRI at once",
+      "Worsening breathlessness — growing effusion, clot in the lung, or lung inflammation from osimertinib",
+      "Headache, seizure, or confusion — brain metastases or high calcium",
+      "Severe pain or fast weight loss — needs palliative care within days"
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 82,
+      "rr": 16,
+      "spo2": 97,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "Doctor, I'm here to get my lung biopsy results. Please be honest with me, is it cancer? How long do I have?",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Yes, this is my daughter Sarah. I asked her to be here with me today so we can hear everything together.",
+        "topic": "Support person present"
+      },
+      {
+        "answer": "The waiting has been agonizing, and I haven't slept well at all. My stomach has been in knots thinking about what this could mean.",
+        "topic": "Waiting for results"
+      },
+      {
+        "answer": "About two months ago, I developed a persistent dry cough that wouldn't go away. My doctor ordered a chest CT scan, and they told me there was a spot on my lung that needed a needle biopsy.",
+        "topic": "Reason for biopsy"
+      },
+      {
+        "answer": "It has been a dry, hacking cough for about two months. I haven't coughed up any phlegm or blood.",
+        "topic": "Cough characteristics"
+      },
+      {
+        "answer": "The doctor who ordered the biopsy told me there was a four-centimeter spot in my right lung and some fluid, and that I needed a biopsy to know for sure. They didn't give me any definitive answers.",
+        "topic": "Previous doctor explanations"
+      },
+      {
+        "answer": "When your clinic called and asked me to bring a family member, my heart sank. I'm terrified that it's cancer and that I might not have much time left.",
+        "topic": "Suspicions and biggest fear"
+      },
+      {
+        "answer": "My cough is about the same, but over the last week or two, I've noticed a dull ache in my mid-back and I feel a little winded when climbing stairs.",
+        "topic": "Recent symptom changes"
+      },
+      {
+        "answer": "I've lost about five pounds over the past month because my appetite dropped from worrying so much.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "I want the honest truth and the full picture, including whatever treatment options we have. You don't have to overwhelm me with tiny numbers right away, but please don't sugarcoat anything.",
+        "topic": "Information preference"
+      },
+      {
+        "answer": "I want to hear it directly with my daughter right now. She helps me manage my affairs, and we don't keep secrets from each other.",
+        "topic": "Sharing news with family"
+      },
+      {
+        "answer": "Yes, doctor. As terrifying as it is, not knowing is worse. I am ready to hear what the biopsy showed.",
+        "topic": "Readiness for results"
+      },
+      {
+        "answer": "My older sister passed away from breast cancer ten years ago, and watching her suffer through chemotherapy was heartbreaking. That memory really frightens me.",
+        "topic": "Past experience with serious illness"
+      },
+      {
+        "answer": "I am retired, so I don't work, and I have a modest pension and good health insurance. My daughter has her own life, and my biggest dread is becoming a heavy burden on her.",
+        "topic": "Caregiving and financial situation"
+      },
+      {
+        "answer": "My daughter is my main pillar of support, and my neighbors and church friends check in on me regularly.",
+        "topic": "Support system"
+      },
+      {
+        "answer": "I usually pray, tend to my garden, or talk to my daughter when I'm stressed. I've never been treated for depression or anxiety before, though right now I'm naturally quite anxious.",
+        "topic": "Stress coping and mental health"
+      },
+      {
+        "answer": "My faith is important to me, and more than anything, I want to maintain my dignity and quality of life. My grandson is graduating from high school next spring, and I desperately hope to be there.",
+        "topic": "Personal values and goals"
+      },
+      {
+        "answer": "I get slightly breathless if I walk up a steep hill or climb a flight of stairs, but resting quietly I breathe okay. I don't have sharp chest pain.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "I have that dull ache in my mid-back, but my legs feel strong and I have no numbness, tingling, or trouble with my bladder or bowels.",
+        "topic": "Neurologic symptoms"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I've been fortunate to be healthy my whole life. I've never had asthma, pneumonia, high blood pressure, or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was in college, but other than giving birth to my daughter, I've never been hospitalized.",
+        "topic": "Past surgeries"
+      },
+      {
+        "answer": "I don't take any prescription medications, just a daily multivitamin and vitamin D supplement.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked a single cigarette in my life, and my late husband didn't smoke either.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I might have half a glass of red wine on special occasions or holidays, and I've never used recreational drugs.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "I was an elementary school teacher for thirty-five years before retiring. I now live in a quiet single-story home with my daughter.",
+        "topic": "Occupation and home life"
+      },
+      {
+        "answer": "My father died of a stroke in his late seventies, and my mother had arthritis. As I mentioned, my sister had breast cancer, but there is no lung cancer in our family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, heart rate 82 bpm, respiratory rate 16 breaths/min, temperature 36.6 C, oxygen saturation 97% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented, sitting upright beside her daughter, appearing visibly anxious and tearful but in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymphadenopathy bilaterally.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest excursion without retractions; no anterior or lateral chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion at the right lung base; resonant over all other lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased breath sounds at the right lung base; clear vesicular breath sounds throughout the left lung and upper right lung.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm and normal rate, normal S1 and S2, no audible murmurs or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild focal tenderness on percussion and palpation over the mid-thoracic spinous processes without deformity.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal 5/5 motor strength in all muscle groups of the bilateral upper and lower extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and pinprick sensation across all dermatomes bilaterally.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pedal or pretibial edema bilaterally; calves are supple and non-tender.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      }
+    ]
+  }
+}

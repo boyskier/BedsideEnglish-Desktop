@@ -1,0 +1,1342 @@
+{
+  "python_source": "app/analysis/stats_engine.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"items": [
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "articles",
+          "key": "a",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 4,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "b",
+          "seen_count": 7,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 3,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "mastered",
+          "category": "articles",
+          "key": "c",
+          "seen_count": 9,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 5,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "everyday",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "d",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "pronunciation",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "pronunciation_stress",
+          "key": "e",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "pronunciation",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "observed",
+          "category": "pronunciation_vowel",
+          "key": "f",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "listening",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "articles",
+          "key": "g",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        }
+      ]},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_full_mix",
+      "output_canon": "{\"new\":2,\"learning\":2,\"mastered\":1,\"active\":4,\"total\":5,\"leech\":2}"
+    },
+    {
+      "args": {"items": []},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_empty",
+      "output_canon": "{\"new\":0,\"learning\":0,\"mastered\":0,\"active\":0,\"total\":0,\"leech\":0}"
+    },
+    {
+      "args": {"items": [{
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "everyday",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "d",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }]},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_everyday_counted",
+      "output_canon": "{\"new\":0,\"learning\":1,\"mastered\":0,\"active\":1,\"total\":1,\"leech\":0}"
+    },
+    {
+      "args": {"items": [{
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "pronunciation",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "pronunciation_stress",
+        "key": "e",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }]},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_pronunciation_counted",
+      "output_canon": "{\"new\":1,\"learning\":0,\"mastered\":0,\"active\":1,\"total\":1,\"leech\":0}"
+    },
+    {
+      "args": {"items": [{
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "pronunciation",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "observed",
+        "category": "pronunciation_vowel",
+        "key": "f",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }]},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_observed_excluded",
+      "output_canon": "{\"new\":0,\"learning\":0,\"mastered\":0,\"active\":0,\"total\":0,\"leech\":0}"
+    },
+    {
+      "args": {"items": [{
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "listening",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "articles",
+        "key": "g",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }]},
+      "fn": "error_item_stats",
+      "project": "",
+      "id": "stats_untracked_domain_excluded",
+      "output_canon": "{\"new\":0,\"learning\":0,\"mastered\":0,\"active\":0,\"total\":0,\"leech\":0}"
+    },
+    {
+      "args": {"item": {
+        "lapses": 4,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "is_leech",
+      "project": "",
+      "id": "leech_active_over_threshold",
+      "output_canon": "true"
+    },
+    {
+      "args": {"item": {
+        "lapses": 3,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "is_leech",
+      "project": "",
+      "id": "leech_below_threshold",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {
+        "lapses": 9,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "mastered",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "is_leech",
+      "project": "",
+      "id": "leech_mastered_never",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {
+        "lapses": 9,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "observed",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "is_leech",
+      "project": "",
+      "id": "leech_observed_never",
+      "output_canon": "false"
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "progress_dots",
+      "project": "",
+      "id": "dots_zero_streak",
+      "output_canon": "\"○○○\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 2,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "progress_dots",
+      "project": "",
+      "id": "dots_partial",
+      "output_canon": "\"●●○\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "mastered",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "progress_dots",
+      "project": "",
+      "id": "dots_full_when_mastered",
+      "output_canon": "\"●●●\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 9,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "progress_dots",
+      "project": "",
+      "id": "dots_streak_over_target_clamped",
+      "output_canon": "\"●●●\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "state_icon",
+      "project": "",
+      "id": "icon_new",
+      "output_canon": "\"🆕\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "state_icon",
+      "project": "",
+      "id": "icon_learning",
+      "output_canon": "\"📈\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "mastered",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "state_icon",
+      "project": "",
+      "id": "icon_mastered",
+      "output_canon": "\"✅\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 6,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "learning",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "state_icon",
+      "project": "",
+      "id": "icon_leech_prefix",
+      "output_canon": "\"⚠ 📈\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "review",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "state_icon",
+      "project": "",
+      "id": "icon_unknown_state",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "I have headache",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "mistake_line",
+      "project": "",
+      "id": "line_with_original",
+      "output_canon": "\"I have headache  →  I have a headache\""
+    },
+    {
+      "args": {"item": {
+        "lapses": 0,
+        "original": "  ",
+        "correct_streak": 0,
+        "domain": "clinical",
+        "due_at": "2026-08-20T00:00:00Z",
+        "state": "new",
+        "category": "articles",
+        "key": "x",
+        "seen_count": 0,
+        "corrected": "I have a headache"
+      }},
+      "fn": "mistake_line",
+      "project": "",
+      "id": "line_without_original",
+      "output_canon": "\"I have a headache\""
+    },
+    {
+      "args": {"items": [
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "articles",
+          "key": "a",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 4,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "b",
+          "seen_count": 7,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 3,
+          "domain": "clinical",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "mastered",
+          "category": "articles",
+          "key": "c",
+          "seen_count": 9,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 5,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "everyday",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "d",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "pronunciation",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "pronunciation_stress",
+          "key": "e",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "pronunciation",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "observed",
+          "category": "pronunciation_vowel",
+          "key": "f",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "listening",
+          "due_at": "2026-08-20T00:00:00Z",
+          "state": "new",
+          "category": "articles",
+          "key": "g",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        }
+      ]},
+      "fn": "sorted_for_display",
+      "project": "",
+      "id": "order_learning_new_mastered",
+      "output_canon": "[\"b\",\"d\",\"a\",\"e\",\"g\",\"c\",\"f\"]"
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-10T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_now_past",
+      "output_canon": "\"due now\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-16T23:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_now_today",
+      "output_canon": "\"due now\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-17T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_tomorrow",
+      "output_canon": "\"tomorrow\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-21T00:00:00Z",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_in_n_days",
+      "output_canon": "\"in 5d\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-21T00:00:00Z",
+          "state": "mastered",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_mastered_dash",
+      "output_canon": "\"\u2014\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "not-a-date",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_unparseable_falls_back",
+      "output_canon": "\"not-a-date\""
+    },
+    {
+      "args": {
+        "item": {
+          "lapses": 0,
+          "original": "I have headache",
+          "correct_streak": 0,
+          "domain": "clinical",
+          "due_at": "2026-08-18T00:00:00",
+          "state": "learning",
+          "category": "articles",
+          "key": "x",
+          "seen_count": 0,
+          "corrected": "I have a headache"
+        },
+        "now": "2026-08-16T09:00:00Z"
+      },
+      "fn": "due_str",
+      "project": "",
+      "id": "due_naive_treated_as_utc",
+      "output_canon": "\"in 2d\""
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-11T09:00:00",
+            "id": 2,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-16"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_consecutive",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-11T09:00:00",
+            "id": 2,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-17"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_from_yesterday",
+      "output_canon": "3"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-11T09:00:00",
+            "id": 2,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-18"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_broken",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": "2026-08-15T10:00:00",
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-16"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_deleted_day_breaks_it",
+      "output_canon": "1"
+    },
+    {
+      "args": {
+        "sessions": [{
+          "duration_seconds": 600,
+          "raw_claude_response": null,
+          "user_word_count": 120,
+          "filler_rate": 4,
+          "talk_time_ratio": 0.55,
+          "created_at": "2026-08-16T09:00:00",
+          "id": 5,
+          "deleted_at": null,
+          "words_per_minute": 95
+        }],
+        "today": "2026-08-16"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_unanalyzed_ignored",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "sessions": [],
+        "today": "2026-08-16"
+      },
+      "fn": "compute_streak",
+      "project": "",
+      "id": "streak_empty",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-11T09:00:00",
+            "id": 2,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-16",
+        "mastered_count": 4
+      },
+      "fn": "compute_lifetime_stats",
+      "project": "",
+      "id": "lifetime_totals",
+      "output_canon": "{\"sessions\":4,\"minutes\":40,\"streak\":3,\"mastered\":4}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-16T09:00:00",
+            "id": 5,
+            "deleted_at": null,
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 4,
+            "deleted_at": "2026-08-15T10:00:00",
+            "words_per_minute": 95
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 120,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 3,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "today": "2026-08-16",
+        "mastered_count": 0
+      },
+      "fn": "compute_lifetime_stats",
+      "project": "",
+      "id": "lifetime_excludes_deleted",
+      "output_canon": "{\"sessions\":2,\"minutes\":20,\"streak\":1,\"mastered\":0}"
+    },
+    {
+      "args": {
+        "sessions": [],
+        "today": "2026-08-16",
+        "mastered_count": 0
+      },
+      "fn": "compute_lifetime_stats",
+      "project": "",
+      "id": "lifetime_empty",
+      "output_canon": "{\"sessions\":0,\"minutes\":0,\"streak\":0,\"mastered\":0}"
+    },
+    {
+      "args": {"sessions": [
+        {
+          "duration_seconds": 600,
+          "raw_claude_response": "{}",
+          "user_word_count": 120,
+          "filler_rate": 4,
+          "talk_time_ratio": 0.55,
+          "created_at": "2026-08-16T09:00:00",
+          "id": 5,
+          "deleted_at": null,
+          "words_per_minute": 95
+        },
+        {
+          "duration_seconds": 600,
+          "raw_claude_response": "{}",
+          "user_word_count": 120,
+          "filler_rate": 4,
+          "talk_time_ratio": 0.55,
+          "created_at": "2026-08-15T09:00:00",
+          "id": 4,
+          "deleted_at": "2026-08-15T10:00:00",
+          "words_per_minute": 95
+        },
+        {
+          "duration_seconds": 600,
+          "raw_claude_response": "{}",
+          "user_word_count": 120,
+          "filler_rate": 4,
+          "talk_time_ratio": 0.55,
+          "created_at": "2026-08-14T09:00:00",
+          "id": 3,
+          "deleted_at": null,
+          "words_per_minute": 95
+        }
+      ]},
+      "fn": "total_sessions_analyzed",
+      "project": "",
+      "id": "analyzed_total_counts_deleted",
+      "output_canon": "3"
+    },
+    {
+      "args": {"sessions": [{
+        "duration_seconds": 600,
+        "raw_claude_response": null,
+        "user_word_count": 120,
+        "filler_rate": 4,
+        "talk_time_ratio": 0.55,
+        "created_at": "2026-08-16T09:00:00",
+        "id": 1,
+        "deleted_at": null,
+        "words_per_minute": 95
+      }]},
+      "fn": "total_sessions_analyzed",
+      "project": "",
+      "id": "analyzed_total_skips_unanalyzed",
+      "output_canon": "0"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 200,
+            "filler_rate": 3,
+            "talk_time_ratio": 0.6,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 9,
+            "deleted_at": null,
+            "words_per_minute": 100
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 100,
+            "filler_rate": 5,
+            "talk_time_ratio": 0.5,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 8,
+            "deleted_at": null,
+            "words_per_minute": 90
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 80,
+            "filler_rate": 7,
+            "talk_time_ratio": 0.4,
+            "created_at": "2026-08-08T09:00:00",
+            "id": 7,
+            "deleted_at": null,
+            "words_per_minute": 80
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 0,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-07T09:00:00",
+            "id": 6,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "from_iso": "2026-08-09T00:00:00",
+        "to_iso": "2026-08-16T00:00:00"
+      },
+      "fn": "window_stats",
+      "project": "",
+      "id": "window_two_sessions",
+      "output_canon": "{\"session_count\":2,\"total_speaking_minutes\":20,\"avg_word_count\":150,\"avg_wpm\":95,\"avg_filler_rate\":4,\"avg_talk_time_ratio\":0.55}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 200,
+            "filler_rate": 3,
+            "talk_time_ratio": 0.6,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 9,
+            "deleted_at": null,
+            "words_per_minute": 100
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 100,
+            "filler_rate": 5,
+            "talk_time_ratio": 0.5,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 8,
+            "deleted_at": null,
+            "words_per_minute": 90
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 80,
+            "filler_rate": 7,
+            "talk_time_ratio": 0.4,
+            "created_at": "2026-08-08T09:00:00",
+            "id": 7,
+            "deleted_at": null,
+            "words_per_minute": 80
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 0,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-07T09:00:00",
+            "id": 6,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "from_iso": "2026-08-02T00:00:00",
+        "to_iso": "2026-08-09T00:00:00"
+      },
+      "fn": "window_stats",
+      "project": "",
+      "id": "window_prior_period",
+      "output_canon": "{\"session_count\":1,\"total_speaking_minutes\":10,\"avg_word_count\":80,\"avg_wpm\":80,\"avg_filler_rate\":7,\"avg_talk_time_ratio\":0.4}"
+    },
+    {
+      "args": {
+        "sessions": [
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 200,
+            "filler_rate": 3,
+            "talk_time_ratio": 0.6,
+            "created_at": "2026-08-15T09:00:00",
+            "id": 9,
+            "deleted_at": null,
+            "words_per_minute": 100
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 100,
+            "filler_rate": 5,
+            "talk_time_ratio": 0.5,
+            "created_at": "2026-08-14T09:00:00",
+            "id": 8,
+            "deleted_at": null,
+            "words_per_minute": 90
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 80,
+            "filler_rate": 7,
+            "talk_time_ratio": 0.4,
+            "created_at": "2026-08-08T09:00:00",
+            "id": 7,
+            "deleted_at": null,
+            "words_per_minute": 80
+          },
+          {
+            "duration_seconds": 600,
+            "raw_claude_response": "{}",
+            "user_word_count": 0,
+            "filler_rate": 4,
+            "talk_time_ratio": 0.55,
+            "created_at": "2026-08-07T09:00:00",
+            "id": 6,
+            "deleted_at": null,
+            "words_per_minute": 95
+          }
+        ],
+        "from_iso": "2026-07-01T00:00:00",
+        "to_iso": "2026-07-08T00:00:00"
+      },
+      "fn": "window_stats",
+      "project": "",
+      "id": "window_empty",
+      "output_canon": "{}"
+    },
+    {
+      "args": {
+        "v_now": 100,
+        "v_prev": 80,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_improved",
+      "output_canon": "25"
+    },
+    {
+      "args": {
+        "v_now": 80,
+        "v_prev": 100,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_worse",
+      "output_canon": "-20"
+    },
+    {
+      "args": {
+        "v_now": 3,
+        "v_prev": 5,
+        "lower_is_better": true
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_lower_is_better_flipped",
+      "output_canon": "40"
+    },
+    {
+      "args": {
+        "v_now": 10,
+        "v_prev": 0,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_zero_previous",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "v_now": null,
+        "v_prev": 5,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_null_now",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "v_now": 5,
+        "v_prev": null,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_null_prev",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "v_now": 1.5,
+        "v_prev": 100,
+        "lower_is_better": false
+      },
+      "fn": "pct_delta",
+      "project": "",
+      "id": "delta_half_rounds_up",
+      "output_canon": "-98"
+    }
+  ],
+  "case_count": 50,
+  "module": "stats_engine"
+}

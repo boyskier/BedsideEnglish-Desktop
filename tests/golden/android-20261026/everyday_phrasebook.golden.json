@@ -1,0 +1,1283 @@
+{
+  "python_source": "app/analysis/everyday_phrasebook.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"mode": "survival"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_survival",
+      "output_canon": "true"
+    },
+    {
+      "args": {"mode": "lounge"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_lounge",
+      "output_canon": "true"
+    },
+    {
+      "args": {"mode": "listening"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_listening",
+      "output_canon": "true"
+    },
+    {
+      "args": {"mode": "encounter"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_encounter_has_open_book_instead",
+      "output_canon": "false"
+    },
+    {
+      "args": {"mode": "Survival"},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_case_sensitive",
+      "output_canon": "false"
+    },
+    {
+      "args": {"mode": ""},
+      "fn": "is_supported_mode",
+      "project": "",
+      "id": "mode_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"sentence": "Thanks anyway."},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_two_words_is_left_whole",
+      "output_canon": "\"Thanks anyway.\""
+    },
+    {
+      "args": {"sentence": "Could you repeat that?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_three_words",
+      "output_canon": "\"Could you ___?\""
+    },
+    {
+      "args": {"sentence": "Let me think about that."},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_four_words",
+      "output_canon": "\"Let me think ___.\""
+    },
+    {
+      "args": {"sentence": "Sorry, could you say that again please?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_seven_words",
+      "output_canon": "\"Sorry, could you say ___?\""
+    },
+    {
+      "args": {"sentence": "Where exactly should I wait?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_keeps_trailing_question_mark",
+      "output_canon": "\"Where exactly should ___?\""
+    },
+    {
+      "args": {"sentence": "I'd love to, but I can't,"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_keeps_trailing_comma_run",
+      "output_canon": "\"I'd love to ___,\""
+    },
+    {
+      "args": {"sentence": "I was going to say..."},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_ellipsis_is_three_periods",
+      "output_canon": "\"I was going ___...\""
+    },
+    {
+      "args": {"sentence": "Sorry, could you help me out here?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_head_ends_on_comma",
+      "output_canon": "\"Sorry, could you help ___?\""
+    },
+    {
+      "args": {"sentence": "Well - could you help me out here?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_head_ends_on_dash",
+      "output_canon": "\"Well - could you ___?\""
+    },
+    {
+      "args": {"sentence": "Thanks, but ___ this time."},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_already_blanked_is_untouched",
+      "output_canon": "\"Thanks, but ___ this time.\""
+    },
+    {
+      "args": {"sentence": "Take ___ twice a day."},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_blank_mid_sentence",
+      "output_canon": "\"Take ___ twice a day.\""
+    },
+    {
+      "args": {"sentence": ""},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"sentence": "   "},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_whitespace_only",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"sentence": "   Could you repeat that?   "},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_trims_first",
+      "output_canon": "\"Could you ___?\""
+    },
+    {
+      "args": {"sentence": "Could  you  repeat  that  again?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_collapses_double_space",
+      "output_canon": "\"Could you repeat ___?\""
+    },
+    {
+      "args": {"sentence": "Could you repeat that"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_no_trailing_punctuation",
+      "output_canon": "\"Could you ___\""
+    },
+    {
+      "args": {"sentence": "다시 한 번 말씀해 주시겠어요?"},
+      "fn": "skeleton_for",
+      "project": "",
+      "id": "skeleton_nonascii",
+      "output_canon": "\"다시 한 번 ___?\""
+    },
+    {
+      "args": {"case_json": "{\"id\":\"surv_lab_01\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_by_id",
+      "output_canon": "1386043259"
+    },
+    {
+      "args": {"case_json": "{\"case_name\":\"At the lab\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_by_case_name_when_id_absent",
+      "output_canon": "-999830174"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"   \",\"case_name\":\"At the lab\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_blank_id_falls_through_to_name",
+      "output_canon": "-999830174"
+    },
+    {
+      "args": {"case_json": "{\"mode\":\"survival\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_neither_field",
+      "output_canon": "17"
+    },
+    {
+      "args": {"case_json": ""},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_empty_json",
+      "output_canon": "17"
+    },
+    {
+      "args": {"case_json": "{ not json"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_malformed_json",
+      "output_canon": "17"
+    },
+    {
+      "args": {"case_json": "[1,2,3]"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_array_payload_is_a_throw_on_android",
+      "output_canon": "17"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"surv_lab_01_extended_scenario_identifier\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_long_id_overflows_int32",
+      "output_canon": "1824989942"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"검사실\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_nonascii_id",
+      "output_canon": "44523143"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"lab🧪\"}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_astral_id",
+      "output_canon": "591192648"
+    },
+    {
+      "args": {"case_json": "{\"id\":7}"},
+      "fn": "seed_of",
+      "project": "",
+      "id": "seed_numeric_id_stringifies",
+      "output_canon": "582"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_full",
+      "output_canon": "[{\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\"phrases\":[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}]},{\"id\":\"When you need a second\",\"name\":\"When you need a second\",\"goal\":null,\"phrases\":[{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]},{\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":null,\"phrases\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}",
+        "language": "ko"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_gloss_language_ko",
+      "output_canon": "[{\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\"phrases\":[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"다시 말해 달라고 하기\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}]},{\"id\":\"When you need a second\",\"name\":\"When you need a second\",\"goal\":null,\"phrases\":[{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]},{\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":null,\"phrases\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}",
+        "language": "KO-KR"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_gloss_language_region_stripped",
+      "output_canon": "[{\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\"phrases\":[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"다시 말해 달라고 하기\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}]},{\"id\":\"When you need a second\",\"name\":\"When you need a second\",\"goal\":null,\"phrases\":[{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]},{\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":null,\"phrases\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}",
+        "language": "de"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_gloss_language_missing_falls_back_to_en",
+      "output_canon": "[{\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\"phrases\":[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}]},{\"id\":\"When you need a second\",\"name\":\"When you need a second\",\"goal\":null,\"phrases\":[{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]},{\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":null,\"phrases\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_empty_object",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_empty_string",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{ not json",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_malformed",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":{}}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_categories_not_an_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"id\":\"x\",\"phrases\":[\"Hi there.\"]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_category_without_name_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"Empty\"}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_category_without_phrases_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"Blank\",\"phrases\":[\"\",\"   \"]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_category_with_only_blank_phrases_dropped",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"Plain\",\"phrases\":[\"Could you repeat that?\",\"Hi.\"]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_bare_string_phrases",
+      "output_canon": "[{\"id\":\"Plain\",\"name\":\"Plain\",\"goal\":null,\"phrases\":[{\"en\":\"Could you repeat that?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Could you ___?\",\"keywords\":[],\"category_id\":\"Plain\",\"category_name\":\"Plain\",\"scene_specific\":false,\"id\":\"could you repeat that\"},{\"en\":\"Hi.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Hi.\",\"keywords\":[],\"category_id\":\"Plain\",\"category_name\":\"Plain\",\"scene_specific\":false,\"id\":\"hi\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"P\",\"phrases\":[{\"function\":\"x\"},{\"en\":\"Kept.\"}]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_phrase_without_en_dropped",
+      "output_canon": "[{\"id\":\"P\",\"name\":\"P\",\"goal\":null,\"phrases\":[{\"en\":\"Kept.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Kept.\",\"keywords\":[],\"category_id\":\"P\",\"category_name\":\"P\",\"scene_specific\":false,\"id\":\"kept\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"P\",\"phrases\":[42,null,[\"a\"],{\"en\":\"Kept.\"}]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_non_object_phrase_entries_dropped",
+      "output_canon": "[{\"id\":\"P\",\"name\":\"P\",\"goal\":null,\"phrases\":[{\"en\":\"Kept.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Kept.\",\"keywords\":[],\"category_id\":\"P\",\"category_name\":\"P\",\"scene_specific\":false,\"id\":\"kept\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"P\",\"phrases\":[{\"en\":\"Kept.\",\"keywords\":[\"  a  \",\"\",\"  \",7]}]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_keywords_trimmed_and_blanks_dropped",
+      "output_canon": "[{\"id\":\"P\",\"name\":\"P\",\"goal\":null,\"phrases\":[{\"en\":\"Kept.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Kept.\",\"keywords\":[\"a\",\"7\"],\"category_id\":\"P\",\"category_name\":\"P\",\"scene_specific\":false,\"id\":\"kept\"}]}]"
+    },
+    {
+      "args": {
+        "raw_json": "{\"categories\":[{\"name\":\"Identity\",\"phrases\":[\n  \"I don't know yet.\",\n  \"I don\u2019t know yet.\",\n  \"Let's meet at the café.\",\n  \"Room﻿12, please.\",\n  \"환자분 성함이 어떻게 되세요?\"\n]}]}",
+        "language": "en"
+      },
+      "fn": "parse_bank",
+      "project": "",
+      "id": "bank_identity_apostrophes_and_unicode",
+      "output_canon": "[{\"id\":\"Identity\",\"name\":\"Identity\",\"goal\":null,\"phrases\":[{\"en\":\"I don't know yet.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"I don't ___.\",\"keywords\":[],\"category_id\":\"Identity\",\"category_name\":\"Identity\",\"scene_specific\":false,\"id\":\"i dont know yet\"},{\"en\":\"I don\u2019t know yet.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"I don\u2019t ___.\",\"keywords\":[],\"category_id\":\"Identity\",\"category_name\":\"Identity\",\"scene_specific\":false,\"id\":\"i dont know yet\"},{\"en\":\"Let's meet at the café.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Let's meet at ___.\",\"keywords\":[],\"category_id\":\"Identity\",\"category_name\":\"Identity\",\"scene_specific\":false,\"id\":\"lets meet at the caf\"},{\"en\":\"Room﻿12, please.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Room﻿12, please.\",\"keywords\":[],\"category_id\":\"Identity\",\"category_name\":\"Identity\",\"scene_specific\":false,\"id\":\"room12 please\"},{\"en\":\"환자분 성함이 어떻게 되세요?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"환자분 성함이 ___?\",\"keywords\":[],\"category_id\":\"Identity\",\"category_name\":\"Identity\",\"scene_specific\":false,\"id\":\"\"}]}]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_mixed_object_and_string",
+      "output_canon": "[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"}]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{\"patient_name\":\"Ms. Park\",\"key_expressions\":[\"Hello.\"]}"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_falls_back_to_patient_name",
+      "output_canon": "[{\"en\":\"Hello.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Hello.\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"Ms. Park\",\"scene_specific\":true,\"id\":\"hello\"}]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{\"case_name\":\"Lab\",\"patient_name\":\"Ms. Park\",\"key_expressions\":[\"Hello.\"]}"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_case_name_wins",
+      "output_canon": "[{\"en\":\"Hello.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Hello.\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"Lab\",\"scene_specific\":true,\"id\":\"hello\"}]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{\"id\":\"x\"}"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_field_absent",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{\"key_expressions\":\"Hello.\"}"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_field_not_an_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "language": "en",
+        "case_json": "{ not json"
+      },
+      "fn": "scene_expressions",
+      "project": "",
+      "id": "scene_malformed",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "raw": "Ask for a repeat",
+        "language": "ko"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_plain_string",
+      "output_canon": "\"Ask for a repeat\""
+    },
+    {
+      "args": {
+        "raw": "   ",
+        "language": "ko"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_blank_string_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": {
+          "ko": "다시",
+          "en": "Ask again"
+        },
+        "language": "ko"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_map_hit",
+      "output_canon": "\"다시\""
+    },
+    {
+      "args": {
+        "raw": {
+          "ko": "다시",
+          "en": "Ask again"
+        },
+        "language": "de"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_map_miss_falls_back_to_en",
+      "output_canon": "\"Ask again\""
+    },
+    {
+      "args": {
+        "raw": {
+          "ko": "다시",
+          "en": "Ask again"
+        },
+        "language": "ko-KR"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_map_region_code_stripped",
+      "output_canon": "\"다시\""
+    },
+    {
+      "args": {
+        "raw": {
+          "ko": "다시",
+          "en": "Ask again"
+        },
+        "language": "KO"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_map_uppercase_language",
+      "output_canon": "\"다시\""
+    },
+    {
+      "args": {
+        "raw": {"fr": "Encore"},
+        "language": "de"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_map_no_en_either",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": null,
+        "language": "en"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "raw": 7,
+        "language": "en"
+      },
+      "fn": "gloss_for",
+      "project": "",
+      "id": "gloss_number_is_not_a_gloss",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 3,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_seed_zero_limit_three",
+      "output_canon": "[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]"
+    },
+    {
+      "args": {
+        "seed": 1,
+        "limit": 3,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_seed_one_rotates_categories",
+      "output_canon": "[{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"}]"
+    },
+    {
+      "args": {
+        "seed": -5,
+        "limit": 3,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_seed_negative",
+      "output_canon": "[{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"}]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 20,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_limit_past_bank_size",
+      "output_canon": "[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 0,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_limit_zero",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": -1,
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_limit_negative",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 3,
+        "bank_json": "{}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_empty_bank",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 3,
+        "bank_json": "{\"categories\":[{\"name\":\"One\",\"phrases\":[\"A one.\",\"B two.\",\"C three.\"]}]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_single_category",
+      "output_canon": "[{\"en\":\"A one.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"A one.\",\"keywords\":[],\"category_id\":\"One\",\"category_name\":\"One\",\"scene_specific\":false,\"id\":\"a one\"},{\"en\":\"B two.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"B two.\",\"keywords\":[],\"category_id\":\"One\",\"category_name\":\"One\",\"scene_specific\":false,\"id\":\"b two\"},{\"en\":\"C three.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"C three.\",\"keywords\":[],\"category_id\":\"One\",\"category_name\":\"One\",\"scene_specific\":false,\"id\":\"c three\"}]"
+    },
+    {
+      "args": {
+        "seed": 0,
+        "limit": 4,
+        "bank_json": "{\"categories\":[{\"name\":\"A\",\"phrases\":[\"Same line.\"]},{\"name\":\"B\",\"phrases\":[\"same line!\"]}]}"
+      },
+      "fn": "spread_across_categories",
+      "project": "",
+      "id": "spread_duplicate_across_categories",
+      "output_canon": "[{\"en\":\"Same line.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Same line.\",\"keywords\":[],\"category_id\":\"A\",\"category_name\":\"A\",\"scene_specific\":false,\"id\":\"same line\"}]"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_scene_first_then_bank",
+      "output_canon": "{\"title\":\"At the lab\",\"entries\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"scene_entries\":[\"I'm here to drop off a sample.\",\"Where should I wait?\"],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "At the front desk",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_explicit_title_wins",
+      "output_canon": "{\"title\":\"At the front desk\",\"entries\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"scene_entries\":[\"I'm here to drop off a sample.\",\"Where should I wait?\"],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "   ",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_blank_title_uses_scene_category",
+      "output_canon": "{\"title\":\"At the lab\",\"entries\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"scene_entries\":[\"I'm here to drop off a sample.\",\"Where should I wait?\"],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 1,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_limit_one",
+      "output_canon": "{\"title\":\"At the lab\",\"entries\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"}],\"scene_entries\":[\"I'm here to drop off a sample.\"],\"function_entries\":[],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 0,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_limit_zero_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_other_02\"}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_no_scene_lines",
+      "output_canon": "{\"title\":\"\",\"entries\":[{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}],\"scene_entries\":[],\"function_entries\":[\"Sorry, could you say that again?\",\"Let me think about that for a second.\",\"Thanks for asking, but I'll pass this time.\",\"I didn't catch the last part.\",\"How do I put this?\",\"Could you spell that for me?\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"x\"}",
+        "title": "",
+        "bank_json": "{}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_no_bank_and_no_scene_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{\"id\":\"x\"}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_bank_only_title_is_empty",
+      "output_canon": "{\"title\":\"\",\"entries\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}],\"scene_entries\":[],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\",\"Let me think about that for a second.\",\"Could you spell that for me?\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "ko",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_language_selects_gloss",
+      "output_canon": "{\"title\":\"At the lab\",\"entries\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"다시 말해 달라고 하기\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"scene_entries\":[\"I'm here to drop off a sample.\",\"Where should I wait?\"],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "language": "en",
+        "case_json": "{ not json",
+        "title": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "card_for",
+      "project": "",
+      "id": "card_malformed_case_json",
+      "output_canon": "{\"title\":\"\",\"entries\":[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"},{\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Let me think about ___.\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"let me think about that for a second\"},{\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"gloss\":null,\"register\":\"polite\",\"why\":null,\"skeleton\":\"Could you spell ___?\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"could you spell that for me\"}],\"scene_entries\":[],\"function_entries\":[\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\",\"Let me think about that for a second.\",\"Could you spell that for me?\"],\"is_empty\":false}"
+    },
+    {
+      "args": {
+        "limit": 3,
+        "language": "en",
+        "case_json": "",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "preview",
+      "project": "",
+      "id": "preview_bank_only",
+      "output_canon": "[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]"
+    },
+    {
+      "args": {
+        "limit": 3,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "preview",
+      "project": "",
+      "id": "preview_scene_first",
+      "output_canon": "[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"}]"
+    },
+    {
+      "args": {
+        "limit": 1,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "preview",
+      "project": "",
+      "id": "preview_limit_one",
+      "output_canon": "[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"}]"
+    },
+    {
+      "args": {
+        "limit": 3,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "bank_json": "{}"
+      },
+      "fn": "preview",
+      "project": "",
+      "id": "preview_empty_bank",
+      "output_canon": "[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"}]"
+    },
+    {
+      "args": {
+        "limit": 3,
+        "language": "en",
+        "case_json": "{\"id\":\"surv_lab_01\"}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "preview",
+      "project": "",
+      "id": "preview_matches_card_head",
+      "output_canon": "[{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"}]"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\"}"},
+      "fn": "mark_previewed",
+      "project": "",
+      "id": "previewed_fresh_case",
+      "output_canon": "{\"id\":\"x\",\"practice_aids\":{\"phrasebook_previewed\":true}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\",\"practice_aids\":{\"open_book_revealed\":2}}"},
+      "fn": "mark_previewed",
+      "project": "",
+      "id": "previewed_existing_aids_preserved",
+      "output_canon": "{\"id\":\"x\",\"practice_aids\":{\"open_book_revealed\":2,\"phrasebook_previewed\":true}}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\",\"practice_aids\":\"none\"}"},
+      "fn": "mark_previewed",
+      "project": "",
+      "id": "previewed_aids_not_an_object_is_replaced",
+      "output_canon": "{\"id\":\"x\",\"practice_aids\":{\"phrasebook_previewed\":true}}"
+    },
+    {
+      "args": {"case_json": "{ not json"},
+      "fn": "mark_previewed",
+      "project": "",
+      "id": "previewed_malformed_returns_input",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"case_json": ""},
+      "fn": "mark_previewed",
+      "project": "",
+      "id": "previewed_empty_string",
+      "output_canon": "{\"practice_aids\":{\"phrasebook_previewed\":true}}"
+    },
+    {
+      "args": {
+        "card_case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "case_json": "{\"id\":\"surv_lab_01\"}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "with_session_snapshot",
+      "project": "",
+      "id": "snapshot_written",
+      "output_canon": "{\"id\":\"surv_lab_01\",\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[],\"version\":1}}"
+    },
+    {
+      "args": {
+        "card_case_json": null,
+        "case_json": "{\"id\":\"surv_lab_01\"}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "with_session_snapshot",
+      "project": "",
+      "id": "snapshot_null_card_returns_input",
+      "output_canon": "{\"id\":\"surv_lab_01\"}"
+    },
+    {
+      "args": {
+        "card_case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "case_json": "{ not json",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "with_session_snapshot",
+      "project": "",
+      "id": "snapshot_malformed_returns_input",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {
+        "used_english": ["I'm here to drop off a sample."],
+        "case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_marks_one",
+      "output_canon": "{\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\"},\"Where should I wait?\"],\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[\"im here to drop off a sample\"],\"version\":1}}"
+    },
+    {
+      "args": {
+        "used_english": [
+          "I'm HERE to drop off a sample!",
+          "I'm here to drop off a sample."
+        ],
+        "case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_normalizes_and_dedups",
+      "output_canon": "{\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\"},\"Where should I wait?\"],\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[\"im here to drop off a sample\"],\"version\":1}}"
+    },
+    {
+      "args": {
+        "used_english": [
+          "",
+          "   "
+        ],
+        "case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_blank_entries_dropped",
+      "output_canon": "{\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\"},\"Where should I wait?\"],\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[],\"version\":1}}"
+    },
+    {
+      "args": {
+        "used_english": ["Something else entirely."],
+        "case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_unknown_line_still_recorded",
+      "output_canon": "{\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\"},\"Where should I wait?\"],\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[\"something else entirely\"],\"version\":1}}"
+    },
+    {
+      "args": {
+        "used_english": [],
+        "case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[\"im here to drop off a sample\"],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_empty_list_clears",
+      "output_canon": "{\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\"},\"Where should I wait?\"],\"phrasebook_session\":{\"offered\":[{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"register\":\"neutral\",\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"why\":null},{\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"why\":null},{\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"keywords\":[],\"register\":\"casual\",\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"register\":\"polite\",\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"why\":\"Short, and it blames nobody.\"},{\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"keywords\":[],\"register\":null,\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"why\":null},{\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"register\":\"neutral\",\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"why\":null}],\"title\":\"At the lab\",\"used_ids\":[],\"version\":1}}"
+    },
+    {
+      "args": {
+        "used_english": ["Anything."],
+        "case_json": "{\"id\":\"x\"}"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_without_session_returns_input",
+      "output_canon": "{\"id\":\"x\"}"
+    },
+    {
+      "args": {
+        "used_english": ["Anything."],
+        "case_json": "{ not json"
+      },
+      "fn": "with_session_usage",
+      "project": "",
+      "id": "usage_malformed_returns_input",
+      "output_canon": "{\"__raises__\":true}"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_roundtrip",
+      "output_canon": "{\"title\":\"At the lab\",\"offered\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"used_ids\":[],\"used\":[],\"unused\":[\"I'm here to drop off a sample.\",\"Where should I wait?\",\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"]}"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[\"im here to drop off a sample\"],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_with_usage",
+      "output_canon": "{\"title\":\"At the lab\",\"offered\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"used_ids\":[\"im here to drop off a sample\"],\"used\":[\"I'm here to drop off a sample.\"],\"unused\":[\"Where should I wait?\",\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"]}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\"}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_absent",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"offered\":{}}}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_offered_not_an_array",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"title\":\"t\",\"offered\":[]}}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_offered_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"title\":\"t\",\"offered\":[{\"function\":\"no en here\"},{\"en\":\"A.\",\"category_id\":\"one\",\"category_name\":\"One\"},{\"en\":\"B.\",\"category_id\":\"two\",\"category_name\":\"Two\",\"scene_specific\":true}]}}"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_dropped_row_shifts_metadata",
+      "output_canon": "{\"title\":\"t\",\"offered\":[{\"en\":\"A.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"A.\",\"keywords\":[],\"category_id\":\"\",\"category_name\":\"\",\"scene_specific\":false,\"id\":\"a\"},{\"en\":\"B.\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"B.\",\"keywords\":[],\"category_id\":\"one\",\"category_name\":\"One\",\"scene_specific\":false,\"id\":\"b\"}],\"used_ids\":[],\"used\":[],\"unused\":[\"A.\",\"B.\"]}"
+    },
+    {
+      "args": {"case_json": "{ not json"},
+      "fn": "session_snapshot",
+      "project": "",
+      "id": "snapshot_read_malformed",
+      "output_canon": "null"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\"}"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_none",
+      "output_canon": "{\"level\":0,\"previewed\":false,\"offered\":[],\"used\":[],\"any\":false,\"unused\":[]}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\",\"practice_aids\":{\"phrasebook_previewed\":true}}"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_previewed_only",
+      "output_canon": "{\"level\":0,\"previewed\":true,\"offered\":[],\"used\":[],\"any\":true,\"unused\":[]}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\",\"practice_aids\":{\"phrasebook_revealed\":2}}"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_level_only",
+      "output_canon": "{\"level\":2,\"previewed\":false,\"offered\":[],\"used\":[],\"any\":true,\"unused\":[]}"
+    },
+    {
+      "args": {"case_json": "{\"id\":\"x\",\"practice_aids\":{\"phrasebook_revealed\":\"3\"}}"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_level_as_string",
+      "output_canon": "{\"level\":3,\"previewed\":false,\"offered\":[],\"used\":[],\"any\":true,\"unused\":[]}"
+    },
+    {
+      "args": {"case_json": "{\"phrasebook_session\":{\"offered\":[{\"scene_specific\":true,\"skeleton\":\"I'm here to drop ___.\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"why\":null,\"register\":\"neutral\"},{\"scene_specific\":true,\"skeleton\":\"Where should ___?\",\"category_name\":\"At the lab\",\"gloss\":null,\"keywords\":[],\"category_id\":\"scene\",\"function\":\"\",\"en\":\"Where should I wait?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"Thanks for asking, but ___.\",\"category_name\":\"Turning something down\",\"gloss\":null,\"keywords\":[],\"category_id\":\"declining\",\"function\":\"Decline warmly\",\"en\":\"Thanks for asking, but I'll pass this time.\",\"why\":null,\"register\":\"casual\"},{\"scene_specific\":false,\"skeleton\":\"Sorry, could you ___?\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Ask for a repeat\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"function\":\"Ask for a repeat\",\"en\":\"Sorry, could you say that again?\",\"why\":\"Short, and it blames nobody.\",\"register\":\"polite\"},{\"scene_specific\":false,\"skeleton\":\"How do I ___?\",\"category_name\":\"When you need a second\",\"gloss\":null,\"keywords\":[],\"category_id\":\"When you need a second\",\"function\":\"Signal you are still searching\",\"en\":\"How do I put this?\",\"why\":null,\"register\":null},{\"scene_specific\":false,\"skeleton\":\"I didn't catch ___.\",\"category_name\":\"When you didn't catch it\",\"gloss\":\"Say which part you missed\",\"keywords\":[],\"category_id\":\"repair\",\"function\":\"Name what you missed\",\"en\":\"I didn't catch the last part.\",\"why\":null,\"register\":\"neutral\"}],\"used_ids\":[\"im here to drop off a sample\"],\"title\":\"At the lab\",\"version\":1},\"case_name\":\"At the lab\",\"id\":\"surv_lab_01\",\"key_expressions\":[{\"keywords\":[\"drop off\",\"sample\"],\"function\":\"State why you are there\",\"en\":\"I'm here to drop off a sample.\",\"register\":\"neutral\"},\"Where should I wait?\"]}"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_with_snapshot_and_usage",
+      "output_canon": "{\"level\":0,\"previewed\":false,\"offered\":[{\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\"gloss\":null,\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I'm here to drop ___.\",\"keywords\":[\"drop off\",\"sample\"],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"im here to drop off a sample\"},{\"en\":\"Where should I wait?\",\"function\":\"\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"Where should ___?\",\"keywords\":[],\"category_id\":\"scene\",\"category_name\":\"At the lab\",\"scene_specific\":true,\"id\":\"where should i wait\"},{\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\"gloss\":null,\"register\":\"casual\",\"why\":null,\"skeleton\":\"Thanks for asking, but ___.\",\"keywords\":[],\"category_id\":\"declining\",\"category_name\":\"Turning something down\",\"scene_specific\":false,\"id\":\"thanks for asking but ill pass this time\"},{\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\"gloss\":\"Ask for a repeat\",\"register\":\"polite\",\"why\":\"Short, and it blames nobody.\",\"skeleton\":\"Sorry, could you ___?\",\"keywords\":[\"say that again\",\"repeat\"],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"sorry could you say that again\"},{\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"gloss\":null,\"register\":null,\"why\":null,\"skeleton\":\"How do I ___?\",\"keywords\":[],\"category_id\":\"When you need a second\",\"category_name\":\"When you need a second\",\"scene_specific\":false,\"id\":\"how do i put this\"},{\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\"gloss\":\"Say which part you missed\",\"register\":\"neutral\",\"why\":null,\"skeleton\":\"I didn't catch ___.\",\"keywords\":[],\"category_id\":\"repair\",\"category_name\":\"When you didn't catch it\",\"scene_specific\":false,\"id\":\"i didnt catch the last part\"}],\"used\":[\"I'm here to drop off a sample.\"],\"any\":false,\"unused\":[\"Where should I wait?\",\"Thanks for asking, but I'll pass this time.\",\"Sorry, could you say that again?\",\"How do I put this?\",\"I didn't catch the last part.\"]}"
+    },
+    {
+      "args": {"case_json": "{ not json"},
+      "fn": "aids_from_case_json",
+      "project": "",
+      "id": "aids_malformed",
+      "output_canon": "{\"level\":0,\"previewed\":false,\"offered\":[],\"used\":[],\"any\":false,\"unused\":[]}"
+    },
+    {
+      "args": {
+        "limit": 6,
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_scene_and_bank",
+      "output_canon": "[{\"objective\":\"I'm here to drop off a sample.\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"drop\",\"off\",\"sample\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false},{\"objective\":\"Where should I wait?\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"where\",\"wait\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false},{\"objective\":\"Thanks for asking, but I'll pass this time.\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"thank\",\"but\",\"pass\",\"time\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false},{\"objective\":\"Sorry, could you say that again?\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"say\",\"again\",\"repeat\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false},{\"objective\":\"How do I put this?\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"put\"],\"min_tokens\":1,\"authored\":false,\"propagates_manual_tick\":false},{\"objective\":\"I didn't catch the last part.\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"didn\",\"catch\",\"last\",\"part\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}]"
+    },
+    {
+      "args": {
+        "limit": 2,
+        "case_json": "{\"id\":\"surv_lab_01\",\"case_name\":\"At the lab\",\"key_expressions\":[\n  {\"en\":\"I'm here to drop off a sample.\",\"function\":\"State why you are there\",\n   \"register\":\"neutral\",\"keywords\":[\"drop off\",\"sample\"]},\n  \"Where should I wait?\"\n]}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_limit_two",
+      "output_canon": "[{\"objective\":\"I'm here to drop off a sample.\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"drop\",\"off\",\"sample\"],\"min_tokens\":2,\"authored\":true,\"propagates_manual_tick\":false},{\"objective\":\"Where should I wait?\",\"domains\":[],\"min_domains\":0,\"tokens\":[\"where\",\"wait\"],\"min_tokens\":2,\"authored\":false,\"propagates_manual_tick\":false}]"
+    },
+    {
+      "args": {
+        "limit": 0,
+        "case_json": "{\"id\":\"x\"}",
+        "bank_json": "{\"categories\":[\n  {\"id\":\"repair\",\"name\":\"When you didn't catch it\",\"goal\":\"Get it repeated without stalling\",\n   \"phrases\":[\n     {\"en\":\"Sorry, could you say that again?\",\"function\":\"Ask for a repeat\",\n      \"gloss\":{\"en\":\"Ask for a repeat\",\"ko\":\"다시 말해 달라고 하기\"},\"register\":\"polite\",\n      \"why\":\"Short, and it blames nobody.\",\"keywords\":[\"say that again\",\"repeat\"]},\n     {\"en\":\"I didn't catch the last part.\",\"function\":\"Name what you missed\",\n      \"gloss\":\"Say which part you missed\",\"register\":\"neutral\"},\n     {\"en\":\"Could you spell that for me?\",\"function\":\"Ask for spelling\",\"register\":\"POLITE\"}\n   ]},\n  {\"id\":\"\",\"name\":\"When you need a second\",\n   \"phrases\":[\n     {\"en\":\"Let me think about that for a second.\",\"function\":\"Buy time\",\"register\":\"casual\"},\n     {\"en\":\"How do I put this?\",\"function\":\"Signal you are still searching\",\"register\":\"unknown\"}\n   ]},\n  {\"id\":\"declining\",\"name\":\"Turning something down\",\"goal\":\"   \",\n   \"phrases\":[\n     {\"en\":\"Thanks for asking, but I'll pass this time.\",\"function\":\"Decline warmly\",\n      \"register\":\"casual\",\"skeleton\":\"Thanks for asking, but ___.\"}\n   ]}\n]}"
+      },
+      "fn": "rules_for",
+      "project": "",
+      "id": "rules_no_card_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"step": -1},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_minus_one",
+      "output_canon": "\"HIDDEN\""
+    },
+    {
+      "args": {"step": 0},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_zero",
+      "output_canon": "\"HIDDEN\""
+    },
+    {
+      "args": {"step": 2},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_two",
+      "output_canon": "\"SKELETON\""
+    },
+    {
+      "args": {"step": 3},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_three",
+      "output_canon": "\"SENTENCE\""
+    },
+    {
+      "args": {"step": 9},
+      "fn": "level_of",
+      "project": "",
+      "id": "level_of_past_the_top",
+      "output_canon": "\"SENTENCE\""
+    },
+    {
+      "args": {"current": "HIDDEN"},
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_hidden",
+      "output_canon": "\"FUNCTION\""
+    },
+    {
+      "args": {"current": "SKELETON"},
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_skeleton",
+      "output_canon": "\"SENTENCE\""
+    },
+    {
+      "args": {"current": "SENTENCE"},
+      "fn": "next_level",
+      "project": "",
+      "id": "next_from_sentence_is_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"key": "casual"},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_casual",
+      "output_canon": "\"casual\""
+    },
+    {
+      "args": {"key": "POLITE"},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_uppercase",
+      "output_canon": "\"polite\""
+    },
+    {
+      "args": {"key": "  neutral  "},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_padded",
+      "output_canon": "\"neutral\""
+    },
+    {
+      "args": {"key": "formal"},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_unknown",
+      "output_canon": "null"
+    },
+    {
+      "args": {"key": null},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {"key": ""},
+      "fn": "register_of",
+      "project": "",
+      "id": "register_empty",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "level": "HIDDEN",
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_hidden",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "level": "SKELETON",
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_skeleton",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "level": "SENTENCE",
+        "policy": "reading"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_reading_sentence_releases",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "level": "SENTENCE",
+        "policy": "always"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_always_sentence",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "level": "HIDDEN",
+        "policy": "never"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_never_hidden",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "level": "SENTENCE",
+        "policy": "sometimes"
+      },
+      "fn": "should_hold_mic",
+      "project": "",
+      "id": "mic_unknown_policy_defaults_to_reading",
+      "output_canon": "false"
+    }
+  ],
+  "case_count": 140,
+  "module": "everyday_phrasebook"
+}

@@ -1,0 +1,404 @@
+{
+  "python_source": "app/analysis/korean_l1_catalog.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"native_language": "ko"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_iso",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "ko-KR"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_locale",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "Korean"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_english_name",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "KOREAN"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_mixed_case",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "한국어"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_hangul",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "  ko  "},
+      "fn": "is_korean",
+      "project": "",
+      "id": "korean_padded",
+      "output_canon": "true"
+    },
+    {
+      "args": {"native_language": "ja"},
+      "fn": "is_korean",
+      "project": "",
+      "id": "not_korean_japanese",
+      "output_canon": "false"
+    },
+    {
+      "args": {"native_language": ""},
+      "fn": "is_korean",
+      "project": "",
+      "id": "not_korean_empty",
+      "output_canon": "false"
+    },
+    {
+      "args": {"native_language": null},
+      "fn": "is_korean",
+      "project": "",
+      "id": "not_korean_null",
+      "output_canon": "false"
+    },
+    {
+      "args": {"native_language": "ko"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "prompt_note_korean",
+      "output_canon": "\"KOREAN L1 INTERFERENCE WATCHLIST\\n- articles: Korean has no article system, so a/an/the may be omitted or selected from discourse context incorrectly. (e.g. \\\"I have headache\\\" -> \\\"I have a headache\\\")\\n- plurals: Number can remain implicit in Korean nouns, so English plural -s and count/mass distinctions need checking. (e.g. \\\"Take two tablet\\\" -> \\\"Take two tablets\\\")\\n- verb_tense: Korean tense/aspect and question formation do not map one-to-one to English auxiliary and perfect forms. (e.g. \\\"When the pain start?\\\" -> \\\"When did the pain start?\\\")\\n- prepositions: Korean particles cover relations divided among several English prepositions. (e.g. \\\"Are you allergic with penicillin?\\\" -> \\\"Are you allergic to penicillin?\\\")\\n- word_order: Korean is head-final/SOV and does not use English-style subject-auxiliary inversion. (e.g. \\\"You are taking any medication?\\\" -> \\\"Are you taking any medication?\\\")\\n- word_choice: A Korean verb-noun pairing may be translated word for word instead of using the English collocation. (e.g. \\\"Did you eat the medicine?\\\" -> \\\"Did you take the medicine?\\\")\\n- konglish: Korean English-derived words can have a different form or meaning in international English. (e.g. \\\"We will remove the gips\\\" -> \\\"We will remove the cast\\\")\\n- register: Korean honorific grammar does not map directly to English modal softeners, creating overly blunt or overly formal requests. (e.g. \\\"Sit here\\\" -> \\\"Could you have a seat here?\\\")\""
+    },
+    {
+      "args": {"native_language": "es"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "prompt_note_non_korean_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"native_language": null},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "prompt_note_null_empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {
+        "original": "x",
+        "explanation": "",
+        "category": "prepositions",
+        "corrected": "y"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "canonical_tag_trusted",
+      "output_canon": "\"prepositions\""
+    },
+    {
+      "args": {
+        "original": "x",
+        "explanation": "",
+        "category": "  Verb  Tense ",
+        "corrected": "y"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "canonical_tag_normalized",
+      "output_canon": "\"verb_tense\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "explanation": "",
+        "category": "gibberish",
+        "corrected": "I have a headache"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "unknown_tag_falls_through",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "explanation": "",
+        "category": "other",
+        "corrected": "I have a headache"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "other_tag_falls_through",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "This is Konglish",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_konglish",
+      "output_canon": "\"konglish\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "missing article here",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_article",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "needs plural form",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_plural",
+      "output_canon": "\"plurals\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "wrong tense",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_tense",
+      "output_canon": "\"verb_tense\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "preposition error",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_preposition",
+      "output_canon": "\"prepositions\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "check the word order",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_word_order",
+      "output_canon": "\"word_order\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "too blunt, add a softener",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_register",
+      "output_canon": "\"register\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "unnatural collocation",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_collocation",
+      "output_canon": "\"word_choice\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "직역 표현",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_korean_literal",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "a",
+        "explanation": "konglish article plural",
+        "category": "",
+        "corrected": "b"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "explanation_first_hit_wins",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "I have headache",
+        "explanation": "",
+        "category": "",
+        "corrected": "I have a headache"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_article_added",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "I have a fever the",
+        "explanation": "",
+        "category": "",
+        "corrected": "I have fever"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_article_removed_not_articles",
+      "output_canon": "\"articles\""
+    },
+    {
+      "args": {
+        "original": "take two tablet",
+        "explanation": "",
+        "category": "",
+        "corrected": "take two tablets"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_plural_added",
+      "output_canon": "\"plurals\""
+    },
+    {
+      "args": {
+        "original": "check the box",
+        "explanation": "",
+        "category": "",
+        "corrected": "check the boxes"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_plural_es",
+      "output_canon": "\"plurals\""
+    },
+    {
+      "args": {
+        "original": "you are taking medication",
+        "explanation": "",
+        "category": "",
+        "corrected": "are you taking medication"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_word_order",
+      "output_canon": "\"word_order\""
+    },
+    {
+      "args": {
+        "original": "allergic with penicillin",
+        "explanation": "",
+        "category": "",
+        "corrected": "allergic to penicillin"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "structural_preposition_swap",
+      "output_canon": "\"prepositions\""
+    },
+    {
+      "args": {
+        "original": "remove the gips",
+        "explanation": "",
+        "category": "",
+        "corrected": "remove the cast"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "konglish_marker_single_token",
+      "output_canon": "\"konglish\""
+    },
+    {
+      "args": {
+        "original": "call my hand phone",
+        "explanation": "",
+        "category": "",
+        "corrected": "call my mobile"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "konglish_marker_phrase",
+      "output_canon": "\"konglish\""
+    },
+    {
+      "args": {
+        "original": "connect the ringer",
+        "explanation": "",
+        "category": "",
+        "corrected": "start an IV drip"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "konglish_beats_structure",
+      "output_canon": "\"konglish\""
+    },
+    {
+      "args": {
+        "original": "the patient is stable",
+        "explanation": "",
+        "category": "",
+        "corrected": "the patient seems stable"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "no_evidence_returns_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "",
+        "explanation": "",
+        "category": "",
+        "corrected": "something"
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "empty_original_returns_null",
+      "output_canon": "null"
+    },
+    {
+      "args": {
+        "original": "something",
+        "explanation": "",
+        "category": "",
+        "corrected": ""
+      },
+      "fn": "classify",
+      "project": "",
+      "id": "empty_corrected_returns_null",
+      "output_canon": "null"
+    }
+  ],
+  "case_count": 38,
+  "module": "korean_l1_catalog"
+}

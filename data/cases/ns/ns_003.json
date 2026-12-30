@@ -6,56 +6,59 @@
   "patient_name": "Mr. Clark",
   "age": 58,
   "gender": "male",
-  "chief_complaint": "new-onset generalized seizure, progressive morning headaches, and left-sided personality changes over 6 weeks",
-  "hpi_details": "58M right-handed male brought to ED after first-ever generalized tonic-clonic seizure lasting 3 minutes. Wife reports that over the past 6 weeks, patient has complained of dull, throbbing headaches that are worse in the morning upon waking and when bending over. Has also exhibited personality changes, apathy, memory deficits, and progressive weakness in right leg when walking.",
+  "chief_complaint": "first generalized seizure today, with 6 weeks of morning headaches, personality change, and right leg weakness",
+  "hpi_details": "58M, right-handed, brought to the ED after his first-ever generalized tonic-clonic seizure at breakfast today, lasting about 3 minutes, with a bitten tongue, loss of bladder control, and about 30 minutes of confusion. No warning signs or one-sided start seen. His wife cushioned his head; no head injury. For 6 weeks he has had a dull, throbbing headache, worst on waking and on bending over, and has become quiet, detached, and forgetful. For a few weeks his right leg has been clumsy and weak. No fever, vomiting, neck stiffness, known cancer, alcohol excess, or sleep loss.",
   "ideas": "wife thinks he has Alzheimer disease or suffered a major brain tumor",
   "concerns": "wife worried about rapid mental decline and seizure recurrence",
   "expectations": "want definitive brain scan and neurosurgical consultation for tumor removal",
-  "pmh": "Hyperlipidemia",
+  "pmh": "Hyperlipidemia; appendectomy at age 20",
   "medications": "Atorvastatin 40mg daily",
-  "social_hx": "Civil engineer, non-smoker",
+  "social_hx": "Civil engineer who drives to work and visits construction sites; lives with his wife; never smoked; occasional wine",
   "investigation_events": [{
     "id": "urgent_brain_mass_mri",
     "title": "Urgent contrast-enhanced brain MRI",
     "order_terms": ["MRI brain", "brain MRI", "MRI with contrast", "MRI with gadolinium"],
-    "availability_message": "The urgent brain MRI result is now available. Treatment of clinically significant edema and seizures should not be delayed.",
+    "availability_message": "The urgent brain MRI result is now available. Treat seizures and any sign of herniation without delay; ask neurosurgery about possible lymphoma before the first steroid dose.",
     "results": [{"id": "brain_mri", "test": "Brain MRI with gadolinium", "value": "4.5 x 3.8 cm necrotic ring-enhancing left frontal mass with extensive vasogenic edema, motor-cortex involvement, and extension across the corpus callosum", "flag": "critical", "note": "Imaging is highly concerning for glioblastoma; tissue diagnosis is required."}]
   }],
   "clinical_knowledge": {
-    "topic": "High-Grade Glioma (Glioblastoma Multiforme) evaluation and management",
+    "topic": "Suspected Glioblastoma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of High-Grade Glioma (Glioblastoma Multiforme) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Start IV Dexamethasone 10 mg loading dose followed by 4 mg q6h to reduce peritumoral vasogenic edema, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Morning headache, personality change, focal weakness, and a first seizure in an adult over 40 point to a mass.",
+      "A necrotic ring-enhancing mass crossing the corpus callosum is typical of glioblastoma, but lymphoma, metastasis, and abscess can look alike. Tissue decides.",
+      "The left motor area controls the right side: right leg weakness, right facial droop, and right Babinski sign fit a left frontal lesion.",
+      "Resection as wide as is safe, then radiotherapy with temozolomide, prolongs life; the disease is not curable at present."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: new-onset generalized seizure, progressive morning headaches, and left-sided personality changes over 6 weeks",
-      "Key HPI features: 58M right-handed male brought to ED after first-ever generalized tonic-clonic seizure lasting 3 minutes. Wife reports that over the past 6 weeks, patient has complained of dull, throbbing headaches that are worse in the morning upon waking and when bending over. Has also exhibited personality changes, apathy, memory deficits, and progressive weakness in right leg when walking.",
+      "Chief Complaint: first generalized seizure today, with 6 weeks of morning headaches, personality change, and right leg weakness",
+      "Key HPI features: 58M, right-handed, brought to the ED after his first-ever generalized tonic-clonic seizure at breakfast today, lasting about 3 minutes, with a bitten tongue, loss of bladder control, and about 30 minutes of confusion. No warning signs or one-sided start seen. His wife cushioned his head; no head injury. For 6 weeks he has had a dull, throbbing headache, worst on waking and on bending over, and has become quiet, detached, and forgetful. For a few weeks his right leg has been clumsy and weak. No fever, vomiting, neck stiffness, known cancer, alcohol excess, or sleep loss.",
       "Objective/Exam findings: Vitals: HR 78, BP 142/86. Post-ictal confusion clearing. Neurological exam reveals subtle right pronator drift, right-sided hyperreflexia (4+ patellar), positive Babinski sign on right, and flattened right nasolabial fold. Brain MRI with gadolinium demonstrates a 4.5 x 3.8 cm peripherally ring-enhancing mass with central necrosis and surrounding vasogenic edema in the left frontal lobe involving the motor cortex and crossing the corpus callosum (butterfly pattern).",
-      "Relevant background/PMH: Hyperlipidemia",
+      "Relevant background/PMH: Hyperlipidemia; appendectomy at age 20",
       "Current medications: Atorvastatin 40mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out High-Grade Glioma (Glioblastoma Multiforme).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Brain metastasis without completing a comprehensive diagnostic workup."
+      "\"Personality change and memory loss at 58 are early Alzheimer disease.\" Six weeks of progression with weakness and a seizure is a mass until shown otherwise.",
+      "\"The MRI is typical, so treatment can start without tissue.\" Histology and molecular tests change the treatment.",
+      "\"Everyone with a brain tumor needs an antiseizure drug.\" Only patients who have had a seizure, like him, need long-term treatment.",
+      "\"Steroids treat the tumor.\" They reduce the edema for a while and should be cut to the lowest dose."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New seizure with a headache pattern worse in the morning — needs urgent imaging to exclude a mass."
+      "Doing a lumbar puncture with a large frontal mass and edema.",
+      "Giving dexamethasone without thinking of lymphoma, or keeping a high dose for weeks without stomach protection, glucose checks, or a taper.",
+      "Letting him drive home or return to building sites after the seizure.",
+      "Telling the family 'it is glioblastoma' before the pathology is known."
     ],
     "management_principles": [
-      "Start IV Dexamethasone 10 mg loading dose followed by 4 mg q6h to reduce peritumoral vasogenic edema",
-      "Initiate Levetiracetam 1000 mg BID for seizure prophylaxis",
-      "Neurosurgery consultation for maximal safe surgical debulking / craniotomy with stereotactic navigation, followed by adjuvant radiation therapy and Temozolomide chemotherapy"
+      "Admit; neurosurgery today; watch for herniation.",
+      "Ask about lymphoma first, then dexamethasone 10 mg IV and 4 mg every 6 hours, with stomach protection, glucose checks, and an early taper.",
+      "Levetiracetam 500-1,000 mg twice a day because he has had a seizure.",
+      "Maximal safe resection or biopsy; then radiotherapy with temozolomide and Pneumocystis prophylaxis if glioblastoma is confirmed.",
+      "No driving or heights, honest staged disclosure, health care proxy, early palliative care."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If lymphoma is suspected and he is stable, hold steroids until the biopsy.",
+      "Fever, heart valve disease, or bright diffusion in the center of the ring means abscess until excluded: call neurosurgery and start antibiotics.",
+      "Doses and radiotherapy length are reduced in frail or older patients."
     ],
     "source_refs": [
       {
@@ -65,27 +68,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "58M presenting with new-onset seizure, morning headaches suggestive of elevated ICP, and focal frontal/motor deficits evolving over 6 weeks.",
+    "subjective": "58M with a first 3-minute generalized seizure today after 6 weeks of morning headaches worse on bending, apathy, forgetfulness, and right leg weakness, history from him and his wife. No fever, cancer history, immune problem, or alcohol excess. Drives daily and visits building sites. They fear Alzheimer disease or a brain tumor and want a scan and a neurosurgeon.",
     "objective": "Vitals: HR 78, BP 142/86. Post-ictal confusion clearing. Neurological exam reveals subtle right pronator drift, right-sided hyperreflexia (4+ patellar), positive Babinski sign on right, and flattened right nasolabial fold. Brain MRI with gadolinium demonstrates a 4.5 x 3.8 cm peripherally ring-enhancing mass with central necrosis and surrounding vasogenic edema in the left frontal lobe involving the motor cortex and crossing the corpus callosum (butterfly pattern).",
-    "assessment": "Left Frontal High-Grade Glioma, radiologically consistent with Glioblastoma Multiforme (WHO Grade IV).",
-    "plan": "Start IV Dexamethasone 10 mg loading dose followed by 4 mg q6h to reduce peritumoral vasogenic edema. Initiate Levetiracetam 1000 mg BID for seizure prophylaxis. Neurosurgery consultation for maximal safe surgical debulking / craniotomy with stereotactic navigation, followed by adjuvant radiation therapy and Temozolomide chemotherapy."
+    "assessment": "Suspected glioblastoma of the left frontal lobe: a necrotic, ring-enhancing 4.5 x 3.8 cm mass with much edema that crosses the corpus callosum, in a 58-year-old with 6 weeks of progression. It explains the right-sided weakness, the frontal behavior change, the morning headaches, and the seizure. Only tissue can prove it. Alternatives: brain metastasis, primary CNS lymphoma (also crosses the corpus callosum), abscess (no fever; diffusion imaging helps), and tumefactive demyelination. He is alert with no sign of herniation now. Because the motor cortex and corpus callosum are involved, complete removal may not be possible.",
+    "plan": "1. Admit to neurosurgery today, with neurologic checks every 4 hours and seizure precautions. If he becomes drowsy, vomits, or a pupil changes: head up 30 degrees, airway, mannitol or hypertonic saline, urgent CT, and the neurosurgeon at the bedside. 2. Before the first steroid dose, ask neurosurgery and radiology whether lymphoma is likely, because steroids can make the biopsy unreadable. Do not wait if there are signs of herniation. 3. Dexamethasone 10 mg IV once, then 4 mg every 6 hours for this large edema with weakness, reduced within days to the lowest dose that controls symptoms (often 4-8 mg a day) and tapered, not stopped suddenly. Give omeprazole 20 mg daily while on this dose, check glucose, and warn about poor sleep, mood change, and infection. 4. Seizure treatment (not prophylaxis, since he has had one): levetiracetam 500 mg twice a day, raised to 1,000 mg twice a day if needed; adjust to kidney function. Watch for irritability and low mood, which can be mistaken for the tumor. If a seizure lasts 5 minutes: lorazepam 4 mg IV. 5. Workup: CBC, coagulation, electrolytes, glucose, creatinine, HIV test, diffusion and perfusion MRI sequences, and CT of the chest, abdomen, and pelvis to look for a primary cancer. No lumbar puncture with this mass effect. 6. Neurosurgery for maximal safe resection with navigation and motor mapping, or a stereotactic biopsy if resection would cost him movement or speech. Send tissue for histology, IDH, and MGMT. MRI within 72 hours after surgery. 7. If glioblastoma is confirmed: radiotherapy 60 Gy in 30 fractions with temozolomide 75 mg/m2 daily, then temozolomide cycles. Before it: hepatitis B test and CBC; then a CBC every week. Pneumocystis prophylaxis during chemoradiation, for example trimethoprim-sulfamethoxazole. Offer a clinical trial, and palliative care early. 8. Breaking the news: a quiet room with his wife, ask what they already understand and how much they want to know. Say that the scan shows a mass that is probably a serious tumor, that this is not Alzheimer disease, and that the operation will give the name. Give time for silence and questions. 9. Check that he understands the choices, as frontal lesions can affect judgment. Ask him to name a health care proxy now. 10. No driving, no climbing or work at height on building sites, no swimming or bathing alone until cleared; follow state rules on seizures. Teach his wife seizure first aid. Raised clot risk: leg compression, early walking, and report a swollen leg or breathlessness. 11. Neuro-oncology visit within 1-2 weeks after surgery, when the pathology is ready. Return at once for another seizure, worse headache, vomiting, drowsiness, new weakness, or fever."
   },
   "learning_objectives": [
-    "Recognize red flag symptoms of intracranial space-occupying lesions (morning headache, focal neurological signs, new seizures in adult)",
-    "Interpret brain MRI features characteristic of Glioblastoma Multiforme (ring enhancement, central necrosis, vasogenic edema, corpus callosum invasion)",
-    "Understand the role and dosing of high-dose corticosteroids (Dexamethasone) in managing peritumoral edema",
-    "Outline multidisciplinary neuro-oncology treatment paradigms (surgery, radiation, temozolomide)"
+    "Recognize morning headache, focal signs, personality change, and a first adult seizure as signs of a brain mass",
+    "Interpret a necrotic ring-enhancing mass crossing the corpus callosum and list lymphoma, metastasis, and abscess as alternatives",
+    "Use dexamethasone and levetiracetam safely, including the lymphoma question before steroids",
+    "Explain the need for tissue and outline surgery, radiotherapy, and temozolomide",
+    "Break serious news step by step and give driving and work safety advice"
   ],
   "teaching": {
-    "diagnosis": "High-Grade Glioma (Glioblastoma Multiforme)",
-    "one_liner": "An aggressive primary brain tumor causing morning-worse headaches, a new seizure, and gradual personality change and weakness over weeks — the combination of raised-pressure headache pattern and focal deficits points to a mass, not simple dementia.",
+    "diagnosis": "Suspected Glioblastoma",
+    "one_liner": "A fast-growing brain mass causes morning-worse headaches, a first seizure, and personality change and weakness over weeks. The MRI suggests glioblastoma, but only tissue can prove it. This pattern is not simple dementia.",
     "differentials": [
       "Brain metastasis",
-      "Cerebral abscess",
-      "Alzheimer's disease (would lack focal deficits/seizure)"
+      "Primary CNS lymphoma (hold steroids until biopsy if stable)",
+      "Brain abscess",
+      "Alzheimer disease (does not cause weakness and a seizure within weeks)"
     ],
     "red_flags": [
-      "New seizure with a headache pattern worse in the morning — needs urgent imaging to exclude a mass"
+      "First seizure in an adult with morning-worse headache — brain mass; urgent MRI with contrast",
+      "Drowsiness, vomiting, or a dilated pupil — herniation; emergency treatment",
+      "Weakness on one side growing over weeks — a structural lesion, not dementia",
+      "Swollen leg or sudden breathlessness — clots are common with malignant glioma"
     ],
     "must_ask": [
       {
@@ -108,7 +116,7 @@
       },
       {
         "objective": "Personality and cognitive changes",
-        "say": "Has your husband noticed changes in his personality or memory recently?",
+        "say": "Have you or your wife noticed changes in your personality or memory recently?",
         "domains": [
           "associated_symptoms"
         ],
@@ -130,6 +138,186 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "142/86",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I had a convulsion earlier today, and my wife rushed me straight to the emergency room.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My wife said my entire body went stiff and then I shook violently all over with my eyes wide open.",
+        "topic": "Witness description of seizure"
+      },
+      {
+        "answer": "She told me the shaking lasted about three minutes, and it only happened once without repeating.",
+        "topic": "Seizure duration and recurrence"
+      },
+      {
+        "answer": "I was just sitting at the kitchen table having breakfast, and I didn't smell anything strange or feel lightheaded before it happened.",
+        "topic": "Aura and preceding events"
+      },
+      {
+        "answer": "My wife said she didn't notice my face twitching or one arm jerking first before my whole body started shaking.",
+        "topic": "Focal onset and head turning"
+      },
+      {
+        "answer": "I bit the left side of my tongue and it's quite sore, and I lost control of my bladder and wet my pants.",
+        "topic": "Tongue biting and urinary incontinence"
+      },
+      {
+        "answer": "I was groggy and confused for about thirty minutes after waking up, and my muscles ache and my head is pounding.",
+        "topic": "Post-seizure confusion and soreness"
+      },
+      {
+        "answer": "I slid down from my chair to the rug, but my wife caught me and cushioned my head so I didn't hit anything hard.",
+        "topic": "Injury during seizure"
+      },
+      {
+        "answer": "This is the first time I've ever had a seizure; I've never had blackouts, blank staring spells, or morning muscle twitches.",
+        "topic": "Previous seizures or blank spells"
+      },
+      {
+        "answer": "I haven't had any fever or chills, and my neck feels normal and not stiff at all.",
+        "topic": "Fever and neck stiffness"
+      },
+      {
+        "answer": "For the past six weeks, I have had a dull, throbbing headache that feels worst when I wake up in the morning and when I bend over.",
+        "topic": "Morning headache characteristics"
+      },
+      {
+        "answer": "My wife noticed that over the last month and a half, I've become very quiet, detached, and forgetful with everyday things.",
+        "topic": "Personality and cognitive changes"
+      },
+      {
+        "answer": "Over the past few weeks, my right leg has felt clumsy and weak, making it harder for me to walk steadily.",
+        "topic": "Limb weakness and walking difficulty"
+      },
+      {
+        "answer": "I didn't lose sleep, drink alcohol, skip meals, or look at flashing lights before this happened.",
+        "topic": "Potential seizure triggers"
+      },
+      {
+        "answer": "I do not have diabetes, so I don't take insulin or blood sugar pills, and I haven't had any nausea, vomiting, or diarrhea.",
+        "topic": "Diabetic medications and illness"
+      },
+      {
+        "answer": "I have never had a serious head injury, a stroke, brain surgery, or an infection in my brain.",
+        "topic": "Previous head injury or brain infection"
+      },
+      {
+        "answer": "I drive to work every day, and as a civil engineer I occasionally visit active construction sites.",
+        "topic": "Driving and occupational safety"
+      },
+      {
+        "answer": "My wife is terrified that I might have developed Alzheimer's disease or that a brain tumor might be causing all this.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "We are extremely worried about why my memory has slipped so fast and terrified that another seizure could strike at any moment.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "We want an urgent brain scan to find out what is causing this, and to see a neurosurgeon right away if something needs to be removed.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high cholesterol for a few years, but no history of high blood pressure, heart disease, or seizures.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had my appendix removed when I was twenty years old, but no other operations or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take atorvastatin 40 milligrams once every evening, and no other prescription drugs or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a single glass of wine occasionally on weekends, and I haven't had any drinks in the past few days.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a civil engineer designing structures, and I live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father died of a heart attack in his seventies and my mother has high blood pressure, but no one has had epilepsy or brain tumors.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 142/86 mmHg, heart rate 78 beats/min, respiratory rate 16 breaths/min, temperature 36.8°C, oxygen saturation 99% on ambient air; fingerstick blood glucose 104 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person and place, but slightly hesitant about today's exact date as post-ictal confusion clears; flat affect and mild apathy noted.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Flattened right nasolabial fold indicating mild right central facial weakness; pupils equal, round, and reactive to light with intact extraocular movements.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Subtle right arm pronator drift and mild weakness in the right lower extremity graded 4+/5; left-sided muscle strength is 5/5 throughout.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperreflexia with 4+ patellar reflex on the right, 2+ on the left, with an upgoing right plantar reflex (positive Babinski sign) and normal downgoing left toe.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Intact sensation to light touch and pinprick symmetrically across the face, torso, and all four extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly unsteady gait leaning on the left leg with slight dragging of the right foot; finger-to-nose testing is intact bilaterally.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full active and passive flexion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Superficial laceration along the lateral margin of the tongue with mild local tenderness; posterior pharynx is clear without swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No scalp hematoma, laceration, contusion, or bony step-off noted over the head, neck, or shoulders.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular heart rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
       }
     ]
   }

@@ -6,14 +6,14 @@
   "patient_name": "Mr. Johnson",
   "age": 26,
   "gender": "male",
-  "chief_complaint": "high fever, perineal pain, and exquisitely tender boggy prostate",
-  "hpi_details": "A 26-year-old male presents to the clinic with high fever, perineal pain, and exquisitely tender boggy prostate. The patient states the symptoms started recently and have been gradually worsening.",
-  "ideas": "thinks it might be related to prostatitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "chief_complaint": "high fever, deep pain between the scrotum and anus, and burning urination for 3 days",
+  "hpi_details": "A 26-year-old man has had a deep throbbing ache between the scrotum and anus for 3 days, worse when sitting or urinating. Over the last 1-2 days he has had fever up to 39°C with shaking chills and sweats. Urination burns; he goes every half hour, the stream is weak and slow to start, and he feels he does not empty fully, but he can still pass urine. Urine is cloudy without blood. Acetaminophen helped only briefly. He had unprotected sex with a new partner 3 weeks ago; no discharge or sores. No flank pain, vomiting, confusion, or fainting. No recent urinary procedure.",
+  "ideas": "He thinks he caught a bad bladder infection or picked up a bug from using the gym sauna.",
+  "concerns": "He is worried that the severe infection might cause permanent damage to his fertility and ability to have children.",
+  "expectations": "He hopes to get strong antibiotics and pain medication so he can sit and urinate without severe pain.",
+  "pmh": "No chronic illness, surgery, or hospital stay. No drug allergies.",
+  "medications": "None regularly. Acetaminophen yesterday.",
+  "social_hx": "Software developer. Never smoked, no drug use. A beer or two once or twice a month. New sexual partner for 3 weeks, without a condom.",
   "investigation_events": [
     {
       "id": "acute_prostatitis_bloods",
@@ -38,40 +38,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Acute Bacterial Prostatitis evaluation and management",
+    "topic": "Acute bacterial prostatitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Bacterial Prostatitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes prompt empiric antibiotics covering both typical uropathogens and, in sexually active young men, STI organisms (N. gonorrhoeae/C. trachomatis), then narrowing based on culture, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever, perineal pain, voiding trouble, and a very tender swollen prostate make the diagnosis; no scan is needed at first.",
+      "Most cases come from bowel bacteria such as E. coli. In a sexually active man under 35, gonorrhea and chlamydia are tested and covered as well.",
+      "One gentle rectal exam is enough; massage can push bacteria into the blood.",
+      "Swelling can block the urethra, so measure the residual when the stream is weak."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: high fever, perineal pain, and exquisitely tender boggy prostate",
-      "Key HPI features: A 26-year-old male presents to the clinic with high fever, perineal pain, and exquisitely tender boggy prostate. The patient states the symptoms started recently and have been gradually worsening.",
-      "Objective/Exam findings: Fever, tachycardia; assess for hypotension/sepsis. Gentle digital rectal exam (avoid vigorous palpation/massage) reveals an exquisitely tender, boggy, warm prostate. Suprapubic exam for bladder distension suggesting urinary retention. No scrotal swelling or tenderness to suggest epididymo-orchitis.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: high fever, deep pain between the scrotum and anus, and burning urination for 3 days",
+      "Key HPI features: A 26-year-old man has had a deep throbbing ache between the scrotum and anus for 3 days, worse when sitting or urinating. Over the last 1-2 days he has had fever up to 39°C with shaking chills and sweats. Urination burns; he goes every half hour, the stream is weak and slow to start, and he feels he does not empty fully, but he can still pass urine. Urine is cloudy without blood. Acetaminophen helped only briefly. He had unprotected sex with a new partner 3 weeks ago; no discharge or sores. No flank pain, vomiting, confusion, or fainting. No recent urinary procedure.",
+      "Objective/Exam findings: T 38.8°C, HR 104, BP 122/78, RR 18, SpO2 98%. Mild suprapubic tenderness, bladder not palpable. No CVA tenderness. No urethral discharge, testes and epididymides not tender. One gentle rectal exam: prostate swollen, boggy, warm, and extremely tender; no massage. No rash, no neck stiffness. WBC 16.4, creatinine 1.0 mg/dL. Urinalysis: leukocyte esterase 3+, nitrite positive, WBC >50/HPF. Urine culture, blood cultures, and gonorrhea and chlamydia tests pending. Residual not measured.",
+      "Relevant background/PMH: No chronic illness, surgery, or hospital stay. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Bacterial Prostatitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Urinary tract infection without completing a comprehensive diagnostic workup."
+      "'At 26 it must be a sexually transmitted infection.' Bowel bacteria are still the most common cause, and his nitrite is positive.",
+      "'It is a simple bladder infection; three days of tablets will do.' Prostatitis needs at least 14 days, commonly 2-4 weeks.",
+      "'No discharge means no gonorrhea or chlamydia.' Both can be silent, so test him.",
+      "'It will make him infertile.' With prompt treatment this is rare."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute total urinary retention."
+      "Massaging the prostate to get fluid for culture.",
+      "Sending him home with a short course for cystitis despite chills and poor emptying.",
+      "Giving ciprofloxacin alone without gonorrhea and chlamydia tests; resistance is common.",
+      "Forcing a catheter through a swollen prostate."
     ],
     "management_principles": [
-      "Screen for systemic sepsis and urinary retention; if retention occurs, use a suprapubic catheter rather than urethral catheterization to avoid worsening the prostatic infection",
-      "Obtain urine culture, blood cultures if febrile/toxic, and STI testing (gonorrhea/chlamydia NAAT) given the patient's age and sexual history; avoid vigorous prostate massage/examination",
-      "Start empiric antibiotics promptly covering both typical uropathogens and, in sexually active young men, N. gonorrhoeae/C. trachomatis, per local antibiogram and STI risk, then narrow based on culture",
-      "Admit for IV antibiotics if systemically unwell or in retention; complete a total 2-4 week course, and reassess for abscess or chronic prostatitis if symptoms persist."
+      "Cultures first, then ceftriaxone IV plus doxycycline within the first hours.",
+      "Bladder scan; urology for drainage if he cannot empty.",
+      "Imaging for an abscess when fever is still there after 36-48 hours of antibiotics.",
+      "Oral drug by culture, 2-4 weeks in total.",
+      "STI, HIV, and syphilis tests in private, and partner treatment if positive."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A man over 35 without a new partner usually needs no chlamydia cover.",
+      "A stable patient without chills, vomiting, or poor emptying can start on tablets at home with a check in 2-3 days.",
+      "Pelvic pain for more than 3 months without fever is chronic prostatitis or pelvic pain syndrome; it is a different disease."
     ],
     "source_refs": [
       {
@@ -81,27 +83,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of high fever, perineal pain, and exquisitely tender boggy prostate.",
-    "objective": "Fever, tachycardia; assessed for hypotension/sepsis. Gentle digital rectal exam reveals an exquisitely tender, boggy, warm prostate. No bladder distension. No scrotal swelling or tenderness.",
-    "assessment": "Acute bacterial prostatitis; given the patient's age, both typical uropathogens and sexually transmitted organisms (N. gonorrhoeae, C. trachomatis) must be considered.",
-    "plan": "Obtain urine culture, blood cultures if febrile/toxic, and STI testing (gonorrhea/chlamydia NAAT). Avoid prostate massage. Start empiric antibiotics covering typical uropathogens and STI organisms per local antibiogram, admitting for IV therapy if systemically unwell or in urinary retention (using a suprapubic catheter if retention occurs), and complete a total 2-4 week course once stable."
+    "subjective": "26M with 3 days of perineal pain, fever to 39°C with shaking chills, burning, frequency, a weak stream, and a feeling of incomplete emptying. Unprotected sex with a new partner 3 weeks ago, no discharge. He thinks he caught something at the gym sauna, fears for his fertility, and wants strong antibiotics and pain relief.",
+    "objective": "T 38.8°C, HR 104, BP 122/78, RR 18, SpO2 98%. Mild suprapubic tenderness, bladder not palpable. No CVA tenderness. No urethral discharge, testes and epididymides not tender. One gentle rectal exam: prostate swollen, boggy, warm, and extremely tender; no massage. No rash, no neck stiffness. WBC 16.4, creatinine 1.0 mg/dL. Urinalysis: leukocyte esterase 3+, nitrite positive, WBC >50/HPF. Urine culture, blood cultures, and gonorrhea and chlamydia tests pending. Residual not measured.",
+    "assessment": "Acute bacterial prostatitis with fever, perineal pain, infected urine, and a very tender swollen prostate. The positive nitrite points to bowel bacteria such as E. coli, but a new unprotected partner means gonorrhea and chlamydia need testing and cover. He has fever, a fast pulse, and WBC 16.4 but normal BP, breathing, and alertness, so no sign of organ failure. Weak stream and poor emptying: retention is not excluded. Epididymitis and pyelonephritis are unlikely on exam.",
+    "plan": "1. Admit today for IV treatment: high fever with shaking chills, pulse 104, and poor emptying. Send the urine culture, 2 sets of blood cultures, and lactate before the first dose if this causes no delay. 2. Ceftriaxone 1-2 g IV every 24 hours. It covers the usual bowel bacteria and gonorrhea. Add doxycycline 100 mg orally twice daily for chlamydia, for at least 7 days or until the test is negative. He has no allergy. 3. Bladder scan now. If he cannot empty, call urology: one gentle attempt with a thin catheter, or a suprapubic catheter if it does not pass. 4. No prostate massage, no second rectal exam, no PSA. 5. Pain and fever: ibuprofen 400-600 mg every 6-8 hours with food (creatinine is normal) and acetaminophen. Fluids and a stool softener. Sitting on a cushion or in warm water helps. 6. Fever that is still there 36-48 hours after the first antibiotic dose: CT or transrectal ultrasound for a prostatic abscess, which urology drains. Low BP, confusion, fast breathing, or lactate of 2 or more: treat as sepsis. Call the ICU if BP stays low or the lactate does not fall. 7. After the fever is gone, change to a pill that fits the culture, for example trimethoprim-sulfamethoxazole 160/800 mg twice daily or ciprofloxacin 500 mg twice daily, for 2-4 weeks in total. With ciprofloxacin warn about tendon pain, nerve symptoms, and mood change. 8. In private: test for gonorrhea and chlamydia (urine), HIV, and syphilis. No sex until treatment is finished. If gonorrhea or chlamydia is positive, partners of the last 60 days need treatment, and he is tested again after 3 months. Offer condoms and talk about HIV PrEP. 9. Visit 1 week after discharge and at the end of treatment. Pain that lasts for months after treatment needs a review for chronic prostatitis. 10. Tell him: 'You have an infection of the prostate, not something from the sauna. With treatment, most men recover fully, and it rarely affects having children. Come back at once if you cannot pass urine, or if fever returns.'"
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Bacterial Prostatitis",
-    "Select appropriate diagnostic workup for Acute Bacterial Prostatitis",
-    "Implement evidence-based empiric antibiotic selection (covering both uropathogens and STI organisms when indicated) with appropriate escalation to IV therapy and a 2-4 week total course"
+    "Recognize acute bacterial prostatitis in a young man from history, urinalysis, and one gentle rectal exam",
+    "Take a sexual history in private and test for gonorrhea, chlamydia, HIV, and syphilis",
+    "Choose IV ceftriaxone plus doxycycline, then a culture-guided oral drug for 2-4 weeks in total",
+    "Check for retention, sepsis, and abscess, and know when to call urology"
   ],
   "teaching": {
-    "diagnosis": "Acute Bacterial Prostatitis",
-    "one_liner": "Urology evaluation for patient presenting with high fever, perineal pain, and exquisitely tender boggy prostate.",
+    "diagnosis": "Acute bacterial prostatitis",
+    "one_liner": "Fever with perineal pain and a very tender prostate in a young man is acute bacterial prostatitis. Culture, treat bowel bacteria and STI organisms, check the residual, and never massage.",
     "differentials": [
-      "Acute cystitis / urinary tract infection",
-      "Prostate abscess",
-      "Acute epididymo-orchitis"
+      "Prostatic abscess",
+      "Acute epididymo-orchitis",
+      "Acute cystitis",
+      "Gonococcal or chlamydial urethritis",
+      "Acute pyelonephritis"
     ],
     "red_flags": [
-      "Acute total urinary retention",
-      "Urosepsis with high fever"
+      "Cannot pass urine — swollen prostate blocks the urethra; urgent drainage",
+      "Low blood pressure, confusion, or fast breathing — sepsis",
+      "Fever after 36-48 hours of the right antibiotic — prostatic abscess",
+      "Pain and swelling of a testicle — epididymo-orchitis or torsion"
     ],
     "must_ask": [
       {
@@ -171,6 +178,210 @@
           "racing",
           "sepsis"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 104,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.8
+    },
+    "history": [
+      {
+        "answer": "I have been having a really high fever and terrible, deep pain down between my legs around my groin.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about three days ago with a dull ache down below, and over the past day or two the fever spiked and the pain got much worse.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "My thermometer at home read up to 39 degrees Celsius this morning. I've had shaking chills and severe sweats that wake me up.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "It feels like a heavy, throbbing ache deep in my perineum, right between my scrotum and anus. It hurts worse when I sit down or try to push out urine.",
+        "topic": "Perineal pain character"
+      },
+      {
+        "answer": "I took some acetaminophen yesterday. It brought the fever down a tiny bit for a couple of hours, but then the high fever and chills came roaring back.",
+        "topic": "Antipyretics and response"
+      },
+      {
+        "answer": "Yes, it burns intensely every time I pee, and I feel like I have to run to the bathroom every half hour even when only a small trickle comes out.",
+        "topic": "Dysuria and frequency"
+      },
+      {
+        "answer": "The stream is very weak and hesitates before starting. I feel like I can't empty my bladder completely, but I am still able to get some urine out.",
+        "topic": "Urinary stream and retention"
+      },
+      {
+        "answer": "No, my urine looks a bit cloudy, but I haven't seen any visible red blood in it.",
+        "topic": "Hematuria and urine appearance"
+      },
+      {
+        "answer": "No, I don't have any pain in my mid-back, flanks, or sides.",
+        "topic": "Flank pain"
+      },
+      {
+        "answer": "No cough, phlegm, runny nose, or sore throat at all. My chest feels completely clear.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "No nausea, vomiting, stomach cramps, or diarrhea. My bowels have been regular, though it hurts my pelvic floor when I bear down.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I have a slight headache from the high fever, but my neck isn't stiff, and I am not confused or drowsy.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "I feel very weak and tired from the fever, but I haven't felt dizzy, faint, or short of breath when standing up.",
+        "topic": "Systemic sepsis symptoms"
+      },
+      {
+        "answer": "No, I have not noticed any rash, spots, or bug bites anywhere on my body, and my joints don't hurt.",
+        "topic": "Rash and joint pain"
+      },
+      {
+        "answer": "No, I haven't had chronic night sweats or unexplained weight loss before this started three days ago.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't felt any swollen lumps or glands in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No, I haven't traveled abroad recently, haven't been hiking in the woods or fields, and don't have contact with animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No, everyone at home and at work has been feeling completely healthy.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I started seeing a new sexual partner about three weeks ago, and we had unprotected intercourse. I haven't had any visible penile sores or discharge that I noticed.",
+        "topic": "Sexual history and STI risk"
+      },
+      {
+        "answer": "No, I have never injected drugs or used illicit substances.",
+        "topic": "Intravenous drug use"
+      },
+      {
+        "answer": "I have been completely healthy my whole life. No high blood pressure, diabetes, or kidney issues.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No past surgeries, and I've never been admitted to a hospital.",
+        "topic": "Surgical and hospitalization history"
+      },
+      {
+        "answer": "I do not take any prescribed medications, over-the-counter drugs, or nutritional supplements regularly.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known allergies to foods or medications.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "No chemotherapy, steroids, or any immunosuppressive treatments. My immune system has always been normal.",
+        "topic": "Immunosuppression and chemotherapy"
+      },
+      {
+        "answer": "No, my heart is completely fine, and I haven't had any dental work or medical procedures done recently.",
+        "topic": "Cardiac history and dental work"
+      },
+      {
+        "answer": "No, I haven't started any new medications before getting sick.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink a beer or two with friends once or twice a month, but that's about it.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office software developer and live in an apartment in the city.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No major illnesses run in my family. Neither of my parents has had early prostate or kidney problems.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought maybe I picked up a nasty bladder bug from the sauna at my gym.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm really scared that this infection might permanently mess up my chances of having kids.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can prescribe some strong antibiotics and painkillers so I can actually sit down and pee without agony.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 104 bpm, respiratory rate 18 breaths/min, body temperature 38.8°C, oxygen saturation 98% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No pharyngeal erythema, tonsillar exudate, or mucosal ulcerations.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm, normal S1 and S2, with no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended abdomen with mild tenderness above the pubic bone, but no palpable bladder distension, rebound tenderness, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal external genitalia without urethral discharge, scrotal swelling, erythema, or testicular/epididymal tenderness.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Extremely tender, markedly swollen, boggy, and warm prostate on gentle palpation; examination terminated promptly without vigorous massage.",
+        "maneuver": "digital_rectal_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No neck stiffness; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No skin rashes, petechiae, purpura, or insect bites/eschar noted.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

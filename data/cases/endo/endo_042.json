@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "abdominal obesity, borderline glucose, and high blood pressure",
   "hpi_details": "A 68-year-old female presents to the clinic with abdominal obesity, borderline glucose, and high blood pressure. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to metabolic_syndrome",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks her extra belly weight and sluggishness are an inevitable part of getting older and becoming more sedentary after retiring.",
+  "concerns": "She is worried that her rising blood pressure means she will suffer a sudden, disabling stroke like her older sister did.",
+  "expectations": "She hopes to find out whether targeted changes to her daily diet and walking routine will be enough to avoid lifelong prescription medications.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -28,37 +28,37 @@
   "clinical_knowledge": {
     "topic": "Metabolic Syndrome evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Metabolic Syndrome is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes lifestyle modification, dietary restriction, and lipid/blood pressure control for Metabolic Syndrome, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Metabolic syndrome needs three of five: large waist, high triglycerides, low HDL, raised blood pressure, raised fasting glucose. Drug treatment for one of these also counts.",
+      "It is a marker of risk. Each part is treated on its own evidence, and the total cardiovascular risk decides on medicines.",
+      "A fasting glucose of 100 to 125 mg/dL is prediabetes. Diabetes starts at 126 mg/dL and usually needs a second abnormal test."
     ],
     "diagnostic_clues": [
       "Chief Complaint: abdominal obesity, borderline glucose, and high blood pressure",
       "Key HPI features: A 68-year-old female presents to the clinic with abdominal obesity, borderline glucose, and high blood pressure. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Metabolic Syndrome.",
+      "Objective/Exam findings: BP 140/88 mmHg right arm and 138/86 mmHg left arm, HR 74 bpm, RR 16/min, SpO2 98%, temperature 36.6°C. BMI 27.8 kg/m², waist 89 cm. Normal fundi, thyroid, heart and pulses, no bruits, no edema, no purple striae, no acanthosis nigricans. Fasting plasma glucose 112 mg/dL (70-99). Lipids, HbA1c, kidney function and urine albumin not done yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Metabolic Syndrome.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Type 2 diabetes alone without completing a comprehensive diagnostic workup."
+      "\"Belly weight and high pressure are normal aging.\" Both were normal two years ago, and both can be treated.",
+      "\"Lifestyle change always replaces pills.\" If home BP stays high, medicine is needed as well to prevent stroke.",
+      "\"A glucose of 112 is diabetes.\" It is prediabetes, and weight loss with exercise can prevent diabetes."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: very high blood pressure (hypertensive urgency/emergency) or fasting glucose in the diabetic range, chest pain, exertional dyspnoea, other symptoms of established cardiovascular disease, signs of end-organ damage (retinopathy, nephropathy, or peripheral vascular disease)."
+      "Diagnosing lifelong hypertension or starting drugs on one office reading without home or repeat readings.",
+      "Leaving a confirmed BP of 140/90 mmHg or more on lifestyle advice alone.",
+      "Blaming her tiredness on weight without checking for anemia and thyroid disease.",
+      "Missing stroke or heart symptoms in a patient with several risk factors."
     ],
     "management_principles": [
-      "Plan for Metabolic Syndrome: Lifestyle modifications, dietary restriction, lipid/BP control",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Complete the risk picture: HbA1c, lipids, eGFR, urine albumin and ECG.",
+      "Confirm BP at home and review within 2 weeks.",
+      "Aim for about 7% weight loss and at least 150 minutes of brisk walking a week, with less salt and refined starch.",
+      "Add BP medicine and a statin according to confirmed BP and 10-year risk."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Waist limits differ by population. Lower values are used for many Asian groups.",
+      "Purple striae, easy bruising or muscle weakness suggest Cushing syndrome.",
+      "ACE inhibitors and ARBs must not be used in pregnancy, and the two are not combined."
     ],
     "source_refs": [
       {
@@ -68,15 +68,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of abdominal obesity, borderline glucose, and high blood pressure. HPI: insulin resistance.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Metabolic Syndrome.",
-    "assessment": "Condition highly suspicious for Metabolic Syndrome.",
-    "plan": "Plan for Metabolic Syndrome: Lifestyle modifications, dietary restriction, lipid/BP control. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "68-year-old woman told at a routine checkup that her blood pressure (about 140/90) and fasting glucose (112 mg/dL) were high. Both were normal two years ago. A pharmacy reading was about 138 systolic. Weight up 4 kg in six months, mostly at the waist, and tired for several weeks. No thirst, frequent urination, chest pain, breathlessness, vision change, weakness or snoring. No medications, steroids or painkillers. Eats white rice, bread and salty snacks, no regular exercise, never smoked. Mother had hypertension and type 2 diabetes. Sister had a stroke.",
+    "objective": "BP 140/88 mmHg right arm and 138/86 mmHg left arm, HR 74 bpm, RR 16/min, SpO2 98%, temperature 36.6°C. BMI 27.8 kg/m², waist 89 cm. Normal fundi, thyroid, heart and pulses, no bruits, no edema, no purple striae, no acanthosis nigricans. Fasting plasma glucose 112 mg/dL (70-99). Lipids, HbA1c, kidney function and urine albumin not done yet.",
+    "assessment": "Metabolic syndrome: she already meets three of the five criteria (waist 88 cm or more, BP 130/85 mmHg or more, fasting glucose 100 mg/dL or more). Lipids are still unknown. Glucose of 112 mg/dL is in the prediabetes range, not diabetes, and needs confirmation. Office BP is at the stage 2 limit and needs home readings. No sign of organ damage. Tiredness is not explained by metabolic syndrome alone, so check for anemia, thyroid disease and low mood.",
+    "plan": "1. Tests this week: HbA1c with a repeat fasting glucose, fasting lipids, creatinine with eGFR, potassium, urine albumin-to-creatinine ratio, ALT, TSH, CBC and an ECG. 2. Confirm the BP at home: two readings morning and evening for one week with a validated upper-arm cuff, then review within 2 weeks. 3. Start lifestyle treatment now: aim to lose about 7% of body weight, walk briskly for at least 150 minutes a week, starting with 10 to 15 minutes a day, and add light strength exercise twice a week. Replace part of the white rice and bread with vegetables, beans and whole grains. Replace salty evening snacks and keep sodium below 2,300 mg a day. Offer a diabetes prevention program or dietitian. 4. BP medicine: if the average is 140/90 mmHg or more, start medicine now, preferably two low-dose drugs in one tablet, for example amlodipine with an ACE inhibitor or ARB. Check potassium and creatinine in 2 to 4 weeks and ask about dizziness on standing. If the average is 130 to 139/80 to 89, start medicine now if she has diabetes, kidney disease or a 10-year cardiovascular risk of 7.5% or more. Otherwise try lifestyle for 3 to 6 months first. Goal: below 130/80 mmHg. 5. Discuss a moderate-intensity statin when lipids and 10-year risk are known. No aspirin for prevention. 6. Glucose: if HbA1c is below 6.5%, repeat it every year. Metformin is optional, because lifestyle works especially well after age 60. 7. Review monthly until BP is at goal, then every 3 to 6 months. 8. Call emergency services for face droop, arm weakness, trouble speaking, chest pain or sudden breathlessness. Same-day advice for BP of 180/120 mmHg or more. Tell her that this is not just age. Diet and walking are real treatment and may be enough for her glucose, but she may also need a BP tablet, and that tablet is what lowers her risk of a stroke like her sister's."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Metabolic Syndrome",
     "Select appropriate diagnostic workup for Metabolic Syndrome",
-    "Implement evidence-based management plan: Lifestyle modifications, dietary restriction, lipid/BP control"
+    "Implement evidence-based management plan: confirm BP at home, assess cardiovascular risk, start lifestyle treatment, and add BP or lipid medicine by risk"
   ],
   "teaching": {
     "diagnosis": "Metabolic Syndrome",
@@ -124,6 +124,231 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "140/88",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because they told me my blood pressure and blood sugar were high on a recent routine health checkup.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The doctor at the screening center told me my blood pressure was about 140 over 90 and my fasting blood sugar was 112.",
+        "topic": "Screening test results"
+      },
+      {
+        "answer": "Two years ago on my last checkup, both my blood pressure and sugar were completely normal.",
+        "topic": "Previous checkup results"
+      },
+      {
+        "answer": "I fasted for twelve hours overnight before the blood test, had no coffee, and felt well-rested.",
+        "topic": "Testing conditions"
+      },
+      {
+        "answer": "I checked my blood pressure at the neighborhood pharmacy a few days later, and the top number was still around 138.",
+        "topic": "Home blood pressure and sugar"
+      },
+      {
+        "answer": "I have been feeling generalized fatigue and sluggishness over the past several weeks, and it doesn't really go away with rest.",
+        "topic": "Fatigue and energy level"
+      },
+      {
+        "answer": "I haven't had any severe headaches, dizziness, or lightheaded feelings.",
+        "topic": "Headache or dizziness"
+      },
+      {
+        "answer": "No, I haven't noticed drinking extra water or waking up often at night to pee.",
+        "topic": "Thirst and urination"
+      },
+      {
+        "answer": "Over the past six months, my clothes have gotten noticeably tighter around my waist, and I gained about four kilograms.",
+        "topic": "Weight and waist changes"
+      },
+      {
+        "answer": "No, I haven't had any chest tightness, shortness of breath, or heart fluttering even when walking uphill.",
+        "topic": "Chest pain or shortness of breath"
+      },
+      {
+        "answer": "My vision has been fine, with no blurriness or spots in front of my eyes.",
+        "topic": "Vision changes"
+      },
+      {
+        "answer": "I haven't had any weakness in my arms or legs, numbness, or slurred speech.",
+        "topic": "Neurologic symptoms"
+      },
+      {
+        "answer": "No, my urine looks normal and is not foamy, cloudy, or discolored.",
+        "topic": "Foamy or bloody urine"
+      },
+      {
+        "answer": "I don't feel unusually sensitive to cold, and my bowels move regularly without constipation.",
+        "topic": "Cold sensitivity and bowel habits"
+      },
+      {
+        "answer": "I have never had kidney stones or deep aching pains in my bones.",
+        "topic": "Bone pain or kidney stones"
+      },
+      {
+        "answer": "No, my feet and legs haven't been swelling up at all.",
+        "topic": "Leg swelling"
+      },
+      {
+        "answer": "I have had no fever, chills, night sweats, or coughing.",
+        "topic": "Fever chills or night sweats"
+      },
+      {
+        "answer": "I have not lost any weight unintentionally, and I haven't noticed any lumps anywhere.",
+        "topic": "Unintentional weight loss or lumps"
+      },
+      {
+        "answer": "My muscles feel normal without any unusual cramps, twitches, or sudden weakness.",
+        "topic": "Muscle weakness or cramps"
+      },
+      {
+        "answer": "I don't experience sudden episodes of a racing heart, hand shaking, or breaking out into a sweat.",
+        "topic": "Palpitations and sweating episodes"
+      },
+      {
+        "answer": "My husband says I don't snore, and I don't wake up gasping or choking in my sleep.",
+        "topic": "Snoring and sleep quality"
+      },
+      {
+        "answer": "I haven't taken any steroid medications, arthritis painkillers, or over-the-counter cold drugs recently.",
+        "topic": "Steroids and pain relievers"
+      },
+      {
+        "answer": "I eat white rice and bread quite often, and I tend to snack on salty treats while watching television in the evening.",
+        "topic": "Dietary habits"
+      },
+      {
+        "answer": "I lead a mostly sedentary life at home and don't do regular brisk walking or exercise.",
+        "topic": "Physical activity"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my entire life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I worked as an office administrator until I retired, so I was never exposed to asbestos, dust, or toxic fumes.",
+        "topic": "Occupational dust exposure"
+      },
+      {
+        "answer": "I went through menopause around age fifty-one, and I have never broken any bones or lost noticeable height.",
+        "topic": "Menopause and fracture history"
+      },
+      {
+        "answer": "I have never had tuberculosis, and to my knowledge I have never been around anyone with it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "My mother had high blood pressure and type 2 diabetes in her sixties, and my older sister had a disabling stroke. Nobody had an early heart attack or kidney failure.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I have generally been healthy all my life and was never diagnosed with any chronic medical conditions before this.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had normal vaginal deliveries when my children were born, but I have never had surgery or stayed in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription pills, herbal remedies, or nutritional supplements right now.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or anything else that I know of.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I only have about half a glass of beer once or twice a month at social dinners.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I live comfortably at home with my retired husband, and our grown children live nearby.",
+        "topic": "Living situation and support"
+      },
+      {
+        "answer": "I just figured I was slowing down with age and putting on stubborn pounds since I retired.",
+        "topic": "Ideas about symptoms"
+      },
+      {
+        "answer": "I'm terrified that my blood pressure is going to give me a massive stroke like the one my sister had.",
+        "topic": "Main concerns"
+      },
+      {
+        "answer": "I'm hoping you can tell me if changing what I eat and walking more will be enough, or if I have to start taking daily pills.",
+        "topic": "Expectations for today"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 140/88 mmHg in the right arm and 138/86 mmHg in the left arm; heart rate is 74 beats per minute, respiratory rate is 16 breaths per minute, and temperature is 36.6 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-appearing, alert female with prominent central adiposity and a body mass index of 27.8 kg/m2.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal fundoscopic examination without arteriolar narrowing, hemorrhages, or exudates.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and mobile without nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs audible.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is protuberant with a waist circumference of 89 cm; no violaceous striae or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender; liver and spleen edges are not palpably enlarged.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, and dorsalis pedis pulses are symmetrical and intact bilaterally without carotid or abdominal bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal curvature without kyphosis; no tenderness along the spinous processes or paraspinal muscles.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema over the pretibial areas or ankles bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "No acanthosis nigricans in the neck creases or axillae, and no skin tags or xanthomas noted.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

@@ -6,51 +6,53 @@
   "patient_name": "Mr. Lewis",
   "age": 47,
   "gender": "male",
-  "chief_complaint": "incidental PSA of 6.2 on routine screening, normal DRE",
-  "hpi_details": "A 47-year-old man has an incidental PSA of 6.2 ng/mL on screening with a normal digital rectal examination; he reports no new urinary symptoms.",
-  "ideas": "thinks it might be related to prostate_cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "chief_complaint": "high PSA result (6.2 ng/mL) on a routine blood test",
+  "hpi_details": "A 47-year-old man had a PSA of 6.2 ng/mL on routine screening last week. His PSA 2 years ago was normal; he does not know the number. He had intercourse the night before the test and rode his bicycle 20 miles two days before it. He has a strong stream and no urgency, night urination, burning, pelvic pain, painful ejaculation, blood in the urine or semen, fever, bone pain, or weight loss. His uncle had prostate cancer. The test has not been repeated.",
+  "ideas": "He thinks the test may be a false alarm, because of a lab error or his 20-mile bicycle ride two days before the blood draw.",
+  "concerns": "He is worried that this abnormal reading means he has prostate cancer like his uncle and will end up impotent or incontinent from treatment.",
+  "expectations": "He hopes to repeat the blood test to see if the number drops and get clear advice on whether an MRI is really needed.",
+  "pmh": "No chronic illness, surgery, urinary or prostate infection, or sexually transmitted infection. Uncle had prostate cancer; father has high blood pressure. No breast cancer or other cancer in the family. No drug allergies.",
+  "medications": "Daily multivitamin only",
+  "social_hx": "Office manager, lives with his wife and teenage son. Never smoked. One or two beers on weekends. Jogs and cycles once or twice a week.",
   "available_results": [
     {"id": "screening_psa", "test": "Prostate-specific antigen", "value": "6.2", "unit": "ng/mL", "reference_range": "0.0-4.0", "flag": "high", "specimen": "Blood", "collected_at": "Routine screening before this visit"}
   ],
   "clinical_knowledge": {
-    "topic": "Elevated PSA screening evaluation and management",
+    "topic": "Elevated prostate-specific antigen (PSA) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Elevated PSA screening is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "PSA comes from the prostate, not only from cancer: large prostate, infection, ejaculation, and catheters also raise it.",
+      "About 25-40% of new high values are normal on repeat, so repeat before MRI, other markers, or biopsy.",
       "An elevated PSA is not diagnostic of cancer: review transient causes and repeat PSA under standardized conditions before risk-stratified urology assessment, MRI, and possible biopsy.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Risk is higher with Black ancestry, BRCA2 and similar mutations, and a strong family history."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: incidental PSA of 6.2 on routine screening, normal DRE",
-      "Key HPI features: a 47-year-old man has an incidental PSA of 6.2 ng/mL with normal DRE and no new urinary symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Elevated PSA screening.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: high PSA result (6.2 ng/mL) on a routine blood test",
+      "Key HPI features: A 47-year-old man had a PSA of 6.2 ng/mL on routine screening last week. His PSA 2 years ago was normal; he does not know the number. He had intercourse the night before the test and rode his bicycle 20 miles two days before it. He has a strong stream and no urgency, night urination, burning, pelvic pain, painful ejaculation, blood in the urine or semen, fever, bone pain, or weight loss. His uncle had prostate cancer. The test has not been repeated.",
+      "Objective/Exam findings: BP 120/78, HR 72, RR 14, T 36.6°C, SpO2 99%. BMI 23.5. Abdomen soft, bladder not felt, no flank tenderness. No enlarged nodes. Genitals normal. Prostate smooth, not tender, normal size, no nodule. Spine not tender. PSA 6.2 ng/mL (0-4.0). No urinalysis yet.",
+      "Relevant background/PMH: No chronic illness, surgery, urinary or prostate infection, or sexually transmitted infection. Uncle had prostate cancer; father has high blood pressure. No breast cancer or other cancer in the family. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Elevated PSA screening.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Urinary tract infection without completing a comprehensive diagnostic workup."
+      "'PSA 6.2 means cancer.' Most men with a mildly high PSA do not have cancer.",
+      "'A normal rectal exam rules it out.' Many cancers cannot be felt.",
+      "'Antibiotics will show if it is real.' Without infection they do not help and cause harm.",
+      "'Prostate cancer always needs surgery.' Low-risk cancer is usually watched."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
+      "Blaming the bicycle ride and never repeating the test.",
+      "Going straight to biopsy after one value.",
+      "Missing the uncle's prostate cancer or a BRCA mutation in the family.",
       "Treating a PSA result as a cancer diagnosis or proceeding directly to biopsy without confirming the elevation and shared risk assessment."
     ],
     "management_principles": [
       "Review transient PSA-elevating factors and repeat PSA before using risk assessment, prostate MRI, and shared decision-making about biopsy if elevation persists.",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "No ejaculation or cycling for 48 hours before the repeat test.",
+      "Urology if it stays high; MRI before biopsy is an option to discuss.",
+      "Name the person who follows up the result and the date."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Finasteride and dutasteride lower PSA by about half after about 6 months, so the measured value must be doubled. He takes neither.",
+      "After a urinary infection or prostatitis, wait 6-8 weeks before a PSA.",
+      "A hard nodule or a very high PSA goes to urology without waiting."
     ],
     "source_refs": [
       {
@@ -60,27 +62,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 47-year-old man has an incidental PSA of 6.2 ng/mL on screening and a normal DRE, without new urinary symptoms.",
-    "objective": "Review PSA history, infection/instrumentation/ejaculation and medication history; repeat PSA under standardized conditions and examine only as clinically indicated.",
-    "assessment": "Elevated PSA requiring confirmation and risk-stratified evaluation; consider benign enlargement, inflammation, transient elevation, and prostate cancer.",
-    "plan": "Repeat PSA after transient causes have resolved. If elevation persists, refer to urology for risk assessment and consideration of MRI and biopsy through shared decision-making; do not prescribe antibiotics without evidence of infection."
+    "subjective": "47M with PSA 6.2 ng/mL on screening, normal 2 years ago. Intercourse the night before and a 20-mile ride two days before the test. No urinary symptoms, infection, blood, bone pain, or weight loss. Uncle had prostate cancer. He fears cancer and treatment that leaves him impotent or incontinent, and wants a repeat test and clear advice on MRI.",
+    "objective": "BP 120/78, HR 72, RR 14, T 36.6°C, SpO2 99%. BMI 23.5. Abdomen soft, bladder not felt, no flank tenderness. No enlarged nodes. Genitals normal. Prostate smooth, not tender, normal size, no nodule. Spine not tender. PSA 6.2 ng/mL (0-4.0). No urinalysis yet.",
+    "assessment": "PSA 6.2 ng/mL at 47, one result, with a normal prostate exam and no symptoms. Ejaculation the night before and a long ride may have raised it, and about 25-40% of new high values are normal on repeat. The value is still clearly high for his age, was normal 2 years ago, and his uncle had prostate cancer, so cancer is possible and the test must be repeated, not ignored.",
+    "plan": "1. Repeat the PSA in about 6-8 weeks at the same laboratory. No ejaculation, cycling, or hard exercise for 48 hours before the blood draw. 2. Urinalysis today, with culture if it shows white cells. No antibiotics to 'bring the PSA down' without an infection. 3. Get the PSA number from 2 years ago to see how fast it has changed. 4. Family history in detail: father's or mother's side, the uncle's age at diagnosis, whether he died of it, and breast, ovarian, pancreatic, or other prostate cancer. Ask about Black ancestry. A strong family history or a known BRCA2 mutation means genetic counseling. 5. PSA normal on repeat: agree on the next test together, usually in 1-2 years because of his uncle. 6. PSA still high: urology visit within about 4 weeks. The urologist uses his age, family history, exam, and prostate size, and may add percent free PSA or another blood or urine test. 7. MRI, his question: not needed today after one test. If the PSA stays high, a prostate MRI before a biopsy helps to find important cancers. A normal MRI does not fully exclude cancer. 8. Biopsy only after the benefits and risks are discussed: pain, blood in urine and semen, infection, and finding a harmless cancer. 9. Answer his fear: 'One high number is not a cancer diagnosis. Even if we find a low-risk cancer, many men are safely watched with no surgery or radiation.' 10. Call sooner for fever with painful urination, no urine coming out, blood in the urine, new back or bone pain, or weight loss. Visit 1 week after the repeat test, and tell him who will call with the result."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Elevated PSA screening",
-    "Select appropriate diagnostic workup for Elevated PSA screening",
-      "Use repeat PSA and risk-stratified shared decision-making before MRI or biopsy"
+    "Explain a high PSA in plain words without saying it is cancer",
+    "Find causes of a short-term rise: infection, ejaculation, cycling, catheter",
+    "Take a family history that includes side, age, and breast or ovarian cancer",
+    "Plan the repeat PSA, then MRI and biopsy by shared decision",
+    "Respond to fear of impotence and incontinence"
   ],
   "teaching": {
-    "diagnosis": "Elevated PSA screening",
-    "one_liner": "Urology evaluation for patient presenting with incidental PSA of 6.2 on routine screening, normal DRE.",
+    "diagnosis": "Elevated prostate-specific antigen (PSA)",
+    "one_liner": "A PSA of 6.2 at 47 is a finding, not a diagnosis. Repeat it under good conditions, use the family history, and discuss MRI and biopsy only if it stays high.",
     "differentials": [
+      "Short-term rise after ejaculation or cycling",
       "Benign prostatic hyperplasia",
-      "Prostatitis",
-      "Recent instrumentation or ejaculation causing transient PSA rise"
+      "Prostatitis without symptoms",
+      "Prostate cancer",
+      "Laboratory variation"
     ],
     "red_flags": [
-      "Fever, dysuria, pelvic pain, or systemic illness suggesting acute bacterial prostatitis",
-      "Gross hematuria, bone pain, unintentional weight loss, or neurologic symptoms requiring prompt assessment"
+      "Fever, painful urination, or pelvic pain — acute bacterial prostatitis",
+      "Hard nodule on rectal exam — cancer possible; urology without waiting for a repeat",
+      "Back or bone pain with weight loss — spread to bone",
+      "Leg weakness, numbness, or loss of bladder control — spinal cord compression; emergency"
     ],
     "must_ask": [
       {
@@ -148,6 +156,193 @@
           "biopsy",
           "next steps"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I am here because my recent routine health checkup showed that my prostate number was elevated, and they advised me to see a doctor for further evaluation.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "They checked my blood for a routine screening last week, and the results showed my PSA level was 6.2, which the clinic said is higher than it should be.",
+        "topic": "Abnormal screening result"
+      },
+      {
+        "answer": "I had a routine health exam two years ago, and my prostate blood test was completely normal at that time.",
+        "topic": "Previous screening comparison"
+      },
+      {
+        "answer": "I had been fasting as instructed and felt completely well that morning, with no cold, fever, or heavy exertion right beforehand.",
+        "topic": "Circumstances of blood draw"
+      },
+      {
+        "answer": "Now that you ask, my wife and I had intercourse the night before the blood draw, and I did a 20-mile road bicycle ride two days before the test.",
+        "topic": "Recent sexual activity and cycling"
+      },
+      {
+        "answer": "No, I have not had the blood test repeated at any other clinic since getting those results.",
+        "topic": "Repeat testing"
+      },
+      {
+        "answer": "No, my urine stream is strong, and I have not had any hesitation, straining, or feeling of incomplete emptying.",
+        "topic": "Voiding urinary symptoms"
+      },
+      {
+        "answer": "No, I do not have to rush to the bathroom urgently, I do not pee more often than usual, and I sleep through the night without waking up to urinate.",
+        "topic": "Frequency urgency and nocturia"
+      },
+      {
+        "answer": "No, there is no pain, stinging, or burning when I urinate, and ejaculation has not been painful either.",
+        "topic": "Pain with urination or ejaculation"
+      },
+      {
+        "answer": "No, my urine looks clear yellow with no red tint, and I have not noticed any blood in my semen or any discharge from my penis.",
+        "topic": "Hematuria or penile discharge"
+      },
+      {
+        "answer": "No, I do not have any pain in my pelvic area, between my legs, or anywhere in my back or hips.",
+        "topic": "Pelvic and bone pain"
+      },
+      {
+        "answer": "No, I have not had any fevers, chills, or night sweats.",
+        "topic": "Fever chills or sweats"
+      },
+      {
+        "answer": "No, my energy level has been completely normal, and my weight has remained stable.",
+        "topic": "Weight loss and fatigue"
+      },
+      {
+        "answer": "No, I have never had a prostate infection, urinary tract infection, or sexually transmitted infection.",
+        "topic": "Past urinary or prostate infections"
+      },
+      {
+        "answer": "No, I do not have any headaches, chest tightness, shortness of breath, or changes in my vision.",
+        "topic": "Headache chest pain or dyspnea"
+      },
+      {
+        "answer": "My bowel movements are regular once a day, with no constipation, pain, or blood in my stool.",
+        "topic": "Bowel habits and constipation"
+      },
+      {
+        "answer": "I thought maybe the lab made an error, or the reading was thrown off because I rode my road bike twenty miles two days before the blood test.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm worried this means I have prostate cancer like my uncle had, and that the treatments will leave me incontinent or impotent.",
+        "topic": "Patient main concerns"
+      },
+      {
+        "answer": "I'm hoping we can just repeat the blood test to see if it was a fluke before rushing into a biopsy. And do I really need an MRI?",
+        "topic": "Expectations for the visit"
+      },
+      {
+        "answer": "I have no chronic medical conditions such as high blood pressure, diabetes, or kidney disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, blood pressure pills, or steroids.",
+        "topic": "Current prescription medications"
+      },
+      {
+        "answer": "I only take a standard over-the-counter daily multivitamin, and I do not use anti-inflammatory pain relievers, cold medicines, or herbal supplements.",
+        "topic": "Over the counter supplements"
+      },
+      {
+        "answer": "I do not have any known allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink socially, having one or two beers on the weekend with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I eat a balanced diet with plenty of vegetables, and I stay active by jogging and riding my road bicycle once or twice a week.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I work as an office manager at a logistics company, and I live with my wife and our teenage son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No, I have always worked in an office environment and have never been exposed to industrial dust, asbestos, or chemicals.",
+        "topic": "Occupational exposures"
+      },
+      {
+        "answer": "No, I have never had tuberculosis, have had no contact with anyone sick with it, and do not have an impaired immune system.",
+        "topic": "Tuberculosis and immune status"
+      },
+      {
+        "answer": "My father has high blood pressure, and my uncle had prostate cancer. No one else in my family has been diagnosed with prostate cancer, breast cancer, or any other malignancies.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Well-nourished, alert man in no acute distress; BMI 23.5 kg/m2 with normal body habitus.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, and temperature 36.6 C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, and dorsalis pedis pulses are 2+ and equal bilaterally with no vascular bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended; no hepatosplenomegaly or palpable suprapubic bladder distension.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal male external genitalia with no penile lesions, urethral discharge, scrotal swelling, or testicular masses.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; prostate is smooth, non-tender, symmetrically normal in size, and without palpable nodules or induration.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment without vertebral tenderness, deformities, or paraspinal muscle spasm.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

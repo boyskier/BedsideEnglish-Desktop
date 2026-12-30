@@ -7,10 +7,10 @@
   "age": 20,
   "gender": "female",
   "chief_complaint": "abdominal pain starting at navel moving to RLQ",
-  "hpi_details": "A 20-year-old female presents to the clinic with abdominal pain that started as a dull ache around the navel and has migrated to the right lower quadrant (RLQ) over the past 12 hours, now sharp and constant, with associated loss of appetite and mild nausea.",
-  "ideas": "thinks it might be related to appendicitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 20-year-old female presents with abdominal pain that started 12 hours ago as a dull ache around the navel and has moved to the right lower quadrant (RLQ), where it is now sharp and constant (7/10) and worse with walking and coughing. She has loss of appetite, mild nausea without vomiting, and feels slightly feverish. Her last period was two weeks ago; she is sexually active and uses condoms.",
+  "ideas": "She thinks she is experiencing severe menstrual cramps or a ruptured ovarian cyst.",
+  "concerns": "She is worried that she will need emergency surgery and miss her college final exams starting this week.",
+  "expectations": "She hopes to get an ultrasound to check her ovaries and strong pain relief so she can finish studying.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -62,37 +62,39 @@
   "clinical_knowledge": {
     "topic": "Acute Appendicitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Appendicitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes keeping the patient NPO, IV fluid resuscitation, and urgent surgical consultation for laparoscopic appendectomy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Appendicitis typically starts with dull pain around the navel and moves to the right lower quadrant as the peritoneum over the appendix becomes inflamed. Loss of appetite is common.",
+      "Every woman who could be pregnant needs an hCG test before imaging and surgery. Ectopic pregnancy and ovarian torsion can look the same.",
+      "Ultrasound is a good first test in a young woman. If the appendix is not seen, CT with IV contrast is next.",
+      "Standard management emphasizes NPO, IV fluids, analgesia, a preoperative antibiotic dose, and urgent surgical consultation for laparoscopic appendectomy."
     ],
     "diagnostic_clues": [
       "Chief Complaint: abdominal pain starting at navel moving to RLQ",
-      "Key HPI features: A 20-year-old female presents to the clinic with abdominal pain that started as a dull ache around the navel and has migrated to the right lower quadrant (RLQ) over the past 12 hours, now sharp and constant, with associated loss of appetite and mild nausea.",
-      "Objective/Exam findings: Vitals: Temp 37.9C, HR 96, BP 118/74. Abdominal exam reveals tenderness and voluntary guarding at McBurney's point with a positive Rovsing's sign; no rebound or diffuse rigidity. Urine hCG pending. Bloods: WBC 12,500 /uL with left shift.",
+      "Key HPI features: A 20-year-old female presents with abdominal pain that started 12 hours ago as a dull ache around the navel and has moved to the right lower quadrant (RLQ), where it is now sharp and constant (7/10) and worse with walking and coughing. She has loss of appetite, mild nausea without vomiting, and feels slightly feverish. Her last period was two weeks ago; she is sexually active and uses condoms.",
+      "Objective/Exam findings: Vitals: Temp 37.9 C, HR 96, BP 118/74, RR 16, SpO2 99%. Lying still. Marked tenderness and voluntary guarding at McBurney's point, positive Rovsing's sign, and pain on right psoas stretch; no rebound or diffuse rigidity. No costovertebral angle tenderness. WBC 12,500/uL with left shift. Urine hCG negative. Graded-compression ultrasound: noncompressible blind-ending tubular structure measuring 9 mm with periappendiceal echogenic fat and focal probe tenderness; no abscess.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Appendicitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gastroenteritis without completing a comprehensive diagnostic workup."
+      "\"Pain medicine must wait until the surgeon has examined her.\" Early analgesia is safe and does not lead to a missed diagnosis.",
+      "\"No rebound and a temperature of only 37.9 C rule out appendicitis.\" Early appendicitis often has mild signs.",
+      "\"She uses condoms, so a pregnancy test is unnecessary.\" Contraception can fail; the test is quick and changes the plan."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Diffuse rigidity — suggests perforation."
+      "Sending her home with a diagnosis of menstrual cramps or gastroenteritis.",
+      "Going to CT or surgery without an hCG result.",
+      "Stopping the search when an ultrasound does not show the appendix.",
+      "Continuing antibiotics for days after a simple appendectomy."
     ],
     "management_principles": [
-      "Keep the patient NPO, provide IV fluids and analgesia",
-      "Obtain urgent general surgery consultation for laparoscopic appendectomy",
-      "Counsel the patient on the diagnosis and the need for surgery"
+      "NPO, IV fluids, acetaminophen, and titrated IV morphine.",
+      "Urgent surgical consultation and laparoscopic appendectomy within 24 hours.",
+      "One preoperative dose of cefazolin 2 g plus metronidazole 500 mg IV; none after surgery if there is no perforation.",
+      "Offer an informed choice about antibiotics first, including the risk of later appendectomy.",
+      "Provide a letter for the college and clear return advice."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "An abscess or phlegmon may be treated first with antibiotics, plus drainage for an abscess, instead of immediate surgery.",
+      "Antibiotics-first is less suitable when CT shows an appendicolith, and it is not for perforation or peritonitis.",
+      "If the hCG were positive, obstetrics would join at once, and ultrasound or MRI would be used before CT."
     ],
     "source_refs": [
       {
@@ -102,15 +104,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "20-year-old female presents with abdominal pain that started as a dull ache around the navel and has migrated to the right lower quadrant (RLQ) over the past 12 hours, now sharp and constant, with associated loss of appetite and mild nausea.",
-    "objective": "Vitals: Temp 37.9C, HR 96, BP 118/74. Abdominal exam reveals tenderness and voluntary guarding at McBurney's point with a positive Rovsing's sign; no rebound or diffuse rigidity. Urine hCG pending. Bloods: WBC 12,500 /uL with left shift.",
-    "assessment": "Acute appendicitis; gynecologic causes (e.g., ectopic pregnancy, ovarian torsion) must be excluded given her age and sex.",
-    "plan": "Keep NPO, establish IV access, provide fluids, analgesia, antiemetics, and urgent surgical assessment. Obtain CBC, urinalysis, and pregnancy testing before imaging/operative planning; use ultrasound and/or CT according to pregnancy status and local pathways. Consider gynecologic causes, including ectopic pregnancy, in the differential before appendectomy."
+    "subjective": "20F college student. Pain began 12 hours ago around the navel (3/10) and moved to the right lower quadrant, now sharp and constant (7/10), worse with walking and coughing. No appetite, mild nausea, no vomiting or diarrhea; feels slightly feverish. No urinary symptoms, vaginal bleeding, or discharge. Regular 28-day cycles, last period two weeks ago, sexually active with consistent condom use. No illnesses, surgery, medicines, or allergies. She thinks it is menstrual cramps or an ovarian cyst, and she has final exams starting in two days.",
+    "objective": "Vitals: Temp 37.9 C, HR 96, BP 118/74, RR 16, SpO2 99%. Lying still. Marked tenderness and voluntary guarding at McBurney's point, positive Rovsing's sign, and pain on right psoas stretch; no rebound or diffuse rigidity. No costovertebral angle tenderness. WBC 12,500/uL with left shift. Urine hCG negative. Graded-compression ultrasound: noncompressible blind-ending tubular structure measuring 9 mm with periappendiceal echogenic fat and focal probe tenderness; no abscess.",
+    "assessment": "Acute appendicitis confirmed by ultrasound (9 mm, noncompressible), without abscess or signs of perforation. The negative hCG makes pregnancy, including ectopic pregnancy, very unlikely. Ovarian torsion and pelvic infection are also less likely, because the inflamed appendix explains the pain and she has no vaginal discharge.",
+    "plan": "1. Refer her now to the on-call surgeon and book laparoscopic appendectomy on the next available list, within 24 hours of admission, or sooner if she worsens. 2. NPO, IV access, and lactated Ringer's. Give acetaminophen 1 g and titrated IV morphine now, with ondansetron 4 mg IV. Pain relief does not hide the diagnosis. 3. Cefazolin 2 g IV plus metronidazole 500 mg IV as one preoperative dose within 60 minutes before the incision. If surgery has to wait, start antibiotics now. She has no allergies. 4. If the appendix is not perforated, stop antibiotics after surgery. If it is perforated or there is an abscess, continue for a short course, usually 2-3 days after good source control. 5. The ultrasound is diagnostic, so CT is not needed before surgery. Send urinalysis. She asked about her ovaries: the surgeon will look at both during laparoscopy. 6. Discuss the alternative honestly. A 10-day antibiotic course can avoid surgery now, but about 3 in 10 patients still needed an appendectomy within 90 days, and 4 in 10 if there was an appendicolith. She would need a CT first to look for one. 7. Consent for bleeding, infection, conversion to open surgery, and a small risk of injury to nearby organs. 8. Exams: most patients go home the same or the next day after an uncomplicated operation, but she should not plan to sit an exam in two days. Give her a medical letter now so that the college can move them. 9. Recheck the abdomen and vitals while she waits. A rigid abdomen, higher fever, or rising pulse suggests perforation: call the surgeon at once and operate immediately. 10. After discharge: acetaminophen and ibuprofen, with only a few opioid tablets if needed. Clinic review in 2 weeks with the pathology report. Return for fever, worsening pain, vomiting, or a red or draining wound."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Appendicitis",
-    "Select appropriate diagnostic workup for Acute Appendicitis",
-    "Implement evidence-based management plan: NPO, IV fluids, appendectomy (laparoscopic)"
+    "Recognize acute appendicitis from migrating pain, loss of appetite, and right lower quadrant guarding",
+    "Choose hCG testing and ultrasound first in a young woman, and exclude ectopic pregnancy, ovarian torsion, and pelvic infection",
+    "Plan analgesia, one preoperative antibiotic dose, and timely laparoscopic appendectomy, and explain the antibiotics-first option"
   ],
   "teaching": {
     "diagnosis": "Acute Appendicitis",
@@ -161,6 +163,189 @@
         "domains": [
           "aggravating"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 96,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37.9
+    },
+    "history": [
+      {
+        "answer": "My stomach started aching around my belly button about 12 hours ago, and now the pain has moved down to my lower right side and feels much worse.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It began gradually about 12 hours ago as a dull stomachache, but over the last few hours it became sharp and constant.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "At first it was right around my belly button, but then it shifted down to the lower right side of my belly.",
+        "topic": "Pain location and migration"
+      },
+      {
+        "answer": "No, it stays right there in my lower right abdomen and doesn't shoot to my back, shoulder, or groin.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It started as a dull, crampy ache, but right now it feels like a steady, sharp pain.",
+        "topic": "Character of pain"
+      },
+      {
+        "answer": "Around my belly button it was about a 3 out of 10, but now in the lower right side it is around a 7 out of 10.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Walking around, coughing, or bumping the bed makes it hurt a lot more, so I feel best lying completely still with my legs curled up.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I have never had stomach pain like this before.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "I completely lost my appetite today and couldn't even think about eating breakfast or lunch.",
+        "topic": "Loss of appetite"
+      },
+      {
+        "answer": "I felt mildly nauseous after the pain started, but I haven't actually thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I had a normal bowel movement yesterday morning, and I've passed a little bit of gas today, but no diarrhea or blood.",
+        "topic": "Bowel habits and gas"
+      },
+      {
+        "answer": "I've been feeling slightly feverish and warm since this morning, but I haven't had shaking chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my skin and eyes look normal, and my urine hasn't turned dark.",
+        "topic": "Jaundice and stool changes"
+      },
+      {
+        "answer": "No burning or pain when I pee, no blood, and I am not going to the bathroom more often than usual.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't felt dizzy or faint at all.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "No unusual vaginal bleeding, spotting, or strange discharge.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "My last period started about two weeks ago, and my cycles are very regular every 28 days.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I am sexually active with my boyfriend, but we always use condoms consistently and my period was totally normal.",
+        "topic": "Contraception and pregnancy possibility"
+      },
+      {
+        "answer": "No, no chest discomfort, palpitations, or shortness of breath.",
+        "topic": "Chest pain or breathing"
+      },
+      {
+        "answer": "I had regular pasta for dinner last night, nothing particularly greasy or spicy, and no alcohol.",
+        "topic": "Recent food and alcohol"
+      },
+      {
+        "answer": "I haven't taken any pain medicine, ibuprofen, or aspirin because I didn't want to upset my stomach further.",
+        "topic": "Painkillers or anti-inflammatory drugs"
+      },
+      {
+        "answer": "I don't have any chronic medical illnesses like high blood pressure, diabetes, or heart conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries, and I've never been admitted to a hospital before.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medications, birth control pills, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I don't smoke cigarettes, and I've never used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one glass of beer or wine once or twice a month with friends.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a college student living in a dormitory with a roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No major health conditions run in my family; my parents and brother are healthy, and no one has bowel diseases.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought it was just really bad menstrual cramps or maybe an ovarian cyst acting up. I have college final exams starting in two days, and I'm terrified that needing surgery will make me fail my semester.",
+        "topic": "Patient thoughts and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient appears in moderate discomfort, lying still on the examination bed with her right knee slightly bent.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 118/74 mmHg, pulse 96 beats per minute, temperature 37.9 C, respiratory rate 16 breaths per minute, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are white and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "The abdomen is flat and symmetric with no surgical scars, rashes, distension, or visible peristalsis.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Bowel sounds are present in all four quadrants, though slightly hypoactive, with no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft overall, but there is marked localized tenderness and voluntary guarding at McBurney's point in the right lower quadrant; no diffuse rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness is elicited upon gentle release.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Positive Rovsing's sign with referred pain in the right lower quadrant upon palpation of the left lower quadrant, and pain on right psoas stretch.",
+        "maneuver": "appendicitis_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Negative Murphy's sign with no tender arrest on deep inspiration during right upper quadrant palpation.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
       }
     ]
   }

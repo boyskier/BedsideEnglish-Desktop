@@ -7,7 +7,7 @@
   "age": 65,
   "gender": "male",
   "chief_complaint": "crampy abdominal pain and vomiting",
-  "hpi_details": "65M with a history of prior appendectomy presents with 2 days of diffuse crampy abdominal pain, bilious vomiting, abdominal distension, and inability to pass flatus or stool.",
+  "hpi_details": "65M with 2 days of cramping pain all over the abdomen, getting worse, with increasing swelling. Vomited four or five times yesterday and three times today, now dark greenish-yellow without blood. No stool or gas since yesterday. Cannot keep liquids down; dry mouth and very little dark urine today. No fever. Open appendectomy about 20 years ago.",
   "ideas": "thinks his bowels are blocked",
   "concerns": "worried about surgery",
   "expectations": "wants symptom relief",
@@ -51,7 +51,9 @@
   "clinical_knowledge": {
     "topic": "Small Bowel Obstruction (SBO)",
     "core_concepts": [
-      "Adhesions are the most common cause in patients with prior abdominal surgery."
+      "Adhesions are the most common cause of small bowel obstruction, even 20 years after an open appendectomy.",
+      "Vomiting and fluid trapped in the bowel cause dehydration and low potassium. His potassium is 3.3 mEq/L, and low potassium also slows the bowel.",
+      "CT with IV contrast shows the transition point and looks for ischemia. No pneumatosis or free air is reassuring, but strangulation can still develop."
     ],
     "diagnostic_clues": [
       "Vomiting",
@@ -59,17 +61,27 @@
       "Obstipation"
     ],
     "common_misconceptions": [
-      "Assuming passing a small amount of gas completely rules out obstruction."
+      "\"Passing a little gas rules out obstruction.\" It can be partial, or gas below the block may still come out.",
+      "\"Normal temperature and pulse mean that he can wait without a surgeon.\" The surgeon should be involved from the start.",
+      "\"Contrast through the tube is only a test.\" It predicts who will need surgery and may shorten the hospital stay."
     ],
     "dangerous_errors": [
-      "Missing signs of strangulation (fever, tachycardia, localized tenderness)."
+      "Missing strangulation: constant pain, fever, tachycardia, localized tenderness, or rising lactate.",
+      "Giving potassium fast, or before kidney function and urine output are known.",
+      "Giving laxatives or metoclopramide in complete obstruction.",
+      "Giving oral contrast or fluids before the stomach is emptied, with the risk of aspiration."
     ],
     "management_principles": [
-      "NPO, NG tube decompression, IV fluids, serial exams."
+      "NPO, nasogastric tube on suction, IV fluids, urine output monitoring.",
+      "Correct potassium and magnesium with ECG and repeat blood tests.",
+      "Water-soluble contrast through the tube, with an X-ray at 24 hours.",
+      "Repeated exams and lactate; surgery at once for signs of strangulation.",
+      "Surgery if there is no resolution after 72 hours."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With peritonitis, a closed loop, or ischemia on CT, there is no trial without surgery.",
+      "A patient without earlier surgery or hernia may have a tumor or Crohn disease and needs a search for the cause.",
+      "In large bowel obstruction, distension is greater and vomiting comes late; cancer and volvulus are common causes."
     ],
     "source_refs": [
       {
@@ -79,13 +91,13 @@
     ]
   },
   "reference_soap": {
-    "subjective": "65M with obstipation, vomiting, and prior surgery.",
-    "objective": "Distended, tympanic abdomen, high-pitched bowel sounds.",
-    "assessment": "Small bowel obstruction (likely adhesive).",
-    "plan": "CT abdomen/pelvis, NG tube, NPO, surgical consult."
+    "subjective": "65M with 2 days of worsening cramping pain all over the abdomen and increasing swelling. Vomited four or five times yesterday and three times today, 20-30 minutes after drinking; first food, now dark greenish-yellow, no blood. No stool or gas since yesterday. Cannot keep liquids down; dry mouth, only a little dark urine today. No fever, chest pain, or weight loss. Open appendectomy about 20 years ago, no other surgery. No chronic illness, no medicines, no drug allergies, no alcohol. No family history of bowel cancer. Terrified of an emergency operation.",
+    "objective": "Vitals: Temp 36.8 C, HR 88, BP 116/74, RR 18, SpO2 98%. Dry mucous membranes and reduced skin turgor; alert, capillary refill under 2 seconds. Distended, tympanitic abdomen with a healed right lower quadrant scar; high-pitched, hyperactive bowel sounds; mild diffuse tenderness without guarding, rigidity, or rebound. No groin hernia. Rectum empty, no blood. Potassium 3.3 mEq/L (low). CT with IV contrast: small-bowel loops up to 4.0 cm, transition point in the right lower quadrant near the operative site, no pneumatosis or free air.",
+    "assessment": "Small bowel obstruction with a transition point near his appendectomy scar, most likely adhesive, with dehydration and mild hypokalemia (3.3 mEq/L). No sign of strangulation now, but lactate has not been measured.",
+    "plan": "1. Admit under general surgery; the surgeon sees him today. NPO. 2. Nasogastric tube on suction now, sitting up at 30-45 degrees. This is the best treatment for his vomiting and distension; explain that it brings relief. 3. Lactated Ringer's boluses for dehydration, then maintenance plus replacement of tube losses. Urinary catheter; goal at least 0.5 mL/kg/hour. 4. Lactate, CBC, creatinine, full electrolytes with magnesium, and CRP now; ECG because of the low potassium. 5. Once creatinine is known and he passes urine: potassium chloride IV at no more than 10 mEq/hour through a peripheral line by pump. Recheck in 4-6 hours and replace magnesium if low. 6. Titrated IV morphine and ondansetron after checking the QT interval on the ECG. No laxatives and no metoclopramide. No routine antibiotics. 7. When the stomach is empty: 100 mL of water-soluble contrast through the tube, clamp it for 1-2 hours and then open it again, and take an abdominal X-ray at 24 hours. Contrast in the colon predicts recovery without surgery; if there is none, surgery is likely. 8. Same doctor or team examines him every 4-6 hours. Constant pain, fever, HR above 100, peritonism, or rising lactate or white cells: call the surgeon at once for emergency surgery, with piperacillin-tazobactam 4.5 g IV every 6 hours. 9. Operate if the obstruction has not resolved after 72 hours. Tell him honestly: there is a good chance to avoid surgery, but not a promise. 10. VTE prophylaxis with subcutaneous heparin or enoxaparin according to kidney function; walking. 11. Remove the tube when gas passes and output falls, then liquids, then food. At discharge: this can return (about 1 in 5 within 5 years); come back at once for cramping with vomiting or no gas. Surgical review in 2 weeks. Check that his colorectal cancer screening is up to date."
   },
   "learning_objectives": [
-    "Recognize signs of SBO and indications for NG tube."
+    "Recognize small bowel obstruction, start nasogastric decompression with fluid and potassium replacement, and know when surgery is needed."
   ],
   "teaching": {
     "diagnosis": "Small Bowel Obstruction (SBO)",
@@ -159,6 +171,191 @@
           "waves",
           "progression"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "116/74",
+      "hr": 88,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Doctor, I've had terrible cramping belly pain and I can't stop throwing up.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started two days ago all of a sudden, and the cramps have gotten progressively worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I threw up four or five times yesterday and three times today, usually twenty to thirty minutes after trying to drink something.",
+        "topic": "Vomiting frequency and timing"
+      },
+      {
+        "answer": "At first it was undigested food, but now it's dark greenish-yellow bitter liquid without any blood or foul stool smell.",
+        "topic": "Vomitus appearance"
+      },
+      {
+        "answer": "No, it isn't shooting out like a projectile, and it happens whenever I drink rather than just in the morning.",
+        "topic": "Morning or projectile vomiting"
+      },
+      {
+        "answer": "The cramping is all over my belly, and throwing up doesn't make the pain go away.",
+        "topic": "Pain location and relief"
+      },
+      {
+        "answer": "I haven't passed any stool or even passed gas since yesterday, and I definitely don't have diarrhea.",
+        "topic": "Bowel movements and flatus"
+      },
+      {
+        "answer": "My stomach has swollen up a lot over the past two days, feeling bloated like a drum.",
+        "topic": "Abdominal distension"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or sweats, and my wife ate the exact same dinner and feels completely fine.",
+        "topic": "Fever and sick contacts"
+      },
+      {
+        "answer": "No headache, neck stiffness, dizziness, blurry vision, or confusion at all.",
+        "topic": "Headache and neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't fallen, hit my head, or suffered any injury recently.",
+        "topic": "Recent head injury"
+      },
+      {
+        "answer": "I can't keep any liquids down right now, my mouth feels dry, and I've only passed a tiny amount of dark urine today.",
+        "topic": "Hydration and urine output"
+      },
+      {
+        "answer": "No, I haven't noticed excessive thirst or frequent urination before this, and I don't have diabetes or take insulin.",
+        "topic": "Thirst and diabetes history"
+      },
+      {
+        "answer": "No chest pressure, chest pain, or shortness of breath.",
+        "topic": "Chest pain or breathlessness"
+      },
+      {
+        "answer": "I haven't started any new medications, I don't drink alcohol, and I've never used marijuana or recreational drugs.",
+        "topic": "Substances and new medications"
+      },
+      {
+        "answer": "No, my weight has been completely steady before getting sick two days ago.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "No, absolutely not; my stomach just heaves on its own and forces everything up.",
+        "topic": "Self-induced vomiting"
+      },
+      {
+        "answer": "I feel like my intestines are completely blocked and nothing can move through.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm really terrified that I might need an emergency operation to fix this.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I just want this terrible cramping and throwing up to stop so I can get some relief.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have been healthy overall and don't have high blood pressure, heart disease, or stomach ulcers.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an open appendectomy about twenty years ago, but I haven't had any other surgeries or hospital stays since.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any prescription medicines, over-the-counter pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medicines or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I don't drink any beer, wine, or liquor.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "I'm a retired schoolteacher and I live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure and my mother lived to ninety, with no history of bowel problems or cancer in my family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 116/74 mmHg, pulse 88 beats per minute, respiratory rate 18 breaths per minute, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Dry oral mucosa with dry lips; posterior pharynx is clear without erythema or exudates.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, oriented to person, place, and time, appearing uncomfortable due to intermittent abdominal cramping.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full active range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Distended and symmetrically rounded abdomen with a well-healed surgical scar in the right lower quadrant; no visible peristalsis.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "High-pitched, hyperactive tinkling bowel sounds with intermittent rushes.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Generalized tympany on percussion throughout all four quadrants; no shifting dullness.",
+        "maneuver": "abdominal_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Diffuse mild tenderness on palpation across all quadrants without guarding or muscular rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No reducible or incarcerated femoral or inguinal hernias bilaterally.",
+        "maneuver": "hernia_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Empty rectal vault with no palpable masses or tenderness; no gross blood on examining glove.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased skin turgor with slightly delayed skin recoil; capillary refill time is normal under two seconds.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

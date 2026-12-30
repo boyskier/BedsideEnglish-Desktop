@@ -7,12 +7,12 @@
   "age": 0.8,
   "gender": "male",
   "chief_complaint": "recurrent ear infections and severe pneumonias since turning 6 months old",
-  "hpi_details": "10-month-old male presenting with his fourth episode of Streptococcus pneumoniae pneumonia and chronic otitis media. The mother notes he was completely healthy until about 6 months of age, at which point he started getting sick constantly. He has two healthy older sisters, but a maternal uncle died of severe pneumonia in infancy.",
+  "hpi_details": "10-month-old male presenting with his fourth episode of pneumonia in four months (earlier episodes due to Streptococcus pneumoniae) and chronic otitis media. The mother notes he was completely healthy until about 6 months of age, at which point he started getting sick constantly. He has two healthy older sisters, but a maternal uncle died of severe pneumonia in infancy.",
   "ideas": "mother thinks his immune system is just immature",
   "concerns": "worried he will end up like her brother who passed away",
   "expectations": "wants strong antibiotics and tests for his immune system",
   "pmh": "Recurrent otitis media, recurrent pneumonia",
-  "medications": "Amoxicillin-Clavulanate (currently taking)",
+  "medications": "Amoxicillin-clavulanate twice daily (3 days so far), infant acetaminophen for fever",
   "social_hx": "Lives with parents and sisters",
   "investigation_events": [{
     "id": "immunoglobulins_and_b_cells", "title": "Quantitative immunoglobulins and B-cell count",
@@ -36,26 +36,31 @@
     "diagnostic_clues": [
       "Chief Complaint: recurrent ear infections and severe pneumonias since turning 6 months old",
       "Key HPI features: Male infant, asymptomatic first 6 months, then recurrent sinopulmonary bacterial infections. Maternal family history of early male infant death.",
-      "Objective/Exam findings: Absent or very small tonsils and lymph nodes.",
+      "Objective/Exam findings: Temperature 39.0 C, HR 146, RR 46, BP 90/55, SpO2 95% on room air. Irritable, with nasal flaring and mild subcostal retractions. Reduced breath sounds and coarse crackles at the right lung base. Right eardrum red and bulging, left eardrum dull. Tonsils absent and no palpable neck nodes. Liver edge 1 cm, spleen not palpable. Growth on the 50th percentile.",
       "Relevant background/PMH: Recurrent sinopulmonary infections",
-      "Current medications: Antibiotics"
+      "Current medications: Amoxicillin-clavulanate twice daily (3 days so far), infant acetaminophen for fever"
     ],
     "common_misconceptions": [
       "Confusing XLA with SCID; XLA patients have normal T-cell function and combat viral/fungal infections normally (except enteroviruses).",
       "Assuming recurrent ear infections in a baby are always just normal daycare exposures."
     ],
     "dangerous_errors": [
-      "Failing to recognize the X-linked inheritance pattern and offer genetic counseling and carrier testing to at-risk relatives.",
-      "Administering live polio vaccine (though rare now) which can cause vaccine-associated paralytic poliomyelitis in XLA."
+      "Treating the fourth pneumonia with one more oral antibiotic and sending him home without checking immunoglobulins.",
+      "Delaying immunoglobulin until the BTK gene result is back.",
+      "Giving live vaccines (oral polio, MMR, varicella). Enterovirus infection can reach the brain in XLA.",
+      "Not offering carrier testing and genetic counseling to his mother and sisters."
     ],
     "management_principles": [
-      "Aggressive antibiotic therapy for acute infections.",
-      "Initiate lifelong IVIG or SCIG replacement therapy.",
-      "Avoid live enteroviral vaccines (especially oral polio vaccine); obtain immunology guidance for vaccination planning."
+      "Admit and treat this pneumonia with IV ceftriaxone after a blood culture and chest X-ray.",
+      "Measure IgG, IgA, IgM, and B cells before giving immunoglobulin.",
+      "Start immunoglobulin replacement during the admission, 400-600 mg/kg IV every 3-4 weeks (or the same amount split under the skin), and continue for life.",
+      "Avoid live vaccines and treat every new infection early.",
+      "Confirm with BTK testing and offer family counseling."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Transient low IgG of infancy also appears after 6 months, but B cells are present and it improves with age.",
+      "Thrush, chronic diarrhea, or poor growth would point to SCID. He has none of these, and he grows normally.",
+      "Antibody blood tests for infection are unreliable in XLA because he cannot make antibodies. Use PCR or culture."
     ],
     "source_refs": [
       {
@@ -65,15 +70,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "10-month-old male presenting with 4th pneumonia. Healthy until 6 months of age. Maternal uncle died of pneumonia in infancy.",
-    "objective": "Fever 39.0C. Diminished breath sounds right lower lobe. Absent tonsils and cervical lymph nodes on exam.",
-    "assessment": "X-linked Agammaglobulinemia (XLA) highly suspected.",
-    "plan": "1. Treat acute pneumonia with IV Ceftriaxone. 2. Quantitative immunoglobulins (IgG, IgA, IgM, IgE) and flow cytometry for B-cell count (CD19+). 3. Refer to Pediatric Immunology for lifelong IVIG therapy initiation and genetic testing for BTK mutation."
+    "subjective": "10-month-old boy, history from his mother. Two days of fever to 39 C, wet cough, and fast breathing, and right ear pain, despite 3 days of amoxicillin-clavulanate. Fourth pneumonia in 4 months, each earlier one treated in hospital with IV antibiotics. Never sick before 6 months of age. No thrush, chronic diarrhea, or skin boils. Vaccines up to date. His mother's brother died of a lung infection in infancy; two sisters are healthy.",
+    "objective": "Temperature 39.0 C, HR 146, RR 46, BP 90/55, SpO2 95% on room air. Irritable, with nasal flaring and mild subcostal retractions. Reduced breath sounds and coarse crackles at the right lung base. Right eardrum red and bulging, left eardrum dull. Tonsils absent and no palpable neck nodes. Liver edge 1 cm, spleen not palpable. Growth on the 50th percentile.",
+    "assessment": "Right lower lobe pneumonia with increased work of breathing and right acute otitis media, worse on oral amoxicillin-clavulanate. Suspected X-linked agammaglobulinemia: boy, well until 6 months, repeated bacterial lung and ear infections, no tonsils, and an affected maternal uncle.",
+    "plan": "1. Admit today. Monitor oxygen level and breathing, give oxygen if needed, and give IV fluids if he drinks too little. Call the pediatric ICU if he tires, has pauses in breathing, or needs more and more oxygen. 2. Chest X-ray, blood count, and blood culture, then ceftriaxone 50-100 mg/kg/day IV without delay. It also covers the ear infection. Add vancomycin or clindamycin if he looks very ill or the X-ray suggests staphylococcus (abscess, empyema). 3. Before any immunoglobulin is given, take blood for IgG, IgA, IgM, and lymphocyte subsets with CD19 B cells, and send BTK testing. 4. Call pediatric immunology today. If IgG is very low and B cells are absent, start immunoglobulin replacement during this admission: 400-600 mg/kg IV every 3-4 weeks, then adjust to the trough IgG and to infections. Do not wait for the genetic result. 5. No live vaccines, including the MMR and varicella due at 12 months, unless immunology approves. The family should have all routine vaccines, including MMR and varicella, but not the oral polio vaccine. 6. Genetic counseling: his mother is probably a carrier, and each sister may be. Any future baby boy needs testing at birth. 7. Tell his mother that his immune system is not just immature, that he cannot make antibodies, and that regular immunoglobulin started early gives him a much better outlook than her brother had. 8. After discharge: immunology visit within 1-2 weeks, and same-day assessment for any fever, fast breathing, or poor feeding."
   },
   "learning_objectives": [
     "Identify the classic 6-month onset window for XLA due to waning maternal IgG",
     "Recognize the X-linked inheritance pattern (maternal male relatives affected)",
-    "Understand that B-cells and immunoglobulins are completely absent, requiring IVIG"
+    "Understand that B cells are nearly absent and all immunoglobulins are very low, so he needs lifelong immunoglobulin replacement"
   ],
   "teaching": {
     "diagnosis": "X-linked Agammaglobulinemia (XLA)",
@@ -129,6 +134,182 @@
           "lung",
           "pneumonia"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "90/55",
+      "hr": 146,
+      "rr": 46,
+      "spo2": 95,
+      "temp_c": 39
+    },
+    "history": [
+      {
+        "answer": "My 10-month-old son has been suffering from back-to-back ear infections and lung infections, and now his high fever and chest cough have returned.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "His current fever and wet cough began two days ago, but his repeated infections started right around six months of age.",
+        "topic": "Onset and timing"
+      },
+      {
+        "answer": "The chest congestion is deep in his lungs, and he constantly rubs and pulls at his right ear.",
+        "topic": "Location of symptoms"
+      },
+      {
+        "answer": "He has a heavy, rattling cough and fast breathing, and he cries frequently because his ear seems to hurt.",
+        "topic": "Severity and character"
+      },
+      {
+        "answer": "This is his fourth episode of pneumonia in four months, and his middle ear fluid never seems to clear up completely.",
+        "topic": "Course and frequency"
+      },
+      {
+        "answer": "His coughing worsens whenever he lies down flat, and fever medicines only lower his temperature for about an hour or two.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "He has a thick yellowish nasal discharge and decreased appetite, but he has had no vomiting, diarrhea, or skin rashes.",
+        "topic": "Associated symptoms"
+      },
+      {
+        "answer": "His temperature reached 39 degrees Celsius today and his breathing is rapid, but he is still drinking small sips and waking up.",
+        "topic": "Red flag symptoms"
+      },
+      {
+        "answer": "He was hospitalized three times previously for severe pneumonia and required intravenous antibiotics each time.",
+        "topic": "Prior episodes and hospitalizations"
+      },
+      {
+        "answer": "Our pediatrician started amoxicillin-clavulanate three days ago for his ear. Then the high fever and wet cough started anyway, and he has only gotten worse.",
+        "topic": "Treatments tried and response"
+      },
+      {
+        "answer": "He stays home with me every day, has had no contact with sick individuals, and has not traveled anywhere.",
+        "topic": "Triggers and exposures"
+      },
+      {
+        "answer": "He cannot sleep through the night because the coughing keeps waking him up, and he refuses all solid baby food.",
+        "topic": "Impact on daily life"
+      },
+      {
+        "answer": "He was completely healthy and never caught a single illness during his first six months, but since turning six months old he has been sick nonstop.",
+        "topic": "Onset of susceptibility"
+      },
+      {
+        "answer": "Every serious illness has been in his lungs or his ears; he has never had persistent oral thrush, unusual skin boils, or chronic diarrhea.",
+        "topic": "Types of infections"
+      },
+      {
+        "answer": "I was hoping his immune system was simply immature and needed a little more time to catch up.",
+        "topic": "Parent's ideas"
+      },
+      {
+        "answer": "I am terrified that he has the same condition that caused my baby brother to die of a severe lung infection in infancy.",
+        "topic": "Parent's concerns"
+      },
+      {
+        "answer": "I want his immune system thoroughly tested and hope he can receive stronger antibiotics to get him through this safely.",
+        "topic": "Parent's expectations"
+      },
+      {
+        "answer": "Aside from recurrent otitis media and recurrent pneumonias starting at six months old, he has no other chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never undergone any surgical procedures.",
+        "topic": "Past surgeries"
+      },
+      {
+        "answer": "He is currently taking amoxicillin-clavulanate oral suspension twice daily, as well as infant acetaminophen syrup for fever.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to medications, foods, or environmental triggers.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "My two older daughters are completely healthy, but my younger brother died of a severe lung infection when he was an infant.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "He lives in an apartment with my husband, our two older daughters, and me; no one smokes in our household.",
+        "topic": "Living situation"
+      },
+      {
+        "answer": "He was born at 39 weeks by an uncomplicated vaginal delivery, weighing 3.4 kilograms.",
+        "topic": "Birth history"
+      },
+      {
+        "answer": "He has been growing steadily along the 50th percentile, sits up without support, and babbles normally.",
+        "topic": "Growth and development"
+      },
+      {
+        "answer": "He has received all routine childhood vaccinations on schedule, including his pneumococcal shots, with no adverse reactions.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "He does not attend daycare and stays home with me, so he has not been exposed to sick children.",
+        "topic": "Daycare and sick contacts"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 39.0°C, heart rate 146 bpm, respiratory rate 46 breaths/min, blood pressure 90/55 mmHg, oxygen saturation 95% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Irritable, flushed male infant in mild respiratory distress with mild subcostal retractions and nasal flaring, resting in his mother's arms.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Right tympanic membrane is erythematous, cloudy, and bulging with decreased mobility; left tympanic membrane is dull without perforation.",
+        "maneuver": "ear_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Mucopurulent secretions in anterior nares; oral pharynx mildly injected; palatine tonsils are notably absent on inspection.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or submandibular lymphadenopathy; lymphoid tissue in anterior and posterior cervical chains is noticeably absent.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Diminished breath sounds and coarse inspiratory crackles over the right lower lung base; no wheezing or stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic, regular rhythm; normal S1 and S2 with no audible heart murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender to light and deep palpation without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is smooth and palpable 1 cm below the right costal margin; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and flushed skin without petechiae, purpura, eczema, or active cutaneous abscesses.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Length and body weight track along the 50th percentile; age-appropriate gross motor milestones and social interactions noted.",
+        "maneuver": "developmental_growth",
+        "response": "none"
       }
     ]
   }

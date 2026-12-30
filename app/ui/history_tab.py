@@ -28,6 +28,23 @@ _MODE_FILTER_LABELS = {
 }
 
 
+def _mode_filter_labels() -> dict[str, str]:
+    """The mode chips to offer right now.
+
+    The Nursing chip sits after Team Communication, as on Android, and only
+    while the track is enabled: with the track hidden it would filter to
+    nothing.
+    """
+    from app.analysis import nursing_track
+    labels: dict[str, str] = {}
+    for key, label in _MODE_FILTER_LABELS.items():
+        labels[key] = label
+        if key == "team_communication" and nursing_track.is_enabled():
+            label_text, mode_key = nursing_track.HISTORY_FILTER
+            labels[mode_key] = label_text
+    return labels
+
+
 class HistoryTab:
     def __init__(self, parent: ttk.Notebook, on_present=None):
         self.frame = tk.Frame(parent, bg=theme.PALETTE["bg"])
@@ -57,7 +74,7 @@ class HistoryTab:
         self._mode_all_label = mode_all_label
         self._mode_var = tk.StringVar(value=mode_all_label)
         self._mode_label_to_key = {
-            t(f"history.mode_{key}", label): key for key, label in _MODE_FILTER_LABELS.items()
+            t(f"history.mode_{key}", label): key for key, label in _mode_filter_labels().items()
         }
         mode_cb = ttk.Combobox(
             filter_frame, textvariable=self._mode_var,
@@ -386,7 +403,18 @@ class HistoryTab:
                 analysis = {}
             scores = normalize_survival_scores(analysis.get("overall_scores") or {})
             values = [float(value) for value in scores.values() if value is not None]
-            return sum(values) / len(values) if values else None
+            if values:
+                return sum(values) / len(values)
+            # No stored response to read the four everyday skills from: use the
+            # row's own columns. Everyday rows keep naturalness / interaction /
+            # repair / fluency in the clinical-named columns and mirror fluency
+            # into professionalism, so only four columns count (Android
+            # 8d2af47a, averageSessionScore) — averaging all five would weigh
+            # fluency twice.
+            columns = [s.get(k) for k in ("grammar_score", "medical_accuracy_score",
+                                          "clinical_reasoning_score", "fluency_score")]
+            valid = [v for v in columns if v is not None]
+            return sum(valid) / len(valid) if valid else None
         scores = [s.get(k) for k in ("grammar_score", "medical_accuracy_score",
                                       "clinical_reasoning_score",
                                       "professionalism_score", "fluency_score")]
@@ -637,13 +665,21 @@ class HistoryTab:
                 t("history.retry_analysis_btn", "🔁 Retry Analysis"),
                 t("common.select_session_first", "Select a session first."))
             return
-        from app.analysis.retry_analysis import is_unanalyzed
+        from app.analysis.retry_analysis import has_learner_speech, is_unanalyzed
         session = self._selected_sessions[0]
         if not is_unanalyzed(session):
             messagebox.showinfo(
                 t("history.retry_analysis_btn", "🔁 Retry Analysis"),
                 t("history.already_analyzed",
                   "This session already has a scored result — open View Feedback instead."))
+            return
+        if not has_learner_speech(session):
+            # Android 8d2af47a: nothing the learner said means nothing to score —
+            # retrying would only spend an analysis call on an empty transcript.
+            messagebox.showinfo(
+                t("history.retry_analysis_btn", "🔁 Retry Analysis"),
+                t("history.retry_no_speech",
+                  "This session has nothing you said in it, so there is nothing to score."))
             return
 
         dlg = tk.Toplevel(self.frame)

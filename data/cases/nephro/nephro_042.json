@@ -7,10 +7,10 @@
   "age": 68,
   "gender": "female",
   "chief_complaint": "creatinine rise 48 hours after coronary angiogram",
-  "hpi_details": "A 68-year-old female presents to the clinic with creatinine rise 48 hours after coronary angiogram. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 68-year-old female is called back because her creatinine rose from 1.0 to 1.6 mg/dL two days after a coronary angiogram for chest tightness. She fasted for several hours before the test. She has had mild tiredness since yesterday and thinks she passes urine slightly less often today. She denies chest pain, breathlessness, swelling, vomiting, diarrhea, fever, rash, purple toes, or painkiller use.",
   "ideas": "wonders if the dye used in her heart procedure could be the cause",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "She is worried her kidneys have suffered permanent damage and she will end up dependent on dialysis.",
+  "expectations": "She hopes to receive IV fluids to flush out her system so she can safely return home this afternoon.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -18,39 +18,41 @@
     {"id": "post_contrast_creatinine", "test": "Serum creatinine 48 hours after coronary angiography", "value": "1.6", "unit": "mg/dL", "reference_range": "0.6-1.1", "flag": "high", "note": "Baseline creatinine before contrast exposure was 1.0 mg/dL."}
   ],
   "clinical_knowledge": {
-    "topic": "Contrast-Induced Nephropathy evaluation and management",
+    "topic": "Suspected Contrast-Associated Acute Kidney Injury evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Contrast-Induced Nephropathy is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes IV isotonic fluid hydration, avoidance of further nephrotoxic exposures, and close monitoring of urine output and creatinine until renal function recovers, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Contrast-associated kidney injury: creatinine rises within 24-72 hours after contrast, peaks at 3-5 days, and usually recovers within 1-2 weeks.",
+      "The main risk factor is an existing eGFR below 30. Low volume, heart failure, diabetes, and a large contrast dose add risk.",
+      "The word \"associated\" matters: other causes such as low BP, bleeding, drugs, and cholesterol emboli happen around the same time.",
+      "Saline before contrast helps to prevent injury in high-risk patients. No drug or fluid speeds recovery once injury has happened."
     ],
     "diagnostic_clues": [
       "Chief Complaint: creatinine rise 48 hours after coronary angiogram",
-      "Key HPI features: A 68-year-old female presents to the clinic with creatinine rise 48 hours after coronary angiogram. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+      "Key HPI features: A 68-year-old female is called back because her creatinine rose from 1.0 to 1.6 mg/dL two days after a coronary angiogram for chest tightness. She fasted for several hours before the test. She has had mild tiredness since yesterday and thinks she passes urine slightly less often today. She denies chest pain, breathlessness, swelling, vomiting, diarrhea, fever, rash, purple toes, or painkiller use.",
       "Objective/Exam findings: Vitals: BP 128/78, HR 76, euvolemic, no edema. Labs: Serum creatinine rose from a baseline of 1.0 mg/dL to 1.6 mg/dL at 48 hours post-procedure (meeting AKI criteria), urine output mildly decreased, urinalysis with rare granular casts and no red cell casts or eosinophils, FENa <1%. Received approximately 150 mL of iodinated contrast during the angiogram.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Contrast-Induced Nephropathy.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cholesterol embolization syndrome without completing a comprehensive diagnostic workup."
+      "\"An IV drip flushes the dye out of the kidneys.\" The contrast has already left the body; fluid is only for low volume.",
+      "\"Dialysis removes contrast and protects the kidney.\" It does not prevent the injury.",
+      "\"After this she can never have contrast again.\" She can, with a kidney check, fluids, and the smallest dose."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Anuria — suggests a more severe process."
+      "Giving liters of saline to a euvolemic patient with heart disease.",
+      "Not checking potassium in acute kidney injury.",
+      "Giving an NSAID for tiredness or aches while creatinine is rising.",
+      "Missing bleeding after the arterial puncture or cholesterol emboli."
     ],
     "management_principles": [
-      "Provide IV isotonic fluids (e.g., normal saline) for volume expansion and hold nephrotoxic medications (NSAIDs, additional contrast, certain antibiotics)",
-      "Monitor daily urine output and serum creatinine until renal function stabilizes or returns to baseline",
-      "Refer to nephrology if creatinine continues to rise, oliguria/anuria develops, or renal replacement therapy is being considered"
+      "Check volume, potassium, urine, CBC, and obstruction.",
+      "Oral fluids; IV saline only for low volume.",
+      "Hold NSAIDs, contrast, and other drugs that harm the kidney.",
+      "Creatinine in 24 hours, then every 1-2 days until it falls, and at 3 months.",
+      "Admission or nephrology by clear limits."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Low BP, fever, or blood loss means another cause; treat that first.",
+      "Purple toes, a net-like rash, and high eosinophils after an arterial procedure suggest cholesterol emboli, which progress over weeks.",
+      "Urgent angiography for a heart attack should not be delayed for fear of kidney injury."
     ],
     "source_refs": [
       {
@@ -60,25 +62,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: creatinine rise 48 hours after coronary angiogram\n\nA 68-year-old female underwent a coronary angiogram with iodinated contrast 48 hours ago for evaluation of chest pain; routine follow-up labs show a rise in creatinine. Reports mild fatigue but denies decreased urine output, flank pain, or swelling.",
+    "subjective": "68F with a coronary angiogram 48 hours ago for chest tightness; creatinine rose from 1.0 to 1.6 mg/dL. Mild fatigue since yesterday and slightly less frequent urination today; urine looks clear. Fasted several hours before the test, now drinking well. No chest pain, breathlessness, swelling, vomiting, diarrhea, fever, rash, or purple toes. No medicines, no NSAIDs. No previous kidney disease. Fears permanent damage and dialysis; asks for an IV fluid bag and to go home today.",
     "objective": "Vitals: BP 128/78, HR 76, euvolemic, no edema. Labs: Serum creatinine rose from a baseline of 1.0 mg/dL to 1.6 mg/dL at 48 hours post-procedure (meeting AKI criteria), urine output mildly decreased, urinalysis with rare granular casts and no red cell casts or eosinophils, FENa <1%. Received approximately 150 mL of iodinated contrast during the angiogram.",
-    "assessment": "Contrast-induced nephropathy, based on the temporal rise in creatinine within 48-72 hours of iodinated contrast exposure during coronary angiography, without evidence of an alternative cause (no eosinophilia, no red cell casts, FENa <1%).",
-    "plan": "1. Provide IV isotonic fluids for volume expansion and hold nephrotoxic medications. 2. Monitor daily urine output and serum creatinine until renal function stabilizes. 3. Refer to nephrology if creatinine continues to rise, oliguria develops, or renal replacement therapy is being considered."
+    "assessment": "Acute kidney injury, KDIGO stage 1 (creatinine 1.6 times baseline), 48 hours after about 150 mL of arterial contrast. Contrast is the likely cause because of the timing and the bland urine, but this is a diagnosis of exclusion. Fasting may have added low volume. Cholesterol emboli are less likely with normal toes, skin, and pulses. She is euvolemic. Recovery is expected; permanent damage is unusual.",
+    "plan": "1. Today: repeat creatinine, potassium, bicarbonate, and CBC (bleeding at the puncture site can also injure the kidneys). Bladder scan or kidney ultrasound to exclude obstruction. Check the puncture site. 2. Fluids: she is euvolemic and drinks well, so an IV bag will not wash out the dye or speed recovery. Drink about 2 L a day. Give 0.9% saline 500 mL IV and re-examine only if she becomes dry or cannot drink. 3. No NSAIDs, no further contrast, and no ACE inhibitor, ARB, or diuretic until creatinine recovers. If the cardiologist wants to start new drugs after the angiogram, call first. No metformin while kidney function is changing. 4. Get the angiogram report from cardiology today: was a stent placed, and does she need aspirin or a statin? Do not stop these if she has a stent. 5. She can go home today, as she hopes, if potassium is below 5.5 mEq/L, she passes urine normally, and creatinine is not rising fast. Repeat creatinine and potassium in 24 hours, then every 1-2 days until they fall. 6. Admit if creatinine reaches 2 times baseline (2.0 mg/dL) or more, potassium is 5.5 mEq/L or higher, urine is clearly reduced, or she has fluid overload. 7. Nephrology if creatinine is still rising after 5 days, has not started to fall by 7 days, or if there is blood or protein in the urine. Think of cholesterol emboli if she gets purple toes, a net-like rash, or slow worsening over weeks. 8. Tell her: creatinine usually peaks at 3-5 days and returns to its previous level within 1-2 weeks. Dialysis is rarely needed, and very unlikely for her. 9. Come back at once for almost no urine, breathlessness, swelling, chest pain, or groin or flank pain. Check creatinine and urine albumin again at 3 months. Record this event, so that kidney function is checked and fluids are given before any future contrast; contrast is not forbidden if she really needs it."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Contrast-Induced Nephropathy",
-    "Select appropriate diagnostic workup for Contrast-Induced Nephropathy",
-    "Implement evidence-based management plan: IV hydration, monitor urine output and creatinine"
+    "Recognize contrast-associated acute kidney injury from timing, and grade its severity",
+    "Exclude low volume, bleeding, obstruction, drugs, and cholesterol emboli",
+    "Explain the expected recovery, safe care at home, and the limits for return, admission, or nephrology"
   ],
   "teaching": {
-    "diagnosis": "Contrast-Induced Nephropathy",
-    "one_liner": "Intravascular contrast used during a coronary angiogram directly injures the renal tubules in susceptible patients, causing a rise in creatinine 24-72 hours after the procedure.",
+    "diagnosis": "Suspected Contrast-Associated Acute Kidney Injury",
+    "one_liner": "Contrast dye given during an angiogram can injure the kidney tubules, so creatinine rises within 24-72 hours; most patients recover within 1-2 weeks.",
     "differentials": [
       "Cholesterol embolization syndrome",
       "Prerenal AKI"
     ],
     "red_flags": [
-      "Anuria — suggests a more severe process"
+      "Almost no urine — severe kidney injury or obstruction",
+      "Potassium of 5.5 mEq/L or higher — dangerous heart rhythm",
+      "Purple toes or a net-like rash — cholesterol emboli",
+      "Groin, flank, or back pain with low BP — bleeding after the arterial puncture"
     ],
     "must_ask": [
       {
@@ -115,6 +120,194 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/78",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in because the doctor called to say my kidney numbers went up on the blood test I had two days after my heart procedure.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I had a coronary angiogram two days ago, and my blood test this morning showed my kidney level jumped up.",
+        "topic": "Onset and timeline"
+      },
+      {
+        "answer": "I do not have any pain in my kidneys or back, just a general feeling of mild fatigue that started yesterday.",
+        "topic": "Location of symptoms"
+      },
+      {
+        "answer": "I just feel somewhat washed out and tired, but otherwise I don't feel sharp pain or sick to my stomach.",
+        "topic": "Character and severity"
+      },
+      {
+        "answer": "The tiredness started yesterday morning and has felt slightly more noticeable today, but my kidney numbers were fine before the procedure.",
+        "topic": "Course and progression"
+      },
+      {
+        "answer": "Resting helps my tiredness a bit, but nothing seems to change my kidney lab values.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "My urine looks clear, though I feel like I might be peeing slightly less often than usual today.",
+        "topic": "Urine output and appearance"
+      },
+      {
+        "answer": "No, I have had no fever, chills, or night sweats at all.",
+        "topic": "Fever and systemic symptoms"
+      },
+      {
+        "answer": "No, I have not noticed any swelling in my legs, ankles, or around my eyes.",
+        "topic": "Swelling and edema"
+      },
+      {
+        "answer": "No, I have had no chest pain, shortness of breath, palpitations, or cough since the procedure.",
+        "topic": "Cardiopulmonary symptoms"
+      },
+      {
+        "answer": "No, I have had no nausea, vomiting, diarrhea, or belly pain.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "No, my skin looks completely normal, with no rash, itching, or purple spots on my toes.",
+        "topic": "Skin changes and rash"
+      },
+      {
+        "answer": "I had a coronary angiogram exactly 48 hours ago to check out some chest tightness, and they used an imaging dye during it.",
+        "topic": "Timing relative to procedure"
+      },
+      {
+        "answer": "They told me my kidney test was completely normal before the angiogram, with a creatinine around 1.0.",
+        "topic": "Baseline kidney function"
+      },
+      {
+        "answer": "I drank some water before and after the angiogram, but I was fasting for several hours right before it began.",
+        "topic": "Hydration status"
+      },
+      {
+        "answer": "No, I did not take any painkillers like ibuprofen or any other medicines around the time of the procedure.",
+        "topic": "Medications around procedure"
+      },
+      {
+        "answer": "No, I have never had kidney problems, abnormal kidney numbers, or high blood pressure in the past.",
+        "topic": "Past kidney history"
+      },
+      {
+        "answer": "I have just been resting and drinking extra water today after the clinic nurse called me about the test results.",
+        "topic": "Self-care measures taken"
+      },
+      {
+        "answer": "I have been taking it easy at home today because of the mild fatigue, but I can still do my daily chores.",
+        "topic": "Impact on daily life"
+      },
+      {
+        "answer": "I wonder if the contrast dye they injected into my blood vessels during the heart test could have irritated my kidneys.",
+        "topic": "Patient's perspective on cause"
+      },
+      {
+        "answer": "I'm frightened that this sudden jump in my kidney numbers means permanent damage and that I'll end up hooked up to a dialysis machine.",
+        "topic": "Patient's main worries"
+      },
+      {
+        "answer": "I'm hoping an IV fluid bag will flush out my system so my numbers look better and I can go home today.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have generally been very healthy with no chronic medical conditions or high blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions other than the angiogram two days ago.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine on social occasions once or twice a month, and nothing since the procedure.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired teacher living with my husband in a house, and I live an independent life.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of kidney disease, kidney failure, or dialysis.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, comfortable, and in no acute distress; appears well-hydrated.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 128/78 mmHg, heart rate 76 beats per minute, respiratory rate 16 breaths per minute, temperature 36.8°C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink and sclerae are anicteric without pallor or jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal at approximately 2 cm above the sternal angle; no jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with vesicular breath sounds; no crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and flat; no guarding or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on gentle percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Femoral, popliteal, dorsalis pedis, and posterior tibial pulses are 2+ and symmetric bilaterally; no femoral bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally; calves are soft and non-tender.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and dry without rash, petechiae, livedo reticularis, or blue toe discoloration.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

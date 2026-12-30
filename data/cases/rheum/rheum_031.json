@@ -6,51 +6,50 @@
   "patient_name": "Mr. Martinez",
   "age": 35,
   "gender": "male",
-  "chief_complaint": "acute knee pain, swelling, and chondrocalcinosis on X-ray",
-  "hpi_details": "A 35-year-old male presents to the clinic with acute knee pain, swelling, and chondrocalcinosis on x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to pseudogout",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "chief_complaint": "acute right knee pain, swelling, and chondrocalcinosis on X-ray",
+  "hpi_details": "35M with sudden pain and swelling of the right knee for 2 days, getting worse: deep, throbbing, 8/10. The knee is red, hot, and stiff all day. He can barely put weight on it and cannot climb stairs. Ice and raising the leg help a little. Tired for two days. No fever, chills, injury, pop, locking, earlier attacks, rash, red eyes, back or heel pain, diarrhea, urethral discharge, recent infection, or joint procedure. An X-ray shows chondrocalcinosis in the menisci and cartilage.",
+  "ideas": "He thinks he tore his meniscus or damaged a knee ligament while jogging on hard pavement.",
+  "concerns": "He is worried that he will need knee surgery and be stuck on crutches, making his daily commute to work impossible.",
+  "expectations": "He hopes the doctor will drain the fluid from his swollen knee to relieve the pressure and provide a supportive brace.",
+  "pmh": "No chronic illness; no known thyroid, calcium, or iron problem. No surgery or knee injury. No drug allergies.",
+  "medications": "One dose of an over-the-counter pain reliever yesterday (name not known), little effect",
+  "social_hx": "Office accountant who jogs; lives with his partner of 3 years. Never smoked. A beer or two on some weekends. No family history of gout or early joint disease.",
   "available_results": [{"id":"knee_xray","test":"Knee radiograph","value":"Linear calcification in the menisci and articular cartilage consistent with chondrocalcinosis","flag":"abnormal","collected_at":"Before the current assessment"}],
   "clinical_knowledge": {
-    "topic": "Pseudogout (CPPD) evaluation and management",
+    "topic": "Suspected Pseudogout (Acute Calcium Pyrophosphate Crystal Arthritis) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Pseudogout (CPPD) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "Because CPPD at age 35 is atypical, assess for secondary causes such as hemochromatosis, hyperparathyroidism, hypomagnesemia, hypothyroidism, and prior joint injury.",
-      "Standard management emphasizes joint aspiration to exclude septic arthritis before intra-articular glucocorticoid injection; oral NSAIDs are an alternative, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Chondrocalcinosis on X-ray supports calcium pyrophosphate disease but does not show that crystals cause this attack. Only joint fluid does.",
+      "Calcium pyrophosphate crystals are rhomboid and weakly positively birefringent; urate crystals are needles and strongly negative.",
+      "Under 60, look for a cause: iron, calcium with PTH, magnesium, alkaline phosphatase, and old joint injury."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: acute knee pain, swelling, and chondrocalcinosis on X-ray",
-      "Key HPI features: A 35-year-old male presents to the clinic with acute knee pain, swelling, and chondrocalcinosis on x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Pseudogout CPPD.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: acute right knee pain, swelling, and chondrocalcinosis on X-ray",
+      "Key HPI features: 35M with sudden pain and swelling of the right knee for 2 days, getting worse: deep, throbbing, 8/10. The knee is red, hot, and stiff all day. He can barely put weight on it and cannot climb stairs. Ice and raising the leg help a little. Tired for two days. No fever, chills, injury, pop, locking, earlier attacks, rash, red eyes, back or heel pain, diarrhea, urethral discharge, recent infection, or joint procedure. An X-ray shows chondrocalcinosis in the menisci and cartilage.",
+      "Objective/Exam findings: BP 122/76, HR 76, RR 14, Temp 36.8°C, SpO2 99%. Right knee: moderate effusion, redness, marked warmth, diffuse joint-line tenderness, and painful limited bending. Left knee and other joints normal. No tophi, rash, or nail pitting. Spine normal. Limping. X-ray: linear calcification in the menisci and cartilage (chondrocalcinosis). No joint fluid or blood test yet.",
+      "Relevant background/PMH: No chronic illness; no known thyroid, calcium, or iron problem. No surgery or knee injury. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Pseudogout (CPPD).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gout without completing a comprehensive diagnostic workup."
+      "'Crystals exclude infection.' Both can be present; the culture decides.",
+      "'Chondrocalcinosis at 35 is a normal finding.' It is common in old age, not at 35.",
+      "'Pseudogout is treated with allopurinol.' Allopurinol lowers urate and does nothing for calcium pyrophosphate."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Missing septic arthritis in a hot swollen joint, especially with fever, systemic illness, inability to bear weight, or immunosuppression."
+      "Injecting a steroid before the fluid has been tested for infection.",
+      "Treating the attack and never checking iron, calcium, and magnesium: hemochromatosis damages the liver and heart but is treatable.",
+      "Giving colchicine with clarithromycin or in severe kidney disease.",
+      "Sending him for meniscus surgery because the MRI or X-ray shows meniscal change."
     ],
     "management_principles": [
-      "Urgently aspirate a hot swollen joint for cell count, Gram stain, culture, and crystal analysis before intra-articular glucocorticoid injection; arrange emergency assessment if septic arthritis is suspected",
-      "Use oral NSAIDs only when appropriate after considering renal disease, gastrointestinal bleeding risk, cardiovascular disease, anticoagulation, and pregnancy status",
-      "In this unusually young patient, evaluate for secondary metabolic causes of CPPD",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Aspirate before treatment: cell count, Gram stain, culture, and crystals.",
+      "One drug for the attack: naproxen, colchicine 0.6 mg twice daily, prednisone, or a joint injection after a negative culture.",
+      "Ferritin, transferrin saturation, calcium, phosphate, magnesium, alkaline phosphatase, and PTH.",
+      "Short rest, then early movement; no surgery.",
+      "Colchicine 0.6 mg daily for prevention only if attacks are frequent."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A steroid can wait 48 hours for the culture; antibiotics cannot wait if infection is likely.",
+      "With kidney disease avoid NSAIDs, reduce colchicine, and prefer prednisone or an injection.",
+      "In patients over 60 without other signs, a wide metabolic search is usually not needed."
     ],
     "source_refs": [
       {
@@ -60,27 +59,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: acute knee pain, swelling, and chondrocalcinosis on X-ray\n\nA 35-year-old male presents to the clinic with acute knee pain, swelling, and chondrocalcinosis on x-ray. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Pseudogout CPPD.",
-    "assessment": "Condition highly suspicious for Pseudogout CPPD.",
-    "plan": "Aspirate the joint to exclude septic arthritis before intra-articular glucocorticoid injection; use oral NSAIDs when appropriate. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "35M accountant with 2 days of sudden, severe pain, swelling, redness, and heat in the right knee. He can hardly walk. No fever, injury, earlier attack, or recent infection. He thinks he tore the meniscus while jogging, fears surgery and crutches, and wants the knee drained and a brace.",
+    "objective": "BP 122/76, HR 76, RR 14, Temp 36.8°C, SpO2 99%. Right knee: moderate effusion, redness, marked warmth, diffuse joint-line tenderness, and painful limited bending. Left knee and other joints normal. No tophi, rash, or nail pitting. Spine normal. Limping. X-ray: linear calcification in the menisci and cartilage (chondrocalcinosis). No joint fluid or blood test yet.",
+    "assessment": "Acute hot, swollen knee with chondrocalcinosis: suspected pseudogout. Joint fluid must prove the crystals and exclude septic arthritis, which can occur together with crystals and without fever. Calcium pyrophosphate disease is rare before age 60. At 35 it needs a search for hemochromatosis, hyperparathyroidism, low magnesium, and hypophosphatasia, or an old joint injury. A meniscal tear without injury would not make the knee red and hot.",
+    "plan": "1. Aspirate the right knee now, before any antibiotic or steroid. Take off as much fluid as possible; this also relieves the pressure, as he hopes. Send cell count with differential, Gram stain, culture, and crystal analysis by polarized light. 2. Blood tests today: CBC, CRP, creatinine, AST/ALT, and uric acid. Blood cultures if he has fever or feels very ill. 3. If the fluid is pus, the Gram stain is positive, or the white count is above 50,000/µL: admit for IV antibiotics and orthopedic washout the same day, even if crystals are seen. 4. If crystals are found and infection is unlikely, one of these: naproxen 500 mg twice daily with food for 5-7 days if creatinine is normal and he has no ulcer; or colchicine 0.6 mg twice daily until better, never with clarithromycin; or prednisone 30 mg daily for a few days. 5. Steroid injection (triamcinolone 40 mg into the knee) works well for one large joint, but only after the culture shows no growth. 6. Search for a cause because he is only 35: ferritin and transferrin saturation, calcium, phosphate, magnesium, alkaline phosphatase, PTH, and TSH. High transferrin saturation: HFE gene test and hepatology. High calcium with high PTH: endocrinology. Low alkaline phosphatase: think of hypophosphatasia. Low magnesium: ask about diuretics, proton pump inhibitors, and bowel or kidney loss. 7. Rest and ice for 24-48 hours, crutches for a few days only, then gentle bending and quadriceps exercises. An elastic sleeve is enough; a rigid brace makes the knee stiff. 8. Phone the culture result at 24 and 48 hours and review in 1 week. If pain or swelling is not better in 48 hours, aspirate again. Rheumatology within 4 weeks; colchicine 0.6 mg daily if attacks return three or more times a year. 9. Come back at once for fever, shaking chills, or a knee that gets worse. 10. Tell him: 'This looks like calcium crystals in the joint, not a torn meniscus. You very probably do not need surgery. We test the fluid to be sure there is no infection, and the blood to find out why you have this so young.'"
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Pseudogout CPPD",
-    "Select appropriate diagnostic workup for Pseudogout CPPD",
-    "Implement evidence-based management plan: aspirate the joint to exclude septic arthritis before intra-articular glucocorticoid injection; use oral NSAIDs when appropriate"
+    "Treat every hot, swollen knee as possibly infected until the fluid is tested",
+    "Explain the difference between chondrocalcinosis on X-ray and a proven crystal attack",
+    "List the metabolic causes to test in a patient aged 35",
+    "Answer the patient's wish for drainage and a brace, and his fear of surgery"
   ],
   "teaching": {
-    "diagnosis": "Pseudogout (CPPD)",
-    "one_liner": "Calcium pyrophosphate crystal deposition causing acute knee pain and swelling, with chondrocalcinosis visible on X-ray.",
+    "diagnosis": "Suspected Pseudogout (Acute Calcium Pyrophosphate Crystal Arthritis)",
+    "one_liner": "A hot, swollen knee with chondrocalcinosis suggests pseudogout. Joint fluid must prove crystals and exclude infection, and at 35 iron, calcium, magnesium, and alkaline phosphatase must be checked.",
     "differentials": [
+      "Septic arthritis",
       "Gout",
-      "Septic arthritis"
+      "Meniscal or ligament injury with bleeding into the joint",
+      "Reactive arthritis",
+      "Lyme arthritis in an endemic area"
     ],
     "red_flags": [
-      "Fever, rigors, or feeling systemically unwell with a hot swollen joint",
-      "Inability to bear weight or rapidly worsening joint pain/swelling",
-      "Immunosuppression or a recent joint procedure with acute monoarthritis"
+      "Fever, chills, or feeling very ill with a hot joint — septic arthritis",
+      "Unable to bear weight or worse after 48 hours of treatment — infection or wrong diagnosis; aspirate again",
+      "Recent joint procedure or weak immune system — high risk of joint infection",
+      "Bronze skin, diabetes, or raised liver tests — hemochromatosis",
+      "Confusion, thirst, constipation, or kidney stones — high calcium from hyperparathyroidism"
     ],
     "must_ask": [
       {
@@ -118,6 +123,169 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/76",
+      "hr": 76,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My right knee suddenly swelled up and started hurting terribly two days ago, and it's been getting worse.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It's only in my right knee. None of my other joints have any pain or swelling.",
+        "topic": "Location and number of joints"
+      },
+      {
+        "answer": "It started suddenly two days ago without warning, and the swelling and pain have gradually intensified.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It's a severe, throbbing deep ache. On a scale of one to ten, it's about an eight.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Yes, the knee is noticeably swollen, reddish, and feels hot compared to my left knee.",
+        "topic": "Swelling, redness, and warmth"
+      },
+      {
+        "answer": "It feels stiff, especially when I wake up, but it really stays stiff and painful all day rather than loosening up.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "Bending the knee or standing on it makes it much worse. Resting it elevated with an ice pack helps a little bit.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I can barely put any weight on it and have to limp. Climbing stairs is impossible right now.",
+        "topic": "Weight bearing and mobility"
+      },
+      {
+        "answer": "No, I haven't had any high fevers or shaking chills at all.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I didn't bump or twist it, there was no popping sound, and it hasn't caught or locked up.",
+        "topic": "Trauma and mechanical symptoms"
+      },
+      {
+        "answer": "No, I have never had a joint swell up or hurt like this before.",
+        "topic": "Prior joint episodes"
+      },
+      {
+        "answer": "I've felt unusually tired and worn down over the last couple of days, but I haven't lost any weight.",
+        "topic": "Fatigue and systemic symptoms"
+      },
+      {
+        "answer": "No, I don't have any skin rashes, scalp patches, mouth sores, or eye redness.",
+        "topic": "Rash and autoimmune symptoms"
+      },
+      {
+        "answer": "No, my back feels fine in the morning, and I don't have any heel pain or sausage-like swelling in my fingers or toes.",
+        "topic": "Back pain and heel pain"
+      },
+      {
+        "answer": "No, I haven't had diarrhea, burning when I urinate, penile discharge, or any sore throat.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "I had a beer over the weekend, but I haven't had large amounts of alcohol, heavy meat, or seafood, and I don't take water pills.",
+        "topic": "Diet and alcohol triggers"
+      },
+      {
+        "answer": "No, I've never had any joint injections, knee surgeries, or prosthetic implants.",
+        "topic": "Joint injections and procedures"
+      },
+      {
+        "answer": "I have been in a monogamous relationship with my partner for three years, with no new partners.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "No, I haven't been diagnosed with any thyroid conditions, high calcium, or iron storage problems.",
+        "topic": "Secondary metabolic conditions"
+      },
+      {
+        "answer": "I assumed I tore my meniscus or sprained a ligament in my knee while jogging the other day.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm worried that I'll end up needing knee surgery and have to be on crutches, which would make getting to work impossible.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I'm hoping you can drain the fluid to relieve this pressure and give me a sturdy knee brace.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "My past medical history is completely unremarkable. I've always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries or been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I don't take any prescription medications. I tried an over-the-counter pain reliever yesterday, but it didn't help much.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I am just a social drinker, having a beer or two occasionally on weekends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my partner in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has gout, rheumatoid arthritis, or early joint problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/76 mmHg, heart rate 76 beats per minute, respiratory rate 14 breaths per minute, temperature 36.8°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and comfortable seated at rest, but visibly grimaces when shifting weight onto the right leg.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Right knee exhibits moderate effusion, erythema, marked warmth, and diffuse joint line tenderness with painful restriction of flexion, whereas the left knee and other joints show no swelling or tophi.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Antalgic gait with reluctance to bear full weight on the right lower extremity.",
+        "maneuver": "coordination_gait",
+        "response": "pain"
+      },
+      {
+        "finding": "No rashes, psoriatic plaques, tophi, or nail pitting on full body inspection.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment with no tenderness over the lumbar spine or sacroiliac joints.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

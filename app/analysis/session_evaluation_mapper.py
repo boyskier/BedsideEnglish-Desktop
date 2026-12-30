@@ -273,6 +273,19 @@ def to_evaluation_result(session: Any) -> dict[str, Any]:
     if not isinstance(_loads(raw_corrections, None), list):
         raw_corrections = "[]"
 
+    # Rebuilt, not stored: the same inputs the live finish used, so History shows
+    # the same nursing card. "{}" for every non-nursing (and every everyday) row.
+    if everyday:
+        nursing_scorecard_json = "{}"
+    else:
+        from app.analysis import nursing_scorecard
+        nursing_scorecard_json = nursing_scorecard.build_json(
+            case_data,
+            nursing_scorecard.stored_analysis(session),
+            [(str(turn.get("role") or ""), str(turn.get("text") or ""))
+             for turn in transcript_maps],
+        )
+
     return {
         "grammar_score": _clamp(_get(session, "grammar_score"), 0.0, 100.0, 0.0),
         "medical_accuracy": _clamp(_get(session, "medical_accuracy_score"), 0.0, 100.0, 0.0),
@@ -305,6 +318,7 @@ def to_evaluation_result(session: Any) -> dict[str, Any]:
         "reliability_badge": reliability_badge,
         "follow_up_feedback_json": follow_up_json,
         "misconception_review_json": misconception_json,
+        "nursing_scorecard_json": nursing_scorecard_json,
     }
 
 
@@ -355,6 +369,8 @@ def to_analysis_dict(session: Any) -> dict[str, Any]:
         "score_reliability": result["reliability_badge"],
         "misconception_review": _loads(result["misconception_review_json"], []),
         "follow_up_feedback": _loads(result["follow_up_feedback_json"], {}),
+        # {} unless this was a nursing session; see nursing_scorecard.to_json.
+        "nursing_scorecard": _loads(result["nursing_scorecard_json"], {}),
         "history_completeness": result["history_completeness"],
         "ice_elicited": result["ice_elicited"],
         "reference_soap": result["reference_soap"],

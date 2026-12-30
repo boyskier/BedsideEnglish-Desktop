@@ -15,7 +15,11 @@ from app.analysis import eval_prompt_builder
 
 MESSAGES_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_VERSION = "2023-06-01"
-MAX_TOKENS = 4096
+#: The long-standing output cap. Korean CPX grading asks for a verdict on ~40
+#: checklist lines in Korean, which runs well past it, so that one caller passes
+#: a larger ``max_tokens`` explicitly.
+DEFAULT_MAX_TOKENS = 4096
+MAX_TOKENS = DEFAULT_MAX_TOKENS  # original name, kept for existing importers
 
 CONNECT_TIMEOUT_S = 15.0
 READ_TIMEOUT_S = 60.0
@@ -26,8 +30,9 @@ def build_payload(
     prompt: str,
     system_prompt: str | None,
     temperature: float | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> dict:
-    payload: dict = {"model": model, "max_tokens": MAX_TOKENS}
+    payload: dict = {"model": model, "max_tokens": max_tokens}
     if temperature is not None:
         payload["temperature"] = min(max(temperature, 0.0), 1.0)
     if system_prompt is not None and system_prompt.strip():
@@ -110,6 +115,7 @@ def generate_content_with_usage(
     model: str,
     prompt: str,
     system_prompt: str | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> tuple[str, errors.LlmUsage]:
     """Same as :func:`generate_content` but also returns normalized token usage.
 
@@ -123,7 +129,7 @@ def generate_content_with_usage(
         provider="Claude",
         headers=_headers(api_key),
         body=json.dumps(
-            build_payload(model, prompt, system_prompt, temperature=0.1)
+            build_payload(model, prompt, system_prompt, temperature=0.1, max_tokens=max_tokens)
         ).encode("utf-8"),
         timeout=READ_TIMEOUT_S,
     ))

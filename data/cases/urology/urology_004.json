@@ -7,13 +7,13 @@
   "age": 63,
   "gender": "male",
   "chief_complaint": "painless gross hematuria with blood clots throughout entire urinary stream for 3 weeks",
-  "hpi_details": "63M heavy smoker reports 3-week history of passing bright red urine containing worm-like blood clots. States the blood is present throughout the entire duration of urination (total gross hematuria). Completely denies any burning, pain, urgency, frequency, flank pain, or fever.",
-  "ideas": "thinks he might have a minor kidney infection or ruptured blood vessel from exercise",
+  "hpi_details": "63M active smoker, about 45 pack-years, with 3 weeks of bright red urine every day and worm-like blood clots. Blood is present from the start to the end of the stream (total gross hematuria). First time ever. A small clot sometimes slows the stream for a moment, but the bladder empties. No burning, urgency, frequency, flank pain, fever, trauma, hard exercise, or kidney stones. Weight stable; tired and stressed. Takes no aspirin or blood thinners.",
+  "ideas": "wondered about a mild kidney infection or a blood vessel strained by lifting",
   "concerns": "worried after looking up painless bleeding online and seeing cancer warnings",
   "expectations": "wants thorough evaluation including scopes and scans to find the source of bleeding",
-  "pmh": "Hypertension, 45 pack-year cigarette smoking history (active)",
+  "pmh": "Hypertension for about 8 years. No kidney disease or stones. No surgery. No drug allergies.",
   "medications": "Lisinopril 20mg daily",
-  "social_hx": "Factory foreman, active smoker",
+  "social_hx": "Factory foreman for 30 years, supervises the floor without direct contact with dyes or solvents. Lives with his wife. Smokes about 1 pack a day for 45 years. One or two beers on weekends. No bladder or kidney cancer in the family.",
   "available_results": [
     {"id": "bladder_mass_hemoglobin", "test": "Hemoglobin", "value": "12.1", "unit": "g/dL", "reference_range": "13.5-17.5", "flag": "low", "specimen": "Blood"},
     {"id": "bladder_mass_creatinine", "test": "Creatinine", "value": "1.0", "unit": "mg/dL", "reference_range": "0.7-1.3", "flag": "normal", "specimen": "Blood"},
@@ -22,42 +22,43 @@
     {"id": "bladder_mass_ct_urogram", "test": "CT urogram", "value": "3.2 cm enhancing sessile mass arising from the right lateral bladder wall; upper urinary tracts are normal", "flag": "abnormal", "collected_at": "Before urology consultation"}
   ],
   "clinical_knowledge": {
-    "topic": "Bladder Cancer evaluation and management",
+    "topic": "Suspected bladder cancer evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Bladder Cancer is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Urgent urology consultation for office Flexible Cystoscopy and operating room Transurethral Resection of Bladder Tumor (TURBT) under anesthesia for histological diagnosis, bimanual staging examination, and resection of tumor down to deep muscularis propria, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "One episode of visible blood in an adult needs cystoscopy and imaging of the kidneys and ureters, even if it stops.",
+      "Smoking is the main cause of bladder cancer; his 45 pack-years matter more than his factory job.",
+      "CT and cytology make cancer very likely, but only tissue with bladder muscle gives the diagnosis and stage.",
+      "Muscle invasion divides treatment: local resection and BCG, or chemotherapy with bladder removal or chemoradiation."
     ],
     "diagnostic_clues": [
       "Chief Complaint: painless gross hematuria with blood clots throughout entire urinary stream for 3 weeks",
-      "Key HPI features: 63M heavy smoker reports 3-week history of passing bright red urine containing worm-like blood clots. States the blood is present throughout the entire duration of urination (total gross hematuria). Completely denies any burning, pain, urgency, frequency, flank pain, or fever.",
-      "Objective/Exam findings: Vitals: HR 78, BP 138/84. Abdominal and digital rectal examinations unremarkable. Urine sample is grossly bloody and opaque with dark clots. Urinalysis confirms >100 RBC/HPF without pyuria, bacteria, or casts. Urine cytology reveals malignant high-grade urothelial cells. CT Urogram (multi-phase CT of abdomen/pelvis with IV contrast) demonstrates a 3.2 cm polypoid, sessile enhancing mass arising from the right lateral wall of the bladder projecting into the lumen, with normal upper tracts.",
-      "Relevant background/PMH: Hypertension, 45 pack-year cigarette smoking history (active)",
+      "Key HPI features: 63M active smoker, about 45 pack-years, with 3 weeks of bright red urine every day and worm-like blood clots. Blood is present from the start to the end of the stream (total gross hematuria). First time ever. A small clot sometimes slows the stream for a moment, but the bladder empties. No burning, urgency, frequency, flank pain, fever, trauma, hard exercise, or kidney stones. Weight stable; tired and stressed. Takes no aspirin or blood thinners.",
+      "Objective/Exam findings: BP 138/84, HR 78, RR 16, Temp 36.7°C, SpO2 98%. Comfortable, no pallor. Abdomen soft, bladder not palpable, no CVA tenderness. Prostate smooth, normal size, no nodules. Urine >100 RBC/HPF, 2 WBC/HPF, no bacteria or casts. Hemoglobin 12.1 g/dL (low), creatinine 1.0 mg/dL. Cytology: malignant high-grade urothelial cells. CT urogram: 3.2 cm enhancing sessile mass on the right lateral bladder wall; upper tracts normal.",
+      "Relevant background/PMH: Hypertension for about 8 years. No kidney disease or stones. No surgery. No drug allergies.",
       "Current medications: Lisinopril 20mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Bladder Cancer.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Renal cell carcinoma without completing a comprehensive diagnostic workup."
+      "'Painless bleeding is less serious.' Painless bleeding with clots is the typical sign of bladder cancer.",
+      "'A normal cytology rules out cancer.' Low-grade tumors are often missed; cytology does not replace cystoscopy.",
+      "'Blood thinners explain blood in the urine.' These patients need the same workup.",
+      "'Clots always come from the kidney.' Large clots usually come from the bladder; long thin ones may come from the ureter."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Clot retention causing acute urinary blockage."
+      "Treating blood in the urine as infection without a positive culture, and delaying cystoscopy.",
+      "Telling him that it is certainly cancer of a certain stage before pathology, or hiding the suspicion from him.",
+      "A resection sample without bladder muscle and no repeat operation.",
+      "Sending him home when he cannot pass urine because of clots."
     ],
     "management_principles": [
-      "Urgent urology consultation for office Flexible Cystoscopy and operating room Transurethral Resection of Bladder Tumor (TURBT) under anesthesia for histological diagnosis, bimanual staging examination, and resection of tumor down to deep muscularis propria",
-      "Consider a single immediate intravesical chemotherapy instillation after TURBT only when there is no suspected perforation, significant bleeding, or extensive resection.",
-      "Assess clot retention, hemoglobin, renal function before contrast, and anticoagulant/antiplatelet use; provide urgent catheter irrigation and escalation if retention or hemodynamic compromise occurs.",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Urology this week; TURBT with muscle in the sample.",
+      "CBC, creatinine, urine culture, INR, and chest CT before treatment.",
+      "No single-dose chemotherapy into the bladder for this high-grade, sessile tumor.",
+      "High grade without muscle invasion: repeat TURBT and BCG. Muscle invasion: cisplatin chemotherapy and bladder removal, or chemoradiation.",
+      "Stop smoking, with medicine and a quitline."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Blood with casts, protein, or misshapen red cells points to kidney inflammation and needs nephrology as well.",
+      "With kidney failure or contrast allergy, use MR urography or ultrasound with retrograde pictures.",
+      "BCG must not be given with visible blood, a recent TURBT, urinary infection, or strong immunosuppression."
     ],
     "source_refs": [
       {
@@ -67,28 +68,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "63M high-risk smoker presenting with pathognomonic presentation of urothelial malignancy: painless gross total hematuria with clot passage.",
-    "objective": "Vitals: HR 78, BP 138/84. Abdominal and digital rectal examinations unremarkable. Urine sample is grossly bloody and opaque with dark clots. Urinalysis confirms >100 RBC/HPF without pyuria, bacteria, or casts. Urine cytology reveals malignant high-grade urothelial cells. CT Urogram (multi-phase CT of abdomen/pelvis with IV contrast) demonstrates a 3.2 cm polypoid, sessile enhancing mass arising from the right lateral wall of the bladder projecting into the lumen, with normal upper tracts.",
-    "assessment": "Gross Hematuria secondary to Bladder Mass, highly suspicious for Urothelial Carcinoma (Transitional Cell Carcinoma).",
-    "plan": "Urgent urology consultation for cystoscopy and TURBT for histologic diagnosis and staging, including detrusor muscle when safely feasible. Check hemoglobin, renal function, and anticoagulant/antiplatelet use; if clots cause retention, urgently drain and irrigate the bladder. Consider a single immediate intravesical chemotherapy instillation only if there is no suspected perforation, significant bleeding, or extensive resection."
+    "subjective": "63M smoker, 45 pack-years, with 3 weeks of painless blood throughout the stream and clots, no infection symptoms, and no blood thinners. He read online that painless bleeding can be bladder cancer, is very worried, and wants a camera exam and scans to find the source.",
+    "objective": "BP 138/84, HR 78, RR 16, Temp 36.7°C, SpO2 98%. Comfortable, no pallor. Abdomen soft, bladder not palpable, no CVA tenderness. Prostate smooth, normal size, no nodules. Urine >100 RBC/HPF, 2 WBC/HPF, no bacteria or casts. Hemoglobin 12.1 g/dL (low), creatinine 1.0 mg/dL. Cytology: malignant high-grade urothelial cells. CT urogram: 3.2 cm enhancing sessile mass on the right lateral bladder wall; upper tracts normal.",
+    "assessment": "Suspected high-grade urothelial cancer of the bladder: painless total hematuria with clots in a heavy smoker, a 3.2 cm sessile mass, and high-grade cells in the urine. The depth of growth is unknown until muscle is examined, and this decides the whole treatment. Mild anemia fits 3 weeks of bleeding. No clot retention now. A kidney or ureter tumor is not seen on CT, and infection does not fit.",
+    "plan": "1. Urology this week, by phone today. CT already shows a mass, so cystoscopy and resection (TURBT) can be planned together; do not wait for a repeat urine test. 2. TURBT under anesthesia within about 2-3 weeks: complete resection when possible, with bladder muscle in the sample, and an exam of the bladder under anesthesia. Obturator nerve block or full muscle relaxation, because the tumor is on the side wall. 3. Before surgery: CBC, ferritin, creatinine, electrolytes, INR, urine culture (treat bacteria first), ECG, and blood type. He takes no blood thinner; if a patient does, the blood still needs a full workup. 4. Chest CT for staging, and liver tests. MRI of the bladder before TURBT if the urologist wants to judge depth. 5. One dose of chemotherapy into the bladder within 24 hours of TURBT is for tumors that look low or intermediate risk. It is not planned for him: high-grade cells, a large sessile tumor, and a deep resection. 6. If no muscle invasion but high grade: repeat TURBT within about 6 weeks, then BCG into the bladder once a week for 6 weeks and maintenance for up to 3 years, with regular cystoscopy. 7. If muscle is invaded: tumor board, cisplatin-based chemotherapy (creatinine 1.0 probably allows it; calculate the kidney function, and check hearing and nerves) followed by removal of the bladder, or bladder-sparing chemoradiation in selected patients. 8. Smoking: strong advice to stop now; it causes this cancer and makes return more likely. Offer nicotine patch 21 mg daily plus gum, or varenicline, and a quitline. Ask about lung symptoms. 9. Tell him honestly, with his wife present if he wishes: 'The scan shows a growth in your bladder, and the cells look like cancer. We need to remove a sample to know how deep it goes. Many of these can be treated.' Give a named contact and a written date. 10. Drink enough water. Emergency department for no urine, clots that block the stream, dizziness, or fever: three-way catheter, washout, and hemoglobin. Visit with the pathology result 1-2 weeks after TURBT."
   },
   "learning_objectives": [
-    "Recognize painless gross hematuria in adults over 35 (especially smokers and chemical/dye workers) as urothelial/bladder cancer until proven otherwise by direct visualization",
+    "Recognize painless gross hematuria in an adult smoker as suspected bladder cancer until cystoscopy shows the source",
     "Differentiate initial (urethral source), terminal (bladder neck/prostatic source), and total (bladder/upper tract source) hematuria",
-    "Outline the mandatory hematuria diagnostic triad: multi-phase CT urogram, direct cystoscopy, and urine cytology",
-    "Explain the staging role and technique of Transurethral Resection of Bladder Tumor (TURBT), specifically the necessity of including detrusor muscle in the specimen to differentiate non-muscle-invasive from muscle-invasive disease"
+    "Order the correct workup: CT urogram and cystoscopy, with cytology only as an extra test",
+    "Explain why the resection sample must contain bladder muscle, and how muscle invasion changes treatment"
   ],
   "teaching": {
-    "diagnosis": "Bladder Cancer",
-    "one_liner": "Urothelial malignancy classically presenting with painless gross hematuria throughout the voiding stream.",
+    "diagnosis": "Suspected bladder cancer",
+    "one_liner": "Painless blood with clots throughout the stream in a heavy smoker, with a bladder mass and high-grade cells. He needs TURBT with muscle in the sample for diagnosis and stage.",
     "differentials": [
-      "Renal cell carcinoma",
+      "Kidney or ureter cancer",
       "Hemorrhagic cystitis",
-      "Nephrolithiasis"
+      "Bladder or kidney stones",
+      "Bleeding from an enlarged prostate",
+      "Glomerular disease"
     ],
     "red_flags": [
-      "Clot retention causing acute urinary blockage",
-      "Weight loss"
+      "No urine or a painful full bladder with clots — clot retention; washout now",
+      "Visible blood in a smoker over 35 — bladder cancer until cystoscopy",
+      "Flank pain or rising creatinine — tumor blocking a ureter",
+      "Weight loss or bone pain — spread of cancer",
+      "Dizziness, fast pulse, or falling hemoglobin — significant blood loss"
     ],
     "must_ask": [
       {
@@ -161,6 +167,200 @@
           "urination",
           "irritation"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/84",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I've noticed bright red blood in my urine for about three weeks now.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about three weeks ago out of the blue, and I've seen blood every single day since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "No, I've never seen blood in my urine before this started.",
+        "topic": "Previous episodes"
+      },
+      {
+        "answer": "The urine is bright red and cloudy, and I've passed dark, worm-like blood clots several times.",
+        "topic": "Urine color and clots"
+      },
+      {
+        "answer": "The blood is present through the entire stream from the second I start peeing until I finish.",
+        "topic": "Timing in urinary stream"
+      },
+      {
+        "answer": "No, it doesn't hurt or burn at all when I pass urine.",
+        "topic": "Pain during urination"
+      },
+      {
+        "answer": "No, I haven't felt any pain in my back, flanks, or radiating to my groin.",
+        "topic": "Flank or groin pain"
+      },
+      {
+        "answer": "No, I don't feel a sudden rush to go, and I'm not using the bathroom more frequently than usual.",
+        "topic": "Urinary frequency and urgency"
+      },
+      {
+        "answer": "My stream starts fine, though sometimes a small clot briefly slows it down.",
+        "topic": "Hesitancy and stream strength"
+      },
+      {
+        "answer": "No, my bladder feels completely empty when I finish.",
+        "topic": "Incomplete bladder emptying"
+      },
+      {
+        "answer": "No fever, chills, or sweating at all.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, I haven't noticed any swelling around my eyes, face, or legs.",
+        "topic": "Facial or leg swelling"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, runny nose, or skin sores recently.",
+        "topic": "Recent sore throat or infection"
+      },
+      {
+        "answer": "No skin rashes, and none of my joints are painful or swollen.",
+        "topic": "Rashes or joint pain"
+      },
+      {
+        "answer": "No cough, shortness of breath, or coughing up blood.",
+        "topic": "Cough or hemoptysis"
+      },
+      {
+        "answer": "My weight has been stable, though I've felt pretty stressed and tired since this began.",
+        "topic": "Weight loss and fatigue"
+      },
+      {
+        "answer": "No nosebleeds, bleeding gums, or easy bruising anywhere on my body.",
+        "topic": "Easy bruising or bleeding"
+      },
+      {
+        "answer": "No, I don't take aspirin, warfarin, or any blood thinners.",
+        "topic": "Blood thinning medications"
+      },
+      {
+        "answer": "No recent injuries, falls, or strenuous weightlifting.",
+        "topic": "Strenuous exercise or trauma"
+      },
+      {
+        "answer": "No, I haven't eaten beets, blackberries, or anything with dark food dye.",
+        "topic": "Food dyes or unusual foods"
+      },
+      {
+        "answer": "No, I have never had kidney stones or kidney trouble.",
+        "topic": "History of kidney stones"
+      },
+      {
+        "answer": "At first I wondered if I strained a blood vessel lifting something or had a mild kidney infection.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I searched my symptoms on the internet and read that painless bleeding can be bladder cancer, so I'm very worried.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I want a complete workup, including a camera exam or scans, to pinpoint where the blood is coming from.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have high blood pressure, which was diagnosed about eight years ago.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery, and I've never been admitted to a hospital.",
+        "topic": "Past surgeries or hospital stays"
+      },
+      {
+        "answer": "I take lisinopril 20 milligrams once daily for my blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have no known drug allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I smoke about a pack of cigarettes a day and have smoked for roughly 45 years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I've been a plant foreman for thirty years, but I run the floor. I don't handle dyes, rubber chemicals, or solvents myself.",
+        "topic": "Chemical and dye exposure"
+      },
+      {
+        "answer": "I only have one or two beers on the weekend, nothing excessive.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as a factory foreman and live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had hypertension and died of a stroke, but no one in my family has had bladder or kidney cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I've been married to my wife for 35 years and have no history of sexually transmitted infections.",
+        "topic": "Sexual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 138/84 mmHg, heart rate 78 beats/min, respiratory rate 16 breaths/min, body temperature 36.7 C, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable older male in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric with no periorbital puffiness.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetric without surgical scars or visible suprapubic distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, with no palpable mass, hepatosplenomegaly, or distended bladder.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal anal sphincter tone; prostate is smooth, non-tender, symmetric, and normally sized without palpable nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle pitting edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is intact and warm with no petechiae, purpura, ecchymoses, or rash.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

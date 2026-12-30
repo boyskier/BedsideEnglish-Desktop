@@ -7,10 +7,10 @@
   "age": 55,
   "gender": "male",
   "chief_complaint": "rapidly spreading dusky purple skin infection with severe pain out of proportion to exam and skin crackling",
-  "hpi_details": "55M diabetic presenting with rapidly advancing leg erythema, bullae, crepitus, and excruciating pain. Requires immediate surgical debridement and broad-spectrum antibiotics.",
-  "ideas": "thinks this is related to necrotizing fasciitis gas gangrene emergency",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "hpi_details": "55M with type 2 diabetes who scraped his left shin on a rusty garden hoe 3 days ago. A small red area appeared 2 days ago. In the last 12 hours it has spread up the calf toward the knee, turned dark purple, and formed large blisters. Pain is 10/10, deep, and much worse than the skin looks, while the center has gone numb. He felt crackling under the skin this morning. High fever, shaking chills, weakness, fast breathing, and dizziness on sitting up. Antibiotic ointment did not help.",
+  "ideas": "He thinks a minor cut on his lower leg got infected and turned into a severe blood blister because of his diabetes.",
+  "concerns": "He is terrified that the rapidly spreading infection will require his leg to be amputated like his uncle's was.",
+  "expectations": "He hopes to receive strong intravenous antibiotics and pain medication so he can heal without having to undergo surgery.",
   "pmh": "Type 2 diabetes mellitus, hypertension, mild dyslipidemia",
   "medications": "Metformin 1000mg BID, Lisinopril 10mg daily",
   "social_hx": "Non-smoker, social drinker, employed full-time",
@@ -88,39 +88,42 @@
   "clinical_knowledge": {
     "topic": "Necrotizing Fasciitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Necrotizing Fasciitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes emergent surgical debridement performed without delay for imaging, combined with broad-spectrum antibiotics covering gram-positive, gram-negative, and anaerobic organisms, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Bacteria spread along the fascia and block its small vessels, so the skin dies later. Early on, the skin can look nearly normal while the pain is severe.",
+      "Type 1 is mixed bacteria, common in diabetes. Type 2 is usually group A streptococcus. Gas suggests mixed bacteria or Clostridium.",
+      "The diagnosis is made in the operating room: gray fascia, thin gray fluid, and tissue that separates easily.",
+      "Dead tissue has no blood supply, so antibiotics cannot work without surgery."
     ],
     "diagnostic_clues": [
       "Chief Complaint: rapidly spreading dusky purple skin infection with severe pain out of proportion to exam and skin crackling",
-      "Key HPI features: 55M diabetic presenting with rapidly advancing leg erythema, bullae, crepitus, and excruciating pain. Requires immediate surgical debridement and broad-spectrum antibiotics.",
-      "Objective/Exam findings: Vitals: Temp 38.7C, HR 128, BP 92/58, RR 24, SpO2 94% on room air (septic physiology). Rapidly advancing dusky-purple discoloration of the leg with hemorrhagic bullae, palpable crepitus, tense woody edema extending beyond the visible erythema, patchy skin anesthesia, and pain grossly out of proportion to exam. Bloods: WBC 22,000 /uL with left shift, CRP > 150 mg/L, Hemoglobin 10.8 g/dL, Sodium 131 mmol/L, Creatinine 1.9 mg/dL, Glucose 310 mg/dL, Lactate 4.2 mmol/L — LRINEC score >= 8 (high risk). Plain radiograph/CT of the leg shows soft tissue gas tracking along the fascial planes.",
+      "Key HPI features: 55M with type 2 diabetes who scraped his left shin on a rusty garden hoe 3 days ago. A small red area appeared 2 days ago. In the last 12 hours it has spread up the calf toward the knee, turned dark purple, and formed large blisters. Pain is 10/10, deep, and much worse than the skin looks, while the center has gone numb. He felt crackling under the skin this morning. High fever, shaking chills, weakness, fast breathing, and dizziness on sitting up. Antibiotic ointment did not help.",
+      "Objective/Exam findings: Temperature 38.7°C, HR 128, BP 92/58 (mean 69), RR 24, SpO2 94% on room air. Ill, sweating, in severe pain, dry mouth. Left lower leg: dusky-purple, non-blanching skin with hemorrhagic bullae, tense woody edema beyond the redness, crepitus, numb center, very tender edges. Foot pulses palpable, weaker on the left. Lungs clear, no murmur. WBC 22,000/uL with left shift, CRP above 150 mg/L, hemoglobin 10.8 g/dL, sodium 131 mEq/L, creatinine 1.9 mg/dL, glucose 310 mg/dL, lactate 4.2 mmol/L. LRINEC score 8 or higher. X-ray/CT: gas along the fascial planes.",
       "Relevant background/PMH: Type 2 diabetes mellitus, hypertension, mild dyslipidemia",
       "Current medications: Metformin 1000mg BID, Lisinopril 10mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Necrotizing Fasciitis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Simple cellulitis (less pain, slower progression) without completing a comprehensive diagnostic workup."
+      "\"A low LRINEC score excludes it.\" The score misses many cases; a worrying exam is enough to operate.",
+      "\"No gas on X-ray means no necrotizing infection.\" Gas is often absent, most of all with streptococcus.",
+      "\"Less pain means it is getting better.\" Numb skin means the nerves are dying.",
+      "\"One operation is enough.\" Most patients need a second look within 24 hours."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Pain out of proportion to the exam — the classic warning sign."
+      "Treating it as cellulitis with antibiotics and checking again tomorrow.",
+      "Sending an unstable patient for MRI before calling the surgeon.",
+      "Leaving clindamycin out, or continuing metformin and lisinopril in shock.",
+      "Accepting his wish to avoid surgery without telling him it can cost his life.",
+      "Forgetting tetanus protection after a wound from a rusty garden tool."
     ],
     "management_principles": [
-      "Obtain emergent surgical consultation for immediate operative exploration and debridement — do not delay surgery for imaging when clinical suspicion is high; expect need for repeat debridement within 24 hours",
-      "Start broad-spectrum empiric IV antibiotics immediately: Vancomycin + Piperacillin-Tazobactam + Clindamycin (Clindamycin adds antitoxin effect against toxin-producing Group A Streptococcus/Clostridium)",
-      "Begin aggressive IV fluid resuscitation and vasopressor support for septic shock, with strict glycemic control given underlying diabetes",
-      "Admit to ICU for hemodynamic monitoring and serial wound reassessment; consider IVIG if streptococcal toxic shock syndrome is suspected"
+      "Emergency surgery now, and a second look within 24 hours.",
+      "Piperacillin-tazobactam plus linezolid or vancomycin, plus clindamycin, within 1 hour.",
+      "Crystalloid 30 mL/kg, norepinephrine for mean pressure below 65 mmHg, and ICU care.",
+      "Metformin and lisinopril stopped; insulin with a glucose target of 140-180 mg/dL.",
+      "Tetanus vaccine unless given in the last 5 years, and immune globulin if his vaccine history is unknown."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If the diagnosis is uncertain, a small exploratory cut in the operating room is safer than waiting.",
+      "After contact with seawater or raw shellfish, or with liver disease, add doxycycline to cover Vibrio.",
+      "In a serious penicillin allergy, ask Infectious Diseases or Pharmacy for a different gram-negative and anaerobic regimen."
     ],
     "source_refs": [
       {
@@ -130,16 +133,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Necrotizing Fasciitis Gas Gangrene Emergency: rapidly spreading dusky purple skin infection with severe pain out of proportion to exam and skin crackling. 55M diabetic presenting with rapidly advancing leg erythema, bullae, crepitus, and excruciating pain. Requires immediate surgical debridement and broad-spectrum antibiotics.",
-    "objective": "Vitals: Temp 38.7C, HR 128, BP 92/58, RR 24, SpO2 94% on room air (septic physiology). Rapidly advancing dusky-purple discoloration of the leg with hemorrhagic bullae, palpable crepitus, tense woody edema extending beyond the visible erythema, patchy skin anesthesia, and pain grossly out of proportion to exam. Bloods: WBC 22,000 /uL with left shift, CRP > 150 mg/L, Hemoglobin 10.8 g/dL, Sodium 131 mmol/L, Creatinine 1.9 mg/dL, Glucose 310 mg/dL, Lactate 4.2 mmol/L — LRINEC score >= 8 (high risk). Plain radiograph/CT of the leg shows soft tissue gas tracking along the fascial planes.",
-    "assessment": "Necrotizing fasciitis of the left leg with septic shock in a patient with poorly controlled type 2 diabetes — a surgical emergency.",
-    "plan": "1. Obtain emergent surgical consultation for immediate operative exploration and debridement — do not delay surgery for imaging when clinical suspicion is high; expect need for repeat debridement within 24 hours. 2. Start broad-spectrum empiric IV antibiotics immediately: Vancomycin + Piperacillin-Tazobactam + Clindamycin (Clindamycin adds antitoxin effect against toxin-producing Group A Streptococcus/Clostridium). 3. Begin aggressive IV fluid resuscitation and vasopressor support for septic shock, with strict glycemic control given underlying diabetes. 4. Admit to ICU for hemodynamic monitoring and serial wound reassessment; consider IVIG if streptococcal toxic shock syndrome is suspected."
+    "subjective": "55M with type 2 diabetes, hypertension, and high cholesterol. Scraped his left shin on a rusty garden hoe 3 days ago; redness for 2 days, then rapid spread to near the knee in 12 hours with dark purple skin and blisters. Pain 10/10, deep, and worse than it looks; the center is numb and the calf crackles. High fever, shaking chills, weakness, fast breathing, dizzy on sitting up. Antibiotic ointment did not help. Takes metformin 1000 mg twice daily and lisinopril 10 mg daily; no known allergies. Appendectomy at 20. Fears amputation like his uncle and hopes to avoid surgery.",
+    "objective": "Temperature 38.7°C, HR 128, BP 92/58 (mean 69), RR 24, SpO2 94% on room air. Ill, sweating, in severe pain, dry mouth. Left lower leg: dusky-purple, non-blanching skin with hemorrhagic bullae, tense woody edema beyond the redness, crepitus, numb center, very tender edges. Foot pulses palpable, weaker on the left. Lungs clear, no murmur. WBC 22,000/uL with left shift, CRP above 150 mg/L, hemoglobin 10.8 g/dL, sodium 131 mEq/L, creatinine 1.9 mg/dL, glucose 310 mg/dL, lactate 4.2 mmol/L. LRINEC score 8 or higher. X-ray/CT: gas along the fascial planes.",
+    "assessment": "Necrotizing fasciitis of the left lower leg after a dirty wound, with gas in the tissue, in a man with type 2 diabetes. Sepsis with low blood pressure, lactate 4.2 mmol/L, and acute kidney injury; it is septic shock if he needs a vasopressor after fluids. This is a surgical emergency, and every hour of delay raises the risk of death and limb loss. DDx: clostridial gas gangrene (same first treatment), compartment syndrome, severe cellulitis, deep vein thrombosis.",
+    "plan": "1. Call the surgeon to the bedside now and book the operating room. Goal: wide opening and removal of all dead tissue as soon as possible, with fluids and antibiotics running on the way. Do not wait for more imaging, the LRINEC score, or a normal blood pressure. Look again in the operating room within 24 hours and repeat until no dead tissue is left. Send deep tissue for Gram stain, culture, and pathology. 2. Two sets of blood cultures, then all antibiotics within 1 hour: piperacillin-tazobactam 4.5 g IV, linezolid 600 mg IV every 12 hours, and clindamycin 900 mg IV every 8 hours to stop toxin production. Linezolid is chosen because vancomycin with piperacillin-tazobactam can harm kidneys that are already injured; vancomycin is the alternative. Pharmacy sets later doses by kidney function. 3. Two large IV lines and balanced crystalloid 30 mL/kg within 3 hours, more by response. Norepinephrine if mean pressure falls below 65 mmHg. Oxygen to keep SpO2 at 92-96%. Urinary catheter with hourly urine, and lactate again in 2 hours. ICU bed after surgery. 4. Stop metformin (lactate and kidney injury) and lisinopril (low BP). IV insulin infusion for glucose 310 mg/dL with a target of 140-180 mg/dL, not lower. Check ketones, blood gas, potassium, and HbA1c. Ask about SGLT2 inhibitors; he takes none now. 5. Tetanus: the wound is dirty, so ask him or his wife about his vaccines. Give a tetanus vaccine unless he had one in the last 5 years, and tetanus immune globulin 250 units IM at another site if he has had fewer than 3 doses or nobody knows. 6. Fentanyl 25-50 micrograms IV, repeated by effect, with BP and breathing checks. Linezolid with an opioid can rarely cause serotonin syndrome, so watch for agitation, tremor, or stiff muscles. No NSAIDs: they can mask the infection and harm the kidneys. Nothing by mouth. Type and crossmatch, clotting tests, and CK. 7. Consent, in plain words: \"Antibiotics cannot reach dead tissue. Without surgery now, this can kill you. Our goal is to save your life and as much of your leg as we can. Amputation is possible, but only if the leg cannot be saved.\" Call his wife. 8. Narrow antibiotics by culture: penicillin plus clindamycin for group A streptococcus or Clostridium. Continue until no more debridement is needed, he is clearly better, and he has had no fever for 48-72 hours. With streptococcal toxic shock, ask Infectious Diseases about IVIG. For group A streptococcus use contact and droplet precautions and check his wife for fever or skin infection. 9. Mark the edge of the redness with the time and look every hour until surgery. Later: wound care or skin graft with Plastic Surgery, physical therapy, and insulin or a new diabetes plan. Surgery and diabetes clinic visit within 1 week of discharge, then daily foot checks and same-day care for any wound."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Necrotizing Fasciitis Gas Gangrene Emergency",
-    "Formulate prioritized differential diagnosis for rapidly spreading dusky purple skin infection with severe pain out of proportion to exam and skin crackling",
-    "Select appropriate laboratory and imaging studies for infectious_disease",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize necrotizing fasciitis by pain beyond the skin signs, fast spread, numb skin, and crepitus",
+    "Call the surgeon before imaging or scores and start three-drug antibiotics within 1 hour",
+    "Treat sepsis and adjust metformin, lisinopril, and glucose in a patient with diabetes",
+    "Ask for consent to urgent surgery when the patient fears amputation"
   ],
   "teaching": {
     "diagnosis": "Necrotizing Fasciitis",
@@ -150,8 +153,10 @@
       "Deep vein thrombosis"
     ],
     "red_flags": [
-      "Pain out of proportion to the exam — the classic warning sign",
-      "Skin crepitus (crackling) or rapidly advancing discoloration"
+      "Pain far worse than the skin looks — infection deep along the fascia",
+      "Skin that was painful and is now numb, purple, or blistered — dying tissue",
+      "Crackling under the skin or gas on X-ray — gas-forming infection; surgery now",
+      "Low blood pressure, confusion, or lactate above 4 mmol/L — septic shock"
     ],
     "must_ask": [
       {
@@ -208,6 +213,201 @@
           "wound",
           "injury"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "92/58",
+      "hr": 128,
+      "rr": 24,
+      "spo2": 94,
+      "temp_c": 38.7
+    },
+    "history": [
+      {
+        "answer": "My left leg... it's gone dark purple. The pain is terrible. I can't bear it.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Two days ago. A small red spot on my shin. Then in the last twelve hours... it shot up my calf, almost to my knee.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Just my lower left leg. It's swelling fast. Nowhere else.",
+        "topic": "Location and distribution"
+      },
+      {
+        "answer": "It was red. Now it's tight and purple. Big blisters are coming up.",
+        "topic": "Appearance and blisters"
+      },
+      {
+        "answer": "It doesn't itch. It burns, deep inside. Ten out of ten. Worse than it looks.",
+        "topic": "Pain, itching, and burning"
+      },
+      {
+        "answer": "No. It never lets up. It just gets bigger and darker.",
+        "topic": "Lesion fluctuation"
+      },
+      {
+        "answer": "No, I have never had any skin infection or severe rash like this before.",
+        "topic": "Previous episodes"
+      },
+      {
+        "answer": "Yes. High fever, bad shaking chills. I'm so weak.",
+        "topic": "Fever, chills, and weakness"
+      },
+      {
+        "answer": "No, I have no sores, blisters, or redness in my mouth, eyes, or private parts.",
+        "topic": "Mucosal symptoms"
+      },
+      {
+        "answer": "It stays purple when I press it. And some of the blisters are breaking open.",
+        "topic": "Skin peeling and purple discoloration"
+      },
+      {
+        "answer": "My face and throat are fine. But I get dizzy when I sit up. And I'm breathing fast.",
+        "topic": "Swelling, breathing, and dizziness"
+      },
+      {
+        "answer": "No, I have not started any new prescription drugs, antibiotics, or gout pills recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "No new soaps or lotions. No plants. Just that rusty hoe I cut myself on.",
+        "topic": "Contact exposures and foods"
+      },
+      {
+        "answer": "No, my wife is completely healthy and has had no rashes or illnesses.",
+        "topic": "Household member symptoms"
+      },
+      {
+        "answer": "No, I haven't been hiking, traveled anywhere, visited public baths, or noticed any tick or bug bites.",
+        "topic": "Outdoor activities and travel"
+      },
+      {
+        "answer": "No, I have never had asthma, eczema, or seasonal allergies.",
+        "topic": "Allergy and atopy history"
+      },
+      {
+        "answer": "The whole leg aches. My other joints are fine. My nails look normal.",
+        "topic": "Joint pain and nail changes"
+      },
+      {
+        "answer": "I dabbed a little over-the-counter antibiotic ointment on it yesterday, but it did not help at all.",
+        "topic": "Topical ointments applied"
+      },
+      {
+        "answer": "No, I have been married for twenty-five years with no other sexual partners and no history of genital ulcers.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "Three days ago I scraped my shin on a rusty garden hoe. Right where this started.",
+        "topic": "Portal of entry"
+      },
+      {
+        "answer": "It's strange. The dark part in the middle is numb. But the skin around it... I can't stand anyone touching it.",
+        "topic": "Skin sensation changes"
+      },
+      {
+        "answer": "This morning I touched my calf and it crackled. Like tiny bubble wrap.",
+        "topic": "Skin crackling sensation"
+      },
+      {
+        "answer": "Cuts heal slowly with my diabetes. I thought a scratch got infected and made a blood blister.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "My uncle had diabetes too. They cut off his foot after an infection. Please... don't take my leg.",
+        "topic": "Patient's main concerns"
+      },
+      {
+        "answer": "I was hoping for strong antibiotics through a drip. And something for the pain. No surgery.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have had type 2 diabetes for eight years, along with high blood pressure and mild high cholesterol.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty, but I have had no other surgeries or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take metformin 1000 milligrams twice a day and lisinopril 10 milligrams once a day.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to any medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of beer or wine once or twice a month socially.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time as an accountant in an office, and I live with my wife in a suburban house.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had diabetes and heart disease, and my mother had high blood pressure, but neither had severe skin infections.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Ill-appearing, diaphoretic male lying in bed in acute distress and severe pain.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Temperature 38.7 C, blood pressure 92/58 mmHg, heart rate 128 beats per minute, respiratory rate 24 breaths per minute, oxygen saturation 94% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Rapidly advancing dusky-purple discoloration across the left lower leg with multiple hemorrhagic bullae and non-blanching borders.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Tense woody edema extending beyond the visible erythema with palpable soft tissue crepitus and exquisite tenderness grossly out of proportion to appearance.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Patchy skin anesthesia over the central dusky necrotic areas with severe hyperalgesia along the advancing borders.",
+        "maneuver": "sensory_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are palpable bilaterally though diminished on the left foot due to tense swelling.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae anicteric, conjunctivae mildly pale with no petechiae or mucosal lesions.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is dry, with no oral ulcers, blisters, or tongue swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with regular rate, normal first and second heart sounds, and no audible murmurs or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachypneic respirations, clear breath sounds bilaterally without crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
       }
     ]
   }

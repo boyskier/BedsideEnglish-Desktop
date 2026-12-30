@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "throbbing neck pulses, wide pulse pressure, diastolic murmur",
   "hpi_details": "A 32-year-old female presents to the clinic with throbbing neck pulses, wide pulse pressure, diastolic murmur. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to aortic_regurgitation",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks the pounding sensation in her neck is caused by intense workplace stress and drinking too many energy drinks while working late.",
+  "concerns": "She is worried that one of the throbbing blood vessels in her neck might burst or cause a sudden stroke while she is home alone.",
+  "expectations": "She hopes the doctor can prescribe a calming heart-slowing pill so her neck stops visibly pulsating.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -36,37 +36,39 @@
   "clinical_knowledge": {
     "topic": "Aortic Regurgitation (Insufficiency) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Aortic Regurgitation (Insufficiency) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes echocardiographic assessment of severity and left-ventricular response, with referral for severe disease according to symptoms and ventricular criteria, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "In aortic regurgitation blood falls back into the left ventricle in diastole. The diastolic pressure drops and the stroke volume rises, which gives the wide pulse pressure (146/52 here) and the visible neck pulses.",
+      "The usual causes in a young adult are a bicuspid valve and a dilated aortic root, so the aorta has to be imaged as well as the valve.",
+      "In severe aortic regurgitation, valve surgery is indicated for symptoms, or for an ejection fraction of 55% or less even without symptoms. It is reasonable when the left ventricular end-systolic diameter is above 50 mm.",
+      "The ventricle can enlarge silently for years, so new breathlessness at two flights of stairs in a fit 32-year-old is an important change."
     ],
     "diagnostic_clues": [
       "Chief Complaint: throbbing neck pulses, wide pulse pressure, diastolic murmur",
       "Key HPI features: A 32-year-old female presents to the clinic with throbbing neck pulses, wide pulse pressure, diastolic murmur. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Aortic Insufficiency.",
+      "Objective/Exam findings: BP 146/52 mmHg (pulse pressure 94 mmHg), HR 76 bpm, RR 16/min, SpO2 99% on room air, temperature 36.7°C. Visible carotid pulsations and collapsing peripheral pulses. Hyperdynamic apex displaced downward and laterally. Early diastolic decrescendo murmur at the left third intercostal space, best heard sitting forward in expiration. Clear lungs, no edema. Normal thyroid, no tremor.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Aortic Regurgitation (Insufficiency).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Mitral regurgitation without completing a comprehensive diagnostic workup."
+      "\"Pounding in a stressed young woman is anxiety, caffeine or thyroid disease.\" A wide pulse pressure with a diastolic murmur is a valve problem until echocardiography shows otherwise, and her thyroid exam is normal.",
+      "\"Surgery waits until the ejection fraction falls.\" Symptoms alone are an indication in severe regurgitation, and damage may be permanent once function has fallen.",
+      "\"A beta-blocker is the natural treatment for a pounding pulse.\" Slowing the heart lengthens diastole and can increase the leak."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Declining ejection fraction — surgical threshold for valve replacement."
+      "Prescribing a beta-blocker or another heart-slowing pill to stop the neck pulsation.",
+      "Reassuring her that it is stress or energy drinks without listening for a diastolic murmur sitting forward in expiration.",
+      "Treating only the systolic pressure as essential hypertension and missing the diastolic pressure of 52.",
+      "Following a bicuspid valve without ever imaging the ascending aorta."
     ],
     "management_principles": [
-      "Plan for aortic regurgitation: obtain echocardiography to define severity, left-ventricular size, and function; refer severe disease according to symptoms and ventricular criteria",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Arrange ECG and echocardiography within days for severity, cusp anatomy, left ventricular size and function, and aortic root size.",
+      "Refer now to cardiology and a valve team. Symptomatic severe regurgitation is a Class 1 indication for aortic valve surgery.",
+      "If the valve is bicuspid, image the thoracic aorta with CT or MRI and offer echocardiography to first-degree relatives.",
+      "Avoid heart-slowing drugs. If blood pressure needs treatment, use a vasodilator, and check pregnancy plans before an ACE inhibitor or ARB.",
+      "Discuss valve choice, warfarin and future pregnancy before surgery, and give emergency instructions for breathlessness at rest, fainting, sudden chest or back pain, or fever."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Acute severe aortic regurgitation from endocarditis or aortic dissection is different: the pulse pressure may be normal, the murmur short, and shock comes early. It needs emergency surgery.",
+      "Beta-blockers are used in aortic dissection and for some aortic diseases, but in dissection with severe acute regurgitation they are given with great care because they block the compensatory fast heart rate.",
+      "Anemia, thyrotoxicosis and pregnancy also cause bounding pulses, but they do not cause an early diastolic murmur at the left sternal edge."
     ],
     "source_refs": [
       {
@@ -76,25 +78,25 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of throbbing neck pulses, wide pulse pressure, diastolic murmur. HPI: aortic valve dilation or cusp prolapse.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Aortic Insufficiency.",
-    "assessment": "Bounding pulses, wide pulse pressure, and a diastolic murmur are consistent with aortic regurgitation; echocardiography is needed to define severity and left ventricular response.",
-    "plan": "Plan for aortic regurgitation: obtain echocardiography to define severity, left-ventricular size, and function. Refer severe disease for valve evaluation according to symptoms and ventricular criteria, including progressive ventricular dilation or systolic dysfunction; do not rely on ejection-fraction decline alone. Counsel patient."
+    "subjective": "32-year-old woman with about a month of a forceful, regular pounding in the neck that is now almost constant and worse on exertion and when lying on her left side. New mild breathlessness at two flights of stairs, and fatigue. No chest pain, syncope, fever, tremor or weight loss. No known heart murmur, no medications, non-smoker, not pregnant. She blames stress and energy drinks and hopes for a heart-slowing pill.",
+    "objective": "BP 146/52 mmHg (pulse pressure 94 mmHg), HR 76 bpm, RR 16/min, SpO2 99% on room air, temperature 36.7°C. Visible carotid pulsations and collapsing peripheral pulses. Hyperdynamic apex displaced downward and laterally. Early diastolic decrescendo murmur at the left third intercostal space, best heard sitting forward in expiration. Clear lungs, no edema. Normal thyroid, no tremor.",
+    "assessment": "Aortic regurgitation, clinically severe and symptomatic: wide pulse pressure, collapsing pulses, a displaced hyperdynamic apex and an early diastolic murmur, with new exertional breathlessness and fatigue. At 32 a bicuspid valve or a dilated aortic root is a likely cause. Echocardiography is needed to confirm severity, valve anatomy, left ventricular size and function.",
+    "plan": "1. ECG and transthoracic echocardiography within days, looking at severity, number of cusps, left ventricular size and ejection fraction, and the size of the aortic root and ascending aorta. 2. Refer now to cardiology and a multidisciplinary valve team. If severe regurgitation is confirmed, her exertional symptoms are a Class 1 indication for aortic valve surgery whatever the ejection fraction. Do not wait for it to fall. 3. If the valve is bicuspid, image the whole thoracic aorta with CT or MRI, and offer echocardiography to her parents, siblings and children. 4. Do not give a beta-blocker or another heart-slowing drug for the pulsation. A slower heart has a longer diastole, so more blood leaks back. Treat persistent high systolic pressure with an ACE inhibitor, ARB or dihydropyridine calcium channel blocker, and check pregnancy plans before an ACE inhibitor or ARB. 5. Before surgery, discuss repair, a tissue valve and a mechanical valve, including warfarin and future pregnancy. 6. Tell her that the throbbing comes from a leaking heart valve and does not mean a neck vessel is about to burst or cause a stroke. Cut down energy drinks and avoid heavy lifting until she is assessed. 7. Send her to the emergency department for breathlessness at rest or lying flat, fainting, sudden chest or back pain, or fever."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Aortic Insufficiency",
     "Select appropriate diagnostic workup for Aortic Insufficiency",
-    "Implement evidence-based management plan: Echocardiogram, refer for surgical valve replacement if EF declines"
+    "Implement evidence-based management plan: Obtain an early echocardiogram and refer for aortic valve surgery when severe regurgitation causes symptoms or left ventricular dysfunction, without waiting for the ejection fraction to fall"
   ],
   "teaching": {
     "diagnosis": "Aortic Regurgitation (Insufficiency)",
-    "one_liner": "Backward leakage through an incompetent aortic valve causes a wide pulse pressure, bounding neck pulses, and a diastolic murmur — often from valve dilation or cusp prolapse.",
+    "one_liner": "Backward leakage through an incompetent aortic valve causes a wide pulse pressure, bounding neck pulses, and an early diastolic murmur. In a young adult, think of a bicuspid valve or a dilated aortic root; symptoms in severe disease are a reason for valve surgery.",
     "differentials": [
       "Mitral regurgitation",
       "High-output states (anemia, thyrotoxicosis)"
     ],
     "red_flags": [
-      "Declining ejection fraction — surgical threshold for valve replacement"
+      "Symptoms or a falling ejection fraction in severe aortic regurgitation: either one is an indication for valve surgery"
     ],
     "must_ask": [
       {
@@ -131,6 +133,188 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "146/52",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I came in because I've been feeling a strong, pounding pulsation in my neck recently.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a heavy, forceful pounding rather than a fast racing beat, and I can actually see my neck vessels throbbing in the mirror.",
+        "topic": "Palpitation character"
+      },
+      {
+        "answer": "It beats at a regular rhythm, just pounding much harder than it used to.",
+        "topic": "Rhythm and regularity"
+      },
+      {
+        "answer": "It came on gradually over the past several weeks and seems to be there almost constantly now.",
+        "topic": "Onset and offset"
+      },
+      {
+        "answer": "I first noticed it about a month ago, and it has been getting progressively stronger and more bothersome.",
+        "topic": "Duration and course"
+      },
+      {
+        "answer": "The pounding is more noticeable when I exert myself or when I lie down flat on my left side at night.",
+        "topic": "Aggravating factors"
+      },
+      {
+        "answer": "Nothing really makes it stop, though resting quietly makes me feel a little more comfortable.",
+        "topic": "Relieving factors"
+      },
+      {
+        "answer": "No, I have never fainted or felt like I was going to black out.",
+        "topic": "Syncope or presyncope"
+      },
+      {
+        "answer": "No, I haven't had any chest pain, tightness, or pressure.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "I get mildly winded when I climb two flights of stairs, which used to be easy for me.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "Yes, I've been feeling unusually worn out and fatigued lately, even after a full night's rest.",
+        "topic": "Fatigue and stamina"
+      },
+      {
+        "answer": "No, I don't have heat intolerance, excess sweating, or unexpected weight loss.",
+        "topic": "Heat intolerance and sweating"
+      },
+      {
+        "answer": "No, my hands don't tremble and I don't feel jittery.",
+        "topic": "Tremors or nervousness"
+      },
+      {
+        "answer": "No dizziness, my menstrual periods have been normal, and I haven't noticed any dark or black stools.",
+        "topic": "Dizziness and bleeding"
+      },
+      {
+        "answer": "No pounding headaches, sudden cold sweats, or episodes of turning pale.",
+        "topic": "Headache and diaphoresis"
+      },
+      {
+        "answer": "No, I haven't had any panic attacks, hyperventilation, or sudden feelings of impending doom.",
+        "topic": "Anxiety and panic symptoms"
+      },
+      {
+        "answer": "No, I haven't had any fever, sore throat, or recent viral illness.",
+        "topic": "Recent infection or fever"
+      },
+      {
+        "answer": "I have one cup of coffee in the morning, and when I work late I drink two or three energy drinks.",
+        "topic": "Caffeine intake"
+      },
+      {
+        "answer": "I only have an occasional glass of wine when out with friends on weekends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I don't take any prescription drugs, over-the-counter cold medicines, diet pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have never been diagnosed with high blood pressure, a heart murmur, or any heart problem before.",
+        "topic": "Prior cardiac history"
+      },
+      {
+        "answer": "No one in my family died suddenly at a young age or had heart failure, cardiomyopathy, or arrhythmias.",
+        "topic": "Family cardiac history"
+      },
+      {
+        "answer": "My past medical history has been completely unremarkable.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not have any allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I work as an office manager and live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last menstrual period was two weeks ago, my cycles are regular every 28 days, and I am not pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      },
+      {
+        "answer": "I thought the pounding in my neck was just from stress and from drinking too many energy drinks while working late.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm terrified that one of the pulsing veins in my neck might burst and cause a sudden stroke while I'm alone in the house.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can give me a pill to calm my heart and slow it down, so my neck stops throbbing where everyone can see it.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 146/52 mmHg with wide pulse pressure, heart rate 76 beats per minute and regular, respiratory rate 16 breaths per minute, body temperature 36.7 °C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent visible carotid pulsations in the neck and a hyperdynamic apical impulse displaced slightly inferolaterally.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are clear and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No resting or postural tremor noted in the outstretched fingers.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; high-pitched, blowing early diastolic decrescendo murmur heard best at the left third intercostal space with the patient sitting upright and leaning forward in full expiration.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with normal vesicular breath sounds and no crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Bounding, rapidly rising and collapsing peripheral pulses present bilaterally in the radial and carotid arteries.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema noted over the pretibial areas or ankles bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

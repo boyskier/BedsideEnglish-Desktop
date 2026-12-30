@@ -7,7 +7,7 @@
   "age": 62,
   "gender": "male",
   "chief_complaint": "swollen left calf pain, warmth, and redness 1 week after a long-haul flight",
-  "hpi_details": "62M presents with 3 days of throbbing pain, swelling, and redness in his left calf. He returned from a 12-hour international flight 1 week ago. Left calf measures 4cm larger in circumference than the right calf.",
+  "hpi_details": "62M with 3 days of gradually worsening throbbing pain (6/10), swelling, warmth, and redness in the back of his left calf, worse on walking. Returned one week ago from a 12-hour flight on which he hardly left his seat. No chest pain, breathlessness, coughing up blood, fever, or skin cut. No previous clot, cancer, recent surgery, or bleeding problem. Left calf 4 cm larger than the right.",
   "ideas": "thinks he pulled a muscle or has a cramp",
   "concerns": "worried the clot will travel to his lungs (pulmonary embolism)",
   "expectations": "wants ultrasound and blood thinner",
@@ -40,10 +40,10 @@
   "clinical_knowledge": {
     "topic": "Deep Vein Thrombosis (DVT), left lower extremity evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Deep Vein Thrombosis (DVT), left lower extremity is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management follows an evidence-based diagnostic and therapeutic protocol for deep vein thrombosis (DVT) of the left lower extremity, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A clot in the popliteal vein or higher is proximal. It has a higher risk of pulmonary embolism than a clot limited to the calf and needs anticoagulation.",
+      "His Wells score is 3, so DVT is likely and he goes straight to ultrasound. A long flight adds risk but is not an item in the score.",
+      "Anticoagulants stop the clot from growing and prevent embolism. The body dissolves the clot over weeks to months.",
+      "The first weeks need a higher dose: 7 days for apixaban, 21 days for rivaroxaban."
     ],
     "diagnostic_clues": [
       "Unilateral calf swelling, warmth, and redness with a 4cm circumference difference from the other leg",
@@ -51,25 +51,27 @@
       "Throbbing calf pain progressing over 3 days"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Deep Vein Thrombosis (DVT), left lower extremity.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cellulitis without completing a comprehensive diagnostic workup."
+      "\"No breathlessness means the clot is harmless.\" An untreated proximal clot can embolize without warning.",
+      "\"A negative D-dimer is enough.\" Not when the pretest probability is high.",
+      "\"He should stay in bed.\" Early walking is safe once he is anticoagulated.",
+      "\"Every DVT needs a full cancer and clotting-gene search.\" Age-appropriate screening is enough."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain or shortness of breath — suggests pulmonary embolism, a medical emergency."
+      "Treating as a muscle strain with massage and ibuprofen, or as cellulitis without an ultrasound.",
+      "Prescribing apixaban 5 mg twice daily from day one and missing the 7-day starting dose.",
+      "Stopping treatment when the swelling improves, before 3 months.",
+      "Starting an anticoagulant without checking blood count, kidney function, and bleeding risk."
     ],
     "management_principles": [
-      "Order compression ultrasound of the left leg",
-      "Start therapeutic anticoagulation (Apixaban or Rivaroxaban)",
-      "Assess bleeding risk and renal function before starting anticoagulation"
+      "Same-day compression ultrasound; treat while waiting if it is delayed.",
+      "Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily, or rivaroxaban 15 mg twice daily for 21 days, then 20 mg daily.",
+      "CBC, creatinine, liver tests, and bleeding risk first.",
+      "At least 3 months, then a review of the trigger, bleeding risk, and his preference.",
+      "Walking, no NSAIDs, and clear warning signs."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Kidney failure, pregnancy, antiphospholipid syndrome, or some cancers change the drug choice; ask hematology.",
+      "If the first ultrasound is negative but suspicion stays high, repeat it in about 1 week."
     ],
     "source_refs": [
       {
@@ -79,16 +81,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "62M with 3 days of throbbing pain, swelling, and redness in his left calf, beginning about a week after a 12-hour international flight.",
-    "objective": "Left calf circumference 4cm greater than right. Localized warmth, erythema, and tenderness along the deep venous course. Homan's sign unreliable, not relied upon. No respiratory distress.",
-    "assessment": "Deep vein thrombosis (DVT) of the left lower extremity.",
-    "plan": "Order compression ultrasound of the left leg. Start therapeutic anticoagulation (Apixaban or Rivaroxaban) pending imaging confirmation. Assess for pulmonary embolism if any respiratory symptoms develop. Provide patient counseling on anticoagulation and return precautions."
+    "subjective": "62M with 3 days of worsening throbbing pain, swelling, and redness in the left calf, starting about 4 days after a 12-hour flight. No chest pain, breathlessness, or hemoptysis. No fever or skin injury. No previous clot, cancer, or recent surgery; colonoscopy clear last year. Hypertension on lisinopril; no NSAIDs, no kidney disease. Fears a clot in the lungs.",
+    "objective": "BP 128/82, HR 76, RR 16, SpO2 98% on room air, Temp 36.8C. Left calf 4 cm larger than the right, warm, red, and tender along the deep veins, with pitting edema on the left only. Skin intact. Foot pulses 2+ and equal. Lungs clear, no raised neck veins. Urgent ultrasound: noncompressible clot from the left popliteal vein into the distal femoral vein.",
+    "assessment": "Acute proximal deep vein thrombosis of the left leg (popliteal to distal femoral vein). Wells score 3: calf swelling over 3 cm, deep vein tenderness, and one-sided pitting edema. Long flight is a minor temporary trigger. No signs of pulmonary embolism or a threatened limb. No bleeding risk found in the history; blood count and kidney function are still needed.",
+    "plan": "1. Compression ultrasound today. With a Wells score of 2 or more, do not use D-dimer to decide. If the scan will be delayed for hours and he has no bleeding risk, give the first anticoagulant dose while waiting. 2. Before or with the first dose: CBC, creatinine with creatinine clearance, liver tests, PT, and aPTT. Ask about past ulcer or brain bleeding, falls, and all medicines. Do not delay the first dose for thrombophilia tests, which are not needed here. 3. Start apixaban 10 mg by mouth twice daily for 7 days, then 5 mg twice daily. Alternative: rivaroxaban 15 mg twice daily with food for 21 days, then 20 mg once daily with food. No heparin is needed first. If creatinine clearance is below 30 mL/min or liver disease is significant, choose the drug with hematology or pharmacy. 4. Treat as an outpatient if his blood tests are safe, his wife can help, and he can get the tablets today. Admit for a threatened limb, active bleeding, severe kidney disease, uncontrolled pain, or suspected pulmonary embolism. 5. Severe pain with a hugely swollen blue or white leg, or lost pulses: heparin and vascular surgery at once for possible clot removal. An IVC filter is only for a new proximal clot when anticoagulants cannot be given. 6. Keep walking and raise the leg when resting. Acetaminophen for pain; no ibuprofen, naproxen, or aspirin. A compression stocking may ease swelling but does not prevent another clot. Continue lisinopril. 7. Teach him not to miss or double doses, not to run out, to tell every doctor and dentist, and to check before new medicines, including St. John's wort, rifampin, seizure drugs, and azole antifungals. 8. Call 911 for chest pain, breathlessness, fainting, or coughing up blood, and for a head injury, severe headache, black stool, or bleeding that does not stop. 9. Phone check in 2-3 days, visit at 1 week for the dose change with CBC and creatinine, and review at 3 months. Treat for at least 3 months, then stop if the flight is accepted as the trigger. If not, discuss longer treatment. Apixaban can be lowered to 2.5 mg twice daily only after at least 6 months of treatment. Age-appropriate cancer screening only. 10. Postpone long flights until review. On later flights: aisle seat, walking, calf exercises, and a plan for prevention agreed beforehand."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Deep Vein Thrombosis (DVT) of the left lower extremity.",
+    "Take a focused history for DVT risk, bleeding risk, and pulmonary embolism symptoms.",
     "Formulate prioritized differential diagnosis for swollen left calf pain, warmth, and redness 1 week after a long-haul flight",
-    "Select appropriate laboratory and imaging studies for hematology & oncology",
-    "Implement evidence-based acute and long-term management strategies for Deep Vein Thrombosis (DVT) of the left lower extremity."
+    "Use the Wells score to choose compression ultrasound, and check kidney function and blood count before treatment.",
+    "Explain the starting dose, the 3-month course, and the warning signs of anticoagulant treatment in plain English."
   ],
   "teaching": {
     "diagnosis": "Deep Vein Thrombosis (DVT), left lower extremity",
@@ -99,7 +101,7 @@
       "Chronic venous insufficiency"
     ],
     "red_flags": [
-      "Chest pain or shortness of breath — suggests pulmonary embolism, a medical emergency"
+      "Chest pain, shortness of breath, fainting, or coughing up blood — possible pulmonary embolism, a medical emergency"
     ],
     "must_ask": [
       {
@@ -155,6 +157,195 @@
           "cancer",
           "surgery"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My left calf has been swollen, warm, and throbbing with pain for the past three days.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is just my left lower leg and calf that is swollen; my right leg and the rest of my body look completely normal.",
+        "topic": "Swollen location"
+      },
+      {
+        "answer": "It started gradually about three days ago and has gotten progressively worse and tighter each day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "No, the swelling stays pretty much the same day and night; it does not go down after sleeping or elevating it.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "It feels firm and tight, and my left sock leaves a tight dent around my ankle, but my right sock does not leave any mark.",
+        "topic": "Pitting and sock marks"
+      },
+      {
+        "answer": "It feels like a deep, throbbing ache in the back of my calf, around a 6 out of 10, especially when I try to walk on it.",
+        "topic": "Pain character and intensity"
+      },
+      {
+        "answer": "Yes, the back of my left calf is noticeably red, hot to the touch, and very tender when pressed.",
+        "topic": "Leg warmth and redness"
+      },
+      {
+        "answer": "No, I haven't felt short of breath at all, neither when resting, walking, nor lying flat in bed.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I have not had any chest pain, palpitations, or coughing up of blood.",
+        "topic": "Chest pain and coughing blood"
+      },
+      {
+        "answer": "No, my urination has been totally normal, with no bubbles, dark brown color, or decrease in volume.",
+        "topic": "Urinary changes"
+      },
+      {
+        "answer": "No, my belly is not swollen, my skin and eyes have not turned yellow, and I bruise normally.",
+        "topic": "Abdominal swelling and jaundice"
+      },
+      {
+        "answer": "No, I have not had any sore throat, fever, chills, or skin cuts recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I have not noticed feeling unusually cold, constipated, tired, or having dry skin.",
+        "topic": "Cold intolerance and fatigue"
+      },
+      {
+        "answer": "My appetite has been good, and my weight and bowel habits have been completely stable.",
+        "topic": "Appetite and digestive changes"
+      },
+      {
+        "answer": "I came back from a twelve-hour international flight exactly one week ago, where I stayed seated almost the entire time.",
+        "topic": "Recent travel and immobility"
+      },
+      {
+        "answer": "No, I have never had a blood clot or deep vein thrombosis before, nor any recent surgeries.",
+        "topic": "Personal history of blood clots"
+      },
+      {
+        "answer": "No history of cancer, and my routine colonoscopy and checkups last year were all clear.",
+        "topic": "Cancer screening and history"
+      },
+      {
+        "answer": "At first I thought I had just pulled a muscle or had a persistent muscle cramp from the trip.",
+        "topic": "Patient's thought on cause"
+      },
+      {
+        "answer": "A friend mentioned that long flights can cause blood clots in the legs that might travel to the lungs, so I got really worried.",
+        "topic": "Patient's main concern"
+      },
+      {
+        "answer": "I eat a balanced diet without excess salt, but on that long flight I was stuck in a cramped seat with barely any walking.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I have high blood pressure, which was diagnosed about five years ago, but no diabetes, heart disease, or kidney problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was in my twenties, but no surgeries or hospital stays since then.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once every morning for my blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not take amlodipine, water pills, steroids, hormones, or painkillers like ibuprofen.",
+        "topic": "Medication review for swelling"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or latex.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink one glass of red wine occasionally on weekends, and I do not have viral hepatitis.",
+        "topic": "Alcohol and hepatitis history"
+      },
+      {
+        "answer": "I am retired and live with my wife in an apartment; I usually go for regular daily walks.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had hypertension, but no one in my family has had unexplained blood clots or bleeding disorders.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, heart rate 76 beats/min, respiratory rate 16 breaths/min, temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Left calf circumference is 4 cm greater than the right calf, with marked warmth, erythema, and tenderness along the deep venous course.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Pitting edema limited to the left calf and lower leg; no edema on the right leg.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are 2+ and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or third heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No jugular venous distension noted; internal jugular vein pulsation is normal at 2 cm above the sternal angle.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without hepatosplenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No shifting dullness or fluid wave elicited.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink and sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size and non-tender; no periorbital edema.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Left calf shows localized erythema and warmth without skin breakdown, open sores, or spider angiomas.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

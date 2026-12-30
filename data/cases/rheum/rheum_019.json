@@ -7,18 +7,19 @@
   "age": 32,
   "gender": "male",
   "chief_complaint": "swollen knee, heel pain, and painful urination",
-  "hpi_details": "32M presents with a very swollen, painful left knee and right heel pain (Achilles tendon area). He also reports painful urination and redness in his left eye starting a week ago. He recently recovered from a severe diarrheal illness.",
+  "hpi_details": "32M with 5 days of a very swollen, warm, stiff left knee (7/10) and sharp pain where the right Achilles tendon joins the heel. He limps and can hardly put weight on the leg. For a week he has also had burning on urination without discharge and a red, gritty left eye. Three weeks ago he had 4 days of severe watery diarrhea after eating out. No fever, chills, injury, rash, or back pain, and no earlier attack. Slightly tired.",
   "ideas": "thinks it's a sports injury",
   "concerns": "worried about his knee",
   "expectations": "wants knee drained",
-  "pmh": "None",
-  "medications": "None",
-  "social_hx": "Sexually active",
+  "pmh": "No chronic illness or joint disease. No surgery. No drug allergies.",
+  "medications": "None.",
+  "social_hx": "IT software analyst, lives with his partner. Sexually active with one long-term partner; no new or casual contacts. Never smoked. 1-2 beers on occasion. No psoriasis, gout, or spine disease in the family.",
   "clinical_knowledge": {
-    "topic": "Reactive Arthritis",
+    "topic": "Suspected Reactive Arthritis evaluation and management",
     "core_concepts": [
-      "Classic triad (often incomplete): Urethritis, Conjunctivitis, Arthritis ('Can't see, can't pee, can't climb a tree').",
-      "Typically follows a GI (Salmonella/Campylobacter) or GU (Chlamydia) infection."
+      "Reactive arthritis is a sterile inflammation of a few large joints of the legs, 1-4 weeks after an infection of the bowel or the urinary and genital tract.",
+      "Arthritis, urethritis, and conjunctivitis together are helpful, but most patients do not have all three. Heel pain is typical.",
+      "A hot, swollen joint is aspirated first. A normal temperature does not exclude septic arthritis."
     ],
     "diagnostic_clues": [
       "Oligoarthritis",
@@ -26,17 +27,27 @@
       "Recent GI/GU infection"
     ],
     "common_misconceptions": [
-      "Thinking antibiotics will cure the arthritis (it's an autoimmune reaction, not an active joint infection)."
+      "'Antibiotics cure the arthritis.' They treat a proven chlamydia or gonorrhea infection, not the joint inflammation.",
+      "'He has had diarrhea, so no STI test is needed.' Burning urination needs a NAAT anyway.",
+      "'A positive HLA-B27 proves it.' Many healthy people carry it."
     ],
     "dangerous_errors": [
-      "Failing to test for Chlamydia in a young sexually active patient with these symptoms."
+      "Giving naproxen or a steroid injection for 'reactive arthritis' without testing the knee fluid.",
+      "Starting antibiotics before aspiration and culture.",
+      "Skipping the chlamydia, gonorrhea, and HIV tests because he has one partner.",
+      "Calling a painful, light-sensitive red eye conjunctivitis."
     ],
     "management_principles": [
-      "Urgently aspirate an acutely swollen joint to exclude septic arthritis before treating it as reactive arthritis. Test for Chlamydia and gonorrhea and treat proven active infection per local guidance; use NSAIDs only after renal, gastrointestinal, cardiovascular, anticoagulant, and pregnancy-risk review. Same-day ophthalmology assessment is needed for a painful, photophobic red eye or visual symptoms suggestive of uveitis."
+      "Aspirate the knee first; treat as septic if fluid or patient suggests it.",
+      "NAAT for chlamydia and gonorrhea, HIV and syphilis tests, and treatment of the partner if positive.",
+      "Naproxen 500 mg twice daily once infection is unlikely.",
+      "Steroid injection into the knee only after a negative culture; never into the Achilles tendon.",
+      "Eye examination, rheumatology visit, and sulfasalazine if arthritis lasts for months."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Severe or unusual reactive arthritis: think of HIV.",
+      "Rash with pustules, moving joint pain, or painful tendons at the wrist suggest disseminated gonorrhea, even with a negative joint culture.",
+      "Arthritis lasting over 6 months, back pain, or psoriasis needs a review for another spondyloarthritis."
     ],
     "source_refs": [
       {
@@ -46,24 +57,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "32M with asymmetric oligoarthritis, enthesitis, dysuria, and conjunctivitis following a GI illness.",
-    "objective": "Large left knee effusion. Tender right Achilles insertion. Conjunctival injection.",
-    "assessment": "Reactive Arthritis.",
-    "plan": "Perform urgent arthrocentesis with synovial studies to exclude septic arthritis. Obtain urine NAAT for chlamydia/gonorrhea and treat any confirmed infection. Use an NSAID only if appropriate after contraindication review; arrange same-day ophthalmology assessment if eye pain, photophobia, or visual change is present."
+    "subjective": "32M with 5 days of left knee swelling and right heel pain, plus a week of burning urination and a red, gritty left eye, 3 weeks after severe diarrhea. No fever, injury, discharge, or new sexual partner. He thinks it is a sports injury, worries about the knee, and hopes to have it drained today.",
+    "objective": "BP 122/78, HR 76, RR 16, Temp 37.1°C, SpO2 99%. Left knee: large effusion, warm, very tender, bending limited by pain. Right Achilles insertion tender. Left eye red without pus. Limps, cannot put full weight on the left leg. No urethral discharge or genital lesions. No psoriasis, skin lesions on the soles, sausage digits, or mouth ulcers. Spine moves fully, sacroiliac joints not tender. No joint fluid, blood, urine, or vision test yet.",
+    "assessment": "Suspected reactive arthritis: one large joint and heel enthesitis with a red eye and burning urination, 3 weeks after diarrhea. But one hot, swollen knee is septic arthritis until the fluid says otherwise, even with a normal temperature. Gonococcal arthritis is possible in any sexually active adult. Chlamydia may be the trigger instead of the diarrhea, although he reports one partner. Gout is unlikely at 32 without risk factors, and there is no injury or psoriasis.",
+    "plan": "1. Aspirate the left knee now, before any antibiotic: cell count, Gram stain, culture including gonorrhea, and crystals. This also relieves the pressure, as he hopes. If the Gram stain is positive, the count is over 50,000/µL (a lower count does not exclude infection), or he looks ill: blood cultures, IV antibiotics, and orthopedic surgery the same day. 2. CBC, CRP, creatinine, liver tests, and blood cultures if febrile. X-ray of the knee. Stool test for Salmonella, Shigella, Campylobacter, and Yersinia if diarrhea continues. HLA-B27 does not make the diagnosis, but a positive result means a longer course. 3. Speak with him alone and explain why. First-catch urine NAAT for chlamydia and gonorrhea, throat and rectal swabs according to his contacts, HIV test, and syphilis test. Urinalysis for white cells. 4. Chlamydia positive: doxycycline 100 mg twice daily for 7 days. Gonorrhea positive: ceftriaxone 500 mg IM once if the joint is not infected; an infected joint needs hospital treatment. Test and treat his partner, no sex until the 7-day course is finished, or for 7 days after a single dose, and retest at 3 months. 5. Once infection of the joint is unlikely: naproxen 500 mg twice daily with food for 2-4 weeks if creatinine is normal and he has no ulcer. Ice, crutches, and rest for some days, then exercise. Heel pads. 6. If the knee stays swollen and the culture is negative: steroid injection into the knee by an experienced doctor. No injection into the Achilles tendon; it can tear. Antibiotics do not cure the arthritis. 7. Check visual acuity today. Eye doctor within a few days, and the same day for eye pain, light sensitivity, or blurred vision: this may be uveitis, not conjunctivitis. 8. Rheumatology in 2-4 weeks. If arthritis lasts for months despite naproxen, they consider sulfasalazine. 9. Phone the culture results after 48 hours, visit in 1 week. Return at once for fever, chills, or a more painful knee. Tell him: 'This is probably not a sports injury. Your joints may be reacting to the infection you had 3 weeks ago. First we test the fluid, to be sure there are no bacteria in the knee. Most people recover within months.'"
   },
   "learning_objectives": [
-    "Recognize the classic triad and triggers of reactive arthritis."
+    "Link arthritis of the knee, heel pain, red eye, and burning urination to an infection weeks earlier",
+    "Explain why a hot, swollen knee is aspirated before treatment",
+    "Take a private, respectful sexual history and offer STI and HIV tests",
+    "Treat with an NSAID and give clear warning signs for knee and eye"
   ],
   "teaching": {
-    "diagnosis": "Reactive Arthritis",
-    "one_liner": "Asymmetric arthritis, urethritis, and conjunctivitis following a recent GI or GU infection.",
+    "diagnosis": "Suspected Reactive Arthritis",
+    "one_liner": "A hot swollen knee, heel pain, red eye, and burning urination 3 weeks after diarrhea suggest reactive arthritis. Test the joint fluid first, because an infected knee can look the same.",
     "differentials": [
-      "Disseminated gonococcal infection",
       "Septic arthritis",
-      "Psoriatic arthritis"
+      "Disseminated gonococcal infection",
+      "Gout or pseudogout",
+      "Psoriatic arthritis",
+      "Lyme arthritis"
     ],
     "red_flags": [
-      "Septic joint (must rule out)"
+      "Fever, chills, or rapidly worse knee pain — septic arthritis",
+      "Pustules on the skin with moving joint pain — disseminated gonorrhea",
+      "Eye pain, light sensitivity, or blurred vision — uveitis",
+      "New chest pain, fainting, or murmur — rare heart involvement"
     ],
     "must_ask": [
       {
@@ -122,6 +141,171 @@
         "keywords": [
           "sexual history"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37.1
+    },
+    "history": [
+      {
+        "answer": "My left knee has swollen up terribly and hurts, and the back of my right heel is also aching.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is mostly my left knee and my right heel; my other knee and joints feel completely fine.",
+        "topic": "Joint location and symmetry"
+      },
+      {
+        "answer": "The knee swelling and heel pain began about five days ago and worsened over the next two days.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "My knee feels like a severe, tight throbbing ache around a seven out of ten, while the heel is a sharp pain whenever I step on it.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Yes, the left knee is puffy and noticeably warm, though it doesn't look bright red.",
+        "topic": "Joint swelling and warmth"
+      },
+      {
+        "answer": "Both my knee and heel feel stiff when I get out of bed, and it takes nearly an hour for them to loosen up.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "Resting takes the edge off, but bending the knee or walking makes the pain much worse.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I have a pronounced limp and can barely put weight on my left leg, so climbing stairs is very difficult.",
+        "topic": "Functional limitation and weight bearing"
+      },
+      {
+        "answer": "No, I haven't had high fevers, night sweats, or shaking chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "I didn't twist or pop anything, and the knee hasn't caught or locked up; I wondered if I strained it exercising, but there was no specific injury.",
+        "topic": "Trauma and mechanical symptoms"
+      },
+      {
+        "answer": "No, I have never had a swollen joint or heel pain like this before.",
+        "topic": "Previous joint episodes"
+      },
+      {
+        "answer": "I have felt a little more tired than usual this week, but I haven't lost weight.",
+        "topic": "Fatigue and weight changes"
+      },
+      {
+        "answer": "My left eye became red and felt slightly gritty about a week ago, but I don't have any rash, hair loss, or dry mouth.",
+        "topic": "Skin rash and eye redness"
+      },
+      {
+        "answer": "My right Achilles tendon aches intensely where it attaches to the heel, but my lower back and toes feel fine.",
+        "topic": "Heel and back pain"
+      },
+      {
+        "answer": "About three weeks ago, I had severe watery diarrhea and abdominal cramps for four days after eating out.",
+        "topic": "Recent gastrointestinal illness"
+      },
+      {
+        "answer": "For the past week, I have had a burning sensation when I urinate, but I haven't seen any pus or discharge.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I don't drink heavily, eat lots of red meat or seafood, or take any water pills.",
+        "topic": "Gout triggers and diet"
+      },
+      {
+        "answer": "No, I have never received joint injections, taken steroids, or had any joint surgery.",
+        "topic": "Injections and immunosuppressive medications"
+      },
+      {
+        "answer": "I am sexually active with a regular long-term partner and have not had new or casual sexual encounters.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I assumed it was a sports injury, but the swelling has me worried, and I was hoping you could drain the fluid today.",
+        "topic": "Patient ideas and expectations"
+      },
+      {
+        "answer": "I have no history of chronic health problems or joint diseases.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never undergone surgery and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not currently taking any prescription drugs, over-the-counter medications, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink one or two beers on occasion during social gatherings.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an IT software analyst and live in an apartment with my partner.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of rheumatoid arthritis, gout, psoriasis, or spine problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, pulse 76 beats per minute, respiratory rate 16 breaths per minute, temperature 37.1°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctival injection of the left eye without purulent discharge or scleral icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Large effusion, increased warmth, and marked tenderness of the left knee with painfully restricted flexion, accompanied by localized tenderness over the right Achilles tendon insertion.",
+        "maneuver": "joint_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Antalgic gait favoring the left leg with difficulty bearing full weight.",
+        "maneuver": "coordination_gait",
+        "response": "pain"
+      },
+      {
+        "finding": "No psoriatic plaques, dactylitis, tophi, keratoderma blennorrhagica, or nail pitting noted.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal external male genitalia without circinate balanitis, lesions, or active urethral discharge.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Full active spine range of motion without midline tenderness or pain over the sacroiliac joints.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is moist and pink without aphthous ulcers or pharyngeal inflammation.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
       }
     ]
   }

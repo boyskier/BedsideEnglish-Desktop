@@ -6,74 +6,82 @@
   "patient_name": "Mr. Williams",
   "age": 59,
   "gender": "male",
-  "chief_complaint": "unexplained weight loss, cough, and new lung mass in smoker",
-  "hpi_details": "A 59-year-old male presents to the clinic with unexplained weight loss, cough, and new lung mass in smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to lung_cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "weight loss, a cough that will not go away, and a new spot on a lung scan",
+  "hpi_details": "59M, current smoker with 35 pack-years, with a new 4.2 cm spiculated mass in the right upper lobe on recent imaging. For 2 months: cough, first dry, now with phlegm and small streaks of blood a few times; 6 kg weight loss without trying; poor appetite, exhaustion, and damp night sweats a few times. Vague dull ache on the right side of the chest and breathless on hills. No fever, headache, weakness, vision change, bone or back pain, lumps, or swallowing problem. No tuberculosis contact. His father died of lung cancer.",
+  "ideas": "He thinks his cough is just his usual smoker's cough acting up and that his weight loss came from skipping meals due to stress.",
+  "concerns": "He is worried that the shadow on his lung is malignant cancer that has already spread, just like what took his father's life.",
+  "expectations": "He hopes for a clear explanation of what the scan found and an honest roadmap for whether surgery can cure it.",
+  "pmh": "No chronic disease, no surgery or hospital stay. Normal upper endoscopy and colonoscopy 2 years ago. No tuberculosis. No drug allergies.",
   "medications": "None",
-  "social_hx": "Current cigarette smoker; pack-year history not yet quantified. Social drinker.",
+  "social_hx": "Administrative coordinator at a logistics firm, lives with his wife. Smokes one pack a day for 35 years (35 pack-years). A beer once or twice a week. No asbestos, silica, or dust exposure.",
   "available_results": [{"id":"chest_imaging","test":"Recent chest imaging","value":"New 4.2 cm spiculated right upper-lobe lung mass","flag":"critical","collected_at":"Before the current assessment"}],
   "clinical_knowledge": {
-    "topic": "Lung Adenocarcinoma evaluation and management",
+    "topic": "Suspected Lung Cancer evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Lung Adenocarcinoma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "A new lung mass requires prompt, clinician-led imaging, tissue diagnosis when appropriate, staging, and multidisciplinary evaluation; diagnosis and treatment should not be presumed from imaging alone.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A new spiculated mass in a smoker is lung cancer until proven otherwise, but only tissue gives the diagnosis.",
+      "The order is CT, then PET/CT and brain MRI, then the biopsy that also proves the stage. One procedure is often enough.",
+      "Cell type, PD-L1, and gene results decide which drugs help, also before surgery.",
+      "Tuberculosis and lung cancer share cough, blood, night sweats, and weight loss."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: unexplained weight loss, cough, and new lung mass in smoker",
-      "Key HPI features: A 59-year-old male presents to the clinic with unexplained weight loss, cough, and new lung mass in smoker. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Lung Adenocarcinoma.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: weight loss, a cough that will not go away, and a new spot on a lung scan",
+      "Key HPI features: 59M, current smoker with 35 pack-years, with a new 4.2 cm spiculated mass in the right upper lobe on recent imaging. For 2 months: cough, first dry, now with phlegm and small streaks of blood a few times; 6 kg weight loss without trying; poor appetite, exhaustion, and damp night sweats a few times. Vague dull ache on the right side of the chest and breathless on hills. No fever, headache, weakness, vision change, bone or back pain, lumps, or swallowing problem. No tuberculosis contact. His father died of lung cancer.",
+      "Objective/Exam findings: BP 125/80, HR 76, RR 16, Temp 36.8°C, SpO2 97% on room air. Tired, mild muscle wasting at the temples. Conjunctivae mildly pale. No neck, supraclavicular, or armpit nodes. Reduced breath sounds over the right upper lung, no wheeze. Liver not palpable. Rectal examination normal, brown stool. Imaging: new 4.2 cm spiculated right upper-lobe mass. No biopsy, CT staging, or blood tests yet.",
+      "Relevant background/PMH: No chronic disease, no surgery or hospital stay. Normal upper endoscopy and colonoscopy 2 years ago. No tuberculosis. No drug allergies."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Lung Adenocarcinoma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Community-acquired pneumonia without completing a comprehensive diagnostic workup."
+      "\"The scan shows adenocarcinoma.\" Imaging shows a mass; the cell type comes from tissue.",
+      "\"No headache means no brain MRI.\" Brain metastases can be silent.",
+      "\"With weight loss it is too late for surgery.\" Stage and fitness decide this, not weight loss alone.",
+      "\"Stopping smoking no longer matters.\" It lowers surgical risk and helps treatment work."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe hypoxemia (SpO2 < 90%)."
+      "Repeating antibiotics and an X-ray in 6 weeks for a 4.2 cm spiculated mass.",
+      "Promising a cure or telling him that nothing can be done before the stage is known.",
+      "Starting immunotherapy before EGFR and ALK results; a targeted drug given afterwards can cause severe lung inflammation.",
+      "Overlooking spinal cord compression, a blocked superior vena cava, or high calcium."
     ],
     "management_principles": [
-      "Arrange urgent pulmonology/oncology evaluation for diagnostic imaging, safe tissue acquisition when appropriate, and staging after confirmation.",
-      "Provide smoking-cessation support and assess symptoms of airway compromise, hypoxemia, massive hemoptysis, and metastatic disease.",
-      "Escalate immediately for severe hypoxemia, respiratory distress, massive hemoptysis, new focal neurologic deficits, or chest pain concerning for ACS or PE."
+      "CT with contrast, blood tests with calcium, and a call to the lung cancer team this week.",
+      "PET/CT, brain MRI, and a biopsy with gene tests before treatment.",
+      "Exclude tuberculosis with three sputum samples.",
+      "Lung function tests for surgery, and stop-smoking treatment from today.",
+      "Honest words in small steps, with his wife, and a visit in 1 week."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Central mass with a wide mediastinum and high LDH: think of small cell cancer and get the biopsy within days.",
+      "Poor lung function: focused radiation can replace surgery for small tumors.",
+      "Blood thinners: check and stop them in time before a biopsy."
     ],
     "source_refs": []
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of unexplained weight loss, cough, and new lung mass in smoker. HPI: malignancy, tobacco smoke.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Lung Adenocarcinoma.",
-    "assessment": "Condition highly suspicious for Lung Adenocarcinoma.",
-    "plan": "Arrange urgent pulmonology/oncology evaluation for diagnostic imaging, tissue acquisition when appropriate, and staging after confirmation. Offer smoking-cessation support. Seek emergency care for severe hypoxemia, respiratory distress, massive hemoptysis, focal neurologic deficits, or concerning chest pain."
+    "subjective": "59M with a new lung mass and 2 months of worsening cough with blood streaks, 6 kg unintended weight loss, poor appetite, exhaustion, and some night sweats. Dull right chest ache, breathless on hills. No headache, weakness, or bone pain. 35 pack-years, still smoking. Father died of lung cancer. Wants honest words about the mass and whether it can be cut out.",
+    "objective": "BP 125/80, HR 76, RR 16, Temp 36.8°C, SpO2 97% on room air. Tired, mild muscle wasting at the temples. Conjunctivae mildly pale. No neck, supraclavicular, or armpit nodes. Reduced breath sounds over the right upper lung, no wheeze. Liver not palpable. Rectal examination normal, brown stool. Imaging: new 4.2 cm spiculated right upper-lobe mass. No biopsy, CT staging, or blood tests yet.",
+    "assessment": "Suspected lung cancer: new 4.2 cm spiculated mass, 35 pack-years, blood in the sputum, weight loss, and a father with lung cancer. Cell type and stage are unknown until biopsy and staging are done. No symptom points to brain, bone, or liver spread, but this does not exclude it, and the weight loss makes a quick work-up necessary. Tuberculosis can look the same in the upper lobe (blood, night sweats) and must be tested. Less likely: lung abscess, fungal infection, a metastasis from another cancer. Mild pallor suggests anemia. Surgery may be possible if the disease is limited and lung function is good enough.",
+    "plan": "1. CT of the chest and upper abdomen with contrast (liver, adrenal glands) within a few days, after a creatinine. Compare with every earlier image. 2. Blood tests today: CBC, sodium, calcium with albumin, liver tests, alkaline phosphatase, creatinine, and INR. High calcium or low sodium can be caused by the tumor and changes the urgency. 3. Three sputum samples for tuberculosis (smear, culture, NAAT) because of blood, night sweats, and an upper-lobe shadow. Mask, and home isolation if CT shows a cavity. 4. Call the lung cancer team today: visit within 1 week, biopsy and staging within about 2 weeks. A named nurse as contact. 5. Biopsy of the place that proves the highest stage with the lowest risk: lymph nodes by endobronchial ultrasound if enlarged, otherwise the mass by CT-guided needle or bronchoscopy. Enough tissue for cell type, PD-L1, and gene tests (EGFR, ALK, and others). 6. PET/CT and brain MRI with contrast before any treatment aimed at cure, even without headache. 7. Wait for the EGFR and ALK results before immunotherapy, unless he becomes too ill to wait. 8. Fitness for surgery: spirometry with diffusing capacity, ECG, walking test, weight, and nutrition. 9. Tell him the possible ways after staging: surgery for limited disease, often with drugs before or after; focused radiation if surgery is not safe; chemotherapy with radiation if central nodes are involved; drugs if it has spread. 10. Stop smoking now, because it lowers the risk of surgery: varenicline 0.5 mg once daily on days 1-3, 0.5 mg twice daily on days 4-7, then 1 mg twice daily with food for 12 weeks, or a nicotine patch plus gum. Quitline 1-800-QUIT-NOW. 11. Acetaminophen 500-1,000 mg up to three times daily for the chest ache. Small, frequent high-calorie meals and a dietitian. Early palliative care for symptoms if the disease has spread. 12. Ask how much he wants to know and whether his wife should be there. Say: 'I am worried that this is cancer. I can't be certain until we have a tissue sample. I don't know yet whether surgery can remove it. We will know that in about two weeks, and I will tell you honestly.' Pause, and speak about his father. 13. Call 911 for more than a tablespoon of fresh blood at once, breathlessness at rest, a seizure, or one-sided weakness. Same day: swollen face or neck, new back pain with leg weakness, bladder trouble, or confusion. Visit in 1 week with the CT result."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Lung Adenocarcinoma",
-    "Select appropriate diagnostic workup for Lung Adenocarcinoma",
-    "Describe urgent diagnostic evaluation and multidisciplinary referral for a new lung mass"
+    "Take a cancer-focused history: weight, blood, smoking, symptoms of spread",
+    "Explain imaging, biopsy, and staging in the right order",
+    "Separate a suspected from a proven diagnosis in plain English",
+    "Answer a frightened patient honestly when the stage is unknown"
   ],
   "teaching": {
-    "diagnosis": "Lung Adenocarcinoma",
-    "one_liner": "Pulmonology case presenting with unexplained weight loss, cough, and new lung mass in smoker.",
+    "diagnosis": "Suspected Lung Cancer",
+    "one_liner": "A new spiculated mass in a smoker with weight loss and blood in the sputum is suspected lung cancer; tissue proves the type, and staging decides whether surgery is possible.",
     "differentials": [
       "Pulmonary tuberculosis",
-      "Metastatic disease from another primary",
-      "Benign lung nodule (granuloma or hamartoma)"
+      "Metastasis from another cancer",
+      "Lung abscess or slow pneumonia",
+      "Fungal infection",
+      "Benign nodule (granuloma or hamartoma)"
     ],
     "red_flags": [
-      "Severe hypoxemia (SpO2 < 90%)",
-      "Massive hemoptysis"
+      "More than a tablespoon of fresh blood at once — heavy bleeding can follow, call 911",
+      "Swollen face, neck, or arms — blocked superior vena cava",
+      "New back pain with leg weakness or bladder trouble — spinal cord compression, MRI the same day",
+      "Confusion, thirst, and constipation — high calcium or brain metastases"
     ],
     "must_ask": [
       {
@@ -106,7 +114,7 @@
         ]
       },
       {
-        "objective": "Cough character change and haemoptysis",
+        "objective": "Cough character change and hemoptysis",
         "say": "Has your cough changed recently, and have you noticed any blood when you cough?",
         "domains": [
           "character",
@@ -114,7 +122,7 @@
         ],
         "keywords": [
           "cough change",
-          "haemoptysis",
+          "hemoptysis",
           "blood",
           "new cough",
           "persistent"
@@ -147,6 +155,199 @@
           "carcinogen",
           "exposure"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "125/80",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 97,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I've been losing weight without trying over the past two months, and I've developed this nagging cough that won't go away.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I weighed myself and I've lost about six kilograms over the last two months; my pants and belt have become noticeably loose.",
+        "topic": "Amount and timeline of weight loss"
+      },
+      {
+        "answer": "No, I haven't been on any diet, haven't skipped meals on purpose, and haven't started any new workout routine.",
+        "topic": "Intentional weight loss efforts"
+      },
+      {
+        "answer": "My appetite has dropped off noticeably over the past several weeks, and I usually leave half my meal untouched.",
+        "topic": "Appetite and food intake"
+      },
+      {
+        "answer": "No, food and liquids go down smoothly, and I don't feel any pain or sticking sensation when swallowing.",
+        "topic": "Difficulty or pain swallowing"
+      },
+      {
+        "answer": "I haven't had any heartburn, sour taste, acid regurgitation, stomach pain, or nausea and vomiting.",
+        "topic": "Heartburn and abdominal symptoms"
+      },
+      {
+        "answer": "My bowel movements have been regular once a day, with no constipation, diarrhea, or dark, black, or bloody stools.",
+        "topic": "Bowel habit changes and stool color"
+      },
+      {
+        "answer": "No, I haven't had diarrhea, and my stool looks normal, not oily or foul-smelling.",
+        "topic": "Diarrhea or oily stools"
+      },
+      {
+        "answer": "No heart palpitations, I haven't felt overly sensitive to heat, and my hands don't tremble.",
+        "topic": "Palpitations and heat intolerance"
+      },
+      {
+        "answer": "No, I haven't felt unusually thirsty, and I'm not urinating more often than usual.",
+        "topic": "Excessive thirst and urination"
+      },
+      {
+        "answer": "I haven't felt feverish or had chills, but I've woken up a few times recently feeling damp with night sweats.",
+        "topic": "Fever chills and night sweats"
+      },
+      {
+        "answer": "The cough started dry about two months ago, but recently it has become more persistent, and a few times I've coughed up small streaks of blood in the phlegm.",
+        "topic": "Cough sputum and hemoptysis"
+      },
+      {
+        "answer": "I feel a vague dull ache on the right side of my chest occasionally, and I get winded more easily when walking up hills.",
+        "topic": "Chest pain and shortness of breath"
+      },
+      {
+        "answer": "No, I haven't felt any swollen glands or lumps in my neck, armpits, or groin.",
+        "topic": "Palpable lumps"
+      },
+      {
+        "answer": "I wouldn't say I feel depressed or hopeless, but I've been feeling deeply fatigued and drained of energy all day.",
+        "topic": "Depressed mood and fatigue"
+      },
+      {
+        "answer": "No, never. I've never worried about gaining weight, and I've never made myself throw up after eating.",
+        "topic": "Body image and eating behaviors"
+      },
+      {
+        "answer": "I live with my wife who prepares our meals regularly, our finances are stable, and my teeth are fine for chewing.",
+        "topic": "Living situation and meal preparation"
+      },
+      {
+        "answer": "I had a routine upper endoscopy and colonoscopy two years ago, and the doctor told me both were completely clean.",
+        "topic": "Recent endoscopies and health checkups"
+      },
+      {
+        "answer": "I have never had tuberculosis, and as far as I'm aware, I have never been exposed to anyone with tuberculosis.",
+        "topic": "Tuberculosis history and contacts"
+      },
+      {
+        "answer": "I've smoked about one pack of cigarettes a day for thirty-five years, so roughly thirty-five pack-years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No headaches, no visual disturbances, no numbness or weakness in my arms or legs, and no bone or back pain.",
+        "topic": "Metastatic symptom screen"
+      },
+      {
+        "answer": "I worked as an administrative coordinator for a logistics firm; I haven't had any exposure to asbestos, silica, or hazardous industrial dust.",
+        "topic": "Occupational carcinogen exposure"
+      },
+      {
+        "answer": "I don't have high blood pressure, diabetes, liver disease, or any known chronic health conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been hospitalized for any medical illness.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular prescription medications, over-the-counter painkillers, or herbal tonics.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or environmental substances.",
+        "topic": "Drug and other allergies"
+      },
+      {
+        "answer": "I only have a bottle of beer once or twice a week when meeting friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "My father passed away from lung cancer in his seventies and my mother has arthritis; no one else in my family has had cancer.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I smoke, so I chalked the cough up to my regular morning smoker's hack and figured I was losing weight just from stress and skipping meals. My dad passed away from lung cancer, and I'm terrified that this dark spot on my lung means I'm facing the exact same thing.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "I just want you to be straight with me about what this mass looks like and whether it's something that can still be cut out.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Appears chronically fatigued with mild bitemporal muscle wasting, but in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 125/80 mmHg, pulse 76 beats/min, respiratory rate 16 breaths/min, body temperature 36.8°C, oxygen saturation 97% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor noted; sclerae are clear and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is pink and moist without ulcerations; dentition is intact and in good repair.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is symmetric, normal in size, and non-tender without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No resting or postural tremor noted in the outstretched hands.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable anterior or posterior cervical, submandibular, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable axillary lymph nodes bilaterally; no breast or chest wall masses.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased breath sounds over the right upper lung field; no crackles, wheezing, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender, without distension, guarding, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver and spleen are not palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal anal sphincter tone, smooth non-tender prostate, no rectal masses, and brown stool without visible blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

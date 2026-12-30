@@ -1,0 +1,307 @@
+{
+  "python_source": "app/analysis/pronunciation_lab.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "sources": [
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 1,
+            "transcript_text": "I take metoprolol twenty five milligrams daily."
+          },
+          {
+            "byte_size": 8000,
+            "mime_type": "audio/wav",
+            "turn_index": 4,
+            "transcript_text": "No chest pain since Tuesday."
+          }
+        ],
+        "domain": "clinical"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_clinical",
+      "output_canon": "\"Act as a careful first-time listener in medical or professional conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled [turn 1], [turn 4].\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "everyday"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_everyday",
+      "output_canon": "\"Act as a careful first-time listener in everyday conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled [turn 1].\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "survival"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_survival",
+      "output_canon": "\"Act as a careful first-time listener in everyday conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled [turn 1].\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "Everyday"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_domain_cased",
+      "output_canon": "\"Act as a careful first-time listener in everyday conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled [turn 1].\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "oet"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_unknown_domain",
+      "output_canon": "\"Act as a careful first-time listener in medical or professional conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled [turn 1].\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "sources": [],
+        "domain": "clinical"
+      },
+      "fn": "build_blind_prompt",
+      "project": "",
+      "id": "blind_no_sources",
+      "output_canon": "\"Act as a careful first-time listener in medical or professional conversation. You do NOT have a reference\\ntranscript and must not guess from a presumed script. The attached audio clips are\\nlabelled .\\n\\nFor every clip:\\n- Write exactly what you believe you heard in heard_transcript.\\n- Put uncertain or guessed words in uncertain_words.\\n- Rate comprehensibility from 1 (very hard) to 5 (effortless).\\n- critical_items_clear is false if any medication, dose, number, negation,\\n  laterality, time, name, or other meaning-critical item is hard to hear. You do not\\n  know the intended wording, so judge clarity only; do not claim meaning was preserved.\\n- confidence describes your confidence in this blind listening judgment.\\n- Do not comment on accent and do not repair grammar.\\n\\nReturn only the requested JSON array, one item per labelled turn.\""
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "l1_lang": "ko",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "clinical",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_clinical_ko",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n          The learner's first language is Korean. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 1] expected: I take metoprolol twenty five milligrams daily.\\nblind listener heard: \\nblind uncertainty: \\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to r/l, f/p, voiced/voiceless contrasts, th sounds, final consonants, consonant clusters, inserted vowels, and English word stress, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "l1_lang": "zh",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "everyday",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_everyday_zh",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for practical everyday English.\\n          The learner's first language is Mandarin Chinese. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 1] expected: I take metoprolol twenty five milligrams daily.\\nblind listener heard: \\nblind uncertainty: \\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to final consonants and clusters, l/n and r/l where audibly relevant, th sounds, tense/lax vowels, plural and past-tense endings, aspiration, and English lexical and sentence stress, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "l1_lang": "de",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "clinical",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_unknown_l1_focus",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n          The learner's first language is unknown. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 1] expected: I take metoprolol twenty five milligrams daily.\\nblind listener heard: \\nblind uncertainty: \\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to segmental clarity, word stress, and rhythm, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "I take metoprolol twenty five milligrams daily.",
+          "heard_transcript": "I take meta pro lol twenty five milligrams daily",
+          "comprehensibility": 3,
+          "confidence": 0.7,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        }],
+        "l1_lang": "ko",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "clinical",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_with_blind_evidence",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n          The learner's first language is Korean. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 1] expected: I take metoprolol twenty five milligrams daily.\\nblind listener heard: I take meta pro lol twenty five milligrams daily\\nblind uncertainty: metoprolol\\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to r/l, f/p, voiced/voiceless contrasts, th sounds, final consonants, consonant clusters, inserted vowels, and English word stress, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [{
+          "expected_transcript": "x",
+          "heard_transcript": "y",
+          "comprehensibility": 3,
+          "confidence": 0.8,
+          "turn_index": 99,
+          "uncertain_words": [],
+          "critical_items_clear": false
+        }],
+        "l1_lang": "ko",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "clinical",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_blind_for_other_turn_only",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n          The learner's first language is Korean. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 1] expected: I take metoprolol twenty five milligrams daily.\\nblind listener heard: \\nblind uncertainty: \\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to r/l, f/p, voiced/voiceless contrasts, th sounds, final consonants, consonant clusters, inserted vowels, and English word stress, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "l1_lang": "ko",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 1,
+          "transcript_text": "I take metoprolol twenty five milligrams daily."
+        }],
+        "domain": "clinical",
+        "explanation_language": "Korean"
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_explanation_language",
+      "output_canon": "\"            You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n            The learner's first language is Korean. Treat L1 patterns only as hypotheses, never as\\n            evidence by themselves. A separate first-pass listener transcribed each audio clip\\n            without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n            <transcript>\\n            [turn 1] expected: I take metoprolol twenty five milligrams daily.\\n  blind listener heard: \\n  blind uncertainty: \\n            <\/transcript>\\n\\n            Listen to every labelled clip and report only acoustically clear issues\\n            that could impede comfortable understanding. Pay special attention to r/l, f/p, voiced/voiceless contrasts, th sounds, final consonants, consonant clusters, inserted vowels, and English word stress, while\\n            allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n            Rules:\\n            - The target must be an exact word or short phrase present in that turn's transcript.\\n            - Set turn_index only to one of the supplied labels.\\n            - confidence is your confidence that the issue is audible, not confidence in the text.\\n            - Omit confidence below 0.75 and omit minor/accent-only differences.\\n            - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n              OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n            - heard_as is a short plain-English approximation of what made it confusing.\\n            - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n            - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n            - start_ms and end_ms bound the shortest useful replay window for the target in this\\n              clip. Include a little surrounding context; keep the window under 8 seconds.\\n            - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n- Write the issue and coaching_tip text in the learner's native language (Korean). Keep target, heard_as, and pattern in English.\\n\\n            Return ONLY a JSON array:\\n            [{\\n              \\\"turn_index\\\": 12,\\n              \\\"target\\\": \\\"metoprolol\\\",\\n              \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n              \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n              \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n              \\\"severity\\\": \\\"moderate|major\\\",\\n              \\\"confidence\\\": 0.0,\\n              \\\"pattern\\\": \\\"word_stress\\\",\\n              \\\"start_ms\\\": 1200,\\n              \\\"end_ms\\\": 2800\\n            }]\""
+    },
+    {
+      "args": {
+        "blind_observations": [],
+        "l1_lang": "ko",
+        "sources": [{
+          "byte_size": 8000,
+          "mime_type": "audio/wav",
+          "turn_index": 2,
+          "transcript_text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+        }],
+        "domain": "clinical",
+        "explanation_language": ""
+      },
+      "fn": "build_batch_prompt",
+      "project": "",
+      "id": "batch_long_transcript_truncated",
+      "output_canon": "\"          You are a conservative pronunciation and intelligibility coach for medical or professional English.\\n          The learner's first language is Korean. Treat L1 patterns only as hypotheses, never as\\n          evidence by themselves. A separate first-pass listener transcribed each audio clip\\n          without seeing the expected words. Use that blind evidence before diagnosing cause.\\n\\n          <transcript>\\n          [turn 2] expected: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \\nblind listener heard: \\nblind uncertainty: \\n          <\/transcript>\\n\\n          Listen to every labelled clip and report only acoustically clear issues\\n          that could impede comfortable understanding. Pay special attention to r/l, f/p, voiced/voiceless contrasts, th sounds, final consonants, consonant clusters, inserted vowels, and English word stress, while\\n          allowing any harmless non-native accent. Do not infer an error from spelling or L1.\\n\\n          Rules:\\n          - The target must be an exact word or short phrase present in that turn's transcript.\\n          - Set turn_index only to one of the supplied labels.\\n          - confidence is your confidence that the issue is audible, not confidence in the text.\\n          - Omit confidence below 0.75 and omit minor/accent-only differences.\\n          - The target must be missing, changed, or explicitly uncertain in the blind transcript,\\n            OR the blind comprehensibility score must be 3 or lower. Otherwise omit it.\\n          - heard_as is a short plain-English approximation of what made it confusing.\\n          - coaching_tip must be actionable: a target-specific mouth cue, stress cue, or rhythm cue.\\n          - pattern must be one of: r_l|f_p|th|final_consonant|consonant_cluster|word_stress|sentence_stress|rhythm|intonation|linking_reduction|inserted_vowel|vowel|other.\\n          - start_ms and end_ms bound the shortest useful replay window for the target in this\\n            clip. Include a little surrounding context; keep the window under 8 seconds.\\n          - Return at most 3 findings from this batch. Return [] when evidence is insufficient.\\n\\n          Return ONLY a JSON array:\\n          [{\\n            \\\"turn_index\\\": 12,\\n            \\\"target\\\": \\\"metoprolol\\\",\\n            \\\"heard_as\\\": \\\"met-pro-lol, with the middle syllable swallowed\\\",\\n            \\\"issue\\\": \\\"The unstressed middle syllable was not audible.\\\",\\n            \\\"coaching_tip\\\": \\\"Say meh-TOE-pro-lol; keep four syllables and stress TOE.\\\",\\n            \\\"severity\\\": \\\"moderate|major\\\",\\n            \\\"confidence\\\": 0.0,\\n            \\\"pattern\\\": \\\"word_stress\\\",\\n            \\\"start_ms\\\": 1200,\\n            \\\"end_ms\\\": 2800\\n          }]\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "findings": [{
+          "severity": "major",
+          "original": "Blind listener did not reliably catch: metoprolol",
+          "confidence": 0.8,
+          "turn_index": 1,
+          "pattern": "other",
+          "explanation": "The blind listener missed this word. Tip: x",
+          "end_ms": 2400,
+          "corrected": "metoprolol",
+          "start_ms": 1200
+        }],
+        "observations": [{
+          "expected_transcript": "I take metoprolol",
+          "heard_transcript": "I take meta pro lol",
+          "comprehensibility": 3,
+          "confidence": 0.8,
+          "turn_index": 1,
+          "uncertain_words": ["metoprolol"],
+          "critical_items_clear": false
+        }],
+        "explanation_language": ""
+      },
+      "fn": "build_azure_text_coaching_prompt",
+      "project": "",
+      "id": "azure_prompt_single",
+      "output_canon": "\"You are an intelligibility coach. Audio has already been measured by blind speech\\nrecognition and a specialist pronunciation engine. You receive TEXT EVIDENCE ONLY.\\nDo not decide pass/fail, add targets, or coach toward a native accent.\\n\\nLearner L1: Korean\\nEvidence, one JSON object per line:\\n{\\\"blind_listener_heard\\\":\\\"I take meta pro lol\\\",\\\"blind_outcome\\\":\\\"critical_mismatch\\\",\\\"end_ms\\\":2400,\\\"specialist_evidence\\\":\\\"The blind listener missed this word. Tip: x\\\",\\\"start_ms\\\":1200,\\\"target\\\":\\\"metoprolol\\\",\\\"turn_index\\\":1}\\n\\nFor each supplied target, give one concrete, brief action that can make that word\\neasier for an ordinary listener to catch. Preserve turn_index, target, start_ms and\\nend_ms exactly. Never mention a numeric pronunciation score. Use confidence 0.80.\\nReturn ONLY a JSON array with:\\nturn_index, target, heard_as, issue, coaching_tip, severity (moderate|major),\\nconfidence, pattern, start_ms, end_ms.\""
+    },
+    {
+      "args": {
+        "l1_lang": "zh",
+        "findings": [{
+          "severity": "moderate",
+          "original": "o",
+          "confidence": 0.8,
+          "turn_index": 7,
+          "pattern": "other",
+          "explanation": "e",
+          "end_ms": null,
+          "corrected": "aspirin",
+          "start_ms": null
+        }],
+        "observations": [],
+        "explanation_language": "Korean"
+      },
+      "fn": "build_azure_text_coaching_prompt",
+      "project": "",
+      "id": "azure_prompt_no_blind_for_turn",
+      "output_canon": "\"            You are an intelligibility coach. Audio has already been measured by blind speech\\n            recognition and a specialist pronunciation engine. You receive TEXT EVIDENCE ONLY.\\n            Do not decide pass/fail, add targets, or coach toward a native accent.\\n\\n            Learner L1: Mandarin Chinese\\n            Evidence, one JSON object per line:\\n            {\\\"blind_listener_heard\\\":\\\"\\\",\\\"blind_outcome\\\":\\\"\\\",\\\"end_ms\\\":0,\\\"specialist_evidence\\\":\\\"e\\\",\\\"start_ms\\\":0,\\\"target\\\":\\\"aspirin\\\",\\\"turn_index\\\":7}\\n\\n            For each supplied target, give one concrete, brief action that can make that word\\n            easier for an ordinary listener to catch. Preserve turn_index, target, start_ms and\\n            end_ms exactly. Never mention a numeric pronunciation score. Use confidence 0.80.\\n- Write the issue and coaching_tip text in the learner's native language (Korean). Keep target, heard_as, and pattern in English.\\n            Return ONLY a JSON array with:\\n            turn_index, target, heard_as, issue, coaching_tip, severity (moderate|major),\\n            confidence, pattern, start_ms, end_ms.\""
+    },
+    {
+      "args": {
+        "l1_lang": "ko",
+        "findings": [],
+        "observations": [],
+        "explanation_language": ""
+      },
+      "fn": "build_azure_text_coaching_prompt",
+      "project": "",
+      "id": "azure_prompt_empty_findings",
+      "output_canon": "\"You are an intelligibility coach. Audio has already been measured by blind speech\\nrecognition and a specialist pronunciation engine. You receive TEXT EVIDENCE ONLY.\\nDo not decide pass/fail, add targets, or coach toward a native accent.\\n\\nLearner L1: Korean\\nEvidence, one JSON object per line:\\n\\n\\nFor each supplied target, give one concrete, brief action that can make that word\\neasier for an ordinary listener to catch. Preserve turn_index, target, start_ms and\\nend_ms exactly. Never mention a numeric pronunciation score. Use confidence 0.80.\\nReturn ONLY a JSON array with:\\nturn_index, target, heard_as, issue, coaching_tip, severity (moderate|major),\\nconfidence, pattern, start_ms, end_ms.\""
+    }
+  ],
+  "case_count": 16,
+  "module": "pronunciation_lab_prompts"
+}

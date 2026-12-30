@@ -1,0 +1,315 @@
+{
+  "python_source": "app/analysis/listening_drill.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"text": "Heart rate is 110"},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_plain",
+      "output_canon": "\"heart rate is 110\""
+    },
+    {
+      "args": {"text": "It isn't 110, it doesn't match"},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_contractions_expand",
+      "output_canon": "\"it is not 110 it does not match\""
+    },
+    {
+      "args": {"text": "HR: 110/min -- BP 90/60!"},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_punctuation_and_case",
+      "output_canon": "\"hr 110 min bp 90 60\""
+    },
+    {
+      "args": {"text": "it isn\u2019t clear"},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_curly_apostrophe",
+      "output_canon": "\"it is not clear\""
+    },
+    {
+      "args": {"text": null},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_null",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "   "},
+      "fn": "normalize_heard_text",
+      "project": "",
+      "id": "normalize_blank",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"text": "The heart rate is 110"},
+      "fn": "detect_repair_strategies",
+      "project": "",
+      "id": "repair_none",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "Sorry, could you repeat that?"},
+      "fn": "detect_repair_strategies",
+      "project": "",
+      "id": "repair_ask_repeat",
+      "output_canon": "[\"repeat\"]"
+    },
+    {
+      "args": {"text": "Could you spell that out for me?"},
+      "fn": "detect_repair_strategies",
+      "project": "",
+      "id": "repair_spell_it_out",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"text": "So you're saying the rate is 110, correct?"},
+      "fn": "detect_repair_strategies",
+      "project": "",
+      "id": "repair_confirm_back",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "answer": "heart rate 110, blood pressure 90 over 60, temp 38.5",
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_text_all_correct",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {
+        "answer": "heart rate 110 and temperature 38.5",
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_text_partial",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {
+        "answer": "I could not hear anything",
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_text_none",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {
+        "answer": {
+          "temp": "38.5",
+          "hr": "110",
+          "bp": "90/60"
+        },
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_mapping_all_correct",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {
+        "answer": {
+          "temp": "39",
+          "hr": "110",
+          "bp": ""
+        },
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_mapping_partial",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {
+        "answer": "",
+        "drill": {
+          "details": [
+            {
+              "label": "heart rate",
+              "value": "110",
+              "key": "hr"
+            },
+            {
+              "label": "blood pressure",
+              "value": "90/60",
+              "key": "bp"
+            },
+            {
+              "label": "temperature",
+              "value": "38.5",
+              "key": "temp"
+            }
+          ],
+          "id": "drill_vitals"
+        }
+      },
+      "fn": "score_detail_recall",
+      "project": "",
+      "id": "score_empty_answer",
+      "output_canon": "{\"details_correct\":0,\"details_total\":3,\"accuracy\":0,\"detail_results\":[{\"key\":\"hr\",\"label\":\"heart rate\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"bp\",\"label\":\"blood pressure\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]},{\"key\":\"temp\",\"label\":\"temperature\",\"correct\":false,\"matched\":null,\"reason\":\"not_found\",\"accepted_answers\":[]}]}"
+    },
+    {
+      "args": {"attempts": []},
+      "fn": "progress_summary",
+      "project": "",
+      "id": "progress_no_attempts",
+      "output_canon": "{\"attempts\":0,\"unaided_attempts\":0,\"assisted_attempts\":0,\"details_correct\":0,\"details_total\":0,\"detail_accuracy\":0,\"unaided_accuracy\":0,\"assisted_details_correct\":0,\"assisted_details_total\":0,\"assisted_accuracy\":0,\"first_pass_successes\":0,\"repair_count\":0,\"weakest_tag\":null,\"tag_mastery\":{}}"
+    },
+    {
+      "args": {"attempts": [{
+        "replays": 0,
+        "detail_total": 3,
+        "unaided_accuracy": 1,
+        "revealed": false,
+        "detail_correct": 3
+      }]},
+      "fn": "progress_summary",
+      "project": "",
+      "id": "progress_one_unaided",
+      "output_canon": "{\"attempts\":1,\"unaided_attempts\":1,\"assisted_attempts\":0,\"details_correct\":0,\"details_total\":0,\"detail_accuracy\":0,\"unaided_accuracy\":0,\"assisted_details_correct\":0,\"assisted_details_total\":0,\"assisted_accuracy\":0,\"first_pass_successes\":0,\"repair_count\":0,\"weakest_tag\":null,\"tag_mastery\":{}}"
+    },
+    {
+      "args": {"attempts": [
+        {
+          "replays": 0,
+          "detail_total": 3,
+          "unaided_accuracy": 1,
+          "revealed": false,
+          "detail_correct": 3
+        },
+        {
+          "replays": 0,
+          "detail_total": 3,
+          "unaided_accuracy": 0.33,
+          "revealed": false,
+          "detail_correct": 1
+        }
+      ]},
+      "fn": "progress_summary",
+      "project": "",
+      "id": "progress_mixed",
+      "output_canon": "{\"attempts\":2,\"unaided_attempts\":2,\"assisted_attempts\":0,\"details_correct\":0,\"details_total\":0,\"detail_accuracy\":0,\"unaided_accuracy\":0,\"assisted_details_correct\":0,\"assisted_details_total\":0,\"assisted_accuracy\":0,\"first_pass_successes\":0,\"repair_count\":0,\"weakest_tag\":null,\"tag_mastery\":{}}"
+    },
+    {
+      "args": {"attempts": [{
+        "replays": 0,
+        "detail_total": 3,
+        "unaided_accuracy": null,
+        "revealed": false,
+        "detail_correct": 2
+      }]},
+      "fn": "progress_summary",
+      "project": "",
+      "id": "progress_assisted_only",
+      "output_canon": "{\"attempts\":1,\"unaided_attempts\":0,\"assisted_attempts\":1,\"details_correct\":0,\"details_total\":0,\"detail_accuracy\":0,\"unaided_accuracy\":0,\"assisted_details_correct\":0,\"assisted_details_total\":0,\"assisted_accuracy\":0,\"first_pass_successes\":0,\"repair_count\":0,\"weakest_tag\":null,\"tag_mastery\":{}}"
+    }
+  ],
+  "case_count": 20,
+  "module": "listening_drill"
+}

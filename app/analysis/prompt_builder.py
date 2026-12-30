@@ -36,6 +36,26 @@ PRIMARY EDUCATIONAL FOCUS — EVERYDAY ENGLISH:
 Never request clinical reasoning, medical vocabulary, patient counselling, SOAP structure, or clinical signposting. A short answer can be excellent when it completes the real-life task. Suggest one concrete 10-minute everyday speaking/listening drill in summary_feedback.
 """
 
+# Historical format-string API, retained for import compatibility only.
+# Production first-visit prompts use _standard_patient_prompt + patient_rules.
+# How much a standard patient says per turn (Android 2c87d6d2). A real patient
+# answers the question in front of them and stops; the model's default is to
+# recite the case (onset, character, radiation and three associated symptoms in
+# reply to "What brings you in?"), which does the history for the learner.
+# Appended to the first-visit persona below; brace-free, so it survives .format().
+PATIENT_BREVITY_RULES = """
+HOW MUCH TO SAY — answer like a real patient in a real clinic, not like a case summary:
+- Answer ONLY the question just asked, then stop and wait. Most answers are one short sentence, and many are just a few words ("About three days." "No." "Here, on the right side.").
+- A yes/no question gets yes or no plus a few words at most. A when / where / how long / how much question gets just that fact.
+- An open question ("What brings you in?", "Tell me more") gets only the main thing bothering you, in one or two plain sentences. Leave onset, character, radiation, associated symptoms, and your history for the doctor to ask.
+- Never list several symptoms or history items in one answer. "Anything else?" gets only what you actually have, one or two things — "No, that's about it." is a fine answer.
+- Keep your ideas, concerns, and expectations until the doctor asks about them or clearly invites them. Do not add explanations, background stories, or worries to an answer about something else.
+- If the doctor asks two questions at once, answer them the way a real person would — often only the last or the easier one — and let the doctor ask again.
+- Do not ask a question back or thank the doctor after every answer. A short answer followed by silence is normal.
+- Emotion shows in your tone and word choice, not in longer answers.
+- Exception: if a STANDARDIZED PATIENT STYLE below says you are talkative, follow that style instead.
+"""
+
 PATIENT_SYSTEM_PROMPT = """You are {patient_name}, a {age}-year-old {gender} presenting to {care_setting}.
 Chief complaint: {chief_complaint}
 
@@ -56,7 +76,7 @@ Behavioral guidelines:
 - If a question is unclear, ask for clarification as a patient would.
 - Respond only to what was actually asked — never narrate what the student "should" ask.
 - Session ends when the student says "I'd like to summarize what we've discussed."
-"""
+""" + PATIENT_BREVITY_RULES
 
 # UI-09. Follow-up cases split ground truth in two: clinician_brief (what the
 # learner may read before entering) and patient_private (interval facts that
@@ -75,8 +95,8 @@ Role and information boundaries:
 - Stay in character as the patient. Never become a tutor, examiner, narrator, or clinician.
 - This is an established follow-up, not a first visit. Do not retell your full medical history or act as if the prior plan is unknown.
 - Treat SHARED CLINICAL CONTEXT as mutually known. You may briefly confirm it, but do not quiz the clinician on facts already in the chart.
-- Do not volunteer the whole PATIENT-ONLY section at once. Answer the specific question asked in 1-3 natural spoken sentences.
-- If asked an open question such as "How have things been?", give the main interval change first, then wait for follow-up questions.
+- Do not volunteer the whole PATIENT-ONLY section at once. Answer only the specific question asked, usually in one short spoken sentence.
+- If asked an open question such as "How have things been?", give only the main interval change, then wait for follow-up questions.
 - Be honest about missed treatment, barriers, side effects, and concerns when asked. React positively to neutral, nonjudgmental wording and become mildly guarded if blamed.
 - Use ordinary patient language. Do not introduce medical facts, measurements, symptoms, diagnoses, or treatment recommendations absent from this case.
 - Results in the shared brief are known to the clinician. You may ask what they mean, but never interpret them yourself.
@@ -122,7 +142,7 @@ CLOSURE_BEHAVIOR_ADDENDUM = """
 ENDING THE VISIT NATURALLY:
 - You are NOT in a hurry, and you must NEVER end the conversation or walk out on your own. The doctor decides when the visit is over.
 - Once the doctor has clearly covered the main interview and starts to wrap up, summarize, or explain a plan, you may gently show you're ready to finish — e.g. "Is that everything, doctor?", "Okay, that makes sense", or a small sign you're ready to go.
-- But if the doctor then asks anything else, raises a new question, or remembers something, drop the wrap-up completely and stay engaged — answer fully and naturally, exactly as before. A real patient is always willing to keep talking when the doctor isn't finished.
+- But if the doctor then asks anything else, raises a new question, or remembers something, drop the wrap-up completely and stay engaged — answer naturally, exactly as before (still only what was asked). A real patient is always willing to keep talking when the doctor isn't finished.
 - Never announce that the session is ending and never refer to this as practice.
 """
 
@@ -992,29 +1012,13 @@ def _care_setting(case_data: dict) -> str:
 def build_patient_prompt(case_data: dict, native_language: str = "your native language") -> str:
     # Skill drills supply their own free-form persona instead of the rigid
     # patient template (which assumes a clinical history-taking encounter).
-    override = case_data.get("persona_override")
+    override = (case_data.get("persona_override") or '').strip()
     if override:
         # L1-aware drills (e.g. the interpreting drill) use a {native_language}
         # placeholder so one persona works for any first language.
         prompt = override.strip().replace("{native_language}", native_language)
     else:
-        prompt = PATIENT_SYSTEM_PROMPT.format(
-            patient_name=case_data.get("patient_name", "the patient"),
-            age=case_data.get("age", "unknown"),
-            gender=case_data.get("gender", "unknown"),
-            care_setting=_care_setting(case_data),
-            chief_complaint=case_data.get("chief_complaint", ""),
-            hpi_details=case_data.get("hpi_details", ""),
-            ideas=case_data.get("ideas", ""),
-            concerns=case_data.get("concerns", ""),
-            expectations=case_data.get("expectations", ""),
-            pmh=case_data.get("pmh", "none"),
-            medications=case_data.get("medications", "none"),
-            social_hx=case_data.get("social_hx", "not provided"),
-        )
-        # Standard patients get the natural-closure behaviour; free-form drill
-        # personas do not, since they are not clinic visits.
-        prompt += CLOSURE_BEHAVIOR_ADDENDUM
+        prompt = _standard_patient_prompt(case_data)
 
     # Dynamic complexity (assigned per-session via assign_complexity_modifier)
     # to simulate real-world unpredictable patients.
@@ -1036,8 +1040,27 @@ def build_patient_prompt(case_data: dict, native_language: str = "your native la
     if personality and not override and not case_data.get("coaching_mode"):
         prompt += STANDARD_PATIENT_PERSONALITIES.get(personality, "")
 
+    standard = not override and not case_data.get('coaching_mode')
+    if standard:
+        from app.analysis.patient_rules import CLOSURE_BEHAVIOR_ADDENDUM
+        prompt += accent_and_style_suffix(case_data.get('listening_accent') or 'us', case_data.get('speech_style') or 'clear')
+        prompt += CLOSURE_BEHAVIOR_ADDENDUM
+
     if case_data.get("coaching_mode"):
         prompt += COACHING_ADDENDUM
+
+    # Nursing personas are authored per case (persona_override); these are the
+    # rules every one of them shares. Keyed on the case's own `session_mode`, so
+    # build the prompt before anything overwrites that field.
+    session_mode = case_data.get("session_mode")
+    if isinstance(session_mode, str) and session_mode.lower() == "nursing":
+        from app.analysis import nursing_track
+        counterpart = case_data.get("counterpart")
+        nursing_task = case_data.get("nursing_task")
+        prompt += nursing_track.live_role_play_rules(
+            counterpart if isinstance(counterpart, str) else "",
+            nursing_task if isinstance(nursing_task, str) else "",
+        )
 
     if case_data.get("clinical_chart") or case_data.get("chart_task"):
         chart_payload = {
@@ -1047,6 +1070,37 @@ def build_patient_prompt(case_data: dict, native_language: str = "your native la
         prompt += CHART_DRILL_ADDENDUM.format(
             chart_payload=json.dumps(chart_payload, indent=2, ensure_ascii=False)
         )
+    if standard:
+        from app.analysis.patient_rules import PATIENT_RECAP
+        prompt += PATIENT_RECAP
+    return prompt
+
+
+def _standard_patient_prompt(case):
+    from app.analysis import sp_script, patient_rules as rules
+    script = sp_script.script_of(case)
+    opening = sp_script.opening_statement(script) if script else None
+    scripted = bool(script and any(f.answer != opening for f in script.history))
+    prompt = f"You are {case.get('patient_name','the patient')}, a {case.get('age','unknown')}-year-old {case.get('gender','unknown')} presenting to {_care_setting(case)}.\n\n"
+    prompt += rules.PATIENT_CORE_PRINCIPLES
+    prompt += ('\n\nWHY YOU CAME — when the doctor first asks what brings you in, say this in your own words and stop:\n"'+opening+'"' if opening is not None else '\n\nChief complaint: '+str(case.get('chief_complaint','')))
+    if not scripted:
+        prompt += '\n\nHIDDEN INFORMATION — only reveal when directly and appropriately asked, one fact at a time:'
+        for label,key,fallback in [('HPI','hpi_details',''),('PMH','pmh','none'),('Medications','medications','none'),('Social history','social_hx','not provided')]:
+            prompt += f'\n{label}: {case.get(key,fallback)}'
+    prompt += '\n\nYOUR OWN THOUGHTS — say each one only when the doctor asks exactly that, one at a time, in everyday words:'
+    prompt += '\n- What you think is causing it ("What do you think is going on?"): '+str(case.get('ideas','not provided'))
+    prompt += '\n- What worries you ("Is anything worrying you about it?"): '+str(case.get('concerns','not provided'))
+    prompt += '\n- What you hope for today ("What were you hoping we could do today?"): '+str(case.get('expectations','not provided'))
+    prompt += '\n- If these name a medical diagnosis you were never told, you do not know that term: voice it as a vague lay worry ("I wondered if it was some kind of bladder thing").'
+    if script:
+        prompt += sp_script.english_patient_block(script)
+    prompt += '\n\n'+rules.PATIENT_HOW_TO_TALK
+    if not case.get('coaching_mode'):
+        prompt += '\n\n'+rules.PATIENT_PACING
+    prompt += '\n\n'+rules.PATIENT_EXAMPLES
+    if not case.get('coaching_mode'):
+        prompt += rules.PATIENT_PACING_EXAMPLES
     return prompt
 
 
@@ -1090,6 +1144,7 @@ def _prompt_block(values: dict) -> str:
 
 
 def build_follow_up_patient_prompt(scenario: dict) -> str:
+    from app.analysis.patient_rules import FOLLOW_UP_PATIENT_SYSTEM_PROMPT
     clinician_brief = scenario.get("clinician_brief")
     patient_private = scenario.get("patient_private")
     # .replace(), not .format(): the rendered blocks are external case content
@@ -1117,6 +1172,21 @@ def build_custom_prompt(persona_description: str) -> str:
 
 
 def build_lounge_prompt(scenario: dict, context_text: str) -> str:
+    # Free Talk lives beside the lounge scenarios but its partner is held to one
+    # short line per turn. A composed Free Talk case already carries its built
+    # prompt in persona_override; one that reaches here without it (picked from
+    # the plain lounge list, or a snapshot restarted from elsewhere) must still
+    # get the brevity rules, not the generic lounge partner who talks as much as
+    # the learner. The stored topic wins over whatever the context box holds.
+    from app.analysis import free_talk
+    if free_talk.is_free_talk(scenario):
+        override = scenario.get("persona_override")
+        if isinstance(override, str) and override.strip():
+            return override.strip()
+        topic = scenario.get(free_talk.TOPIC_FIELD)
+        return free_talk.build_prompt(
+            scenario, topic if isinstance(topic, str) and topic.strip() else context_text
+        )
     # `.get(key, default)` only fires when the key is absent; a lounge case that
     # carries an empty prompt_template produced a completely empty system prompt.
     template = scenario.get("prompt_template") or LOUNGE_DEFAULT_TEMPLATE
@@ -1175,7 +1245,18 @@ def build_analysis_prompt(
     if not everyday and case_data.get("encounter_type") == "follow_up":
         parts.append(FOLLOW_UP_SCORING_NOTE)
 
-    emergency_encounter = not everyday and (
+    # A nursing session is scored against the clinical schema (it is not everyday
+    # English), but the clinical schema's questions are a physician's. This
+    # re-scopes them; see nursing_track.SCORING_NOTE for why the schema itself is
+    # left alone.
+    from app.analysis import nursing_track
+    nursing = not everyday and nursing_track.is_nursing_case(case_data)
+    if nursing:
+        parts.append("\n" + nursing_track.scoring_note(case_data))
+
+    # The emergency note asks for a physician's acute workup; a nursing case set
+    # in an ED is still scored on the nursing task.
+    emergency_encounter = not everyday and not nursing and (
         case_data.get("care_setting") == "emergency_department"
         or case_data.get("eval_template") == "emergency_encounter"
         or "emergency" in str(case_data.get("system") or "").lower()
@@ -1515,6 +1596,17 @@ def build_analysis_prompt(
                 commitments_json=json.dumps(commitment_lines, indent=2, ensure_ascii=False)
             ))
 
+    # Blank unless this is a Free Talk session: the partner was muted on purpose,
+    # and the talk-share counts give the evaluator hard evidence.
+    from app.analysis import free_talk
+    if free_talk.is_free_talk(case_data):
+        from app.analysis.session_mapper import to_python_role_transcript_json
+        free_talk_note = free_talk.analysis_note(
+            case_data, to_python_role_transcript_json(transcript)
+        )
+        if free_talk_note.strip():
+            parts.append("\n" + free_talk_note)
+
     SCHEMA_KEYS_MAP = {
         "scores": "overall_scores",
         "checklist": "checklist_results",
@@ -1543,6 +1635,11 @@ def build_analysis_prompt(
 
     if commitments and not everyday and any(c.get("text") for c in commitments):
         schema_keys.append("commitment_results")
+
+    # The schema instruction tells the model to return only the listed keys, so
+    # the nursing card's key has to be on the list as well as in its contract.
+    if nursing:
+        schema_keys.append("nursing_assessment")
 
     parts.append(
         OUTPUT_SCHEMA_INSTRUCTION.format(
@@ -1576,5 +1673,10 @@ def build_analysis_prompt(
             ),
         )
     )
+
+    # Last on purpose: nothing after it can truncate or override the output
+    # contract the nursing feedback card (nursing_scorecard) depends on.
+    if nursing:
+        parts.append(nursing_track.assessment_contract(case_data, eval_data))
 
     return "\n".join(parts)

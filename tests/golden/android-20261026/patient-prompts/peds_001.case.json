@@ -1,0 +1,1161 @@
+{
+  "hpi_details": "4M brought by parents to emergency department due to rapid onset over 6 hours of high fever (39.8C), severe sore throat, difficulty swallowing, and noisy breathing. Parents report child refuses to lie down, refuses all oral fluids, and sits leaning forward with neck hyperextended while drooling constantly. Unvaccinated due to parental vaccine refusal.",
+  "gender": "male",
+  "eval_template": "history_taking",
+  "ideas": "parents terrified watching child struggle for every breath while drooling",
+  "pmh": "Unvaccinated infant/childhood immunizations (missed Haemophilus influenzae type b conjugate vaccine)",
+  "teaching": {
+    "red_flags": [
+      "Drooling",
+      "Tripod positioning",
+      "Muffled voice",
+      "Refusal to lie down",
+      "Rapid symptom progression"
+    ],
+    "must_ask": [
+      {
+        "keywords": [
+          "Hib vaccine",
+          "vaccination status"
+        ],
+        "domains": ["pmh"],
+        "say": "Has your son received all his routine childhood vaccines, including the Hib vaccine?",
+        "objective": "Ask about vaccination status directly"
+      },
+      {
+        "keywords": [
+          "tripod position",
+          "drooling"
+        ],
+        "domains": ["associated_symptoms"],
+        "say": "Does he prefer to sit up and lean forward, and is he drooling more than usual?",
+        "objective": "Characterize the positioning and drooling"
+      },
+      {
+        "keywords": ["rapid onset"],
+        "domains": ["associated_symptoms"],
+        "say": "How quickly did these symptoms come on \u2014 hours or days?",
+        "objective": "Ask about the speed of onset"
+      },
+      {
+        "keywords": ["muffled voice"],
+        "domains": ["associated_symptoms"],
+        "say": "Does his voice sound muffled or different, like he has something in his mouth?",
+        "objective": "Screen for voice change"
+      },
+      {
+        "keywords": [
+          "no bedside exam",
+          "operating room airway team"
+        ],
+        "domains": ["expectations"],
+        "say": "We will not look in his throat here \u2014 we need to take him straight to the operating room where the airway team is ready.",
+        "objective": "Explain why we will not examine the throat now"
+      }
+    ],
+    "one_liner": "Unvaccinated 4-year-old boy with rapid-onset high fever, drooling, stridor, and tripod positioning.",
+    "diagnosis": "Acute bacterial epiglottitis",
+    "differentials": [
+      "Croup (viral laryngotracheobronchitis)",
+      "Bacterial tracheitis",
+      "Retropharyngeal abscess",
+      "Foreign body aspiration"
+    ]
+  },
+  "kmle_cpx": {
+    "presentation": {
+      "grader_notes": [
+        "Centor(McIsaac) 기준(발열, 기침 없음, 앞목 림프절 압통·부기, 편도 삼출물·부기, 나이)으로 연쇄상구균 인두염 가능성을 평가하고, 중간 이상이면 신속항원검사나 인후배양으로 확인한 뒤 항생제를 쓴다.",
+        "A군 연쇄상구균 인두염은 페니실린 또는 아목시실린 10일 복용이 1차 치료이며, 류마티스열 예방을 위해 끝까지 복용하게 한다.",
+        "전염성 단핵구증이 의심되면 혈구검사(림프구 증가, 이형 림프구), 간기능검사, 이종친화항체 또는 EBV 항체 검사를 하고, 아목시실린은 발진을 일으킬 수 있어 피한다.",
+        "침 흘림, 흡기 천명, 웅얼거리는 목소리, 개구 장애가 있으면 후두개염이나 편도주위농양을 의심해 기도 확보를 우선하고 이비인후과 응급 평가(농양 배농)를 한다.",
+        "고위험 성접촉 뒤 발열, 인두염, 발진이 있으면 급성 HIV 감염을 생각해 HIV 항원·항체 검사를 하고 필요하면 HIV RNA 검사를 추가한다."
+      ],
+      "education": [
+        {
+          "say": "물을 자주 드시고 푹 쉬세요. 아플 때는 해열진통제를 드시고 따뜻한 소금물로 가글하셔도 좋아요.",
+          "id": "symptomatic",
+          "text": "충분한 수분, 휴식, 해열진통제, 따뜻한 소금물 가글"
+        },
+        {
+          "conditional": true,
+          "say": "세균 때문이라면 항생제를 좋아져도 처방된 기간 동안 끝까지 드셔야 하고, 바이러스라면 항생제는 효과가 없습니다.",
+          "id": "antibiotic_use",
+          "text": "세균성이면 처방 항생제를 끝까지 복용, 바이러스성이면 항생제가 필요 없음을 설명"
+        },
+        {
+          "conditional": true,
+          "say": "비장이 커져 있을 수 있어서 몇 주 동안은 격한 운동이나 몸싸움하는 운동은 피하세요.",
+          "id": "mono_sports",
+          "text": "전염성 단핵구증이면 수 주간 격한 운동·접촉 운동 피하기"
+        },
+        {
+          "say": "숨쉬기 힘들거나 침도 못 삼키고 입이 잘 안 벌어지면 바로 응급실로 오세요.",
+          "id": "warning_signs",
+          "text": "숨쉬기 힘들거나 침을 못 삼키거나 입이 안 벌어지면 즉시 오도록 안내",
+          "key": true
+        }
+      ],
+      "case_ids": [
+        "id_038",
+        "peds_033",
+        "ent_024",
+        "id_020",
+        "ent_002",
+        "ent_033",
+        "peds_001",
+        "peds_039",
+        "id_042"
+      ],
+      "door_complaint": "목이 아프다고",
+      "id": "sore_throat",
+      "history": [
+        {
+          "say": "언제부터 목이 아프셨어요? 점점 심해지고 있어요?",
+          "id": "onset",
+          "text": "시작 시기와 경과"
+        },
+        {
+          "say": "얼마나 아프세요? 양쪽이 비슷하게 아파요, 한쪽이 특히 심해요?",
+          "id": "severity_side",
+          "text": "통증 정도, 한쪽이 특히 심한지",
+          "tags": ["deep"]
+        },
+        {
+          "say": "침이나 물을 삼키기도 힘드세요? 삼키지 못해서 침을 흘리시나요?",
+          "id": "swallowing_drooling",
+          "text": "삼킬 때 통증, 물·침도 못 삼키는지, 침 흘림",
+          "key": true,
+          "tags": ["deep"]
+        },
+        {
+          "say": "숨쉬기 힘들거나 숨쉴 때 쌕쌕 소리가 나세요? 목소리가 입에 뭘 물고 말하는 것처럼 변했어요?",
+          "id": "breathing_voice",
+          "text": "숨쉬기 힘듦, 숨쉴 때 나는 소리, 목소리 변화(웅얼거리는 목소리)",
+          "key": true,
+          "tags": ["deep"]
+        },
+        {
+          "say": "입을 크게 벌리기 힘드세요?",
+          "id": "trismus",
+          "text": "입 벌리기 어려움",
+          "key": true,
+          "tags": ["deep"]
+        },
+        {
+          "say": "열이 나세요? 몇 도까지 올랐어요?",
+          "id": "fever",
+          "text": "발열",
+          "tags": [
+            "bacterial",
+            "viral"
+          ]
+        },
+        {
+          "say": "기침이나 콧물, 코막힘도 있으세요?",
+          "id": "cough_rhinorrhea",
+          "text": "기침, 콧물, 코막힘, 결막염",
+          "tags": [
+            "viral",
+            "bacterial"
+          ]
+        },
+        {
+          "say": "목 옆이 붓거나 만지면 아픈 데가 있으세요?",
+          "id": "neck_swelling",
+          "text": "목 림프절 부기와 통증",
+          "tags": [
+            "bacterial",
+            "viral"
+          ]
+        },
+        {
+          "say": "몸에 발진이 올라오지는 않았어요?",
+          "id": "rash",
+          "text": "피부 발진(사포 같은 발진 등)",
+          "tags": [
+            "bacterial",
+            "viral"
+          ]
+        },
+        {
+          "say": "많이 피곤하고 기운이 없으세요? 왼쪽 윗배가 아프지는 않으세요?",
+          "id": "fatigue_abdomen",
+          "text": "심한 피로, 왼쪽 윗배 통증",
+          "tags": ["viral"]
+        },
+        {
+          "say": "귀까지 아프지는 않으세요?",
+          "id": "ear_pain",
+          "text": "귀로 뻗치는 통증",
+          "tags": ["deep"]
+        },
+        {
+          "say": "가족이나 학교, 직장에 비슷하게 아픈 사람이 있어요?",
+          "id": "sick_contacts",
+          "text": "주변(가족, 학교, 직장)의 비슷한 환자",
+          "tags": [
+            "bacterial",
+            "viral"
+          ]
+        },
+        {
+          "say": "1년에 이렇게 목이 심하게 아픈 게 몇 번 정도 있으세요?",
+          "id": "prior_episodes",
+          "text": "반복되는 인두염·편도염 횟수",
+          "tags": ["bacterial"]
+        },
+        {
+          "say": "속이 쓰리거나 목에 뭔가 걸린 느낌이 들고 헛기침을 자주 하세요?",
+          "id": "chronic_throat",
+          "text": "속쓰림, 목 이물감, 헛기침(만성일 때)",
+          "tags": ["noninfectious"]
+        },
+        {
+          "conditional": true,
+          "say": "진료에 필요해서 누구에게나 여쭤보는 건데요, 최근에 새로운 분과 성관계나 구강성교가 있으셨어요?",
+          "id": "sexual_history",
+          "text": "민감한 질문임을 양해 구한 뒤 구강성교, 새 파트너",
+          "tags": [
+            "viral",
+            "bacterial"
+          ]
+        },
+        {
+          "conditional": true,
+          "say": "예방접종은 제때 다 맞았나요? 면역이 약해지는 병이나 약이 있나요?",
+          "id": "immune_vaccine",
+          "text": "면역저하, 예방접종 여부(소아)",
+          "tags": ["deep"]
+        },
+        {
+          "say": "항생제나 다른 약에 알레르기가 있으세요?",
+          "id": "drug_allergy",
+          "text": "약물 알레르기(특히 페니실린)"
+        }
+      ],
+      "physical_exam": [
+        {
+          "say": "체온과 맥박, 호흡, 산소포화도를 먼저 확인하겠습니다.",
+          "id": "vitals",
+          "text": "체온, 맥박, 호흡수, 산소포화도 확인"
+        },
+        {
+          "say": "입을 크게 벌리고 '아' 해 보세요. 혀를 살짝 누르고 목 안을 보겠습니다.",
+          "id": "oropharynx",
+          "text": "설압자로 편도 비대·삼출물, 목젖 치우침, 연구개 부기 확인",
+          "key": true
+        },
+        {
+          "conditional": true,
+          "say": "숨쉬기 편한 자세 그대로 앉아 계세요. 입 안을 억지로 보지 않겠습니다.",
+          "id": "airway_caution",
+          "text": "후두개염이 의심되면 설압자 검사를 하지 않고 편한 자세를 유지시킨다"
+        },
+        {
+          "say": "목 옆 림프샘을 만져 보겠습니다.",
+          "id": "neck_nodes",
+          "text": "앞목·뒷목 림프절 촉진"
+        },
+        {
+          "conditional": true,
+          "say": "피부에 발진이 있는지 보겠습니다.",
+          "id": "skin",
+          "text": "발진 확인"
+        },
+        {
+          "conditional": true,
+          "say": "누우세요. 왼쪽 윗배를 만져 보겠습니다.",
+          "id": "spleen",
+          "text": "비장 비대 촉진"
+        }
+      ],
+      "title": "목이 아파요",
+      "category": "이비인후",
+      "english_title": "Sore throat",
+      "differential_groups": [
+        {
+          "examples": [
+            "감기(바이러스 상기도감염)",
+            "인플루엔자",
+            "전염성 단핵구증",
+            "급성 HIV 감염"
+          ],
+          "label": "바이러스 인두염",
+          "key": "viral"
+        },
+        {
+          "examples": [
+            "A군 연쇄상구균 인두염",
+            "성홍열",
+            "임균 인두염"
+          ],
+          "label": "세균 인두염",
+          "key": "bacterial"
+        },
+        {
+          "examples": [
+            "편도주위농양",
+            "급성 후두개염",
+            "인두후농양",
+            "루드비히 안기나"
+          ],
+          "label": "심부 감염/기도 응급",
+          "key": "deep"
+        },
+        {
+          "examples": [
+            "인후두 역류",
+            "후비루(알레르기 비염)",
+            "흡연·건조한 공기 자극"
+          ],
+          "label": "비감염",
+          "key": "noninfectious"
+        }
+      ]
+    },
+    "common": {
+      "patient_names": {
+        "surnames": [
+          "김",
+          "김",
+          "김",
+          "김",
+          "이",
+          "이",
+          "이",
+          "박",
+          "박",
+          "최",
+          "정",
+          "강",
+          "조",
+          "윤",
+          "장",
+          "임",
+          "한",
+          "오",
+          "서",
+          "신",
+          "권",
+          "황",
+          "안",
+          "송",
+          "류",
+          "홍",
+          "전",
+          "고",
+          "문",
+          "양",
+          "손",
+          "배",
+          "백",
+          "허",
+          "남",
+          "심",
+          "노",
+          "하"
+        ],
+        "female": {
+          "middle": [
+            "미경",
+            "경희",
+            "은숙",
+            "미숙",
+            "정희",
+            "현숙",
+            "영미",
+            "선영",
+            "미영",
+            "은희",
+            "혜경",
+            "정미"
+          ],
+          "elder": [
+            "순자",
+            "영자",
+            "정자",
+            "영숙",
+            "옥순",
+            "말순",
+            "춘자",
+            "명자",
+            "정숙",
+            "영순",
+            "순옥",
+            "복순"
+          ],
+          "teen": [
+            "서연",
+            "민서",
+            "지민",
+            "수빈",
+            "예은",
+            "하은",
+            "윤서",
+            "지우",
+            "채원",
+            "서현",
+            "유나",
+            "가은"
+          ],
+          "adult": [
+            "지영",
+            "수진",
+            "은지",
+            "혜진",
+            "민정",
+            "지현",
+            "유진",
+            "소연",
+            "지은",
+            "수정",
+            "은영",
+            "예진"
+          ],
+          "child": [
+            "서윤",
+            "하윤",
+            "지아",
+            "서아",
+            "하린",
+            "아린",
+            "지유",
+            "이서",
+            "채아",
+            "수아",
+            "윤슬",
+            "다인"
+          ]
+        },
+        "male": {
+          "middle": [
+            "성호",
+            "정훈",
+            "상훈",
+            "성민",
+            "재훈",
+            "동욱",
+            "준호",
+            "영민",
+            "성진",
+            "태호",
+            "창민",
+            "민철"
+          ],
+          "elder": [
+            "영수",
+            "영호",
+            "영철",
+            "상철",
+            "정수",
+            "종수",
+            "병철",
+            "만수",
+            "용수",
+            "광수",
+            "성수",
+            "기철"
+          ],
+          "teen": [
+            "민준",
+            "서준",
+            "예준",
+            "주원",
+            "지호",
+            "준서",
+            "건우",
+            "현준",
+            "유찬",
+            "태민",
+            "승우",
+            "시후"
+          ],
+          "adult": [
+            "민수",
+            "지훈",
+            "현우",
+            "동현",
+            "준영",
+            "성현",
+            "재현",
+            "우진",
+            "상민",
+            "진호",
+            "승현",
+            "민재"
+          ],
+          "child": [
+            "도윤",
+            "이안",
+            "하준",
+            "시우",
+            "은우",
+            "선우",
+            "유준",
+            "로운",
+            "서진",
+            "도하",
+            "이준",
+            "지안"
+          ]
+        }
+      },
+      "door_card": {
+        "places": {
+          "emergency": "응급실",
+          "ward": "병동",
+          "outpatient": "외래"
+        },
+        "notes": [
+          "환자가 호소하는 증상은 하나일 수도, 여러 개일 수도 있습니다.",
+          "문제를 읽는 시간도 제한시간에 포함됩니다.",
+          "활력징후는 문제에 적힌 값을 사용합니다."
+        ],
+        "title": "문제 (제한시간 {minutes}분)",
+        "task_intro": "응시자는 이 환자에게",
+        "task_stems": {
+          "education": "추정진단과 향후 계획을 환자와 논의하",
+          "history": "증상과 관련한 병력을 청취하",
+          "physical_exam": "증상과 관련한 신체진찰을 시행하"
+        }
+      },
+      "education": [
+        {
+          "say": "혹시 걱정되는 병이 있으세요?",
+          "id": "ice_check",
+          "text": "환자가 걱정하는 병이나 생각(ICE)을 확인한다"
+        },
+        {
+          "say": "지금 소변볼 때 불편하신 건 ~일 가능성이 가장 높습니다. 왜냐하면 ~",
+          "id": "explain_likely_dx",
+          "text": "가장 가능성이 높은 진단을 환자의 소견과 연결해 쉬운 말로 설명한다"
+        },
+        {
+          "say": "걱정하신 ~은 지금 소견으로 볼 때 가능성이 낮습니다.",
+          "id": "explain_ddx",
+          "text": "감별해야 할 다른 질환과 가능성을 설명하고, 환자의 걱정에 답한다"
+        },
+        {
+          "say": "우선 ~ 검사를 해서 어느 쪽에 가까운지 확인하겠습니다.",
+          "id": "explain_tests",
+          "text": "필요한 검사와 그 목적을 설명한다"
+        },
+        {
+          "say": "우선 필요한 치료는 ~입니다. 왜냐하면 ~",
+          "id": "explain_treatment",
+          "text": "치료 계획과 그 이유를 설명한다"
+        },
+        {
+          "say": "~한 증상이 생기면 바로 다시 오세요.",
+          "id": "self_care",
+          "text": "생활습관 교육과 다시 와야 하는 경고 증상을 알려 준다"
+        },
+        {
+          "say": "말씀드린 검사나 치료가 지금 가능하신가요?",
+          "id": "feasibility",
+          "text": "제안한 검사나 치료가 지금 가능한지 환자의 상황을 확인한다"
+        },
+        {
+          "say": "궁금하신 점 있으면 물어보세요.",
+          "id": "questions",
+          "text": "궁금한 점을 물어볼 기회를 준다"
+        },
+        {
+          "say": "그럼 검사 결과를 보고 다시 설명드리겠습니다.",
+          "id": "closing",
+          "text": "진료를 정리하고 다음 단계(검사, 재방문)를 안내하며 마무리한다"
+        }
+      ],
+      "history_before": [
+        {
+          "say": "어디가 불편해서 오셨어요?",
+          "id": "open_question",
+          "text": "개방형 질문으로 방문 이유를 묻는다"
+        },
+        {
+          "say": "그 밖에 또 불편하신 데는 없으세요?",
+          "id": "agenda",
+          "text": "다른 불편한 점이 있는지 확인하고 오늘 다룰 문제를 정한다"
+        }
+      ],
+      "physical_exam_before": [
+        {
+          "say": "지금부터 진찰을 하려고 합니다. 괜찮으시겠어요?",
+          "id": "pe_consent",
+          "text": "진찰할 부위와 방법을 설명하고 동의를 구한다"
+        },
+        {
+          "say": "손을 먼저 씻겠습니다.",
+          "id": "hand_hygiene",
+          "text": "진찰 전에 손을 씻는다(손 위생을 말로 알린다)"
+        },
+        {
+          "say": "필요한 부위만 보고 바로 가려 드릴게요.",
+          "id": "privacy",
+          "text": "노출 부위를 최소화하고 가려 주는 등 사생활을 배려한다"
+        }
+      ],
+      "physical_exam_after": [{
+        "say": "진찰해 보니 ~ 부위에 누를 때 통증이 있었습니다.",
+        "id": "pe_summary",
+        "text": "신체진찰 결과를 환자에게 요약해 설명한다"
+      }],
+      "ppi": [
+        {
+          "description": "열린 질문과 닫힌 질문을 알맞게 쓰고, 한 번에 하나씩 묻고, 대답할 시간을 주며 호응하고 확인하면서 들었다. 쉬운 말로 물었고 오늘 다룰 문제를 함께 정했다.",
+          "id": "efficient_listening",
+          "text": "효율적으로 묻고 잘 들어 주었다"
+        },
+        {
+          "description": "환자가 무엇 때문이라고 생각하는지, 무엇이 걱정인지, 무엇을 바라는지, 증상이 일상에 주는 영향과 감정을 물어서 알아냈다.",
+          "id": "patient_perspective",
+          "text": "환자의 생각과 배경을 알아냈다"
+        },
+        {
+          "description": "쉬운 말로 꼭 필요한 정보를 설명하고, 의견과 선택지를 말하고, 이해했는지 확인하며 질문할 기회를 주었다.",
+          "id": "clear_explanation",
+          "text": "이해하기 쉽게 설명했다",
+          "requires": "education"
+        },
+        {
+          "description": "편안하게 시작하고, 공감과 지지를 말로 표현하고, 판단하지 않고 존중하는 태도로 신뢰를 주었다. 민감한 질문 전에는 양해를 구했다.",
+          "id": "rapport",
+          "text": "좋은 유대관계를 만들려고 했다"
+        },
+        {
+          "description": "논리적인 순서로 진행하고 시간을 관리했으며, 중간중간 요약하고 다음에 할 일을 미리 알려 주었다.",
+          "id": "structure",
+          "text": "면담을 체계적으로 이끌었다"
+        },
+        {
+          "description": "진찰 전 손 위생과 설명·동의, 노출 최소화와 가림, 진찰 중 환자의 안전과 편안함을 챙겼다.",
+          "id": "exam_attitude",
+          "text": "신체진찰 태도가 좋았다",
+          "requires": "physical_exam"
+        }
+      ],
+      "clinical_content": [
+        {
+          "description": "학생이 환자에게 말한 가장 가능성 높은 진단이 증례의 실제 진단과 맞는가.",
+          "id": "diagnosis",
+          "text": "추정진단"
+        },
+        {
+          "description": "증상에 맞는 중요한 감별진단을 떠올리고, 놓치면 위험한 질환을 배제하려 했는가.",
+          "id": "differential",
+          "text": "감별진단"
+        },
+        {
+          "description": "진단과 감별에 필요한 검사를 적절히 제시했는가(불필요하거나 해로운 검사 없이).",
+          "id": "workup",
+          "text": "검사 계획"
+        },
+        {
+          "description": "초기 치료, 생활 교육, 추적·의뢰 계획이 현재 표준 진료에 맞는가.",
+          "id": "treatment",
+          "text": "치료 계획"
+        }
+      ],
+      "ppi_levels": [
+        "미흡",
+        "보통",
+        "우수",
+        "아주 우수"
+      ],
+      "title": "CPX 공통 채점 항목",
+      "weights": {
+        "education": 15,
+        "clinical_content": 20,
+        "ppi": 15,
+        "history": 30,
+        "physical_exam": 15,
+        "opening": 5
+      },
+      "section_order": [
+        "opening",
+        "history",
+        "physical_exam",
+        "education",
+        "clinical_content",
+        "ppi"
+      ],
+      "section_labels": {
+        "education": "환자교육·마무리",
+        "clinical_content": "진단·계획 (의학 내용)",
+        "ppi": "환자-의사 관계 (PPI)",
+        "history": "병력청취",
+        "physical_exam": "신체진찰",
+        "opening": "면담 시작"
+      },
+      "opening": [
+        {
+          "say": "안녕하세요? 성함이 어떻게 되세요?",
+          "id": "greet_identify",
+          "text": "인사하고 환자 이름을 확인한다"
+        },
+        {
+          "say": "저는 학생의사 OOO입니다. 지금부터 진료를 해도 괜찮으시겠어요?",
+          "id": "self_intro_consent",
+          "text": "학생의사라고 자기소개하고 진료에 동의를 구한다"
+        },
+        {
+          "say": "불편하시면 언제든 바로 말씀해 주세요.",
+          "id": "comfort",
+          "text": "편안한 분위기를 만들고, 불편하면 바로 말하도록 안내한다"
+        }
+      ],
+      "schema_version": 2,
+      "history_after": [
+        {
+          "say": "정리해 보면, ~ 때문에 오셨고 ~ 하시다는 거죠?",
+          "id": "mid_summary",
+          "text": "주 증상을 중간 요약해 환자에게 확인받는다"
+        },
+        {
+          "say": "이전에 진단받거나 치료받은 병이 있으세요? 수술받으신 적은요?",
+          "id": "pmh",
+          "text": "과거력(진단받은 병, 입원·수술 경험)을 묻는다"
+        },
+        {
+          "say": "지금 드시는 약이나 영양제가 있으세요?",
+          "id": "medication",
+          "text": "현재 복용 중인 약(처방약, 일반약, 건강보조식품)을 묻는다"
+        },
+        {
+          "say": "술이나 담배는 하세요? 하시는 일은요?",
+          "id": "social",
+          "text": "관련 사회력(음주, 흡연, 직업, 생활습관)을 묻는다"
+        },
+        {
+          "say": "가족 중에 비슷한 병을 앓은 분이 있으세요?",
+          "id": "family",
+          "text": "관련 가족력을 묻는다"
+        },
+        {
+          "applies": "female_reproductive_age",
+          "say": "마지막 생리는 언제였어요? 혹시 임신 가능성이 있으세요?",
+          "id": "womens_history",
+          "text": "마지막 월경일과 임신 가능성을 확인한다"
+        }
+      ],
+      "ppi_scale": 4,
+      "disclaimer": "이 채점표는 앱이 자체적으로 만든 연습용 기준입니다. 한국보건의료인국가시험원의 공식 채점표(비공개)가 아니며, 공개된 시험 안내(문제 양식, 환자-의사관계 평가 영역)를 참고해 구성했습니다. 학교나 실제 시험과 다를 수 있습니다.",
+      "station_minutes": 12
+    },
+    "speaker": "",
+    "scope": "full",
+    "patient_name": "신이안",
+    "door_complaint": "열이 나고 목이 아파서 침을 흘린다고",
+    "maneuvers": [
+      {
+        "ko": "전신 상태 관찰",
+        "en": "General appearance",
+        "triggers_en": [
+          "general appearance",
+          "look at you overall"
+        ],
+        "id": "general_inspection",
+        "triggers_ko": [
+          "전신 상태",
+          "안색",
+          "얼굴색",
+          "겉모습"
+        ]
+      },
+      {
+        "ko": "활력징후 측정",
+        "en": "Vital signs",
+        "triggers_en": [
+          "vital signs",
+          "blood pressure",
+          "check your pulse",
+          "temperature",
+          "oxygen saturation"
+        ],
+        "id": "vital_signs",
+        "triggers_ko": [
+          "활력징후",
+          "혈압",
+          "맥박",
+          "체온",
+          "호흡수",
+          "산소포화도"
+        ]
+      },
+      {
+        "ko": "코·입·인두 진찰",
+        "en": "Nose, mouth and throat examination",
+        "triggers_en": [
+          "open your mouth",
+          "say ah",
+          "look in your throat",
+          "tonsil",
+          "look in your nose"
+        ],
+        "id": "nose_throat_exam",
+        "triggers_ko": [
+          "입을 벌",
+          "아 해",
+          "아- 해",
+          "목젖",
+          "편도",
+          "인두",
+          "목구멍",
+          "콧속",
+          "코 안",
+          "구강"
+        ]
+      },
+      {
+        "ko": "목 림프절 촉진",
+        "en": "Neck lymph nodes",
+        "triggers_en": [
+          "lymph node",
+          "glands in your neck",
+          "feel your neck"
+        ],
+        "id": "neck_lymph_nodes",
+        "triggers_ko": [
+          "림프절",
+          "임파선",
+          "목을 만",
+          "목 옆을 만",
+          "목을 눌"
+        ]
+      },
+      {
+        "ko": "가슴 시진·촉진",
+        "en": "Chest inspection and palpation",
+        "triggers_en": [
+          "chest wall",
+          "press on your chest",
+          "chest expansion"
+        ],
+        "id": "chest_inspection_palpation",
+        "triggers_ko": [
+          "가슴을 눌",
+          "가슴 벽",
+          "흉벽",
+          "가슴을 보"
+        ]
+      },
+      {
+        "ko": "폐 청진",
+        "en": "Lung auscultation",
+        "triggers_en": [
+          "listen to your lungs",
+          "breathe in deeply",
+          "breath sounds",
+          "listen to your chest"
+        ],
+        "id": "lung_auscultation",
+        "triggers_ko": [
+          "숨소리",
+          "폐 소리",
+          "호흡음",
+          "폐 청진",
+          "숨을 크게",
+          "숨 크게"
+        ]
+      },
+      {
+        "ko": "심장 청진",
+        "en": "Heart auscultation",
+        "triggers_en": [
+          "listen to your heart",
+          "heart sounds",
+          "murmur"
+        ],
+        "id": "heart_auscultation",
+        "triggers_ko": [
+          "심장 소리",
+          "심음",
+          "심장 청진",
+          "심잡음",
+          "잡음"
+        ]
+      },
+      {
+        "ko": "간·비장 촉진",
+        "en": "Liver and spleen palpation",
+        "triggers_en": [
+          "feel your liver",
+          "spleen"
+        ],
+        "id": "liver_spleen_palpation",
+        "triggers_ko": [
+          "간을 만",
+          "간 촉진",
+          "비장",
+          "지라"
+        ]
+      },
+      {
+        "ko": "피부 진찰",
+        "en": "Skin examination",
+        "triggers_en": [
+          "look at the rash",
+          "look at your skin",
+          "look at the lesion",
+          "look at the mole"
+        ],
+        "id": "skin_exam",
+        "triggers_ko": [
+          "피부",
+          "발진",
+          "병변",
+          "점을 보",
+          "상처를 보",
+          "두드러기를 보",
+          "부위를 보"
+        ]
+      }
+    ],
+    "sheet_results": []
+  },
+  "concerns": "parents worried child is choking and will stop breathing",
+  "difficulty": "advanced",
+  "clinical_knowledge": {
+    "core_concepts": [
+      "Prompt recognition and structured assessment of Acute bacterial epiglottitis is essential for guiding targeted diagnostic workup and clinical decision-making.",
+      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Standard management emphasizes STAT pediatric airway emergency with immediate multidisciplinary airway team mobilization and controlled airway management in the operating room, adapted to individual patient risk factors and clinical severity.",
+      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+    ],
+    "common_misconceptions": [
+      "Assuming that an atypical or mild presentation rules out Acute bacterial epiglottitis.",
+      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
+      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
+      "Misattributing symptoms exclusively to Croup (viral laryngotracheobronchitis) without completing a comprehensive diagnostic workup."
+    ],
+    "source_refs": [{
+      "title": "American Academy of Pediatrics (AAP) Clinical Practice Guidelines",
+      "url": "https://publications.aap.org/pediatrics/pages/guidelines"
+    }],
+    "topic": "Acute bacterial epiglottitis evaluation and management",
+    "management_principles": [
+      "STAT pediatric airway emergency requiring immediate multidisciplinary airway team mobilization and controlled airway management in the operating room",
+      "Immediately mobilize multidisciplinary airway team (Pediatric Anesthesiology, Pediatric ENT, and PICU)",
+      "Transfer child immediately to the operating room with parents present to minimize anxiety"
+    ],
+    "dangerous_errors": [
+      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
+      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
+      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
+      "Ignoring critical warning signs such as: Drooling."
+    ],
+    "diagnostic_clues": [
+      "Chief Complaint: acute high fever, severe sore throat, drooling, inspiratory stridor, and tripod positioning (Epiglottitis)",
+      "Key HPI features: 4M brought by parents to emergency department due to rapid onset over 6 hours of high fever (39.8C), severe sore throat, difficulty swallowing, and noisy breathing. Parents report child refuses to lie down, refuses all oral fluids, and sits leaning forward with neck hyperextended while drooling constantly. Unvaccinated due to parental vaccine refusal.",
+      "Objective/Exam findings: Vitals: HR 148, RR 42, Temp 39.8C, SpO2 91% on room air. Child appears toxic, anxious, and exhausted, sitting upright leaning forward on arms with chin jutting out (tripod position) with mouth open and pooling of saliva. Marked inspiratory stridor and suprasternal retractions. CRITICAL CLINICAL MANDATE: DO NOT ATTEMPT INTRAORAL TONGUE BLADE INSPECTION OR AGITATE CHILD (prolonged examination can trigger sudden complete laryngospasm and total airway arrest). Lateral neck radiograph (if safely obtained without moving child from upright posture) reveals a swollen, enlarged, cherry-red epiglottis projecting into the hypopharynx ('Thumbprint Sign') with loss of the normal vallecular air space.",
+      "Relevant background/PMH: Unvaccinated infant/childhood immunizations (missed Haemophilus influenzae type b conjugate vaccine)"
+    ],
+    "boundaries_and_exceptions": [
+      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
+      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+    ]
+  },
+  "system": "pediatrics",
+  "chief_complaint": "acute high fever, severe sore throat, drooling, inspiratory stridor, and tripod positioning (Epiglottitis)",
+  "medications": "None",
+  "patient_name": "Master Adams",
+  "session_mode": "kmle_cpx",
+  "sp_script": {
+    "exam": [
+      {
+        "response": "none",
+        "finding": "Blood pressure is 100/65 mmHg, heart rate is 148 beats per minute, respiratory rate is 42 breaths per minute, temperature is 39.8°C, and oxygen saturation is 91% on room air.",
+        "maneuver": "vital_signs"
+      },
+      {
+        "response": "none",
+        "finding": "Child appears toxic, anxious, and exhausted, sitting upright and leaning forward in a tripod position with neck hyperextended, mouth open, and saliva drooling continuously.",
+        "maneuver": "general_inspection"
+      },
+      {
+        "response": "none",
+        "finding": "Intraoral inspection with a tongue depressor is strictly deferred to avoid triggering complete laryngospasm and fatal airway obstruction.",
+        "maneuver": "nose_throat_exam"
+      },
+      {
+        "response": "pain",
+        "finding": "Palpation of the anterior neck reveals mild tenderness and small, soft anterior cervical lymph nodes bilaterally without fluctuance or masses.",
+        "maneuver": "neck_lymph_nodes"
+      },
+      {
+        "response": "none",
+        "finding": "Severe suprasternal, intercostal, and subcostal retractions are visible without chest wall deformity or tenderness.",
+        "maneuver": "chest_inspection_palpation"
+      },
+      {
+        "response": "none",
+        "finding": "Auscultation reveals prominent inspiratory stridor transmitted from the upper airway with symmetric, slightly diminished air entry and no wheezing or rales.",
+        "maneuver": "lung_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Marked sinus tachycardia is present with regular rhythm, normal heart sounds, and no murmurs.",
+        "maneuver": "heart_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Skin is flushed, warm, and diaphoretic without petechiae, purpura, or any rash.",
+        "maneuver": "skin_exam"
+      },
+      {
+        "response": "none",
+        "finding": "No hepatomegaly or splenomegaly is palpable, and there is no abdominal tenderness or guarding.",
+        "maneuver": "liver_spleen_palpation"
+      }
+    ],
+    "history": [
+      {
+        "answer": "My four-year-old son suddenly got a burning high fever and severe sore throat today, and now he is drooling and can barely breathe.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started out of nowhere about six hours ago and got worse very quickly. He was completely fine this morning before the high fever and throat pain hit him.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "He clutches his throat and cries whenever he tries to swallow. It hurts all across his throat, not just on one side.",
+        "topic": "Throat pain and location"
+      },
+      {
+        "answer": "He cannot swallow anything at all, not even his own spit, so it constantly pools and drips from his mouth. He refuses to take even a tiny sip of water.",
+        "topic": "Swallowing difficulty and drooling"
+      },
+      {
+        "answer": "He is struggling for every breath and makes a loud, high-pitched squeaking noise every time he breathes in. His breathing is very fast and labored.",
+        "topic": "Breathing difficulty and stridor"
+      },
+      {
+        "answer": "His voice sounds very muffled and thick, as if he is trying to talk with a mouthful of hot food. He barely speaks because talking is too difficult.",
+        "topic": "Voice change"
+      },
+      {
+        "answer": "He insists on sitting straight up and leaning forward on his hands with his chin pushed out. He screams and chokes if we try to lay him down flat.",
+        "topic": "Body posture and positioning"
+      },
+      {
+        "answer": "He can open his mouth fine, and he actually keeps it open to breathe. His jaw is not locked or stiff.",
+        "topic": "Difficulty opening mouth"
+      },
+      {
+        "answer": "He spiked a high fever of 39.8 degrees Celsius about five hours ago. His forehead felt scorching hot, and he was shivering.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, he has no cough, no runny nose, and no stuffy nose. His eyes are not red or runny either.",
+        "topic": "Cough and cold symptoms"
+      },
+      {
+        "answer": "No, he does not have a harsh barking or seal-like cough at all. He does not cough because it is too hard to move air.",
+        "topic": "Barking cough"
+      },
+      {
+        "answer": "No, he was not eating small foods or playing with small toys before this started. This came on with a sudden high fever, not from choking on an object.",
+        "topic": "Foreign body and choking"
+      },
+      {
+        "answer": "I do not see any big lumps on his neck, but he cries and swats our hands away if we try to touch his throat.",
+        "topic": "Neck swelling and tenderness"
+      },
+      {
+        "answer": "No, he does not have any red rash or rough sandpaper feeling on his skin anywhere.",
+        "topic": "Skin rash"
+      },
+      {
+        "answer": "He looks completely exhausted from struggling to breathe, but he has not complained of any belly pain.",
+        "topic": "Fatigue and abdominal pain"
+      },
+      {
+        "answer": "No, he has not complained of his ears hurting, and he has not been pulling at his ears.",
+        "topic": "Referred ear pain"
+      },
+      {
+        "answer": "No one at home has been sick, and his daycare teachers have not mentioned any other sick children.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, he has never had tonsillitis, strep throat, or breathing issues before. He has always been very healthy until today.",
+        "topic": "Previous throat infections"
+      },
+      {
+        "answer": "No, he does not have acid reflux, frequent throat clearing, or chronic heartburn.",
+        "topic": "Reflux and chronic symptoms"
+      },
+      {
+        "answer": "He has not received any routine childhood vaccines because we decided against immunizations. That means he never received the Hib vaccine.",
+        "topic": "Vaccination status"
+      },
+      {
+        "answer": "We are terrified that his airway is closing up completely and that he will stop breathing. We feel helpless watching him gasp for air.",
+        "topic": "Parental fears and concerns"
+      },
+      {
+        "answer": "We thought you would look inside his throat with a stick to see what is blocking it, but please do whatever keeps him breathing safely.",
+        "topic": "Throat examination expectations"
+      },
+      {
+        "answer": "He has no chronic medical conditions, no asthma, and no allergies.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never had an operation and has never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "He does not take any prescription medicines, over-the-counter drugs, or vitamins, and we have not given him anything today.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to any medicines, including penicillin or other antibiotics.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "He was born at full term through a normal delivery without any complications during or after birth.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "He has grown normally and has met all of his physical and speech milestones right on schedule.",
+        "topic": "Growth and development"
+      },
+      {
+        "answer": "He lives in an apartment with both of us, and he attends a neighborhood daycare center three days a week.",
+        "topic": "Daycare and living situation"
+      },
+      {
+        "answer": "Neither of us smokes, and he is never exposed to cigarette smoke at home or anywhere else.",
+        "topic": "Tobacco and smoke exposure"
+      },
+      {
+        "answer": "He is only four years old, so he has never had any alcohol.",
+        "topic": "Alcohol exposure"
+      },
+      {
+        "answer": "There is no family history of immune problems, recurrent lung infections, or early airway diseases.",
+        "topic": "Family medical history"
+      }
+    ],
+    "vitals": {
+      "rr": 42,
+      "spo2": 91,
+      "hr": 148,
+      "temp_c": 39.8,
+      "bp": "100/65"
+    }
+  },
+  "id": "peds_001",
+  "expectations": "want immediate oxygen mask and throat exam to see what is blocking his airway",
+  "social_hx": "Preschooler, attends daycare",
+  "age": 4,
+  "station_minutes": 12,
+  "reference_soap": {
+    "assessment": "Acute Bacterial Epiglottitis with impending total airway obstruction, secondary to Haemophilus influenzae type b (Hib).",
+    "subjective": "4-year-old unvaccinated boy presenting with classic 4 Ds of Acute Epiglottitis: Dysphagia, Drooling, Dysphonia (muffled hot-potato voice), and Distress in tripod posture.",
+    "plan": "STAT pediatric airway emergency: 1. Immediately mobilize multidisciplinary airway team (Pediatric Anesthesiology, Pediatric ENT, and PICU). 2. Transfer child immediately to the operating room with parents present to minimize anxiety. 3. Perform controlled inhalation induction of general anesthesia with sevoflurane in the sitting position, followed by direct laryngoscopy and endotracheal intubation using an ETT 1-2 sizes smaller than normal due to severe supraglottic edema (have emergency rigid bronchoscopy and surgical tracheostomy equipment open at bedside). 4. After secure artificial airway is established in PICU, obtain blood and epiglottic surface cultures, and initiate IV 3rd-generation cephalosporin (IV Ceftriaxone or Cefotaxime) plus IV Vancomycin (for MRSA coverage).",
+    "objective": "Vitals: HR 148, RR 42, Temp 39.8C, SpO2 91% on room air. Child appears toxic, anxious, and exhausted, sitting upright leaning forward on arms with chin jutting out (tripod position) with mouth open and pooling of saliva. Marked inspiratory stridor and suprasternal retractions. CRITICAL CLINICAL MANDATE: DO NOT ATTEMPT INTRAORAL TONGUE BLADE INSPECTION OR AGITATE CHILD (prolonged examination can trigger sudden complete laryngospasm and total airway arrest). Lateral neck radiograph (if safely obtained without moving child from upright posture) reveals a swollen, enlarged, cherry-red epiglottis projecting into the hypopharynx ('Thumbprint Sign') with loss of the normal vallecular air space."
+  }
+}

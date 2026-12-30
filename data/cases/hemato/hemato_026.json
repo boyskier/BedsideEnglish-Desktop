@@ -6,11 +6,11 @@
   "patient_name": "Ms. Ramirez",
   "age": 20,
   "gender": "female",
-  "chief_complaint": "fatigue, pale conjunctivae, and microcytic indices",
-  "hpi_details": "A 20-year-old female presents to the clinic with fatigue, pale conjunctivae, and microcytic indices. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to iron deficiency",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "tiredness for 2 months and looking pale",
+  "hpi_details": "A 20-year-old college student presents with 2 months of gradually worsening tiredness, breathlessness and a pounding heart on stairs, lightheadedness on standing, and poor concentration. Friends and her mother say she looks pale. Her periods last 7 to 8 days; on the first 3 days she soaks a pad every 1 to 2 hours and passes large clots. She often skips breakfast and rarely eats red meat. No black or bloody stools and no easy bruising.",
+  "ideas": "She thinks her exhaustion and pale look are just the result of staying up late studying and skipping meals during exam season.",
+  "concerns": "She is worried she will be too exhausted to pass her upcoming final exams or keep up with her classes.",
+  "expectations": "She hopes to get prescribed some vitamin booster shots or energy supplements so she can power through her school term.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -35,38 +35,41 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Iron Deficiency Anemia evaluation and management",
+    "topic": "Suspected Iron Deficiency Anemia (heavy menstrual bleeding) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Iron Deficiency Anemia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes oral iron repletion (e.g., ferrous sulfate with vitamin C to enhance absorption) and identifying the source of blood loss, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Low hemoglobin with a low MCV and heavy periods is iron deficiency until ferritin says otherwise.",
+      "Iron tablets correct the anemia, but it returns if the heavy bleeding is not treated.",
+      "About one in five adolescents with heavy menstrual bleeding has a bleeding disorder, most often von Willebrand disease or a platelet problem.",
+      "In a young woman with heavy periods and no bowel symptoms, endoscopy is not the first step. Celiac disease and Helicobacter pylori are checked without endoscopy."
     ],
     "diagnostic_clues": [
       "Fatigue with pale conjunctivae",
       "Microcytic red cell indices",
-      "Gradually worsening course without other prior medical history"
+      "Heavy periods for 7 to 8 days with clots and a pad soaked every 1 to 2 hours, and little red meat"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Iron Deficiency Anemia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Anemia of chronic disease without completing a comprehensive diagnostic workup."
+      "\"It is exam stress and lack of sleep.\" She sleeps 7 to 8 hours and is breathless on stairs with a hemoglobin of 9.1 g/dL.",
+      "\"More iron every day works faster.\" One tablet every other day is absorbed better and upsets the stomach less.",
+      "\"Normal ferritin always excludes iron deficiency.\" Inflammation raises ferritin, so read it with transferrin saturation and CRP.",
+      "\"Stop iron as soon as hemoglobin is normal.\" Stores still need about 3 more months."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: GI bleeding symptoms (black stools, blood in stool) in a patient without menorrhagia — needs endoscopic workup."
+      "Giving a vitamin shot and sending her home without asking about her periods.",
+      "Giving iron for months without ferritin, and so missing thalassemia trait.",
+      "Starting an estrogen pill without asking about clots, migraine with aura, and blood pressure.",
+      "Ignoring a failure to respond after 2 to 4 weeks of iron."
     ],
     "management_principles": [
-      "Oral ferrous sulfate with vitamin C to enhance absorption; identify and address the source of blood loss",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Ferritin, transferrin saturation, smear, celiac blood test, and pregnancy test.",
+      "Ferrous sulfate 325 mg every other day, away from coffee and milk.",
+      "Gynecology referral and treatment to reduce the menstrual bleeding.",
+      "Tests for von Willebrand disease and other bleeding disorders.",
+      "CBC in 2 to 4 weeks and iron for about 3 months after hemoglobin is normal."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "IV iron is for intolerance, poor absorption, or bleeding that is faster than tablets can replace.",
+      "In men and in women after menopause, iron deficiency needs endoscopy of the stomach and colon even without symptoms.",
+      "In pregnancy, iron deficiency needs treatment and early contact with Obstetrics."
     ],
     "source_refs": [
       {
@@ -76,25 +79,26 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 20-year-old female presents to the clinic with fatigue, pale conjunctivae, and microcytic indices. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Pale conjunctivae, mild tachycardia. No glossitis or koilonychia noted. Abdominal exam unremarkable with no signs of GI bleeding.",
-    "assessment": "Iron Deficiency Anemia, most likely secondary to chronic blood loss (menstrual or GI) pending further workup.",
-    "plan": "Start oral ferrous sulfate with vitamin C to enhance absorption; identify and address the source of blood loss. Consult specialist if symptoms worsen. Counsel patient on dietary iron intake and adherence."
+    "subjective": "20F with 2 months of worsening fatigue, breathlessness and palpitations on stairs, lightheadedness on standing, feeling cold, and poor concentration. Periods regular every 28 days but last 7-8 days, with a pad soaked every 1-2 hours and large clots on the first 3 days. Skips breakfast, eats ramen or salad, rarely red meat; iced latte every morning. No black or bloody stool, bruising, gum bleeding, fever, weight loss, or bowel problems. No medicines, no allergies. Not sexually active; no contraception; last period 2 weeks ago. No family history of anemia or bleeding. Blames all-nighters, fears failing her finals, and hopes for a vitamin shot.",
+    "objective": "BP 110/70, HR 104, RR 16, SpO2 99%, temperature 36.7°C. Markedly pale conjunctivae and skin, no jaundice. Tongue normal, no spoon nails, no petechiae or bruising. Regular tachycardia without murmur, lungs clear. No enlarged thyroid, nodes, liver, or spleen; abdomen soft. No edema. Labs: hemoglobin 9.1 g/dL (low), MCV 72 fL (low).",
+    "assessment": "Microcytic anemia (hemoglobin 9.1 g/dL, MCV 72 fL) with symptoms in a 20-year-old with heavy periods and low iron intake: probable iron deficiency anemia. Ferritin is still needed to prove it. Heavy menstrual bleeding is the most likely cause and may come from a bleeding disorder such as von Willebrand disease. DDx: thalassemia trait (long-standing low MCV, normal ferritin), anemia of chronic inflammation, celiac disease or Helicobacter pylori reducing iron absorption, bleeding from the gut (no symptoms).",
+    "plan": "1. Blood tests today: CBC with smear, reticulocytes, ferritin, iron, transferrin saturation, and CRP. Ferritin below 45 ng/mL confirms iron deficiency. Add TSH, a pregnancy test (routine with abnormal bleeding), and tissue transglutaminase IgA with total IgA for celiac disease; test for Helicobacter pylori with a stool or breath test. If ferritin is normal, order hemoglobin electrophoresis. 2. Start ferrous sulfate 325 mg (65 mg of iron) by mouth, one tablet every other day in the morning, once the blood is taken. Take it with water or orange juice, at least 1 hour before the latte, tea, milk, or antacids. Vitamin C is optional. Warn her about black stools, nausea, and constipation, and to keep iron tablets away from children. 3. Treat the bleeding now, not only the anemia: refer to Gynecology within 2 to 4 weeks. Options are tranexamic acid 1,300 mg by mouth 3 times a day for up to 5 days during the period (not with a history of blood clots, and never together with a contraceptive that contains estrogen), a hormonal pill after checking migraine with aura, blood pressure, and clot risk, or a levonorgestrel IUD. Pelvic ultrasound if the exam or treatment response is unusual. 4. Test for a bleeding disorder because periods this heavy at her age are a warning sign: PT, aPTT, and von Willebrand factor antigen, activity, and factor VIII. Ask how old she was when the heavy periods began and about bleeding after dental work. 5. Repeat CBC in 2 to 4 weeks; hemoglobin should rise by about 1 g/dL or more. When it is normal, continue iron for about 3 months to refill the stores, then recheck ferritin. If there is no rise, check how she takes it, ongoing bleeding, and absorption; use IV iron if tablets fail or are not tolerated. 6. Refer to Gastroenterology for black or bloody stool, weight loss, bowel symptoms, a positive celiac test, or anemia that returns after her periods are controlled. 7. Food: red meat, chicken, fish, beans, eggs, and iron-fortified cereal, and no skipped breakfast. Food alone will not correct this. A vitamin shot will not help, so explain why. She does not need a transfusion now. 8. Go to the emergency department for fainting, chest pain, breathlessness at rest, or bleeding that soaks a pad or more every hour for 2 hours or longer. Offer a note for the university during finals. Phone the ferritin result within a week."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Iron Deficiency Anemia",
-    "Select appropriate diagnostic workup for Iron Deficiency Anemia",
-    "Implement evidence-based management plan: Oral Ferrous Sulfate, Vitamin C, check source of blood loss"
+    "Take a menstrual history (days, pads, clots) in every young woman with anemia",
+    "Confirm iron deficiency with ferritin and name the differentials for a low MCV",
+    "Treat iron deficiency and the heavy bleeding together, and test for a bleeding disorder"
   ],
   "teaching": {
-    "diagnosis": "Iron Deficiency Anemia",
+    "diagnosis": "Suspected Iron Deficiency Anemia (heavy menstrual bleeding)",
     "one_liner": "Depleted iron stores, usually from chronic blood loss (menstrual or GI), impair hemoglobin production and cause fatigue with microcytic red cells.",
     "differentials": [
       "Anemia of chronic disease",
       "Thalassemia trait"
     ],
     "red_flags": [
-      "GI bleeding symptoms (black stools, blood in stool) in a patient without menorrhagia — needs endoscopic workup"
+      "Black or bloody stools, weight loss, or anemia that returns after periods are controlled — needs endoscopic workup",
+      "Fainting, chest pain, breathlessness at rest, or a pad soaked every hour — same-day emergency care"
     ],
     "must_ask": [
       {
@@ -135,6 +139,209 @@
         "domains": [
           "character"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "110/70",
+      "hr": 104,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I've been feeling completely exhausted lately, and my friends told me I look really pale.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like a total lack of energy and general weakness throughout my body, not like I'm just sleepy or unable to stay awake.",
+        "topic": "Nature of fatigue"
+      },
+      {
+        "answer": "It started about two months ago and has been gradually getting worse over time without any specific trigger.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It's hard to concentrate in my university classes, and even when I sleep in on weekends, I still wake up feeling tired.",
+        "topic": "Daily impact and rest relief"
+      },
+      {
+        "answer": "It gets noticeably worse in the late afternoon and evening after I have been moving around campus all day.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "I sleep seven to eight hours every night without waking up, and my roommate says I do not snore or gasp for air.",
+        "topic": "Sleep quality and snoring"
+      },
+      {
+        "answer": "My mood is fine and I still enjoy spending time with my friends; I have never felt depressed or had thoughts of harming myself.",
+        "topic": "Mood and depressive symptoms"
+      },
+      {
+        "answer": "I feel lightheaded when I stand up quickly, but my bowel movements look completely normal with no black or bloody stools.",
+        "topic": "Dizziness and stool color"
+      },
+      {
+        "answer": "My periods last seven to eight days with very heavy bleeding; on the first three days, I soak through a pad every hour or two and pass large clots.",
+        "topic": "Menstrual flow and duration"
+      },
+      {
+        "answer": "No, I haven't noticed any unusual bruising, and my gums don't bleed when I brush my teeth.",
+        "topic": "Easy bruising or bleeding"
+      },
+      {
+        "answer": "No, I don't have any numbness, tingling, or pins and needles in my hands or feet.",
+        "topic": "Numbness or tingling"
+      },
+      {
+        "answer": "I do feel chilly easily, but my weight has been completely stable and I don't have constipation or dry skin.",
+        "topic": "Cold intolerance and weight changes"
+      },
+      {
+        "answer": "No, I don't feel unusually thirsty and I'm not urinating more often than normal.",
+        "topic": "Excessive thirst or urination"
+      },
+      {
+        "answer": "No, my skin hasn't darkened at all, and my appetite has been normal.",
+        "topic": "Skin darkening and appetite"
+      },
+      {
+        "answer": "No, I don't have itchy skin, metallic taste, or changes in how much urine I pass.",
+        "topic": "Itching or urinary changes"
+      },
+      {
+        "answer": "No fever, no chills, no night sweats, and no unexplained weight loss.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "I get out of breath and feel my heart pounding in my chest whenever I climb the stairs to my classroom.",
+        "topic": "Exertional breathlessness and palpitations"
+      },
+      {
+        "answer": "No, I haven't had any swelling in my legs, ankles, or feet.",
+        "topic": "Leg swelling"
+      },
+      {
+        "answer": "School has been manageable without extreme stress, and I just have one cup of iced latte in the morning.",
+        "topic": "Stress and caffeine intake"
+      },
+      {
+        "answer": "I often skip breakfast, eat ramen or instant salads for lunch, and rarely eat red meat.",
+        "topic": "Dietary habits"
+      },
+      {
+        "answer": "About a month ago, my mother and my friends pointed out that my face and inner eyelids looked unusually pale.",
+        "topic": "Noticing pale appearance"
+      },
+      {
+        "answer": "I just figured I'm completely burned out from pulling all-nighters for my college exams and skipping meals.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm terrified I'll crash and fail my upcoming finals because I can barely keep my eyes open.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could give me a vitamin booster shot or suggest some strong supplements to give me my energy back.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medicines, over-the-counter drugs, or nutritional supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes, e-cigarettes, or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of beer socially about once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I'm a second-year college student living in a campus dormitory with a roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has a history of anemia, bleeding disorders, or bowel problems.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last menstrual period started two weeks ago, and my cycles are usually regular at around twenty-eight days.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I am not taking birth control pills and do not have an intrauterine device.",
+        "topic": "Contraception"
+      },
+      {
+        "answer": "No, I am not currently sexually active, so there is no chance of pregnancy.",
+        "topic": "Pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 110/70 mmHg, heart rate 104 beats/min, respiratory rate 16 breaths/min, body temperature 36.7°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Markedly pale palpebral conjunctivae bilaterally; sclerae are clear and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is pale but moist; tongue shows normal papillae without glossitis or angular cheilitis.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm; normal S1 and S2 with no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended, non-tender throughout; no hepatomegaly, splenomegaly, or palpable mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Pale skin overall; nails are pale without spooning (koilonychia) or capillary refill delay; no petechiae or bruising.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle pitting edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

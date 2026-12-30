@@ -7,12 +7,12 @@
   "age": 22,
   "gender": "female",
   "chief_complaint": "sudden severe pain in my chest, back, and legs",
-  "hpi_details": "22F with a known history of Sickle Cell Disease presents to the ED with extreme, deep, throbbing pain in her chest, lower back, and thighs. It started suddenly 6 hours ago. She has not had a fever or cough. She states this feels like her typical 'pain crises'.",
+  "hpi_details": "22F with sickle cell disease (HbSS) and 6 hours of sudden, constant, deep throbbing pain, 10/10, in her chest, lower back, and both thighs, like her usual pain crises. Sweating and nausea. No fever, cough, breathlessness, pain on breathing in, leg swelling, injury, or weakness. Slept badly and drank little while studying for finals. Ibuprofen at home did not help; in past crises only IV hydromorphone worked. Two or three crises a year, with several admissions.",
   "ideas": "knows it is a sickle cell crisis",
   "concerns": "worried she won't get enough pain medicine fast enough",
   "expectations": "wants IV Dilaudid (hydromorphone)",
   "pmh": "Sickle Cell Disease (HbSS)",
-  "medications": "Hydroxyurea",
+  "medications": "Hydroxyurea daily; folic acid daily; oral contraceptive pill (type not known); ibuprofen today without relief",
   "social_hx": "College student",
   "investigation_events": [
     {
@@ -54,27 +54,37 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Vaso-occlusive Crisis (Sickle Cell)",
+    "topic": "Sickle Cell Vaso-occlusive Crisis evaluation and management",
     "core_concepts": [
-      "Sickled red blood cells occlude microvasculature, causing severe ischemic pain.",
-      "Triggers include stress, cold, dehydration, and infection."
+      "Sickled red cells block small vessels, causing ischemia and inflammation in bone and muscle. Pain is the diagnosis: no blood test proves or excludes a crisis.",
+      "Triggers include dehydration, cold, infection, stress, and poor sleep. Many crises have none.",
+      "Acute chest syndrome often starts 1-3 days into a pain crisis, so lung checks continue after a normal first X-ray."
     ],
     "diagnostic_clues": [
       "Known SCD",
       "Classic diffuse severe bone/muscle pain"
     ],
     "common_misconceptions": [
-      "Labeling patients as 'drug seekers' due to high opioid tolerance and specific requests for strong medications."
+      "\"Asking for hydromorphone by name means drug seeking.\" She knows which treatment has worked. Delay causes harm.",
+      "\"Normal vital signs or a baseline hemoglobin mean mild pain.\" Believe the patient's own pain score.",
+      "\"More IV fluid stops sickling.\" Overhydration can cause pulmonary edema and acute chest syndrome."
     ],
     "dangerous_errors": [
-      "Missing Acute Chest Syndrome (new infiltrate on CXR with fever, chest pain, hypoxemia)."
+      "Making her wait for laboratory results before the first opioid dose.",
+      "Assuming that her chest pain is only a crisis without a chest X-ray and ECG.",
+      "Repeating opioids without checking sedation and breathing.",
+      "Leaving her on an estrogen-containing contraceptive pill."
     ],
     "management_principles": [
-      "Rapid, aggressive IV opioid analgesia, IV hydration, treat underlying triggers."
+      "IV opioid within 60 minutes by her own plan; reassess every 15-30 minutes.",
+      "Chest X-ray and ECG for chest pain.",
+      "Oral fluids or maintenance IV fluid only; oxygen if SpO2 is below 95%.",
+      "Incentive spirometry and clot prevention if admitted.",
+      "Hydroxyurea review with hematology, because she still has 2-3 crises a year."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Stroke signs, sudden fall in hemoglobin, or acute chest syndrome with rising oxygen need requires urgent exchange transfusion.",
+      "One hot, swollen, or very tender bone with fever suggests osteomyelitis, not a simple crisis."
     ],
     "source_refs": [
       {
@@ -84,10 +94,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "22F with HbSS presenting with severe, typical vaso-occlusive crisis pain in chest/back/legs.",
-    "objective": "In severe distress, writhing. HR 110, SpO2 98%. Clear lungs.",
-    "assessment": "Uncomplicated vaso-occlusive crisis.",
-    "plan": "Provide rapid, individualized analgesia using the patient’s established opioid plan when available, assess oxygenation, and give IV or oral fluids only to correct dehydration while avoiding fluid overload. Obtain CBC, reticulocyte count, and focused evaluation for triggers or complications such as infection, acute chest syndrome, or severe anemia."
+    "subjective": "22F with HbSS and 6 hours of sudden 10/10 deep pain in chest, lower back, and both thighs, like her usual crises. Triggers: poor sleep, exam stress, and little fluid. No fever, cough, breathlessness, or neurologic symptoms. Ibuprofen failed; IV hydromorphone has worked before. Takes hydroxyurea, folic acid, and a contraceptive pill. Afraid of delayed pain relief.",
+    "objective": "Severe distress, writhing and sweating. Temp 36.9C, HR 110, BP 126/80, RR 20, SpO2 98% on room air. Mild pallor and faint scleral icterus. Lungs clear, no chest wall tenderness, soft flow murmur. Abdomen soft, no splenomegaly. Calves normal, no focal spinal tenderness. Hemoglobin 8.3 g/dL, near baseline; reticulocytes 11.2%.",
+    "assessment": "Vaso-occlusive pain crisis in HbSS, triggered by poor sleep, stress, and dehydration. Hemoglobin near baseline with a good reticulocyte response, so no aplastic crisis. Because she has chest pain, acute chest syndrome is not excluded until a chest X-ray is done, and it can appear 1-3 days later. Pulmonary embolism is also possible, since sickle cell disease and an estrogen-containing pill both raise clot risk.",
+    "plan": "1. First IV opioid within 60 minutes of arrival, before blood results. Use her individual plan. If there is none, hydromorphone 0.02 mg/kg IV (about 1 mg for 50-60 kg) or morphine 0.1 mg/kg. 2. Reassess pain, sedation, breathing rate, and SpO2 every 15-30 minutes and repeat doses until she says it is controlled. If it is not after about 3 doses, start patient-controlled analgesia and admit. 3. Add acetaminophen 1 g every 6-8 hours, up to 3 g a day, and heat packs. No ketorolac or more ibuprofen until creatinine is normal and pregnancy is excluded. Ondansetron 4 mg if the ECG QT interval is normal, and a laxative with opioids. 4. Chest X-ray and ECG now because of the chest pain; repeat the X-ray for fever, cough, SpO2 below 95%, or a new oxygen need. A new infiltrate is acute chest syndrome: antibiotics, oxygen, transfusion, and hematology at once. CT pulmonary angiography if hypoxia or breathlessness is unexplained. 5. CBC and reticulocytes (done), creatinine, bilirubin, liver tests, LDH, pregnancy test, and type and screen with extended Rh and K matching. No transfusion for pain alone. 6. Encourage drinking. If she cannot drink, IV fluid at no more than maintenance rate; avoid boluses unless she is truly dehydrated. Oxygen only if SpO2 is below 95%. 7. If admitted: incentive spirometry 10 breaths every 2 hours while awake, walking, enoxaparin 40 mg SC daily, and continued hydroxyurea and folic acid unless blood counts are low. 8. Find out which contraceptive pill she takes. Estrogen-containing pills should not be used in sickle cell disease because of stroke and clot risk; change to a progestin-only method without a gap, since hydroxyurea can harm a fetus. 9. Say to her: I believe you, and we will treat your pain now. Home only when pain is controlled on tablets, with a short opioid supply, no driving on opioids, 2-3 liters of fluid a day, a letter for her exams, a written pain plan, and hematology within 1 week. Return at once for fever of 38.5C, cough, breathlessness, severe headache, weakness, or speech trouble."
   },
   "learning_objectives": [
     "Manage sickle cell pain crises effectively and compassionately."
@@ -166,6 +176,212 @@
           "fever",
           "dehydration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "126/80",
+      "hr": 110,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 36.9
+    },
+    "history": [
+      {
+        "answer": "It's my chest, my lower back, my legs. It hurts so bad. It's a sickle cell crisis. Please, I need something for the pain.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It came on abruptly about six hours ago while I was sitting at my desk studying for exams.",
+        "topic": "Onset and initial activity"
+      },
+      {
+        "answer": "Deep in my chest, across my lower back, and down both thighs. It's in my bones, not just one spot.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "It is a terrible, deep, throbbing ache that feels like my bones are being crushed in a vise.",
+        "topic": "Pain character and quality"
+      },
+      {
+        "answer": "It does not travel to my jaw or down my left arm, but it spreads across my lower back and both legs.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It has been severe and continuous for the entire six hours without easing up at all.",
+        "topic": "Duration and persistence"
+      },
+      {
+        "answer": "It is definitely a ten out of ten. It is excruciating.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Nothing helps. It started when I was just sitting, and moving makes it worse.",
+        "topic": "Effect of exertion and rest"
+      },
+      {
+        "answer": "Changing position doesn't help. Breathing in doesn't make it sharper, and pressing on my chest doesn't either.",
+        "topic": "Effect of posture and breathing"
+      },
+      {
+        "answer": "It is not related to eating at all. I haven't had any acid reflux, sour taste, or trouble swallowing.",
+        "topic": "Relation to food and swallowing"
+      },
+      {
+        "answer": "I'm sweaty and sick to my stomach from the pain. I haven't thrown up or felt faint, and I'm not short of breath.",
+        "topic": "Associated symptoms"
+      },
+      {
+        "answer": "No fever, no chills, no cough. No weakness or trouble talking either.",
+        "topic": "Fever, cough, and phlegm"
+      },
+      {
+        "answer": "No, I haven't had a cold, sore throat, runny nose, or body aches recently.",
+        "topic": "Recent viral infection"
+      },
+      {
+        "answer": "Neither leg is swollen, and both thighs hurt equally. I haven't been on any long flights or stuck in bed recently.",
+        "topic": "Leg swelling and immobility"
+      },
+      {
+        "answer": "No, I haven't noticed any rashes, blisters, or skin redness anywhere.",
+        "topic": "Skin rash and blisters"
+      },
+      {
+        "answer": "I am very distressed because of how bad the pain is, but I did not have a panic attack or numbness in my hands.",
+        "topic": "Anxiety and panic feelings"
+      },
+      {
+        "answer": "I don't have high blood pressure, diabetes, or high cholesterol, and I don't smoke.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No heart problems. I get these crises two or three times a year.",
+        "topic": "Previous episodes and cardiac care"
+      },
+      {
+        "answer": "No, I haven't had any injuries, falls, heavy lifting, or hard workouts.",
+        "topic": "Chest trauma and muscle strain"
+      },
+      {
+        "answer": "I've been up late studying for finals. I barely slept, and I hardly drank any water yesterday. That's probably what set it off.",
+        "topic": "Crisis triggers and fluid intake"
+      },
+      {
+        "answer": "Pills never work when it's this bad. In the ER, only IV hydromorphone helps.",
+        "topic": "Prior crisis management"
+      },
+      {
+        "answer": "I know it's a crisis. I'm scared they'll make me wait for pain medicine. Please, I need it through the IV, quickly.",
+        "topic": "Ideas and treatment expectations"
+      },
+      {
+        "answer": "I was diagnosed with sickle cell disease when I was a baby, and that is my only chronic medical condition.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had my gallbladder removed when I was twelve because of gallstones, and I have been admitted several times before for sickle cell pain.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take hydroxyurea and folic acid every day, and my birth control pill. I took ibuprofen earlier, but it did nothing.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any allergies to medications, foods, or latex.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "Both of my parents carry the sickle cell trait, and my younger brother has sickle cell disease. Nobody has early heart disease or blood clots.",
+        "topic": "Family health history"
+      },
+      {
+        "answer": "I am a college student studying biology, and I live in an apartment near campus with two roommates.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I have never smoked cigarettes, used e-cigarettes, or tried recreational drugs.",
+        "topic": "Tobacco and illicit drug use"
+      },
+      {
+        "answer": "I do not drink alcohol at all because I know getting dehydrated can bring on a pain crisis.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "My last period started two weeks ago, and my cycles come every twenty-eight days like clockwork.",
+        "topic": "Menstrual cycle and last period"
+      },
+      {
+        "answer": "I take oral birth control pills every day without missing doses, and there is no chance that I am pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Young female in severe distress, writhing in pain on the stretcher and diaphoretic, with mild mucosal pallor and no jaundice.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 126/80 mmHg, heart rate 110 beats per minute, respiratory rate 20 breaths per minute, oxygen saturation 98% on room air, temperature 36.9°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild conjunctival pallor and faint scleral icterus noted bilaterally.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal without jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest expansion with no deformity, bruising, or reproducible chest wall or costochondral tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant to percussion symmetrically across all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with equal air entry and no crackles, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic with regular rhythm, normal S1 and S2, a soft grade 2/6 systolic ejection flow murmur, and no pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-distended with no tenderness, guarding, rigidity, hepatomegaly, or splenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in bilateral lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calves are supple, symmetric, and non-tender bilaterally with no erythema or palpable cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and diaphoretic with no rashes, petechiae, vesicles, or localized erythema.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal contour without focal midline vertebral spinous process tenderness, though moving causes generalized discomfort.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

@@ -1,0 +1,206 @@
+{
+  "python_source": "app/analysis/learner_profile.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "error_items": [],
+        "max_recurring": 6
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_empty_history",
+      "output_canon": "\"LEARNER ENGLISH PROFILE: No saved corrections yet \u2014 this is an early session. Focus on encouraging fluent output and modeling natural phrasing; don't invent weaknesses.\""
+    },
+    {
+      "args": {
+        "error_items": [
+          {
+            "lapses": 3,
+            "original": "I have headache",
+            "state": "learning",
+            "category": "articles",
+            "key": "k1",
+            "seen_count": 5,
+            "corrected": "I have a headache"
+          },
+          {
+            "lapses": 2,
+            "original": "allergic with",
+            "state": "learning",
+            "category": "prepositions",
+            "key": "k2",
+            "seen_count": 4,
+            "corrected": "allergic to"
+          },
+          {
+            "lapses": 0,
+            "original": "two tablet",
+            "state": "new",
+            "category": "plurals",
+            "key": "k3",
+            "seen_count": 1,
+            "corrected": "two tablets"
+          },
+          {
+            "lapses": 0,
+            "original": "do CT scan",
+            "state": "mastered",
+            "category": "articles",
+            "key": "k4",
+            "seen_count": 6,
+            "corrected": "do a CT scan"
+          },
+          {
+            "lapses": 0,
+            "original": "remove gips",
+            "state": "new",
+            "category": "konglish",
+            "key": "k5",
+            "seen_count": 1,
+            "corrected": "remove the cast"
+          }
+        ],
+        "max_recurring": 6
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_mixed_history",
+      "output_canon": "\"LEARNER ENGLISH PROFILE (from their own saved corrections):\\n- Recurring error types: Articles (a/the), Prepositions, Plural -s, Konglish / literal translation\\n- Corrections that keep recurring:\\n    \\\"I have headache\\\" → \\\"I have a headache\\\"  (relapsed 3×)\\n    \\\"allergic with\\\" → \\\"allergic to\\\"  (relapsed 2×)\\n    \\\"two tablet\\\" → \\\"two tablets\\\"\\n    \\\"remove gips\\\" → \\\"remove the cast\\\"\\n- Already improving / mastered: 1 corrections \u2014 acknowledge progress, don't re-drill these.\\n- This session: prioritize the recurring items above. When the learner repeats one out loud, model the natural phrasing and have them say it again correctly \u2014 one fix at a time.\""
+    },
+    {
+      "args": {
+        "error_items": [
+          {
+            "lapses": 3,
+            "original": "I have headache",
+            "state": "learning",
+            "category": "articles",
+            "key": "k1",
+            "seen_count": 5,
+            "corrected": "I have a headache"
+          },
+          {
+            "lapses": 2,
+            "original": "allergic with",
+            "state": "learning",
+            "category": "prepositions",
+            "key": "k2",
+            "seen_count": 4,
+            "corrected": "allergic to"
+          },
+          {
+            "lapses": 0,
+            "original": "two tablet",
+            "state": "new",
+            "category": "plurals",
+            "key": "k3",
+            "seen_count": 1,
+            "corrected": "two tablets"
+          },
+          {
+            "lapses": 0,
+            "original": "do CT scan",
+            "state": "mastered",
+            "category": "articles",
+            "key": "k4",
+            "seen_count": 6,
+            "corrected": "do a CT scan"
+          },
+          {
+            "lapses": 0,
+            "original": "remove gips",
+            "state": "new",
+            "category": "konglish",
+            "key": "k5",
+            "seen_count": 1,
+            "corrected": "remove the cast"
+          }
+        ],
+        "max_recurring": 2
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_capped_at_two",
+      "output_canon": "\"LEARNER ENGLISH PROFILE (from their own saved corrections):\\n- Recurring error types: Articles (a/the), Prepositions, Plural -s, Konglish / literal translation\\n- Corrections that keep recurring:\\n    \\\"I have headache\\\" → \\\"I have a headache\\\"  (relapsed 3×)\\n    \\\"allergic with\\\" → \\\"allergic to\\\"  (relapsed 2×)\\n- Already improving / mastered: 1 corrections \u2014 acknowledge progress, don't re-drill these.\\n- This session: prioritize the recurring items above. When the learner repeats one out loud, model the natural phrasing and have them say it again correctly \u2014 one fix at a time.\""
+    },
+    {
+      "args": {
+        "error_items": [{
+          "lapses": 0,
+          "original": "do CT scan",
+          "state": "mastered",
+          "category": "articles",
+          "key": "k4",
+          "seen_count": 6,
+          "corrected": "do a CT scan"
+        }],
+        "max_recurring": 6
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_all_mastered",
+      "output_canon": "\"LEARNER ENGLISH PROFILE (from their own saved corrections):\\n- Recurring error types: Articles (a/the)\\n- Already improving / mastered: 1 corrections \u2014 acknowledge progress, don't re-drill these.\\n- This session: prioritize the recurring items above. When the learner repeats one out loud, model the natural phrasing and have them say it again correctly \u2014 one fix at a time.\""
+    },
+    {
+      "args": {
+        "error_items": [
+          {
+            "lapses": 3,
+            "original": "",
+            "state": "learning",
+            "category": "articles",
+            "key": "k1",
+            "seen_count": 5,
+            "corrected": "I have a headache"
+          },
+          {
+            "lapses": 0,
+            "original": "allergic with",
+            "state": "new",
+            "category": "prepositions",
+            "key": "k2",
+            "seen_count": 1,
+            "corrected": "allergic to"
+          }
+        ],
+        "max_recurring": 6
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_blank_pair_skipped",
+      "output_canon": "\"LEARNER ENGLISH PROFILE (from their own saved corrections):\\n- Recurring error types: Articles (a/the), Prepositions\\n- Corrections that keep recurring:\\n    \\\"allergic with\\\" → \\\"allergic to\\\"\\n- This session: prioritize the recurring items above. When the learner repeats one out loud, model the natural phrasing and have them say it again correctly \u2014 one fix at a time.\""
+    },
+    {
+      "args": {
+        "error_items": [
+          {
+            "lapses": 4,
+            "original": "first wins",
+            "state": "learning",
+            "category": "articles",
+            "key": "dup",
+            "seen_count": 9,
+            "corrected": "corrected one"
+          },
+          {
+            "lapses": 0,
+            "original": "second dropped",
+            "state": "new",
+            "category": "plurals",
+            "key": "dup",
+            "seen_count": 1,
+            "corrected": "corrected two"
+          }
+        ],
+        "max_recurring": 6
+      },
+      "fn": "distill",
+      "project": "",
+      "id": "profile_duplicate_key_first_wins",
+      "output_canon": "\"LEARNER ENGLISH PROFILE (from their own saved corrections):\\n- Recurring error types: Articles (a/the), Plural -s\\n- Corrections that keep recurring:\\n    \\\"first wins\\\" → \\\"corrected one\\\"  (relapsed 4×)\\n- This session: prioritize the recurring items above. When the learner repeats one out loud, model the natural phrasing and have them say it again correctly \u2014 one fix at a time.\""
+    }
+  ],
+  "case_count": 6,
+  "module": "learner_profile"
+}

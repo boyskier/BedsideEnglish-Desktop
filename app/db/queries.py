@@ -12,6 +12,15 @@ from app.analysis.score_domains import (
 from app.analysis.score_scale import to_ten
 
 
+# Korean CPX rows (`mode = kmle_cpx`, `analysis_domain = kmle`) are graded in
+# Korean on medical content. Android drops them from `MainViewModel.sessions`
+# before any English screen reads it; this is the same single filtering point for
+# the desktop: every English list and aggregate below carries this clause, and
+# only `list_kmle_sessions` reads the other side.
+_ENGLISH_ROWS = "(mode <> 'kmle_cpx' AND analysis_domain <> 'kmle')"
+_KMLE_ROWS = "(mode = 'kmle_cpx' OR analysis_domain = 'kmle')"
+
+
 def _session_local_date(stored_timestamp: str):
     """Convert the app's UTC session timestamp to the machine's local date.
 
@@ -479,10 +488,30 @@ def update_session_case_snapshot(session_id: int, case_data: dict) -> None:
     conn.close()
 
 
-def list_sessions(limit: int = 200) -> list[dict]:
+def list_sessions(limit: int = 200, include_kmle: bool = False) -> list[dict]:
+    """Sessions newest first. Korean CPX rows are left out unless asked for.
+
+    The English screens (History, dashboard, review builder, feedback trends)
+    all read this, so the default is what keeps CPX scores out of them. Pass
+    ``include_kmle=True`` only where the question is not about English practice
+    (the API cost report counts money, whatever it was spent on).
+    """
+    where = "deleted_at IS NULL" if include_kmle else f"deleted_at IS NULL AND {_ENGLISH_ROWS}"
     conn = get_connection()
     rows = conn.execute(
-        "SELECT * FROM sessions WHERE deleted_at IS NULL ORDER BY created_at DESC LIMIT ?",
+        f"SELECT * FROM sessions WHERE {where} ORDER BY created_at DESC LIMIT ?",
+        (limit,),
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def list_kmle_sessions(limit: int = 1000) -> list[dict]:
+    """Only the Korean CPX rows, newest first (Android's ``MainViewModel.kmleSessions``)."""
+    conn = get_connection()
+    rows = conn.execute(
+        f"SELECT * FROM sessions WHERE deleted_at IS NULL AND {_KMLE_ROWS} "
+        "ORDER BY created_at DESC LIMIT ?",
         (limit,),
     ).fetchall()
     conn.close()
@@ -502,6 +531,7 @@ def get_demo_tour_stats(case_ids: list[str]) -> dict:
                    COALESCE(SUM(duration_seconds), 0) AS seconds
             FROM sessions
             WHERE deleted_at IS NULL AND voice_backend='demo'
+              AND {_ENGLISH_ROWS}
               AND case_id IN ({placeholders})""",
         tuple(case_ids),
     ).fetchone()
@@ -519,6 +549,7 @@ def list_sessions_by_mode(mode: str, limit: int = 200) -> list[dict]:
     rows = conn.execute(
         """SELECT * FROM sessions
            WHERE deleted_at IS NULL AND LOWER(mode)=LOWER(?)
+             AND """ + _ENGLISH_ROWS + """
            ORDER BY created_at DESC LIMIT ?""",
         (str(mode or ""), limit),
     ).fetchall()
@@ -574,7 +605,8 @@ def list_survival_practice_cases(limit: int = 5000) -> list[dict]:
 def list_trash_sessions(limit: int = 200) -> list[dict]:
     conn = get_connection()
     rows = conn.execute(
-        "SELECT * FROM sessions WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC LIMIT ?",
+        f"SELECT * FROM sessions WHERE deleted_at IS NOT NULL AND {_ENGLISH_ROWS} "
+        "ORDER BY deleted_at DESC LIMIT ?",
         (limit,),
     ).fetchall()
     conn.close()
@@ -631,7 +663,8 @@ def purge_old_trash(days: int = 7) -> int:
 def get_all_transcripts() -> list[str]:
     conn = get_connection()
     rows = conn.execute(
-        "SELECT raw_transcript FROM sessions WHERE raw_transcript IS NOT NULL AND deleted_at IS NULL"
+        "SELECT raw_transcript FROM sessions WHERE raw_transcript IS NOT NULL "
+        f"AND deleted_at IS NULL AND {_ENGLISH_ROWS}"
     ).fetchall()
     conn.close()
     return [r["raw_transcript"] for r in rows if r["raw_transcript"]]
@@ -652,7 +685,8 @@ def get_all_clinical_transcripts() -> list[str]:
 def get_sessions_for_case(case_id: str) -> list[dict]:
     conn = get_connection()
     rows = conn.execute(
-        "SELECT * FROM sessions WHERE case_id=? ORDER BY created_at DESC",
+        # A CPX station plays the same English case file, so it shares the id.
+        f"SELECT * FROM sessions WHERE case_id=? AND {_ENGLISH_ROWS} ORDER BY created_at DESC",
         (case_id,),
     ).fetchall()
     conn.close()
@@ -1020,6 +1054,7 @@ def get_streak() -> int:
     rows = conn.execute(
         "SELECT created_at, raw_claude_response, deleted_at FROM sessions "
         "WHERE raw_claude_response IS NOT NULL AND deleted_at IS NULL "
+        f"AND {_ENGLISH_ROWS} "
         "ORDER BY created_at DESC"
     ).fetchall()
     conn.close()
@@ -1046,6 +1081,7 @@ def has_session_today() -> bool:
     conn = get_connection()
     rows = conn.execute(
         "SELECT created_at FROM sessions WHERE raw_claude_response IS NOT NULL "
+        f"AND {_ENGLISH_ROWS} "
         "ORDER BY created_at DESC LIMIT 50"
     ).fetchall()
     conn.close()
@@ -1099,6 +1135,7 @@ def get_days_since_last_session() -> Optional[int]:
     conn = get_connection()
     row = conn.execute(
         "SELECT created_at FROM sessions WHERE raw_claude_response IS NOT NULL "
+        f"AND {_ENGLISH_ROWS} "
         "ORDER BY created_at DESC LIMIT 1"
     ).fetchone()
     conn.close()
@@ -1136,7 +1173,8 @@ def get_total_sessions_analyzed() -> int:
     """Sessions that completed full analysis (for the home stats)."""
     conn = get_connection()
     row = conn.execute(
-        "SELECT COUNT(*) as cnt FROM sessions WHERE raw_claude_response IS NOT NULL"
+        "SELECT COUNT(*) as cnt FROM sessions WHERE raw_claude_response IS NOT NULL "
+        f"AND {_ENGLISH_ROWS}"
     ).fetchone()
     conn.close()
     return row["cnt"] if row else 0
@@ -1165,7 +1203,8 @@ def get_lifetime_stats() -> dict:
         """SELECT COUNT(*) AS sessions,
                   COALESCE(SUM(duration_seconds), 0) AS seconds
            FROM sessions
-           WHERE raw_claude_response IS NOT NULL AND deleted_at IS NULL"""
+           WHERE raw_claude_response IS NOT NULL AND deleted_at IS NULL
+             AND """ + _ENGLISH_ROWS
     ).fetchone()
     conn.close()
     return {
@@ -1514,7 +1553,8 @@ def get_confidence_trend(days: int = 7) -> dict:
                FROM sessions
                WHERE deleted_at IS NULL
                  AND created_at >= ? AND created_at < ?
-                 AND user_word_count IS NOT NULL""",
+                 AND user_word_count IS NOT NULL
+                 AND """ + _ENGLISH_ROWS,
             (from_iso, to_iso),
         ).fetchall()
         if not rows:

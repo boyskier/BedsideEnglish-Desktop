@@ -1,0 +1,381 @@
+{
+  "python_source": "app/voice/mock_client.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"system_prompt": "Stay in character. Open with: \"Excuse me, do you work here?\" Then wait."},
+      "fn": "prompt_opener",
+      "project": "",
+      "id": "opener_present",
+      "output_canon": "\"Excuse me, do you work here?\""
+    },
+    {
+      "args": {"system_prompt": "OPEN WITH:   \"Sorry to bother you.\""},
+      "fn": "prompt_opener",
+      "project": "",
+      "id": "opener_case_insensitive",
+      "output_canon": "\"Sorry to bother you.\""
+    },
+    {
+      "args": {"system_prompt": "You are a patient with chest pain."},
+      "fn": "prompt_opener",
+      "project": "",
+      "id": "opener_absent",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"system_prompt": "Open with: \"\""},
+      "fn": "prompt_opener",
+      "project": "",
+      "id": "opener_empty_quotes_does_not_match",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"system_prompt": ""},
+      "fn": "prompt_opener",
+      "project": "",
+      "id": "opener_blank_prompt",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"system_prompt": "Ask these rapid-fire questions:\n- \"What did you have for breakfast?\"\n-   \"Where are you headed after this?\"\n-  \"\"\nnot a question line"},
+      "fn": "prompt_rapid_questions",
+      "project": "",
+      "id": "rapid_three_lines_one_blank_dropped",
+      "output_canon": "[\"What did you have for breakfast?\",\"Where are you headed after this?\"]"
+    },
+    {
+      "args": {"system_prompt": "You are a friendly stranger at a bus stop."},
+      "fn": "prompt_rapid_questions",
+      "project": "",
+      "id": "rapid_none",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"system_prompt": ""},
+      "fn": "prompt_rapid_questions",
+      "project": "",
+      "id": "rapid_blank_prompt",
+      "output_canon": "[]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {
+          "question_samples": [
+            "One?",
+            "Two?",
+            "Three?",
+            "Four?",
+            "Five?",
+            "Six?"
+          ],
+          "scenario_type": "rapid_fire"
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_rapid_uses_case_samples",
+      "output_canon": "[\"One?\",\"Two?\",\"Three?\",\"Four?\",\"Five?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "Ask these rapid-fire questions:\n- \"What did you have for breakfast?\"\n-   \"Where are you headed after this?\"\n-  \"\"\nnot a question line",
+        "case": {
+          "question_samples": [],
+          "scenario_type": "rapid_fire"
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_rapid_falls_back_to_prompt",
+      "output_canon": "[\"What did you have for breakfast?\",\"Where are you headed after this?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {"scenario_type": "rapid_fire"}
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_rapid_falls_back_to_canned",
+      "output_canon": "[\"Quick question: what are you doing right after this?\",\"What is the last thing you bought that was actually worth it?\",\"Coffee, tea, or neither today?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {
+          "question_samples": [
+            "   ",
+            ""
+          ],
+          "scenario_type": "rapid_fire"
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_rapid_blank_samples_are_not_samples",
+      "output_canon": "[\"Quick question: what are you doing right after this?\",\"What is the last thing you bought that was actually worth it?\",\"Coffee, tea, or neither today?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "Open with: \"Never used\"",
+        "case": {
+          "followups": [
+            "your weekend",
+            "the bus route?",
+            "lunch!"
+          ],
+          "opener": "Hi, could I ask you something?"
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_case_opener_wins",
+      "output_canon": "[\"Hi, could I ask you something?\",\"What about your weekend?\",\"the bus route?\",\"lunch!\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "Open with: \"Sorry, quick question?\"",
+        "case": {"opener": "   "}
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_whitespace_opener_defers_to_prompt",
+      "output_canon": "[\"Sorry, quick question?\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_no_opener_anywhere",
+      "output_canon": "[\"Hey, sorry to bother you for a second\u2014could you help me with something?\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {
+          "followups": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "opener": "Hey."
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_followups_capped_at_three",
+      "output_canon": "[\"Hey.\",\"What about a?\",\"What about b?\",\"What about c?\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {
+        "system_prompt": "",
+        "case": {
+          "followups": [
+            "  ",
+            "the queue"
+          ],
+          "opener": "Hey."
+        }
+      },
+      "fn": "survival_script",
+      "project": "",
+      "id": "survival_blank_followups_dropped",
+      "output_canon": "[\"Hey.\",\"What about the queue?\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {"case": {"scenario_type": "debate"}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_debate",
+      "output_canon": "[\"All right, I\u2019ll take the other side. What is your strongest reason for your view?\",\"But does that still hold if the situation affects people very differently?\",\"What evidence would actually make you change your mind?\"]"
+    },
+    {
+      "args": {"case": {"scenario_type": "article"}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_article",
+      "output_canon": "[\"So, what stood out to you most in what you just read or watched?\",\"Was there any claim you found convincing\u2014or hard to believe?\",\"Why do you think that part matters in real life?\"]"
+    },
+    {
+      "args": {"case": {"scenario_type": "conflict"}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_conflict",
+      "output_canon": "[\"Can we talk for a minute? I\u2019m frustrated about how that situation was handled.\",\"I needed a clearer update earlier. What happened from your side?\",\"Okay, what can we agree to do differently next time?\"]"
+    },
+    {
+      "args": {"case": {"scenario_type": "casual"}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_casual",
+      "output_canon": "[\"Hey, perfect timing\u2014I needed a quick break. How\u2019s your day been so far?\",\"No way. What was the most unexpected part?\",\"So what are you doing once you\u2019re done here today?\"]"
+    },
+    {
+      "args": {"case": {"scenario_type": "book_club"}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_unknown_type_is_casual",
+      "output_canon": "[\"Hey, perfect timing\u2014I needed a quick break. How\u2019s your day been so far?\",\"No way. What was the most unexpected part?\",\"So what are you doing once you\u2019re done here today?\"]"
+    },
+    {
+      "args": {"case": {}},
+      "fn": "lounge_script",
+      "project": "",
+      "id": "lounge_missing_type_is_casual",
+      "output_canon": "[\"Hey, perfect timing\u2014I needed a quick break. How\u2019s your day been so far?\",\"No way. What was the most unexpected part?\",\"So what are you doing once you\u2019re done here today?\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "cardio_001",
+        "system_prompt": "You are Alex, a warm-up conversation partner.",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_warmup_alex",
+      "output_canon": "[\"Hey! Really glad you're here. I remember how nerve-wracking those first US rotations felt \u2014 the English wasn't the problem, getting the words *out* under pressure was. So let's just chat. What brought you into medicine in the first place?\",\"That's a great reason. I felt the same pull. Tell me \u2014 do you have a patient encounter that you still think about? Could be any kind, doesn't have to be dramatic.\",\"That's really meaningful. And in terms of speaking English clinically \u2014 what feels hardest right now? Like, is it starting sentences, or keeping up with fast speakers, or something else?\",\"Totally makes sense. That 'freeze' feeling is real. One thing that helped me: just talking more, even imperfectly. Like right now \u2014 you're already doing it. Why the US specifically for residency?\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "cardio_001",
+        "system_prompt": "This is the 2-minute warm-up chat.",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_warmup_hyphenated",
+      "output_canon": "[\"Hey! Really glad you're here. I remember how nerve-wracking those first US rotations felt \u2014 the English wasn't the problem, getting the words *out* under pressure was. So let's just chat. What brought you into medicine in the first place?\",\"That's a great reason. I felt the same pull. Tell me \u2014 do you have a patient encounter that you still think about? Could be any kind, doesn't have to be dramatic.\",\"That's really meaningful. And in terms of speaking English clinically \u2014 what feels hardest right now? Like, is it starting sentences, or keeping up with fast speakers, or something else?\",\"Totally makes sense. That 'freeze' feeling is real. One thing that helped me: just talking more, even imperfectly. Like right now \u2014 you're already doing it. Why the US specifically for residency?\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "cardio_001",
+        "system_prompt": "Be warm, curious, and brief.",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_warmup_comma_form",
+      "output_canon": "[\"Hey! Really glad you're here. I remember how nerve-wracking those first US rotations felt \u2014 the English wasn't the problem, getting the words *out* under pressure was. So let's just chat. What brought you into medicine in the first place?\",\"That's a great reason. I felt the same pull. Tell me \u2014 do you have a patient encounter that you still think about? Could be any kind, doesn't have to be dramatic.\",\"That's really meaningful. And in terms of speaking English clinically \u2014 what feels hardest right now? Like, is it starting sentences, or keeping up with fast speakers, or something else?\",\"Totally makes sense. That 'freeze' feeling is real. One thing that helped me: just talking more, even imperfectly. Like right now \u2014 you're already doing it. Why the US specifically for residency?\"]"
+    },
+    {
+      "args": {
+        "mode": "interview",
+        "case_id": "cardio_001",
+        "system_prompt": "You are Alex, a warm-up conversation partner.",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_warmup_marker_ignored_outside_encounter",
+      "output_canon": "[\"Thank you for coming in today. Before we start formally, can I ask \u2014 how are you feeling?\",\"Interesting background. Can you elaborate on what specifically drew you to internal medicine over other specialties?\",\"That's a compelling reason. Tell me about a challenging clinical case you managed \u2014 walk me through your thinking.\",\"Good. And how did you communicate that uncertainty to the patient?\",\"What would your peers say is your biggest area for development as a clinician?\",\"Fair enough. Why this program specifically? What do you know about us?\",\"Any questions for me about the program?\"]"
+    },
+    {
+      "args": {
+        "mode": "interview",
+        "case_id": "cardio_001",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_interview",
+      "output_canon": "[\"Thank you for coming in today. Before we start formally, can I ask \u2014 how are you feeling?\",\"Interesting background. Can you elaborate on what specifically drew you to internal medicine over other specialties?\",\"That's a compelling reason. Tell me about a challenging clinical case you managed \u2014 walk me through your thinking.\",\"Good. And how did you communicate that uncertainty to the patient?\",\"What would your peers say is your biggest area for development as a clinician?\",\"Fair enough. Why this program specifically? What do you know about us?\",\"Any questions for me about the program?\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "cardio_001",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_demo_chest_pain",
+      "output_canon": "[\"Hello, doctor. I've been having this chest pain since this morning and it's really worrying me.\",\"It's in the middle of my chest, quite severe, maybe a 7 out of 10. It doesn't really go anywhere specific.\",\"It started while I was just sitting watching TV. Nothing special was happening.\",\"My dad actually died of a heart attack when he was 62, so I'm honestly quite scared this might be the same thing.\",\"I thought it might be heartburn at first, so I took some antacids but they didn't help at all.\",\"I do smoke, yes. About a pack a day for the last 20 years. I know, I know...\",\"I have high blood pressure and diabetes. I take metformin and lisinopril.\",\"Honestly, I just want to know if it's serious and if there's something you can give me for the pain.\",\"Thank you doctor. I appreciate you explaining everything to me.\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "pulm_demo_chen",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_demo_dyspnea",
+      "output_canon": "[\"Doctor, I've been struggling to breathe for the past three days. It just keeps getting worse and I'm really worried.\",\"My breathing is fine when I'm sitting still, but as soon as I climb stairs or walk fast, I get very breathless. At night it's been hard to sleep lying flat.\",\"It started with a mild cough \u2014 I thought it was just a cold. But then the breathlessness came on and I've been coughing up some yellowish stuff.\",\"There is some chest tightness on both sides. It's not a stabbing pain, more like pressure, and it gets a bit worse when I take a deep breath.\",\"I take amlodipine for blood pressure \u2014 been on it for two years. No allergies that I know of.\",\"I was admitted with pneumonia about five years ago. Other than that, nothing major.\",\"I don't smoke now \u2014 I quit about ten years ago. But I did work in a textile factory for nearly fifteen years.\",\"My husband told me to come in sooner, but I didn't want to bother anyone. I'm just scared it's something with my heart again.\",\"Thank you, doctor. I really appreciate you explaining everything. When do you think the results will be back?\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "gi_demo_patel",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_demo_abdominal_pain",
+      "output_canon": "[\"Doctor, I've got this terrible pain in my right side \u2014 it started last night and it's been getting worse. My wife made me come in.\",\"It started around my belly button and then moved down here to the right. Right now I'd say it's an eight out of ten.\",\"It's pretty constant \u2014 but it gets sharper when I move or cough. I've been walking hunched over because it hurts a bit less that way.\",\"Yes, I've been feeling sick since last night and I vomited twice this morning. And I've had a mild fever \u2014 my wife checked and it was 38.2.\",\"I haven't opened my bowels since yesterday, which is unusual for me. And I haven't passed gas since the pain started either.\",\"I've never had anything like this before. My grandfather had his appendix out \u2014 is that what I might have, doctor?\",\"I haven't eaten since yesterday lunchtime. I just can't face food right now.\",\"I'm just worried it's going to burst or something. I've heard bad stories. How quickly can you help me?\",\"That's a relief to hear. Thank you doctor. I'll do whatever you say \u2014 just please make it better.\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "sprained_ankle",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_unknown_case_id_falls_back_to_chest_pain",
+      "output_canon": "[\"Hello, doctor. I've been having this chest pain since this morning and it's really worrying me.\",\"It's in the middle of my chest, quite severe, maybe a 7 out of 10. It doesn't really go anywhere specific.\",\"It started while I was just sitting watching TV. Nothing special was happening.\",\"My dad actually died of a heart attack when he was 62, so I'm honestly quite scared this might be the same thing.\",\"I thought it might be heartburn at first, so I took some antacids but they didn't help at all.\",\"I do smoke, yes. About a pack a day for the last 20 years. I know, I know...\",\"I have high blood pressure and diabetes. I take metformin and lisinopril.\",\"Honestly, I just want to know if it's serious and if there's something you can give me for the pain.\",\"Thank you doctor. I appreciate you explaining everything to me.\"]"
+    },
+    {
+      "args": {
+        "mode": "encounter",
+        "case_id": "dyspnea",
+        "system_prompt": "",
+        "case": {}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_demo_id_is_not_a_real_case_id",
+      "output_canon": "[\"Hello, doctor. I've been having this chest pain since this morning and it's really worrying me.\",\"It's in the middle of my chest, quite severe, maybe a 7 out of 10. It doesn't really go anywhere specific.\",\"It started while I was just sitting watching TV. Nothing special was happening.\",\"My dad actually died of a heart attack when he was 62, so I'm honestly quite scared this might be the same thing.\",\"I thought it might be heartburn at first, so I took some antacids but they didn't help at all.\",\"I do smoke, yes. About a pack a day for the last 20 years. I know, I know...\",\"I have high blood pressure and diabetes. I take metformin and lisinopril.\",\"Honestly, I just want to know if it's serious and if there's something you can give me for the pain.\",\"Thank you doctor. I appreciate you explaining everything to me.\"]"
+    },
+    {
+      "args": {
+        "mode": "survival",
+        "case_id": "cardio_001",
+        "system_prompt": "",
+        "case": {"opener": "Excuse me?"}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_survival",
+      "output_canon": "[\"Excuse me?\",\"Oh, really? What happened after that?\",\"Wait, could you walk me through what you mean?\",\"Got it. So what do you want to do next?\"]"
+    },
+    {
+      "args": {
+        "mode": "lounge",
+        "case_id": "cardio_001",
+        "system_prompt": "",
+        "case": {"scenario_type": "debate"}
+      },
+      "fn": "pick_script",
+      "project": "",
+      "id": "pick_lounge",
+      "output_canon": "[\"All right, I\u2019ll take the other side. What is your strongest reason for your view?\",\"But does that still hold if the situation affects people very differently?\",\"What evidence would actually make you change your mind?\"]"
+    }
+  ],
+  "case_count": 35,
+  "module": "mock_voice_script"
+}

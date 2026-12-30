@@ -1,0 +1,138 @@
+{
+  "module": "error_identity",
+  "python_source": "app/analysis/error_identity.py",
+  "generated_by": "tools/golden/cases/error_identity.py",
+  "case_count": 12,
+  "cases": [
+    {
+      "id": "normalize_lower_punct_ws",
+      "fn": "normalize",
+      "args": {
+        "s": "  The, Chest-Pain!!  "
+      },
+      "output_canon": "\"the chest pain\""
+    },
+    {
+      "id": "normalize_none",
+      "fn": "normalize",
+      "args": {
+        "s": null
+      },
+      "output_canon": "\"\""
+    },
+    {
+      "id": "normalize_already_clean",
+      "fn": "normalize",
+      "args": {
+        "s": "chest pain"
+      },
+      "output_canon": "\"chest pain\""
+    },
+    {
+      "id": "normalize_empty",
+      "fn": "normalize",
+      "args": {
+        "s": ""
+      },
+      "output_canon": "\"\""
+    },
+    {
+      "id": "similarity_identical",
+      "fn": "similarity",
+      "args": {
+        "a": "the chest pain",
+        "b": "the chest pain"
+      },
+      "output_canon": "1"
+    },
+    {
+      "id": "similarity_token_reorder_jaccard_wins",
+      "fn": "similarity",
+      "args": {
+        "a": "the chest pain",
+        "b": "pain the chest"
+      },
+      "output_canon": "1"
+    },
+    {
+      "id": "similarity_fully_disjoint",
+      "fn": "similarity",
+      "args": {
+        "a": "articles missing",
+        "b": "zzz qqq"
+      },
+      "output_canon": "0.086957"
+    },
+    {
+      "id": "similarity_single_deletion_typo",
+      "fn": "similarity",
+      "args": {
+        "a": "medication",
+        "b": "medicaton"
+      },
+      "output_canon": "0.947368"
+    },
+    {
+      "id": "similarity_empty_operand",
+      "fn": "similarity",
+      "args": {
+        "a": "chest pain",
+        "b": ""
+      },
+      "output_canon": "0"
+    },
+    {
+      "id": "best_match_finds_via_corrected_reorder",
+      "fn": "best_match",
+      "args": {
+        "corrected": "the chest pain",
+        "original": "x",
+        "category": "word_order",
+        "candidates": [
+          {
+            "key": "k_word_order",
+            "corrected": "pain the chest",
+            "original": "chest the pain",
+            "category": "word_order"
+          },
+          {
+            "key": "k_unrelated",
+            "corrected": "zzz qqq www",
+            "original": "vvv uuu",
+            "category": "articles"
+          }
+        ]
+      },
+      "output_canon": "\"k_word_order\""
+    },
+    {
+      "id": "best_match_none_below_threshold",
+      "fn": "best_match",
+      "args": {
+        "corrected": "articles are missing",
+        "original": "y",
+        "category": "articles",
+        "candidates": [
+          {
+            "key": "k1",
+            "corrected": "zzz qqq www",
+            "original": "vvv",
+            "category": "articles"
+          }
+        ]
+      },
+      "output_canon": "null"
+    },
+    {
+      "id": "best_match_empty_candidates",
+      "fn": "best_match",
+      "args": {
+        "corrected": "anything",
+        "original": "z",
+        "category": "articles",
+        "candidates": []
+      },
+      "output_canon": "null"
+    }
+  ]
+}

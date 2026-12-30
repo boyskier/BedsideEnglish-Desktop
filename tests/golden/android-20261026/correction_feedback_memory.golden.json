@@ -1,0 +1,153 @@
+{
+  "python_source": "app/analysis/correction_feedback_memory.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "existing_json": "",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "accepted"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_into_empty",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{}",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "not_error"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_into_blank_braces",
+      "output_canon": "{\"articles.missing_indefinite\":{\"not_error\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "accepted"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_increments_existing",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":4,\"not_error\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}",
+        "pattern_id": "plurals.missing_plural",
+        "decision": "stt_error"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_adds_second_pattern",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1},\"plurals.missing_plural\":{\"stt_error\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}",
+        "pattern_id": "register.pragmatic_softening",
+        "decision": "style_only"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_style_only",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1},\"register.pragmatic_softening\":{\"style_only\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "ACCEPTED"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_decision_uppercased",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "maybe"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_unknown_decision_ignored",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}",
+        "pattern_id": "   ",
+        "decision": "accepted"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_blank_pattern_ignored",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "not json",
+        "pattern_id": "articles.missing_indefinite",
+        "decision": "accepted"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_malformed_store_resets",
+      "output_canon": "{\"articles.missing_indefinite\":{\"accepted\":1}}"
+    },
+    {
+      "args": {
+        "existing_json": "",
+        "pattern_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "decision": "accepted"
+      },
+      "fn": "record",
+      "project": "",
+      "id": "record_pattern_clipped_at_120",
+      "output_canon": "{\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":{\"accepted\":1}}"
+    },
+    {
+      "args": {"existing_json": ""},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "note_empty_store",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"existing_json": "{\"articles.missing_indefinite\":{\"accepted\":1}}"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "note_below_threshold",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"existing_json": "{\"articles.missing_indefinite\":{\"accepted\":3,\"not_error\":1}}"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "note_single_pattern",
+      "output_canon": "\"LEARNER FEEDBACK MEMORY:\\n- articles.missing_indefinite: learner accepted 3; challenged or marked style 1\\nTreat this only as calibration evidence. For frequently challenged patterns, require\\nespecially clear verbatim evidence and prefer omission over another speculative flag.\\nNever suppress a genuine meaning-changing error solely because of past feedback.\""
+    },
+    {
+      "args": {"existing_json": "{\"articles.missing_indefinite\":{\"accepted\":5,\"not_error\":1},\n \"prepositions.selection\":{\"accepted\":1,\"not_error\":2},\n \"plurals.missing_plural\":{\"accepted\":1,\"style_only\":1}}"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "note_ranked_patterns",
+      "output_canon": "\"            LEARNER FEEDBACK MEMORY:\\n            - articles.missing_indefinite: learner accepted 5; challenged or marked style 1\\n- prepositions.selection: learner accepted 1; challenged or marked style 2\\n- plurals.missing_plural: learner accepted 1; challenged or marked style 1\\n            Treat this only as calibration evidence. For frequently challenged patterns, require\\n            especially clear verbatim evidence and prefer omission over another speculative flag.\\n            Never suppress a genuine meaning-changing error solely because of past feedback.\""
+    },
+    {
+      "args": {"existing_json": "not json"},
+      "fn": "prompt_note",
+      "project": "",
+      "id": "note_malformed_store",
+      "output_canon": "\"\""
+    }
+  ],
+  "case_count": 15,
+  "module": "correction_feedback_memory"
+}

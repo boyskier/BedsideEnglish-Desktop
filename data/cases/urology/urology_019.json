@@ -7,50 +7,54 @@
   "age": 39,
   "gender": "male",
   "chief_complaint": "incontinence, urinary tract infections, and autonomic dysreflexia in paraplegic patient with high bladder pressures",
-  "hpi_details": "39M with T6 paraplegia presenting with urinary leakage between self-catheterizations where urodynamics reveal detrusor-sphincter dyssynergia, poor bladder compliance, and elevated detrusor storage pressures (>40 cmH2O) requiring intradetrusor OnabotulinumtoxinA injections.",
-  "ideas": "thinks this is related to neurogenic bladder spinal cord injury",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "T6 spinal cord injury with paraplegia",
+  "hpi_details": "39-year-old man with complete T6 paraplegia for 3 years. For about a month he leaks urine between catheterizations, more and more often, and needs pads every day. He uses a new sterile hydrophilic catheter about every 4 hours, 350-400 mL each time, and does not pass urine on his own. When the bladder is full or he leaks, he gets a sudden pounding headache, heavy facial sweating, and flushing above the chest. Three treated urinary infections in 4 months; urine cloudy and foul-smelling at times, no fever today. No constipation or trouble passing the catheter. Recent urodynamics: bladder and sphincter contract against each other (dyssynergia), storage pressure 48 cm H2O, low compliance.",
+  "ideas": "He thinks the disrupted nerve signals from his spinal cord injury are making his bladder spasm uncontrollably against a closed sphincter.",
+  "concerns": "He is frightened that the dangerous blood pressure spikes during his bladder spasms will trigger a stroke while he is alone.",
+  "expectations": "He hopes to have the bladder Botox injections arranged today, so that the bladder relaxes and stops leaking.",
+  "pmh": "Complete T6 spinal cord injury from a motorcycle accident 3 years ago, with spinal stabilization surgery. Three treated urinary infections in the past 4 months. No diabetes, stroke, or urethral stricture. No known drug allergies; latex allergy not known.",
   "medications": "None",
-  "social_hx": "Non-smoker, active lifestyle",
+  "social_hx": "Remote computer programmer; lives with his partner in an accessible apartment. Never smoked, no alcohol. Bowel routine every other morning.",
   "available_results": [
     {"id": "urodynamic_storage_pressure", "test": "Maximum detrusor storage pressure", "value": "48", "unit": "cm H2O", "reference_range": "<40", "flag": "high", "collected_at": "Recent urodynamic study"},
     {"id": "urodynamic_compliance", "test": "Bladder compliance", "value": "12", "unit": "mL/cm H2O", "reference_range": ">20", "flag": "low", "collected_at": "Recent urodynamic study"}
   ],
   "clinical_knowledge": {
-    "topic": "Neurogenic Bladder Spinal Cord Injury evaluation and management",
+    "topic": "Neurogenic bladder with suspected autonomic dysreflexia after T6 spinal cord injury evaluation and management",
     "core_concepts": [
-      "High detrusor storage pressures and poor compliance can cause reflux, hydronephrosis, recurrent infection, and renal deterioration.",
-      "In people with spinal cord injury at or above T6, autonomic dysreflexia is a hypertensive emergency; sit the patient upright, remove tight clothing, identify and relieve triggers such as bladder obstruction, and seek emergency care.",
-      "Use urinalysis and culture only when symptoms or systemic features suggest infection; bacteriuria or cloudy urine alone is common with catheterization and should not prompt antibiotics.",
-      "Clean intermittent catheterization and pressure-lowering therapy are individualized. Botulinum toxin can improve storage but may worsen retention, so ability to catheterize and follow-up are essential."
+      "High storage pressure (40 cm H2O or more) and low compliance damage the kidneys slowly and often without symptoms.",
+      "Injury at T6 or above can cause autonomic dysreflexia: a sudden rise in blood pressure from a trigger below the injury, most often a full bladder.",
+      "Bacteria in the urine are normal with catheter use. New leakage, more spasms, dysreflexia, or fever make it an infection.",
+      "Clean intermittent catheterization plus a drug that relaxes the bladder is the basis; botulinum toxin follows if that is not enough."
     ],
     "diagnostic_clues": [
       "Chief Complaint: incontinence, urinary tract infections, and autonomic dysreflexia in paraplegic patient with high bladder pressures",
       "T6 paraplegia, detrusor-sphincter dyssynergia, poor compliance, and storage pressure above 40 cm H2O place upper tracts at risk.",
       "Measure blood pressure during symptoms, assess catheter patency and residuals, renal function, and upper-tract surveillance.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Relevant background/PMH: Complete T6 spinal cord injury from a motorcycle accident 3 years ago, with spinal stabilization surgery. Three treated urinary infections in the past 4 months. No diabetes, stroke, or urethral stricture. No known drug allergies; latex allergy not known."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Neurogenic Bladder Spinal Cord Injury.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Urinary tract infection without completing a comprehensive diagnostic workup."
+      "'Blood pressure 150 is not so high.' People with this injury often live near 100, so 150 can be dangerous.",
+      "'He has no feeling, so he cannot have a bladder infection with symptoms.' Leakage, spasms, sweating, and headache are his symptoms.",
+      "'More antibiotics will stop the cloudy urine.' They only select resistant bacteria.",
+      "'Botox can be given at any visit.' Infection must be excluded first."
     ],
     "dangerous_errors": [
-      "Missing autonomic dysreflexia, severe hypertension, retention, pyelonephritis/urosepsis, or acute kidney injury.",
-      "Treating asymptomatic bacteriuria with antibiotics.",
-      "Giving botulinum toxin without confirming a safe catheterization plan and renal-aware follow-up."
+      "Laying him flat during dysreflexia; this raises the pressure in the brain.",
+      "Giving nitroglycerin after sildenafil or tadalafil.",
+      "Doing cystoscopy or urodynamics without blood pressure monitoring.",
+      "Accepting dry pads as success without checking bladder pressure and kidneys."
     ],
     "management_principles": [
-      "Urgently assess and treat autonomic dysreflexia or sepsis; check drainage immediately when bladder distension is suspected.",
-      "Refer to neuro-urology for pressure-lowering strategy, catheterization review, renal ultrasound/creatinine surveillance, and repeat urodynamics when indicated.",
-      "Culture and treat symptomatic infection based on results, renal function, and local guidance; avoid routine suppressive antibiotics."
+      "Dysreflexia: sit up, loosen clothes, drain the bladder with lidocaine gel, look for stool or a skin wound, nitroglycerin ointment at systolic 150 or higher.",
+      "Urine culture only with symptoms; imaging and cystoscopy after repeated infections.",
+      "Catheterize every 3-4 hours, and trospium 20 mg twice daily.",
+      "OnabotulinumtoxinA 200 units through neuro-urology, with infection excluded.",
+      "Every year: kidney function and kidney ultrasound."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Injury below T6: dysreflexia is rare, but T7 or T8 can be affected.",
+      "Poor hand function: a partner or caregiver catheterizes, or a suprapubic catheter.",
+      "If tablets and botulinum toxin fail: bladder enlargement surgery in a specialist center."
     ],
     "source_refs": [
       {
@@ -60,28 +64,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Neurogenic Bladder Spinal Cord Injury: incontinence, urinary tract infections, and autonomic dysreflexia in paraplegic patient with high bladder pressures. 39M with T6 paraplegia presenting with urinary leakage between self-catheterizations where urodynamics reveal detrusor-sphincter dyssynergia, poor bladder compliance, and elevated detrusor storage pressures (>40 cmH2O) requiring intradetrusor OnabotulinumtoxinA injections.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Neurogenic Bladder Spinal Cord Injury.",
-    "assessment": "High-risk neurogenic lower urinary tract dysfunction from T6 injury with dangerous storage pressures and autonomic dysreflexia risk.",
-    "plan": "Check blood pressure and bladder drainage now if dysreflexia symptoms occur; arrange urgent neuro-urology management to protect renal function. Treat only symptomatic, culture-supported infection and individualize pressure-lowering treatment."
+    "subjective": "39-year-old man with complete T6 injury who leaks between catheterizations for a month. Pounding headache, facial sweating, and flushing come when the bladder is full. Three treated infections in 4 months; cloudy urine, no fever. He takes no medicines. He fears a stroke when he is alone and hopes for Botox injections.",
+    "objective": "BP 118/74 (symptom-free), HR 72, RR 16, Temp 36.8°C, SpO2 99%. No sweating or flushing now. Bladder not palpable, no flank tenderness. Genitals normal. No voluntary anal contraction; prostate normal. Legs 0/5 with increased tone, reflexes 3+, Babinski positive on both sides; no feeling below T6. No pressure injuries. Urodynamics: storage pressure 48 cm H2O (goal below 40), compliance 12 mL/cm H2O (normal above 20).",
+    "assessment": "High-risk neurogenic bladder: dyssynergia, storage pressure 48 cm H2O, and low compliance put the kidneys at risk. The attacks with a full bladder are typical of autonomic dysreflexia, but no blood pressure has been recorded during one. Infection may be the trigger now: new leakage and more attacks count as symptoms in a man without bladder feeling. Kidney function and ultrasound are not known. He has not tried any bladder drug.",
+    "plan": "1. If an attack starts here: sit him up, lower the legs, loosen clothes and straps, and take the blood pressure every 2-5 minutes until it is stable. Put lidocaine gel in the urethra and drain the bladder at once. If pressure stays up, look for stool, a pressure injury, or an ingrown toenail. 2. Systolic 150 or higher: 2% nitroglycerin ointment, 0.5-2 inches on the chest or back, wiped off when the pressure falls. First ask about sildenafil or tadalafil: no nitrates within 24 hours of sildenafil or 48 hours of tadalafil. Watch for at least 2 hours; hospital if it does not settle. 3. Today: catheter urine for urinalysis and culture, because leakage and attacks are new. If positive, treat by culture, usually for 7 days. Cloudy or smelly urine alone gets no antibiotic, and no daily preventive antibiotic for now. 4. Creatinine with cystatin C if possible, since low muscle mass makes creatinine look better than it is, and electrolytes. Kidney and bladder ultrasound within 1-2 weeks for swelling and stones. 5. Until the pressure is controlled: catheterize every 3-4 hours, also once at night, and aim for less than 400 mL each time. Check his technique, and ask about latex allergy. 6. Start trospium 20 mg twice daily, 1 hour before meals (once daily if creatinine clearance is below 30). Warn about dry mouth and constipation; constipation can set off an attack, so keep the bowel routine. 7. Neuro-urology within 2 weeks: cystoscopy with blood pressure monitoring, because of three infections in 4 months, and planning for onabotulinumtoxinA. 8. Botox: 200 units into the bladder muscle. It is strongly recommended for spinal cord injury when tablets are not enough, and with these pressures it should not be delayed long. Not today: urine must be free of infection, with antibiotics from 1-3 days before to 1-3 days after. It lasts about 9-11 months. Risks: infection, dysreflexia, rarely weakness, and trouble swallowing or breathing. He already uses catheters, so retention is less of a problem. 9. Repeat urodynamics after treatment starts working, with a goal below 40 cm H2O. After that, once a year: visit, kidney function, and kidney ultrasound; urodynamics when needed. Blood in the urine always needs cystoscopy. 10. Home plan: a blood pressure cuff, a dysreflexia card for the wallet, and training for his partner. Know his usual pressure; a rise of 20 or more counts. Sex and medicines for erection: ask about them, and link them to the nitrate warning. 11. Tell him: 'These attacks are real and we take them seriously. Sit up, empty your bladder, loosen your clothes. If the headache or a pressure of 150 or more does not settle in a few minutes, call 911 and show the card.' If a catheter will not pass, go to the emergency department at once, because a full bladder can set off an attack. Call the same day for fever, chills, or more spasms. Visit in 2 weeks."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Neurogenic Bladder Spinal Cord Injury",
-    "Formulate prioritized differential diagnosis for incontinence, urinary tract infections, and autonomic dysreflexia in paraplegic patient with high bladder pressures",
-    "Select appropriate laboratory and imaging studies for urology",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize autonomic dysreflexia and act in the right order within minutes",
+    "Tell infection from harmless bacteria in a patient who uses catheters and has no bladder feeling",
+    "Explain why high bladder pressure threatens the kidneys, even when leakage is the complaint",
+    "Discuss botulinum toxin with its conditions, benefit, and risks"
   ],
   "teaching": {
-    "diagnosis": "High-risk neurogenic bladder due to spinal cord injury",
-    "one_liner": "A man with T6 paraplegia has dyssynergia, poor compliance, and high storage pressures, creating renal and autonomic dysreflexia risk.",
+    "diagnosis": "Neurogenic bladder with suspected autonomic dysreflexia after T6 spinal cord injury",
+    "one_liner": "Leakage, bladder pressure 48 cm H2O, and headache with sweating when the bladder is full, in a man with T6 injury. Empty the bladder in attacks, lower the pressure, and protect the kidneys.",
     "differentials": [
-      "Urinary tract infection",
-      "Bladder outlet obstruction from catheter malposition",
-      "Autonomic dysreflexia from another trigger (bowel impaction, skin ulcer)"
+      "Urinary tract infection as the trigger",
+      "Bladder or kidney stones",
+      "Catheter problem or too long between catheterizations",
+      "Dysreflexia from bowel impaction or a skin wound",
+      "New spinal cord cyst (syrinx)"
     ],
     "red_flags": [
-      "Acute total urinary retention",
-      "Urosepsis with high fever"
+      "Pounding headache with systolic pressure 20 or more above usual — autonomic dysreflexia; stroke risk",
+      "Fever or chills — kidney infection or sepsis",
+      "Catheter will not pass or no urine — blocked bladder; can set off dysreflexia",
+      "Swollen kidneys or rising creatinine — back-pressure damage",
+      "Blood in the urine — stone, injury, or bladder cancer"
     ],
     "must_ask": [
       {
@@ -152,6 +161,202 @@
           "incomplete",
           "injury"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Ever since my spinal cord injury, I do clean self-catheterization, but over the last few weeks urine has been leaking out between my cath times.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The leaking between catheterizations is my main problem; I do not void on my own at all.",
+        "topic": "Voiding difficulty or leakage"
+      },
+      {
+        "answer": "The leakage started gradually about a month ago and has gotten steadily more frequent.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I cannot initiate urination or pass urine voluntarily, so I rely entirely on catheterizing myself every four hours.",
+        "topic": "Stream and hesitancy"
+      },
+      {
+        "answer": "I do not feel normal bladder fullness anymore, but when I cath, I usually drain around 350 to 400 mL.",
+        "topic": "Incomplete emptying and post void dribbling"
+      },
+      {
+        "answer": "I cannot urinate without a catheter, but my lower belly does not feel painfully bloated because I have no sensation down there.",
+        "topic": "Urinary retention and lower abdominal swelling"
+      },
+      {
+        "answer": "I catheterize about five to six times during the day and once before going to bed, never waking up overnight just to cath.",
+        "topic": "Daytime and nighttime frequency"
+      },
+      {
+        "answer": "I do not feel a normal urge to pee, but right before the leakage happens, I get a sudden tight feeling and goosebumps on my arms.",
+        "topic": "Urgency and urge incontinence"
+      },
+      {
+        "answer": "No, coughing, sneezing, or laughing does not make me leak.",
+        "topic": "Stress leakage"
+      },
+      {
+        "answer": "It leaks enough to soak through my underwear, so I have had to wear absorbent pads every day, which really limits my independence.",
+        "topic": "Leakage volume and pad use"
+      },
+      {
+        "answer": "I have no pain with urination, but I have had cloudy, foul-smelling urine and three treated urinary infections over the past four months, though no fever today.",
+        "topic": "Pain with urination hematuria and fever"
+      },
+      {
+        "answer": "I have complete loss of feeling and movement below my mid-chest from my T6 injury, and I manage my bowels using a digital routine every other morning.",
+        "topic": "Neurologic and bowel symptoms"
+      },
+      {
+        "answer": "No, I keep a strict bowel routine and have not been constipated or had stool impaction.",
+        "topic": "Constipation"
+      },
+      {
+        "answer": "I drink about two liters of water a day, avoid coffee, and try to stop drinking liquids after eight in the evening.",
+        "topic": "Fluid caffeine and alcohol habits"
+      },
+      {
+        "answer": "No, I have not taken any decongestants, cold medicines, antidepressants, or water pills.",
+        "topic": "Recent medications"
+      },
+      {
+        "answer": "I have no history of diabetes, stroke, or Parkinson disease, just my spine surgery following my cord injury three years ago.",
+        "topic": "Past neurological and metabolic conditions"
+      },
+      {
+        "answer": "I have never had pelvic trauma or urethral strictures, and I insert the catheter smoothly without resistance.",
+        "topic": "Perineal trauma and urethral history"
+      },
+      {
+        "answer": "I use sterile, single-use hydrophilic catheters six times a day, washing my hands thoroughly and using clean technique every time.",
+        "topic": "Catheterization routine and technique"
+      },
+      {
+        "answer": "When the leaking happens or if my bladder gets too full, I suddenly get a throbbing headache, profuse sweating on my face, and flushed skin above my chest.",
+        "topic": "Autonomic dysreflexia symptoms"
+      },
+      {
+        "answer": "I had a T6 complete spinal cord injury from a motorcycle accident three years ago, leaving me paralyzed from the mid-chest down.",
+        "topic": "Spinal cord injury details"
+      },
+      {
+        "answer": "I have no other chronic medical illnesses besides the paraplegia and neurogenic bladder.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had spinal stabilization surgery with instrumentation three years ago right after the accident; no other surgeries since.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medications or over-the-counter supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work remotely in computer programming, live in an accessible apartment with my partner, and remain as active as I can.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of kidney or bladder diseases.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I have erectile dysfunction since my injury, but I am in a supportive relationship and we adapt.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I think the nerve signals from my spinal cord injury are misfiring and causing my bladder to spasm violently between catheterizations.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "Whenever my bladder gets full, my head pounds so hard that I'm terrified I'll have a stroke.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping we can set up the Botox injections today so my bladder finally relaxes and stops leaking between caths.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 72/min, respiratory rate 16/min, temperature 36.8°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, seated comfortably in a wheelchair, no diaphoresis, facial flushing, or acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-tender, non-distended; no fullness or dullness over the suprapubic area; bladder is not palpable.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanic throughout the abdomen with no dullness to percussion over the suprapubic region.",
+        "maneuver": "abdominal_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal external male genitalia; urethral meatus is clear without discharge or excoriation.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Resting anal sphincter tone is increased; no voluntary sphincter contraction. Prostate is normal size, smooth, non-tender, with no nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Spastic paraplegia with increased lower-extremity tone and grade 0/5 motor strength throughout both lower extremities bilaterally; upper extremities are 5/5 throughout.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Absent light touch and pinprick sensation below the T6 dermatome, including the perineal and perianal regions.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral patellar and Achilles deep tendon reflexes are 3+ with bilateral extensor plantar responses (Babinski positive); bulbocavernosus reflex is intact.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "No sacral or ischial pressure ulcers, rashes, or skin breakdown seen.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

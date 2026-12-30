@@ -314,8 +314,10 @@ _PLAN_FILLER = re.compile(r"\s+right now\b", re.I)
 #: say to the patient.
 _RED_FLAG_RATIONALE = re.compile(r"\s*[—–-]{1,2}\s*[^—–]*$")
 
-#: Hedges an examiner writes and a doctor does not say.
-_EXAMINER_HEDGE = re.compile(r"\s*,?\s*until proven otherwise\.?$", re.I)
+#: Hedges an examiner writes and a doctor does not say ("ACS until proven
+#: otherwise", "Suspected Biliary Colic"). Removed only from the spoken sentence.
+_EXAMINER_HEDGE = re.compile(
+    r"^suspected\s+|\s*,?\s*until proven otherwise\.?$", re.I)
 
 
 def is_supported_mode(mode: str) -> bool:
@@ -504,6 +506,19 @@ def should_hold_mic(
         return True
     return (level.step < OpenBookLevel.CHECKLIST.step
             and closing_level == ClosingLevel.HIDDEN)
+
+
+def displayed_level(level: OpenBookLevel, briefed: bool) -> OpenBookLevel:
+    """The level the sheet actually shows.
+
+    A pre-visit briefing already revealed the checklist, so a briefed session
+    reads at least at ``OpenBookLevel.CHECKLIST`` — and the mic hold must be
+    judged on that, not on the in-visit reveal level, or a briefed learner is
+    muted while reading aloud. (Android 2c391462.)
+    """
+    if briefed and level.step < OpenBookLevel.CHECKLIST.step:
+        return OpenBookLevel.CHECKLIST
+    return level
 
 
 def should_gate_briefing(
@@ -764,6 +779,7 @@ __all__ = [
     "card_for",
     "chart_plan_note",
     "closing_from",
+    "displayed_level",
     "extract_differentials",
     "extract_diagnosis",
     "is_supported_mode",

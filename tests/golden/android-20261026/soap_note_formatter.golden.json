@@ -1,0 +1,155 @@
+{
+  "python_source": "app/analysis/soap_note_formatter.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {"note": ""},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "empty",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"note": "   \n  \t "},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "whitespace_only",
+      "output_canon": "\"\""
+    },
+    {
+      "args": {"note": "Patient reports chest pain for two days. Vitals stable."},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "unlabelled_note_passes_through",
+      "output_canon": "\"Patient reports chest pain for two days. Vitals stable.\""
+    },
+    {
+      "args": {"note": "SUBJECTIVE: chest pain\nOBJECTIVE: BP 120/80\nASSESSMENT: likely GERD\nPLAN: PPI trial"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "long_labels",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nlikely GERD\\n\\nP:\\nPPI trial\""
+    },
+    {
+      "args": {"note": "S: chest pain\nO: BP 120/80\nA: likely GERD\nP: PPI trial"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "abbreviations",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nlikely GERD\\n\\nP:\\nPPI trial\""
+    },
+    {
+      "args": {"note": "subjective: chest pain\nobjective: BP 120/80"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "lowercase_labels",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\""
+    },
+    {
+      "args": {"note": "S: chest pain\nOBJECTIVE: BP 120/80\na: GERD\nPlan: PPI"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "mixed_alias_forms",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nGERD\\n\\nP:\\nPPI\""
+    },
+    {
+      "args": {"note": "P: PPI trial\nA: GERD\nO: BP 120/80\nS: chest pain"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "sections_reordered_to_soap",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nGERD\\n\\nP:\\nPPI trial\""
+    },
+    {
+      "args": {"note": "S: chest pain\nP: PPI trial"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "missing_sections_are_skipped",
+      "output_canon": "\"S:\\nchest pain\\n\\nP:\\nPPI trial\""
+    },
+    {
+      "args": {"note": "- S: chest pain\n* O: BP 120/80\n  - A: GERD"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "bullet_prefixed_labels",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nGERD\""
+    },
+    {
+      "args": {"note": "S: chest pain\r\nO: BP 120/80\r\nA: GERD"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "crlf_normalized",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\\n\\nA:\\nGERD\""
+    },
+    {
+      "args": {"note": "\n\n S: chest pain \n\n"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "leading_and_trailing_blank_lines",
+      "output_canon": "\"S:\\nchest pain\""
+    },
+    {
+      "args": {"note": "S: patient states the plan: rest and fluids, then follow up"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "inline_prose_label_not_split",
+      "output_canon": "\"S:\\npatient states the plan: rest and fluids, then follow up\""
+    },
+    {
+      "args": {"note": "S: chest pain\nworse on exertion\nrelieved by rest\nO: BP 120/80"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "multiline_section_body",
+      "output_canon": "\"S:\\nchest pain\\nworse on exertion\\nrelieved by rest\\n\\nO:\\nBP 120/80\""
+    },
+    {
+      "args": {"note": "S: chest pain\nO:\nA: GERD"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "empty_section_dropped",
+      "output_canon": "\"S:\\nchest pain\\n\\nA:\\nGERD\""
+    },
+    {
+      "args": {"note": "S:\nO:\nA:\nP:"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "all_sections_empty_returns_original",
+      "output_canon": "\"S:\\nO:\\nA:\\nP:\""
+    },
+    {
+      "args": {"note": "PLAN:"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "stray_label_alone",
+      "output_canon": "\"PLAN:\""
+    },
+    {
+      "args": {"note": "S: first version\nS: second version"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "duplicate_section_last_wins",
+      "output_canon": "\"S:\\nsecond version\""
+    },
+    {
+      "args": {"note": "Here is the note you asked for.\nS: chest pain\nO: BP 120/80"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "text_before_first_label_is_dropped",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\""
+    },
+    {
+      "args": {"note": "S   :   chest pain\nO:BP 120/80"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "spacing_around_colon",
+      "output_canon": "\"S:\\nchest pain\\n\\nO:\\nBP 120/80\""
+    },
+    {
+      "args": {"note": "SUBJECTIVE:\nCC: chest pain\nPI/HPI: radiates to the left arm\nPMHx: Not elicited\nFHx: Not elicited\nSHx: denies smoking\nROS: Not elicited\nOBJECTIVE: BP 120/80\nASSESSMENT: possible ACS\nPLAN: ECG and troponin"},
+      "fn": "format_soap_for_display",
+      "project": "",
+      "id": "subjective_subsections_stay_inside_s",
+      "output_canon": "\"S:\\nCC: chest pain\\nPI/HPI: radiates to the left arm\\nPMHx: Not elicited\\nFHx: Not elicited\\nSHx: denies smoking\\nROS: Not elicited\\n\\nO:\\nBP 120/80\\n\\nA:\\npossible ACS\\n\\nP:\\nECG and troponin\""
+    }
+  ],
+  "case_count": 21,
+  "module": "soap_note_formatter"
+}

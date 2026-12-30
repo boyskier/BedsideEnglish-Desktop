@@ -7,10 +7,10 @@
   "age": 65,
   "gender": "male",
   "chief_complaint": "mild kidney dysfunction and sterile pyuria on urinalysis",
-  "hpi_details": "A 65-year-old male presents to the clinic with mild kidney dysfunction and sterile pyuria on urinalysis. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 65-year-old male is seen because routine tests showed creatinine 1.6 mg/dL (previously about 1.0) and white blood cells in the urine with a negative culture. He has taken ibuprofen 400-600 mg two or three times a day for several years for chronic low back pain. He has felt more tired than usual for about 2 weeks. He denies burning, urgency, visible blood, foamy urine, swelling, fever, night sweats, weight loss, rash, or flank pain.",
   "ideas": "wonders if it's connected to the pain pills he's been taking for his back",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "He is worried he will be told to stop taking ibuprofen and won't be able to cope with his chronic back pain.",
+  "expectations": "He hopes the doctor can reassure him his kidneys are safe and recommend a different painkiller for his back.",
   "pmh": "Chronic low back pain",
   "medications": "Ibuprofen 400-600mg, taken several times daily for years for back pain",
   "social_hx": "Non-smoker, social drinker",
@@ -19,39 +19,41 @@
     {"id": "urine_microscopy_and_culture", "test": "Urine microscopy and culture", "value": "White blood cells present; culture negative; nitrites negative", "flag": "abnormal", "note": "Sterile pyuria."}
   ],
   "clinical_knowledge": {
-    "topic": "Chronic Interstitial Nephritis (NSAID-induced) evaluation and management",
+    "topic": "Suspected Chronic Interstitial Nephritis (NSAID-induced) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Chronic Interstitial Nephritis (NSAID-induced) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes prompt discontinuation of the offending nephrotoxic agent (NSAID) and close monitoring of renal function for recovery, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sterile pyuria means white blood cells in the urine with a negative culture. Causes include interstitial nephritis, tuberculosis, stones, sexually transmitted infection, and urinary tract cancer.",
+      "NSAID interstitial nephritis often has no fever, rash, or eosinophils, so the drug history makes the diagnosis.",
+      "Protein loss is usually under 1 g/day in interstitial disease. Nephrotic-range protein suggests glomerular damage, which NSAIDs can also cause.",
+      "Kidney function often improves after the drug is stopped, but scarring does not. Early stopping matters."
     ],
     "diagnostic_clues": [
       "Chief Complaint: mild kidney dysfunction and sterile pyuria on urinalysis",
-      "Key HPI features: A 65-year-old male presents to the clinic with mild kidney dysfunction and sterile pyuria on urinalysis. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+      "Key HPI features: A 65-year-old male is seen because routine tests showed creatinine 1.6 mg/dL (previously about 1.0) and white blood cells in the urine with a negative culture. He has taken ibuprofen 400-600 mg two or three times a day for several years for chronic low back pain. He has felt more tired than usual for about 2 weeks. He denies burning, urgency, visible blood, foamy urine, swelling, fever, night sweats, weight loss, rash, or flank pain.",
       "Objective/Exam findings: Vitals: BP 132/82, HR 74, afebrile, no rash. No peripheral edema. Labs: Serum creatinine 1.6 mg/dL (up from a baseline of 1.0 mg/dL), urinalysis with sterile pyuria (WBCs present, negative culture and nitrites), mild sub-nephrotic proteinuria (0.6 g/day), renal ultrasound showing normal-to-mildly reduced kidney size without hydronephrosis.",
       "Relevant background/PMH: Chronic low back pain treated with long-term daily NSAID (ibuprofen) use"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Chronic Interstitial Nephritis (NSAID-induced).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Chronic pyelonephritis without completing a comprehensive diagnostic workup."
+      "\"Ibuprofen is sold without a prescription, so it is safe for daily use.\" Years of daily use can damage the kidneys.",
+      "\"White cells in the urine mean he needs an antibiotic.\" His culture is negative and he has no symptoms of infection.",
+      "\"Stopping ibuprofen means living with pain.\" Exercise therapy, topical treatment, and duloxetine are options."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rapidly worsening kidney function."
+      "Telling him to cut down on ibuprofen instead of stopping it.",
+      "Changing him to another NSAID, such as naproxen or celecoxib.",
+      "Missing multiple myeloma in an older patient with back pain and kidney impairment.",
+      "Treating sterile pyuria with repeated antibiotics."
     ],
     "management_principles": [
-      "Stop the offending NSAID immediately and avoid other nephrotoxic agents",
-      "Monitor renal function with serial creatinine and urinalysis every few weeks after discontinuation",
-      "Refer to nephrology if renal function does not stabilize or improve within weeks, or if proteinuria is significant or progressive, for consideration of renal biopsy and corticosteroid therapy"
+      "Stop all NSAIDs now.",
+      "Creatinine and potassium at 1 week, every 2-4 weeks, and at 3 months.",
+      "Exclude myeloma, tuberculosis, and urinary tract cancer.",
+      "Exercise therapy, lidocaine patches, acetaminophen, then duloxetine for the back pain.",
+      "Nephrology for biopsy and possible steroids if there is no recovery in 1-2 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Fever, rash, and a fast creatinine rise after a new drug suggest acute interstitial nephritis; refer the same day.",
+      "Steroids have little value in long-standing disease with scarring.",
+      "Avoid duloxetine if eGFR is below 30, in liver disease, or with other serotonin drugs."
     ],
     "source_refs": [
       {
@@ -61,25 +63,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: mild kidney dysfunction and sterile pyuria on urinalysis\n\nA 65-year-old male on long-term daily NSAID use for chronic back pain is found to have a mildly elevated creatinine and sterile pyuria on routine bloodwork and urinalysis. Denies dysuria, fever, or flank pain.",
+    "subjective": "65M referred after routine tests: creatinine about 1.6 mg/dL (previously 1.0) and white blood cells in the urine without infection. Ibuprofen 400-600 mg two or three times a day for several years for low back pain of more than 10 years. More tired for about 2 weeks. No dysuria, visible blood, foamy urine, swelling, fever, night sweats, weight loss, rash, or flank pain. No tuberculosis contact. No other medicines or herbs. Believes ibuprofen may be the cause; fears unbearable back pain without it and wants a safe alternative.",
     "objective": "Vitals: BP 132/82, HR 74, afebrile, no rash. No peripheral edema. Labs: Serum creatinine 1.6 mg/dL (up from a baseline of 1.0 mg/dL), urinalysis with sterile pyuria (WBCs present, negative culture and nitrites), mild sub-nephrotic proteinuria (0.6 g/day), renal ultrasound showing normal-to-mildly reduced kidney size without hydronephrosis.",
-    "assessment": "Chronic interstitial nephritis, most likely NSAID-induced given long-term use, sterile pyuria, and mild sub-nephrotic proteinuria without evidence of infection or obstruction.",
-    "plan": "1. Stop the offending NSAID immediately and avoid other nephrotoxic agents. 2. Monitor renal function with serial creatinine and urinalysis every few weeks. 3. Refer to nephrology if renal function does not stabilize or improve, or if proteinuria progresses, for consideration of renal biopsy and corticosteroid therapy."
+    "assessment": "Suspected NSAID-induced interstitial nephritis: years of daily ibuprofen, sterile pyuria, protein loss of 0.6 g/day, and creatinine rise from 1.0 to 1.6 mg/dL (eGFR about 48). It is called chronic only if the change lasts 3 months or more; part of it may be acute and may recover. Back pain with new kidney impairment at age 65 also means that multiple myeloma must be excluded. Tuberculosis and urinary tract cancer are other causes of sterile pyuria.",
+    "plan": "1. Stop ibuprofen today, and all other NSAIDs, including cold remedies and aspirin for pain. Ask about proton pump inhibitors, antibiotics, and herbal products. 2. Repeat creatinine and potassium in 1 week, then every 2-4 weeks until stable. Check again at 3 months to see if this is chronic kidney disease. 3. Tests this week: CBC with eosinophils, calcium, bicarbonate, serum protein electrophoresis with serum free light chains (myeloma), and urine albumin-to-creatinine and protein-to-creatinine ratios. 4. Tuberculosis blood test and three morning urine samples for mycobacteria if pyuria continues. Any blood in the urine, now or later, goes to urology for cystoscopy and CT urography; long analgesic use raises the risk of urinary tract cancer. 5. Nephrology within 2-4 weeks; same week if creatinine rises further or does not fall within 1-2 weeks after stopping. They decide on biopsy and on prednisone 1 mg/kg/day, tapered over 4-6 weeks, which helps mainly if biopsy shows active inflammation. 6. Back pain without ibuprofen, starting today: physical therapy and a daily exercise program, heat, and lidocaine 4% patches. Acetaminophen 1 g up to three times a day (maximum 3 g/day) is safe for his kidneys, but tell him that its effect on back pain is small. 7. If pain still limits him after 2 weeks: duloxetine 30 mg daily for 1 week, then 60 mg daily, only while eGFR is above 30. Check BP and sodium. Do not start opioids. 8. Lumbar X-ray or MRI only if there are warning signs: night pain, weight loss, fever, leg weakness, numbness in the saddle area, loss of bladder control, or abnormal myeloma tests. 9. Answer his fear honestly: kidney function is about half of normal, he is not close to dialysis, and stopping ibuprofen gives the best chance of recovery. He will not be left without pain treatment. BP goal below 130/80. 10. Return in 1 week. Come the same day for little urine, fever with rash, black stools, or visible blood in the urine."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Chronic Interstitial Nephritis",
-    "Select appropriate diagnostic workup for Chronic Interstitial Nephritis",
-    "Implement evidence-based management plan: Stop offending agent, monitor renal function"
+    "Recognize NSAID-induced interstitial nephritis from drug history, sterile pyuria, and mild protein loss",
+    "Exclude myeloma, tuberculosis, obstruction, and urinary tract cancer",
+    "Explain why ibuprofen must stop and offer a safe plan for back pain and follow-up"
   ],
   "teaching": {
-    "diagnosis": "Chronic Interstitial Nephritis (NSAID-induced)",
+    "diagnosis": "Suspected Chronic Interstitial Nephritis (NSAID-induced)",
     "one_liner": "Long-term NSAID exposure causes chronic inflammation of the renal tubulointerstitium, presenting with mild kidney dysfunction and sterile pyuria without infection.",
     "differentials": [
       "Chronic pyelonephritis",
       "Analgesic nephropathy (more severe, with papillary necrosis)"
     ],
     "red_flags": [
-      "Rapidly worsening kidney function"
+      "Fast rise in creatinine or little urine — acute interstitial nephritis or another acute injury",
+      "Visible blood in the urine — urinary tract cancer or papillary necrosis",
+      "Back pain with anemia or high calcium — multiple myeloma",
+      "Leg weakness, saddle numbness, or loss of bladder control — spinal cord or cauda equina compression"
     ],
     "must_ask": [
       {
@@ -116,6 +121,200 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/82",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in because they told me after my routine checkup that my kidney function was down and that my urine showed some white blood cells.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The doctor said my kidney filter numbers were worse than before, with creatinine around 1.6, and that there were white blood cells in my urine without an obvious infection.",
+        "topic": "Details of abnormal findings"
+      },
+      {
+        "answer": "My kidney tests were always completely normal in the past, usually around 1.0, so this is the very first time an abnormal result came up.",
+        "topic": "Previous screening comparison"
+      },
+      {
+        "answer": "I fasted for about eight hours before the blood draw, and I didn't drink coffee, smoke, or do any heavy exercise beforehand.",
+        "topic": "Circumstances during testing"
+      },
+      {
+        "answer": "I don't have a way to test my kidneys at home, but I checked my blood pressure a couple of times and it was around 130 over 80.",
+        "topic": "Retesting at home"
+      },
+      {
+        "answer": "I have noticed that I feel worn out and more fatigued than usual over the last couple of weeks, but no bad headaches or excessive thirst.",
+        "topic": "Fatigue and systemic symptoms"
+      },
+      {
+        "answer": "No, I haven't had any chest pain, shortness of breath, blurred vision, or weakness on one side of my body.",
+        "topic": "Cardiovascular and neurologic symptoms"
+      },
+      {
+        "answer": "I haven't noticed any foamy urine, blood in my urine, or puffiness in my face or legs.",
+        "topic": "Urinary changes and swelling"
+      },
+      {
+        "answer": "No, I haven't had any fevers, chills, night sweats, coughing up blood, or unexpected weight loss.",
+        "topic": "Fever and constitutional symptoms"
+      },
+      {
+        "answer": "I don't have any pain or burning when I urinate, no sudden urgency, and no history of prostate infections.",
+        "topic": "Voiding symptoms and prostatitis"
+      },
+      {
+        "answer": "No, I have never had sharp side or back pain from kidney stones, or visible blood when I pee.",
+        "topic": "Flank pain or kidney stones"
+      },
+      {
+        "answer": "I haven't had muscle cramps, severe tremors, heart palpitations, or loud snoring that wakes me up gasping.",
+        "topic": "Secondary hypertension clues"
+      },
+      {
+        "answer": "I take ibuprofen regularly, about 400 to 600 milligrams two or three times a day, and I've been doing that for several years.",
+        "topic": "Pain medication and NSAID use"
+      },
+      {
+        "answer": "I have had chronic lower back pain for over ten years, and ibuprofen is the only thing that keeps me moving.",
+        "topic": "Reason for chronic pain medication"
+      },
+      {
+        "answer": "No, I do not take steroid pills, water pills, blood pressure drugs, or any herbal remedies.",
+        "topic": "Other medications and supplements"
+      },
+      {
+        "answer": "I eat regular home-cooked meals without adding extra salt, and I try to walk a little each day when my back allows.",
+        "topic": "Dietary habits and physical activity"
+      },
+      {
+        "answer": "I worked in retail store management before retiring, so I was never exposed to heavy dust, chemicals, or asbestos.",
+        "topic": "Occupational exposures"
+      },
+      {
+        "answer": "I haven't broken any bones, lost height, or taken long courses of prednisone or cortisone.",
+        "topic": "Bone fractures and steroid exposure"
+      },
+      {
+        "answer": "I have never had tuberculosis, haven't been around anyone sick with it, and my immune system has always been fine.",
+        "topic": "Tuberculosis and immune status"
+      },
+      {
+        "answer": "I've been wondering if taking so much ibuprofen for my back pain every day might have hurt my kidneys.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that if you take away my ibuprofen, the back pain will get so agonizing that I won't even be able to get out of bed.",
+        "topic": "Patient main concern"
+      },
+      {
+        "answer": "I hope you can reassure me that my kidneys aren't ruined and tell me what else I can safely take for my back.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Aside from my chronic lower back pain, I haven't had high blood pressure, diabetes, or any prior kidney conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any major surgeries, and I've never been admitted to the hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or anything else.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional beer or glass of wine with dinner when socializing, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am retired and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of kidney failure, early heart disease, stroke, or cancer.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 132/82 mmHg, heart rate 74 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 98% on room air, temperature 36.8 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, alert male in no acute distress; body mass index is 24.2 kg/m2 with normal body habitus.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "No lymphadenopathy palpable in the anterior or posterior cervical chains.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no cardiac murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds throughout; no abdominal aortic or renal artery bruits audible.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender without palpable masses or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mild tenderness over the lower lumbar spine on palpation; no deformity or acute step-off, and straight leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal anal sphincter tone; smooth, symmetric, normal-sized prostate without nodules or tenderness.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema over either tibia or ankle.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Normal skin turgor with no rash, purpura, livedo reticularis, or petechiae.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, dorsalis pedis, and posterior tibial pulses are 2+ and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

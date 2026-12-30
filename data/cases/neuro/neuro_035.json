@@ -6,14 +6,14 @@
   "patient_name": "Mr. Thomas",
   "age": 47,
   "gender": "male",
-  "chief_complaint": "ascending symmetric flaccid paralysis and absent deep tendon reflexes",
-  "hpi_details": "A 47-year-old male presents to the clinic with ascending symmetric flaccid paralysis and absent deep tendon reflexes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to gbs",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "weakness in both legs spreading up to the arms over 4 days",
+  "hpi_details": "4 days of weakness that began in both feet and legs, is equal on both sides, and has moved up to the hands and arms, worse every day. He can barely stand and today could not button his shirt or hold a cup. Numbness and pins and needles from the toes to the ankles and in the hands to the wrists. His chest feels tight, it is hard to take a deep breath when lying flat, and water felt awkward to swallow today. Dull ache in the lower back and thighs. About 2 weeks ago he had 4 days of watery diarrhea, cramps, and mild fever after eating chicken. No facial droop, slurred speech, vision change, or bladder or bowel trouble. The weakness does not vary during the day.",
+  "ideas": "He thinks a lingering stomach bug or flu he had recently has settled into his leg muscles and weakened them.",
+  "concerns": "He is worried that the weakness will spread upward to his chest and stop him from being able to breathe.",
+  "expectations": "He hopes to be admitted to the hospital right away for IV fluids and urgent treatment before his legs stop working entirely.",
+  "pmh": "No chronic illness, surgery, or hospital stays; diarrhea with mild fever about 2 weeks ago, resolved",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office manager, lives with his wife and teenage son; never smoked; one or two beers once or twice a month",
   "investigation_events": [
     {
       "id": "stat_gbs_respiratory_assessment",
@@ -29,37 +29,41 @@
   "clinical_knowledge": {
     "topic": "Guillain-Barre Syndrome evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Guillain-Barre Syndrome is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Guillain-Barre Syndrome: IVIG or Plasmapheresis, respiratory monitoring, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Guillain-Barre syndrome is an immune attack on peripheral nerves, often 1-4 weeks after diarrhea or a respiratory infection.",
+      "The pattern is equal rising weakness with reduced or absent reflexes, reaching its worst point within 4 weeks.",
+      "Breathing muscles can fail while oxygen saturation is still normal. FVC and NIF show the danger first.",
+      "Campylobacter is a common trigger, but here it is only suspected until a stool test is positive."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: ascending symmetric flaccid paralysis and absent deep tendon reflexes",
-      "Key HPI features: A 47-year-old male presents to the clinic with ascending symmetric flaccid paralysis and absent deep tendon reflexes. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Guillain-Barre Syndrome.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: weakness in both legs spreading up to the arms over 4 days",
+      "Key HPI features: 4 days of weakness that began in both feet and legs, is equal on both sides, and has moved up to the hands and arms, worse every day. He can barely stand and today could not button his shirt or hold a cup. Numbness and pins and needles from the toes to the ankles and in the hands to the wrists. His chest feels tight, it is hard to take a deep breath when lying flat, and water felt awkward to swallow today. Dull ache in the lower back and thighs. About 2 weeks ago he had 4 days of watery diarrhea, cramps, and mild fever after eating chicken. No facial droop, slurred speech, vision change, or bladder or bowel trouble. The weakness does not vary during the day.",
+      "Objective/Exam findings: BP 128/82, HR 82 regular, RR 18, Temp 36.8C, SpO2 98% on room air. Chest expansion mildly shallow; lungs clear. FVC 18 mL/kg (low), NIF -29 cm H2O (weak). Face and eye movements normal; mild weakness of the palate on both sides. Strength: hips and knees 3/5, ankles 2/5, shoulders, elbows, and wrists 4/5. All reflexes absent; plantar responses flexor. Mild loss of pinprick and vibration to the mid-shins and wrists; joint position sense normal. Cannot stand. No spine tenderness.",
+      "Relevant background/PMH: No chronic illness, surgery, or hospital stays; diarrhea with mild fever about 2 weeks ago, resolved"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Guillain-Barre Syndrome.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Transverse myelitis without completing a comprehensive diagnostic workup."
+      "\"SpO2 98% means his breathing is safe.\" Saturation falls late; his FVC of 18 mL/kg is already critical.",
+      "\"Steroids treat immune nerve disease.\" They do not help in Guillain-Barre syndrome and are not recommended.",
+      "\"A normal CSF excludes it.\" Protein is often normal in the first week.",
+      "\"He needs antibiotics for the diarrhea.\" The infection is over; the problem is the immune response."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Respiratory or bulbar involvement."
+      "Admitting him to a regular ward or sending him for a long MRI without breathing support.",
+      "Giving succinylcholine for intubation.",
+      "Letting him drink or take pills when his palate is weak.",
+      "Waiting for LP or nerve test results before starting IVIG.",
+      "Treating blood pressure swings with long-acting drugs."
     ],
     "management_principles": [
-      "Plan for Guillain-Barre Syndrome: IVIG or Plasmapheresis, respiratory monitoring",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "ICU now; FVC and NIF every 2-4 hours, with early planned intubation and no succinylcholine.",
+      "Nothing by mouth until a swallow test.",
+      "IVIG 0.4 g/kg daily for 5 days or plasma exchange, not both in sequence, and no steroids.",
+      "Continuous heart monitoring, hourly BP, VTE prevention, and pain control.",
+      "Early rehabilitation and honest, calm information for him and his wife."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A sensory level, early bladder trouble, or brisk reflexes means spinal cord disease: emergency MRI.",
+      "Weakness that starts in the eyes, face, and throat and moves down suggests botulism; variable weakness suggests myasthenia.",
+      "Progress beyond 8 weeks or repeated relapses suggests CIDP, which does respond to steroids."
     ],
     "source_refs": [
       {
@@ -69,24 +73,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of ascending symmetric flaccid paralysis and absent deep tendon reflexes. HPI: Campylobacter infection, molecular mimicry.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Guillain-Barre Syndrome.",
-    "assessment": "Condition highly suspicious for Guillain-Barre Syndrome.",
-    "plan": "Urgently admit for neurology assessment and serial respiratory monitoring; use IVIG or plasmapheresis for clinically significant Guillain-Barre syndrome. Counsel the patient to seek immediate care for breathing or swallowing difficulty."
+    "subjective": "47M with 4 days of equal weakness and tingling rising from both feet to the hands. Cannot climb stairs, button a shirt, or hold a cup. Tight chest, hard to breathe deeply when flat, and awkward swallowing today. Dull low back and thigh ache. Diarrhea and mild fever 2 weeks ago after eating chicken. Bladder and bowels normal. No medicines. He fears the weakness will reach his chest and wants to be admitted.",
+    "objective": "BP 128/82, HR 82 regular, RR 18, Temp 36.8C, SpO2 98% on room air. Chest expansion mildly shallow; lungs clear. FVC 18 mL/kg (low), NIF -29 cm H2O (weak). Face and eye movements normal; mild weakness of the palate on both sides. Strength: hips and knees 3/5, ankles 2/5, shoulders, elbows, and wrists 4/5. All reflexes absent; plantar responses flexor. Mild loss of pinprick and vibration to the mid-shins and wrists; joint position sense normal. Cannot stand. No spine tenderness.",
+    "assessment": "Guillain-Barre syndrome with early breathing and swallowing failure. Equal rising weakness over 4 days, absent reflexes, mild sensory loss, and diarrhea 2 weeks before make the diagnosis clinically; CSF and nerve tests support it but must not delay care. FVC below 20 mL/kg and NIF weaker than -30 already meet the warning limits for ventilation, although SpO2 is 98%. Cord compression is unlikely (no sensory level, normal bladder, flexor plantars). Also consider low potassium, botulism, tick paralysis, and myasthenia.",
+    "plan": "1. Emergency: move to the ICU now with a heart monitor. Call critical care, anesthesia, and neurology to the bedside. Do not send him home or to a regular ward. 2. Breathing: repeat FVC and NIF every 2-4 hours and check blood gas. He has crossed two limits of the 20/30/40 rule (FVC below 20 mL/kg, NIF weaker than -30 cm H2O). Plan a controlled intubation early if the numbers fall again, he cannot clear secretions, or CO2 rises. Do not wait for low oxygen. 3. If intubated: no succinylcholine (risk of fatal high potassium). Use rocuronium. Expect swings in blood pressure and pulse. 4. Nothing by mouth until a swallow test by speech therapy. Suction at the bedside, head of bed up 30 degrees. 5. Tests now: potassium, magnesium, phosphate, glucose, kidney and liver tests, CBC, CK, HIV test, stool culture or PCR for Campylobacter, and ECG. Look for a tick on the skin and scalp. 6. LP for protein and cell count, and nerve conduction studies. Normal protein in the first week does not exclude the disease. More than 50 cells suggests another cause. Emergency spine MRI if a sensory level, bladder trouble, or brisk reflexes appear. 7. Start IVIG 0.4 g/kg IV daily for 5 days today; take blood for tests first. Check kidney function and any past reaction, give fluids, and watch for headache, clots, and allergic reaction. Plasma exchange (4-5 exchanges over 1-2 weeks) is the alternative. Do not give one right after the other, and do not give steroids. 8. Autonomic care: continuous ECG, BP at least hourly. Treat slow pulse with atropine and be ready to pace. Use only short-acting blood pressure drugs in small doses. Check residual urine and bowel sounds daily. 9. Enoxaparin 40 mg under the skin daily if kidney function is normal and at least 12 hours after the LP, with compression devices. Turn him often, protect his eyes and heels, and start physical therapy early. 10. Pain: gabapentin with the dose set by kidney function, and acetaminophen. Avoid opioids and sedatives while he is not ventilated. 11. Tell him and his wife: 'Your immune system is attacking your nerves, probably triggered by the stomach infection. We are watching your breathing closely and may need a machine to help you for a while. Most people walk again, but recovery takes weeks to months.' Ask his wishes and who decides for him while he can still speak. 12. Rehabilitation after the acute phase, neurology visit 2-4 weeks after discharge. Return at once if weakness comes back. Report Campylobacter to public health if confirmed."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Guillain-Barre Syndrome",
-    "Select appropriate diagnostic workup for Guillain-Barre Syndrome",
-    "Implement evidence-based management plan: IVIG or Plasmapheresis, respiratory monitoring"
+    "Take a focused history of rising weakness, including breathing, swallowing, and recent infection",
+    "Use FVC and NIF, not oxygen saturation, to decide on ICU care and intubation",
+    "Start IVIG or plasma exchange early and avoid steroids and succinylcholine",
+    "Explain a frightening illness calmly to a patient who may soon need a ventilator"
   ],
   "teaching": {
     "diagnosis": "Guillain-Barre Syndrome",
-    "one_liner": "Ascending symmetric flaccid paralysis with absent reflexes, often after a Campylobacter infection triggering molecular mimicry.",
+    "one_liner": "Weakness rising from the feet to the arms over 4 days with absent reflexes, 2 weeks after diarrhea. FVC 18 mL/kg and NIF -29 mean ICU care now, even with SpO2 98%.",
     "differentials": [
-      "Transverse myelitis"
+      "Spinal cord compression or transverse myelitis",
+      "Low or high potassium",
+      "Botulism",
+      "Myasthenia gravis",
+      "Tick paralysis",
+      "West Nile or enterovirus myelitis"
     ],
     "red_flags": [
-      "Respiratory or bulbar involvement"
+      "FVC below 20 mL/kg, NIF weaker than -30 cm H2O, or a fall of 30% — impending respiratory failure",
+      "Trouble swallowing or weak palate — aspiration",
+      "Swings in pulse or blood pressure — autonomic failure and risk of cardiac arrest",
+      "Sensory level or loss of bladder control — spinal cord compression"
     ],
     "must_ask": [
       {
@@ -123,6 +136,180 @@
         "domains": [
           "progression"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 82,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My legs have gotten really weak over the last four days, and now it's spreading up into my hands and arms.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I have both weakness and tingling. My legs give out when I try to stand, and my fingers and toes feel numb with pins and needles.",
+        "topic": "Nature of symptoms"
+      },
+      {
+        "answer": "It is completely equal on both sides. It started in both feet and legs, and now it has spread symmetrically up into both hands and arms.",
+        "topic": "Location and distribution"
+      },
+      {
+        "answer": "It started about four days ago, and before then I was completely normal and walking fine. It didn't happen in a single split second, but has built up day by day.",
+        "topic": "Onset and time last normal"
+      },
+      {
+        "answer": "It has gotten noticeably worse every day, moving steadily upward from my feet to my legs and now to my upper body. Yesterday I started losing grip strength in both hands.",
+        "topic": "Progression and speed"
+      },
+      {
+        "answer": "I can barely stand because my knees buckle under me, and I can't climb any stairs. Today I couldn't even button my shirt or hold my cup securely.",
+        "topic": "Functional impairment"
+      },
+      {
+        "answer": "The weakness is constant all day and night and doesn't get better with rest. It doesn't start normal in the morning and wear down only after repeated use.",
+        "topic": "Diurnal variation and fatigue"
+      },
+      {
+        "answer": "I have a dull, heavy ache in my lower back and thighs, but no sharp shooting pains down my legs. My neck doesn't hurt at all when I move it.",
+        "topic": "Neck and back pain"
+      },
+      {
+        "answer": "No, my face hasn't drooped, my speech isn't slurred, and I haven't had vision problems or room-spinning dizziness.",
+        "topic": "Stroke screening symptoms"
+      },
+      {
+        "answer": "No, I have normal control over my bladder and bowels. The skin around my groin and buttocks feels completely normal as well.",
+        "topic": "Bowel and bladder function"
+      },
+      {
+        "answer": "My chest feels a bit tight and it's hard to take a deep breath when I lie flat. When I drank water earlier, it felt slightly awkward to swallow.",
+        "topic": "Breathing and swallowing difficulties"
+      },
+      {
+        "answer": "I haven't noticed any twitching under my skin or shrinking of my muscles. The muscles just feel completely limp and useless.",
+        "topic": "Muscle twitching and wasting"
+      },
+      {
+        "answer": "About two weeks ago, I had bad watery diarrhea, stomach cramps, and a mild fever after eating chicken. It lasted about four days and then fully resolved.",
+        "topic": "Preceding infection"
+      },
+      {
+        "answer": "I don't have high blood pressure, diabetes, high cholesterol, or heart problems. I've never been told I have a stroke risk.",
+        "topic": "Vascular risk factors"
+      },
+      {
+        "answer": "I eat a balanced diet with plenty of meat and vegetables, and I've never had stomach surgery. I hardly drink any alcohol.",
+        "topic": "Diet and alcohol history"
+      },
+      {
+        "answer": "I don't take water pills, steroids, chemotherapy, or any other regular medications.",
+        "topic": "Medications affecting nerves"
+      },
+      {
+        "answer": "I work at an office desk, but I don't do repetitive heavy wrist straining or sit squatted for hours. This weakness is in both legs and arms entirely.",
+        "topic": "Occupational repetitive strain"
+      },
+      {
+        "answer": "Both of my feet and hands have had a prickly, numb sensation like they are falling asleep. It started at my toes and has crept up to my ankles and wrists.",
+        "topic": "Sensation and numbness"
+      },
+      {
+        "answer": "I thought maybe that bad stomach flu I had a couple of weeks ago never really left and is just attacking my muscles.",
+        "topic": "Suspected diagnosis"
+      },
+      {
+        "answer": "The weakness is moving up so fast that I'm terrified it will reach my chest and I won't be able to breathe.",
+        "topic": "Concerns and fears"
+      },
+      {
+        "answer": "I want to be admitted to the hospital immediately to get IV therapy before I lose the ability to stand at all.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have always been healthy and have no history of chronic illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription drugs, supplements, or herbal remedies.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or anything else.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink one or two beers socially once or twice a month.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife and our teenage son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of nerve disorders, paralysis, or autoimmune illnesses.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, heart rate 82 beats/min regular, respiratory rate 18 breaths/min, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, oriented male lying in bed in mild distress from anxiety; breathing is unlabored at rest but chest expansion appears mildly shallow.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils equal and reactive to light, extraocular movements intact without ptosis, facial sensation and symmetrical movement intact, gag reflex present with mild bilateral palate weakness, and tongue midline.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric flaccid weakness: bilateral hip flexion 3/5, knee extension 3/5, ankle dorsiflexion 2/5, shoulder abduction 4/5, elbow flexion 4/5, and wrist extension 4/5; no muscle atrophy or fasciculations.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly decreased pinprick and vibration sensation in a symmetric stocking-and-glove distribution up to the mid-shins and wrists, with preserved joint position sense.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are completely absent (0/4) bilaterally at the biceps, triceps, patellae, and Achilles; plantar responses are flexor bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose coordination is intact without dysmetria, but unable to stand or perform heel-to-shin test due to marked bilateral lower extremity weakness.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No midline or paraspinal tenderness along the cervical, thoracic, or lumbar spine; straight-leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds throughout all lung fields bilaterally without wheezes, rales, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
       }
     ]
   }

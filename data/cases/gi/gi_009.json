@@ -100,38 +100,40 @@
   "clinical_knowledge": {
     "topic": "Drug-Induced Liver Injury (Herbal Supplement) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Drug-Induced Liver Injury (Herbal Supplement) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Immediately discontinue herbal supplement and non-essential medications, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Herbal and diet supplements are a common cause of drug-induced liver injury. Concentrated green tea extract is a known cause. Patients often do not mention them.",
+      "INR shows liver function. ALT shows only damage and can fall while the liver is failing.",
+      "Acute liver failure is INR 1.5 or higher plus encephalopathy in someone without previous liver disease. She has the first part already.",
+      "Drug injury is a diagnosis of exclusion. Viral, autoimmune, vascular, and paracetamol causes must be tested."
     ],
     "diagnostic_clues": [
       "Chief Complaint: yellow eyes, dark urine, and severe fatigue for 5 days",
       "Key HPI features: 5-day history of profound lethargy, nausea, loss of appetite, dark tea-coloured urine, and pale clay-coloured stools. Noticed her sclerae and skin turning yellow 2 days ago. Started taking a high-dose herbal weight-loss supplement and paracetamol for headaches 3 weeks prior.",
-      "Objective/Exam findings: Vitals, mental status (check alertness/flapping tremor for acute liver failure). Abdominal exam: tender hepatomegaly. Bloods: LFTs (markedly elevated ALT/AST >1000 suggests hepatocellular necrosis), bilirubin, alkaline phosphatase, INR/coagulation screen, viral hepatitis panel (HAV, HBV, HCV, HEV), paracetamol level.",
+      "Objective/Exam findings: BP 118/74, HR 76, RR 16, SpO2 98%, temperature 36.8°C. Alert and oriented, no asterixis. Deep jaundice, scratch marks, no stigmata of chronic liver disease. Smooth, tender liver edge 2-3 cm below the costal margin, spleen not felt, Murphy's sign negative, no ascites or edema. ALT 1860 U/L, AST 1420 U/L, total bilirubin 8.4 mg/dL, INR 2.0, glucose 68 mg/dL, acetaminophen level below 10 mcg/mL.",
       "Relevant background/PMH: mild asthma, no prior hepatic illness or blood transfusions",
       "Current medications: salbutamol inhaler PRN, recently started 'SlimPlus' herbal extracts (containing green tea extract and unknown botanicals), paracetamol 1g PRN"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Drug-Induced Liver Injury (Herbal Supplement).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Paracetamol hepatotoxicity without completing a comprehensive diagnostic workup."
+      "\"Herbal means natural and safe.\" Supplements can cause liver failure and may contain unlisted ingredients.",
+      "\"A low paracetamol level rules out paracetamol injury.\" After repeated or late exposure the level may already be low.",
+      "\"Pale stools mean a blocked bile duct.\" Severe hepatocellular injury can do this too. Ultrasound separates them.",
+      "\"Falling ALT means recovery.\" It is reassuring only if INR and bilirubin improve too."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any confusion or altered mental state — suggests acute liver failure."
+      "Sending her home with repeat liver tests in a week despite INR 2.0.",
+      "Waiting for confusion before calling a transplant center.",
+      "Giving plasma just to improve the number, which hides the trend, or repeating vitamin K when the first dose did not help.",
+      "Giving a sedative for poor sleep or agitation, which can hide encephalopathy."
     ],
     "management_principles": [
-      "Immediately discontinue herbal supplement and non-essential medications",
-      "N-acetylcysteine (NAC) consideration if acute liver failure or paracetamol toxicity suspected",
-      "Monitor INR and glucose closely"
+      "Stop the supplement and paracetamol.",
+      "Admit, monitor mental state, glucose, and INR frequently, and call a transplant center today.",
+      "IV N-acetylcysteine by protocol, with hepatology.",
+      "Complete viral, autoimmune, copper, and vascular tests in parallel.",
+      "No rechallenge, and report the product."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "ALT rise without jaundice and with normal INR can usually be followed as an outpatient after stopping the drug.",
+      "Steroids are not routine for drug injury. Hepatology may use them if autoimmune hepatitis is likely."
     ],
     "source_refs": [
       {
@@ -141,27 +143,27 @@
     ]
   },
   "reference_soap": {
-    "subjective": "41F with 5-day history of profound lethargy, nausea, loss of appetite, dark tea-coloured urine, and pale clay-coloured stools. Noticed her sclerae and skin turning yellow 2 days ago. Started taking a high-dose herbal weight-loss supplement and paracetamol for headaches 3 weeks prior.",
-    "objective": "Vitals, mental status (check alertness/flapping tremor for acute liver failure). Abdominal exam: tender hepatomegaly. Bloods: LFTs (markedly elevated ALT/AST >1000 suggests hepatocellular necrosis), bilirubin, alkaline phosphatase, INR/coagulation screen, viral hepatitis panel (HAV, HBV, HCV, HEV), paracetamol level.",
-    "assessment": "Drug-Induced Liver Injury (DILI) likely secondary to herbal weight-loss supplement vs acute viral hepatitis. DDx: paracetamol hepatotoxicity, autoimmune hepatitis, biliary obstruction.",
-    "plan": "Immediately discontinue herbal supplement and non-essential medications. N-acetylcysteine (NAC) consideration if acute liver failure or paracetamol toxicity suspected. Monitor INR and glucose closely. Hepatology consult and report adverse event to drug regulatory body."
+    "subjective": "41F with 5 days of severe fatigue, nausea, and poor appetite, dark urine, pale stools, itching, and 2 days of jaundice. Dull RUQ ache. No fever, bleeding, or confusion, but sleeping more than usual. Started 'SlimPlus' (concentrated green tea extract and unknown botanicals) 3 weeks ago. Paracetamol 1 g two or three times a week for headache, no overdose. Rare alcohol. No travel, raw seafood, injected drugs, transfusion, or known contact. Vaccinated against hepatitis years ago. No family history of liver or autoimmune disease.",
+    "objective": "BP 118/74, HR 76, RR 16, SpO2 98%, temperature 36.8°C. Alert and oriented, no asterixis. Deep jaundice, scratch marks, no stigmata of chronic liver disease. Smooth, tender liver edge 2-3 cm below the costal margin, spleen not felt, Murphy's sign negative, no ascites or edema. ALT 1860 U/L, AST 1420 U/L, total bilirubin 8.4 mg/dL, INR 2.0, glucose 68 mg/dL, acetaminophen level below 10 mcg/mL.",
+    "assessment": "Severe acute hepatocellular liver injury with coagulopathy (INR 2.0) and low glucose, probably from the herbal supplement (green tea extract). ALT over 3 times and bilirubin over 2 times the upper limit meet Hy's law biochemical criteria: about 10% risk of death or transplant, and INR 2.0 suggests higher risk. Not acute liver failure yet, because she has no encephalopathy; her sleepiness needs close watching. DDx to exclude: hepatitis A, B, C, and E, paracetamol injury (a low level does not exclude it), autoimmune hepatitis, Wilson disease, hepatic vein thrombosis, biliary obstruction.",
+    "plan": "1. Stop SlimPlus and paracetamol now and permanently avoid the supplement. Ask her partner to bring the bottle. 2. Admit today to a monitored bed. Call a liver transplant center now, while she is awake. Do not wait for confusion. Transfer early, and at once with any encephalopathy, rising INR, falling glucose, acidosis, or kidney injury. 3. Start IV N-acetylcysteine by the hospital protocol after discussion with hepatology. Paracetamol injury is not excluded, and she may be moving toward acute liver failure. Watch for wheeze and flushing, because she has asthma. It is not an antidote to the herbal product. 4. Treat glucose 68 now with oral or IV glucose. Then check bedside glucose every 1-2 hours at first. 5. Check mental state and asterixis every 2 hours. Repeat INR, liver panel, creatinine, electrolytes, and lactate every 6-12 hours at first. Avoid sedatives, NSAIDs, and alcohol. Do not give plasma without bleeding or a procedure, because it hides the INR trend. If she becomes drowsy: intensive care, protect the airway. 6. Look for other causes today: hepatitis A IgM, hepatitis B surface antigen and core IgM, hepatitis C RNA, hepatitis E IgM, ANA, smooth muscle antibody and IgG, ceruloplasmin, alkaline phosphatase, CBC, pregnancy test, and liver ultrasound with Doppler. 7. Tell her: no antidote clears the herb, but stopping it and close care give the liver time to recover. Most people recover, some need a transplant, and that is why we contact the transplant team early. 8. Report the product to the national drug safety agency (MedWatch in the US). Follow liver tests until normal."
   },
   "learning_objectives": [
     "Perform a comprehensive exposure history including over-the-counter drugs, herbal remedies, and supplements",
-    "Distinguish hepatocellular injury from cholestatic jaundice based on clinical symptoms and lab profiles",
+    "Use ALT, bilirubin, and INR to recognize severe hepatocellular injury (Hy's law), although pale stools and itching can suggest cholestasis",
     "Identify early warning signs of acute liver failure (coagulopathy, hepatic encephalopathy, hypoglycaemia)",
-    "Address patient anxiety regarding liver toxicity and transplant risk"
+    "Answer her fear of transplant honestly and explain why the transplant team is contacted early and why no antidote exists"
   ],
   "teaching": {
     "diagnosis": "Drug-Induced Liver Injury (Herbal Supplement)",
-    "one_liner": "A toxic reaction to a medication or herbal supplement injures the liver cells, causing jaundice, dark urine, and pale stools within days to weeks of starting it.",
+    "one_liner": "A medicine or herbal supplement injures the liver cells and causes jaundice, dark urine, and sometimes pale stools, usually within days to months of starting it.",
     "differentials": [
       "Paracetamol hepatotoxicity",
       "Acute viral hepatitis",
       "Biliary obstruction"
     ],
     "red_flags": [
-      "Any confusion or altered mental state — suggests acute liver failure"
+      "Confusion, unusual sleepiness, INR 1.5 or higher, or low glucose — the liver is failing; call a transplant center now"
     ],
     "must_ask": [
       {
@@ -240,6 +242,210 @@
           "forgetful",
           "drowsy"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Doctor, my eyes have turned yellow and my urine looks like dark tea over the last few days, and I feel completely exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I began feeling horribly tired and nauseated five days ago, and then two days ago I noticed my eyes and skin turning yellow.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "My urine has turned very dark, almost like strong black tea or cola.",
+        "topic": "Urine appearance"
+      },
+      {
+        "answer": "My bowel movements have looked pale and grayish-white, like clay, for the past five days.",
+        "topic": "Stool appearance"
+      },
+      {
+        "answer": "Yes, my skin has been moderately itchy all over for the past couple of days.",
+        "topic": "Skin itching"
+      },
+      {
+        "answer": "I have a mild, dull ache and heavy feeling in the upper right side of my stomach, but no sharp cramps after meals.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "My head feels clear and I'm not confused, but I feel so drained that I've been sleeping a lot more than usual.",
+        "topic": "Confusion or sleepiness"
+      },
+      {
+        "answer": "No, I haven't noticed any unusual bruising, bleeding gums, or bloody nose.",
+        "topic": "Easy bruising or bleeding"
+      },
+      {
+        "answer": "I've felt really sick to my stomach and haven't had any appetite to eat since this started five days ago.",
+        "topic": "Appetite and nausea"
+      },
+      {
+        "answer": "No unintentional weight loss. In fact, I've been actively dieting and trying to lose weight.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "No, I don't feel lightheaded, dizzy, or short of breath.",
+        "topic": "Dizziness or shortness of breath"
+      },
+      {
+        "answer": "About three weeks ago, I started taking an herbal supplement called SlimPlus that contains concentrated green tea extracts to help me lose weight.",
+        "topic": "Weight loss supplement use"
+      },
+      {
+        "answer": "I've taken one-gram tablets of paracetamol here and there for headaches over the last three weeks, but never more than two or three times a week and never an overdose.",
+        "topic": "Paracetamol consumption"
+      },
+      {
+        "answer": "No, I haven't eaten any raw oysters, shellfish, or undercooked seafood.",
+        "topic": "Raw seafood consumption"
+      },
+      {
+        "answer": "No, nobody at home or work has been sick or had yellow eyes.",
+        "topic": "Contact with jaundiced individuals"
+      },
+      {
+        "answer": "I don't have hepatitis B or C as far as I know, and I received the standard hepatitis vaccines years ago.",
+        "topic": "Hepatitis history"
+      },
+      {
+        "answer": "No, I have never had a blood transfusion, and I don't have any tattoos or body piercings.",
+        "topic": "Blood transfusions or tattoos"
+      },
+      {
+        "answer": "No, I have never injected drugs or used any recreational drugs.",
+        "topic": "Recreational drug use"
+      },
+      {
+        "answer": "No, I've never been diagnosed with gallstones and have never had surgery on my gallbladder.",
+        "topic": "Gallstones or biliary surgery"
+      },
+      {
+        "answer": "No, my belly doesn't look bloated or swollen, and my ankles aren't puffy.",
+        "topic": "Abdominal distension or leg swelling"
+      },
+      {
+        "answer": "I'm worried that the SlimPlus herbal pills I bought on the internet are toxic and poisoned my liver.",
+        "topic": "Thoughts about the cause"
+      },
+      {
+        "answer": "I'm terrified that my liver is failing and that I might end up needing an urgent liver transplant.",
+        "topic": "Fears and concerns"
+      },
+      {
+        "answer": "I want you to check my blood right away to see how bad my liver is, and give me an antidote or medicine to clear out the toxins.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "I have mild asthma, but no history of liver disease or other medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never stayed in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I use a blue salbutamol inhaler only when my asthma flares up, which is rare, plus the SlimPlus herbal pills and occasional paracetamol.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications, foods, or latex.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink very rarely, maybe a single glass of wine at a dinner party once every few months.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in an office as an accountant, and I live at home with my partner.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had liver disease, jaundice, or autoimmune conditions.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I'm in a long-term, monogamous relationship with my partner.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "My last period was about two weeks ago and is regular; my partner had a vasectomy, so there's no chance I am pregnant.",
+        "topic": "Menstrual cycle and pregnancy"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/74 mmHg, heart rate 76 beats per minute, respiratory rate 16 breaths per minute, temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Appears fatigued and visibly jaundiced with yellowish skin tone, but in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person, place, and time; answers questions clearly without cognitive slowing.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "No asterixis or flapping tremor noted on outstretched hands with wrists dorsiflexed.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Marked scleral icterus bilaterally; conjunctivae are pink without pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Generalized yellowing of the skin with a few excoriation marks from scratching; no spider nevi or palmar erythema.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild tenderness on palpation in the right upper quadrant; no guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Negative Murphy's sign with no sharp arrest of inspiration on deep right subcostal palpation.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Smooth, tender liver edge palpable 2 to 3 cm below the right costal margin; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Tympanitic abdomen throughout with no shifting dullness or detectable fluid wave.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

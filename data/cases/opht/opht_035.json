@@ -7,56 +7,56 @@
   "age": 47,
   "gender": "male",
   "chief_complaint": "deep ocular ache, severe consensual photophobia, small pupil",
-  "hpi_details": "A 47-year-old male presents to the clinic with deep ocular ache, severe consensual photophobia, small pupil. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to uveitis",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
-  "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "hpi_details": "47M with 3 days of deep, boring ache in the right eye that gets worse each day, with redness in a ring around the iris, severe light sensitivity, slight haze, and clear tears. Light shone into the healthy left eye also hurts the right. No pus, itching, halos, contact lenses, or known injury, though he has been renovating his garage. For a few months his lower back has been stiff in the morning and loosens when he walks; he is also tired. No swollen joints, mouth ulcers, rash, or diarrhea. First episode.",
+  "ideas": "He thinks harsh chemical fumes or dust from a recent home workshop project triggered a deep internal eye infection.",
+  "concerns": "He is worried that this deep inflammation will permanently damage his eye and that he will not be able to tolerate daylight or do his work again.",
+  "expectations": "He hopes to get targeted anti-inflammatory drops to calm the deep ache and advice on how to tolerate bright lights.",
+  "pmh": "No known chronic illness, no surgery, no earlier eye disease. Morning stiffness of the lower back for a few months, not yet examined",
+  "medications": "Acetaminophen, two tablets yesterday; no regular medicines",
+  "social_hx": "Office administrator, lives with his wife and teenage son; never smoked; one or two beers once or twice a month",
   "investigation_events": [{
     "id": "urgent_anterior_uveitis_exam",
     "title": "Slit-lamp and intraocular pressure examination",
     "order_terms": ["slit lamp", "slit-lamp", "anterior chamber exam", "intraocular pressure", "IOP"],
     "availability_message": "The urgent slit-lamp and pressure findings are now available. Ophthalmology should exclude corneal infection before topical corticosteroid treatment.",
     "results": [
-      {"id": "slit_lamp", "test": "Slit-lamp examination", "value": "2+ anterior chamber cells and flare with fine keratic precipitates; no corneal epithelial defect or infiltrate", "flag": "abnormal"},
-      {"id": "iop", "test": "Intraocular pressure", "value": "13", "unit": "mmHg", "reference_range": "10-21", "flag": "normal"}
+      {"id": "slit_lamp", "test": "Slit-lamp examination, right eye", "value": "2+ anterior chamber cells and flare with fine keratic precipitates; no corneal epithelial defect or infiltrate", "flag": "abnormal"},
+      {"id": "iop", "test": "Intraocular pressure, right eye", "value": "13", "unit": "mmHg", "reference_range": "10-21", "flag": "normal"}
     ]
   }],
   "clinical_knowledge": {
-    "topic": "Acute anterior uveitis (HLA-B27 associated) evaluation and management",
+    "topic": "Acute anterior uveitis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute anterior uveitis (HLA-B27 associated) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Urgent ophthalmic assessment is required to confirm anterior uveitis, exclude corneal infection and acute angle closure, document visual acuity and intraocular pressure, and guide topical corticosteroid and cycloplegic treatment.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Inflamed iris and ciliary body leak cells and protein into the front chamber. The ciliary muscle goes into spasm, which causes deep pain and light sensitivity.",
+      "Pain in the red eye when light enters the other eye (consensual photophobia) points to the iris, not to the surface.",
+      "About half of acute one-sided attacks in the front of the eye are linked to HLA-B27, and back pain may have been there for years without a diagnosis."
     ],
     "diagnostic_clues": [
       "Chief Complaint: deep ocular ache, severe consensual photophobia, small pupil",
-      "Key HPI features: A 47-year-old male presents to the clinic with deep ocular ache, severe consensual photophobia, small pupil. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Anterior Uveitis HLA B27.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 47M with 3 days of deep, boring ache in the right eye that gets worse each day, with redness in a ring around the iris, severe light sensitivity, slight haze, and clear tears. Light shone into the healthy left eye also hurts the right. No pus, itching, halos, contact lenses, or known injury, though he has been renovating his garage. For a few months his lower back has been stiff in the morning and loosens when he walks; he is also tired. No swollen joints, mouth ulcers, rash, or diarrhea. First episode.",
+      "Objective/Exam findings: BP 124/78, HR 74, temperature 36.7 C. Visual acuity right 20/40, left 20/20. Right eye: ciliary redness, pupil smaller than the left and slow to react, severe pain with direct and consensual light; no discharge. Left eye white and quiet. Eye movements full. No rash or blisters. Peripheral joints normal; mild tightness beside the lumbar spine, forward bending preserved. When examined at the slit lamp: 2+ cells and flare with fine keratic precipitates, no corneal defect or infiltrate; right intraocular pressure 13 mmHg.",
+      "Relevant background/PMH: No known chronic illness, no surgery, no earlier eye disease. Morning stiffness of the lower back for a few months, not yet examined"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute anterior uveitis (HLA-B27 associated).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bacterial conjunctivitis without completing a comprehensive diagnostic workup."
+      "'A red painful eye needs antibiotic drops.' No pus, a ring of redness, and a small pupil suggest uveitis.",
+      "'Back stiffness has nothing to do with the eye.' It can be the clue to axial spondyloarthritis.",
+      "'When the pain is gone, the drops can stop.' A quick stop brings the inflammation back."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Consensual photophobia is a distinguishing red flag."
+      "Starting steroid drops without a slit lamp: a herpes ulcer can get much worse.",
+      "Calling it HLA-B27 disease without a test, or not asking about the back at all.",
+      "Missing a metal particle inside the eye after work with tools.",
+      "Skipping pressure checks during weeks of steroid drops."
     ],
     "management_principles": [
-      "Arrange urgent ophthalmology assessment before or alongside topical corticosteroid therapy; use a cycloplegic as directed and monitor visual acuity and intraocular pressure",
-      "Counsel patient"
+      "Ophthalmology within 24 hours; slit lamp, pressure, and dilated exam before steroid drops.",
+      "Prednisolone acetate 1% every hour while awake, then taper over about 6 weeks; cyclopentolate 1% 2-3 times a day.",
+      "HLA-B27, CRP, sacroiliac imaging, and rheumatology for the inflammatory back symptoms.",
+      "Eye visit in 2-3 days, then weekly, with a pressure check each time."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Uveitis in both eyes, at the back of the eye, or with granulomas needs tests for syphilis, tuberculosis, and sarcoidosis.",
+      "Uveitis with pus settling in the front chamber within days of eye surgery or an injection is endophthalmitis until excluded."
     ],
     "source_refs": [
       {
@@ -66,27 +66,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of deep ocular ache, severe consensual photophobia, small pupil. HPI: anterior uveitis.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Anterior Uveitis HLA B27.",
-    "assessment": "Condition highly suspicious for Anterior Uveitis HLA B27.",
-    "plan": "Arrange urgent ophthalmology assessment to confirm the diagnosis and exclude corneal infection or acute angle closure; document visual acuity, pupil findings, slit-lamp examination, and intraocular pressure. Treat with topical corticosteroid and cycloplegic therapy under ophthalmic guidance, with follow-up and clear return precautions for worsening pain or vision."
+    "subjective": "47M with 3 days of increasing deep ache, redness around the iris, and severe light sensitivity in the right eye, also when light enters the left eye. Slight haze, clear tears, no pus, itching, or halos. A few months of morning stiffness in the lower back that eases with walking, and tiredness. No joint swelling, ulcers, rash, or bowel symptoms. Acetaminophen hardly helped. No allergies. Blames dust or fumes from his garage; fears lasting damage; asks for strong anti-inflammatory drops.",
+    "objective": "BP 124/78, HR 74, temperature 36.7 C. Visual acuity right 20/40, left 20/20. Right eye: ciliary redness, pupil smaller than the left and slow to react, severe pain with direct and consensual light; no discharge. Left eye white and quiet. Eye movements full. No rash or blisters. Peripheral joints normal; mild tightness beside the lumbar spine, forward bending preserved. When examined at the slit lamp: 2+ cells and flare with fine keratic precipitates, no corneal defect or infiltrate; right intraocular pressure 13 mmHg.",
+    "assessment": "Acute anterior uveitis of the right eye, first attack, shown by cells and flare at the slit lamp. An intact cornea and the absence of blisters argue against keratitis and make herpes less likely, and a pressure of 13 mmHg with a small pupil excludes acute angle closure. Months of morning back stiffness that improves with walking raise the question of axial spondyloarthritis with HLA-B27. This has not been tested, so it is a suspicion, not part of the diagnosis. The back of the eye has not been examined yet.",
+    "plan": "1. Ophthalmology today or within 24 hours. A general clinician does not start steroid drops before the slit-lamp exam. Until then sunglasses and acetaminophen 1 g every 8 hours if needed, maximum 3 g a day. 2. Ask about hammering, grinding, or drilling in the garage. If something may have hit the eye, look for a particle inside the eye with a dilated exam and CT, not MRI. 3. Ophthalmologist: fluorescein and corneal sensation (herpes), pressure in both eyes, and a dilated exam of both eyes to exclude inflammation or infection at the back. 4. Once infection is excluded: prednisolone acetate 1%, shaken well, one drop in the right eye every hour while awake, then a slow taper over about 6 weeks set by the cells at each visit. He must not stop by himself, because the inflammation returns. 5. Cyclopentolate 1%, one drop in the right eye 2-3 times a day, eases the ache and keeps the iris from sticking to the lens. It blurs near vision and worsens glare, so no driving and no power tools while it acts. 6. Back: HLA-B27, CRP, and an X-ray of the pelvis for the sacroiliac joints, and referral to rheumatology within a few weeks; MRI of these joints if the X-ray is normal. Ask about psoriasis and bowel symptoms again. 7. A syphilis test is cheap and sensible in a first attack. Add a chest X-ray and a tuberculosis blood test if it returns, affects both eyes, looks granulomatous, or involves the back of the eye, and before any TNF blocker. 8. Eye visit in 2-3 days, then weekly until quiet, with vision, cells, and pressure each time. Steroid drops can raise the pressure and, over time, cause a cataract. 9. Tell him: this is inflammation, not an infection from dust, and it cannot be caught by others. Most first attacks heal with good vision if the drops are used as told. It can come back in either eye. Dimmed screen or a few days of leave. 10. Return the same day for worse pain, falling vision, halos with vomiting, new floaters, or the same symptoms in the left eye."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Anterior Uveitis HLA B27",
-    "Select appropriate diagnostic workup for Anterior Uveitis HLA B27",
-    "Implement evidence-based management plan: Prednisolone 1% drops hourly, Cyclopentolate drops TID"
+    "Recognize anterior uveitis: deep ache, ciliary redness, small pupil, and consensual photophobia.",
+    "Explain why steroid drops wait until the slit lamp has excluded a corneal infection.",
+    "Ask about back stiffness, joints, skin, and bowel, and plan the work-up without claiming the cause.",
+    "Prescribe prednisolone and cyclopentolate drops with taper, driving advice, and pressure checks."
   ],
   "teaching": {
-    "diagnosis": "Acute anterior uveitis (HLA-B27 associated)",
-    "one_liner": "Patient with deep ocular ache, severe consensual photophobia, and a small pupil.",
+    "diagnosis": "Acute anterior uveitis",
+    "one_liner": "47M with 3 days of deep ache, consensual photophobia, and a small pupil in the right eye, and months of morning back stiffness; 2+ cells, pressure 13 mmHg.",
     "differentials": [
-      "Bacterial conjunctivitis",
       "Acute angle-closure glaucoma",
-      "Scleritis"
+      "Herpetic keratitis with uveitis",
+      "Scleritis",
+      "Particle inside the eye"
     ],
     "red_flags": [
-      "Consensual photophobia is a distinguishing red flag",
-      "Irregular/small pupil from synechiae risk"
+      "Pain in the red eye when light enters the other eye — inflammation inside the eye",
+      "Irregular pupil — the iris is sticking to the lens",
+      "Halos, vomiting, and a hard eye — angle closure",
+      "Blisters on the forehead or nose or a corneal ulcer — herpes; no steroid drops alone",
+      "New floaters or a large drop in vision — inflammation or infection at the back of the eye"
     ],
     "must_ask": [
       {
@@ -151,6 +156,190 @@
           "prednisolone drops",
           "cyclopentolate"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My right eye has a deep, throbbing ache and it is intensely sensitive to light.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about three days ago and has been gradually getting worse each day.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "It is just my right eye; the left eye looks normal and does not ache on its own.",
+        "topic": "Eye affected and laterality"
+      },
+      {
+        "answer": "The redness is in a purplish ring right around the colored part of my eye, not bright red spots or pink all over.",
+        "topic": "Pattern of redness"
+      },
+      {
+        "answer": "It is a deep, boring ache inside the eyeball itself, not a gritty or burning feeling on the surface.",
+        "topic": "Pain character and quality"
+      },
+      {
+        "answer": "Yes, even when I cover my right eye, shining light into my healthy left eye triggers an intense ache deep in my right eye.",
+        "topic": "Consensual photophobia"
+      },
+      {
+        "answer": "My vision in the right eye is slightly hazy and blurred, like looking through light steam, but not completely blacked out.",
+        "topic": "Vision changes"
+      },
+      {
+        "answer": "No, I have not seen any rainbow halos, colored rings around light bulbs, or flashing lights.",
+        "topic": "Halos around lights"
+      },
+      {
+        "answer": "No, there is only some clear watery tearing; no thick yellow pus, mucus, or crusting that sticks my eyelids together in the morning.",
+        "topic": "Eye discharge and morning crusting"
+      },
+      {
+        "answer": "No, my eye does not itch at all.",
+        "topic": "Itching"
+      },
+      {
+        "answer": "No, my eyelids are not swollen, and there are no bumps, styes, or eyelid margin flakes.",
+        "topic": "Eyelid swelling or lumps"
+      },
+      {
+        "answer": "My eyes move normally without extra pain, and I do not have double vision or bulging of the eyeball.",
+        "topic": "Eye movement and double vision"
+      },
+      {
+        "answer": "No, I have not had a fever, chills, cough, sore throat, or a runny nose recently.",
+        "topic": "Fever or cold symptoms"
+      },
+      {
+        "answer": "No, nobody at my home or workplace has had pink eye or red eyes.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I have never worn contact lenses; I only wear reading glasses occasionally.",
+        "topic": "Contact lens use"
+      },
+      {
+        "answer": "No, there was no trauma, scratch, dust blow, chemical splash, or welding light exposure.",
+        "topic": "Eye injury or foreign body"
+      },
+      {
+        "answer": "No, this does not happen seasonally, and I do not suffer from allergic rhinitis, asthma, or eczema.",
+        "topic": "Allergies and seasonal pattern"
+      },
+      {
+        "answer": "No, I have not had chronic dry eyes or dry mouth, and I take regular screen breaks at work.",
+        "topic": "Dry eyes and mouth"
+      },
+      {
+        "answer": "I have noticed some stiffness in my lower back in the mornings over the past few months that loosens up after I walk around, along with some general tiredness lately, but no swollen joints.",
+        "topic": "Back stiffness and joint symptoms"
+      },
+      {
+        "answer": "No, I do not have canker sores in my mouth, genital ulcers, or chronic diarrhea and stomach pain.",
+        "topic": "Mouth ulcers and bowel symptoms"
+      },
+      {
+        "answer": "No, I have no blisters, rashes, or shingles lesions on my forehead, nose, or face.",
+        "topic": "Facial blisters or rash"
+      },
+      {
+        "answer": "No, I do not take blood thinners, and I have not had severe coughing, vomiting, or heavy lifting before this began.",
+        "topic": "Blood thinners and straining"
+      },
+      {
+        "answer": "This is the first time I have ever experienced anything like this, and I have never been diagnosed with glaucoma, uveitis, or cataracts.",
+        "topic": "Past eye history"
+      },
+      {
+        "answer": "I thought some dust or chemical fumes from my garage renovation got in and caused a severe, deep infection inside the eye.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm really worried that my eye is permanently damaged and that I won't ever be able to stand daylight or do my job again.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping you could give me some strong anti-inflammatory drops to take away this throbbing ache and stop the light from hurting so much.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I do not have any chronic medical illnesses like high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I took two acetaminophen tablets yesterday, which barely helped the ache, but otherwise I take no prescription drugs or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I drink one or two beers socially once or twice a month, but nothing heavy.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I work as an office administrator and live with my wife and teenage son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of glaucoma, autoimmune eye diseases, ankylosing spondylitis, or premature vision loss.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient is sitting comfortably but visibly squinting and shielding his right eye from ambient room light.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 124/78 mmHg, pulse 74 beats/min, respiratory rate 14 breaths/min, body temperature 36.7°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Right eye demonstrates prominent ciliary injection around the limbus without focal hemorrhage or purulent discharge; left sclera and conjunctiva are white and quiet.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Visual acuity is 20/40 in the right eye and 20/20 in the left eye; right pupil is smaller than the left and constricts sluggishly, with severe pain provoked by both direct and consensual light testing; extraocular movements are full without proptosis.",
+        "maneuver": "eye_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No vesicular rash, crusted lesions, or erythema on the forehead, tip of the nose, or periorbital skin.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness, warmth, swelling, or limitation of motion in the peripheral joints, including knees, ankles, wrists, and small joints of the hands.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild lumbar paraspinal tightness with preserved lumbar forward flexion and negative straight-leg raise test.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

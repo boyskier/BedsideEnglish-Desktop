@@ -6,51 +6,57 @@
   "patient_name": "Ms. Johnson",
   "age": 82,
   "gender": "female",
-  "chief_complaint": "sudden acute onset of fluctuating confusion, visual hallucinations, and agitation in an 82-year-old nursing home resident",
-  "hpi_details": "82F with baseline mild Alzheimer dementia developing acute, fluctuating confusion over 24 hours, picking at bedclothes, and seeing imaginary intruders; urinalysis shows pyuria and blood cultures grow bacteria, requiring antibiotic treatment and non-pharmacological reorientation.",
+  "chief_complaint": "sudden confusion that comes and goes, seeing people who are not there, and restlessness since yesterday evening",
+  "hpi_details": "82F nursing home resident with mild Alzheimer dementia; her daughter gives the history. Since yesterday evening (about 24 hours) she has been suddenly confused and restless. It comes and goes. She cannot pay attention, picks at her bedclothes, and sees strangers entering her bedroom. Before this she dressed herself, walked, and held normal conversations. She felt warm last night, her urine is cloudy and smells strong, and she is drinking much less. No fall, head injury, weakness, seizure, headache, cough, vomiting, or diarrhea. No regular or new medicines, no alcohol. Urinalysis shows pyuria, and blood cultures grow bacteria that are not yet identified.",
   "ideas": "Unable to provide a reliable account because of acute confusion; obtain collateral history.",
   "concerns": "Unable to reliably state concerns because of delirium.",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "Mild Alzheimer dementia",
+  "expectations": "Her daughter hopes the doctor will test her mother's blood and urine for an infection and prescribe something to safely soothe her agitation.",
+  "pmh": "Mild Alzheimer dementia, diagnosed 2 years ago. Gallbladder removal about 20 years ago. No diabetes, stroke, or kidney, liver, or psychiatric disease. No known allergies.",
   "medications": "None",
-  "social_hx": "Non-smoker, active lifestyle",
+  "social_hx": "Lives in a nursing home; staff help with meals and housekeeping. Never smoked; no alcohol. Her daughter visits and gives the history.",
   "available_results": [
     {"id": "urinalysis", "test": "Urinalysis", "value": "Pyuria present", "flag": "abnormal", "specimen": "Urine", "collected_at": "Before the current assessment"},
     {"id": "blood_cultures", "test": "Blood cultures", "value": "Growth of bacteria reported; organism identification and susceptibilities pending review", "flag": "critical", "specimen": "Blood", "collected_at": "Before the current assessment"}
   ],
   "clinical_knowledge": {
-    "topic": "Delirium in a person with dementia: urgent evaluation and management",
+    "topic": "Hyperactive delirium due to bacteremia, with mild Alzheimer dementia evaluation and management",
     "core_concepts": [
-      "Delirium is an acute, fluctuating disturbance in attention and awareness and is a medical emergency, particularly in an older person with dementia.",
-      "Seek collateral baseline history and identify precipitants including infection, hypoxia, pain, dehydration, retention, constipation, medication effects, intoxication or withdrawal, and metabolic or neurologic illness.",
-      "Pyuria alone may represent asymptomatic bacteriuria; evaluate the whole clinical picture, although bacteremia and systemic illness require urgent infection management.",
-      "Use non-drug measures first, review capacity and consent, and use the least restrictive safety measures; antipsychotics are reserved for severe distress or immediate risk after medical review."
+      "Delirium is a sudden change in attention and awareness that comes and goes over hours to days; dementia is the strongest risk factor.",
+      "Look for several causes at once: infection, drugs, retention, constipation, pain, low oxygen, glucose, and sodium.",
+      "Bacteria or white cells in urine without fever or urinary signs are common in old age and do not explain delirium.",
+      "Non-drug care with family is the main treatment of the behavior; no drug shortens delirium."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden acute onset of fluctuating confusion, visual hallucinations, and agitation in an 82-year-old nursing home resident",
-      "Key HPI features: 82F with baseline mild Alzheimer dementia developing acute, fluctuating confusion over 24 hours, picking at bedclothes, and seeing imaginary intruders; urinalysis shows pyuria and blood cultures grow bacteria, requiring antibiotic treatment and non-pharmacological reorientation.",
-      "Objective/Exam findings: Check vital signs, oxygenation, hydration, glucose, attention, level of consciousness, and focused neurologic and infection examination; obtain targeted investigations for the cause.",
-      "Relevant background/PMH: Mild Alzheimer dementia"
+      "Chief Complaint: sudden confusion that comes and goes, seeing people who are not there, and restlessness since yesterday evening",
+      "Key HPI features: 82F nursing home resident with mild Alzheimer dementia; her daughter gives the history. Since yesterday evening (about 24 hours) she has been suddenly confused and restless. It comes and goes. She cannot pay attention, picks at her bedclothes, and sees strangers entering her bedroom. Before this she dressed herself, walked, and held normal conversations. She felt warm last night, her urine is cloudy and smells strong, and she is drinking much less. No fall, head injury, weakness, seizure, headache, cough, vomiting, or diarrhea. No regular or new medicines, no alcohol. Urinalysis shows pyuria, and blood cultures grow bacteria that are not yet identified.",
+      "Objective/Exam findings: Temp 38.2C, HR 102, BP 105/65, RR 20, SpO2 96%. Awake but inattentive, disoriented to time and place, picking at the bedclothes. Dry mouth. Mild suprapubic tenderness without guarding; no flank tenderness. Lungs clear, no murmur, no skin breakdown. No head injury, neck stiffness, facial droop, or weakness. Urinalysis: pyuria. Blood cultures: bacteria growing, identification and susceptibility pending.",
+      "Relevant background/PMH: Mild Alzheimer dementia, diagnosed 2 years ago. Gallbladder removal about 20 years ago. No diabetes, stroke, or kidney, liver, or psychiatric disease. No known allergies."
     ],
     "common_misconceptions": [
-      "Attributing abrupt confusion to dementia progression without assessing delirium.",
-      "Diagnosing UTI from pyuria alone without systemic or urinary clinical evidence.",
-      "Treating hallucinations as primary psychosis rather than assessing medical causes."
+      "\"It is only her dementia getting worse.\" Dementia changes over months, not overnight.",
+      "\"Pyuria proves that a urinary infection caused the confusion.\" Here fever and positive blood cultures prove infection, not the pyuria.",
+      "\"A sedative will settle the delirium.\" Lorazepam often makes it longer and deeper.",
+      "\"A quiet patient is not delirious.\" Hypoactive delirium is common and is missed more often."
     ],
     "dangerous_errors": [
-      "Delaying emergency medical assessment for sepsis, hypoxia, stroke, hypoglycaemia, or other reversible causes.",
-      "Failing to assess decision-making capacity, falls risk, hydration, and ability to accept essential care.",
-      "Using sedatives or antipsychotics routinely without reviewing risks, interactions, and the underlying cause."
+      "Waiting for the final culture report before the first antibiotic dose.",
+      "Giving lorazepam or diphenhydramine for sleep or agitation.",
+      "Stopping the search for causes after one abnormal urine test.",
+      "Missing a full bladder, low glucose, or a new focal sign.",
+      "Using wrist restraints or a permanent urinary catheter for convenience."
     ],
     "management_principles": [
-      "Arrange urgent medical assessment and treat confirmed or strongly suspected infection according to local antimicrobial guidance and culture results.",
-      "Provide reorientation, sensory aids, sleep support, hydration, pain control, mobility, and familiar carers where possible.",
-      "Review medications and address reversible precipitants; involve family or legal surrogate when capacity is impaired.",
-      "Escalate immediately for unstable observations, reduced consciousness, focal deficit, seizures, severe agitation, or inability to maintain hydration or safety."
+      "Glucose, lactate, bladder scan, and ceftriaxone 1-2 g IV within 1 hour.",
+      "Careful IV fluid and daily review of all other causes.",
+      "Family at the bedside, orientation, glasses and hearing aids, daylight, sleep, and walking.",
+      "Haloperidol 0.25-0.5 mg only for danger or extreme distress after an ECG.",
+      "Health care proxy involved; follow-up of memory after recovery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Alcohol or benzodiazepine withdrawal is the exception in which a benzodiazepine is the treatment.",
+      "Parkinson disease or Lewy body dementia: no haloperidol.",
+      "Fluctuation over months with visual hallucinations and parkinsonism suggests Lewy body dementia.",
+      "Bacteriuria without fever, urinary symptoms, or unstable signs: watch and look for other causes, no antibiotic."
     ],
     "source_refs": [
       {
@@ -60,28 +66,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Collateral reports an abrupt, fluctuating change from her mild dementia baseline over 24 hours, with visual hallucinations and agitation. She cannot provide a reliable history.",
-    "objective": "Assess vital signs, oxygenation, glucose, hydration, attention and consciousness; examine for infection and neurologic signs. Blood cultures are positive and urinalysis shows pyuria; review source, susceptibilities, and other precipitants.",
-    "assessment": "Hyperactive delirium in a person with Alzheimer dementia, with bacteremia requiring urgent source evaluation and treatment. Do not attribute delirium to pyuria alone.",
-    "plan": "Urgently manage suspected sepsis and identify the source. Use reorientation, family support, sensory aids, hydration, and medication review; assess capacity and involve the surrogate as appropriate. Escalate for instability, focal signs, seizures, reduced consciousness, or inability to stay safe."
+    "subjective": "Per daughter: 82F with mild Alzheimer dementia, suddenly confused for 24 hours, better and worse through the day, restless, inattentive, and seeing strangers. Independent in dressing, walking, and talking before yesterday. Felt warm, cloudy and strong-smelling urine, drinking little. No fall, focal weakness, seizure, cough, vomiting, new medicine, or alcohol. The daughter asks for tests and something to calm her mother safely.",
+    "objective": "Temp 38.2C, HR 102, BP 105/65, RR 20, SpO2 96%. Awake but inattentive, disoriented to time and place, picking at the bedclothes. Dry mouth. Mild suprapubic tenderness without guarding; no flank tenderness. Lungs clear, no murmur, no skin breakdown. No head injury, neck stiffness, facial droop, or weakness. Urinalysis: pyuria. Blood cultures: bacteria growing, identification and susceptibility pending.",
+    "assessment": "Hyperactive delirium: a sudden change over 24 hours that comes and goes, with poor attention, in a person with dementia. The cause found so far is bacteremia with possible sepsis; fever, suprapubic tenderness, and changed urine make a urinary source likely. Pyuria alone would prove nothing, because it is common in healthy nursing home residents. Dehydration adds to it, and urinary retention, constipation, pain, and low glucose or sodium are still to be checked. The sudden start argues against progression of dementia, and the normal neurologic exam makes stroke less likely. Hallucinations here are a sign of delirium, not of a primary psychosis.",
+    "plan": "1. This is a medical emergency: hospital care now (send her by ambulance if she is still in the nursing home). Fingerstick glucose at once, oxygen level, and a bladder scan. 2. Tests: lactate, CBC, sodium, calcium, kidney and liver tests, urine culture before antibiotics if this causes no delay, chest X-ray, and ECG. Ask the laboratory for the Gram stain result now. Head CT only for a fall, a focal sign, a seizure, sleepiness, or no improvement with treatment; lumbar puncture for signs of meningitis or if no other source of the fever is found. 3. Antibiotic within 1 hour, no allergy: ceftriaxone 1-2 g IV once daily for a probable urinary source. Use a broader drug if she is in shock, has had resistant bacteria or recent IV antibiotics, or if the Gram stain shows gram-positive bacteria. Narrow it to the culture result; about 7 days in total if she improves and the source is controlled. 4. Fluids: small IV boluses of balanced crystalloid with a check of lungs and pressure after each; 30 mL/kg within 3 hours if blood pressure falls or lactate is high. Call the ICU or rapid response team for systolic pressure under 90, lactate 4 or more, or a drop in alertness. 5. Look for more causes each day: retention (catheterize once if the bladder is full; no permanent catheter), constipation, pain (acetaminophen 650 mg by mouth every 6 hours if needed, at most 3 g a day), low oxygen, and any drug given by staff. She takes no regular medicines; avoid diphenhydramine, oxybutynin, and sleeping pills. 6. Calm her without drugs: the daughter or another familiar person beside her, glasses and hearing aids if she uses them, a clock and simple words, daylight, a dark quiet night without unneeded checks, drinks and meals with help, walking with staff. No restraints; low bed, one-to-one watching, and IV line covered. 7. Answer to the daughter about a calming drug: 'Medicines for agitation do not shorten the confusion and can cause falls, strokes, and more sleepiness. Treating the infection and your voice will help most.' No routine antipsychotic or benzodiazepine. Only if she is in danger or extreme distress and the steps above fail: haloperidol 0.25-0.5 mg by mouth or IM once, after an ECG (not if QTc is over 500 ms) and a check that she has no Parkinson disease or Lewy body dementia; review daily and stop within days. 8. She cannot decide about treatment now. Ask who holds her health care proxy, talk with that person about her wishes and code status, and check capacity again when she is clearer. Emergency treatment is not delayed. 9. Ask her gently about fear and what she sees, and ask the daughter about any wish to die, rough treatment, or neglect. Repeat mood and safety questions when the delirium has cleared. 10. Check attention with the 4AT every shift and vital signs at least every 4 hours. Tell the family that confusion can take days to weeks to clear and may leave some decline. Before discharge: written plan for the nursing home on drinking, bladder, sleep, and early signs; doctor visit within 7 days and memory check after 1-3 months."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Delirium Secondary to Urinary Tract Infection in Dementia",
-    "Formulate prioritized differential diagnosis for sudden acute onset of fluctuating confusion, visual hallucinations, and agitation in an 82-year-old nursing home resident",
-    "Select appropriate laboratory and imaging studies for psychiatry",
-    "Implement evidence-based acute and long-term management strategies"
+    "Ask a relative about her usual state, the start, and the course over the day.",
+    "Tell delirium from dementia, psychosis, and stroke.",
+    "Search for all treatable causes and treat bacteremia without delay.",
+    "Explain to a worried daughter why a calming drug is not the first step."
   ],
   "teaching": {
-    "diagnosis": "Delirium due to infection",
-    "one_liner": "An abrupt, fluctuating change in attention and awareness with visual hallucinations in an older person with dementia is delirium until proven otherwise; identify and treat the precipitating cause.",
+    "diagnosis": "Hyperactive delirium due to bacteremia, with mild Alzheimer dementia",
+    "one_liner": "Sudden confusion that comes and goes, with poor attention, in an 82-year-old with mild dementia is delirium: treat the bacteremia, look for other causes, and calm her with familiar people, not with sedatives.",
     "differentials": [
-      "Medication toxicity or withdrawal",
-      "Metabolic disturbance",
-      "Stroke or seizure",
-      "Progression of dementia"
+      "Drug side effect, or alcohol or sedative withdrawal",
+      "Low glucose or sodium, low oxygen, or kidney failure",
+      "Stroke, seizure, subdural hematoma, or meningitis",
+      "Progression of dementia or Lewy body dementia"
     ],
     "red_flags": [
-      "Reduced consciousness, unstable vital signs, new focal neurologic deficit, or inability to maintain hydration"
+      "Systolic pressure under 90 or lactate of 4 or more — sepsis with poor blood flow, possible septic shock",
+      "New sleepiness or hard to wake — worse delirium, high carbon dioxide, or brain injury",
+      "New weakness, facial droop, or speech trouble — stroke",
+      "Stiff neck with fever or a seizure — meningitis or encephalitis",
+      "No urine for 6 hours or a painful full bladder — retention or kidney injury"
     ],
     "must_ask": [
       {
@@ -108,6 +118,192 @@
           "urinating",
           "medicines"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "105/65",
+      "hr": 102,
+      "rr": 20,
+      "spo2": 96,
+      "temp_c": 38.2
+    },
+    "history": [
+      {
+        "answer": "My mother suddenly became very confused yesterday evening, and she has been seeing people in the room who aren't there.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "She has mild Alzheimer's disease, but before yesterday she could dress herself, walk around, and hold normal conversations with us.",
+        "topic": "Baseline cognitive function"
+      },
+      {
+        "answer": "It started abruptly yesterday evening, about twenty-four hours ago, and she drifts in and out of being agitated and confused throughout the day.",
+        "topic": "Onset and fluctuation"
+      },
+      {
+        "answer": "She stays awake and restless, but she cannot pay attention to anything we say and she keeps seeing strangers entering her bedroom.",
+        "topic": "Consciousness attention and hallucinations"
+      },
+      {
+        "answer": "No, she hasn't fallen, hit her head, or had any accidents, and she does not take any blood thinners.",
+        "topic": "Head trauma or falls"
+      },
+      {
+        "answer": "No, she can move both arms and legs normally, and her face and speech look symmetric.",
+        "topic": "Weakness numbness or speech changes"
+      },
+      {
+        "answer": "She hasn't complained of a headache, and she hasn't vomited.",
+        "topic": "Headache or vomiting"
+      },
+      {
+        "answer": "No, there have been no jerking movements, tongue biting, loss of consciousness, or staring spells.",
+        "topic": "Seizures or staring spells"
+      },
+      {
+        "answer": "She felt warm to the touch last night, and her urine has looked cloudy and smelled much stronger than usual.",
+        "topic": "Fever chills and urinary symptoms"
+      },
+      {
+        "answer": "No, she doesn't have any cough, runny nose, or shortness of breath.",
+        "topic": "Cough or sputum"
+      },
+      {
+        "answer": "No, she moves her neck freely, and she doesn't mind the light or have any skin rash.",
+        "topic": "Neck stiffness and photophobia"
+      },
+      {
+        "answer": "She has never had diabetes, and she has never taken insulin or pills for blood sugar.",
+        "topic": "Diabetes and hypoglycemia risk"
+      },
+      {
+        "answer": "She has been drinking much less water since yesterday, but she hasn't had any nausea, vomiting, or diarrhea.",
+        "topic": "Oral intake and hydration"
+      },
+      {
+        "answer": "No, she hasn't started any new prescriptions, sleep aids, painkillers, or allergy pills recently.",
+        "topic": "New medications or changes"
+      },
+      {
+        "answer": "No, the nursing staff handle all medicines there, and she isn't prescribed any, so she couldn't have taken the wrong pills or doubled a dose.",
+        "topic": "Medication errors or overdose"
+      },
+      {
+        "answer": "No, she doesn't drink any alcohol at all, and there are no empty pill bottles around.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "She usually eats well-balanced meals at the nursing facility, and she hasn't reported double vision or unsteadiness.",
+        "topic": "Nutrition and double vision"
+      },
+      {
+        "answer": "No, the heating in the home is standard central air, and no other residents have gotten sick like this.",
+        "topic": "Environmental toxins and carbon monoxide"
+      },
+      {
+        "answer": "She has no history of liver disease or kidney failure, and she hasn't turned yellow or swollen.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "No, she has never had a psychiatric illness, depression, or hallucinations like this in her life.",
+        "topic": "Past psychiatric history"
+      },
+      {
+        "answer": "She has mild Alzheimer's dementia diagnosed two years ago, but no other major medical illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She had a normal gallbladder removal about twenty years ago, with no recent hospitalizations.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "She is not taking any regular prescription medications, over-the-counter drugs, or herbal supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "She has no known allergies to any medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "She has never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She lives in a nursing home where staff help with meals and housekeeping.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "Her mother had memory loss in her late eighties, but there is no family history of early dementia, strokes, or seizures.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 105/65 mmHg, heart rate is 102 beats per minute, respiratory rate is 20 breaths per minute, body temperature is 38.2 degrees Celsius, and oxygen saturation is 96 percent on room air; fingerstick blood glucose is 112 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "She is awake but inattentive, easily distracted, disoriented to time and place, and picks restlessly at her bedclothes.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light; extraocular movements are full without nystagmus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact without facial asymmetry or dysarthria.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength is 5/5 in all four extremities with symmetric tone and no focal weakness or pronator drift.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No neck stiffness; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No scalp hematoma, laceration, or signs of head trauma, and no bite marks or lacerations on the tongue.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes and tongue are dry; sclerae are anicteric, and no breath odor or flapping tremor is noted.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Chest is clear to auscultation bilaterally with no wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended abdomen with mild tenderness to deep palpation over the suprapubic area, but no guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No petechiae, purpura, rash, or skin breakdown seen on examination.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

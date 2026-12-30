@@ -6,14 +6,14 @@
   "patient_name": "Mr. Lee",
   "age": 53,
   "gender": "male",
-  "chief_complaint": "positive IGRA blood test, normal chest X-ray",
-  "hpi_details": "A 53-year-old male presents to the clinic after a routine occupational health screening showed a positive IGRA (interferon-gamma release assay) blood test for tuberculosis. He is entirely asymptomatic, denying cough, fever, night sweats, or weight loss. A chest X-ray obtained afterward was read as normal.",
-  "ideas": "thinks it might be related to ltbi",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "positive tuberculosis blood test at a work health check",
+  "hpi_details": "53M sent after a routine work health check. His first TB blood test (IGRA) was positive, and the chest X-ray that followed was normal. He feels well: no cough, blood, fever, night sweats, weight loss, or swollen glands. No known contact with TB, never treated for TB, born in the US, never lived abroad. No diabetes, kidney disease, or medicines that weaken immunity.",
+  "ideas": "He thinks the screening clinic mixed up his blood sample or gave him a false alarm since his chest X-ray was clean and he feels completely fine.",
+  "concerns": "He is worried this positive test on his employee record will get him suspended from work and hurt his income.",
+  "expectations": "He hopes the doctor will repeat the blood test to clear his name and write an official fit-for-work note for HR.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office manager, lives with his wife and college-age son, never smoked, a little beer once or twice a month",
   "available_results": [
     {
       "id": "igra",
@@ -33,39 +33,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Latent Tuberculosis Infection (LTBI) evaluation and management",
+    "topic": "Suspected Latent Tuberculosis Infection (LTBI) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Latent Tuberculosis Infection (LTBI) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Latent TB Infection: Oral Rifampin daily for 4 months or Isoniazid for 9 months, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "No blood or skin test separates latent from active TB. Symptoms, exam, and chest X-ray do.",
+      "The meaning of a positive test depends on risk. With no exposure or risk factor, a false positive is common.",
+      "People with latent TB are not contagious and can work.",
+      "About 5-10% of untreated infected people develop active TB in their lifetime; HIV and immune-suppressing drugs raise this risk."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: positive IGRA blood test, normal chest X-ray",
-      "Key HPI features: A 53-year-old male presents to the clinic after a routine occupational health screening showed a positive IGRA blood test for tuberculosis. He is entirely asymptomatic, denying cough, fever, night sweats, or weight loss. A chest X-ray obtained afterward was read as normal.",
-      "Objective/Exam findings: Vitals: Temp 36.8C, HR 72, BP 118/76, well-appearing, no acute distress. Lungs clear to auscultation bilaterally, no lymphadenopathy. Chest X-ray: no infiltrate, cavitation, or hilar lymphadenopathy -- normal. IGRA (interferon-gamma release assay) positive.",
+      "Chief Complaint: positive tuberculosis blood test at a work health check",
+      "Key HPI features: 53M sent after a routine work health check. His first TB blood test (IGRA) was positive, and the chest X-ray that followed was normal. He feels well: no cough, blood, fever, night sweats, weight loss, or swollen glands. No known contact with TB, never treated for TB, born in the US, never lived abroad. No diabetes, kidney disease, or medicines that weaken immunity.",
+      "Objective/Exam findings: T 36.8°C, HR 72, BP 118/76, RR 14, SpO2 99%. Weight 68 kg. Looks well. No enlarged nodes in the neck or armpits. Lungs clear. Liver and spleen not enlarged. Chest X-ray: no infiltrate, cavity, or enlarged hilar nodes. IGRA positive.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Latent Tuberculosis Infection (LTBI).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Active tuberculosis (would have symptoms/abnormal imaging) without completing a comprehensive diagnostic workup."
+      "\"A positive test means he has TB disease.\" He has no sign of disease.",
+      "\"A clear X-ray means the blood test was wrong.\" A normal X-ray is expected in latent infection too, so repeat the test.",
+      "\"Nine months of isoniazid is the standard.\" Shorter rifamycin regimens are preferred, because more people finish them.",
+      "\"The BCG vaccine explains it.\" BCG affects the skin test, not the IGRA."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any cough, fever, or weight loss — would suggest progression to active disease instead."
+      "Giving rifampin or isoniazid alone to someone with undiagnosed active TB, which causes resistance.",
+      "Treating for months after one unconfirmed test in a low-risk person.",
+      "Prescribing rifampin without checking for blood thinners, HIV drugs, or methadone.",
+      "Telling the employer his result without permission."
     ],
     "management_principles": [
-      "Plan for Latent TB Infection: Oral Rifampin daily for 4 months or Isoniazid for 9 months",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Exclude active TB by symptoms, exam, and X-ray.",
+      "Second IGRA or skin test before the diagnosis.",
+      "If confirmed, rifampin daily for 4 months or weekly isoniazid-rifapentine for 12 weeks.",
+      "HIV test before treatment, and monthly review for liver symptoms.",
+      "Fit-for-work note without private details."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A close contact, a person from a high-TB country, or someone with weak immunity can be treated after one positive test.",
+      "Rifampin lowers the effect of birth control pills, many HIV drugs, and warfarin.",
+      "Rifapentine is not used in pregnancy."
     ],
     "source_refs": [
       {
@@ -75,25 +78,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: positive IGRA blood test, normal chest X-ray\n\nA 53-year-old male presents to the clinic after a routine occupational health screening showed a positive IGRA blood test for tuberculosis. He is entirely asymptomatic, denying cough, fever, night sweats, or weight loss. A chest X-ray obtained afterward was read as normal.",
-    "objective": "Vitals: Temp 36.8C, HR 72, BP 118/76, well-appearing, no acute distress. Lungs clear to auscultation bilaterally, no lymphadenopathy. Chest X-ray: no infiltrate, cavitation, or hilar lymphadenopathy -- normal. IGRA (interferon-gamma release assay) positive.",
-    "assessment": "Latent Tuberculosis Infection (LTBI): positive IGRA in an asymptomatic patient with a normal chest X-ray and no clinical or radiographic evidence of active disease.",
-    "plan": "Plan for Latent TB Infection: Oral Rifampin daily for 4 months or Isoniazid for 9 months. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "53M, well, referred because of a first positive IGRA at a work health check; chest X-ray normal. No cough, bloody sputum, fever, night sweats, weight loss, or swollen glands. No known TB contact or past TB, US-born, never lived abroad or in a shelter or jail. No diabetes, kidney or liver disease, or immune-suppressing medicine. No medicines or allergies. Drinks little. Believes the lab made a mistake, and wants a repeat test and a note for work.",
+    "objective": "T 36.8°C, HR 72, BP 118/76, RR 14, SpO2 99%. Weight 68 kg. Looks well. No enlarged nodes in the neck or armpits. Lungs clear. Liver and spleen not enlarged. Chest X-ray: no infiltrate, cavity, or enlarged hilar nodes. IGRA positive.",
+    "assessment": "Possible latent TB infection: one positive IGRA, no symptoms, normal exam, and normal chest X-ray. Active TB is unlikely, so he is not contagious. He has no known TB risk factor, and false-positive tests are common in low-risk people screened at work. National guidelines advise a second test before he is called infected. DDx: false-positive IGRA, active TB with no symptoms (unlikely).",
+    "plan": "1. Active TB first: symptoms, exam, and chest X-ray are all negative, so no sputum is needed. If he gets a cough, fever, or weight loss, collect three sputum samples before any preventive drug. 2. Repeat the TB test now, with a second IGRA or a skin test. His request is reasonable: he has no known exposure, and the guideline asks for two positive tests in a low-risk person. Ask again about contacts, birthplace, long travel, health care or shelter work, and medicines that suppress immunity. 3. Second test negative: he is not considered infected. No treatment, and no yearly TB blood test unless he is exposed. Record both results. 4. Second test positive: latent TB infection. Recommend rifampin 600 mg by mouth daily for 4 months (10 mg/kg, his weight is 68 kg). It harms the liver less often than isoniazid. Another choice is isoniazid 900 mg plus rifapentine 900 mg once a week for 12 weeks. 5. Before treatment: HIV test, hepatitis B and C tests, and a review of all medicines for rifampin interactions. Liver tests are needed only if he has liver disease, HIV, or regular alcohol use; none is known now. 6. On treatment: visit every month and ask about appetite, nausea, dark urine, yellow skin, rash, and easy bruising. He stops the drug and calls the same day if any appears. Stop if liver tests are 3 times normal with symptoms, or 5 times without. Little or no alcohol. Orange urine and sweat are harmless. 7. Work: give a note today that says he is fit for work and not contagious. Do not write his test result in the note without his permission. Latent TB is no reason to suspend him. 8. Tell him: \"You may be right, so we will repeat the test. If it is positive again, sleeping TB germs are in your body. You feel well and cannot give it to anyone, but medicine lowers the chance that they wake up later.\" Results visit in 1-2 weeks. 9. If infection is confirmed, report it where the state requires this. His wife and son need no test, because he is not contagious."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Latent TB Infection",
-    "Select appropriate diagnostic workup for Latent TB Infection",
-    "Implement evidence-based management plan: Oral Rifampin daily for 4 months or Isoniazid for 9 months"
+    "Rule out active TB before thinking about preventive treatment",
+    "Know when one positive IGRA must be repeated",
+    "Compare short rifampin-based regimens and check interactions and liver risk",
+    "Explain latent TB in plain words and protect his job and privacy"
   ],
   "teaching": {
-    "diagnosis": "Latent Tuberculosis Infection (LTBI)",
-    "one_liner": "A positive TB blood test (IGRA) with a normal chest X-ray and no symptoms — the immune system has contained the bacteria, but treatment prevents future reactivation.",
+    "diagnosis": "Suspected Latent Tuberculosis Infection (LTBI)",
+    "one_liner": "TB bacteria are present but controlled by the immune system: no symptoms, a normal chest X-ray, and no spread to others. In a low-risk person, confirm with a second test. Treatment for 3-4 months lowers the risk of later disease.",
     "differentials": [
       "Active tuberculosis (would have symptoms/abnormal imaging)",
       "False-positive IGRA"
     ],
     "red_flags": [
-      "Any cough, fever, or weight loss — would suggest progression to active disease instead"
+      "Cough over 3 weeks, bloody phlegm, fever, night sweats, or weight loss — active TB, isolate and test sputum",
+      "Yellow skin, dark urine, or lasting nausea on treatment — drug liver injury, stop and call",
+      "Starting a drug that weakens immunity — higher risk of active TB"
     ],
     "must_ask": [
       {
@@ -130,6 +136,206 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I came in because they told me there was an abnormal finding on the blood test from my routine workplace checkup.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The clinic called and said my blood test for tuberculosis came back positive, but my follow-up chest X-ray was completely normal.",
+        "topic": "Screening test results"
+      },
+      {
+        "answer": "This is the first time I have ever had this test, and my yearly workplace checkups in the past have always been normal.",
+        "topic": "Prior checkup results"
+      },
+      {
+        "answer": "I followed the instructions and fasted from the night before, and I was feeling completely fine with no stress or sickness.",
+        "topic": "Circumstances during test"
+      },
+      {
+        "answer": "The workplace clinic ordered a chest X-ray right after the blood test, and they told me the lung picture looked completely clear.",
+        "topic": "Follow-up imaging results"
+      },
+      {
+        "answer": "I do not feel unusually tired, and I have not had headaches, dizziness, or weakness.",
+        "topic": "General fatigue or headaches"
+      },
+      {
+        "answer": "No, I do not have any cough at all, and there is no phlegm.",
+        "topic": "Cough or sputum"
+      },
+      {
+        "answer": "I have never coughed up any blood.",
+        "topic": "Coughing up blood"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, or night sweats.",
+        "topic": "Fever or night sweats"
+      },
+      {
+        "answer": "My weight has been completely steady at around 68 kilograms.",
+        "topic": "Weight changes"
+      },
+      {
+        "answer": "I have not had any chest pain, tightness, or shortness of breath, even when walking briskly.",
+        "topic": "Chest pain or dyspnea"
+      },
+      {
+        "answer": "I have not noticed any blurry vision, numbness, or weakness in my arms or legs.",
+        "topic": "Neurological or visual symptoms"
+      },
+      {
+        "answer": "No, my urination is completely normal with no burning, poor stream, or foaming.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "I have not had excessive thirst, increased urination, or heat or cold intolerance.",
+        "topic": "Thirst or temperature intolerance"
+      },
+      {
+        "answer": "I have no joint pain, back pain, bone aches, or constipation.",
+        "topic": "Bone or digestive symptoms"
+      },
+      {
+        "answer": "I have never felt any unusual lumps or swollen glands in my neck, armpits, or groin.",
+        "topic": "Palpable lumps or lymph nodes"
+      },
+      {
+        "answer": "No, I don't remember being around anyone with tuberculosis. I was born here in the States, and I've never lived overseas, in a shelter, or in a jail.",
+        "topic": "Tuberculosis exposure history"
+      },
+      {
+        "answer": "I have never been diagnosed with or treated for tuberculosis before.",
+        "topic": "Past history of tuberculosis"
+      },
+      {
+        "answer": "I do not have diabetes or kidney trouble, and I have never taken medications that suppress the immune system.",
+        "topic": "Immunocompromise risk factors"
+      },
+      {
+        "answer": "I work in a regular office and have never been exposed to mining dust, silica, or asbestos.",
+        "topic": "Occupational dust exposure"
+      },
+      {
+        "answer": "I do not take steroids, painkillers, cold medications, or any health supplements.",
+        "topic": "Medications affecting test results"
+      },
+      {
+        "answer": "I eat regular balanced meals, do light jogging on weekends, and have not gained or lost weight recently.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I thought the lab must have made a mistake with my blood sample, since I feel totally healthy and my chest X-ray was clear.",
+        "topic": "Patient ideas about diagnosis"
+      },
+      {
+        "answer": "I'm worried this result will stay on my workplace health record and keep me from being cleared to work.",
+        "topic": "Patient main concerns"
+      },
+      {
+        "answer": "I was hoping you could just re-do the blood test to prove it was an error and sign off on a work clearance note for my employer.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have no chronic medical conditions like high blood pressure, diabetes, or hepatitis.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or been admitted to a hospital.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescribed medications, over-the-counter drugs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I have about half a bottle of beer once or twice a month when dining with coworkers.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office manager and live with my wife and college-age son in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had tuberculosis, early heart disease, stroke, or cancer.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Well-appearing male in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 72 beats per minute, respiratory rate 14 breaths per minute, body temperature 36.8 degrees Celsius, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Height 174 cm, weight 68 kg, body mass index 22.5 kg/m2, waist circumference 81 cm.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or axillary lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth without nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Peripheral pulses including radial, femoral, and pedal pulses are normal, symmetric, and brisk with no vascular bruits.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Liver and spleen are non-palpable with no tenderness or organomegaly.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment with no tenderness over the spinous processes or paraspinal areas.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Prostate is normal size, symmetric, smooth, and non-tender without palpable nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

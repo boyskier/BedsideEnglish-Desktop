@@ -267,7 +267,7 @@ Use this first-launch tab for ordinary, non-medical conversations that begin wit
 * **Repair is a skill**: Phrases such as “Sorry?”, “Could you say that again?”, and confirming a name/number are rewarded rather than penalized.
 * **Listening Lab**: Open it from this tab for short exact-detail tests. Listen before reading, commit names/numbers/times/prices/directions, then see item-level scoring. Accent and pace are TTS directions rather than guarantees; cafe, transit, hallway, and phone effects are deterministic. The app records first-pass accuracy, replays, transcript reveals, repair strategies, response time, and optional 1–5 realism/accent/naturalness ratings, then schedules weak material again.
 
-For a critical limitations review and the next development phases, see `docs/REAL_LIFE_ENGLISH_AUDIT_AND_ROADMAP.md`.
+For a critical limitations review and the next development phases, see `docs/legacy/records/REAL_LIFE_ENGLISH_AUDIT_AND_ROADMAP.md`.
 
 ---
 

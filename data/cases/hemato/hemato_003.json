@@ -7,7 +7,7 @@
   "age": 68,
   "gender": "male",
   "chief_complaint": "severe lower back pain, progressive confusion, and extreme thirst in older man",
-  "hpi_details": "68M presents with 3-month history of severe, worsening lower back and rib pain, profound lethargy, polyuria, constipation, and confusion over the past 48 hours. Has lost 12 pounds over the past 3 months. GP noted unexplained anemia on recent checkup.",
+  "hpi_details": "68M brought in by his daughter, who gives the history because he is drowsy and mixed up. 3-month history of severe, worsening lower back and rib pain, also at rest and at night, with profound lethargy, thirst and polyuria for weeks, constipation, nausea, poor appetite, and confusion over the past 48 hours. Has lost 12 pounds over the past 3 months. No leg weakness, numbness, or loss of bladder or bowel control. GP noted unexplained anemia on recent checkup.",
   "ideas": "thinks his severe back pain is just old age arthritis or a slipped disc",
   "concerns": "family alarmed by his acute confusion and sluggish behavior today",
   "expectations": "wants strong pain killers and IV fluids to rehydrate him",
@@ -86,40 +86,41 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Multiple Myeloma with Hypercalcemic Crisis evaluation and management",
+    "topic": "Suspected Multiple Myeloma with Hypercalcemic Crisis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Multiple Myeloma with Hypercalcemic Crisis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes prompt treatment of hypercalcemia followed by hematology-directed anti-myeloma therapy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "CRAB: calcium, renal failure, anemia, and bone lesions. He has all four, with an IgG kappa spike of 3.8 g/dL. Clonal marrow plasma cells of 10% or more complete the diagnosis.",
+      "Low albumin hides calcium: 13.2 mg/dL with albumin 3.1 g/dL corrects to about 13.9 mg/dL. Confusion makes it an emergency.",
+      "Kidney failure in myeloma comes from light-chain casts, high calcium, dehydration, and NSAIDs. Fast treatment can recover kidney function."
     ],
     "diagnostic_clues": [
       "Chief Complaint: severe lower back pain, progressive confusion, and extreme thirst in older man",
-      "Key HPI features: 68M presents with 3-month history of severe, worsening lower back and rib pain, profound lethargy, polyuria, constipation, and confusion over the past 48 hours. Has lost 12 pounds over the past 3 months. GP noted unexplained anemia on recent checkup.",
-      "Objective/Exam findings: Vitals: HR 94, BP 138/82. Bony tenderness over lumbar spine and ribs. Bloods: Calcium 13.2 mg/dL (severe hypercalcemia), Creatinine 2.6 mg/dL, Hemoglobin 8.8 g/dL (normocytic), Total Protein elevated at 10.2 g/dL with Albumin 3.1 g/dL (calculated serum protein gap > 4 g/dL). Serum Protein Electrophoresis (SPEP) reveals a large monoclonal M-spike (3.8 g/dL IgG kappa). Skeletal survey X-rays show punched-out lytic bone lesions in skull, ribs, and L3 vertebra.",
+      "Key HPI features: 68M brought in by his daughter, who gives the history because he is drowsy and mixed up. 3-month history of severe, worsening lower back and rib pain, also at rest and at night, with profound lethargy, thirst and polyuria for weeks, constipation, nausea, poor appetite, and confusion over the past 48 hours. Has lost 12 pounds over the past 3 months. No leg weakness, numbness, or loss of bladder or bowel control. GP noted unexplained anemia on recent checkup.",
+      "Objective/Exam findings: Vitals: HR 94, BP 138/82, Temp 36.8C, SpO2 98%. Lethargic, oriented to person and place but not to month or year. Dry, pale. Tenderness over lumbar spine and ribs. Leg power 5/5, normal reflexes, perianal sensation, and anal tone. Bloods: Calcium 13.2 mg/dL with albumin 3.1 g/dL (corrected about 13.9 mg/dL), Creatinine 2.6 mg/dL, Hemoglobin 8.8 g/dL (normocytic), Total Protein elevated at 10.2 g/dL (protein gap 7.1 g/dL). Serum Protein Electrophoresis (SPEP) reveals a large monoclonal M-spike (3.8 g/dL IgG kappa). Skeletal survey X-rays show punched-out lytic bone lesions in skull, ribs, and L3 vertebra.",
       "Relevant background/PMH: Mild hypertension, osteoarthritis",
       "Current medications: Acetaminophen PRN, Amlodipine 5mg"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Multiple Myeloma with Hypercalcemic Crisis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bone metastases from another cancer without completing a comprehensive diagnostic workup."
+      "\"Three months of back pain in a retired carpenter is arthritis.\" Night and rest pain with weight loss, anemia, and thirst is a red flag.",
+      "\"Give furosemide to flush out calcium.\" It worsens dehydration and light-chain casts. Saline comes first.",
+      "\"A bone scan will show the lesions.\" Purely lytic lesions are often missed. Use whole-body low-dose CT, PET-CT, or MRI.",
+      "\"Calcitonin is enough.\" It works within hours but fades by about 48 hours, so a bisphosphonate or denosumab must be started too."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute confusion — a hypercalcemic emergency needing immediate hydration."
+      "Giving an NSAID or IV contrast with creatinine of 2.6 and possible myeloma kidney.",
+      "Waiting for the marrow result before treating the calcium.",
+      "Accepting back pain with an L3 lesion without urgent spinal MRI, or ignoring new leg weakness or urinary retention.",
+      "Relying on a disoriented patient alone for history and consent when his daughter and wife are available."
     ],
     "management_principles": [
-      "Immediate treatment of hypercalcemia: aggressive IV normal saline hydration followed by IV Bisphosphonate (Zoledronic acid 4mg adjusted for eGFR or Pamidronate) and subcutaneous Calcitonin",
-      "Hematology consultation for bone marrow biopsy (>10% clonal plasma cells confirms diagnosis)",
-      "Initiate targeted anti-myeloma therapy (e.g., VRd: Bortezomib, Lenalidomide, Dexamethasone)"
+      "IV 0.9% saline first, adjusted to urine output and signs of overload.",
+      "Calcitonin 4 units/kg SC every 12 hours for up to 48 hours, plus denosumab or a single dose of zoledronic acid chosen with his kidney function in mind.",
+      "Urgent whole-spine MRI, and same-day spine surgery and radiation oncology contact for any cord sign.",
+      "Same-day hematology and nephrology: free light chains, marrow, and early bortezomib-dexamethasone-based treatment.",
+      "Avoid NSAIDs, contrast, and dehydration. Long-term bone protection follows a dental check."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "For long-term bone protection in myeloma, zoledronic acid is not recommended when creatinine clearance is below 30 mL/min; the single dose for hypercalcemia has separate labeling (creatinine below 4.5 mg/dL).",
+      "Osteoblastic lesions, a high PTH, or no monoclonal protein point to prostate metastases or hyperparathyroidism instead."
     ],
     "source_refs": [
       {
@@ -129,10 +130,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "68M presenting with classic CRAB criteria constellation: Hypercalcemia (confusion, thirst), Renal impairment, Anemia, and Bone pain.",
-    "objective": "Vitals: HR 94, BP 138/82. Bony tenderness over lumbar spine and ribs. Bloods: Calcium 13.2 mg/dL (severe hypercalcemia), Creatinine 2.6 mg/dL, Hemoglobin 8.8 g/dL (normocytic), Total Protein elevated at 10.2 g/dL with Albumin 3.1 g/dL (calculated serum protein gap > 4 g/dL). Serum Protein Electrophoresis (SPEP) reveals a large monoclonal M-spike (3.8 g/dL IgG kappa). Skeletal survey X-rays show punched-out lytic bone lesions in skull, ribs, and L3 vertebra.",
-    "assessment": "Multiple Myeloma presenting with acute hypercalcemic crisis and renal impairment (myeloma kidney).",
-    "plan": "1. Immediate treatment of hypercalcemia: aggressive IV normal saline hydration followed by IV Bisphosphonate (Zoledronic acid 4mg adjusted for eGFR or Pamidronate) and subcutaneous Calcitonin. 2. Hematology consultation for bone marrow biopsy (>10% clonal plasma cells confirms diagnosis). Initiate targeted anti-myeloma therapy (e.g., VRd: Bortezomib, Lenalidomide, Dexamethasone)."
+    "subjective": "68M, history from his daughter because he is confused. Three months of worsening low back and rib pain with 12-pound weight loss and known anemia; weeks of thirst, polyuria, and constipation; drowsiness and confusion for 48 hours. No leg weakness, numbness, or loss of sphincter control. No known NSAID use.",
+    "objective": "Vitals: HR 94, BP 138/82, Temp 36.8C, SpO2 98%. Lethargic, oriented to person and place but not to month or year. Dry, pale. Tenderness over lumbar spine and ribs. Leg power 5/5, normal reflexes, perianal sensation, and anal tone. Bloods: Calcium 13.2 mg/dL with albumin 3.1 g/dL (corrected about 13.9 mg/dL), Creatinine 2.6 mg/dL, Hemoglobin 8.8 g/dL (normocytic), Total Protein elevated at 10.2 g/dL (protein gap 7.1 g/dL). Serum Protein Electrophoresis (SPEP) reveals a large monoclonal M-spike (3.8 g/dL IgG kappa). Skeletal survey X-rays show punched-out lytic bone lesions in skull, ribs, and L3 vertebra.",
+    "assessment": "Suspected multiple myeloma (IgG kappa, all CRAB features; bone marrow pending) with symptomatic severe hypercalcemia causing acute confusion, dehydration, and kidney injury, probably from hypercalcemia plus light-chain cast nephropathy. L3 lytic lesion with severe pain: no cord or cauda equina signs on examination, but compression is not yet excluded by imaging.",
+    "plan": "1. Admit to a monitored bed. ECG, ionized calcium, magnesium, phosphate, potassium, and uric acid now. 2. Start IV 0.9% saline at once, 200 mL/h at first, then adjust to volume status and urine output. Recheck lungs, weight, calcium, and creatinine every 6-12 hours. Use furosemide only for fluid overload. 3. Calcitonin 4 units/kg SC every 12 hours for 48 hours only, because the effect fades. 4. Add a bone-resorption inhibitor today. His estimated GFR is about 26 mL/min, so discuss denosumab 120 mg SC with hematology and nephrology; it is not cleared by the kidney, but check vitamin D and follow calcium closely because severe hypocalcemia can follow. If zoledronic acid is chosen after rehydration, give a single 4 mg dose over at least 15 minutes. Dental examination before further doses. 5. Urgent MRI of the whole spine without gadolinium for the painful L3 lesion. New leg weakness, a sensory level, urinary retention, or saddle numbness needs immediate MRI, dexamethasone, and same-day spine surgery and radiation oncology review. 6. Call hematology and nephrology today: serum free light chains, urine protein electrophoresis, immunofixation, beta-2 microglobulin, LDH, and marrow aspirate and biopsy (clonal plasma cells of 10% or more confirm the diagnosis). Because the kidneys are failing, bortezomib plus dexamethasone-based treatment starts as soon as marrow is taken; lenalidomide (VRd) is added later at a kidney-adjusted dose. 7. Pain: scheduled acetaminophen and low-dose hydromorphone or fentanyl, with a laxative. No NSAIDs, no morphine, and no IV contrast unless lifesaving. No thiazides, calcium, or vitamin D products while calcium is high. 8. Look for infection (chest X-ray, urinalysis, blood cultures if febrile). Subcutaneous unfractionated heparin for clot prevention, timed around the marrow biopsy. Serum viscosity if he has bleeding, blurred vision, or confusion that persists as calcium falls. 9. Ask nephrology about dialysis if he makes no urine, cannot take the fluid, or stays confused with severe hypercalcemia. 10. He cannot weigh decisions now: involve his wife as surrogate and his daughter, treat the emergency, and repeat consent with him when he clears. Fall precautions."
   },
   "learning_objectives": [
     "Recognize CRAB diagnostic criteria for Multiple Myeloma (Hypercalcemia, Renal failure, Anemia, Bone lesions)",
@@ -141,7 +142,7 @@
     "Differentiate lytic bone lesions of myeloma from osteoblastic metastases (e.g., prostate cancer)"
   ],
   "teaching": {
-    "diagnosis": "Multiple Myeloma with Hypercalcemic Crisis",
+    "diagnosis": "Suspected Multiple Myeloma with Hypercalcemic Crisis",
     "one_liner": "A plasma-cell cancer that erodes bone and impairs the kidneys — remembered by CRAB (Calcium elevated, Renal failure, Anemia, Bone lesions) — presenting here with confusion from severe hypercalcemia.",
     "differentials": [
       "Bone metastases from another cancer",
@@ -149,13 +150,13 @@
       "Osteoporosis with compression fracture"
     ],
     "red_flags": [
-      "Acute confusion — a hypercalcemic emergency needing immediate hydration",
+      "Acute confusion with thirst and constipation — a hypercalcemic emergency needing immediate IV saline",
       "Significant unintentional weight loss"
     ],
     "must_ask": [
       {
         "objective": "Bone pain characteristics",
-        "say": "Where exactly is the pain, and has it been getting worse over months?",
+        "say": "Where exactly is his pain, and has it been getting worse over the months?",
         "domains": [
           "location",
           "progression"
@@ -168,7 +169,7 @@
       },
       {
         "objective": "Confusion timeline",
-        "say": "When did the confusion start, and how has it changed?",
+        "say": "When did his confusion start, and how has it changed?",
         "domains": [
           "onset_duration"
         ],
@@ -179,7 +180,7 @@
       },
       {
         "objective": "Hypercalcemia symptoms",
-        "say": "Have you been unusually thirsty, urinating a lot, or constipated?",
+        "say": "Has he been unusually thirsty, urinating a lot, or constipated?",
         "domains": [
           "associated_symptoms"
         ],
@@ -191,7 +192,7 @@
       },
       {
         "objective": "Weight loss",
-        "say": "How much weight have you lost, and over what time?",
+        "say": "How much weight has he lost, and over what time?",
         "domains": [
           "associated_symptoms"
         ],
@@ -202,13 +203,226 @@
       },
       {
         "objective": "Prior anemia finding",
-        "say": "Has a doctor ever told you that you have anemia?",
+        "say": "Has a doctor ever told him that he has anemia?",
         "domains": [
           "pmh"
         ],
         "keywords": [
           "anemia"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/82",
+      "hr": 94,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I'm his daughter. My father's lower back has been hurting terribly, and we brought him in because he's been so drowsy and confused these past two days.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "He says the worst pain is deep in his lower back, but he holds his ribs as well. He never said that it goes down his legs.",
+        "topic": "Pain location and radiation"
+      },
+      {
+        "answer": "It started about three months ago without any fall, injury, or heavy lifting. It has just gotten steadily worse.",
+        "topic": "Onset and trigger"
+      },
+      {
+        "answer": "He calls it a deep, constant ache in the bones. Before he got confused, he told me it was an eight or nine out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Any movement or standing makes it worse, and he winces when he coughs. Even resting in bed barely helps.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes, it hurts even when he lies still. My mother says he's up with it most nights.",
+        "topic": "Rest and night pain"
+      },
+      {
+        "answer": "He's stiff all over in the morning, and it doesn't get better once he starts moving.",
+        "topic": "Morning stiffness"
+      },
+      {
+        "answer": "He never complained of numb or tingling legs, and I haven't seen him drag his feet. He can still walk to the bathroom, just slowly.",
+        "topic": "Leg numbness and weakness"
+      },
+      {
+        "answer": "No, he hasn't wet or soiled himself, and he never mentioned any numbness around his bottom.",
+        "topic": "Bowel and bladder control"
+      },
+      {
+        "answer": "No, bending forward or sitting down doesn't help him, and he never had cramps in his legs when walking.",
+        "topic": "Walking and postural relief"
+      },
+      {
+        "answer": "It began about two days ago. He was forgetful and mixed up the dates, and today he's slower and sleepier. He was completely sharp before that.",
+        "topic": "Confusion timeline"
+      },
+      {
+        "answer": "He's been drinking glass after glass of water for weeks, and he goes to the bathroom all the time.",
+        "topic": "Extreme thirst and urination"
+      },
+      {
+        "answer": "He's been badly constipated for a couple of weeks and hardly eats. He says he feels sick to his stomach.",
+        "topic": "Constipation and appetite"
+      },
+      {
+        "answer": "He's had no energy for the last few months. Now he can barely keep his eyes open.",
+        "topic": "Lethargy and fatigue"
+      },
+      {
+        "answer": "No, we haven't noticed any fever, chills, or drenching night sweats.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "Yes, his clothes hang loose on him. He's lost about twelve pounds in three months without trying.",
+        "topic": "Unintentional weight loss"
+      },
+      {
+        "answer": "His family doctor ran routine blood tests last month and said his red blood count was low, but he wasn't sure why.",
+        "topic": "Prior anemia finding"
+      },
+      {
+        "answer": "No, he's never had cancer or any tumors.",
+        "topic": "Personal history of cancer"
+      },
+      {
+        "answer": "No recent infections, no spinal injections or surgery, and he's never injected drugs.",
+        "topic": "Infections and procedures"
+      },
+      {
+        "answer": "He was never told he has thin bones, and he's never taken steroid medicine.",
+        "topic": "Osteoporosis and steroid use"
+      },
+      {
+        "answer": "He hasn't mentioned any blood in his urine or anything throbbing in his belly.",
+        "topic": "Urinary symptoms and pulsatile mass"
+      },
+      {
+        "answer": "No red or painful eyes, no heel pain, no rashes, and no diarrhea.",
+        "topic": "Extraspinal inflammatory symptoms"
+      },
+      {
+        "answer": "He's been taking regular Tylenol from the store, but it hardly touches the pain. As far as I know, he hasn't taken ibuprofen or anything like that.",
+        "topic": "Pain medications tried"
+      },
+      {
+        "answer": "He's a retired carpenter, so he isn't doing heavy work anymore. He's just miserable from the pain.",
+        "topic": "Occupation and stress"
+      },
+      {
+        "answer": "Before he got confused, he kept saying it was just his old arthritis, or maybe a slipped disc from his carpentry days.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "We're really scared because he became so confused, sleepy, and slowed down in just two days.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "He's been asking for stronger pain medicine, and we hope you can give him an IV drip for fluids.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "He has mild high blood pressure and wear-and-tear arthritis in his knees.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He had his appendix out in his twenties, but no other surgeries or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "He takes amlodipine, five milligrams once a day for his blood pressure, and Tylenol when his back hurts.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no allergies to medicines or foods that we know of.",
+        "topic": "Allergies to medications"
+      },
+      {
+        "answer": "He smoked half a pack a day for twenty years, but he quit completely over fifteen years ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "He used to have a beer on weekends, but he hasn't had a drink in months.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "He lives at home with my mother, and my brother and I live nearby and check on them regularly.",
+        "topic": "Living situation and support"
+      },
+      {
+        "answer": "His father died of a stroke in his eighties, and his mother had high blood pressure. No blood cancers or bone problems in the family.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 138/82 mmHg, heart rate 94 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 98% on room air, and temperature 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Elderly gentleman lying in bed looking visibly fatigued, dry, and in noticeable discomfort with any movement.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Lethargic and slow to respond; oriented to person and place but disoriented to month and year.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Marked conjunctival pallor bilaterally; sclerae are clear and non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Exquisite focal tenderness on palpation and gentle compression along the bilateral rib cage.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Marked tenderness to palpation and percussion over the lower lumbar spine; straight leg raise test is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, without palpable pulsatile abdominal aortic mass or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness elicited upon percussion over either costovertebral angle.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength is 5/5 in all muscle groups of the bilateral lower extremities without focal weakness.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sensation to light touch is preserved across all lower extremity dermatomes and the perianal area.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral patellar and Achilles tendon reflexes are 2+ and symmetric; Babinski signs are absent.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resting and active anal sphincter tone; smooth prostate without nodules or tenderness.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

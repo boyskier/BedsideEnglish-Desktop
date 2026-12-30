@@ -7,47 +7,49 @@
   "age": 41,
   "gender": "male",
   "chief_complaint": "yellow skin and eyes, dark urine, and pale stools for 1 week",
-  "hpi_details": "A 41-year-old male presents to the clinic with yellow skin and eyes, dark urine, and pale stools for 1 week. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to jaundice",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 41-year-old male presents with 1 week of worsening yellow skin and eyes, tea-colored urine, clay-colored stools, and itching all over that is worse at night. He has a mild dull ache in the right upper abdomen, tiredness, and a slightly lower appetite. No fever, chills, weight loss, bruising, or confusion.",
+  "ideas": "He thinks he picked up a viral liver infection from contaminated street food he ate during a recent business trip.",
+  "concerns": "He is worried that his yellow eyes are a sign of aggressive liver cancer and that he will soon be unable to provide for his family.",
+  "expectations": "He hopes to get urgent blood tests and an abdominal ultrasound to pinpoint what is blocking his liver.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
-    "topic": "Obstructive Jaundice (Biliary Obstruction) evaluation and management",
+    "topic": "Suspected Obstructive Jaundice (Biliary Obstruction) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Obstructive Jaundice (Biliary Obstruction) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes ordering LFTs with fractional bilirubin and an abdominal ultrasound/CT, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Dark urine, pale stools, and itching show that conjugated bilirubin is not reaching the bowel.",
+      "Ultrasound is the first test. Dilated ducts point to a blockage; normal ducts point to liver disease or a very early blockage.",
+      "Jaundice with little pain at age 40 or older needs quick testing for pancreatic or bile duct cancer.",
+      "Without bile, vitamin K is poorly absorbed, so the INR can rise even when the liver works."
     ],
     "diagnostic_clues": [
       "Chief Complaint: yellow skin and eyes, dark urine, and pale stools for 1 week",
-      "Key HPI features: A 41-year-old male presents to the clinic with yellow skin and eyes, dark urine, and pale stools for 1 week. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Obstructive Jaundice.",
+      "Key HPI features: A 41-year-old male presents with 1 week of worsening yellow skin and eyes, tea-colored urine, clay-colored stools, and itching all over that is worse at night. He has a mild dull ache in the right upper abdomen, tiredness, and a slightly lower appetite. No fever, chills, weight loss, bruising, or confusion.",
+      "Objective/Exam findings: BP 120/78, HR 72, RR 16, SpO2 99%, temperature 36.8°C. Alert, jaundiced, with scratch marks. No spider angiomas, palmar erythema, or flapping tremor. Abdomen soft, mild RUQ tenderness, Murphy sign negative, no mass. Smooth liver edge 1 cm below the ribs, spleen not felt, no ascites or edema. No tests done yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Obstructive Jaundice (Biliary Obstruction).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Hepatocellular jaundice (viral or drug-induced hepatitis) without completing a comprehensive diagnostic workup."
+      "\"Street food and jaundice mean viral hepatitis.\" Hepatitis is possible, but pale stools and itching need an ultrasound.",
+      "\"No weight loss means no cancer.\" Jaundice can be the first sign of a small cancer near the bile duct.",
+      "\"ERCP is the best first test.\" It can cause pancreatitis. Use ultrasound, MRCP, or endoscopic ultrasound first.",
+      "\"A normal ultrasound excludes a duct stone.\" Ultrasound often misses duct stones; continue to MRCP or endoscopic ultrasound."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever with jaundice — raises concern for ascending cholangitis."
+      "Sending a jaundiced patient with fever home instead of treating cholangitis.",
+      "Placing a stent before CT when a pancreatic mass is suspected and there is no cholangitis.",
+      "Doing a procedure without checking and correcting the INR.",
+      "Telling him that it is, or is not, cancer before imaging."
     ],
     "management_principles": [
-      "Plan for Obstructive Jaundice: Order LFTs, fractional bilirubin, abdominal ultrasound/CT",
-      "Schedule ERCP",
-      "Consult specialist if symptoms worsen"
+      "Same-day bilirubin fractions, liver enzymes, INR, and viral hepatitis tests, with ultrasound today or tomorrow.",
+      "ERCP for a duct stone seen on ultrasound; MRCP or endoscopic ultrasound for a suspected stone or an unclear cause; pancreas-protocol CT for a mass or dilated ducts without a stone.",
+      "ERCP to remove a proven stone or drain the duct, urgently in cholangitis.",
+      "Fever or rigors: IV antibiotics at once and biliary drainage within 48 hours; the same day with low BP or confusion.",
+      "Hepatobiliary surgery and oncology when imaging suggests cancer."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Drug-induced liver injury and some viral hepatitis can also cause pale stools and itching without a blockage.",
+      "A high INR that vitamin K does not correct means severe liver injury, and with encephalopathy it is liver failure. Both need admission and a call to a transplant center."
     ],
     "source_refs": [
       {
@@ -57,18 +59,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of yellow skin and eyes, dark urine, and pale stools for 1 week. HPI: biliary tract obstruction.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Obstructive Jaundice.",
-    "assessment": "Condition highly suspicious for Obstructive Jaundice.",
-    "plan": "Obtain liver tests with bilirubin fractionation and right-upper-quadrant ultrasound. Use MRCP or EUS when further delineation is needed. Arrange urgent ERCP for ascending cholangitis or selected confirmed obstructing lesions; involve surgery/oncology when imaging suggests malignancy."
+    "subjective": "41M with 1 week of worsening jaundice, dark urine, clay-colored stools, and itching at night. Mild dull RUQ ache, tired, appetite slightly down. No fever, rigors, weight loss, bruising, or confusion. No known gallstones or biliary surgery. No drugs, supplements, or herbal remedies. 1-2 beers once or twice a month, never smoked. No hepatitis contacts, transfusion, tattoos, or drug use. Ate street food on a recent business trip. No family history of liver, biliary, or GI cancer. Afraid of liver cancer.",
+    "objective": "BP 120/78, HR 72, RR 16, SpO2 99%, temperature 36.8°C. Alert, jaundiced, with scratch marks. No spider angiomas, palmar erythema, or flapping tremor. Abdomen soft, mild RUQ tenderness, Murphy sign negative, no mass. Smooth liver edge 1 cm below the ribs, spleen not felt, no ascites or edema. No tests done yet.",
+    "assessment": "Jaundice with dark urine, pale stools, and itching: a cholestatic pattern, most likely blocked bile ducts, still to be confirmed. No fever, low BP, or confusion, so no sign of cholangitis now. Possible causes: bile duct stone, cancer of the pancreatic head or bile duct (must be excluded at 41 with near-painless jaundice), stricture, primary sclerosing cholangitis, or IgG4-related disease. DDx without blockage: hepatitis A, B, C, or E after travel, and drug-induced liver injury. Hemolysis is unlikely because it does not cause pale stools.",
+    "plan": "1. Blood tests today with same-day results: total and direct bilirubin, ALT, AST, alkaline phosphatase, GGT, albumin, CBC, INR, creatinine, electrolytes, and lipase. Hepatitis A IgM, hepatitis B surface antigen and core IgM, hepatitis C antibody, and hepatitis E IgM because of travel. 2. Abdominal ultrasound today or tomorrow for bile duct dilation, stones, and liver or pancreatic masses. 3. A stone seen in the bile duct: ERCP to remove it. Dilated ducts with gallbladder stones or an unclear cause: MRCP or endoscopic ultrasound. Dilated ducts without a stone, or a mass: CT with a pancreas protocol within days, before any stent, because a stent makes staging harder. 4. ERCP is for treatment, not a first test: remove a proven duct stone, or drain a blocked duct. If a stone is the cause, refer to Surgery for gallbladder removal. 5. If imaging suggests cancer: urgent referral to a hepatobiliary cancer team, tissue by endoscopic ultrasound when it changes treatment, and no promise about stage or outcome before then. CA 19-9 can be falsely high while the duct is blocked. 6. If the INR is prolonged: vitamin K 10 mg slowly IV and repeat the INR, especially before a procedure. Avoid NSAIDs and alcohol. Acetaminophen at most 2 g a day until liver tests are known. 7. Itching: cool showers, moisturizer, short nails. Cholestyramine 4 g once or twice daily can help if the duct is not fully blocked; take other drugs at least 1 hour before or 4 hours after it. 8. Emergency department at once for fever, shaking chills, worse pain, confusion, fainting, or bleeding. Fever with jaundice is cholangitis until shown otherwise: blood cultures and IV antibiotics at once, and drainage the same day if there is low BP or confusion, otherwise within 48 hours. 9. Say: \"The color changes suggest that bile is not draining well. There are several causes, including a stone or infection, and I also need to rule out a tumor.\" Phone him tomorrow with results and see him within 3 days. Admit him if bilirubin or INR is very high, imaging cannot be done quickly, or he cannot eat and drink."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Obstructive Jaundice",
-    "Select appropriate diagnostic workup for Obstructive Jaundice",
-    "Implement evidence-based management plan: Order LFTs, fractional bilirubin, abdominal ultrasound/CT. Schedule ERCP"
+    "Recognize cholestatic jaundice from dark urine, pale stools, and itching, and ask about fever, pain, and weight loss",
+    "Order same-day liver tests and INR, then ultrasound, and choose MRCP, endoscopic ultrasound, or CT by the result",
+    "Treat fever with jaundice as cholangitis, reserve ERCP for treatment, and explain the need to exclude cancer honestly"
   ],
   "teaching": {
-    "diagnosis": "Obstructive Jaundice (Biliary Obstruction)",
+    "diagnosis": "Suspected Obstructive Jaundice (Biliary Obstruction)",
     "one_liner": "Bile flow from the liver is physically blocked, usually by a stone or tumour, so bilirubin backs up into the blood, turning the skin yellow and the urine dark while stools go pale.",
     "differentials": [
       "Hepatocellular jaundice (viral or drug-induced hepatitis)",
@@ -153,6 +155,174 @@
           "drugs",
           "recent"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My eyes and skin turned yellow about a week ago, and my urine has become very dark while my stools look pale.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about seven days ago and has been gradually getting more yellow each day, along with feeling worn out.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Yes, my urine has turned a very dark brownish color, almost like dark tea or cola.",
+        "topic": "Urine color"
+      },
+      {
+        "answer": "My bowel movements have looked pale and grayish-white, like clay or putty, for the past week.",
+        "topic": "Stool color"
+      },
+      {
+        "answer": "Yes, my entire body has been terribly itchy for the last few days, especially at night.",
+        "topic": "Skin itching"
+      },
+      {
+        "answer": "I feel a mild, dull ache in my right upper belly, but I haven't had any sharp attacks or sudden cramps after eating.",
+        "topic": "Right upper quadrant pain"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or sweats at all.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my thinking is completely clear, and I haven't had any unusual drowsiness, easy bruising, or bleeding.",
+        "topic": "Mental status and bleeding"
+      },
+      {
+        "answer": "I've been feeling quite tired and sluggish, and my appetite has been a bit lower than usual, but no nausea or vomiting.",
+        "topic": "Appetite and fatigue"
+      },
+      {
+        "answer": "No, my weight has been stable, and I haven't noticed any unintentional weight loss.",
+        "topic": "Weight loss"
+      },
+      {
+        "answer": "No, I haven't had any dizziness, lightheadedness, or shortness of breath.",
+        "topic": "Dizziness and shortness of breath"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers once or twice a month, and I've never been a heavy drinker.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I'm not taking any prescription medications, herbal remedies, over-the-counter drugs, or health supplements.",
+        "topic": "Medications and supplements"
+      },
+      {
+        "answer": "No, I haven't eaten any raw shellfish or oysters recently, and no one around me has had yellow eyes or hepatitis.",
+        "topic": "Raw food and contact history"
+      },
+      {
+        "answer": "I don't have chronic hepatitis B or C, never had a blood transfusion, have no tattoos, never used illicit drugs, and have one long-term partner.",
+        "topic": "Hepatitis risk factors"
+      },
+      {
+        "answer": "No, I've never been told I have gallstones, and I've never had any surgery on my gallbladder or stomach.",
+        "topic": "Gallstones and biliary surgery"
+      },
+      {
+        "answer": "No, my stomach hasn't swollen up, and my legs and ankles aren't swollen either.",
+        "topic": "Abdominal and leg swelling"
+      },
+      {
+        "answer": "I've always been healthy and have no history of chronic medical conditions like diabetes or high blood pressure.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "None at all, not even aspirin or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications, foods, or other substances.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I work as an office manager in an accounting firm, and I live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of liver disease, gallbladder problems, jaundice, or gastrointestinal cancers.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought maybe I picked up a liver bug or infection from some sketchy street food I ate on a business trip recently. I'm really terrified that turning yellow means I have liver cancer and won't be around to provide for my family.",
+        "topic": "Patient thoughts and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 bpm, respiratory rate 16 breaths/min, temperature 36.8°C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert male appearing mildly fatigued with visible generalized jaundice, in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent scleral icterus present bilaterally; conjunctivae are pink without pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Generalized yellowish discoloration of the skin with scattered excoriations from scratching; no spider angiomas or palmar erythema.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No flapping tremor or asterixis observed with arms outstretched and wrists dorsiflexed.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetrical with no distension, caput medusae, or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild deep tenderness in the right upper quadrant without guarding or rigidity; no palpable mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Negative Murphy's sign; no inspiratory arrest upon deep palpation of the right upper quadrant.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Liver edge is palpable 1 cm below the right costal margin with smooth contour; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Percussion note is tympanitic throughout; no shifting dullness or fluid wave.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema over the pretibial areas or ankles bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

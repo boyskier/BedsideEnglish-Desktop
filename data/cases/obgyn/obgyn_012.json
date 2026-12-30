@@ -6,14 +6,14 @@
   "patient_name": "Ms. Campbell",
   "age": 62,
   "gender": "female",
-  "chief_complaint": "new-onset painless vaginal bleeding 5 years after menopause in obese patient",
-  "hpi_details": "62F with obesity and diabetes presenting with postmenopausal bleeding where transvaginal ultrasound shows thickened endometrial stripe measuring 16 mm and endometrial biopsy confirms Complex Atypical Endometrial Hyperplasia requiring total hysterectomy.",
-  "ideas": "thinks this is related to endometrial hyperplasia atypical postmenopausal bleeding",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "chief_complaint": "light painless vaginal bleeding for 5 days, 5 years after menopause",
+  "hpi_details": "62F with 5 days of painless brownish-pink vaginal spotting, on and off each day, without clots. Last period at age 57 and no bleeding since. No pain, pressure, bladder symptoms, dizziness, or weight loss, and no bleeding after intercourse. Never used hormone therapy, tamoxifen, or blood thinners. Two vaginal births. Normal Pap smear 1 year ago. Obesity, type 2 diabetes, and hypertension for about 10 years. Her mother had advanced uterine cancer. She asked for an ultrasound; the ultrasound and biopsy results came after this first visit.",
+  "ideas": "She thinks the bleeding might be due to severe vaginal dryness and tearing, though she fears it could be cancer.",
+  "concerns": "She is worried that she has advanced uterine cancer like her mother had and will have to go through debilitating chemotherapy.",
+  "expectations": "She hopes to get an ultrasound today and clear confirmation on whether the bleeding is caused by cancer.",
   "pmh": "Obesity, type 2 diabetes, hypertension, mild dyslipidemia",
-  "medications": "Lisinopril 10mg daily",
-  "social_hx": "Non-smoker, active lifestyle",
+  "medications": "Lisinopril 10 mg daily, multivitamin. No diabetes medicine (diet only)",
+  "social_hx": "Retired teacher, lives with her husband. Never smoked, almost no alcohol",
   "available_results": [
     {"id": "tvus", "test": "Transvaginal ultrasound", "value": "Endometrial thickness 16 mm", "reference_range": "<=4 mm after menopause", "flag": "high"},
     {"id": "endometrial_biopsy", "test": "Endometrial biopsy", "value": "Complex atypical endometrial hyperplasia", "flag": "abnormal"}
@@ -21,10 +21,9 @@
   "clinical_knowledge": {
     "topic": "Complex atypical endometrial hyperplasia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Complex atypical endometrial hyperplasia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Endometrial Hyperplasia Atypical Postmenopausal Bleeding, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Any bleeding after menopause is endometrial cancer until it is excluded, even a few spots.",
+      "An endometrial thickness above 4 mm in a woman who bleeds after menopause needs a tissue sample.",
+      "Fat tissue makes estrogen. Without progesterone, this estrogen thickens the lining and leads to atypical hyperplasia and cancer."
     ],
     "diagnostic_clues": [
       "New painless bleeding five years after menopause is abnormal and requires evaluation for endometrial malignancy, even if the bleeding is scant.",
@@ -34,26 +33,26 @@
       "Clarify use of estrogen or tamoxifen, prior hyperplasia, family history suggestive of Lynch syndrome, and cervical or vaginal sources of bleeding."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Complex atypical endometrial hyperplasia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Endometrial carcinoma without completing a comprehensive diagnostic workup."
+      "\"Hyperplasia is benign, so follow-up is enough.\" With atypia, the risk of present or future cancer is high and hysterectomy is advised.",
+      "\"The biopsy did not show cancer, so there is none.\" A biopsy samples only part of the lining.",
+      "\"A normal Pap smear excludes uterine cancer.\" The Pap smear looks for cervical disease."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Postmenopausal bleeding."
+      "Blaming the bleeding on dryness and giving vaginal cream without ultrasound or biopsy.",
+      "Performing an endometrial ablation, which hides later cancer.",
+      "Leaving the cervix behind or cutting the uterus into pieces when cancer has not been excluded.",
+      "Giving progestin without repeat biopsies."
     ],
     "management_principles": [
-      "Refer promptly to gynecology, with gynecologic-oncology input as appropriate, and evaluate for concurrent endometrial carcinoma before choosing conservative management.",
-      "Total hysterectomy is definitive treatment for EIN/AEH in a postmenopausal patient; avoid supracervical hysterectomy and endometrial ablation because they do not adequately treat or monitor this premalignant condition.",
-      "Discuss bilateral salpingo-oophorectomy in this postmenopausal patient, plus individualized perioperative optimization of diabetes, hypertension, and thromboembolic risk.",
-      "If hysterectomy is not feasible or is declined, use progestin therapy with close repeat histologic surveillance and counsel that persistent bleeding or progression requires reassessment for cancer."
+      "Refer to gynecologic oncology, visit within 2 weeks. Ask for expert review of the biopsy and mismatch repair protein testing on the tissue. Refer her for genetic counseling because of her mother's uterine cancer.",
+      "Recommended treatment: total hysterectomy with removal of both tubes and ovaries, by minimally invasive surgery if possible, with the uterus examined by the pathologist for cancer. The surgeon decides about lymph node assessment. No supracervical hysterectomy, no endometrial ablation, and no morcellation.",
+      "Before surgery: HbA1c, creatinine, CBC, ECG, blood type and screen, blood pressure review, and a sleep apnea questionnaire. If the HbA1c is above target, start treatment such as metformin after checking kidney function. Do not delay surgery for weight loss.",
+      "Prevent blood clots: early walking, compression devices, and heparin as advised by the surgical team, because obesity, age, and pelvic surgery add up. Discuss the length of treatment after surgery if cancer is found.",
+      "If surgery is unsafe or she declines it: levonorgestrel 52 mg IUD, which works better than progestin tablets, with a repeat biopsy every 3-6 months. Explain that a hidden cancer can be missed and that progression or persistent disease needs surgery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A younger woman who wants children can be treated with progestin and frequent biopsies before pregnancy, with a specialist.",
+      "Hyperplasia without atypia is usually treated with progestin, not hysterectomy."
     ],
     "source_refs": [
       {
@@ -63,16 +62,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Endometrial Hyperplasia Atypical Postmenopausal Bleeding: new-onset painless vaginal bleeding 5 years after menopause in obese patient. 62F with obesity and diabetes presenting with postmenopausal bleeding where transvaginal ultrasound shows thickened endometrial stripe measuring 16 mm and endometrial biopsy confirms Complex Atypical Endometrial Hyperplasia requiring total hysterectomy.",
-    "objective": "Transvaginal ultrasound shows a 16 mm endometrial stripe, and endometrial biopsy confirms complex atypical hyperplasia. Postmenopausal bleeding warrants evaluation for concurrent endometrial carcinoma.",
-    "assessment": "Complex atypical endometrial hyperplasia in a postmenopausal patient with obesity and diabetes, with risk of concurrent endometrial carcinoma.",
-    "plan": "Refer to gynecology or gynecologic oncology for definitive total hysterectomy, with salpingo-oophorectomy considered in this postmenopausal patient. Review pathology and assess for concurrent carcinoma; if surgery is not feasible, use progestin therapy with close repeat histologic surveillance."
+    "subjective": "62F with 5 days of light, painless spotting, 5 years after her last period. No hormone therapy or tamoxifen, normal Pap 1 year ago. Obesity, diet-treated type 2 diabetes, and hypertension. Mother had advanced uterine cancer. She fears cancer and chemotherapy.",
+    "objective": "First visit: BP 132/84, HR 74, SpO2 98%. Obese, comfortable, no pallor. Normal external genitalia and cervix, scant brownish blood in the vagina, non-tender normal-sized uterus, no adnexal mass. Results after the first visit: transvaginal ultrasound shows an endometrial thickness of 16 mm (4 mm or less expected after menopause). Endometrial biopsy shows complex atypical endometrial hyperplasia.",
+    "assessment": "Complex atypical endometrial hyperplasia, also called endometrial intraepithelial neoplasia, proven by biopsy. This is a precancer, but about one third of women with this biopsy result already have a cancer that the biopsy missed. Risk factors: obesity, type 2 diabetes, and a mother with uterine cancer, which also raises the question of Lynch syndrome. She has higher risks from anesthesia, wound infection, and blood clots.",
+    "plan": "1. Give the result in person with her husband there if she wishes: this is not a proven cancer, but it is a precancer and a small early cancer may be hiding in about 1 in 3 women. Say that her mother's advanced cancer does not mean she has the same. Most cancers found at this stage are cured by surgery alone, without chemotherapy. 2. Refer to gynecologic oncology, visit within 2 weeks. Ask for expert review of the biopsy and mismatch repair protein testing on the tissue. Refer her for genetic counseling because of her mother's uterine cancer. 3. Recommended treatment: total hysterectomy with removal of both tubes and ovaries, by minimally invasive surgery if possible, with the uterus examined by the pathologist for cancer. The surgeon decides about lymph node assessment. No supracervical hysterectomy, no endometrial ablation, and no morcellation. 4. Before surgery: HbA1c, creatinine, CBC, ECG, blood type and screen, blood pressure review, and a sleep apnea questionnaire. If the HbA1c is above target, start treatment such as metformin after checking kidney function. Do not delay surgery for weight loss. 5. Prevent blood clots: early walking, compression devices, and heparin as advised by the surgical team, because obesity, age, and pelvic surgery add up. Discuss the length of treatment after surgery if cancer is found. 6. If surgery is unsafe or she declines it: levonorgestrel 52 mg IUD, which works better than progestin tablets, with a repeat biopsy every 3-6 months. Explain that a hidden cancer can be missed and that progression or persistent disease needs surgery. 7. Treat the wider risk: diabetes and blood pressure follow-up with her primary care doctor, weight management that includes a GLP-1 medicine as an option, and colon cancer screening if it is not up to date. She should not take estrogen alone. 8. She should call the same day for bleeding that soaks a pad an hour, dizziness, fever, or new pelvic pain. Phone her in 1 week to confirm that the oncology appointment is booked."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Endometrial Hyperplasia Atypical Postmenopausal Bleeding",
-    "Formulate prioritized differential diagnosis for new-onset painless vaginal bleeding 5 years after menopause in obese patient",
-    "Select appropriate laboratory and imaging studies for obstetrics & gynecology",
-    "Implement evidence-based acute and long-term management strategies"
+    "Explain why any bleeding after menopause needs an ultrasound or biopsy, and list the risk factors for endometrial cancer",
+    "Separate endometrial cancer, atypical hyperplasia, polyp, atrophy, and cervical causes of bleeding after menopause",
+    "Interpret an endometrial thickness of 16 mm and a biopsy with atypical hyperplasia, including the risk of a hidden cancer",
+    "Plan hysterectomy with gynecologic oncology, prepare a patient with obesity and diabetes for surgery, and explain the alternative"
   ],
   "teaching": {
     "diagnosis": "Complex atypical endometrial hyperplasia",
@@ -84,9 +83,11 @@
       "Cervical pathology"
     ],
     "red_flags": [
-      "Postmenopausal bleeding",
-      "Thickened endometrial stripe (16mm)",
-      "Obesity and diabetes (unopposed estrogen risk)"
+      "Bleeding 5 years after menopause — endometrial cancer until excluded",
+      "Endometrial thickness of 16 mm — far above the 4 mm limit, needs tissue",
+      "Atypia on biopsy — a cancer is already present in about one third",
+      "Mother with uterine cancer — possible Lynch syndrome",
+      "Obesity and type 2 diabetes — long exposure to unopposed estrogen and higher surgical risk"
     ],
     "must_ask": [
       {
@@ -143,6 +144,185 @@
           "family history",
           "Lynch syndrome"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/84",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Hello, doctor. I went through menopause five years ago, but a few days ago I noticed some spotting when I wiped, and it really worried me.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Before menopause, my periods were always regular, coming every 28 days and lasting about five days.",
+        "topic": "Prior menstrual cycle"
+      },
+      {
+        "answer": "It is quite light, mostly brownish to pink spotting on my panty liner. There are no large blood clots.",
+        "topic": "Bleeding amount and characteristics"
+      },
+      {
+        "answer": "It started about five days ago and has been happening on and off each day since.",
+        "topic": "Onset and bleeding duration"
+      },
+      {
+        "answer": "My last real period was five years ago, when I was 57, and I haven't had any bleeding at all until now.",
+        "topic": "Time since menopause"
+      },
+      {
+        "answer": "I haven't had periods to bleed between, and the spotting didn't start after having sex.",
+        "topic": "Intermenstrual or postcoital bleeding"
+      },
+      {
+        "answer": "No, I haven't had any lightheadedness, shortness of breath, or unusual tiredness.",
+        "topic": "Dizziness, fatigue, or breathlessness"
+      },
+      {
+        "answer": "No, it has been completely painless. I haven't had any cramps, lower belly pressure, or bladder trouble.",
+        "topic": "Abdominal pain or pelvic pressure"
+      },
+      {
+        "answer": "No, I haven't noticed any new acne, extra facial hair, or deepening of my voice.",
+        "topic": "Acne, hirsutism, or voice change"
+      },
+      {
+        "answer": "No, I don't have trouble with heat or cold, and my heart hasn't been racing.",
+        "topic": "Temperature intolerance or palpitations"
+      },
+      {
+        "answer": "No, no fluid coming from my breasts, no bad headaches, and my eyesight is fine.",
+        "topic": "Nipple discharge, headache, or visual changes"
+      },
+      {
+        "answer": "My weight has been fairly stable recently, and I haven't been doing extreme workouts or crash diets.",
+        "topic": "Recent weight changes or intense exercise"
+      },
+      {
+        "answer": "No, I don't bruise easily, and I don't have frequent nosebleeds or bleeding gums.",
+        "topic": "Bleeding tendencies or easy bruising"
+      },
+      {
+        "answer": "I have never taken hormone replacement therapy or tamoxifen, and I don't take any blood thinners.",
+        "topic": "Hormone medications or blood thinners"
+      },
+      {
+        "answer": "I am in a monogamous relationship with my husband. We don't use contraception since I am well past menopause.",
+        "topic": "Sexual history and contraception"
+      },
+      {
+        "answer": "I was pregnant twice and gave birth to two healthy children vaginally years ago.",
+        "topic": "Obstetric history"
+      },
+      {
+        "answer": "I had some mild hot flashes around five years ago when my periods stopped, but nothing recently.",
+        "topic": "Menopausal symptoms"
+      },
+      {
+        "answer": "I get routine Pap smears regularly, and my last one a year ago was completely normal.",
+        "topic": "Cervical cancer screening"
+      },
+      {
+        "answer": "I thought maybe it was just severe dryness that tore and bled, but I can't shake the fear that it's cancer.",
+        "topic": "Patient's ideas about cause"
+      },
+      {
+        "answer": "I'm terrified that this bleeding means I have advanced cancer like my mother had and will need harsh chemotherapy.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I hope you can do an ultrasound today to find where the blood is coming from and tell me definitively if it's cancer.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have had high blood pressure and type 2 diabetes for about ten years, as well as mild high cholesterol and obesity.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was in my twenties, but no other operations or hospital stays.",
+        "topic": "Past surgical or hospital history"
+      },
+      {
+        "answer": "I take lisinopril 10 mg once daily for my blood pressure, and I take a daily multivitamin. I only watch my diet for the diabetes. I don't take any medicine for it.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have no known allergies to any medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol, except maybe a sip of wine at a holiday dinner.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a retired teacher and live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had uterine cancer, and it was already advanced when they found it. She had diabetes too. Nobody in the family has had ovarian or colon cancer that I know of.",
+        "topic": "Family history of cancer"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 132/84 mmHg, heart rate 74 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 98% on room air, and temperature 36.7°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable-appearing obese woman in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and without palpable nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with regular rhythm; no murmurs, gallops, or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, obese, and non-tender throughout, with no palpable pelvic masses or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "External genitalia and cervix appear normal; scant brownish blood in vaginal vault; bimanual exam reveals a non-tender normal-sized uterus without adnexal masses.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in the lower extremities bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Obese body habitus without evidence of acanthosis nigricans, hirsutism, or abnormal rashes.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

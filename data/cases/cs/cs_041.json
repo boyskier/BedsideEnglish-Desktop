@@ -7,10 +7,10 @@
   "age": 65,
   "gender": "male",
   "chief_complaint": "progressive difficulty swallowing solid food and weight loss",
-  "hpi_details": "A 65-year-old male presents to the clinic with progressive difficulty swallowing solid food and weight loss. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to esophageal cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 65-year-old male presents to the clinic with two months of progressive difficulty swallowing solid food. It began with tough meat, and now even soft rice and bread stick behind his breastbone, while liquids still go down. He has lost about 6 kg without trying and is constantly tired.",
+  "ideas": "He thinks something has scarred his food pipe or created an ulcer that is physically narrowing the passage.",
+  "concerns": "He is worried that this is a malignant tumor like the one his older brother died of and that he will end up on a feeding tube.",
+  "expectations": "He hopes to get scheduled for an endoscopy camera test to see what is blocking the swallow and find a way to stretch it open.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -46,37 +46,39 @@
   "clinical_knowledge": {
     "topic": "Esophageal Cancer evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Esophageal Cancer is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
+      "Dysphagia that moves from solids to softer food over weeks, with weight loss, means a growing mechanical block. In an older adult this is cancer until a biopsy shows otherwise.",
+      "Squamous cell carcinoma is linked to smoking and alcohol, and adenocarcinoma to reflux and obesity. He has never smoked, drinks only occasionally, and has no reflux, but that does not lower the need for endoscopy.",
       "Management requires urgent upper endoscopy with biopsy followed by complete staging and multidisciplinary review; esophagectomy is selected only for appropriate resectable disease and fit patients, often within multimodality treatment.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Nutrition is part of the treatment. He has lost 6 kg in two months, and malnutrition raises the risk of every cancer treatment."
     ],
     "diagnostic_clues": [
       "Chief Complaint: progressive difficulty swallowing solid food and weight loss",
-      "Key HPI features: A 65-year-old male presents to the clinic with progressive difficulty swallowing solid food and weight loss. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Esophageal Cancer.",
+      "Key HPI features: A 65-year-old male presents to the clinic with two months of progressive difficulty swallowing solid food. It began with tough meat, and now even soft rice and bread stick behind his breastbone, while liquids still go down. He has lost about 6 kg without trying and is constantly tired.",
+      "Objective/Exam findings: BP 122/78 mmHg, HR 76 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mildly lean, not dehydrated. Mildly pale conjunctivae, no jaundice. Mouth and pharynx clear, cranial nerves intact. No neck or supraclavicular lymph nodes, normal thyroid. Lungs clear. Abdomen soft, no mass, no enlarged liver. Endoscopy: ulcerated, partially obstructing mass 28 to 34 cm from the incisors. Biopsy: invasive moderately differentiated squamous cell carcinoma.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Esophageal Cancer.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Esophageal stricture (benign) without completing a comprehensive diagnostic workup."
+      "\"He does not smoke, drink heavily or have reflux, so cancer is unlikely.\" The pattern of the dysphagia matters more than the risk factors.",
+      "\"Try acid-reducing medicine first and scope later if it fails.\" Any new dysphagia needs urgent endoscopy.",
+      "\"Every esophageal cancer needs an esophagectomy.\" Squamous cell carcinoma can be treated with chemoradiation alone in selected patients, and early or metastatic disease is treated differently."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Difficulty swallowing liquids as well — suggests advanced obstruction."
+      "Calling it a benign stricture and dilating it without biopsies.",
+      "Waiting until he cannot swallow liquids before referring him. That is advanced obstruction.",
+      "Leaving weight loss and electrolytes until after staging.",
+      "Planning surgery before CT and PET-CT have looked for spread."
     ],
     "management_principles": [
-      "Urgently obtain upper endoscopy with biopsy, complete staging, assess nutrition and operative fitness, then select surgery, chemoradiation, systemic therapy, or palliation through multidisciplinary review",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Obtain urgent upper endoscopy with biopsies within two weeks for any new dysphagia.",
+      "Check for anemia and electrolyte problems, and involve a dietitian from the first visit.",
+      "Complete staging with CT, PET-CT and, if there are no metastases, endoscopic ultrasound.",
+      "Let the upper GI cancer team choose surgery, chemoradiation, systemic therapy or palliation by stage, cell type and fitness.",
+      "Give clear instructions for food impaction, bleeding and aspiration."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Dysphagia for solids and liquids from the start suggests a motility disorder such as achalasia, but endoscopy is still needed because cancer near the stomach can imitate it.",
+      "Trouble starting the swallow, with choking or nasal regurgitation, points to a throat or neurological cause such as stroke.",
+      "Intermittent sticking of solids for years without weight loss suggests a ring or eosinophilic esophagitis."
     ],
     "source_refs": [
       {
@@ -86,10 +88,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of progressive difficulty swallowing solid food and weight loss. HPI: esophageal squamous cell/adenocarcinoma.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Esophageal Cancer.",
-    "assessment": "Condition highly suspicious for Esophageal Cancer.",
-    "plan": "Urgently obtain upper endoscopy with biopsy, complete staging, assess nutrition and operative fitness, then select surgery, chemoradiation, systemic therapy, or palliation through multidisciplinary review."
+    "subjective": "65-year-old man with two months of progressive dysphagia, from tough meat to soft rice and bread; liquids still pass. Food sticks behind the mid-sternum and sometimes comes back up. Weight loss of 6 kg, poor appetite, fatigue. No pain on swallowing, reflux, choking, hoarseness, hematemesis or melena. Never smoked, drinks occasionally. Brother died of stomach cancer. He fears cancer and a feeding tube, and hopes for a camera test and a stretch.",
+    "objective": "BP 122/78 mmHg, HR 76 bpm, RR 16/min, SpO2 98% on room air, temperature 36.6°C. Mildly lean, not dehydrated. Mildly pale conjunctivae, no jaundice. Mouth and pharynx clear, cranial nerves intact. No neck or supraclavicular lymph nodes, normal thyroid. Lungs clear. Abdomen soft, no mass, no enlarged liver. Endoscopy: ulcerated, partially obstructing mass 28 to 34 cm from the incisors. Biopsy: invasive moderately differentiated squamous cell carcinoma.",
+    "assessment": "Progressive dysphagia for solids with 6 kg of weight loss at 65 is esophageal cancer until proven otherwise; endoscopy and biopsy show squamous cell carcinoma. Pale conjunctivae suggest anemia from slow bleeding. No sign of spread on examination, but the stage is unknown until imaging. High risk of malnutrition and food blockage.",
+    "plan": "1. Urgent upper endoscopy with several biopsies, done and reported within two weeks. Do not wait for a trial of acid-reducing medicine or a barium swallow. 2. Blood count, iron studies, electrolytes with phosphate and magnesium, kidney and liver function, and albumin. 3. Refer to a dietitian today: soft or liquid high-energy food and supplement drinks, with weekly weight. If he can no longer keep up his intake, discuss tube feeding early, and watch for refeeding problems. 4. After the biopsy: CT of the chest and abdomen, PET-CT, and endoscopic ultrasound if there are no metastases. 5. Upper GI cancer team: assess fitness and choose treatment by stage and cell type. For squamous cell carcinoma the options are chemoradiation followed by surgery, or chemoradiation alone; for metastatic disease, systemic therapy and symptom relief. 6. Explain that a stretch gives only short relief and can tear a cancer, so the tissue result comes first; a stent is an option if cure is not possible. 7. Answer his fear honestly: the symptoms need a test for cancer, many patients never need a feeding tube, and if one is used it is often temporary. Offer to include his wife. 8. Same-day hospital care if food is stuck and he cannot swallow saliva or liquids, for vomiting blood or black stools, or for fever with cough after eating."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Esophageal Cancer",
@@ -148,6 +150,203 @@
         "domains": [
           "character"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I have been having trouble swallowing solid food, and I've noticed I am losing weight without trying.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It began roughly two months ago and has been gradually getting worse.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "At first, tough meat like steak seemed slow to go down, but now even soft rice and bread get stuck every single time.",
+        "topic": "Progression of swallowing difficulty"
+      },
+      {
+        "answer": "I can chew and start the swallow normally, but a couple of seconds later it feels stuck right behind the middle of my breastbone.",
+        "topic": "Location of swallowing difficulty"
+      },
+      {
+        "answer": "It is only solid food that gets stuck; liquids like water, tea, and clear soup still go down smoothly.",
+        "topic": "Solids versus liquids"
+      },
+      {
+        "answer": "I frequently have to drink large gulps of water to wash food down, and a couple of times I had to spit it back up because it would not budge.",
+        "topic": "Food impaction and drinking water"
+      },
+      {
+        "answer": "No, I do not choke or cough when I swallow, and food has never come out through my nose.",
+        "topic": "Choking coughing or nasal regurgitation"
+      },
+      {
+        "answer": "I have brought up stuck food right after eating, but there is no bad breath, and I do not hear any gurgling noises in my throat.",
+        "topic": "Regurgitation and neck noises"
+      },
+      {
+        "answer": "There is no sharp pain when I swallow, just an uncomfortable heavy pressure behind my chest when food gets lodged.",
+        "topic": "Pain with swallowing"
+      },
+      {
+        "answer": "No, I have not had chronic heartburn or sour acid backing up into my throat.",
+        "topic": "Heartburn and acid reflux"
+      },
+      {
+        "answer": "No, I do not get any squeezing chest pain or pressure when walking or resting.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "I have lost about six kilograms over the last two months because eating has become so difficult, and my appetite has dropped.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "Yes, I have been feeling constantly fatigued and drained of energy lately.",
+        "topic": "Generalized fatigue"
+      },
+      {
+        "answer": "No, I have not thrown up blood or dark material, and my bowel movements are normal brown, not black.",
+        "topic": "Vomiting blood or black stools"
+      },
+      {
+        "answer": "No, my voice has remained completely normal without any raspy or hoarse changes.",
+        "topic": "Voice changes or hoarseness"
+      },
+      {
+        "answer": "No, I have not had any slurred speech, facial weakness, double vision, droopy eyelids, or weakness in my limbs.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I do not have a history of asthma, allergic rhinitis, eczema, or food allergies.",
+        "topic": "Allergies and asthma history"
+      },
+      {
+        "answer": "I do not take regular pills, and I have never swallowed medications without water or right before lying down.",
+        "topic": "Medication habits and pill esophagitis"
+      },
+      {
+        "answer": "No, my fingers do not change color in cold weather, and my skin has not felt tight or hardened anywhere.",
+        "topic": "Cold sensitivity and skin changes"
+      },
+      {
+        "answer": "No, I have not felt any lumps in my neck or swelling around my collarbones.",
+        "topic": "Neck lump or swelling"
+      },
+      {
+        "answer": "I figured something has scarred up my food pipe and narrowed it so solid food can't slip down.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "My older brother passed away from stomach cancer, and I'm terrified that this is a malignant tumor and I'll end up needing a feeding tube.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can send a camera down to look at the blockage and stretch it open so I can eat solid meals again.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with high blood pressure, diabetes, or any chronic illness.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescribed medications, over-the-counter drugs, or nutritional supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or environmental triggers.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I am a lifelong non-smoker.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I am a light social drinker; I only have a beer or a drink occasionally when meeting friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I recently retired from office work, and I live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My older brother died of stomach cancer, but no one in my family has had esophageal cancer.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 122/78 mmHg, pulse 76 beats per minute, respiratory rate 16 breaths per minute, body temperature 36.6 degrees Celsius, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly lean male who appears his stated age, sitting comfortably in no acute distress with normal skin turgor and no signs of overt dehydration.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are mildly pale; sclerae are anicteric without jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is moist and pink without white plaques or ulcers, dentition is intact, and the posterior pharyngeal wall is clear.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or infraclavicular lymphadenopathy bilaterally.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, and smooth without palpable nodules or bruit.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Chest expansion is symmetric, with no localized chest wall tenderness or deformities.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally across all lung fields without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetric with no visible masses, distension, or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Soft and non-tender throughout with no involuntary guarding, rigidity, or palpable epigastric mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Liver and spleen are not enlarged or palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact, with symmetric soft palate elevation, normal tongue protrusion, intact gag reflex, and no facial droop or ptosis.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
       }
     ]
   }

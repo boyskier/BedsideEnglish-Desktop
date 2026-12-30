@@ -7,10 +7,10 @@
   "age": 74,
   "gender": "female",
   "chief_complaint": "proteinuria and progressive creatinine rise with high BP",
-  "hpi_details": "A 74-year-old female presents to the clinic with proteinuria and progressive creatinine rise with high bp. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 74-year-old female was told after a routine checkup earlier this week that her blood pressure is very high, her creatinine has risen, and there is protein in her urine. Earlier kidney tests were normal. Home systolic pressure is usually in the 150s to 160s and rarely below 140, although she takes amlodipine every morning. She has felt more tired for a few weeks, and her socks and shoes feel tighter around the ankles. She denies headache, vision changes, chest pain, breathlessness, foamy urine, visible blood in the urine, and use of ibuprofen.",
   "ideas": "thinks it might be from her blood pressure, since it has never been well controlled",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "She is worried her kidney health will deteriorate to the point where she becomes a physical burden to her working daughter.",
+  "expectations": "She hopes to get a kidney-friendly diet plan and a medication that will prevent further decline.",
   "pmh": "Long-standing hypertension, poorly controlled for over 15 years",
   "medications": "Amlodipine 10mg daily",
   "social_hx": "Non-smoker, social drinker",
@@ -20,39 +20,42 @@
     {"id": "urine_protein", "test": "Quantified urine protein", "value": "1.0", "unit": "g/day", "reference_range": "<0.15", "flag": "high"}
   ],
   "clinical_knowledge": {
-    "topic": "Hypertensive Nephrosclerosis evaluation and management",
+    "topic": "Suspected Hypertensive Nephrosclerosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hypertensive Nephrosclerosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes strict blood pressure control to a target below 130/80, typically adding an ACE inhibitor or ARB for its renal-protective effect on proteinuria, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Hypertensive nephrosclerosis is a diagnosis of exclusion: long hypertension, bland urine sediment, small equal kidneys, and usually protein loss of about 1 g/day or less.",
+      "Damage in the eyes and heart (AV nicking, S4) supports that BP has been high for years.",
+      "Kidney disease also raises BP, so high BP can be the cause and the result.",
+      "Lower BP slows kidney damage and prevents stroke and heart failure, which are greater risks to her than dialysis."
     ],
     "diagnostic_clues": [
       "Chief Complaint: proteinuria and progressive creatinine rise with high BP",
-      "Key HPI features: A 74-year-old female presents to the clinic with proteinuria and progressive creatinine rise with high bp. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+      "Key HPI features: A 74-year-old female was told after a routine checkup earlier this week that her blood pressure is very high, her creatinine has risen, and there is protein in her urine. Earlier kidney tests were normal. Home systolic pressure is usually in the 150s to 160s and rarely below 140, although she takes amlodipine every morning. She has felt more tired for a few weeks, and her socks and shoes feel tighter around the ankles. She denies headache, vision changes, chest pain, breathlessness, foamy urine, visible blood in the urine, and use of ibuprofen.",
       "Objective/Exam findings: Vitals: BP 172/98 despite amlodipine 10mg daily. Fundoscopic exam with AV nicking (hypertensive retinopathy), mild bilateral ankle edema, S4 gallop suggesting LVH. Labs: Serum creatinine 1.8 mg/dL (up from a baseline of ~1.0 mg/dL), eGFR 28 mL/min/1.73m2, urinalysis with mild proteinuria (~1 g/day) and a bland sediment (no hematuria or RBC casts), renal ultrasound with symmetrically small, echogenic kidneys.",
       "Relevant background/PMH: Long-standing hypertension, poorly controlled for over 15 years"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hypertensive Nephrosclerosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Diabetic nephropathy without completing a comprehensive diagnostic workup."
+      "\"Creatinine 1.8 is only a little high.\" In a 74-year-old woman it means an eGFR of about 28.",
+      "\"Any rise in creatinine after losartan means it must stop.\" A rise below 30% is expected and acceptable.",
+      "\"A BP of 172/98 must come down today.\" Without symptoms or acute organ damage, fast lowering can cause a stroke or kidney injury."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Very high blood pressure with symptoms (headache, vision changes) — hypertensive emergency."
+      "Starting losartan or an ACE inhibitor without checking potassium before and 2 weeks after.",
+      "Combining an ACE inhibitor with an ARB.",
+      "Missing renal artery stenosis when creatinine rises above 30% on losartan.",
+      "Advising potassium salt substitutes or an NSAID."
     ],
     "management_principles": [
-      "Optimize blood pressure control to a target of <130/80 by adding a second agent -- an ACE inhibitor or ARB is preferred given its renal-protective effect on proteinuria",
-      "Monitor renal function and potassium closely after starting or titrating the ACEi/ARB",
-      "Refer to nephrology for CKD stage 4 management, including anemia and mineral-bone disease workup and dialysis-access planning discussion as appropriate"
+      "BP below 130/80 in steps: losartan added to amlodipine, then chlorthalidone 12.5 mg.",
+      "Creatinine and potassium 2 weeks after each change.",
+      "Dapagliflozin 10 mg if eGFR is 20 or higher, a statin, and sodium below 2 g a day.",
+      "HbA1c, myeloma tests, anemia and bone tests.",
+      "Nephrology within 4 weeks; vein protection and early talk about treatment choices."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Protein above 3 g/day, red cell casts, or a fast fall in eGFR does not fit; refer urgently for possible biopsy.",
+      "Finerenone is for type 2 diabetes with albuminuria and normal potassium; she has no known diabetes.",
+      "Dialysis starts for symptoms, fluid overload, or dangerous potassium or acid levels, not for one eGFR value.",
+      "Pericarditis or confusion from uremia is an emergency at any eGFR."
     ],
     "source_refs": [
       {
@@ -62,25 +65,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: proteinuria and progressive creatinine rise with high BP\n\nA 74-year-old female with 15 years of poorly controlled hypertension on amlodipine monotherapy is found to have new proteinuria and a rising creatinine on routine labs. Denies edema, hematuria, or urinary symptoms.",
+    "subjective": "74F with 15 years of hypertension, never well controlled, on amlodipine 10 mg taken every day. A routine checkup this week showed high BP, a rise in creatinine, and protein in the urine; earlier kidney tests were normal. Home systolic BP is 150s-160s. More tired for a few weeks, and ankles feel swollen. No headache, vision change, chest pain, breathlessness, foamy or bloody urine, or NSAID use. No known diabetes. Eats salty soups and stews. Father died of a stroke. Fears becoming a burden to her daughter; asks what to eat and for a pill that protects her kidneys.",
     "objective": "Vitals: BP 172/98 despite amlodipine 10mg daily. Fundoscopic exam with AV nicking (hypertensive retinopathy), mild bilateral ankle edema, S4 gallop suggesting LVH. Labs: Serum creatinine 1.8 mg/dL (up from a baseline of ~1.0 mg/dL), eGFR 28 mL/min/1.73m2, urinalysis with mild proteinuria (~1 g/day) and a bland sediment (no hematuria or RBC casts), renal ultrasound with symmetrically small, echogenic kidneys.",
-    "assessment": "Hypertensive nephrosclerosis (CKD stage 4) attributable to longstanding poorly controlled hypertension, based on the bland urine sediment, symmetrically small echogenic kidneys, and absence of an alternative cause.",
-    "plan": "1. Optimize blood pressure control to a target of <130/80 by adding an ACE inhibitor or ARB for its renal-protective effect. 2. Monitor renal function and potassium closely after starting or titrating therapy. 3. Refer to nephrology for CKD stage 4 management, including anemia and mineral-bone disease workup."
+    "assessment": "Suspected hypertensive nephrosclerosis: long uncontrolled hypertension with retinopathy and S4, bland urine sediment, protein about 1 g/day, and small echogenic kidneys. eGFR 28 mL/min/1.73m2 is in the stage 4 range (15-29); small kidneys support chronic disease, but a repeat test and older results are needed. BP 172/98 without symptoms or new organ damage is severe uncontrolled hypertension, not an emergency. Diabetes, myeloma, and renal artery stenosis must be excluded. Ankle swelling may come from the kidneys, amlodipine, or both.",
+    "plan": "1. Today: repeat BP after 5 minutes of rest and check standing BP. No emergency treatment is needed without symptoms; do not lower BP quickly. Goal below 130/80 over several weeks, and systolic below 120 only if she tolerates it. 2. Blood and urine today: creatinine, potassium, bicarbonate, CBC, ferritin and transferrin saturation, calcium, phosphate, parathyroid hormone, HbA1c, lipids, serum protein electrophoresis with free light chains, and urine albumin-to-creatinine ratio. ECG. Ask for creatinine results from the past years. 3. If potassium is 5.0 mEq/L or lower: start losartan 25 mg daily and increase to 50-100 mg. Check creatinine, potassium, and BP after 2 weeks and after each increase. Continue if creatinine rises by less than 30%. 4. Potassium above 5.5 mEq/L or a creatinine rise above 30%: reduce or stop losartan, repeat the test, and look for low volume, NSAIDs, or renal artery stenosis with an arterial ultrasound. Never combine it with an ACE inhibitor. 5. Keep amlodipine 10 mg for now. If BP is still 130/80 or higher after 2-4 weeks, add chlorthalidone 12.5 mg daily, which also helps the swelling; check sodium, potassium, and creatinine after 2 weeks. If swelling stays, reduce amlodipine to 5 mg once BP allows. 6. Kidney-protecting pill, when BP drugs are stable: dapagliflozin 10 mg daily if eGFR is still 20 or higher. Stop it when she cannot eat or drink, and at least 3 days before surgery. Add atorvastatin 20 mg daily. 7. Diet with a kidney dietitian: sodium below 2 g a day (about 5 g of salt), less soup and stew broth, and protein about 0.8 g/kg/day. Do not use salt substitutes that contain potassium. Fruit and vegetables stay allowed unless potassium is high. 8. No NSAIDs. Check the dose of every new drug against her eGFR. If metformin is ever considered, it must not be started at this eGFR. 9. Nephrology within 4 weeks to confirm the cause, treat anemia and bone disease, and calculate her kidney failure risk. If the 2-year risk is above 40%, teach about home dialysis, hemodialysis, transplant, and care without dialysis, and plan access. From now, take blood from the back of the hand to protect arm veins. 10. Tell her: \"Your kidneys work at about one third of normal. You do not need dialysis now, and good blood pressure control can slow this down for years.\" Invite her daughter or husband to the next visit if she wants. 11. Return in 2 weeks with a home BP record. Call 911 for BP of 180/120 or higher with severe headache, confusion, vision loss, chest pain, breathlessness, or weakness on one side. Same-day care for vomiting, confusion, very little urine, or chest pain that is worse lying down."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Hypertensive Nephrosclerosis",
-    "Select appropriate diagnostic workup for Hypertensive Nephrosclerosis",
-    "Implement evidence-based management plan: Strict blood pressure control (<130/80), start ACEi/ARB"
+    "Recognize suspected hypertensive nephrosclerosis and the findings that do not fit it",
+    "Exclude diabetes, myeloma, and renal artery stenosis, and stage the kidney disease",
+    "Lower BP in steps with safe potassium and creatinine checks, and explain diet, follow-up, and referral"
   ],
   "teaching": {
-    "diagnosis": "Hypertensive Nephrosclerosis",
+    "diagnosis": "Suspected Hypertensive Nephrosclerosis",
     "one_liner": "Years of uncontrolled high blood pressure damages the small renal arteries, causing progressive proteinuria and rising creatinine.",
     "differentials": [
       "Diabetic nephropathy",
       "Renal artery stenosis"
     ],
     "red_flags": [
-      "Very high blood pressure with symptoms (headache, vision changes) — hypertensive emergency"
+      "BP of 180/120 or higher with headache, confusion, or vision change — hypertensive emergency",
+      "Creatinine rise above 30% after losartan — renal artery stenosis or low volume",
+      "Vomiting, confusion, or chest pain that is worse lying down — uremia or pericarditis",
+      "Sudden breathlessness — lung edema"
     ],
     "must_ask": [
       {
@@ -117,6 +123,199 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "172/98",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My doctor told me that my blood pressure is very high and that my kidney numbers have gotten worse on my recent routine checkup, so I came in to get it checked.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "At my clinic visit earlier this week, the doctor said my blood creatinine level had gone up and there was some protein leaking into my urine.",
+        "topic": "Abnormal test results"
+      },
+      {
+        "answer": "In past checkups my kidney tests were always normal, but my blood pressure has been running high for over fifteen years.",
+        "topic": "Previous checkup results"
+      },
+      {
+        "answer": "I fasted overnight before the blood draw as told and did not have coffee or smoke, though I did feel a little anxious sitting in the clinic.",
+        "topic": "Circumstances during screening"
+      },
+      {
+        "answer": "When I check my blood pressure on my machine at home, the top number is usually around the 150s or 160s, and it rarely ever drops below 140.",
+        "topic": "Home blood pressure monitoring"
+      },
+      {
+        "answer": "I have noticed that I feel more tired and run-down over the last few weeks, but I thought it was just from getting older.",
+        "topic": "General fatigue and onset"
+      },
+      {
+        "answer": "I do not have frequent headaches, lightheadedness, or excessive thirst.",
+        "topic": "Associated symptoms"
+      },
+      {
+        "answer": "No, I have not had any chest tightness, shortness of breath, sudden blurry vision, or weakness on one side of my body.",
+        "topic": "Cardiovascular and neurological symptoms"
+      },
+      {
+        "answer": "I haven't had burning with urination, difficulty passing urine, or visible blood, but my socks and shoes have felt a little tighter around my ankles recently.",
+        "topic": "Urinary symptoms and swelling"
+      },
+      {
+        "answer": "I have not noticed prominent bubbles or frothy foam in the toilet bowl when I go to the bathroom.",
+        "topic": "Foamy urine"
+      },
+      {
+        "answer": "No, I haven't had any fevers, chills, drenching night sweats, or unexpected weight loss.",
+        "topic": "Fever and constitutional symptoms"
+      },
+      {
+        "answer": "No, I do not experience sudden pounding heartbeats, excessive sweating spells, severe muscle weakness, or loud nighttime snoring.",
+        "topic": "Secondary hypertension symptoms"
+      },
+      {
+        "answer": "I take plain Tylenol once in a while for minor aches, but I avoid ibuprofen and other anti-inflammatory pills because my doctor told me to stay away from them.",
+        "topic": "Over the counter pain medications"
+      },
+      {
+        "answer": "I try to eat balanced meals, but I do enjoy salty stews and soups, and my main exercise is a gentle walk around the neighborhood.",
+        "topic": "Diet and lifestyle habits"
+      },
+      {
+        "answer": "I was an elementary school teacher before retiring, so I never worked around asbestos, silica dust, or industrial chemicals.",
+        "topic": "Occupational dust exposure"
+      },
+      {
+        "answer": "I went through menopause around age fifty, and I have never had a bone fracture, noticeable height loss, or taken steroid medications.",
+        "topic": "Bone fractures and menopause"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and have never lived with or been exposed to anyone who had it.",
+        "topic": "Tuberculosis history and exposure"
+      },
+      {
+        "answer": "I was diagnosed with high blood pressure about fifteen years ago, but it has never really been well controlled even with my pill.",
+        "topic": "Blood pressure history"
+      },
+      {
+        "answer": "I take my blood pressure medicine faithfully every single morning with breakfast, and I hardly ever miss a dose.",
+        "topic": "Medication adherence"
+      },
+      {
+        "answer": "I suspect this kidney issue might be caused by my high blood pressure, since it has stayed high for so many years.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "My daughter already works two jobs to support us, and I'm terrified of becoming a heavy burden on her if my kidneys fail.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can tell me exactly what foods to avoid and give me a pill to keep my kidneys from getting any worse.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Aside from high blood pressure for the past fifteen years, I have never been diagnosed with diabetes, kidney disease, or heart conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty-two, but I have had no other operations or hospital stays since.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take amlodipine 10 milligrams once daily, plus a standard over-the-counter daily multivitamin.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products in my life.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I only have half a glass of red wine on special holidays or family gatherings, and nothing more.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I am a retired teacher and live comfortably with my husband in a ground-floor apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure and passed away from a stroke in his seventies, but no one in my immediate family had chronic kidney failure.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 172/98 mmHg, heart rate is 74 beats per minute, respiratory rate is 16 breaths per minute, and body temperature is 36.8 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Fundoscopic examination reveals arteriovenous nicking and copper wiring consistent with hypertensive retinopathy, with no retinal hemorrhages, exudates, or papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or submandibular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, non-tender, with no palpable nodules or goiter.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with normal vesicular breath sounds and no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with an audible S4 gallop; no murmurs, pericardial rubs, or clicks appreciated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds heard; no renal artery or abdominal aortic bruits present.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without hepatomegaly or splenomegaly.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness elicited bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mild 1+ pitting edema noted over both ankles and pretibial areas without erythema or warmth.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, posterior tibial, and dorsalis pedis pulses are 2+ and symmetric bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment without kyphosis or scoliosis, and no midline tenderness along the spine.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

@@ -23,6 +23,7 @@ EVERYDAY_MODES = {"survival", "lounge"}
 EVERYDAY_EVAL_NAMES = {
     "survival english eval",
     "free english lounge eval",
+    "free talk eval",
 }
 
 
@@ -70,6 +71,14 @@ def infer_analysis_domain(
     eval_template: str | None = None,
 ) -> str:
     """Choose the durable domain from every session-start source of truth."""
+    # Korean CPX sessions are graded in Korean on medical content only. Their own
+    # domain keeps them out of every English aggregate (dashboards, SRS, clinical
+    # session queries).
+    from app.analysis import kmle_cpx
+    if str(mode or "").strip() == kmle_cpx.SESSION_MODE or (
+        case_data is not None and kmle_cpx.is_kmle_case(case_data)
+    ):
+        return kmle_cpx.ANALYSIS_DOMAIN
     eval_data = eval_data or {}
     metric_keys = set((eval_data.get("metrics") or {}).keys())
     eval_names = {
@@ -124,9 +133,20 @@ def is_everyday_session(session: Any) -> bool:
     return is_everyday_case(raw_case if isinstance(raw_case, Mapping) else {})
 
 
+def is_kmle_session(session: Any) -> bool:
+    """Recognize a Korean CPX row by its stored mode or domain (``KmleCpx.isKmleSession``)."""
+    from app.analysis import kmle_cpx
+    return kmle_cpx.is_kmle_session(
+        _value(session, "mode"), _value(session, "analysis_domain")
+    )
+
+
 def clinical_sessions(sessions: list[Any] | None) -> list[Any]:
     """Return only rows that may contribute to clinical analytics."""
-    return [row for row in (sessions or []) if row is not None and not is_everyday_session(row)]
+    return [
+        row for row in (sessions or [])
+        if row is not None and not is_everyday_session(row) and not is_kmle_session(row)
+    ]
 
 
 def normalize_survival_scores(scores: Mapping[str, Any] | None) -> dict[str, Any]:

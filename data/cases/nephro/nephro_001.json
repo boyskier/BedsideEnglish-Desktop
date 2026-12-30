@@ -7,7 +7,7 @@
   "age": 64,
   "gender": "male",
   "chief_complaint": "decreased urine output and rising creatinine after contrast CT scan",
-  "hpi_details": "64M with baseline chronic kidney disease stage 3 (creatinine 1.6 mg/dL) underwent contrast-enhanced CT angiography of lower extremities for claudication 48 hours ago. Now reports oligarchic urine output (<300 mL/day), peripheral ankle puffiness, and general malaise.",
+  "hpi_details": "64M with CKD stage 3a (baseline creatinine 1.6 mg/dL) who had contrast CT angiography of the legs for claudication 48 hours ago. About 24 hours after the scan his urine output fell to under 300 mL/day; it is dark but not bloody. Since this morning he has puffy ankles, weakness, and malaise. He took lisinopril up to the morning of the scan. No vomiting, diarrhea, lightheadedness, NSAID use, trouble passing urine, breathlessness, nausea, or itching.",
   "ideas": "thinks the dye from his CT scan poisoned his kidneys",
   "concerns": "worried he will need emergency dialysis right away",
   "expectations": "wants IV fluids to flush the kidney dye out",
@@ -76,40 +76,41 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Contrast-Induced Acute Kidney Injury (Acute Tubular Necrosis) evaluation and management",
+    "topic": "Suspected Contrast-Associated Acute Kidney Injury (Acute Tubular Necrosis) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Contrast-Induced Acute Kidney Injury (Acute Tubular Necrosis) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Discontinue nephrotoxic agents (hold Lisinopril/NSAIDs), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Contrast-associated kidney injury begins within 48 hours of the scan; creatinine usually peaks at 3-5 days and recovers over 1-3 weeks.",
+      "Muddy brown granular casts, tubular epithelial cells, and FENA over 2% mean tubular necrosis. Fluids do not reverse it, unlike prerenal injury.",
+      "Risk rises mainly when eGFR is below 30 mL/min/1.73 m2 or acute kidney injury is already present. At an eGFR of 45 look actively for another cause.",
+      "The volume examination decides treatment. This man has a moist mouth, no orthostatic drop, and edema, so he does not need a fluid load."
     ],
     "diagnostic_clues": [
       "Chief Complaint: decreased urine output and rising creatinine after contrast CT scan",
-      "Key HPI features: 64M with baseline chronic kidney disease stage 3 (creatinine 1.6 mg/dL) underwent contrast-enhanced CT angiography of lower extremities for claudication 48 hours ago. Now reports oligarchic urine output (<300 mL/day), peripheral ankle puffiness, and general malaise.",
-      "Objective/Exam findings: Vitals normal. Mild bilateral pedal edema. Bloods: Serum Creatinine jumped from baseline 1.6 to 3.4 mg/dL; BUN 54 mg/dL; K+ 5.1 mEq/L. Urine microscopy shows muddy brown granular casts and renal tubular epithelial cells, FENA > 2% consistent with acute tubular necrosis (ATN).",
+      "Key HPI features: 64M with CKD stage 3a (baseline creatinine 1.6 mg/dL) who had contrast CT angiography of the legs for claudication 48 hours ago. About 24 hours after the scan his urine output fell to under 300 mL/day; it is dark but not bloody. Since this morning he has puffy ankles, weakness, and malaise. He took lisinopril up to the morning of the scan. No vomiting, diarrhea, lightheadedness, NSAID use, trouble passing urine, breathlessness, nausea, or itching.",
+      "Objective/Exam findings: BP 128/78, HR 74, RR 16, Temp 36.8C, SpO2 98% on room air. No orthostatic drop, moist mucosa, normal skin turgor, jugular venous pressure not elevated, clear lungs, no rub. Mild 1+ bilateral pedal edema. Bladder not palpable, prostate normal size. No livedo or rash. Creatinine 3.4 mg/dL (baseline 1.6), BUN 54 mg/dL, potassium 5.1 mEq/L. Urine microscopy: numerous muddy brown granular casts and renal tubular epithelial cells; FENA over 2%.",
       "Relevant background/PMH: CKD stage 3a (baseline eGFR 45), hypertension, peripheral artery disease",
       "Current medications: Lisinopril 20mg, Atorvastatin 40mg"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Contrast-Induced Acute Kidney Injury (Acute Tubular Necrosis).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Prerenal AKI from dehydration without completing a comprehensive diagnostic workup."
+      "\"IV fluids flush the dye out.\" Contrast is mostly gone by now; fluids help only before the scan in high-risk patients or when the patient is dry.",
+      "\"Acetylcysteine or furosemide protects the kidney.\" Neither prevents or shortens the injury. Furosemide only treats fluid overload.",
+      "\"Any creatinine rise after contrast is caused by contrast.\" Obstruction, low blood flow, other drugs, and atheroembolism must be excluded."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Anuria (no urine output at all) — suggests a more severe or different process."
+      "Giving liters of saline to an oliguric patient with edema who is not volume depleted.",
+      "Continuing lisinopril or giving an NSAID while creatinine is rising.",
+      "Missing dangerous potassium by not doing an ECG and repeat blood tests.",
+      "Giving contrast again for the leg arteries before kidney function has recovered, unless the limb is threatened."
     ],
     "management_principles": [
-      "Discontinue nephrotoxic agents (hold Lisinopril/NSAIDs)",
-      "Provide isotonic IV crystalloid hydration (0.9% NaCl)",
-      "Monitor strict intake/output, daily electrolytes, and acid-base status"
+      "Stop lisinopril and avoid all nephrotoxic drugs.",
+      "Keep him euvolemic: fluid only for proven depletion, furosemide only for overload.",
+      "Monitor potassium, bicarbonate, creatinine, urine output, and weight; do an ECG.",
+      "Bladder scan and renal ultrasound with Doppler to exclude other causes.",
+      "Urgent nephrology review for dialysis if there is refractory hyperkalemia, acidosis, overload, or uremia."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Metformin users with acute kidney injury or an eGFR below 30 should stop it at the time of contrast and restart only after kidney function is rechecked at 48 hours.",
+      "Livedo, blue toes, or a creatinine that rises stepwise over weeks after an arterial catheter procedure suggests cholesterol embolization instead."
     ],
     "source_refs": [
       {
@@ -119,27 +120,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "64M with baseline CKD stage 3 presenting with acute kidney injury (oliguria, creatinine spike) 48 hours post-iodinated contrast exposure.",
-    "objective": "Vitals normal. Mild bilateral pedal edema. Bloods: Serum Creatinine jumped from baseline 1.6 to 3.4 mg/dL; BUN 54 mg/dL; K+ 5.1 mEq/L. Urine microscopy shows muddy brown granular casts and renal tubular epithelial cells, FENA > 2% consistent with acute tubular necrosis (ATN).",
-    "assessment": "Contrast-Induced Acute Kidney Injury (CI-AKI) manifesting as Acute Tubular Necrosis (ATN).",
-    "plan": "Discontinue nephrotoxic agents (hold Lisinopril/NSAIDs). Provide isotonic IV crystalloid hydration (0.9% NaCl). Monitor strict intake/output, daily electrolytes, and acid-base status. Avoid repeat contrast exposures. Supportive care; prognosis good for recovery within 7-14 days."
+    "subjective": "64M with CKD stage 3a, hypertension, and peripheral artery disease. Urine output under 300 mL/day from about 24 hours after a contrast CT angiogram two days ago, with ankle swelling and malaise. Took lisinopril up to the scan. No fluid losses, NSAIDs, obstructive symptoms, or breathlessness. Afraid he will need emergency dialysis.",
+    "objective": "BP 128/78, HR 74, RR 16, Temp 36.8C, SpO2 98% on room air. No orthostatic drop, moist mucosa, normal skin turgor, jugular venous pressure not elevated, clear lungs, no rub. Mild 1+ bilateral pedal edema. Bladder not palpable, prostate normal size. No livedo or rash. Creatinine 3.4 mg/dL (baseline 1.6), BUN 54 mg/dL, potassium 5.1 mEq/L. Urine microscopy: numerous muddy brown granular casts and renal tubular epithelial cells; FENA over 2%.",
+    "assessment": "Acute kidney injury stage 2 on CKD stage 3a (creatinine 1.6 to 3.4 mg/dL, about 2.1 times baseline) with oliguria. Muddy brown casts and FENA over 2% indicate acute tubular necrosis; the timing suggests contrast as the cause. This is a diagnosis of exclusion, and the risk at an eGFR of 45 is modest, so obstruction, a renal artery problem, and atheroembolism still need checking. He is not volume depleted: moist mouth, no orthostatic drop, mild edema. Potassium 5.1 mEq/L. No emergency indication for dialysis now.",
+    "plan": "1. Admit. Stop lisinopril now and give no NSAIDs, aminoglycosides, or further contrast. He does not take metformin or an SGLT2 inhibitor; neither should be started during the injury. Continue atorvastatin. 2. Do not give fluids to \"flush out the dye\". He is not dry, he is oliguric, and he already has edema, so liberal saline can cause pulmonary edema. Give a 250-500 mL balanced crystalloid bolus only if he becomes volume depleted, and re-examine him after it. Otherwise match intake to urine output plus insensible losses. 3. 12-lead ECG now for potassium 5.1 mEq/L, low-potassium diet, and no potassium supplements. Repeat potassium, bicarbonate, and creatinine in 6-12 hours and then at least daily; add calcium, phosphate, and CBC. 4. Bladder scan now and renal ultrasound with Doppler within 24 hours for obstruction, kidney size, and renal artery flow. Review the CT angiogram for renal artery disease. Look daily at the toes and skin for blue toes or livedo. 5. Strict intake and output, daily weight, and lung examination twice a day. Use IV furosemide only for fluid overload; it does not speed recovery. 6. Call nephrology today. Call them immediately for potassium of 6.0 mEq/L or more or ECG changes, pulmonary edema, severe acidosis, a pericardial rub, confusion, or no urine for 12 hours: these may need urgent dialysis. 7. Adjust every drug dose to his kidney function; use subcutaneous unfractionated heparin rather than enoxaparin if he needs clot prevention. 8. Explain that most people recover over 1-3 weeks without dialysis, that some do not return to their old baseline, and that dye cannot be washed out once the injury has happened. 9. At discharge: creatinine and potassium within 1 week. Restart lisinopril only when creatinine is stable and potassium is normal, then recheck both in 1-2 weeks. Review eGFR and urine albumin at 3 months. Record this reaction so that kidney function is checked before any future contrast scan."
   },
   "learning_objectives": [
-    "Identify risk factors for contrast-induced acute kidney injury (baseline CKD, diabetes, volume depletion)",
+    "Identify risk factors for contrast-associated acute kidney injury (eGFR below 30, existing acute kidney injury, volume depletion) and look for other causes when risk is modest",
     "Interpret urine microscopy and fractional excretion of sodium (FENA > 2%, muddy brown casts) in ATN",
-    "Implement evidence-based preventive volume expansion protocols prior to contrast procedures",
-    "Formulate supportive inpatient care and nephrotoxin avoidance strategies during acute renal failure"
+    "State who needs preventive IV fluid before contrast (eGFR below 30 or acute kidney injury) and why fluid after the injury does not wash out the dye",
+    "Use the volume examination, ECG, and repeat potassium to plan supportive care and recognize when dialysis is needed"
   ],
   "teaching": {
-    "diagnosis": "Contrast-Induced Acute Kidney Injury (Acute Tubular Necrosis)",
-    "one_liner": "IV contrast dye can directly injure kidney tubules in patients with reduced baseline kidney function, causing a rise in creatinine and reduced urine output 24-72 hours after the scan.",
+    "diagnosis": "Suspected Contrast-Associated Acute Kidney Injury (Acute Tubular Necrosis)",
+    "one_liner": "In people with reduced kidney function, IV contrast can injure the kidney tubules, with a rise in creatinine and sometimes low urine output within 48 hours of the scan. Other causes must be excluded first.",
     "differentials": [
       "Prerenal AKI from dehydration",
       "Cholesterol embolization syndrome (post-catheterization)",
       "Progression of underlying CKD"
     ],
     "red_flags": [
-      "Anuria (no urine output at all) — suggests a more severe or different process"
+      "No urine at all — suggests obstruction, a vascular cause, or severe injury",
+      "Breathlessness, palpitations, muscle weakness, or confusion — may mean fluid overload, high potassium, or uremia that needs urgent dialysis"
     ],
     "must_ask": [
       {
@@ -197,6 +199,199 @@
           "swelling",
           "malaise"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/78",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I had a CT scan two days ago, and since then I have barely been making any urine.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started yesterday, about twenty-four hours after the scan. I only made about a small cup of urine the whole day, less than 300 milliliters.",
+        "topic": "Onset and urine output change"
+      },
+      {
+        "answer": "No, it hasn't stopped completely, but it is just a tiny trickle whenever I try.",
+        "topic": "Complete stoppage of urine"
+      },
+      {
+        "answer": "I haven't had any vomiting, diarrhea, or heavy sweating, and I have been drinking my usual amount of fluids.",
+        "topic": "Fluid loss and oral intake"
+      },
+      {
+        "answer": "I don't feel unusually thirsty, and my mouth isn't dry. I haven't felt lightheaded when standing up either.",
+        "topic": "Thirst and lightheadedness"
+      },
+      {
+        "answer": "It looks a bit dark and concentrated, but there is no red blood, tea color, or foaming.",
+        "topic": "Urine color and foaming"
+      },
+      {
+        "answer": "I don't have any pain or difficulty urinating, and my lower belly does not feel swollen or tense.",
+        "topic": "Dysuria and bladder fullness"
+      },
+      {
+        "answer": "No, I have no pain in my back or sides, and I have never had kidney stones.",
+        "topic": "Flank pain and kidney stones"
+      },
+      {
+        "answer": "My ankles and feet started puffing up this morning, but I am breathing comfortably without shortness of breath.",
+        "topic": "Swelling and shortness of breath"
+      },
+      {
+        "answer": "I have been feeling washed out and weak today, but I don't have nausea, appetite loss, itching, or hiccups.",
+        "topic": "Malaise and uremic symptoms"
+      },
+      {
+        "answer": "No fluttering in my chest, and my muscles don't feel weak or paralyzed.",
+        "topic": "Palpitations and muscle weakness"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, skin rashes, or joint aches.",
+        "topic": "Fever, rash, and joint pain"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, cold, or skin infection recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No heavy lifting, intense workouts, muscle soreness, or falls.",
+        "topic": "Muscle trauma and heavy exertion"
+      },
+      {
+        "answer": "I had a contrast CT scan of my legs two days ago to check on leg pain when walking.",
+        "topic": "Contrast scan details"
+      },
+      {
+        "answer": "I took my regular blood pressure pill, lisinopril, right up to the morning of the scan because nobody told me to hold it.",
+        "topic": "Medications around the scan"
+      },
+      {
+        "answer": "My kidney doctor told me I have stage 3 kidney disease with a baseline creatinine around 1.6.",
+        "topic": "Baseline kidney function"
+      },
+      {
+        "answer": "No, I don't have heart failure or liver problems like cirrhosis.",
+        "topic": "Heart failure and liver disease"
+      },
+      {
+        "answer": "I have never had prostate enlargement, urinary blockage, or pelvic radiation.",
+        "topic": "Prostate and pelvic history"
+      },
+      {
+        "answer": "I think the dye they used for the CT scan poisoned my kidneys.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I am terrified that my kidneys are ruined and I will have to go on emergency dialysis right away.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I was hoping you could give me IV fluids to flush the dye out of my kidneys.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have chronic kidney disease stage 3, high blood pressure, and poor circulation in my legs.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I haven't had any major surgeries or hospitalizations, just routine clinic checkups.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril 20 milligrams daily and atorvastatin 40 milligrams at night. I don't take any pain relievers or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medicines, foods, or iodine that I knew of before.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I used to smoke a pack a day for twenty years, but I quit over ten years ago.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a single beer once or twice a month, nothing more.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "I am a retired plumber living at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had hypertension and a stroke, but no one in my family had kidney failure.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/78 mmHg, heart rate 74 beats/min, respiratory rate 16 breaths/min, body temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No orthostatic hypotension or compensatory pulse rise upon standing.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is moist and pink without dryness or lesions.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulsation is not elevated.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without crackles or wheezes.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal heart sounds; no murmurs, gallops, or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and flat; no suprapubic fullness or palpable bladder.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mild 1+ bilateral pitting pedal edema around the ankles.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Skin turgor is normal; no rash, petechiae, or livedo reticularis.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No joint swelling, warmth, erythema, or tenderness.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Prostate is normal size, smooth, symmetric, and non-tender without palpable nodules.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

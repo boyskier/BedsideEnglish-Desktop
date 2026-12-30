@@ -1,0 +1,1265 @@
+{
+  "hpi_details": "substernal, 7/10, radiates to left arm, onset at rest, no relief with antacids",
+  "gender": "male",
+  "eval_template": "history_taking",
+  "ideas": "thinks it might be heartburn",
+  "pmh": "hypertension x5 years, type 2 diabetes x3 years",
+  "teaching": {
+    "red_flags": ["Pain lasting over 20 minutes at rest, sweating, low blood pressure, or fainting"],
+    "must_ask": [
+      {
+        "keywords": [
+          "arm",
+          "jaw",
+          "shoulder",
+          "spread",
+          "radiate",
+          "travel"
+        ],
+        "domains": [
+          "location",
+          "radiation"
+        ],
+        "say": "Where exactly is the pain, and does it move anywhere else?",
+        "objective": "Site and radiation of the pain"
+      },
+      {
+        "domains": ["onset_duration"],
+        "say": "When did it start, and how long does it last each time?",
+        "objective": "Onset and duration"
+      },
+      {
+        "keywords": [
+          "sharp",
+          "crushing",
+          "burning",
+          "tight",
+          "pressure",
+          "heavy"
+        ],
+        "domains": ["character"],
+        "say": "How would you describe it \u2014 sharp, crushing, burning, tight?",
+        "objective": "Character of the pain"
+      },
+      {
+        "keywords": [
+          "sweat",
+          "nausea",
+          "sick",
+          "vomit",
+          "breath",
+          "clammy"
+        ],
+        "domains": ["associated_symptoms"],
+        "say": "Along with the pain, did you feel sweaty, sick, or short of breath?",
+        "objective": "Associated autonomic symptoms"
+      },
+      {
+        "keywords": [
+          "diabetes",
+          "cholesterol",
+          "smoking",
+          "hypertension"
+        ],
+        "domains": [
+          "pmh",
+          "smoking",
+          "family_hx"
+        ],
+        "say": "Do you have high blood pressure, diabetes, or high cholesterol, and do you smoke?",
+        "objective": "Cardiac risk factors"
+      },
+      {
+        "keywords": [
+          "family",
+          "father",
+          "mother",
+          "brother",
+          "sister"
+        ],
+        "domains": ["family_hx"],
+        "say": "Has anyone in your family had a heart attack, especially young?",
+        "objective": "Family history of early heart disease"
+      },
+      {
+        "domains": [
+          "concerns",
+          "ideas"
+        ],
+        "say": "What are you most worried this might be?",
+        "objective": "The patient's own worry"
+      }
+    ],
+    "one_liner": "Chest pain from a blocked or critically narrowed coronary artery \u2014 the one diagnosis you must exclude first in any adult with chest pain.",
+    "diagnosis": "Acute Coronary Syndrome (ACS)",
+    "differentials": [
+      "GERD / oesophageal spasm",
+      "Aortic dissection",
+      "Pulmonary embolism"
+    ]
+  },
+  "kmle_cpx": {
+    "presentation": {
+      "grader_notes": [
+        "급성 흉통은 도착 10분 안에 12유도 심전도를 찍고, 고감도 트로포닌을 반복 측정해 급성 관상동맥증후군을 먼저 배제한다.",
+        "ST 분절 상승 심근경색이면 즉시 재관류 치료(일차 관상동맥중재술)를 준비하고, 금기가 없으면 아스피린을 투여한다.",
+        "찢어지는 통증, 등으로 뻗는 통증, 양팔 혈압 차이가 있으면 대동맥박리를 의심해 CT 혈관조영술을 시행하며, 이때 항혈전제를 먼저 주지 않는다.",
+        "흉부 X선은 기흉, 폐렴, 종격동 확장을 확인하는 기본 검사이고, 폐색전증은 임상 확률에 따라 D-dimer나 CT 폐혈관조영술로 평가한다.",
+        "운동 시 반복되는 안정형 협심증은 부하검사나 관상동맥 CT로 평가하고, 위험 요인 조절과 항협심증 약물을 시작한다."
+      ],
+      "education": [
+        {
+          "say": "가슴 통증이 20분 넘게 계속되면 직접 운전하지 마시고 바로 119를 부르세요.",
+          "id": "warning_signs",
+          "text": "통증이 다시 생겨 20분 이상 지속되거나 식은땀·숨참이 동반되면 직접 운전하지 말고 119를 부르도록 안내",
+          "key": true
+        },
+        {
+          "conditional": true,
+          "say": "담배를 끊으시고 혈압, 혈당, 콜레스테롤을 꾸준히 관리하셔야 합니다.",
+          "id": "risk_factor_control",
+          "text": "금연, 혈압·혈당·콜레스테롤 관리, 규칙적인 운동",
+          "tags": ["cardiac"]
+        },
+        {
+          "conditional": true,
+          "say": "가슴이 아프면 이 약을 혀 밑에 넣으시고, 5분이 지나도 안 나으면 바로 119를 부르세요.",
+          "id": "nitroglycerin",
+          "text": "처방된 경우 니트로글리세린 설하정 사용법과 효과가 없을 때 119 연락",
+          "tags": ["cardiac"]
+        },
+        {
+          "conditional": true,
+          "say": "밤늦게 드시거나 과식하지 마시고, 식사 후 두세 시간은 눕지 마세요.",
+          "id": "reflux_lifestyle",
+          "text": "위식도역류가 의심되면 과식·야식을 피하고 식후 바로 눕지 않기",
+          "tags": ["gi"]
+        }
+      ],
+      "case_ids": [
+        "cardio_001",
+        "cardio_005",
+        "cardio_013",
+        "cardio_018",
+        "cardio_022",
+        "fm_016",
+        "pulm_005",
+        "cardio_041"
+      ],
+      "kmle_item": "가슴통증",
+      "door_complaint": "가슴이 아프다고",
+      "id": "chest_pain",
+      "history": [
+        {
+          "say": "언제부터 아프셨어요? 갑자기 아팠나요? 그때 뭘 하고 계셨어요?",
+          "id": "onset",
+          "text": "발생 시각과 양상(갑자기, 서서히), 통증이 시작될 때 하던 일",
+          "key": true,
+          "tags": [
+            "cardiac",
+            "vascular",
+            "pulmonary"
+          ]
+        },
+        {
+          "say": "어디가 아프세요? 손으로 한번 짚어 보시겠어요?",
+          "id": "location",
+          "text": "통증 위치(가슴 한가운데, 한쪽, 손가락으로 짚을 수 있는지)",
+          "tags": [
+            "cardiac",
+            "msk_psych"
+          ]
+        },
+        {
+          "say": "어떻게 아프세요? 조이는 느낌인가요, 찢어지거나 찌르는 느낌인가요?",
+          "id": "character",
+          "text": "통증 양상(쥐어짜는, 찢어지는, 찌르는, 타는 듯한)",
+          "tags": [
+            "cardiac",
+            "vascular",
+            "gi"
+          ]
+        },
+        {
+          "say": "아픈 게 팔이나 턱, 등 쪽으로 뻗치나요?",
+          "id": "radiation",
+          "text": "방사통(왼팔, 턱, 등, 어깨뼈 사이)",
+          "tags": [
+            "cardiac",
+            "vascular"
+          ]
+        },
+        {
+          "say": "한 번 아프면 얼마나 가요? 계속 아프세요, 아니면 왔다 갔다 하세요?",
+          "id": "duration",
+          "text": "한 번 아플 때 지속 시간(수초, 수분, 수시간 이상)과 반복 여부",
+          "tags": [
+            "cardiac",
+            "msk_psych"
+          ]
+        },
+        {
+          "say": "가장 아팠을 때를 10점이라고 하면 지금은 몇 점 정도예요?",
+          "id": "severity",
+          "text": "통증 강도(0~10)와 변화"
+        },
+        {
+          "say": "걷거나 계단 오를 때 심해지고 쉬면 좋아지나요? 가만히 있을 때도 아프세요?",
+          "id": "exertion",
+          "text": "운동하면 심해지고 쉬면 좋아지는지, 쉬거나 자는 중에도 오는지",
+          "tags": ["cardiac"]
+        },
+        {
+          "say": "숨을 깊이 쉬거나 누우면 더 아프세요? 앞으로 숙이면 좀 나아지나요?",
+          "id": "position_breath",
+          "text": "숨 쉬거나 기침할 때, 자세(눕거나 앞으로 숙임)에 따른 변화, 누를 때 아픈지",
+          "tags": [
+            "cardiac",
+            "pulmonary",
+            "msk_psych"
+          ]
+        },
+        {
+          "say": "식사하고 나서 심해지거나 신물이 올라오나요?",
+          "id": "food_relation",
+          "text": "식사와의 관련, 누우면 악화, 신물 역류, 삼킬 때 통증",
+          "tags": ["gi"]
+        },
+        {
+          "say": "아플 때 식은땀이 나거나 숨이 차고 어지럽지는 않았어요?",
+          "id": "associated",
+          "text": "동반 증상(식은땀, 메스꺼움·구토, 숨참, 어지러움·실신)",
+          "key": true,
+          "tags": [
+            "cardiac",
+            "vascular",
+            "pulmonary"
+          ]
+        },
+        {
+          "say": "열이 나거나 기침, 가래가 있으세요?",
+          "id": "fever_cough",
+          "text": "발열, 기침, 가래",
+          "tags": [
+            "pulmonary",
+            "cardiac"
+          ]
+        },
+        {
+          "say": "최근에 감기나 몸살을 앓으셨어요?",
+          "id": "recent_viral",
+          "text": "최근 감기·몸살 같은 바이러스 질환",
+          "tags": ["cardiac"]
+        },
+        {
+          "say": "최근에 수술을 받았거나 오래 비행기를 타셨나요? 한쪽 다리가 붓지는 않나요?",
+          "id": "vte_risk",
+          "text": "한쪽 다리 부종·통증, 최근 수술·장거리 비행·장기 부동",
+          "key": true,
+          "tags": ["vascular"]
+        },
+        {
+          "say": "아픈 자리에 뭐가 나거나 물집이 생기진 않았어요?",
+          "id": "rash",
+          "text": "통증 부위의 피부 발진·물집",
+          "tags": ["msk_psych"]
+        },
+        {
+          "say": "아플 때 너무 불안하거나 손발이 저리지는 않으세요?",
+          "id": "anxiety",
+          "text": "심한 불안, 죽을 것 같은 두려움, 손발 저림",
+          "tags": ["msk_psych"]
+        },
+        {
+          "say": "고혈압, 당뇨, 고지혈증이 있으세요? 가족 중에 젊어서 심장병을 앓은 분은요?",
+          "id": "cv_risk",
+          "text": "심혈관 위험 요인(고혈압, 당뇨, 이상지질혈증, 흡연, 조기 심질환 가족력)",
+          "key": true,
+          "tags": [
+            "cardiac",
+            "vascular"
+          ]
+        },
+        {
+          "say": "전에도 이렇게 아픈 적이 있었어요? 심장 검사나 시술을 받으신 적은요?",
+          "id": "prior_cardiac",
+          "text": "이전의 같은 통증, 심장 검사·시술(스텐트) 경험",
+          "tags": ["cardiac"]
+        },
+        {
+          "say": "최근에 가슴을 부딪혔거나 무리하게 운동하신 적이 있나요?",
+          "id": "trauma_strain",
+          "text": "최근 가슴 외상, 무리한 운동이나 반복 동작",
+          "tags": ["msk_psych"]
+        }
+      ],
+      "physical_exam": [
+        {
+          "say": "양쪽 팔 혈압을 모두 재 보겠습니다.",
+          "id": "vitals",
+          "text": "양팔 혈압, 맥박, 호흡수, 산소포화도, 체온 측정",
+          "key": true,
+          "tags": ["vascular"]
+        },
+        {
+          "say": "안색과 목, 아프신 부위 피부를 먼저 보겠습니다.",
+          "id": "inspection",
+          "text": "식은땀·창백, 목정맥 확장, 통증 부위 피부 병변 관찰"
+        },
+        {
+          "say": "가슴을 눌러 볼게요. 아픈 곳과 같은 통증이면 말씀해 주세요.",
+          "id": "chest_wall",
+          "text": "흉벽을 눌러 압통과 통증 재현 여부 확인",
+          "tags": ["msk_psych"]
+        },
+        {
+          "say": "심장 소리를 들어 보겠습니다.",
+          "id": "heart_auscultation",
+          "text": "심장 청진(심잡음, 심낭 마찰음)",
+          "tags": ["cardiac"]
+        },
+        {
+          "say": "숨을 크게 쉬어 보세요. 폐 소리를 들어 보겠습니다.",
+          "id": "lung_exam",
+          "text": "폐 타진과 청진(좌우 호흡음 차이, 수포음)",
+          "tags": ["pulmonary"]
+        },
+        {
+          "say": "배를 눌러 보고 다리도 확인하겠습니다.",
+          "id": "abdomen_legs",
+          "text": "상복부 압통과 다리 부종·종아리 압통 확인",
+          "tags": [
+            "gi",
+            "vascular"
+          ]
+        }
+      ],
+      "title": "가슴이 아파요",
+      "category": "순환기",
+      "english_title": "Chest pain",
+      "differential_groups": [
+        {
+          "examples": [
+            "급성 관상동맥증후군",
+            "안정형 협심증",
+            "변이형(혈관연축) 협심증",
+            "급성 심낭염",
+            "대동맥판협착"
+          ],
+          "label": "심장",
+          "key": "cardiac"
+        },
+        {
+          "examples": [
+            "대동맥박리",
+            "폐색전증"
+          ],
+          "label": "대혈관·폐혈관",
+          "key": "vascular"
+        },
+        {
+          "examples": [
+            "기흉",
+            "폐렴·흉막염"
+          ],
+          "label": "폐·흉막",
+          "key": "pulmonary"
+        },
+        {
+          "examples": [
+            "위식도역류질환",
+            "식도 경련",
+            "소화성 궤양",
+            "식도 파열"
+          ],
+          "label": "위장관",
+          "key": "gi"
+        },
+        {
+          "examples": [
+            "늑연골염",
+            "대상포진",
+            "공황장애"
+          ],
+          "label": "근골격·피부·심인성",
+          "key": "msk_psych"
+        }
+      ]
+    },
+    "common": {
+      "patient_names": {
+        "surnames": [
+          "김",
+          "김",
+          "김",
+          "김",
+          "이",
+          "이",
+          "이",
+          "박",
+          "박",
+          "최",
+          "정",
+          "강",
+          "조",
+          "윤",
+          "장",
+          "임",
+          "한",
+          "오",
+          "서",
+          "신",
+          "권",
+          "황",
+          "안",
+          "송",
+          "류",
+          "홍",
+          "전",
+          "고",
+          "문",
+          "양",
+          "손",
+          "배",
+          "백",
+          "허",
+          "남",
+          "심",
+          "노",
+          "하"
+        ],
+        "female": {
+          "middle": [
+            "미경",
+            "경희",
+            "은숙",
+            "미숙",
+            "정희",
+            "현숙",
+            "영미",
+            "선영",
+            "미영",
+            "은희",
+            "혜경",
+            "정미"
+          ],
+          "elder": [
+            "순자",
+            "영자",
+            "정자",
+            "영숙",
+            "옥순",
+            "말순",
+            "춘자",
+            "명자",
+            "정숙",
+            "영순",
+            "순옥",
+            "복순"
+          ],
+          "teen": [
+            "서연",
+            "민서",
+            "지민",
+            "수빈",
+            "예은",
+            "하은",
+            "윤서",
+            "지우",
+            "채원",
+            "서현",
+            "유나",
+            "가은"
+          ],
+          "adult": [
+            "지영",
+            "수진",
+            "은지",
+            "혜진",
+            "민정",
+            "지현",
+            "유진",
+            "소연",
+            "지은",
+            "수정",
+            "은영",
+            "예진"
+          ],
+          "child": [
+            "서윤",
+            "하윤",
+            "지아",
+            "서아",
+            "하린",
+            "아린",
+            "지유",
+            "이서",
+            "채아",
+            "수아",
+            "윤슬",
+            "다인"
+          ]
+        },
+        "male": {
+          "middle": [
+            "성호",
+            "정훈",
+            "상훈",
+            "성민",
+            "재훈",
+            "동욱",
+            "준호",
+            "영민",
+            "성진",
+            "태호",
+            "창민",
+            "민철"
+          ],
+          "elder": [
+            "영수",
+            "영호",
+            "영철",
+            "상철",
+            "정수",
+            "종수",
+            "병철",
+            "만수",
+            "용수",
+            "광수",
+            "성수",
+            "기철"
+          ],
+          "teen": [
+            "민준",
+            "서준",
+            "예준",
+            "주원",
+            "지호",
+            "준서",
+            "건우",
+            "현준",
+            "유찬",
+            "태민",
+            "승우",
+            "시후"
+          ],
+          "adult": [
+            "민수",
+            "지훈",
+            "현우",
+            "동현",
+            "준영",
+            "성현",
+            "재현",
+            "우진",
+            "상민",
+            "진호",
+            "승현",
+            "민재"
+          ],
+          "child": [
+            "도윤",
+            "이안",
+            "하준",
+            "시우",
+            "은우",
+            "선우",
+            "유준",
+            "로운",
+            "서진",
+            "도하",
+            "이준",
+            "지안"
+          ]
+        }
+      },
+      "door_card": {
+        "places": {
+          "emergency": "응급실",
+          "ward": "병동",
+          "outpatient": "외래"
+        },
+        "notes": [
+          "환자가 호소하는 증상은 하나일 수도, 여러 개일 수도 있습니다.",
+          "문제를 읽는 시간도 제한시간에 포함됩니다.",
+          "활력징후는 문제에 적힌 값을 사용합니다."
+        ],
+        "title": "문제 (제한시간 {minutes}분)",
+        "task_intro": "응시자는 이 환자에게",
+        "task_stems": {
+          "education": "추정진단과 향후 계획을 환자와 논의하",
+          "history": "증상과 관련한 병력을 청취하",
+          "physical_exam": "증상과 관련한 신체진찰을 시행하"
+        }
+      },
+      "education": [
+        {
+          "say": "혹시 걱정되는 병이 있으세요?",
+          "id": "ice_check",
+          "text": "환자가 걱정하는 병이나 생각(ICE)을 확인한다"
+        },
+        {
+          "say": "지금 소변볼 때 불편하신 건 ~일 가능성이 가장 높습니다. 왜냐하면 ~",
+          "id": "explain_likely_dx",
+          "text": "가장 가능성이 높은 진단을 환자의 소견과 연결해 쉬운 말로 설명한다"
+        },
+        {
+          "say": "걱정하신 ~은 지금 소견으로 볼 때 가능성이 낮습니다.",
+          "id": "explain_ddx",
+          "text": "감별해야 할 다른 질환과 가능성을 설명하고, 환자의 걱정에 답한다"
+        },
+        {
+          "say": "우선 ~ 검사를 해서 어느 쪽에 가까운지 확인하겠습니다.",
+          "id": "explain_tests",
+          "text": "필요한 검사와 그 목적을 설명한다"
+        },
+        {
+          "say": "우선 필요한 치료는 ~입니다. 왜냐하면 ~",
+          "id": "explain_treatment",
+          "text": "치료 계획과 그 이유를 설명한다"
+        },
+        {
+          "say": "~한 증상이 생기면 바로 다시 오세요.",
+          "id": "self_care",
+          "text": "생활습관 교육과 다시 와야 하는 경고 증상을 알려 준다"
+        },
+        {
+          "say": "말씀드린 검사나 치료가 지금 가능하신가요?",
+          "id": "feasibility",
+          "text": "제안한 검사나 치료가 지금 가능한지 환자의 상황을 확인한다"
+        },
+        {
+          "say": "궁금하신 점 있으면 물어보세요.",
+          "id": "questions",
+          "text": "궁금한 점을 물어볼 기회를 준다"
+        },
+        {
+          "say": "그럼 검사 결과를 보고 다시 설명드리겠습니다.",
+          "id": "closing",
+          "text": "진료를 정리하고 다음 단계(검사, 재방문)를 안내하며 마무리한다"
+        }
+      ],
+      "history_before": [
+        {
+          "say": "어디가 불편해서 오셨어요?",
+          "id": "open_question",
+          "text": "개방형 질문으로 방문 이유를 묻는다"
+        },
+        {
+          "say": "그 밖에 또 불편하신 데는 없으세요?",
+          "id": "agenda",
+          "text": "다른 불편한 점이 있는지 확인하고 오늘 다룰 문제를 정한다"
+        }
+      ],
+      "physical_exam_before": [
+        {
+          "say": "지금부터 진찰을 하려고 합니다. 괜찮으시겠어요?",
+          "id": "pe_consent",
+          "text": "진찰할 부위와 방법을 설명하고 동의를 구한다"
+        },
+        {
+          "say": "손을 먼저 씻겠습니다.",
+          "id": "hand_hygiene",
+          "text": "진찰 전에 손을 씻는다(손 위생을 말로 알린다)"
+        },
+        {
+          "say": "필요한 부위만 보고 바로 가려 드릴게요.",
+          "id": "privacy",
+          "text": "노출 부위를 최소화하고 가려 주는 등 사생활을 배려한다"
+        }
+      ],
+      "physical_exam_after": [{
+        "say": "진찰해 보니 ~ 부위에 누를 때 통증이 있었습니다.",
+        "id": "pe_summary",
+        "text": "신체진찰 결과를 환자에게 요약해 설명한다"
+      }],
+      "ppi": [
+        {
+          "description": "열린 질문과 닫힌 질문을 알맞게 쓰고, 한 번에 하나씩 묻고, 대답할 시간을 주며 호응하고 확인하면서 들었다. 쉬운 말로 물었고 오늘 다룰 문제를 함께 정했다.",
+          "id": "efficient_listening",
+          "text": "효율적으로 묻고 잘 들어 주었다"
+        },
+        {
+          "description": "환자가 무엇 때문이라고 생각하는지, 무엇이 걱정인지, 무엇을 바라는지, 증상이 일상에 주는 영향과 감정을 물어서 알아냈다.",
+          "id": "patient_perspective",
+          "text": "환자의 생각과 배경을 알아냈다"
+        },
+        {
+          "description": "쉬운 말로 꼭 필요한 정보를 설명하고, 의견과 선택지를 말하고, 이해했는지 확인하며 질문할 기회를 주었다.",
+          "id": "clear_explanation",
+          "text": "이해하기 쉽게 설명했다",
+          "requires": "education"
+        },
+        {
+          "description": "편안하게 시작하고, 공감과 지지를 말로 표현하고, 판단하지 않고 존중하는 태도로 신뢰를 주었다. 민감한 질문 전에는 양해를 구했다.",
+          "id": "rapport",
+          "text": "좋은 유대관계를 만들려고 했다"
+        },
+        {
+          "description": "논리적인 순서로 진행하고 시간을 관리했으며, 중간중간 요약하고 다음에 할 일을 미리 알려 주었다.",
+          "id": "structure",
+          "text": "면담을 체계적으로 이끌었다"
+        },
+        {
+          "description": "진찰 전 손 위생과 설명·동의, 노출 최소화와 가림, 진찰 중 환자의 안전과 편안함을 챙겼다.",
+          "id": "exam_attitude",
+          "text": "신체진찰 태도가 좋았다",
+          "requires": "physical_exam"
+        }
+      ],
+      "clinical_content": [
+        {
+          "description": "학생이 환자에게 말한 가장 가능성 높은 진단이 증례의 실제 진단과 맞는가.",
+          "id": "diagnosis",
+          "text": "추정진단"
+        },
+        {
+          "description": "증상에 맞는 중요한 감별진단을 떠올리고, 놓치면 위험한 질환을 배제하려 했는가.",
+          "id": "differential",
+          "text": "감별진단"
+        },
+        {
+          "description": "진단과 감별에 필요한 검사를 적절히 제시했는가(불필요하거나 해로운 검사 없이).",
+          "id": "workup",
+          "text": "검사 계획"
+        },
+        {
+          "description": "초기 치료, 생활 교육, 추적·의뢰 계획이 현재 표준 진료에 맞는가.",
+          "id": "treatment",
+          "text": "치료 계획"
+        }
+      ],
+      "ppi_levels": [
+        "미흡",
+        "보통",
+        "우수",
+        "아주 우수"
+      ],
+      "title": "CPX 공통 채점 항목",
+      "weights": {
+        "education": 15,
+        "clinical_content": 20,
+        "ppi": 15,
+        "history": 30,
+        "physical_exam": 15,
+        "opening": 5
+      },
+      "section_order": [
+        "opening",
+        "history",
+        "physical_exam",
+        "education",
+        "clinical_content",
+        "ppi"
+      ],
+      "section_labels": {
+        "education": "환자교육·마무리",
+        "clinical_content": "진단·계획 (의학 내용)",
+        "ppi": "환자-의사 관계 (PPI)",
+        "history": "병력청취",
+        "physical_exam": "신체진찰",
+        "opening": "면담 시작"
+      },
+      "opening": [
+        {
+          "say": "안녕하세요? 성함이 어떻게 되세요?",
+          "id": "greet_identify",
+          "text": "인사하고 환자 이름을 확인한다"
+        },
+        {
+          "say": "저는 학생의사 OOO입니다. 지금부터 진료를 해도 괜찮으시겠어요?",
+          "id": "self_intro_consent",
+          "text": "학생의사라고 자기소개하고 진료에 동의를 구한다"
+        },
+        {
+          "say": "불편하시면 언제든 바로 말씀해 주세요.",
+          "id": "comfort",
+          "text": "편안한 분위기를 만들고, 불편하면 바로 말하도록 안내한다"
+        }
+      ],
+      "schema_version": 2,
+      "history_after": [
+        {
+          "say": "정리해 보면, ~ 때문에 오셨고 ~ 하시다는 거죠?",
+          "id": "mid_summary",
+          "text": "주 증상을 중간 요약해 환자에게 확인받는다"
+        },
+        {
+          "say": "이전에 진단받거나 치료받은 병이 있으세요? 수술받으신 적은요?",
+          "id": "pmh",
+          "text": "과거력(진단받은 병, 입원·수술 경험)을 묻는다"
+        },
+        {
+          "say": "지금 드시는 약이나 영양제가 있으세요?",
+          "id": "medication",
+          "text": "현재 복용 중인 약(처방약, 일반약, 건강보조식품)을 묻는다"
+        },
+        {
+          "say": "술이나 담배는 하세요? 하시는 일은요?",
+          "id": "social",
+          "text": "관련 사회력(음주, 흡연, 직업, 생활습관)을 묻는다"
+        },
+        {
+          "say": "가족 중에 비슷한 병을 앓은 분이 있으세요?",
+          "id": "family",
+          "text": "관련 가족력을 묻는다"
+        },
+        {
+          "applies": "female_reproductive_age",
+          "say": "마지막 생리는 언제였어요? 혹시 임신 가능성이 있으세요?",
+          "id": "womens_history",
+          "text": "마지막 월경일과 임신 가능성을 확인한다"
+        }
+      ],
+      "ppi_scale": 4,
+      "disclaimer": "이 채점표는 앱이 자체적으로 만든 연습용 기준입니다. 한국보건의료인국가시험원의 공식 채점표(비공개)가 아니며, 공개된 시험 안내(문제 양식, 환자-의사관계 평가 영역)를 참고해 구성했습니다. 학교나 실제 시험과 다를 수 있습니다.",
+      "station_minutes": 12
+    },
+    "speaker": "",
+    "scope": "full",
+    "patient_name": "신민철",
+    "door_complaint": "두 시간째 가슴이 아프다고",
+    "maneuvers": [
+      {
+        "ko": "전신 상태 관찰",
+        "en": "General appearance",
+        "triggers_en": [
+          "general appearance",
+          "look at you overall"
+        ],
+        "id": "general_inspection",
+        "triggers_ko": [
+          "전신 상태",
+          "안색",
+          "얼굴색",
+          "겉모습"
+        ]
+      },
+      {
+        "ko": "활력징후 측정",
+        "en": "Vital signs",
+        "triggers_en": [
+          "vital signs",
+          "blood pressure",
+          "check your pulse",
+          "temperature",
+          "oxygen saturation"
+        ],
+        "id": "vital_signs",
+        "triggers_ko": [
+          "활력징후",
+          "혈압",
+          "맥박",
+          "체온",
+          "호흡수",
+          "산소포화도"
+        ]
+      },
+      {
+        "ko": "목정맥 확인",
+        "en": "Jugular venous pressure",
+        "triggers_en": [
+          "jugular",
+          "jvp",
+          "neck veins"
+        ],
+        "id": "jugular_venous_pressure",
+        "triggers_ko": [
+          "목정맥",
+          "경정맥"
+        ]
+      },
+      {
+        "ko": "가슴 시진·촉진",
+        "en": "Chest inspection and palpation",
+        "triggers_en": [
+          "chest wall",
+          "press on your chest",
+          "chest expansion"
+        ],
+        "id": "chest_inspection_palpation",
+        "triggers_ko": [
+          "가슴을 눌",
+          "가슴 벽",
+          "흉벽",
+          "가슴을 보"
+        ]
+      },
+      {
+        "ko": "가슴 타진",
+        "en": "Chest percussion",
+        "triggers_en": [
+          "percuss your chest",
+          "tap on your back",
+          "percussion"
+        ],
+        "id": "lung_percussion",
+        "triggers_ko": [
+          "타진",
+          "가슴을 두드",
+          "등을 두드려 소리"
+        ]
+      },
+      {
+        "ko": "폐 청진",
+        "en": "Lung auscultation",
+        "triggers_en": [
+          "listen to your lungs",
+          "breathe in deeply",
+          "breath sounds",
+          "listen to your chest"
+        ],
+        "id": "lung_auscultation",
+        "triggers_ko": [
+          "숨소리",
+          "폐 소리",
+          "호흡음",
+          "폐 청진",
+          "숨을 크게",
+          "숨 크게"
+        ]
+      },
+      {
+        "ko": "심장 청진",
+        "en": "Heart auscultation",
+        "triggers_en": [
+          "listen to your heart",
+          "heart sounds",
+          "murmur"
+        ],
+        "id": "heart_auscultation",
+        "triggers_ko": [
+          "심장 소리",
+          "심음",
+          "심장 청진",
+          "심잡음",
+          "잡음"
+        ]
+      },
+      {
+        "ko": "복부 촉진",
+        "en": "Abdominal palpation",
+        "triggers_en": [
+          "press on your abdomen",
+          "feel your abdomen",
+          "press on your belly",
+          "feel your tummy"
+        ],
+        "id": "abdominal_palpation",
+        "triggers_ko": [
+          "배를 만",
+          "배를 눌",
+          "배를 좀 누르",
+          "배를 좀 만",
+          "복부 촉진",
+          "아랫배를 누르",
+          "아랫배를 만",
+          "명치를 누르",
+          "명치를 만",
+          "윗배를 누르"
+        ]
+      },
+      {
+        "ko": "다리 부종 확인",
+        "en": "Leg edema",
+        "triggers_en": [
+          "swelling in your legs",
+          "press on your shin",
+          "pitting",
+          "edema"
+        ],
+        "id": "extremity_edema",
+        "triggers_ko": [
+          "부종",
+          "정강이를 누르",
+          "정강이를 눌",
+          "발목을 눌",
+          "다리를 눌",
+          "붓기",
+          "부었는지"
+        ]
+      },
+      {
+        "ko": "종아리 진찰 (압통·부종)",
+        "en": "Calf examination (tenderness, swelling)",
+        "triggers_en": [
+          "calf",
+          "calves"
+        ],
+        "id": "calf_exam",
+        "triggers_ko": [
+          "종아리",
+          "장딴지"
+        ]
+      },
+      {
+        "ko": "피부 진찰",
+        "en": "Skin examination",
+        "triggers_en": [
+          "look at the rash",
+          "look at your skin",
+          "look at the lesion",
+          "look at the mole"
+        ],
+        "id": "skin_exam",
+        "triggers_ko": [
+          "피부",
+          "발진",
+          "병변",
+          "점을 보",
+          "상처를 보",
+          "두드러기를 보",
+          "부위를 보"
+        ]
+      }
+    ],
+    "sheet_results": []
+  },
+  "concerns": "afraid of heart attack \u2014 father died of MI at 62",
+  "difficulty": "intermediate",
+  "clinical_knowledge": {
+    "core_concepts": [
+      "Ongoing substernal pain at rest with arm radiation and major cardiovascular risk factors must be treated as possible acute coronary syndrome until urgent assessment excludes it.",
+      "ACS includes unstable angina, NSTEMI, and STEMI; symptoms alone do not reliably distinguish them.",
+      "Initial evaluation requires urgent ECG-based assessment and cardiac troponin testing within an emergency pathway; treatment then depends on ACS subtype, bleeding risk, and reperfusion strategy."
+    ],
+    "common_misconceptions": [
+      "Antacid response or non-response is not enough to confirm or exclude ACS.",
+      "A patient describing pain as heartburn does not make a gastrointestinal diagnosis safe.",
+      "Absence of every classic symptom does not rule out ACS."
+    ],
+    "source_refs": [{
+      "title": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for Acute Coronary Syndromes",
+      "url": "https://professional.heart.org/en/guidelines-statements/2025-accahaacepnaemspscai-guideline-for-the-management-of-patients-with-acutecir0000000000001309"
+    }],
+    "topic": "Acute coronary syndrome evaluation",
+    "management_principles": [
+      "Escalate promptly to an acute chest-pain/ACS pathway and monitor the patient.",
+      "Use ECG, serial troponin assessment, and the full clinical context rather than one symptom in isolation.",
+      "Use antithrombotic and reperfusion strategies according to the working diagnosis, contraindications, bleeding risk, and local emergency protocol."
+    ],
+    "dangerous_errors": [
+      "Reassuring or discharging the patient as reflux before urgent ACS evaluation",
+      "Delaying emergency escalation while completing a routine outpatient history",
+      "Claiming that a single symptom, ECG, or troponin result always rules ACS in or out"
+    ],
+    "diagnostic_clues": [
+      "Two hours of pain at rest",
+      "Substernal pain radiating to the left arm",
+      "Hypertension, diabetes, smoking, and family history of myocardial infarction",
+      "No relief with antacids"
+    ],
+    "boundaries_and_exceptions": [
+      "Exact drug selection, dose, and invasive timing depend on ECG findings, troponin results, contraindications, bleeding risk, and local protocol.",
+      "Other immediately dangerous causes of chest pain, including aortic dissection and pulmonary embolism, remain in the differential when supported by the presentation."
+    ]
+  },
+  "system": "cardiology",
+  "chief_complaint": "chest pain for 2 hours",
+  "medications": "metformin 1000mg BD, lisinopril 10mg OD",
+  "patient_name": "Mr. Johnson",
+  "session_mode": "kmle_cpx",
+  "sp_script": {
+    "exam": [
+      {
+        "response": "none",
+        "finding": "Blood pressure 142/88 mmHg without difference between arms, heart rate 84 beats per minute, respiratory rate 18 breaths per minute, oxygen saturation 98% on room air, and temperature 36.8°C.",
+        "maneuver": "vital_signs"
+      },
+      {
+        "response": "none",
+        "finding": "Anxious-appearing man clutching his chest with noticeable diaphoresis and mild pallor, but in no respiratory distress.",
+        "maneuver": "general_inspection"
+      },
+      {
+        "response": "none",
+        "finding": "Skin is cool and clammy with no rashes, vesicles, or erythema across the chest wall.",
+        "maneuver": "skin_exam"
+      },
+      {
+        "response": "none",
+        "finding": "Jugular venous pressure is normal without distension or abnormal pulsations.",
+        "maneuver": "jugular_venous_pressure"
+      },
+      {
+        "response": "none",
+        "finding": "No chest wall deformity, and firm palpation across the sternum and costochondral junctions reproduces no tenderness.",
+        "maneuver": "chest_inspection_palpation"
+      },
+      {
+        "response": "none",
+        "finding": "Regular rate and rhythm with normal S1 and S2, and no murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Resonant to percussion symmetrically throughout all lung fields.",
+        "maneuver": "lung_percussion"
+      },
+      {
+        "response": "none",
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation"
+      },
+      {
+        "response": "none",
+        "finding": "Abdomen is soft, non-distended, and non-tender, including the epigastrium, without guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation"
+      },
+      {
+        "response": "none",
+        "finding": "No pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema"
+      },
+      {
+        "response": "none",
+        "finding": "Both calves are symmetric, soft, non-tender, and without warmth or palpable cords.",
+        "maneuver": "calf_exam"
+      }
+    ],
+    "history": [
+      {
+        "answer": "I have had this terrible pressure and aching in my chest for the past two hours, and it will not go away.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started suddenly about two hours ago while I was sitting quietly on the couch watching television.",
+        "topic": "Onset and initial activity"
+      },
+      {
+        "answer": "It is right in the middle of my chest behind the breastbone, and it feels broad rather than something I can point to with a finger.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "It feels like a heavy, crushing tightness, as if someone placed a heavy weight on my chest.",
+        "topic": "Character of pain"
+      },
+      {
+        "answer": "Yes, the dull ache spreads down my left arm all the way to my wrist, but not into my jaw or back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It has been completely constant for the entire two hours since it started, without any breaks.",
+        "topic": "Duration and persistence"
+      },
+      {
+        "answer": "It is around a seven out of ten in severity, and it has stayed steady at that intensity.",
+        "topic": "Pain severity and progression"
+      },
+      {
+        "answer": "I was resting when it hit me, and staying still has not helped ease the pain at all.",
+        "topic": "Effect of exertion and rest"
+      },
+      {
+        "answer": "Taking a deep breath, coughing, or moving around does not change the pain in any way.",
+        "topic": "Effect of breathing and position"
+      },
+      {
+        "answer": "Pressing on my ribs or chest does not make the pain any worse.",
+        "topic": "Tenderness to chest pressure"
+      },
+      {
+        "answer": "I had lunch hours earlier, but I tried taking some antacid tablets when the pain started, and they gave me no relief whatsoever.",
+        "topic": "Relation to food and antacids"
+      },
+      {
+        "answer": "I broke out in a sudden cold sweat and have been feeling nauseated, along with a bit of shortness of breath.",
+        "topic": "Associated autonomic symptoms"
+      },
+      {
+        "answer": "No, I have not passed out or felt dizzy or lightheaded.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "No, I have not had any fever, chills, cough, or phlegm.",
+        "topic": "Fever, cough, or phlegm"
+      },
+      {
+        "answer": "No, I have been completely well without any colds, sore throat, or body aches recently.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "No swelling or aching in my legs, and I have not had any recent surgeries, long trips, or bed rest.",
+        "topic": "Leg swelling or immobilization"
+      },
+      {
+        "answer": "No, there are no rashes, bumps, or blisters anywhere on my skin.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I feel very frightened and anxious, like something terrible is happening inside my body.",
+        "topic": "Severe anxiety or panic"
+      },
+      {
+        "answer": "No, I have never had chest pain like this before, and I have never had heart procedures or stents.",
+        "topic": "Previous chest pain or procedures"
+      },
+      {
+        "answer": "No, I have not had any falls, blows to the chest, or heavy lifting recently.",
+        "topic": "Chest trauma or muscle strain"
+      },
+      {
+        "answer": "I was wondering if it could just be severe indigestion or heartburn, but the antacids did not help at all.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "I am terrified that this is a heart attack because my father died of a heart attack when he was sixty-two.",
+        "topic": "Patient concerns and worries"
+      },
+      {
+        "answer": "I really need you to give me something to relieve this terrible pain and figure out what is wrong.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high blood pressure for five years and type 2 diabetes for three years.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I have never stayed overnight in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take metformin 1000 mg twice a day for diabetes and lisinopril 10 mg once a day for blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not have any allergies to medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have smoked about a pack of cigarettes a day for twenty years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink about two beers every evening.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am retired and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had a fatal heart attack at age sixty-two, and my mother had high blood pressure.",
+        "topic": "Family medical history"
+      }
+    ],
+    "vitals": {
+      "rr": 18,
+      "spo2": 98,
+      "hr": 84,
+      "temp_c": 36.8,
+      "bp": "142/88"
+    }
+  },
+  "id": "cardio_001",
+  "expectations": "wants reassurance and something for the pain",
+  "social_hx": "smoker 20 pack-years, 2 beers/night, retired",
+  "age": 58,
+  "station_minutes": 12,
+  "reference_soap": {
+    "assessment": "ACS until proven otherwise. DDx: STEMI, NSTEMI, unstable angina, aortic dissection, PE.",
+    "subjective": "58M presenting with 2hr substernal chest pain 7/10, radiating to left arm, onset at rest. Denies relief with antacids. PMH: HTN, T2DM. Smokes 20 pack-years.",
+    "plan": "Urgent acute chest-pain/ACS pathway with monitoring, ECG and serial troponin assessment; give aspirin when appropriate and not contraindicated, provide oxygen only if clinically indicated for hypoxemia, establish IV access, and obtain urgent cardiology/emergency input. Further antithrombotic and reperfusion management depends on findings, contraindications, bleeding risk, and local protocol.",
+    "objective": "Vitals pending. ECG, troponins required."
+  }
+}

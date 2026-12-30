@@ -6,14 +6,14 @@
   "patient_name": "Mrs. Yeo",
   "age": 74,
   "gender": "female",
-  "chief_complaint": "progressive confusion, balance problems, and headache 3 weeks after a minor fall",
-  "hpi_details": "74F presents with 2 weeks of progressive mild confusion, difficulty walking (unsteadiness), and a constant dull headache. Daughter recalls her mother fell and bumped her head 3 weeks ago but felt fine initially.",
-  "ideas": "daughter worried her mother is developing rapid dementia or had a stroke",
-  "concerns": "worried about brain surgery in an elderly patient",
-  "expectations": "wants head CT scan",
-  "pmh": "Hypertension, Atrial fibrillation",
-  "medications": "Amlodipine 5mg daily, Warfarin 2mg daily",
-  "social_hx": "Retired, non-smoker",
+  "chief_complaint": "increasing confusion, unsteadiness, and headache for 2 weeks after a minor fall 3 weeks ago (history from her daughter)",
+  "hpi_details": "74F on warfarin for atrial fibrillation; her daughter gives the history. She fell and bumped her head 3 weeks ago, got up at once, felt fine, and never passed out. For the past 2 weeks she has become steadily more confused and drowsy, answers slowly, mixes up the date and place, wobbles when walking, and has a constant dull headache. Her right arm seems clumsier. Before this she was sharp, lived alone, and cooked for herself. No vomiting, seizure, fever, urinary symptoms, incontinence, or new medicines. No alcohol.",
+  "ideas": "Her daughter thinks she is quickly developing dementia or has had a small stroke.",
+  "concerns": "Her daughter is worried about brain surgery at her mother's age and while she takes a blood thinner.",
+  "expectations": "Her daughter hopes for a head CT today to find the cause.",
+  "pmh": "Hypertension for 10 years, atrial fibrillation for 5 years; appendectomy as a teenager; no liver or kidney disease; no allergies",
+  "medications": "Amlodipine 5 mg daily, warfarin 2 mg daily",
+  "social_hx": "Retired teacher, lives alone in an apartment; daughter lives nearby and visits daily; never smoked; no alcohol",
   "investigation_events": [{
     "id": "urgent_subdural_hematoma_workup",
     "title": "Urgent head CT and anticoagulation assessment",
@@ -21,44 +21,47 @@
     "availability_message": "Urgent head CT and INR results are now available. Neurosurgical assessment should proceed without delay.",
     "results": [
       {"id": "ct_head", "test": "Non-contrast CT head", "value": "Left convexity crescentic hypodense subdural collection measuring 1.6 cm with 7 mm rightward midline shift", "flag": "critical"},
-      {"id": "inr", "test": "International normalized ratio", "value": "3.0", "reference_range": "2.0-3.0 therapeutic", "flag": "normal", "note": "Therapeutic anticoagulation remains clinically important in the setting of intracranial bleeding."}
+      {"id": "inr", "test": "International normalized ratio", "value": "3.0", "reference_range": "2.0-3.0 therapeutic", "flag": "abnormal", "note": "An INR of 3.0 on warfarin is dangerous in a patient with intracranial hemorrhage. Hold warfarin and urgently reverse anticoagulation (4-factor PCC plus IV vitamin K) in discussion with neurosurgery."}
     ]
   }],
   "clinical_knowledge": {
     "topic": "Chronic Subdural Hematoma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Chronic Subdural Hematoma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Small veins between brain and dura tear in a minor fall; blood collects over weeks, faster with a blood thinner.",
+      "Confusion, headache, and unsteady walking that worsen over days to weeks need a head CT the same day.",
+      "On CT a chronic subdural is crescent-shaped and dark; a mix of dark and bright areas means newer bleeding.",
+      "INR 2-3 is a target for preventing stroke, not a safe value once there is bleeding in the head."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: progressive confusion, balance problems, and headache 3 weeks after a minor fall",
-      "Key HPI features: 74F presents with 2 weeks of progressive mild confusion, difficulty walking (unsteadiness), and a constant dull headache. Daughter recalls her mother fell and bumped her head 3 weeks ago but felt fine initially.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation.",
-      "Relevant background/PMH: Hypertension, Atrial fibrillation",
-      "Current medications: Amlodipine 5mg daily, Warfarin 2mg daily"
+      "Chief Complaint: increasing confusion, unsteadiness, and headache for 2 weeks after a minor fall 3 weeks ago (history from her daughter)",
+      "Key HPI features: 74F on warfarin for atrial fibrillation; her daughter gives the history. She fell and bumped her head 3 weeks ago, got up at once, felt fine, and never passed out. For the past 2 weeks she has become steadily more confused and drowsy, answers slowly, mixes up the date and place, wobbles when walking, and has a constant dull headache. Her right arm seems clumsier. Before this she was sharp, lived alone, and cooked for herself. No vomiting, seizure, fever, urinary symptoms, incontinence, or new medicines. No alcohol.",
+      "Objective/Exam findings: Vitals: BP 138/82, HR 76 irregularly irregular, SpO2 98%, temperature 36.7 C, glucose 108 mg/dL. GCS 14 (E4 V4 M6), oriented to person only, reduced attention. Faint healing bruise on the left forehead. Pupils equal and reactive. Mild flattening of the right nasolabial fold, right arm and leg 4+/5 with pronator drift, right plantar response equivocal to extensor. Wide-based, unsteady gait needing support. Neck supple. CT head: left crescent-shaped dark subdural collection, 1.6 cm thick, 7 mm midline shift to the right. INR 3.0.",
+      "Relevant background/PMH: Hypertension for 10 years, atrial fibrillation for 5 years; appendectomy as a teenager; no liver or kidney disease; no allergies",
+      "Current medications: Amlodipine 5 mg daily, warfarin 2 mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Chronic Subdural Hematoma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Dementia progression without completing a comprehensive diagnostic workup."
+      "\"INR 3.0 is in range, so warfarin can continue.\" With bleeding in the head it must be stopped and reversed.",
+      "\"Vitamin K alone is enough.\" It takes 6-24 hours; PCC works within 30 minutes. Both are needed.",
+      "\"Confusion at 74 is dementia.\" Dementia develops over months to years, not 2 weeks.",
+      "\"She felt fine after the fall, so it cannot be the cause.\" A gap of days to weeks is typical."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: declining consciousness or anticoagulant use, which require urgent CT imaging and reversal of anticoagulation rather than being attributed to progressive dementia."
+      "Continuing warfarin or waiting for the INR to fall by itself.",
+      "Giving PCC without vitamin K, so the INR rises again hours later.",
+      "Sending her home with a dementia referral or a sleeping pill.",
+      "Discharging her with no named person and date for the blood thinner decision."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation",
-      "Order urgent non-contrast head CT (look for a crescent-shaped hypodense collection)",
-      "Check INR and coagulation panel"
+      "Stop warfarin; PCC 25 units/kg (maximum 2,500 units) plus vitamin K 10 mg IV now; INR in 30 minutes, goal below 1.4.",
+      "Neurosurgery at once; hourly neurologic checks; repeat CT for any decline.",
+      "Burr-hole drainage with a drain; consider middle meningeal artery embolization; no steroids.",
+      "Check capacity, find the legal decision maker, and assess falls and safety at home.",
+      "Joint decision on a blood thinner at about 4 weeks after repeat CT."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "PCC dose depends on INR: 35 units/kg for INR 4-6 and 50 units/kg above 6.",
+      "A mechanical heart valve still needs reversal for a dangerous bleed, but an earlier restart with cardiology.",
+      "A thin collection without symptoms can be watched with repeat CT after stopping the blood thinner."
     ],
     "source_refs": [
       {
@@ -68,28 +71,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 74-year-old woman presents with progressive confusion, balance problems, and headache after a minor fall 3 weeks ago. She has had 2 weeks of mild confusion, unsteadiness, and a constant dull headache; her daughter reports that she initially felt well after bumping her head.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation.",
-    "assessment": "Clinical presentation highly suggestive of Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation.",
-    "plan": "Evidence-based diagnostic and therapeutic protocol for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation. Order urgent non-contrast head CT (look for crescent-shaped hypodense collection). Check INR and coagulation panel. Refer to neurosurgery for burr hole drainage. Refer to specialty team and provide comprehensive patient counseling."
+    "subjective": "74F on warfarin; history from her daughter. Two weeks of steadily increasing confusion, drowsiness, slow answers, unsteady walking, constant dull headache, and a clumsy right arm, starting about 1 week after a minor fall with a head bump. Sharp and independent before. No vomiting, seizure, fever, incontinence, or alcohol. Daughter fears dementia or stroke, worries about surgery, and wants a CT.",
+    "objective": "Vitals: BP 138/82, HR 76 irregularly irregular, SpO2 98%, temperature 36.7 C, glucose 108 mg/dL. GCS 14 (E4 V4 M6), oriented to person only, reduced attention. Faint healing bruise on the left forehead. Pupils equal and reactive. Mild flattening of the right nasolabial fold, right arm and leg 4+/5 with pronator drift, right plantar response equivocal to extensor. Wide-based, unsteady gait needing support. Neck supple. CT head: left crescent-shaped dark subdural collection, 1.6 cm thick, 7 mm midline shift to the right. INR 3.0.",
+    "assessment": "Symptomatic left chronic subdural hematoma, 1.6 cm thick with 7 mm shift, after a minor fall in a woman on warfarin with INR 3.0. Drowsiness, confusion, and right-sided weakness come from pressure on the brain. The INR is in the usual target range for atrial fibrillation, but with a bleed in the head it is dangerous and must be reversed now. She meets the usual reasons for surgery: symptoms, thickness above 10 mm, and shift above 5 mm. Two weeks of change after a normal baseline is not dementia.",
+    "plan": "1. Stop warfarin now. No aspirin, NSAIDs, or heparin. 2. Reverse at once, together: four-factor prothrombin complex concentrate (PCC) IV 25 units/kg by actual weight (for INR 2 to below 4; maximum 2,500 units) and vitamin K 10 mg IV given slowly over 20-30 minutes. PCC works within 30 minutes but wears off; vitamin K takes hours and keeps the INR down. Ask first about earlier heparin-related low platelets. Watch for clots, stroke, and allergic reaction. 3. INR 30 minutes after PCC, goal below 1.4, then at 6 and 24 hours. Plasma only if PCC is not available: it is slower and a large fluid load. 4. Call neurosurgery now, while reversal is running. Monitored bed, GCS, pupils, and strength every hour. Repeat CT and call within minutes if GCS falls by 2, she vomits, has a seizure, or a pupil enlarges. 5. Bloods: CBC, platelets, PT/INR, sodium, creatinine, glucose, type and screen, ECG. Nothing by mouth. Head of bed 30 degrees, keep SpO2 above 94%, keep systolic BP below 160 without sudden drops; hold amlodipine around surgery if BP is low. 6. Surgery within about 24 hours, sooner if she worsens: burr-hole drainage with a subdural drain, which lowers recurrence. Ask whether middle meningeal artery embolization should be added; in one trial repeat surgery fell from 11.3% to 4.1%. No dexamethasone: in a large trial patients did worse. 7. Seizure: treat if one occurs; EEG if drowsiness does not fit the CT. No routine preventive antiseizure drug. 8. Capacity and consent: test if she can understand, weigh, and repeat back the choice. If not, ask who is her health care proxy; the daughter's wish to help does not make her the legal decision maker automatically. Ask what her mother would want. 9. Tell the daughter: 'This is a slow bleed between the skull and the brain from the fall. It is not dementia. Her blood thinner made it bigger, so we are reversing it now. Age alone does not rule out surgery, and many people recover well, but there are risks: another bleed, seizure, infection, or stroke.' 10. Look for other causes of the fall and confusion: standing BP, heart rhythm, urine only if symptoms, vision, medicines, neck pain. Speak with her alone about safety at home and possible neglect or harm. Swallow test before food. Pneumatic leg compression; low-dose heparin when neurosurgery agrees. 11. Blood thinner later: the best time is not proven. Often decided about 4 weeks after surgery, after a repeat CT, by neurosurgery and cardiology. Her stroke risk is high (age, hypertension, female sex), so do not leave it undecided. If there is no mechanical valve or significant mitral stenosis, apixaban is usually safer than warfarin. Left atrial appendage closure if bleeding returns. 12. Before discharge: physical and occupational therapy, a person staying with her at first, home fall check, no driving. CT and clinic at 2-4 weeks. Return at once for headache, sleepiness, confusion, weakness, or seizure. Test memory again after recovery."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation.",
-    "Formulate prioritized differential diagnosis for progressive confusion, balance problems, and headache 3 weeks after a minor fall",
-    "Select appropriate laboratory and imaging studies for neurosurgery",
-    "Implement evidence-based acute and long-term management strategies for Chronic Subdural Hematoma (SDH), likely exacerbated by anticoagulation."
+    "Recognize chronic subdural hematoma in an older woman on warfarin with 2 weeks of confusion after a minor fall",
+    "Reverse warfarin with four-factor PCC and IV vitamin K and recheck the INR",
+    "State the usual reasons for burr-hole drainage",
+    "Talk with a worried daughter about surgery, consent, and the later blood thinner decision"
   ],
   "teaching": {
     "diagnosis": "Chronic Subdural Hematoma",
     "one_liner": "A slow bleed under the skull after a minor fall weeks earlier, especially in an anticoagulated patient, causing progressive confusion and unsteadiness.",
     "differentials": [
-      "Dementia progression"
+      "Ischemic stroke",
+      "Delirium from infection, medicines, or low sodium",
+      "Dementia progression",
+      "Brain tumor",
+      "Normal pressure hydrocephalus"
     ],
     "red_flags": [
-      "Rapidly declining level of consciousness or GCS",
-      "New focal neurological deficit",
-      "Ongoing anticoagulation (warfarin), which increases bleeding risk and may require urgent reversal",
-      "Signs of raised intracranial pressure (vomiting, unequal pupils)"
+      "Falling alertness or GCS — growing hematoma; CT and neurosurgery now",
+      "New one-sided weakness — pressure on the brain",
+      "Warfarin with any bleeding in the head — stop and reverse at once, even if the INR is in the target range",
+      "Vomiting or unequal pupils — raised brain pressure and herniation"
     ],
     "must_ask": [
       {
@@ -126,6 +133,211 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/82",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My mother has been getting increasingly confused, unsteady on her feet, and complaining of a headache over the last couple of weeks.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Before this started, she was completely sharp and independent, cooked her own meals, and had no memory trouble or dementia.",
+        "topic": "Baseline cognition and daily functioning"
+      },
+      {
+        "answer": "It began about two weeks ago and has been slowly, steadily getting worse each day without fluctuating much.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "She has been unusually drowsy, takes several seconds to answer questions, and often mixes up the date and where she is.",
+        "topic": "Alertness and orientation"
+      },
+      {
+        "answer": "No, she has not seen or heard anything unusual, and she does not have any hallucinations or paranoia.",
+        "topic": "Hallucinations or behavioral changes"
+      },
+      {
+        "answer": "She had a minor fall three weeks ago and bumped her head, but she got right up, felt fine, and never passed out.",
+        "topic": "Head trauma and fall history"
+      },
+      {
+        "answer": "Yes, she takes a prescription blood thinner called warfarin every single day for her irregular heartbeat.",
+        "topic": "Anticoagulant use"
+      },
+      {
+        "answer": "She has been wobbling and losing her balance for two weeks, and her right arm seems a little clumsier than usual.",
+        "topic": "Weakness and walking difficulty"
+      },
+      {
+        "answer": "Her face looks fairly symmetric to me and her words are not slurred, though she speaks noticeably slower than normal.",
+        "topic": "Facial droop and speech changes"
+      },
+      {
+        "answer": "She has had a constant, dull headache for the past two weeks, but she has not had any nausea or vomiting.",
+        "topic": "Headache and vomiting"
+      },
+      {
+        "answer": "No, she has never had convulsions, whole-body twitching, staring spells, or tongue biting.",
+        "topic": "Seizures and staring spells"
+      },
+      {
+        "answer": "No, she has not had any urinary or bowel accidents.",
+        "topic": "Urinary or bowel incontinence"
+      },
+      {
+        "answer": "No fever or chills at all, and she has had no cough, burning with urination, or foul-smelling urine.",
+        "topic": "Fever and infection symptoms"
+      },
+      {
+        "answer": "No, her neck is not stiff at all and normal indoor light does not bother her eyes.",
+        "topic": "Neck stiffness and photophobia"
+      },
+      {
+        "answer": "She does not have diabetes, she has been eating regular meals, and she does not have excessive thirst or frequent urination.",
+        "topic": "Diabetes and hypoglycemia risk"
+      },
+      {
+        "answer": "She is drinking fluids adequately and eating well, with no vomiting, diarrhea, or drop in how much she urinates.",
+        "topic": "Hydration and oral intake"
+      },
+      {
+        "answer": "No, she has not started any sleeping pills, painkillers, muscle relaxants, or new prescription drugs lately.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "She does not drink any alcohol. As far as I know she hasn't taken any extra pills, but she manages them herself.",
+        "topic": "Alcohol use and overdose risk"
+      },
+      {
+        "answer": "She has not mentioned any blurred or double vision.",
+        "topic": "Vision changes and double vision"
+      },
+      {
+        "answer": "We do not use indoor gas heaters, and nobody else living in or visiting the home has felt unwell.",
+        "topic": "Carbon monoxide and toxic exposures"
+      },
+      {
+        "answer": "She has never had liver cirrhosis or kidney disease, and her skin and eyes are not yellow.",
+        "topic": "Liver and kidney disease history"
+      },
+      {
+        "answer": "She has never had depression, psychiatric illness, or any episode like this in the past.",
+        "topic": "Past psychiatric history"
+      },
+      {
+        "answer": "I am really scared that she might have had a small stroke, or that she is suddenly developing rapid dementia.",
+        "topic": "Daughter thoughts and ideas"
+      },
+      {
+        "answer": "I am deeply worried about the possibility of brain surgery, especially considering her older age and blood thinner.",
+        "topic": "Daughter concerns"
+      },
+      {
+        "answer": "I really hope she can get a brain CT scan today so we can find out exactly what is causing this.",
+        "topic": "Daughter expectations"
+      },
+      {
+        "answer": "She has had high blood pressure for ten years and atrial fibrillation for the past five years.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She had an appendectomy when she was a teenager, but no other surgeries or hospitalizations since then.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "She takes amlodipine 5 milligrams once daily and warfarin 2 milligrams once daily.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "She has no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "She has never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "She does not drink alcohol at all.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "She is a retired schoolteacher who lives alone in an apartment, but I live down the street and visit her daily.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of early dementia, strokes, or bleeding disorders.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 138/82 mmHg, heart rate 76 beats per minute irregularly irregular, respiratory rate 16 breaths per minute, body temperature 36.7 C, oxygen saturation 98% on ambient air, and capillary fingerstick glucose 108 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Elderly woman appearing mildly lethargic and slow to respond, but sitting comfortably without acute distress or abnormal breath odors.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Glasgow Coma Scale 14 with eye opening 4, verbal response 4, motor response 6; oriented to person but disoriented to exact date and hospital clinic, with mildly reduced attention span.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Faint, non-tender healing contusion on the left frontal scalp without active swelling, laceration, or bony step-off.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light at 3 mm bilaterally; extraocular movements are full without nystagmus; mild flattening of the right nasolabial fold without tongue deviation or bite marks.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength grade 4+/5 in the right arm and right leg with mild pronator drift, and grade 5/5 throughout the left upper and lower extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact and symmetric sensation to light touch across all four extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes 2+ bilaterally, with an equivocal to extensor right plantar reflex and a normal downward flexor left plantar response.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose coordination is intact bilaterally, but gait is cautious, wide-based, and unsteady, requiring contact guard assistance.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is fully supple with no nuchal rigidity; Kernig and Brudzinski signs are both negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Irregularly irregular rhythm with normal first and second heart sounds; no murmurs, rubs, or gallops appreciated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended, with normal active bowel sounds and no organomegaly or ascites.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
       }
     ]
   }

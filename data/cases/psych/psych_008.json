@@ -6,14 +6,14 @@
   "patient_name": "Mr. Harris",
   "age": 35,
   "gender": "male",
-  "chief_complaint": "high fever 40.5C, severe 'lead-pipe' muscle rigidity, autonomic instability, and altered mental status 10 days after starting Haloperidol",
-  "hpi_details": "35M with schizophrenia brought from group home due to acute rapid deterioration over 24 hours. Ten days ago, his outpatient psychiatrist started Haloperidol 10 mg daily for acute auditory hallucinations. Today patient became mute, severely rigid, and developed a spiking high fever, drenching sweats, and tachycardia. Unresponsive to verbal commands.",
+  "chief_complaint": "very high fever, whole-body stiffness, and no longer speaking, 10 days after starting haloperidol",
+  "hpi_details": "35M with schizophrenia brought by group home staff. His psychiatrist started haloperidol 10 mg daily 10 days ago for distressing voices, and staff gave him every dose. Yesterday he became slower and slower; today his whole body is stiff, he stares and does not answer, and he has a constant fever of 40.5C. He is drenched in sweat, drooling, breathing fast, and has passed almost no urine. Acetaminophen did not lower the fever. No cough, vomiting, diarrhea, rash, sick contacts, or street drugs. He never had such a reaction to earlier psychiatric medicines.",
   "ideas": "patient stuporous and mutely unresponsive; group home staff alarmed by extreme stiffness and high fever",
   "concerns": "staff worried he has meningitis or a severe drug reaction",
-  "expectations": "wants immediate emergency medical intensive care stabilization",
-  "pmh": "Schizophrenia",
+  "expectations": "staff want emergency and intensive care right away, to bring the fever down and loosen his muscles",
+  "pmh": "Schizophrenia for about 8 years, one past psychiatric admission. No other illness, surgery, or allergy.",
   "medications": "Haloperidol 10mg daily (started 10 days ago), Benztropine 1mg daily",
-  "social_hx": "Group home resident, non-smoker",
+  "social_hx": "Lives in a group home with daily staff help. No smoking, alcohol, or drugs.",
   "investigation_events": [
     {
       "id": "nms_stat_labs",
@@ -31,38 +31,43 @@
   "clinical_knowledge": {
     "topic": "Neuroleptic Malignant Syndrome (NMS) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Neuroleptic Malignant Syndrome (NMS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate cessation of dopamine-blocking agents, ICU-level supportive care, and management of complications, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "NMS has four signs: fever, lead-pipe rigidity, change in mental state, and unstable pulse or blood pressure. It usually starts within 2 weeks of a new drug or a higher dose.",
+      "It is a reaction to blocked dopamine, not to too much drug; it can happen at a normal dose.",
+      "Serotonin syndrome starts within hours and has clonus, brisk reflexes, large pupils, and diarrhea; NMS develops over days with normal or reduced reflexes.",
+      "Death and disability come from heat, rhabdomyolysis, kidney failure, high potassium, aspiration, and clots."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: high fever 40.5C, severe 'lead-pipe' muscle rigidity, autonomic instability, and altered mental status 10 days after starting Haloperidol",
-      "Key HPI features: 35M with schizophrenia brought from group home due to acute rapid deterioration over 24 hours. Ten days ago, his outpatient psychiatrist started Haloperidol 10 mg daily for acute auditory hallucinations. Today patient became mute, severely rigid, and developed a spiking high fever, drenching sweats, and tachycardia. Unresponsive to verbal commands.",
-      "Objective/Exam findings: Vitals: HR 138, BP 178/104 (fluctuating abruptly down to 110/60 within 30 minutes), Temp 40.5C (104.9F), RR 28, SpO2 94%. Physical exam reveals profound, uniform 'lead-pipe' muscle rigidity across all four extremities and axial neck musculature without hyperreflexia or clonus. Severe diaphoresis and sialorrhea. Patient is stuporous and mutely staring. STAT Labs: Creatine Kinase (CK) markedly elevated at 24,500 U/L (myonecrosis/rhabdomyolysis), WBC 19,000 /uL, Potassium 5.6 mEq/L, Creatinine 2.1 mg/dL, Myoglobinuria positive on urine analysis.",
-      "Relevant background/PMH: Schizophrenia",
+      "Chief Complaint: very high fever, whole-body stiffness, and no longer speaking, 10 days after starting haloperidol",
+      "Key HPI features: 35M with schizophrenia brought by group home staff. His psychiatrist started haloperidol 10 mg daily 10 days ago for distressing voices, and staff gave him every dose. Yesterday he became slower and slower; today his whole body is stiff, he stares and does not answer, and he has a constant fever of 40.5C. He is drenched in sweat, drooling, breathing fast, and has passed almost no urine. Acetaminophen did not lower the fever. No cough, vomiting, diarrhea, rash, sick contacts, or street drugs. He never had such a reaction to earlier psychiatric medicines.",
+      "Objective/Exam findings: HR 138, BP 178/104, falling to 110/60 within 30 minutes, RR 28, Temp 40.5C, SpO2 94%. Stuporous, mute, staring, no response to commands. Uniform lead-pipe rigidity of all limbs and trunk; neck stiff as part of this, Kernig and Brudzinski signs absent. Reflexes 2+, no clonus or Babinski sign. Drenched in sweat, saliva pooling in the throat, no rash. Lungs clear; abdomen rigid from muscle tone, no peritoneal signs. CK 24,500 U/L, potassium 5.6 mEq/L, creatinine 2.1 mg/dL, WBC 19,000/uL, urine myoglobin positive.",
+      "Relevant background/PMH: Schizophrenia for about 8 years, one past psychiatric admission. No other illness, surgery, or allergy.",
       "Current medications: Haloperidol 10mg daily (started 10 days ago), Benztropine 1mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Neuroleptic Malignant Syndrome (NMS).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Adjustment disorder without completing a comprehensive diagnostic workup."
+      "\"Benztropine treats this stiffness.\" It helps ordinary drug-induced parkinsonism; in NMS it can worsen heat and confusion.",
+      "\"Acetaminophen should lower the fever.\" The heat comes from muscles and brain control, so physical cooling is needed.",
+      "\"A stiff neck proves meningitis.\" Here all muscles are stiff; meningitis must still be excluded.",
+      "\"After NMS no antipsychotic is ever possible.\" Many people can restart another drug slowly after at least 2 weeks."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute suicidal or homicidal ideation."
+      "Giving more haloperidol because he looks catatonic or agitated.",
+      "Waiting for the CK result before cooling and stopping the drug.",
+      "Missing a potassium of 5.6 with rhabdomyolysis, or using succinylcholine.",
+      "Calling it NMS and not covering meningitis or sepsis.",
+      "Restarting an antipsychotic within days of recovery."
     ],
     "management_principles": [
-      "STAT medical/ICU emergency",
-      "Immediately discontinue Haloperidol and all other dopamine-blocking agents",
-      "Admit to the Intensive Care Unit for active external cooling and intravenous isotonic crystalloid hydration tailored to volume status and urine output to manage rhabdomyolysis"
+      "Stop haloperidol and hold benztropine; ICU, airway care, and active cooling.",
+      "IV crystalloid, potassium treatment, and early nephrology for rhabdomyolysis with kidney injury.",
+      "Lorazepam 1-2 mg IV; dantrolene and bromocriptine in this severe case with ICU and toxicology.",
+      "Cultures, head CT, lumbar puncture, and empiric treatment for infection in parallel.",
+      "At least 2 weeks after recovery before a different antipsychotic at a low dose."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Recent increase of an SSRI, linezolid, or tramadol with clonus suggests serotonin syndrome.",
+      "The same picture after stopping levodopa suddenly is treated by restarting the dopamine drug.",
+      "Second-generation antipsychotics and metoclopramide can cause NMS, sometimes with less stiffness.",
+      "A long-acting injection prolongs NMS; monitoring and treatment last weeks longer."
     ],
     "source_refs": [
       {
@@ -72,20 +77,20 @@
     ]
   },
   "reference_soap": {
-    "subjective": "35M on high-potency typical antipsychotic presenting with classic tetrad of Neuroleptic Malignant Syndrome (NMS): hyperthermia, severe muscular rigidity, autonomic instability, and mental status changes.",
-    "objective": "Vitals: HR 138, BP 178/104 (fluctuating abruptly down to 110/60 within 30 minutes), Temp 40.5C (104.9F), RR 28, SpO2 94%. Physical exam reveals profound, uniform 'lead-pipe' muscle rigidity across all four extremities and axial neck musculature without hyperreflexia or clonus. Severe diaphoresis and sialorrhea. Patient is stuporous and mutely staring. STAT Labs: Creatine Kinase (CK) markedly elevated at 24,500 U/L (myonecrosis/rhabdomyolysis), WBC 19,000 /uL, Potassium 5.6 mEq/L, Creatinine 2.1 mg/dL, Myoglobinuria positive on urine analysis.",
-    "assessment": "Neuroleptic Malignant Syndrome (NMS) secondary to Haloperidol, complicated by Rhabdomyolysis and Acute Kidney Injury.",
-    "plan": "STAT medical/ICU emergency: immediately discontinue dopamine-blocking agents; provide active cooling, monitored intravenous fluids tailored to volume status and urine output, and treatment of hyperkalemia/rhabdomyolysis. Consult critical care and toxicology/psychiatry; any dantrolene, bromocriptine, or alternative rescue therapy must follow local ICU protocol and patient-specific contraindications."
+    "subjective": "35M, history from a group home worker. Haloperidol 10 mg daily started 10 days ago with benztropine 1 mg. Over 24 hours: slowed, then mute, stiff all over, fever 40.5C, heavy sweating, drooling, fast breathing, and very little urine. No cough, vomiting, diarrhea, rash, sick contacts, or drug use. No similar reaction before. Staff fear meningitis or a drug reaction.",
+    "objective": "HR 138, BP 178/104, falling to 110/60 within 30 minutes, RR 28, Temp 40.5C, SpO2 94%. Stuporous, mute, staring, no response to commands. Uniform lead-pipe rigidity of all limbs and trunk; neck stiff as part of this, Kernig and Brudzinski signs absent. Reflexes 2+, no clonus or Babinski sign. Drenched in sweat, saliva pooling in the throat, no rash. Lungs clear; abdomen rigid from muscle tone, no peritoneal signs. CK 24,500 U/L, potassium 5.6 mEq/L, creatinine 2.1 mg/dL, WBC 19,000/uL, urine myoglobin positive.",
+    "assessment": "Neuroleptic malignant syndrome from haloperidol: fever, lead-pipe rigidity, stupor, and unstable pulse and blood pressure within 10 days of a high-potency antipsychotic, with rhabdomyolysis, acute kidney injury, and high potassium. Normal reflexes, no clonus, and no serotonergic drug argue against serotonin syndrome; sweating and drooling argue against anticholinergic toxicity. Malignant catatonia can look the same. Meningitis, encephalitis, and sepsis are not excluded and must be treated until tests are back.",
+    "plan": "1. This is an emergency: resuscitation room now and ICU admission. Stop haloperidol and every dopamine blocker, including metoclopramide and promethazine. Hold benztropine, because it reduces sweating and can worsen heat and confusion. 2. Airway first: saliva is pooling and he is stuporous. Suction, oxygen, head up, nothing by mouth. Intubate early if alertness, oxygen, or breathing worsens; avoid succinylcholine because of the high potassium and muscle breakdown. 3. Cool actively: undress, cold wet sheets or water spray with fans, ice packs, cooled IV fluid, and continuous core temperature until it is below about 38.5C. Acetaminophen does not treat this kind of heat. 4. Isotonic crystalloid IV, adjusted to urine output by catheter, lung exam, and blood pressure, because he passes little urine. ECG at once and cardiac monitor; if there are high-potassium changes, give IV calcium, then insulin with glucose. Call nephrology now; dialysis for potassium, acid, or fluid that does not respond. 5. Rigidity and agitation: lorazepam 1-2 mg IV, repeated by the ICU team with airway monitoring; it also treats catatonia. 6. Severe case, so discuss with ICU and toxicology (Poison Control 1-800-222-1222) today: dantrolene 1-2.5 mg/kg IV, then 1 mg/kg every 6 hours, maximum 10 mg/kg a day; check liver tests and do not combine with verapamil or diltiazem. Bromocriptine 2.5 mg by nasogastric tube 2-3 times daily, raised by 2.5 mg a day up to 45 mg a day, can be added; it can worsen psychosis. Evidence for both is limited. Consider ECT if drugs fail. 7. Do not assume that the fever is only from the drug: blood cultures, lactate, glucose, blood gas, liver tests, INR, drug screen, chest X-ray, and head CT, then lumbar puncture when safe. Start IV antibiotics and acyclovir for possible meningitis or encephalitis until the results are back. 8. Repeat CK, potassium, creatinine, calcium, and temperature every 6 hours at first. Prevent clots, pressure injuries, and aspiration. 9. Find his legal decision-maker and his psychiatrist, get the medication record from the group home, and ask staff about any long-acting injection, which lengthens recovery. Record 'NMS from haloperidol' as a severe drug reaction. 10. Continue bromocriptine or dantrolene about 10 days after recovery, then taper. No antipsychotic for at least 2 weeks after full recovery (at least 6 weeks after a long-acting injection). Then psychiatry restarts a different, lower-potency drug at a low dose, with temperature, stiffness, and CK checks. Until then watch for voices and suicidal thoughts in a supervised setting. Teach staff: fever, stiffness, or confusion on an antipsychotic means stop and call 911."
   },
   "learning_objectives": [
-    "Differentiate Neuroleptic Malignant Syndrome (NMS - lead-pipe rigidity, normal/hyporeflexia, severe hyperthermia, high CK, triggered by dopamine antagonists) from Serotonin Syndrome (myoclonus, hyperreflexia, ocular clonus, GI diarrhea, triggered by serotonergic agents)",
-    "Implement emergency first-line management of NMS: immediate cessation of offending neuroleptics combined with aggressive ICU cooling and IV crystalloid hydration for rhabdomyolysis",
-    "Prescribe specific targeted rescue pharmacological agents for NMS (Dantrolene sodium for muscle relaxation and Bromocriptine/Amantadine for central dopamine restoration)",
-    "Understand the latency and washout periods required before re-challenging with low-dose atypical antipsychotics following recovery from NMS"
+    "Recognize NMS from a caregiver's history of a new antipsychotic, stiffness, fever, and mutism.",
+    "Tell NMS apart from serotonin syndrome, malignant catatonia, anticholinergic toxicity, and meningitis.",
+    "Give the first-hour treatment: stop the drug, protect the airway, cool, give fluids, and treat potassium.",
+    "Explain when and how an antipsychotic can be restarted safely."
   ],
   "teaching": {
     "diagnosis": "Neuroleptic Malignant Syndrome (NMS)",
-    "one_liner": "Psychiatric evaluation for patient presenting with high fever 40.5C, severe 'lead-pipe' muscle rigidity, autonomic instability, and altered mental status 10 days after starting Haloperidol.",
+    "one_liner": "Fever of 40.5C, lead-pipe rigidity, stupor, and CK 24,500 ten days after starting haloperidol: stop the drug, cool, and move to the ICU for NMS.",
     "differentials": [
       "Serotonin syndrome",
       "Malignant catatonia",
@@ -94,8 +99,11 @@
       "Heat stroke"
     ],
     "red_flags": [
-      "Hyperthermia, rigidity, altered consciousness, autonomic instability, or rapidly rising CK",
-      "Hyperkalemia, acute kidney injury, arrhythmia, respiratory compromise, or aspiration risk"
+      "Temperature above 40C with rigidity — start cooling at once",
+      "Potassium 5.6 mEq/L with muscle breakdown — risk of a fatal heart rhythm",
+      "Saliva pooling and falling alertness — aspiration; protect the airway",
+      "Little urine with CK 24,500 U/L — kidney failure from rhabdomyolysis",
+      "Rapid swings in blood pressure and pulse — unstable circulation that needs the ICU"
     ],
     "must_ask": [
       {
@@ -168,6 +176,212 @@
           "before",
           "history"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "178/104",
+      "hr": 138,
+      "rr": 28,
+      "spo2": 94,
+      "temp_c": 40.5
+    },
+    "history": [
+      {
+        "answer": "I work at the group home where he lives. He has a burning high fever, his whole body has gone stiff, and he has stopped talking to us.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever came up fast early this morning, and he has been getting worse over the past 24 hours.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "It was 40.5 when we measured it today, and he has stayed hot the whole time rather than going up and down.",
+        "topic": "Peak temperature and chills"
+      },
+      {
+        "answer": "We gave him acetaminophen earlier today, while he could still swallow, but the fever did not come down at all.",
+        "topic": "Antipyretic response"
+      },
+      {
+        "answer": "He is breathing very fast, but we have not heard any coughing, and he had no sore throat before this.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "He has barely passed any urine today, and he never complained of burning or pain in his sides.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, he has not had any vomiting or diarrhea, and he did not complain of stomach pain.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "His neck is as stiff as the rest of his body. He did not mention a headache before he stopped talking.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "No, we have not seen any rash, insect bites, or swollen joints.",
+        "topic": "Skin lesions and joint pain"
+      },
+      {
+        "answer": "He is drenched in sweat right now, but he did not have night sweats before this, and his weight has been the same.",
+        "topic": "Sweating and weight loss"
+      },
+      {
+        "answer": "No, nobody has noticed any lumps in his neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No, he has not been out of the city, hiking, or around animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No, none of the other residents or staff has a fever or anything like this.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, as far as our records show he has never had chemotherapy, steroids, or anything that weakens the immune system.",
+        "topic": "Immunosuppressive therapy"
+      },
+      {
+        "answer": "There are no heart problems or artificial valves in his records, and he has not been to the dentist recently.",
+        "topic": "Cardiac history and dental procedures"
+      },
+      {
+        "answer": "Ten days ago his psychiatrist started him on daily haloperidol because he was hearing distressing voices.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "He has no partner that we know of, and we have never known him to use street drugs or inject anything.",
+        "topic": "Sexual history and illicit drugs"
+      },
+      {
+        "answer": "We hand him his haloperidol, and he has taken it every day for the past ten days. This only started in the last day.",
+        "topic": "Antipsychotic medication timeline"
+      },
+      {
+        "answer": "The stiffness spread over his whole body and the fever shot up, all within the last 24 hours.",
+        "topic": "Onset of fever and muscle rigidity"
+      },
+      {
+        "answer": "He has been sweating through his clothes and drooling, and when we checked, his pulse was racing.",
+        "topic": "Autonomic instability and sweating"
+      },
+      {
+        "answer": "Yesterday he got slower and slower, and today he just stares and does not answer when we call his name.",
+        "topic": "Mental status change"
+      },
+      {
+        "answer": "No, he has taken other psychiatric medicines before, but he has never had a reaction like this.",
+        "topic": "Prior antipsychotic reactions"
+      },
+      {
+        "answer": "We are terrified that he has a brain infection like meningitis, or a deadly reaction to the new medicine.",
+        "topic": "Concerns about condition"
+      },
+      {
+        "answer": "We want him to get emergency and intensive care right away, to bring the fever down and loosen his muscles.",
+        "topic": "Expectations for treatment"
+      },
+      {
+        "answer": "He was diagnosed with schizophrenia about eight years ago, and he has no other long-term medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He was in a psychiatric hospital once when he was younger, and he has never had surgery.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "He takes haloperidol 10 milligrams and benztropine 1 milligram every day, and no vitamins, herbal remedies, or other pills.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, there are no allergies to medicines, foods, or latex on his record.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, he has never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No, he does not drink alcohol.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "He does not have a job. He lives in our group home, where staff help him every day.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "His file says a maternal aunt had a mental illness. There is nothing about bad reactions to medicines or anesthesia in the family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Stuporous 35-year-old male, mutely staring, drenched in diffuse sweat, with severe generalized muscular rigidity and tachypnea.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 178/104 mmHg, heart rate 138 beats per minute, respiratory rate 28 breaths per minute, body temperature 40.5°C (104.9°F), and oxygen saturation 94% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is stuporous, unresponsive to verbal commands, mute, and staring blankly.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Profuse drooling with saliva pooling in the posterior oropharynx; mucous membranes appear flushed without tonsillar exudates or pharyngeal injection.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable lymphadenopathy in the cervical chains bilaterally.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Marked sinus tachycardia with regular rhythm; normal heart sounds with no murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Rapid, shallow respirations with clear vesicular breath sounds bilaterally; no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is firm and diffusely rigid secondary to generalized muscular hypertonicity, without localized tenderness, guarding, or peritoneal signs.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on gentle percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Severe drenching diaphoresis with hot, flushed skin; no petechiae, purpura, urticaria, or tick-bite eschars.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Profound, uniform 'lead-pipe' muscle rigidity present throughout all four extremities and axial musculature.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ symmetrically without hyperreflexia; no ankle clonus or Babinski sign.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Marked neck stiffness present due to generalized axial rigidity; Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

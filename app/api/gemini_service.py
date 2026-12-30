@@ -40,6 +40,12 @@ DEFAULT_GEMINI_ANALYSIS_MODEL = "gemini-3.5-flash"
 NETWORK_CONNECT_TIMEOUT_S = 15.0
 NETWORK_READ_TIMEOUT_S = 60.0
 AUDIO_READ_TIMEOUT_S = 120.0
+#: A whole recorded conversation (the Korean CPX peer mode transcribes up to
+#: ~15 minutes) needs far longer to come back than a pronunciation verdict.
+LONG_FORM_AUDIO_READ_TIMEOUT_S = 300.0
+#: …and far more output: 16,384 tokens instead of the 4,096 a verdict gets.
+LONG_FORM_MAX_OUTPUT_TOKENS = 16_384
+AUDIO_MAX_OUTPUT_TOKENS = 4096
 AUDIO_MIN_READ_TIMEOUT_S = 5.0
 AUDIO_CONNECT_TIMEOUT_S = 30.0
 
@@ -482,6 +488,7 @@ def generate_content_with_audio_parts(
     prompt: str,
     response_schema: dict | None = None,
     read_timeout_s: float | None = None,
+    long_form: bool = False,
 ) -> str:
     """JSON-mode request with ordered, labelled audio parts.
 
@@ -494,13 +501,20 @@ def generate_content_with_audio_parts(
     is the only thing that can. Callers running under a deadline (pronunciation
     analysis) pass what they have left so one slow round-trip cannot overrun it
     by the full default.
+
+    ``long_form`` is for a whole recorded conversation rather than a clip: the
+    read timeout becomes :data:`LONG_FORM_AUDIO_READ_TIMEOUT_S` (``read_timeout_s``
+    is then ignored, as in Kotlin) and the output cap
+    :data:`LONG_FORM_MAX_OUTPUT_TOKENS`. See :func:`transcribe_long_recording`.
     """
     _require_key(api_key)
     if not audio_parts:
         raise ValueError("At least one audio part is required.")
 
     normalized_model = normalize_gemini_analysis_model(model)
-    if read_timeout_s is None:
+    if long_form:
+        timeout = LONG_FORM_AUDIO_READ_TIMEOUT_S
+    elif read_timeout_s is None:
         timeout = AUDIO_READ_TIMEOUT_S
     else:
         timeout = min(max(read_timeout_s, AUDIO_MIN_READ_TIMEOUT_S), AUDIO_READ_TIMEOUT_S)
@@ -518,7 +532,7 @@ def generate_content_with_audio_parts(
 
     generation_config: dict = {
         "responseMimeType": "application/json",
-        "maxOutputTokens": 4096,
+        "maxOutputTokens": LONG_FORM_MAX_OUTPUT_TOKENS if long_form else AUDIO_MAX_OUTPUT_TOKENS,
         "temperature": 0.1,
     }
     if response_schema is not None:
@@ -547,6 +561,38 @@ def generate_content_with_audio_parts(
     if text is None:
         raise errors.unexpected_response("Gemini")
     return text
+
+
+def transcribe_long_recording(
+    api_key: str,
+    model: str,
+    audio: bytes,
+    mime_type: str,
+    prompt: str,
+    response_schema: dict | None = None,
+) -> str:
+    """Transcribe one long recording with Gemini and return the model's JSON text.
+
+    The desktop's name for Android's
+    ``GeminiService.generateContentWithAudioParts(..., longForm = true)`` as the
+    Korean CPX peer mode calls it: a single unlabelled audio part, the caller's
+    transcription ``prompt``, an optional structured-output ``response_schema``,
+    a 300-second read timeout and a 16,384-token output cap. ``audio`` is the
+    recording's bytes and ``mime_type`` its container type (e.g. ``audio/wav``,
+    ``audio/mp4``); raw PCM is WAV-wrapped exactly as for every other audio call.
+
+    Blocking — call it off the tkinter thread. Raises ``ValueError`` for a blank
+    key and the usual :mod:`app.api.errors` failures otherwise; the model named
+    is tried once, with no fallback chain, as on Android.
+    """
+    return generate_content_with_audio_parts(
+        api_key=api_key,
+        model=model,
+        audio_parts=[InlineAudioPart(audio=audio, mime_type=mime_type)],
+        prompt=prompt,
+        response_schema=response_schema,
+        long_form=True,
+    )
 
 
 # ── text-to-speech ───────────────────────────────────────────────────────────

@@ -7,10 +7,10 @@
   "age": 56,
   "gender": "female",
   "chief_complaint": "sudden sharp flank pain radiating to groin with hematuria",
-  "hpi_details": "A 56-year-old female presents to the clinic with sudden sharp flank pain radiating to groin with hematuria. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 56-year-old female presents with severe left flank pain that started suddenly 4 hours ago. It comes in waves, 8-9 out of 10, moves to the left groin, and she cannot find a comfortable position. She saw pink, bloody urine and has nausea, slight pain on urination, and more frequent urination. She denies fever, chills, vomiting, dizziness, or a previous stone. Two ibuprofen tablets one hour ago did not help.",
   "ideas": "thinks it might be a kidney stone, since her father has had them before",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "She is worried the blood in her urine could be cancer like her older sister had.",
+  "expectations": "She hopes to receive a strong painkiller right away so she can get through the day without agony.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -29,37 +29,39 @@
   "clinical_knowledge": {
     "topic": "Nephrolithiasis (Kidney Stone) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Nephrolithiasis (Kidney Stone) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes analgesia, adequate hydration, and selective use of alpha-blocker therapy (tamsulosin) for an appropriately sized distal ureteral stone to aid passage, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Ureteral colic is sudden, severe pain in waves from flank to groin in a patient who cannot lie still. Peritonitis makes patients lie still.",
+      "Non-contrast CT shows stone size, position, and hydronephrosis. Ultrasound is the first test in pregnancy and in young patients.",
+      "Stone size and position predict passage: about 90% pass when smaller than 6 mm and about 59% when larger.",
+      "A blocked kidney with infection needs drainage within hours; antibiotics alone are not enough."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden sharp flank pain radiating to groin with hematuria",
-      "Key HPI features: A 56-year-old female presents to the clinic with sudden sharp flank pain radiating to groin with hematuria. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+      "Key HPI features: A 56-year-old female presents with severe left flank pain that started suddenly 4 hours ago. It comes in waves, 8-9 out of 10, moves to the left groin, and she cannot find a comfortable position. She saw pink, bloody urine and has nausea, slight pain on urination, and more frequent urination. She denies fever, chills, vomiting, dizziness, or a previous stone. Two ibuprofen tablets one hour ago did not help.",
       "Objective/Exam findings: Vitals: BP 138/86, HR 96, afebrile; patient restless and unable to find a comfortable position. Left costovertebral angle tenderness; abdomen soft without rebound or guarding. Labs: Urinalysis with microscopic/gross hematuria, no pyuria or nitrites. Non-contrast CT KUB: 6mm left distal ureteral stone with mild hydronephrosis. Basic metabolic panel and white count normal.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Nephrolithiasis (Kidney Stone).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pyelonephritis without completing a comprehensive diagnostic workup."
+      "\"Drinking a lot of water flushes the stone out.\" Extra fluid does not speed passage; it helps to prevent the next stone.",
+      "\"A person with stones should avoid calcium.\" Low dietary calcium raises oxalate absorption and stone risk.",
+      "\"No blood in the urine excludes a stone.\" Some patients with a ureteral stone have normal urinalysis."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever with flank pain — suggests an infected obstructing stone, a urologic emergency."
+      "Sending home a patient with a ureteral stone and fever.",
+      "Giving ketorolac on top of recent ibuprofen, or any NSAID in kidney impairment.",
+      "Missing a leaking abdominal aortic aneurysm in an older patient with first-time flank pain.",
+      "Blaming visible blood on the stone and never checking that it clears."
     ],
     "management_principles": [
-      "Assess for infection, solitary kidney, or renal impairment that would require urgent urologic evaluation",
-      "Provide NSAID analgesia (e.g., ketorolac) when safe, encourage adequate hydration, and consider tamsulosin for an appropriately sized distal ureteral stone to aid passage",
-      "Strain urine for stone analysis, arrange follow-up imaging, and counsel on dietary/fluid modification to reduce recurrence"
+      "Fast pain relief: an NSAID if none was taken recently, otherwise acetaminophen with an opioid.",
+      "Exclude infection, a single kidney, and kidney impairment.",
+      "Tamsulosin 0.4 mg daily for a 5-10 mm distal stone, after discussing its limited benefit.",
+      "Urology and imaging within 14 days; removal if not passed in 4-6 weeks.",
+      "Stone analysis, 2.5-3 L of fluid a day, and repeat urinalysis."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Stones larger than 10 mm rarely pass and are referred for removal at once.",
+      "In pregnancy use ultrasound, avoid NSAIDs, and call obstetrics and urology.",
+      "With an eGFR below 60, avoid NSAIDs and use acetaminophen and a suitable opioid."
     ],
     "source_refs": [
       {
@@ -69,26 +71,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: sudden sharp flank pain radiating to groin with hematuria\n\nA 56-year-old female presents with sudden-onset severe left flank pain radiating to the groin, associated with visible blood in the urine and nausea. Reports restlessness and being unable to find a comfortable position. Denies fever or chills.",
+    "subjective": "56F with sudden severe left flank pain for 4 hours, in waves, 8-9/10, moving to the left groin, with visible blood in the urine, nausea, slight dysuria, and frequency. Cannot sit still. No fever, chills, vomiting, or dizziness. Took two ibuprofen tablets one hour ago without relief. No previous stones; as far as she knows she has two kidneys. Father had recurrent stones; sister died of a urinary tract cancer. Menopause 5 years ago. Fears cancer and asks for strong pain relief now.",
     "objective": "Vitals: BP 138/86, HR 96, afebrile; patient restless and unable to find a comfortable position. Left costovertebral angle tenderness; abdomen soft without rebound or guarding. Labs: Urinalysis with microscopic/gross hematuria, no pyuria or nitrites. Non-contrast CT KUB: 6mm left distal ureteral stone with mild hydronephrosis. Basic metabolic panel and white count normal.",
-    "assessment": "Acute nephrolithiasis (likely calcium oxalate stone) causing left ureteral colic, with an obstructing 6mm distal ureteral stone on CT and no evidence of infection.",
-    "plan": "Assess for infection, solitary kidney, renal impairment, and uncontrolled symptoms, which require urgent urologic evaluation. Provide NSAID analgesia when safe and encourage normal hydration. Consider tamsulosin selectively for an appropriate distal ureteral stone rather than routinely; strain recovered stones for analysis and arrange imaging/follow-up."
+    "assessment": "Left ureteral colic from a 6 mm distal ureteral stone with mild hydronephrosis on CT. There is no sign of infection, and kidney function is normal, so she can be treated without surgery at first if pain is controlled. Stone type is unknown until it is analyzed. The stone explains the blood, but visible blood at age 56 and her sister's cancer mean that the blood must be shown to clear.",
+    "plan": "1. Pain relief now, before anything else. She took ibuprofen one hour ago, so give acetaminophen 1 g IV plus morphine 4 mg IV, repeated after 10-15 minutes if needed. When her next ibuprofen dose would be due, use one NSAID only: ketorolac 15-30 mg IV once, then ibuprofen 600 mg by mouth every 6-8 hours with food for up to 5 days. Her kidney function is normal. 2. Ondansetron 4 mg IV for nausea. Drink normally; extra IV fluid does not push the stone out. 3. Urine culture today, because an infected blocked kidney is the main danger. 4. Tamsulosin 0.4 mg once daily for up to 4 weeks. Explain that it may help stones of 5-10 mm in the lower ureter but that trial results conflict, and that it can cause dizziness on standing. 5. Strain all urine and bring any stone for analysis. 6. Discharge when pain is controlled by tablets and she can drink. Tell her that about 9 in 10 stones smaller than 6 mm pass, and fewer (about 6 in 10) above 6 mm; hers is at the limit. 7. Urology visit and repeat imaging within 14 days. Stone removal by ureteroscopy or shock waves if it has not passed in 4-6 weeks, or earlier for repeated pain or worse hydronephrosis. 8. Same-day urology call and admission for fever or chills, no urine, a single kidney, rising creatinine, or pain or vomiting that tablets cannot control. For fever with a blocked kidney: cultures, IV antibiotics, and urgent drainage with a ureteral stent or nephrostomy. 9. Blood in the urine: tell her that CT showed a stone that explains it. Repeat urinalysis after the stone has passed. If blood remains, urology does cystoscopy. Ask which cancer her sister had and at what age, and about colon or uterine cancer in relatives (Lynch syndrome); urology uses this to decide on cystoscopy earlier. 10. Prevention: 2.5-3 L of fluid a day, normal calcium in food, less salt and animal protein. Check serum calcium and uric acid; 24-hour urine tests by urology because of her family history."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Nephrolithiasis",
-    "Select appropriate diagnostic workup for Nephrolithiasis",
-    "Implement evidence-based management plan: Hydration, NSAIDs, Tamsulosin, strain urine for stone analysis"
+    "Recognize ureteral colic and use CT to find stone size, position, and obstruction",
+    "Exclude infection, a single kidney, and kidney impairment before discharge",
+    "Treat pain, arrange urology follow-up, and explain how blood in the urine will be rechecked"
   ],
   "teaching": {
     "diagnosis": "Nephrolithiasis (Kidney Stone)",
-    "one_liner": "A calcium oxalate or uric acid stone forms in the kidney and becomes lodged in the ureter, causing sudden severe colicky flank pain radiating to the groin with visible blood in the urine.",
+    "one_liner": "A stone that formed in the kidney gets stuck in the ureter and causes sudden, severe flank pain in waves that moves to the groin, often with blood in the urine.",
     "differentials": [
       "Pyelonephritis",
-      "Appendicitis (right-sided)",
+      "Abdominal aortic aneurysm (leaking)",
       "Ovarian torsion (in females)"
     ],
     "red_flags": [
-      "Fever with flank pain — suggests an infected obstructing stone, a urologic emergency"
+      "Fever or chills with flank pain — infected blocked kidney; needs urgent drainage",
+      "No urine, or a single kidney — complete obstruction and kidney failure",
+      "Pain or vomiting not controlled by tablets — admission",
+      "Dizziness or a pulsating abdominal mass — ruptured aortic aneurysm"
     ],
     "must_ask": [
       {
@@ -126,6 +131,197 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/86",
+      "hr": 96,
+      "rr": 18,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Doctor, I suddenly got this excruciating sharp pain in my left flank earlier today, and when I went to the bathroom, my urine was visibly pink and bloody.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The pain hit me completely out of the blue about four hours ago while I was at my desk, and it quickly became intense.",
+        "topic": "Onset and timing"
+      },
+      {
+        "answer": "It started deep in my left side and back, and then it began traveling down toward my lower belly and left groin.",
+        "topic": "Pain location and shift"
+      },
+      {
+        "answer": "Yes, it radiates down from my left flank directly into my left groin and lower abdomen.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It is an intense, sharp, stabbing pain that comes in severe waves, making it impossible to sit still.",
+        "topic": "Character of pain"
+      },
+      {
+        "answer": "It is an eight or nine out of ten. It keeps pulsing and cramping in waves of severe intensity.",
+        "topic": "Severity and progression"
+      },
+      {
+        "answer": "Nothing makes it better, no matter how I sit or lie down. Moving around does not help either, but I just cannot stay still.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I have never experienced pain like this in my life.",
+        "topic": "Prior similar episodes"
+      },
+      {
+        "answer": "I have felt really nauseated since the pain started, but I have not actually thrown up.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My bowels have been normal, with no diarrhea, constipation, or blood in my stool. I can still pass gas normally.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "No, I have not had any fever or chills.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my skin and eyes look normal to me, and my stool has its usual brown color.",
+        "topic": "Jaundice and pale stool"
+      },
+      {
+        "answer": "I noticed red, pinkish blood in my urine when I went earlier. It hurts slightly when I urinate, and I feel like I need to go more often.",
+        "topic": "Urinary symptoms and hematuria"
+      },
+      {
+        "answer": "No, I have not felt faint, lightheaded, or dizzy at all.",
+        "topic": "Dizziness or fainting"
+      },
+      {
+        "answer": "No, there is definitely no vaginal bleeding or unusual vaginal discharge.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "No chest pain, palpitations, or trouble catching my breath.",
+        "topic": "Chest pain and shortness of breath"
+      },
+      {
+        "answer": "I just had a light salad with grilled chicken for lunch, nothing greasy or unusual, and I have not had any alcohol today.",
+        "topic": "Recent meals and alcohol"
+      },
+      {
+        "answer": "I took two ibuprofen tablets about an hour ago when the pain became unbearable, but they did not help at all.",
+        "topic": "NSAIDs or pain medications"
+      },
+      {
+        "answer": "No, I have never had heart rhythm issues, blood clots, or vascular diseases.",
+        "topic": "Heart disease and arrhythmia"
+      },
+      {
+        "answer": "I have never had kidney stones before, and I have two normal kidneys as far as I know. My father used to get stones.",
+        "topic": "Personal history of kidney stones"
+      },
+      {
+        "answer": "I am wondering if this could be a kidney stone, because my dad used to describe having pain just like this.",
+        "topic": "Patient thoughts and ideas"
+      },
+      {
+        "answer": "Seeing blood in my urine really terrified me because my sister passed away from cancer that started in her urinary tract.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I just desperately need something strong to take away this unbearable pain so I can stand up straight again.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or been admitted to the hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications or regular daily supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine on weekends with dinner, maybe once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my husband. My job is mostly sedentary.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had recurring kidney stones. My sister died of a cancer that started in her urinary tract. There is no kidney failure or heart disease in the family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through menopause five years ago and have not had a period since, so there is no possibility of pregnancy.",
+        "topic": "Menstrual and reproductive history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient appears distressed, visibly uncomfortable, and is continuously shifting and pacing to find a comfortable position.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 138/86 mmHg, pulse 96 beats per minute, respiratory rate 18 breaths per minute, temperature 36.8 degrees Celsius, and oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat with no surgical scars, distension, visible peristalsis, or skin discoloration.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal bowel sounds are present across all four quadrants with no vascular bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft with no palpable masses or localized tenderness on light and deep palpation.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No rebound tenderness or involuntary abdominal wall guarding is elicited.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy sign without inspiratory arrest during right upper quadrant palpation.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness at McBurney point; negative psoas and obturator signs.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tenderness elicited on gentle percussion over the left costovertebral angle; no tenderness on the right side.",
+        "maneuver": "cva_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal external female genitalia with no cervical motion tenderness or adnexal mass.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
       }
     ]
   }

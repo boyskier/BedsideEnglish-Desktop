@@ -7,13 +7,13 @@
   "age": 0,
   "gender": "female",
   "chief_complaint": "tachypnea and grunting immediately after elective Cesarean delivery without labor in full-term infant",
-  "hpi_details": "2-hour-old term infant born via elective C-section without labor, presenting with respiratory rate 75 and mild grunting shortly after birth.",
-  "ideas": "thinks this is related to transient tachypnea of the newborn ttn",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "No significant chronic medical history",
-  "medications": "None",
-  "social_hx": "Pediatric age-appropriate social history",
+  "hpi_details": "2-hour-old girl, born at 39 weeks and 2 days by planned Cesarean section without labor, 3.3 kg, Apgar scores 8 and 9. Fast breathing and soft grunting began within minutes of birth and have not changed. Her lips and tongue stayed pink; her fingers and toes were blue at first. She moves and cries normally. No cough, fever, or pauses in breathing. She has not been fed because she breathes too fast. The amniotic fluid was clear, the membranes were opened at surgery, the group B strep test was negative, and her mother had no fever or infection. Prenatal scans were normal.",
+  "ideas": "She thinks her baby has leftover fluid in her lungs because she was delivered quickly by Cesarean section without going through labor.",
+  "concerns": "She is worried that her baby has a severe lung defect and will be taken away to the neonatal intensive care unit.",
+  "expectations": "She hopes the doctor can check her breathing, give her a little oxygen if needed, and confirm she can stay in the room by her bedside.",
+  "pmh": "Born at 39 weeks and 2 days by planned Cesarean section, 3.3 kg, Apgar scores 8 and 9. Mother's group B strep test negative, no fever, membranes opened at surgery. Normal prenatal scans",
+  "medications": "Vitamin K injection and antibiotic eye ointment after birth",
+  "social_hx": "In the newborn unit with her parents. No smoke, alcohol, or drugs at home. No family history of heart or lung disease in newborns",
   "investigation_events": [{
     "id": "newborn_tachypnea_radiograph",
     "title": "Chest radiograph for persistent newborn tachypnea",
@@ -22,40 +22,40 @@
     "results": [{"id": "chest_radiograph", "test": "Chest radiograph", "value": "Hyperinflation with prominent perihilar interstitial markings and fluid in the interlobar fissures; no focal air-space consolidation", "flag": "abnormal"}]
   }],
   "clinical_knowledge": {
-    "topic": "Transient tachypnea of the newborn (TTN) evaluation and management",
+    "topic": "Suspected transient tachypnea of the newborn (TTN) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Transient tachypnea of the newborn (TTN) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes supportive respiratory care with close monitoring while excluding pneumonia, RDS, and congenital heart disease, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Before birth the lungs are full of fluid. Labor starts its removal. After a Cesarean section without labor, more fluid stays and the baby breathes fast.",
+      "TTN starts within minutes to 2 hours of birth and gets better within 1-3 days. Breathing above 60 a minute with mild retractions is typical.",
+      "Typical X-ray: overinflated lungs, streaks around the hila, and fluid in the fissures.",
+      "It is a diagnosis of exclusion. Early pneumonia, sepsis, and heart disease can look the same in the first hours."
     ],
     "diagnostic_clues": [
       "Chief Complaint: tachypnea and grunting immediately after elective Cesarean delivery without labor in full-term infant",
-      "Key HPI features: 2-hour-old term infant born via elective C-section without labor, presenting with respiratory rate 75 and mild grunting shortly after birth.",
-      "Objective/Exam findings: RR 75-80 with mild subcostal/intercostal retractions, grunting, and nasal flaring. Oxygen saturation 90-93% on room air, improving with blow-by oxygen. Breath sounds clear bilaterally, no crackles. Heart sounds normal, no murmur. Well-perfused, capillary refill under 2 seconds.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Key HPI features: 2-hour-old girl, born at 39 weeks and 2 days by planned Cesarean section without labor, 3.3 kg, Apgar scores 8 and 9. Fast breathing and soft grunting began within minutes of birth and have not changed. Her lips and tongue stayed pink; her fingers and toes were blue at first. She moves and cries normally. No cough, fever, or pauses in breathing. She has not been fed because she breathes too fast. The amniotic fluid was clear, the membranes were opened at surgery, the group B strep test was negative, and her mother had no fever or infection. Prenatal scans were normal.",
+      "Objective/Exam findings: Temp 36.8C, HR 148, RR 76, BP 64/40, SpO2 91% on room air, 98% with blow-by oxygen. Alert, good cry, mild nasal flaring, grunting, and mild intercostal and subcostal retractions. Lungs clear with equal air entry. No murmur; arm and leg pulses strong and equal. Pink, capillary refill under 2 seconds. Belly soft. Chest X-ray: overinflated lungs, streaky markings around the hila, fluid in the fissures, no consolidation.",
+      "Relevant background/PMH: Born at 39 weeks and 2 days by planned Cesarean section, 3.3 kg, Apgar scores 8 and 9. Mother's group B strep test negative, no fever, membranes opened at surgery. Normal prenatal scans"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Transient tachypnea of the newborn (TTN).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Neonatal pneumonia without completing a comprehensive diagnostic workup."
+      "'Every fast-breathing newborn needs antibiotics.' With no infection risk and a mild, improving course, culture and close observation are enough.",
+      "'TTN is harmless, so she can stay in the room without monitoring.' A baby who grunts and has SpO2 of 91% needs continuous monitoring.",
+      "'She should drink to get her strength back.' Drinking while breathing faster than 60 a minute can cause aspiration."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Persistent or worsening respiratory distress beyond 24-48 hours would suggest an alternate diagnosis."
+      "Bottle or breast feeding at a breathing rate of 76 a minute: milk can enter the lungs.",
+      "Holding on to 'TTN' when she gets worse or still breathes fast after 72 hours: pneumonia, sepsis, or heart disease is missed.",
+      "Giving oxygen without an SpO2 limit: too much oxygen harms newborns and can hide a heart defect.",
+      "Forgetting glucose in a baby who is not fed and works hard to breathe."
     ],
     "management_principles": [
-      "Provide supportive respiratory care (supplemental oxygen or nasal CPAP) titrated to maintain adequate oxygen saturation",
-      "Obtain a chest radiograph and consider CBC/blood cultures with a low threshold for empiric antibiotics if neonatal pneumonia or sepsis cannot be confidently excluded",
-      "Monitor respiratory rate, work of breathing, and feeding tolerance closely in a special care nursery; most cases resolve within 24-72 hours",
-      "Reassess for an alternate diagnosis (pneumonia, RDS, congenital heart disease, persistent pulmonary hypertension) if distress persists or worsens beyond 48-72 hours."
+      "Support breathing: oxygen to SpO2 90-95%, then nasal CPAP if work of breathing continues.",
+      "Feed by breathing rate: by mouth below 60, by tube between 60 and 80 when stable, IV fluids above 80.",
+      "X-ray, CBC, and blood culture early; antibiotics when risk factors or the course suggest infection.",
+      "Set a time limit: no clear improvement in 24 hours or no recovery in 72 hours means a new search for the cause."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A preterm baby with grunting and a ground-glass X-ray has respiratory distress syndrome and may need surfactant.",
+      "Meconium in the fluid, long-ruptured membranes, maternal fever, or a positive group B strep test lower the limit for antibiotics.",
+      "Low SpO2 that does not rise in oxygen points to a heart defect or high lung pressure, not to TTN."
     ],
     "source_refs": [
       {
@@ -65,27 +65,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "2-hour-old term female infant born via elective C-section without labor, presenting with respiratory rate 75 and mild grunting shortly after birth.",
-    "objective": "RR 75-80 with mild subcostal/intercostal retractions, grunting, and nasal flaring. Oxygen saturation 90-93% on room air, improving with blow-by oxygen. Breath sounds clear bilaterally, no crackles. Heart sounds normal, no murmur. Well-perfused, capillary refill under 2 seconds.",
-    "assessment": "Findings consistent with transient tachypnea of the newborn, most likely related to delayed clearance of fetal lung fluid after elective Cesarean delivery without labor; pneumonia, RDS, and congenital heart disease should be excluded.",
-    "plan": "Provide supportive respiratory care (supplemental oxygen or nasal CPAP as needed), monitor closely in a special care nursery, and obtain a chest radiograph with a low threshold for CBC/blood cultures and empiric antibiotics if pneumonia or sepsis cannot be confidently excluded. Reassess frequently; symptoms typically resolve within 24-72 hours, and persistence beyond that should prompt evaluation for an alternate diagnosis."
+    "subjective": "2-hour-old term girl with fast breathing and grunting since the first minutes after a planned Cesarean section without labor. Pink, active, not fed yet. No infection risk: group B strep negative, membranes opened at surgery, no maternal fever, clear fluid. Her mother fears a heart or lung defect and separation, and hopes to keep her in the room.",
+    "objective": "Temp 36.8C, HR 148, RR 76, BP 64/40, SpO2 91% on room air, 98% with blow-by oxygen. Alert, good cry, mild nasal flaring, grunting, and mild intercostal and subcostal retractions. Lungs clear with equal air entry. No murmur; arm and leg pulses strong and equal. Pink, capillary refill under 2 seconds. Belly soft. Chest X-ray: overinflated lungs, streaky markings around the hila, fluid in the fissures, no consolidation.",
+    "assessment": "Suspected transient tachypnea of the newborn: a term girl born without labor, breathing fast from the first minutes, with clear lungs, a quick answer to a little oxygen, and an X-ray with fluid in the fissures. The diagnosis is certain only when she recovers within 1-3 days. Infection is unlikely (no risk factors) but looks the same at the start. Respiratory distress syndrome is unlikely at 39 weeks and does not fit the X-ray. Equal pulses and no murmur make heart disease less likely.",
+    "plan": "1. Move her to the special care nursery now, with continuous SpO2, heart rate, and breathing. Keep her warm. Score her breathing every hour. 2. Oxygen by nasal cannula or hood, adjusted to SpO2 90-95%; not more than she needs. Because she grunts and has retractions, start nasal CPAP at 5-6 cmH2O if this does not settle quickly or her oxygen need rises. 3. No breast or bottle while she breathes faster than 60 a minute: she could choke. Milk by feeding tube once she is stable and below 80; above that, IV 10% dextrose at the day-1 maintenance rate. Check glucose now and before feedings, and help her mother to pump milk. 4. CBC and blood culture now; blood gas if she needs CPAP or more oxygen. No antibiotics at first, because she has no infection risk and looks well apart from her breathing. 5. Start ampicillin plus gentamicin at newborn doses after the culture if she gets worse, has fever or low temperature, becomes sleepy, or is not clearly better after some hours. Stop them if the culture stays negative and she is well. 6. Compare SpO2 in the right hand and a foot. A difference, SpO2 that stays low in oxygen, weak leg pulses, or a murmur: call the neonatologist and order an echocardiogram. 7. Call the neonatologist at once for a rising oxygen need, pauses in breathing, or tiring. No albuterol, steroid, or diuretic: they do not shorten TTN. 8. Expect clear improvement within 24 hours and recovery within 72 hours. If not, repeat the X-ray and look for pneumonia, a heart defect, or high lung pressure. 9. Tell the parents that she needs closer watching than the room allows, that they can visit and hold her skin to skin when she is stable, and that most babies recover without lasting harm. Home when she breathes normally without oxygen and feeds well; pediatrician 1-3 days later."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Transient Tachypnea of the Newborn TTN",
-    "Formulate prioritized differential diagnosis for tachypnea and grunting immediately after elective Cesarean delivery without labor in full-term infant",
-    "Select appropriate imaging and labs (chest radiograph, CBC/blood culture) to exclude pneumonia and sepsis in a tachypneic newborn",
-    "Implement evidence-based acute and long-term management strategies"
+    "Ask a mother about labor, membranes, infection risk, and when the fast breathing began",
+    "Recognize the signs of breathing distress in a newborn and the typical X-ray of TTN",
+    "Give oxygen, feeding, and fluid orders by SpO2 and breathing rate, with clear limits for escalation",
+    "Explain monitoring in the nursery kindly to a mother who fears separation"
   ],
   "teaching": {
-    "diagnosis": "Transient tachypnea of the newborn (TTN)",
-    "one_liner": "2-hour-old term infant born via elective C-section without labor, with tachypnea and mild grunting.",
+    "diagnosis": "Suspected transient tachypnea of the newborn (TTN)",
+    "one_liner": "2-hour-old term girl, born by planned Cesarean section without labor, with RR 76, grunting, and fluid in the lung fissures; expected to recover within 72 hours.",
     "differentials": [
-      "Neonatal pneumonia",
-      "Respiratory distress syndrome (more common in preterm)",
-      "Congenital heart disease"
+      "Newborn pneumonia or sepsis (risk factors, worse with time, unstable temperature)",
+      "Respiratory distress syndrome (preterm, ground-glass X-ray)",
+      "Congenital heart disease (low SpO2 in spite of oxygen, murmur, weak leg pulses)",
+      "Pneumothorax (sudden start, unequal breath sounds)",
+      "Persistent pulmonary hypertension (SpO2 lower in the foot than in the right hand)"
     ],
     "red_flags": [
-      "Persistent or worsening respiratory distress beyond 24-48 hours would suggest an alternate diagnosis"
+      "Worse breathing or a rising oxygen need — not simple TTN; call the neonatologist",
+      "Fast breathing beyond 72 hours — look for pneumonia or heart disease",
+      "Pauses in breathing, or a limp or sleepy baby — tiring or sepsis",
+      "SpO2 that stays low in oxygen — heart defect or high lung pressure",
+      "Fever or low temperature — infection; culture and antibiotics"
     ],
     "must_ask": [
       {
@@ -122,7 +128,7 @@
       },
       {
         "objective": "Reassure about the expected time course",
-        "say": "This condition typically improves within 24 to 48 hours as extra fluid clears from her lungs.",
+        "say": "This usually gets better within one to three days, as the extra fluid leaves her lungs. If it does not, we will look for another cause.",
         "domains": [
           "expectations"
         ],
@@ -133,7 +139,7 @@
       },
       {
         "objective": "Explain the supportive CPAP treatment",
-        "say": "We'll support her breathing with gentle nasal pressure support (CPAP) until this resolves on its own.",
+        "say": "We will give her a little oxygen. If she still works hard to breathe, soft air pressure through her nose, called CPAP, will help until the fluid is gone.",
         "domains": [
           "expectations"
         ],
@@ -141,6 +147,185 @@
           "nasal CPAP",
           "supportive care"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "64/40",
+      "hr": 148,
+      "rr": 76,
+      "spo2": 91,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "She was born just two hours ago, and the nurses noticed she was breathing very fast and making little grunting noises right away.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Her rapid breathing started right after delivery, within her first few minutes of life, and has stayed fast ever since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "She breathes fast even while resting quietly in the warmer, panting like she is running a race without any break.",
+        "topic": "Breathing difficulty at rest"
+      },
+      {
+        "answer": "She breathes rapidly and continuously, without pausing or gasping, and she grunts softly every few breaths.",
+        "topic": "Breathing pattern and grunting"
+      },
+      {
+        "answer": "She was delivered by scheduled elective Cesarean section at thirty-nine weeks without any labor or contractions beforehand.",
+        "topic": "Delivery mode and labor"
+      },
+      {
+        "answer": "We have held off on breastfeeding or bottle feeding because she is breathing too fast, and the nurses told us feeding might cause her to choke.",
+        "topic": "Feeding ability"
+      },
+      {
+        "answer": "No, she is not wheezing or making high-pitched whistling sounds, just rapid panting and that soft grunting sound when she breathes out.",
+        "topic": "Wheezing or whistling sounds"
+      },
+      {
+        "answer": "No, she does not have a cough, runny nose, or fever at all.",
+        "topic": "Cough, sputum, or fever"
+      },
+      {
+        "answer": "Her lips and tongue look pink, though her fingers and toes were slightly blue right after birth before turning pink under blow-by oxygen.",
+        "topic": "Cyanosis or color change"
+      },
+      {
+        "answer": "She does not look limp or floppy; she moves her arms and legs normally and cries when handled.",
+        "topic": "Lethargy and activity level"
+      },
+      {
+        "answer": "No, there has been no blood from her mouth or nose.",
+        "topic": "Bloody secretions"
+      },
+      {
+        "answer": "No, her legs, face, and belly look completely normal with no swelling.",
+        "topic": "Swelling or puffiness"
+      },
+      {
+        "answer": "I wondered if she still has birth fluid trapped in her chest because she was born by C-section and didn't get squeezed through the birth canal.",
+        "topic": "Parent's thoughts on cause"
+      },
+      {
+        "answer": "I'm really worried that there is something wrong with her heart or lungs and that you'll have to take her away to the intensive care unit.",
+        "topic": "Parent's main concern"
+      },
+      {
+        "answer": "I'm hoping you can check her breathing, give her a little oxygen, and let me keep her here in my room with me.",
+        "topic": "Expectations of care"
+      },
+      {
+        "answer": "All prenatal ultrasound scans and maternal lab screenings were completely normal throughout the pregnancy.",
+        "topic": "Prenatal care and ultrasound findings"
+      },
+      {
+        "answer": "The membranes were ruptured surgically during the C-section, and the amniotic fluid was completely clear with no meconium or foul odor.",
+        "topic": "Amniotic fluid and membranes"
+      },
+      {
+        "answer": "No, I had no fever, chills, or urinary infection, and my water did not break early.",
+        "topic": "Maternal infections or fever"
+      },
+      {
+        "answer": "Maternal Group B Strep screening done at thirty-six weeks was negative.",
+        "topic": "Group B Streptococcus status"
+      },
+      {
+        "answer": "She was born at thirty-nine weeks and two days gestation weighing three point three kilograms, which is right at the fiftieth percentile.",
+        "topic": "Birth weight and gestational age"
+      },
+      {
+        "answer": "Her Apgar scores were eight at one minute and nine at five minutes.",
+        "topic": "Apgar scores"
+      },
+      {
+        "answer": "She has no known chronic illnesses or congenital conditions discovered during pregnancy or at delivery.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "Aside from the Cesarean delivery two hours ago, she has had no procedures or surgeries.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "She has not received any medications yet, only standard eye ointment and vitamin K right after birth.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No maternal medications were taken during pregnancy other than prenatal vitamins and iron supplements.",
+        "topic": "Maternal medications"
+      },
+      {
+        "answer": "There are no known drug allergies.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "No one smokes at home, and neither parent has ever used tobacco or electronic cigarettes.",
+        "topic": "Parental smoking"
+      },
+      {
+        "answer": "Neither parent uses alcohol or recreational drugs.",
+        "topic": "Parental alcohol or drug use"
+      },
+      {
+        "answer": "There is no family history of neonatal lung diseases, congenital heart anomalies, or early infant deaths.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 36.8°C, heart rate 148 beats per minute, respiratory rate 76 breaths per minute, blood pressure 64/40 mmHg, and oxygen saturation 91% on room air improving to 98% on low-flow blow-by oxygen.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Full-term newborn infant lying in the warmer, alert, displaying tachypnea, mild intercostal and subcostal retractions, intermittent expiratory grunting, and mild nasal flaring without central cyanosis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Nares patent bilaterally with visible intermittent nasal flaring; oral mucosa is pink and moist with no secretions or clefts.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest rise with mild subcostal and intercostal retractions; no clavicular fracture, deformity, or subcutaneous emphysema on palpation.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral breath sounds are clear and symmetric with good air entry throughout all lung fields, with no crackles, wheezes, or stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal S1 and S2 with regular rate and rhythm, no murmurs, gallops, or clicks heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, with a normal clamp-sealed umbilical cord and no palpable organomegaly or masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Pink throughout with mild acrocyanosis, no central cyanosis, warm skin, and brisk capillary refill under 2 seconds.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral brachial and femoral pulses are strong, equal, and symmetric with no delay.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema, deformities, or asymmetry in the upper or lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

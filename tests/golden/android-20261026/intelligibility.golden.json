@@ -1,0 +1,111 @@
+{
+  "module": "intelligibility",
+  "python_source": "app/analysis/intelligibility.py",
+  "generated_by": "tools/golden/cases/intelligibility.py",
+  "case_count": 8,
+  "cases": [
+    {
+      "id": "intel_empty",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": []
+      },
+      "output_canon": "{}"
+    },
+    {
+      "id": "intel_no_user_turns",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "assistant",
+            "text": "Hello, what brings you in?"
+          }
+        ]
+      },
+      "output_canon": "{}"
+    },
+    {
+      "id": "intel_clean_short_neutral",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "I understand. Could you tell me more about the pain?"
+          }
+        ]
+      },
+      "output_canon": "{\"score\":8,\"grade\":\"Strong communication structure\",\"word_count\":10,\"avg_words_per_turn\":10,\"long_turn_count\":0,\"signpost_count\":0,\"repair_phrase_count\":0,\"check_understanding_count\":0,\"jargon_density\":0,\"jargon_examples\":[],\"coaching\":[\"Use repair phrases when speech is fast or unclear: 'Could you repeat that?'\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    },
+    {
+      "id": "intel_clinical_jargon_heavy",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "The syncope is likely due to hypotension and bradycardia. This myocardial infarction with pulmonary oedema needs an anticoagulant and a diuretic. The prognosis depends on the comorbidity and any exacerbation."
+          }
+        ],
+        "mode": "clinical"
+      },
+      "output_canon": "{\"score\":6.8,\"grade\":\"Generally clear structure\",\"word_count\":30,\"avg_words_per_turn\":30,\"long_turn_count\":0,\"signpost_count\":0,\"repair_phrase_count\":0,\"check_understanding_count\":0,\"jargon_density\":36.7,\"jargon_examples\":[\"anticoagulant\",\"bradycardia\",\"comorbidity\",\"diuretic\",\"exacerbation\",\"hypotension\",\"infarction\",\"myocardial\"],\"coaching\":[\"Translate jargon into patient-friendly words before continuing.\",\"Use repair phrases when speech is fast or unclear: 'Could you repeat that?'\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    },
+    {
+      "id": "intel_clinical_with_signposts_and_repairs",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "First, I will examine you. Next, we will discuss the plan. Could you repeat that? Just to confirm, the pain started today. Does that make sense? To summarize, we will run some tests and review them together soon."
+          }
+        ],
+        "mode": "clinical"
+      },
+      "output_canon": "{\"score\":8.8,\"grade\":\"Strong communication structure\",\"word_count\":38,\"avg_words_per_turn\":38,\"long_turn_count\":0,\"signpost_count\":4,\"repair_phrase_count\":2,\"check_understanding_count\":1,\"jargon_density\":0,\"jargon_examples\":[],\"coaching\":[\"Keep this pattern: clear chunks, useful signposting, and safe clarification.\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    },
+    {
+      "id": "intel_everyday_mode_ignores_clinical_penalties",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "Yeah I think the bus was late so I missed the first meeting but it is fine now really."
+          }
+        ],
+        "mode": "everyday"
+      },
+      "output_canon": "{\"score\":8,\"grade\":\"Strong communication structure\",\"word_count\":19,\"avg_words_per_turn\":19,\"long_turn_count\":0,\"signpost_count\":1,\"repair_phrase_count\":0,\"check_understanding_count\":0,\"jargon_density\":0,\"jargon_examples\":[],\"coaching\":[\"Use repair phrases when speech is fast or unclear: 'Could you repeat that?'\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    },
+    {
+      "id": "intel_legacy_no_mode_jargon_treated_clinical",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "The patient shows hypertension and tachycardia with clear signs of myocardial infarction now"
+          }
+        ]
+      },
+      "output_canon": "{\"score\":6.8,\"grade\":\"Generally clear structure\",\"word_count\":13,\"avg_words_per_turn\":13,\"long_turn_count\":0,\"signpost_count\":0,\"repair_phrase_count\":0,\"check_understanding_count\":0,\"jargon_density\":30.8,\"jargon_examples\":[\"hypertension\",\"infarction\",\"myocardial\",\"tachycardia\"],\"coaching\":[\"Translate jargon into patient-friendly words before continuing.\",\"Use repair phrases when speech is fast or unclear: 'Could you repeat that?'\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    },
+    {
+      "id": "intel_long_turn_penalty",
+      "fn": "compute_intelligibility_metrics",
+      "args": {
+        "transcript": [
+          {
+            "role": "user",
+            "text": "So the thing is that when I woke up this morning I felt a strange sensation in my chest that kept coming and going and then it spread a little bit toward my left arm and also my jaw felt tight and I was sweating quite a lot and I felt short of breath and dizzy and I really was not sure whether I should come in or just wait and see what happens next honestly."
+          }
+        ],
+        "mode": "clinical"
+      },
+      "output_canon": "{\"score\":7.4,\"grade\":\"Generally clear structure\",\"word_count\":76,\"avg_words_per_turn\":76,\"long_turn_count\":1,\"signpost_count\":1,\"repair_phrase_count\":0,\"check_understanding_count\":0,\"jargon_density\":0,\"jargon_examples\":[],\"coaching\":[\"Break long turns into shorter chunks with one idea per sentence.\",\"Use repair phrases when speech is fast or unclear: 'Could you repeat that?'\"],\"principle\":\"Transcript-only estimate of wording and structure; pronunciation and acoustic intelligibility are not measured here.\"}"
+    }
+  ]
+}

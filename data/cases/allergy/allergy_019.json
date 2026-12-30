@@ -12,7 +12,7 @@
   "concerns": "worried about having to undergo another surgery for the liver mass",
   "expectations": "wants antibiotics to cure the liver infection without surgery",
   "pmh": "Recurrent Staphylococcal skin abscesses, Aspergillus pneumonia, lymphadenitis",
-  "medications": "None",
+  "medications": "No regular medicines or prophylaxis; children's ibuprofen and acetaminophen for this fever",
   "social_hx": "Middle school student",
   "available_results": [
     {"id": "dhr_oxidative_burst", "test": "Dihydrorhodamine (DHR) oxidative burst", "value": "Absent neutrophil oxidative burst", "flag": "critical", "specimen": "Blood", "collected_at": "Before today's visit"},
@@ -29,25 +29,32 @@
     "diagnostic_clues": [
       "Chief Complaint: recurrent skin abscesses and a new large mass in his liver",
       "Key HPI features: Recurrent deep tissue abscesses (skin, liver) and fungal pneumonia (Aspergillus).",
-      "Objective/Exam findings: Tender hepatomegaly, scars from previous abscess drainages.",
+      "Objective/Exam findings: Temperature 38.8 C, BP 108/70, HR 108, RR 20, SpO2 98% on room air. Acutely ill and flushed. Marked right upper quadrant tenderness with voluntary guarding, no rebound; tender liver 3 cm below the costal margin. Healed drainage scars on the neck, axillae, and back; firm non-tender neck nodes. Lungs clear. DHR test: no neutrophil oxidative burst. Ultrasound: 8.2 cm complex collection in the right lobe of the liver.",
       "Relevant background/PMH: Abscesses, Aspergillus",
-      "Current medications: None"
+      "Current medications: No regular medicines or prophylaxis; children's ibuprofen and acetaminophen for this fever"
     ],
     "common_misconceptions": [
-      "Assuming recurrent abscesses are just MRSA colonization without considering an underlying immune defect in deep/visceral abscesses."
+      "\"Repeated abscesses are just MRSA carriage or bad luck.\" Deep organ abscesses and Aspergillus in a child mean an immune defect until proven otherwise.",
+      "\"A liver abscess always needs a drain or surgery.\" In CGD the pus is thick and walled off by granulomas; antibiotics with a corticosteroid can avoid an operation.",
+      "\"Steroids are always wrong in infection.\" In CGD they are used together with targeted antibiotics to calm the excess inflammation."
     ],
     "dangerous_errors": [
-      "Failing to cover for fungal organisms (Aspergillus) in a patient with CGD presenting with pneumonia.",
-      "Not referring siblings for genetic testing."
+      "Sending him home on oral antibiotics with fever and an 8 cm liver abscess.",
+      "Treating only for staphylococcus and never getting a sample. Nocardia, Burkholderia, and fungi need different drugs.",
+      "Giving a corticosteroid without antimicrobial cover and specialist advice.",
+      "Discharging him without antibacterial and antifungal prevention, or not testing his mother and siblings."
     ],
     "management_principles": [
-      "Lifelong prophylaxis with Trimethoprim-sulfamethoxazole (bacterial) and Itraconazole (fungal).",
-      "Interferon-gamma therapy to augment phagocyte antimicrobial activity in some cases.",
-      "Aggressive early treatment of infections, often requiring surgical drainage."
+      "Take cultures and start broad IV antibiotics at once, then narrow them to the aspirate result.",
+      "Decide on corticosteroid treatment, aspiration, or surgery together with a CGD team. Antibiotics plus a corticosteroid have led to fewer liver procedures than invasive treatment.",
+      "Lifelong trimethoprim-sulfamethoxazole and itraconazole prophylaxis; interferon-gamma in some patients.",
+      "Avoid mulch, compost, and hay, which carry Aspergillus.",
+      "Refer for stem cell transplant assessment, the main curative option, and for genetic counseling."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "X-linked CGD is the most common form, but girls can have recessive forms, and carriers can have symptoms.",
+      "Eczema, a very high IgE, and abscesses without much redness suggest hyper-IgE syndrome. A normal DHR test argues against CGD.",
+      "A chest infection after spreading mulch or leaves can be sudden, severe Aspergillus lung disease and needs emergency care."
     ],
     "source_refs": [
       {
@@ -57,10 +64,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "12-year-old male with history of recurrent severe skin abscesses and Aspergillus pneumonia presents with fever and RUQ pain. Ultrasound shows liver abscess.",
-    "objective": "T 38.8C. RUQ tenderness. Multiple surgical scars on skin. DHR flow cytometry confirms absent oxidative burst.",
-    "assessment": "Chronic Granulomatous Disease (CGD) with acute liver abscess (likely S. aureus).",
-    "plan": "1. Admit and begin empiric IV antimicrobial therapy in consultation with Infectious Diseases, then tailor treatment to abscess cultures and susceptibilities. 2. Interventional radiology consult for abscess drainage and culture. 3. Initiate lifelong Bactrim and Itraconazole prophylaxis after acute-treatment planning. 4. Genetic counseling."
+    "subjective": "12-year-old boy, history from his parent. Four days of fever around 39 C with shivering, steady right upper abdominal pain, night sweats, and about 2 kg of weight loss. Deep staphylococcal skin abscesses since early childhood, lymph nodes that filled with pus, and Aspergillus pneumonia 2 years ago. No daily preventive medicines. A maternal uncle died of infection as a child. No cough, vomiting, diarrhea, or travel.",
+    "objective": "Temperature 38.8 C, BP 108/70, HR 108, RR 20, SpO2 98% on room air. Acutely ill and flushed. Marked right upper quadrant tenderness with voluntary guarding, no rebound; tender liver 3 cm below the costal margin. Healed drainage scars on the neck, axillae, and back; firm non-tender neck nodes. Lungs clear. DHR test: no neutrophil oxidative burst. Ultrasound: 8.2 cm complex collection in the right lobe of the liver.",
+    "assessment": "Chronic granulomatous disease (absent oxidative burst on DHR) with a large liver abscess and systemic infection. Staphylococcus aureus is most likely; Burkholderia, Serratia, Nocardia, and fungi are possible. The death of a maternal uncle suggests the X-linked form.",
+    "plan": "1. Admit today. Two sets of blood cultures, blood count, CRP, liver tests, and clotting, then IV antibiotics at once. Call infectious diseases and immunology now, at a center that treats CGD. 2. First antibiotics: meropenem, or cefepime plus metronidazole, with vancomycin for staphylococcus until cultures are back. Move him to the ICU for low blood pressure, confusion, or rising lactate. 3. CT or MRI of the liver, then needle aspiration of the abscess by interventional radiology for bacterial, fungal, and Nocardia culture. Narrow the antibiotics to the result. 4. Ask the CGD team early about a corticosteroid with the antibiotics (about 1 mg/kg/day of prednisone, tapered over months). In CGD this led to fewer later liver procedures than surgery or drains. Do not start it before cultures are taken and antibiotic and antifungal cover is in place. 5. Chest imaging, because of his earlier Aspergillus pneumonia. 6. Before discharge start lifelong prevention: trimethoprim-sulfamethoxazole (trimethoprim 5 mg/kg/day, maximum 160 mg) and itraconazole 5 mg/kg/day, with liver tests and an interaction check. Discuss interferon-gamma and refer for stem cell transplant assessment. 7. Advise no contact with mulch, compost, hay, or rotting leaves, and no BCG vaccine. Any fever needs same-day assessment. 8. Genetic testing and counseling: test his mother and any brothers or sisters. 9. Tell him and his parents that this is a problem with infection-fighting cells, not bad luck, and that open surgery is often avoidable, although a needle sample is needed."
   },
   "learning_objectives": [
     "Identify the susceptibility to catalase-positive organisms (Staph, Aspergillus, Burkholderia) in CGD",
@@ -119,6 +126,233 @@
           "blockage",
           "stuck"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "108/70",
+      "hr": 108,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 38.8
+    },
+    "history": [
+      {
+        "answer": "He has been running a high fever and complaining of constant pain in the upper right side of his belly for the past four days.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "His fever started four days ago on Thursday and has remained high without breaking.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "The fever stays around thirty-nine degrees day and night, and he has had severe shivering episodes.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "We gave him children's ibuprofen and acetaminophen, but they only drop his fever slightly for an hour before it spikes back up.",
+        "topic": "Fever medications and response"
+      },
+      {
+        "answer": "He has no cough, phlegm, runny nose, sore throat, or trouble catching his breath right now.",
+        "topic": "Cough and respiratory symptoms"
+      },
+      {
+        "answer": "He has no burning when he urinates, does not need to go more frequently, and has no back or flank pain.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "It is a steady, throbbing ache under his right ribs that hurts more if he moves, but he has had no vomiting or loose stools.",
+        "topic": "Abdominal pain and digestive symptoms"
+      },
+      {
+        "answer": "He has a mild headache from the high temperature, but his neck is not stiff and he knows exactly where he is.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "We have not seen any skin rash, dark bug bite scabs, or joint swelling anywhere on his body.",
+        "topic": "Rash and joint pain"
+      },
+      {
+        "answer": "He wakes up soaked in sweat every night, and he has lost around two kilograms over the past few weeks because of low appetite.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "He has had swollen lymph nodes in his neck and armpits that filled with pus before, but none are red or draining right now.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "We have not traveled outside the city, he has not gone camping or hiking in tall grass, and we do not keep any pets.",
+        "topic": "Travel and environmental exposures"
+      },
+      {
+        "answer": "Nobody else at home or in his middle school class has had a fever or similar illness recently.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "He has never received chemotherapy, steroids, or any medicines that weaken his immune system.",
+        "topic": "Immunosuppressants and chemotherapy"
+      },
+      {
+        "answer": "He has never had any heart murmurs or heart conditions, and he has not had any dental procedures recently.",
+        "topic": "Heart conditions and dental procedures"
+      },
+      {
+        "answer": "He has not started taking any new prescription pills or over-the-counter supplements.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "He is only twelve years old, so he is not sexually active and has never used needles or recreational drugs.",
+        "topic": "Sexual history and illicit drugs"
+      },
+      {
+        "answer": "He is quite tired and stays in bed most of the day, but he drinks fluids, urinates regularly, and has never had a seizure.",
+        "topic": "Activity level and fluid intake"
+      },
+      {
+        "answer": "Ever since he was small, he has had deep, painful skin boils and abscesses that required surgeons to cut them open and drain them.",
+        "topic": "Pattern of deep infections"
+      },
+      {
+        "answer": "Two years ago he had to stay in the hospital for three weeks with a severe lung infection caused by a fungus called Aspergillus.",
+        "topic": "Fungal infection history"
+      },
+      {
+        "answer": "He has never had food getting stuck when swallowing, nor has he had any blockages in his bowels or bladder.",
+        "topic": "Granuloma and obstruction symptoms"
+      },
+      {
+        "answer": "He thinks he just has terrible luck and keeps picking up nasty staph bacteria everywhere.",
+        "topic": "Patient thoughts on the cause"
+      },
+      {
+        "answer": "He is very afraid of another operation. The skin drainages were bad enough, and now he thinks they will cut open his liver.",
+        "topic": "Patient worries and concerns"
+      },
+      {
+        "answer": "We are really hoping strong antibiotics can clear up this liver infection so he will not need another surgery.",
+        "topic": "Expectations for today's visit"
+      },
+      {
+        "answer": "His main health issues have been recurrent staph skin abscesses, the fungal pneumonia episode, and infected lymph nodes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has had multiple hospital visits for skin abscess drainage procedures and one long admission for his fungal lung infection.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "He does not take any daily maintenance medications right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to any medicines or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Nobody smokes around him at home, and he does not smoke or vape.",
+        "topic": "Tobacco exposure"
+      },
+      {
+        "answer": "He does not drink any alcohol.",
+        "topic": "Alcohol exposure"
+      },
+      {
+        "answer": "He is a seventh grader living at home with both of his parents.",
+        "topic": "Living situation and school"
+      },
+      {
+        "answer": "His maternal uncle passed away as a young child from a severe infection, but both parents are healthy.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "He was born full-term with a normal delivery and had no newborn complications.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "He reached all milestones normally, though his weight gain has been a bit slow lately.",
+        "topic": "Growth and development"
+      },
+      {
+        "answer": "He has received all his standard childhood immunizations on schedule without any bad reactions.",
+        "topic": "Immunization history"
+      },
+      {
+        "answer": "He attends middle school in person, and there are no outbreaks of infections reported in his class.",
+        "topic": "School exposures"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 38.8°C, blood pressure 108/70 mmHg, pulse 108 beats/min, respiratory rate 20 breaths/min, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears acutely ill, flushed, and uncomfortable, holding his right upper abdomen.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Oropharynx is clear without tonsillar enlargement, exudates, or mucosal lesions; mucous membranes are moist.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are intact and pearly gray with normal light reflexes and no erythema.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Multiple firm, mobile, non-tender cervical lymph nodes are palpable bilaterally with healed overlying surgical scars.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with normal vesicular breath sounds and no wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular tachycardia with normal first and second heart sounds; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetric without distension, visible pulsations, or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Marked focal tenderness to palpation in the right upper quadrant with voluntary guarding but no rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in the right upper quadrant or elsewhere across the abdomen.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Tender hepatomegaly with the liver edge palpated 3 cm below the right costal margin; spleen is not palpable.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Multiple well-healed linear surgical scars across the axillae, neck, and back from prior drainage; no active boils, rashes, or petechiae.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive flexion; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

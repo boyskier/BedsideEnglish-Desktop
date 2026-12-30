@@ -7,13 +7,13 @@
   "age": 7,
   "gender": "male",
   "chief_complaint": "coughing at night and wheezing with exercise",
-  "hpi_details": "7-year-old boy with coughing at night and wheezing with exercise for the past month, suggesting persistent asthma symptoms.",
-  "ideas": "thinks it might be related to asthma_pediatric",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "hpi_details": "7-year-old boy brought by his mother with 4 weeks of dry cough on 3-4 days a week, worst late at night and in the early morning, and about 3-4 night wakings in the last month. He wheezes and feels tight in the chest in gym class and at soccer, and in cold air. He tires faster than other children when he runs. No fever, weight loss, choking, whoop, or chest pain. Frequent clear runny, itchy nose. Eczema as a toddler and sneezing every spring; an aunt has asthma. He has never used an inhaler.",
+  "ideas": "She thinks it might be childhood asthma, because her sister has asthma.",
+  "concerns": "She is worried her son will have to quit his weekend soccer team because he cannot keep up with running.",
+  "expectations": "She hopes to get an inhaler or medicine that opens up his chest so he can play sports without coughing.",
+  "pmh": "Eczema at age 2 years, seasonal allergic rhinitis. No surgery or hospital stay. Born at term, growth on the 50th percentile, vaccines up to date. No drug allergies. Family: maternal aunt has asthma, father has seasonal allergic rhinitis",
   "medications": "None",
-  "social_hx": "School-age child, age-appropriate social history",
+  "social_hx": "First grade, plays weekend soccer. Lives with both parents in an apartment without smokers, pets, or mold",
   "investigation_events": [{
     "id": "asthma_spirometry",
     "title": "Office spirometry with bronchodilator response",
@@ -21,44 +21,47 @@
     "availability_message": "The spirometry and bronchodilator-response results are now available.",
     "results": [
       {"id": "pre_bronchodilator_fev1", "test": "Pre-bronchodilator FEV1", "value": "81", "unit": "% predicted", "reference_range": ">=80", "flag": "normal"},
-      {"id": "pre_bronchodilator_ratio", "test": "Pre-bronchodilator FEV1/FVC", "value": "0.74", "reference_range": ">=0.85 for age", "flag": "low"},
+      {"id": "pre_bronchodilator_ratio", "test": "Pre-bronchodilator FEV1/FVC", "value": "0.81", "reference_range": ">=0.85 for age", "flag": "low"},
       {"id": "bronchodilator_response", "test": "FEV1 response after albuterol", "value": "+14", "unit": "% from baseline", "reference_range": ">=12 supports reversible obstruction", "flag": "abnormal"}
     ]
   }],
   "clinical_knowledge": {
     "topic": "Mild persistent asthma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Mild persistent asthma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Mild Persistent Asthma: Daily low-dose ICS (Fluticasone) plus Albuterol rescue, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Asthma needs a typical variable pattern plus proof of reversible obstruction. His FEV1 rises by 14% after albuterol.",
+      "In children the FEV1 can be normal; a low FEV1/FVC for age is the more sensitive sign.",
+      "Severity at age 5-11: more than 2 days a week and 3-4 nights a month is mild persistent; daily symptoms or more than 1 night a week is moderate.",
+      "An inhaled steroid treats the inflammation; albuterol alone hides it."
     ],
     "diagnostic_clues": [
       "Chief Complaint: coughing at night and wheezing with exercise",
-      "Key HPI features: 7-year-old boy with coughing at night and wheezing with exercise for the past month, suggesting persistent asthma symptoms.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Mild Persistent Asthma.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 7-year-old boy brought by his mother with 4 weeks of dry cough on 3-4 days a week, worst late at night and in the early morning, and about 3-4 night wakings in the last month. He wheezes and feels tight in the chest in gym class and at soccer, and in cold air. He tires faster than other children when he runs. No fever, weight loss, choking, whoop, or chest pain. Frequent clear runny, itchy nose. Eczema as a toddler and sneezing every spring; an aunt has asthma. He has never used an inhaler.",
+      "Objective/Exam findings: BP 100/65, HR 84, RR 20, Temp 36.7C, SpO2 99% on room air. Comfortable, full sentences, no retractions. Normal breath sounds at rest, faint end-expiratory wheeze on forced exhalation. Pale swollen nasal turbinates with clear secretions. Dry skin in the elbow and knee folds. No clubbing. Spirometry: FEV1 81% predicted, FEV1/FVC 0.81 (low for age), FEV1 +14% after albuterol.",
+      "Relevant background/PMH: Eczema at age 2 years, seasonal allergic rhinitis. No surgery or hospital stay. Born at term, growth on the 50th percentile, vaccines up to date. No drug allergies. Family: maternal aunt has asthma, father has seasonal allergic rhinitis"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Mild persistent asthma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Exercise-induced bronchoconstriction alone without completing a comprehensive diagnostic workup."
+      "\"Inhaled steroids are only for bad days.\" They work only when taken daily in this step.",
+      "\"A child with asthma must stop sports.\" Good control lets him play; albuterol before exercise helps.",
+      "\"No wheeze at rest rules out asthma.\" The examination between attacks is often normal.",
+      "\"A nebulizer is stronger than a spacer.\" A spacer with the right number of puffs works as well."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Nocturnal symptoms suggest persistent rather than intermittent classification."
+      "Treating persistent asthma with albuterol alone, which raises the risk of severe attacks.",
+      "Giving a long-acting beta-agonist without an inhaled steroid.",
+      "Prescribing an inhaler without a spacer, a technique check, and a written action plan.",
+      "Calling the cough a 'lingering cold' and giving repeated antibiotics."
     ],
     "management_principles": [
-      "Plan for Mild Persistent Asthma: Daily low-dose ICS (Fluticasone) plus Albuterol rescue",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Fluticasone HFA 44 mcg, 2 puffs twice a day with a spacer.",
+      "Albuterol 2 puffs as needed and 15-30 minutes before exercise.",
+      "Written action plan and a school inhaler.",
+      "Treat allergic rhinitis; influenza vaccine; measure height.",
+      "Review in 4 weeks; check technique and adherence before stepping up; step down after 3 months of control."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Symptoms only with exercise and normal spirometry otherwise: exercise-induced bronchoconstriction; albuterol before exercise may be enough.",
+      "Wet cough, clubbing, poor growth, sudden start, or one-sided wheeze: look for cystic fibrosis, infection, or a foreign body.",
+      "Montelukast is a second choice; warn about sleep and mood changes and suicidal thoughts (boxed warning)."
     ],
     "source_refs": [
       {
@@ -68,26 +71,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of coughing at night and wheezing with exercise. HPI: asthma.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Mild Persistent Asthma.",
-    "assessment": "Condition highly suspicious for Mild Persistent Asthma.",
-    "plan": "Plan for Mild Persistent Asthma: Daily low-dose ICS (Fluticasone) plus Albuterol rescue. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "Mother reports 4 weeks of night and early-morning cough (3-4 days a week, 3-4 night wakings in the month) and wheeze with chest tightness during running and in cold air. Eczema at age 2, spring sneezing, aunt with asthma. No fever, weight loss, or choking. She fears that he must leave his soccer team and hopes for an inhaler.",
+    "objective": "BP 100/65, HR 84, RR 20, Temp 36.7C, SpO2 99% on room air. Comfortable, full sentences, no retractions. Normal breath sounds at rest, faint end-expiratory wheeze on forced exhalation. Pale swollen nasal turbinates with clear secretions. Dry skin in the elbow and knee folds. No clubbing. Spirometry: FEV1 81% predicted, FEV1/FVC 0.81 (low for age), FEV1 +14% after albuterol.",
+    "assessment": "Mild persistent asthma, newly diagnosed. Episodic night cough, exercise and cold-air wheeze, allergic background, and airflow obstruction that improves by 14% after albuterol prove it. Symptoms on more than 2 days a week but not every day, 3-4 night wakings a month, some activity limitation, and FEV1 above 80% fit mild persistent disease (step 2). No sign of an acute attack. No clubbing, poor growth, wet cough, or choking to suggest cystic fibrosis, infection, or a foreign body.",
+    "plan": "1. Controller: fluticasone propionate HFA 44 mcg, 2 puffs twice a day (low dose) with a valved spacer, every day, also when he feels well. Rinse the mouth or brush teeth afterwards. 2. Reliever: albuterol HFA 90 mcg, 2 puffs with the spacer every 4-6 hours as needed, and 2 puffs 15-30 minutes before soccer or gym. One inhaler and spacer for school with a signed medication form. 3. Show inhaler and spacer technique today and let him and his mother repeat it: shake, one puff at a time, breathe in slowly, hold for 10 seconds or take 6 normal breaths. 4. Written asthma action plan. Green: controller daily. Yellow (cough, wheeze, night waking): albuterol and a call to the clinic if needed for more than 24 hours. Red: hard to breathe or talk, ribs pulling in, blue lips, or no relief after albuterol: 4 puffs every 20 minutes up to 3 times while calling 911. 5. Nose: fluticasone nasal spray 50 mcg, 1 spray in each nostril once a day, because allergic rhinitis makes asthma worse. Warm up before running and cover the mouth in cold air. Ask about dust mites and consider allergy skin testing. 6. No antibiotic, no cough syrup, and no oral steroid today. No chest X-ray unless symptoms do not respond, are one-sided, or he has fever. 7. Influenza vaccine every season. Measure height at each visit: inhaled steroid may reduce adult height by about 1 cm, far less than the harm of poor control. 8. Follow-up in 4 weeks: symptom score, inhaler technique, use of albuterol. If not controlled with good technique and daily use, step up to low-dose budesonide-formoterol as maintenance and reliever. If controlled for 3 months, try a lower dose. 9. Refer to a pediatric pulmonologist or allergist for an emergency visit or hospital stay, need for step 3 or higher without control, or doubt about the diagnosis. 10. Tell the mother and the boy: 'He can stay on the soccer team. The goal is running, sleeping, and playing without a cough. The daily inhaler calms the swelling; the blue rescue inhaler opens the airways for some hours.' Needing albuterol more than 2 days a week, apart from before sport, means that the plan must change."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Mild Persistent Asthma",
-    "Select appropriate diagnostic workup for Mild Persistent Asthma",
-    "Implement evidence-based management plan: Daily low-dose ICS (Fluticasone) plus Albuterol rescue"
+    "Diagnose asthma in a child from pattern, allergic background, and reversible obstruction on spirometry.",
+    "Classify severity by days, nights, activity limitation, and lung function.",
+    "Prescribe a daily low-dose inhaled steroid and a reliever with a spacer, and teach technique.",
+    "Explain an asthma action plan and keep the child in sports."
   ],
   "teaching": {
     "diagnosis": "Mild persistent asthma",
-    "one_liner": "Patient with nighttime coughing and wheezing with exercise.",
+    "one_liner": "7-year-old with 4 weeks of night cough and wheeze with exercise, childhood eczema, and reversible obstruction on spirometry: mild persistent asthma.",
     "differentials": [
       "Exercise-induced bronchoconstriction alone",
-      "Vocal cord dysfunction"
+      "Upper airway cough syndrome from allergic rhinitis",
+      "Inducible laryngeal obstruction (vocal cord dysfunction)",
+      "Foreign body aspiration",
+      "Cystic fibrosis"
     ],
     "red_flags": [
-      "Nocturnal symptoms suggest persistent rather than intermittent classification",
-      "Severe breathlessness, difficulty speaking, blue lips, drowsiness, or poor response to rescue medication requires emergency care"
+      "Hard to speak, blue lips, or drowsiness — life-threatening attack, call 911",
+      "No relief after albuterol — severe attack, emergency department",
+      "Albuterol needed more than 2 days a week or repeated night waking — asthma not controlled",
+      "Clubbing, poor growth, or daily wet cough — another lung disease such as cystic fibrosis"
     ],
     "must_ask": [
       {
@@ -123,7 +132,7 @@
       },
       {
         "objective": "Ask about associated fatigue",
-        "say": "How has the fatigue been affecting daily activities?",
+        "say": "Does he get tired or have to stop when he runs or plays?",
         "domains": [
           "associated_symptoms"
         ],
@@ -133,7 +142,7 @@
       },
       {
         "objective": "Explain the controller inhaler plan",
-        "say": "We'll start a daily low-dose controller inhaler along with a rescue inhaler as needed.",
+        "say": "He needs a low-dose steroid inhaler every day with a spacer, and a rescue inhaler for symptoms and before soccer.",
         "domains": [
           "expectations"
         ],
@@ -141,6 +150,197 @@
           "inhaled corticosteroid",
           "albuterol"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "100/65",
+      "hr": 84,
+      "rr": 20,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My son has been coughing a lot at night, and he wheezes whenever he runs or plays outside.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about four weeks ago and has kept coming back since then.",
+        "topic": "Cough duration"
+      },
+      {
+        "answer": "He coughs during the day about three to four days every week, and he woke up coughing three or four nights in the past month.",
+        "topic": "Weekly symptom frequency"
+      },
+      {
+        "answer": "It did not start right after a cold, and he has had small coughs with mild colds before, but never persistent coughing like this.",
+        "topic": "Onset and preceding illness"
+      },
+      {
+        "answer": "The cough is dry most of the time, though occasionally he clears a tiny bit of clear, thin phlegm.",
+        "topic": "Sputum and phlegm"
+      },
+      {
+        "answer": "It is definitely worse late at night and in the early hours of the morning right before waking up.",
+        "topic": "Timing and nocturnal symptoms"
+      },
+      {
+        "answer": "Yes, during gym class or when playing soccer he makes a whistling, wheezing sound and tells me he feels tight in the chest.",
+        "topic": "Wheezing and shortness of breath"
+      },
+      {
+        "answer": "Cold air outside and running around definitely make him cough and wheeze much more quickly.",
+        "topic": "Aggravating triggers"
+      },
+      {
+        "answer": "He does not have sudden severe coughing attacks where he cannot catch his breath, and he has never made a whooping sound or vomited.",
+        "topic": "Paroxysmal cough and vomiting"
+      },
+      {
+        "answer": "He gets worn out faster than other kids when running in physical education class, but otherwise his daytime energy is fine.",
+        "topic": "Associated fatigue and activity limits"
+      },
+      {
+        "answer": "No, he has had no fever, chills, or sweating spells at all.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, there has never been any blood in his saliva or spit.",
+        "topic": "Hemoptysis"
+      },
+      {
+        "answer": "No, he has been eating well, gaining weight appropriately, and does not have night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "No, he never complains of sharp chest pain when coughing or taking a deep breath.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "He often has a clear runny nose and rubs his itchy nose, but he does not complain of thick mucus dripping down the back of his throat.",
+        "topic": "Nasal symptoms and postnasal drip"
+      },
+      {
+        "answer": "No, he has never had stomach aches, heartburn, or sour food coming back up into his mouth.",
+        "topic": "Heartburn and reflux symptoms"
+      },
+      {
+        "answer": "No one else at home or in his classroom at school is sick or coughing.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No one in our family or neighborhood has had tuberculosis, and he has never been tested or treated for it.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "Neither my husband nor I smoke, and no one smokes around him or inside our home.",
+        "topic": "Secondhand smoke exposure"
+      },
+      {
+        "answer": "We do not have any pets at home, and our apartment has no mold or heavy dust.",
+        "topic": "Environmental and pet exposure"
+      },
+      {
+        "answer": "He had baby eczema on his cheeks and arms when he was two years old, and he gets seasonal allergic sneezing in the spring.",
+        "topic": "Personal allergic history"
+      },
+      {
+        "answer": "Aside from his childhood eczema and seasonal allergies, he has always been a healthy boy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never had any surgery, broken bones, or hospital admissions.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "He is not taking any daily prescription medicines, cough syrups, or dietary supplements right now.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "He has no known allergies to any antibiotics, pain relievers, or other medications.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "He was born full-term at forty weeks without any breathing trouble or time in the intensive care unit.",
+        "topic": "Birth and delivery history"
+      },
+      {
+        "answer": "All his routine childhood vaccinations are completely up to date, and his growth charts have always been around the 50th percentile.",
+        "topic": "Growth and immunizations"
+      },
+      {
+        "answer": "He is in the first grade in elementary school, likes playing sports, and lives with my husband and me in an apartment.",
+        "topic": "School and living situation"
+      },
+      {
+        "answer": "My younger sister has asthma, and my husband suffers from seasonal allergic rhinitis.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "Because my sister has asthma, I was worried that his nighttime coughing and wheezing while running might be childhood asthma.",
+        "topic": "Parent perspective on cause"
+      },
+      {
+        "answer": "I'm really worried he'll have to quit his weekend soccer team because he can't keep up with the running anymore.",
+        "topic": "Parent concerns"
+      },
+      {
+        "answer": "I was hoping to get an inhaler or medicine to open up his chest so he can play soccer without coughing.",
+        "topic": "Parent expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Comfortable, alert 7-year-old boy in no acute respiratory distress, speaking in full sentences without chest retractions.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 100/65 mmHg, pulse 84 beats/min, respiratory rate 20 breaths/min, body temperature 36.7 °C, oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly pale and swollen nasal turbinates with clear watery secretion; posterior pharynx is clear without redness or cobblestoning.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymph nodes.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest rise and fall without accessory muscle use or sternal retractions.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Resonant percussion notes throughout all lung fields bilaterally.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Normal breath sounds at tidal breathing, with faint high-pitched end-expiratory wheezing audible on forced exhalation; no crackles or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular heart rate and rhythm with normal heart sounds S1 and S2; no heart murmurs or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing of the fingers, and no pretibial pitting edema.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Slightly dry skin over the antecubital and popliteal flexural creases without active eczema or skin lesions.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

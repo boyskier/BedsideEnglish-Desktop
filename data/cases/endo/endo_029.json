@@ -7,10 +7,10 @@
   "age": 29,
   "gender": "male",
   "chief_complaint": "altered mental status, severe dehydration, and glucose >600",
-  "hpi_details": "A 29-year-old male presents to the clinic with altered mental status, severe dehydration, and glucose >600. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to hhs",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 29-year-old man is brought in by his brother with two days of worsening confusion and drowsiness, severe dehydration, and a glucose above 600 mg/dL. The brother reports two to three weeks of intense thirst and constant urination. Since yesterday the patient has been too sleepy to drink. He has no known diabetes.",
+  "ideas": "His brother thinks the confusion and weakness are simply the result of being run down and dehydrated after weeks of intense thirst.",
+  "concerns": "His brother is worried that the sudden confusion means a stroke that will leave permanent brain damage.",
+  "expectations": "His brother hopes he can be rehydrated with intravenous fluids and go home today so he does not miss his work shift tomorrow.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -58,7 +58,7 @@
         {
           "id": "effective_osmolality",
           "test": "Effective serum osmolality",
-          "value": "348",
+          "value": "345",
           "unit": "mOsm/kg",
           "reference_range": "275-295",
           "flag": "critical",
@@ -120,37 +120,39 @@
   "clinical_knowledge": {
     "topic": "Hyperosmolar Hyperglycemic State (HHS) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hyperosmolar Hyperglycemic State (HHS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes protocolized IV fluid resuscitation before insulin, with close monitoring of mental status, electrolytes, and effective osmolality, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "HHS means very high glucose, high effective osmolality and severe dehydration, with a pH of 7.30 or more and only low ketones.",
+      "Effective osmolality is 2 x sodium + glucose/18. With his values it is about 345 mOsm/kg, and confusion follows the osmolality.",
+      "Fluid is the main treatment. Glucose falls with fluid alone, and insulin is added at a low rate afterwards.",
+      "Sodium should look low when glucose is very high. A high measured sodium means a very large water deficit."
     ],
     "diagnostic_clues": [
       "Chief Complaint: altered mental status, severe dehydration, and glucose >600",
-      "Key HPI features: A 29-year-old male presents to the clinic with altered mental status, severe dehydration, and glucose >600. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Hyperosmolar Hyperglycemic State HHS.",
+      "Key HPI features: A 29-year-old man is brought in by his brother with two days of worsening confusion and drowsiness, severe dehydration, and a glucose above 600 mg/dL. The brother reports two to three weeks of intense thirst and constant urination. Since yesterday the patient has been too sleepy to drink. He has no known diabetes.",
+      "Objective/Exam findings: BP 96/60 mmHg, HR 112 bpm, RR 20/min, SpO2 98% on room air, temperature 36.8°C. Lethargic, oriented only to person. Very dry mouth, marked skin tenting, capillary refill 4 seconds. No facial droop or limb weakness, neck supple, pupils normal, abdomen soft. Glucose 842 mg/dL, effective osmolality 345 mOsm/kg, sodium 149 mEq/L, potassium 4.7 mEq/L, venous pH 7.36, bicarbonate 22 mEq/L, beta-hydroxybutyrate 0.9 mmol/L.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hyperosmolar Hyperglycemic State (HHS).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Stroke without completing a comprehensive diagnostic workup."
+      "\"Sudden confusion means a stroke.\" Check glucose first. HHS can even cause focal signs that clear with treatment.",
+      "\"HHS only happens in elderly people.\" It can be the first sign of type 2 diabetes in a 29-year-old.",
+      "\"Bring the glucose down as fast as possible.\" Fast shifts can cause cerebral edema. Follow the hourly limits."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe altered mental status."
+      "Giving insulin before fluids, which can drop the blood pressure further, or before potassium is known.",
+      "Giving water by mouth to a drowsy patient who can aspirate.",
+      "Letting glucose, sodium or osmolality fall too fast.",
+      "Blaming simple dehydration, giving a liter of fluid and sending him home."
     ],
     "management_principles": [
-      "Treat HHS with protocolized IV fluid resuscitation, frequent electrolyte and osmolality monitoring, potassium replacement, and IV insulin only after initial fluids and potassium assessment to avoid overly rapid osmolar shifts",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Admit to intensive or high-dependency care now, protect the airway and keep him nil by mouth.",
+      "Isotonic fluid 500 to 1000 mL/hour for the first 2 to 4 hours, then adjust to blood pressure, urine output and sodium.",
+      "Check potassium before insulin, hold insulin below 3.5 mEq/L, and add potassium to the fluid when it is below 5.0 mEq/L and urine flows.",
+      "After fluids, insulin 0.05 units/kg/hour. Glucose should fall no faster than 90 to 120 mg/dL per hour and sodium no more than 10 mEq/L in 24 hours.",
+      "Search for infection and other triggers, assess clot risk, and give basal insulin before stopping the infusion."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If beta-hydroxybutyrate reaches 3.0 mmol/L with acidosis, this is mixed DKA and HHS. Use the 0.1 units/kg/hour insulin rate.",
+      "Give fluid more slowly with frequent review in heart failure or kidney failure.",
+      "If confusion persists after osmolality improves, look for stroke, meningitis, seizures or drugs."
     ],
     "source_refs": [
       {
@@ -160,10 +162,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of altered mental status, severe dehydration, and glucose >600. HPI: relative insulin deficiency in a 29-year-old with new-onset T2DM.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Hyperosmolar Hyperglycemic State HHS.",
-    "assessment": "Hyperosmolar Hyperglycemic State (HHS), given the altered mental status, severe dehydration, and glucose >600 mg/dL, likely reflecting relative insulin deficiency in new-onset type 2 diabetes.",
-    "plan": "Manage HHS in an acute-care setting with protocolized IV fluid resuscitation, frequent glucose, electrolyte, mental-status, and effective-osmolality monitoring, and treatment of the precipitating cause. Replace potassium as needed and begin IV insulin only after initial fluid resuscitation and potassium assessment; avoid overly rapid correction of glucose or osmolality."
+    "subjective": "History from his brother. 29-year-old man with two days of worsening confusion and drowsiness after two to three weeks of intense thirst and constant urination. Too sleepy to drink since yesterday. No fever, cough, urinary pain, headache, vomiting, abdominal pain, seizure, head injury or focal weakness. No known diabetes, no medications, no recent alcohol. Father has type 2 diabetes. Normally sharp and independent.",
+    "objective": "BP 96/60 mmHg, HR 112 bpm, RR 20/min, SpO2 98% on room air, temperature 36.8°C. Lethargic, oriented only to person. Very dry mouth, marked skin tenting, capillary refill 4 seconds. No facial droop or limb weakness, neck supple, pupils normal, abdomen soft. Glucose 842 mg/dL, effective osmolality 345 mOsm/kg, sodium 149 mEq/L, potassium 4.7 mEq/L, venous pH 7.36, bicarbonate 22 mEq/L, beta-hydroxybutyrate 0.9 mmol/L.",
+    "assessment": "Hyperosmolar hyperglycemic state with altered mental status and low blood pressure from severe fluid loss. Glucose is 842 mg/dL and effective osmolality 345 mOsm/kg. Venous pH of 7.36, bicarbonate of 22 mEq/L and low ketones exclude ketoacidosis. New type 2 diabetes is likely, with a father affected. The sodium of 149 mEq/L is high despite the high glucose, so his water loss is very large. The even, non-focal examination makes stroke less likely. No trigger found yet.",
+    "plan": "1. Emergency transfer now to intensive or high-dependency care. He is too drowsy to drink safely: nothing by mouth, lie him on his side, protect the airway, monitor heart rhythm and place a urinary catheter to measure output. 2. Two IV lines and isotonic saline or a balanced crystalloid 500 to 1000 mL/hour for the first 2 to 4 hours, faster if BP stays low. Then adjust to blood pressure, urine output, sodium and osmolality. 3. Potassium is 4.7 mEq/L. Once he passes urine, add 20 to 30 mEq of potassium to each liter and keep it at 4 to 5. If it is ever below 3.5 mEq/L, hold insulin and replace potassium first. 4. After the first fluids, start regular insulin 0.05 units/kg/hour IV, because ketones are low. Use 0.1 units/kg/hour only if ketoacidosis develops. 5. Glucose every 1 to 2 hours. Electrolytes, creatinine, osmolality and mental status every 2 to 4 hours. 6. Correct slowly: glucose no faster than 90 to 120 mg/dL per hour, osmolality 3 to 8 mOsm/kg per hour, and sodium no more than 10 mEq/L in 24 hours. When glucose falls below 250 mg/dL, add 5 to 10% dextrose. 7. Look for the trigger: CBC, cultures if infection is suspected, urinalysis, chest X-ray, ECG and troponin, creatine kinase and HbA1c. 8. CT head now if any focal sign, seizure or head injury appears, or if confusion does not improve as osmolality falls. 9. Consider low-molecular-weight heparin for clot prevention if there is no bleeding risk. 10. Resolved when osmolality is below 300 mOsm/kg, glucose below 250 mg/dL, urine output is good and he is alert. Give long-acting insulin 1 to 2 hours before stopping the infusion. Send islet antibodies, because he is young. Tell his brother that the confusion comes from very high sugar and water loss and usually clears with treatment, but he must be admitted and cannot work tomorrow."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Hyperosmolar Hyperglycemic State HHS",
@@ -204,7 +206,7 @@
       },
       {
         "objective": "Diabetes history",
-        "say": "How long has diabetes been managed, and how?",
+        "say": "Has he ever been told he has diabetes?",
         "domains": [
           "pmh"
         ]
@@ -215,6 +217,208 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "96/60",
+      "hr": 112,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My brother has become increasingly confused and drowsy over the last two days, and this morning he could barely stay awake.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Normally he is completely sharp, independent, and manages his own work and daily life without any trouble.",
+        "topic": "Baseline cognition and daily functioning"
+      },
+      {
+        "answer": "He started seeming slow and forgetful about two days ago, and it has gradually gotten worse without fluctuating.",
+        "topic": "Onset and progression of confusion"
+      },
+      {
+        "answer": "He is constantly nodding off and takes several seconds to answer when called, but he has not seen or heard anything unusual.",
+        "topic": "Level of consciousness and hallucinations"
+      },
+      {
+        "answer": "No, he has not fallen, hit his head, or had any injuries recently, and he does not take blood thinners.",
+        "topic": "Head trauma and falls"
+      },
+      {
+        "answer": "No, he can move both arms and legs equally well, and his face has not drooped or twisted at all.",
+        "topic": "Focal weakness or slurred speech"
+      },
+      {
+        "answer": "He has not complained of any headache, and he has not thrown up.",
+        "topic": "Headache and vomiting"
+      },
+      {
+        "answer": "No, he has never had any shaking fits, eye rolling, tongue biting, or loss of bladder control.",
+        "topic": "Seizures or abnormal movements"
+      },
+      {
+        "answer": "No, he has not had any fever, chills, cough, or pain when urinating, and his urine does not smell foul.",
+        "topic": "Fever, cough, and urinary symptoms"
+      },
+      {
+        "answer": "No, his neck moves freely and he has not complained about bright lights, nor are there any red spots on his skin.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "Yes, for the past two to three weeks he has been drinking huge amounts of water all day and running to the bathroom constantly.",
+        "topic": "Excessive thirst and urination"
+      },
+      {
+        "answer": "No, he has not complained of any belly pain, cramps, or nausea at all.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "He was drinking water constantly until yesterday, but over the last day he became too sleepy to drink, though he hasn't had diarrhea.",
+        "topic": "Oral intake and fluid loss"
+      },
+      {
+        "answer": "He has never been told he has diabetes before, so he does not take insulin or diabetes pills.",
+        "topic": "Diabetes and hypoglycemia risk"
+      },
+      {
+        "answer": "No, he has not started or changed any medications, sleeping pills, or painkillers.",
+        "topic": "New or changed medications"
+      },
+      {
+        "answer": "He has not had any alcohol in weeks, and there are no prescription pills or empty medicine bottles anywhere at home.",
+        "topic": "Alcohol and substance overdose"
+      },
+      {
+        "answer": "He normally eats regular meals, and he has not had blurred or double vision or difficulty walking until this weakness started.",
+        "topic": "Nutrition and double vision"
+      },
+      {
+        "answer": "No, everyone else at home feels fine, our heating is normal, and he has not been exposed to gas fumes or extreme heat.",
+        "topic": "Carbon monoxide and environmental toxins"
+      },
+      {
+        "answer": "No, he has never had any liver or kidney problems, and his eyes and belly have not turned yellow or swollen.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "No, he has never had any depression, psychiatric treatment, or episodes like this before.",
+        "topic": "Psychiatric history"
+      },
+      {
+        "answer": "I thought he was just run down and dehydrated, because he has been so thirsty and running to the bathroom so much lately.",
+        "topic": "Suspected cause and ideas"
+      },
+      {
+        "answer": "I'm scared that him being this confused and drowsy means he had a stroke that damaged his brain.",
+        "topic": "Family concerns"
+      },
+      {
+        "answer": "I'm hoping you can give him IV fluids to clear his head so he can go home and not miss work tomorrow.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "He has always been completely healthy with no known chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "He has never had any surgeries and has never been admitted to a hospital before.",
+        "topic": "Past surgeries and hospital stays"
+      },
+      {
+        "answer": "He does not take any regular prescription medications, over-the-counter medicines, or dietary supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "He has no known allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "He has never smoked cigarettes or used any tobacco or vaping products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "He only drinks one or two beers socially once or twice a month, but nothing recently.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "He works as an office administrator and lives in an apartment with me.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Our father was diagnosed with type 2 diabetes in his fifties, but our mother is healthy.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 96/60 mmHg, heart rate is 112 beats per minute, respiratory rate is 20 breaths per minute, oxygen saturation is 98% on room air, and point-of-care capillary glucose reads greater than 600 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is lethargic and slow to respond, oriented only to person, with blunted attention and delayed speech.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light at 3 mm bilaterally; extraocular movements are intact without nystagmus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Facial expression is symmetric without droop, and tongue protrudes in the midline without deviation.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa and tongue are dry and parched with diminished salivation, without tongue lacerations or fruity odor on breath.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae are non-icteric and conjunctivae are non-pale without petechiae or subconjunctival hemorrhage.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Skin turgor is noticeably poor with pronounced tenting, and no evidence of head trauma, ecchymoses, or petechial rash is present.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with negative Kernig and Brudzinski signs, demonstrating no nuchal rigidity.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Moves all four extremities spontaneously and symmetrically against resistance without focal motor weakness or hemiparesis.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Biceps, patellar, and Achilles tendon reflexes are 2+ bilaterally, and plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "No asterixis, resting tremor, or myoclonic jerking movements are noted.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and completely non-tender without guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial and dorsalis pedis pulses are rapid and weak bilaterally, with a prolonged capillary refill time of four seconds.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

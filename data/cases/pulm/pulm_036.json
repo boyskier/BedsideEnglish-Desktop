@@ -6,49 +6,52 @@
   "patient_name": "Ms. Gonzalez",
   "age": 50,
   "gender": "female",
-  "chief_complaint": "sudden sharp chest pain and absent breath sounds on one side",
-  "hpi_details": "A 50-year-old female presents to the clinic with sudden sharp chest pain and absent breath sounds on one side. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to pneumothorax",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "chief_complaint": "sudden sharp pain on the left side of the chest and shortness of breath",
+  "hpi_details": "50F with sudden sharp, stabbing pain at the left side of the chest that began 3 hours ago while she sat reading at her desk. Constant, up from 4 to 7 out of 10, worse with deep breaths and coughing, no radiation, not tender to pressure. Breathless even at rest. No injury or lifting, fever, cough, sweating, fainting, leg swelling, or long flight. Never smoked. Always tall and thin, 52 kg. No previous collapsed lung.",
+  "ideas": "She thinks she pulled a muscle between her ribs or pinched a nerve.",
+  "concerns": "She is worried that the sudden stabbing pain in her chest means she is suffering a heart attack.",
+  "expectations": "She hopes to get an urgent heart check and chest imaging to make sure her heart isn't damaged, along with fast-acting pain relief.",
+  "pmh": "No lung or other chronic disease, no surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago, regular cycles; husband had a vasectomy.",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office accountant, lives with her husband. Never smoked or vaped. A glass of wine once or twice a month.",
   "investigation_events": [{"id":"urgent_pneumothorax_imaging","title":"Urgent pneumothorax imaging","order_terms":["chest x ray","chest x-ray","cxr","bedside ultrasound","lung ultrasound"],"availability_message":"The urgent imaging is now available; clinical tension physiology would still require treatment without waiting for imaging.","results":[{"id":"chest_xray","test":"Chest radiograph","value":"Left pleural line with absent peripheral lung markings and a 2.1 cm hilar rim; no mediastinal shift","flag":"critical","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
-    "topic": "Primary Spontaneous Pneumothorax evaluation and management",
+    "topic": "Spontaneous Pneumothorax evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Primary Spontaneous Pneumothorax is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Sudden unilateral absent breath sounds require immediate assessment for pneumothorax and tension physiology; in this age group, assess for secondary causes as well as primary spontaneous pneumothorax.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Sudden one-sided pleuritic pain with hyperresonance and weak breath sounds means pneumothorax; X-ray or ultrasound proves it in a stable patient.",
+      "Tension is a bedside diagnosis: shock and severe distress are treated before any picture.",
+      "Primary means no lung disease. From about age 50, and earlier in smokers, search for a cause with CT.",
+      "Symptoms and stability decide on observation, aspiration, or a tube; size alone does not."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: sudden sharp chest pain and absent breath sounds on one side",
-      "Key HPI features: A 50-year-old female presents to the clinic with sudden sharp chest pain and absent breath sounds on one side. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Primary Spontaneous Pneumothorax.",
-      "Relevant background/PMH: Unremarkable"
+      "Chief Complaint: sudden sharp pain on the left side of the chest and shortness of breath",
+      "Key HPI features: 50F with sudden sharp, stabbing pain at the left side of the chest that began 3 hours ago while she sat reading at her desk. Constant, up from 4 to 7 out of 10, worse with deep breaths and coughing, no radiation, not tender to pressure. Breathless even at rest. No injury or lifting, fever, cough, sweating, fainting, leg swelling, or long flight. Never smoked. Always tall and thin, 52 kg. No previous collapsed lung.",
+      "Objective/Exam findings: BP 122/78, HR 88, RR 20, Temp 36.6°C, SpO2 96% on room air. Uncomfortable, shallow breathing, not pale or sweaty. Trachea central, neck veins flat. Left chest moves less, hyperresonant, markedly reduced breath sounds; right side normal. No air under the skin, no tenderness. Heart normal, abdomen soft, calves normal. Chest X-ray: left pneumothorax with a 2.1 cm rim at the hilum, no mediastinal shift. No ECG or CT yet.",
+      "Relevant background/PMH: No lung or other chronic disease, no surgery or hospital stay. No drug allergies. Last menstrual period 2 weeks ago, regular cycles; husband had a vasectomy."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Primary Spontaneous Pneumothorax.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Pulmonary embolism without completing a comprehensive diagnostic workup."
+      "\"Every pneumothorax above 2 cm needs a chest tube.\" A stable patient can be observed or aspirated.",
+      "\"A normal SpO2 excludes it.\" She has 96% with a collapsed part of the lung.",
+      "\"High-flow oxygen shrinks it, so everyone needs it.\" Oxygen is for low SpO2.",
+      "\"She can fly next week.\" Air in the chest expands in flight; wait 7 days after an X-ray shows recovery."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Tension pneumothorax (tracheal deviation, hypotension, neck vein distension)."
+      "Waiting for an X-ray in a patient with shock, severe distress, and absent breath sounds.",
+      "Diagnosing a pulled muscle or panic without listening to both lungs.",
+      "Discharging her without a repeat X-ray, follow-up date, and flying advice.",
+      "Placing the needle or tube on the wrong side; check the X-ray and the patient again before the procedure."
     ],
     "management_principles": [
-      "Send for emergency evaluation now, with pulse oximetry and prompt imaging when the patient is stable.",
-      "If tension pneumothorax is suspected, emergency clinicians must not delay decompression for imaging.",
-      "Oxygen, aspiration, and tube thoracostomy require clinician-directed use based on severity and stability."
+      "Exclude tension, give pain relief, and confirm with X-ray and ECG.",
+      "Observe for at least 4 hours if symptoms settle; aspirate or use a valve device if she stays breathless.",
+      "Small chest tube if aspiration fails; surgeon for leak after 48 hours or recurrence.",
+      "CT later to look for lung disease; X-ray in 2-4 weeks.",
+      "No flying until 7 days after recovery, no diving for life."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Known lung disease: smaller reserve, so admit and use a tube earlier.",
+      "Mechanical ventilation: a chest tube is almost always needed.",
+      "Episodes within 72 hours of a period: ask a gynecologist and thoracic surgeon about endometriosis."
     ],
     "source_refs": [
       {
@@ -58,27 +61,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: sudden sharp chest pain and absent breath sounds on one side\n\nA 50-year-old female presents to the clinic with sudden sharp chest pain and absent breath sounds on one side. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Primary Spontaneous Pneumothorax.",
-    "assessment": "Condition highly suspicious for Primary Spontaneous Pneumothorax.",
-    "plan": "Arrange emergency evaluation now. Assess oxygenation and hemodynamic stability; obtain imaging if stable. Suspected tension pneumothorax requires emergency clinician-led decompression without waiting for imaging. Oxygen, aspiration, and tube thoracostomy are clinician-directed."
+    "subjective": "50F with sudden left-sided pleuritic chest pain (7/10) and breathlessness at rest for 3 hours, started while sitting. No injury, fever, cough, fainting, or clot risk factors. Never smoker, tall and thin, no known lung disease, no family history. Period 2 weeks ago. Fears a heart attack; wants an X-ray, ECG, and pain relief.",
+    "objective": "BP 122/78, HR 88, RR 20, Temp 36.6°C, SpO2 96% on room air. Uncomfortable, shallow breathing, not pale or sweaty. Trachea central, neck veins flat. Left chest moves less, hyperresonant, markedly reduced breath sounds; right side normal. No air under the skin, no tenderness. Heart normal, abdomen soft, calves normal. Chest X-ray: left pneumothorax with a 2.1 cm rim at the hilum, no mediastinal shift. No ECG or CT yet.",
+    "assessment": "Left spontaneous pneumothorax proven by X-ray, 2.1 cm at the hilum, with pain and breathlessness but stable: no tension (normal blood pressure and pulse, central trachea, flat neck veins). It fits a primary pneumothorax (tall, thin, no known lung disease), but this is unusual for the first time at 50, so a hidden lung disease must be looked for: emphysema, including alpha-1 antitrypsin deficiency, and in women lymphangioleiomyomatosis and thoracic endometriosis (her period was 2 weeks ago, so not timed with it), or Birt-Hogg-Dubé syndrome. The X-ray explains the pain; a heart attack or pulmonary embolism is unlikely. ECG confirms this.",
+    "plan": "1. Emergency department with monitoring. If blood pressure falls, she becomes severely breathless, or SpO2 drops: treat tension pneumothorax at once with needle or finger decompression, without waiting for an X-ray, then a chest tube. 2. ECG now and tell her the result. Oxygen only if SpO2 falls below 92%. 3. Pain relief now: ibuprofen 400 mg with food plus acetaminophen 1,000 mg by mouth (no kidney or stomach disease). One small dose of an opioid if she still cannot breathe in. 4. Choose treatment by symptoms and stability, not by size alone. If pain and breathlessness settle with tablets: observe for at least 4 hours, repeat the X-ray, and discharge if it is stable and she walks comfortably. 5. If she stays breathless at rest, as now: needle aspiration under local anesthetic with ultrasound guidance, stopping at 2.5 L, or a small one-way-valve device where the team has experience. If this fails: a small chest tube (12-14 Fr) and admission. 6. Call thoracic surgery for an air leak after 48 hours, blood in the chest, both lungs, tension, or a second episode. 7. High-resolution chest CT within the next weeks, once the lung is up, because a first episode at 50 needs a search for lung disease. An alpha-1 antitrypsin level once if CT shows emphysema. If there are cysts: pulmonology. 8. Ask about earlier pain or breathlessness around her period, skin bumps on the face, kidney tumors, and collapsed lungs in relatives. 9. Pulmonology with X-ray in 2-4 weeks, sooner after observation without a procedure, until the lung is fully up. 10. No flying until 7 days after an X-ray shows full recovery. No scuba diving for life unless both sides have been operated on and lung tests are normal. No heavy lifting or contact sport until recovery; desk work is fine. 11. Tell her: 'Your heart is fine as far as we can see. Air has leaked around your left lung and pressed it down. It usually heals. About 3 in 10 people have it again, so remember this feeling.' 12. Written advice for her and her husband: call 911 for sudden worse breathlessness, fainting, or blue lips. She must not smoke or vape."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Primary Spontaneous Pneumothorax",
-    "Select appropriate diagnostic workup for Primary Spontaneous Pneumothorax",
-    "Describe emergency recognition and clinician-directed management of pneumothorax"
+    "Recognize pneumothorax from sudden pleuritic pain and one-sided signs",
+    "Separate tension pneumothorax from a stable one within the first minute",
+    "Choose observation, aspiration, or a chest tube by symptoms",
+    "Explain recurrence, flying, and diving in plain English"
   ],
   "teaching": {
-    "diagnosis": "Primary Spontaneous Pneumothorax",
-    "one_liner": "Sudden accumulation of air in the pleural space due to subpleural bleb rupture, causing sharp pleuritic chest pain and dyspnea.",
+    "diagnosis": "Spontaneous Pneumothorax",
+    "one_liner": "Air between the lung and the chest wall without injury causes sudden one-sided pain and breathlessness; 'primary' means that no lung disease is found.",
     "differentials": [
       "Pulmonary embolism",
-      "Acute pleurisy",
-      "Costochondritis"
+      "Acute coronary syndrome",
+      "Pneumonia with pleurisy",
+      "Pericarditis",
+      "Aortic dissection",
+      "Muscle strain or rib pain"
     ],
     "red_flags": [
-      "Tension pneumothorax (tracheal deviation, hypotension, neck vein distension)",
-      "Severe hypoxia"
+      "Falling blood pressure, severe distress, or raised neck veins — tension pneumothorax, decompress at once",
+      "SpO2 below 92% or a rising pulse — larger collapse or another diagnosis",
+      "Signs on both sides — bilateral pneumothorax, chest tube",
+      "Low blood pressure with dullness at the base — bleeding into the chest"
     ],
     "must_ask": [
       {
@@ -154,6 +163,214 @@
           "fainting",
           "tension"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 88,
+      "rr": 20,
+      "spo2": 96,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "Sharp pain... left side of my chest. Three hours now. It hurts when I breathe in.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Out of nowhere. Three hours ago. I was just sitting at my desk... reading.",
+        "topic": "Onset and activity at onset"
+      },
+      {
+        "answer": "Here. The left side... right on my ribs.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "Sharp. Stabbing. Like a needle.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "No. It stays there. Not the arm, not the jaw or back.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "Constant. It hasn't stopped.",
+        "topic": "Duration and pattern"
+      },
+      {
+        "answer": "It was a four. Now it's a seven.",
+        "topic": "Severity and progression"
+      },
+      {
+        "answer": "Resting doesn't help. When I move... I get more out of breath.",
+        "topic": "Exertion and rest"
+      },
+      {
+        "answer": "A deep breath, a cough... much sharper. Leaning forward does nothing.",
+        "topic": "Deep breathing and coughing"
+      },
+      {
+        "answer": "No. Pressing on it... doesn't change anything.",
+        "topic": "Chest wall tenderness"
+      },
+      {
+        "answer": "No. Nothing to do with food. No heartburn.",
+        "topic": "Meals and acid reflux"
+      },
+      {
+        "answer": "Just breathless. And worn out. No sweating, no nausea.",
+        "topic": "Associated autonomic symptoms"
+      },
+      {
+        "answer": "No fever. No cough, no phlegm.",
+        "topic": "Fever, cough, and sputum"
+      },
+      {
+        "answer": "No. No cold, no sore throat.",
+        "topic": "Recent viral infection"
+      },
+      {
+        "answer": "My legs are fine. No surgery... no long flights.",
+        "topic": "Leg swelling and immobility"
+      },
+      {
+        "answer": "No rash. Nothing.",
+        "topic": "Skin rash or blisters"
+      },
+      {
+        "answer": "I'm anxious, yes. But it's not a panic attack. No tingling.",
+        "topic": "Anxiety and panic symptoms"
+      },
+      {
+        "answer": "No blood pressure, no diabetes, no cholesterol. No early heart attacks in the family.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "Never had this before. No heart tests either.",
+        "topic": "Past chest pain and cardiac procedures"
+      },
+      {
+        "answer": "No. I didn't hit it... and I didn't lift anything heavy.",
+        "topic": "Chest trauma or muscular strain"
+      },
+      {
+        "answer": "Yes. Even sitting still. I can't get... a full breath.",
+        "topic": "Shortness of breath at rest"
+      },
+      {
+        "answer": "Always been tall and thin. Around fifty-two kilos.",
+        "topic": "Body habitus and weight"
+      },
+      {
+        "answer": "No. I didn't feel faint. It's just... tight.",
+        "topic": "Severe dizziness or fainting"
+      },
+      {
+        "answer": "I thought I pulled a muscle. Or pinched a nerve... between my ribs.",
+        "topic": "Thoughts on cause"
+      },
+      {
+        "answer": "It hit so suddenly. I'm terrified... it's a heart attack.",
+        "topic": "Main concerns"
+      },
+      {
+        "answer": "An X-ray, an ECG... right away. And something strong for the pain.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I'm healthy. No asthma, no lung problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgeries. Never been in a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Nothing. No pills, no supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "Never smoked. No vaping either.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "A glass of wine... once or twice a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I'm an accountant. I live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No. No lung disease, no clots in the family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "About two weeks ago. Regular. I can't be pregnant... my husband had a vasectomy.",
+        "topic": "Menstrual history and contraception"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 88 beats per minute, respiratory rate 20 breaths per minute, body temperature 36.6°C, and oxygen saturation 96% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented, appearing mildly uncomfortable with splinted breathing, but no pallor, diaphoresis, or peripheral cyanosis.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal jugular venous pulse without jugular venous distension; trachea is midline without deviation.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Slightly reduced chest expansion on the left, but no subcutaneous emphysema, deformity, or chest wall tenderness on palpation.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperresonance to percussion over the left lung fields, with normal resonance on the right.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Markedly decreased breath sounds over the left hemithorax, with normal vesicular breath sounds on the right and no crackles or wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops auscultated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended, and completely non-tender across all quadrants with no rebound tenderness or guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No erythema, ecchymosis, or vesicular eruptions on the chest wall or back.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are symmetrical and soft, with no tenderness, swelling, or cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

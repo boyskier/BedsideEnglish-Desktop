@@ -7,34 +7,50 @@
   "age": 60,
   "gender": "female",
   "chief_complaint": "red, swollen, painful lower leg",
-  "hpi_details": "60F presents with a 2-day history of a rapidly spreading red, warm, and swollen area on her left lower leg. It is very painful to touch. She also has a fever of 38.5C and chills. She had a minor scratch on her shin a few days ago.",
+  "hpi_details": "60F with type 2 diabetes presents with 2 days of a rapidly spreading red, warm, swollen area on her left lower leg. It began as a small spot on the shin and now covers the calf. It throbs and is very painful to touch, but the pain matches the redness and the leg is not numb. Since yesterday evening she has had shaking chills and a fever of 38.5°C. A few days ago she scratched her shin on a box. No blisters, pus, or dark skin.",
   "ideas": "thinks it's a spider bite",
   "concerns": "worried she might lose her leg",
   "expectations": "wants antibiotics",
-  "pmh": "Type 2 Diabetes, mild peripheral edema",
+  "pmh": "Type 2 diabetes, hypertension, mild swelling of both lower legs. No surgery or hospital stay, no earlier leg infection. No drug allergies.",
   "medications": "Metformin, Amlodipine",
   "social_hx": "Sedentary lifestyle",
   "clinical_knowledge": {
-    "topic": "Cellulitis",
+    "topic": "Cellulitis evaluation and management",
     "core_concepts": [
-      "Infection of the deep dermis and subcutaneous tissue, most commonly caused by Beta-hemolytic streptococci or S. aureus."
+      "Cellulitis is an infection of the deep dermis and the fat under it. Without pus, the usual cause is a beta-hemolytic Streptococcus; S. aureus is more likely when there is pus.",
+      "It is a clinical diagnosis: one leg, warm, tender, spreading over hours to days, often from a small break in the skin.",
+      "Temperature above 38°C, heart rate above 90, breathing above 24, or an abnormal white count are systemic signs and raise the grade from mild to moderate.",
+      "Diabetes and long-standing leg swelling slow healing and raise the risk of recurrence."
     ],
     "diagnostic_clues": [
       "Unilateral erythema, warmth, swelling, tenderness",
       "Fever"
     ],
     "common_misconceptions": [
-      "Confusing bilateral stasis dermatitis with bilateral cellulitis (true cellulitis is almost always unilateral)."
+      "\"Redness of both legs is bilateral cellulitis.\" It is almost always stasis dermatitis; cellulitis is nearly always one-sided.",
+      "\"Every cellulitis needs MRSA cover.\" Without pus or risk factors, a beta-lactam alone works as well.",
+      "\"A red, painful patch is a spider bite.\" This is rarely true unless the spider was seen.",
+      "\"Redness that is a little larger on day 1 means the drug has failed.\" Fever and pain usually settle first."
     ],
     "dangerous_errors": [
-      "Missing necrotizing fasciitis (pain out of proportion, crepitus, hemorrhagic bullae, rapid progression)."
+      "Missing necrotizing fasciitis: pain out of proportion, numbness, blisters, crepitus, or fast spread.",
+      "Waiting for a scan before calling the surgeon when those signs are present.",
+      "Using trimethoprim-sulfamethoxazole alone, which is not reliable against streptococci.",
+      "Sending her home on tablets with fever, shaking chills, and no recheck.",
+      "Not thinking of DVT in a swollen, tender calf."
     ],
     "management_principles": [
-      "Oral or IV antibiotics targeting Strep and Staph. Leg elevation."
+      "Mark the edge with the time and look again within hours.",
+      "Moderate disease: cefazolin 1 g IV every 8 hours, then cephalexin 500 mg every 6 hours.",
+      "Five days in total if improving; longer if not.",
+      "Raise the leg and control glucose.",
+      "Recheck within 48 hours of going home."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Mild cellulitis without fever or other systemic signs can be treated with oral cephalexin from the start.",
+      "Pus, known MRSA, or injection drug use changes the choice: drain any abscess and cover MRSA.",
+      "Water or animal-bite wounds need other antibiotics.",
+      "Blood cultures are not needed in mild cases; they are taken here because of the shaking chills."
     ],
     "source_refs": [
       {
@@ -44,24 +60,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "60F with rapidly spreading, painful, unilateral leg erythema and fever after minor trauma.",
-    "objective": "T 38.5C. Left lower leg has a large, ill-defined, blanching erythematous plaque that is warm and tender. No crepitus or fluctuance.",
-    "assessment": "Uncomplicated cellulitis of left lower extremity.",
-    "plan": "Start an oral agent active against streptococci for nonpurulent cellulitis, such as cephalexin when appropriate. If MRSA coverage is needed, use an agent with reliable streptococcal coverage or combine therapy as appropriate; trimethoprim-sulfamethoxazole alone has unreliable streptococcal activity. Mark margins, elevate the leg, and reassess within 48 hours or sooner for systemic deterioration."
+    "subjective": "60F with type 2 diabetes and hypertension: 2 days of fast-spreading redness, swelling, and throbbing pain of the left lower leg after a scratch on the shin, with fever of 38.5°C and shaking chills since yesterday evening. Pain matches the redness; no numbness, blisters, pus, or dark skin. No earlier episode, no athlete's foot. Sedentary; no family history of blood clots. Takes metformin and amlodipine; no drug allergies. Thinks a spider bit her, though she saw none; fears losing the leg; wants strong antibiotics.",
+    "objective": "Temperature 38.5°C, HR 94, BP 134/82, RR 18, SpO2 98%. Alert, mildly uncomfortable. Large, poorly defined, blanching red plaque on the left lower leg, warm and tender; no pus, bullae, dead skin, or crepitus. Left calf swollen and diffusely tender. Pitting edema 2+ left, 1+ right. Foot pulses 2+ on both sides. Tender 1.5 cm left groin node. No blood tests yet.",
+    "assessment": "Moderate nonpurulent cellulitis of the left lower leg with systemic signs (temperature above 38°C and heart rate above 90), most likely streptococcal, entering through the shin scratch. Shaking chills, fast spread, and diabetes make the first dose IV rather than oral only. No sign of necrotizing infection now, but it must be looked for again. The swollen, tender calf also needs a check for DVT. DDx: DVT, early necrotizing fasciitis, erysipelas, stasis dermatitis. A spider bite is unlikely: she saw no spider, and there is no bite mark.",
+    "plan": "1. Hospital or observation stay today because of fever, shaking chills, fast spread, and diabetes. 2. Outline the edge of the redness with a skin marker, write the time, and take a photo. Check the edge, pain, and skin again in 2-4 hours and then every shift. 3. Blood now: CBC, creatinine, electrolytes, glucose, HbA1c, lactate, CRP, and two sets of blood cultures because of the shaking chills. 4. Cefazolin 1 g IV every 8 hours, first dose straight after the cultures; adjust for kidney function. She has no penicillin allergy. 5. No MRSA drug now: no pus, no known MRSA, no injection wound. Add vancomycin if pus appears, blood cultures grow MRSA, or she worsens on cefazolin. 6. Compression ultrasound of the left leg today to look for DVT. 7. Call the surgeon at once, without waiting for a scan, for pain out of proportion, numbness, gray or purple skin, blisters, crepitus, redness racing past the line, confusion, or low BP. Then also give vancomycin, piperacillin-tazobactam, and clindamycin. 8. Keep the leg raised above heart level. Acetaminophen 650 mg every 6 hours as needed. Glucose before meals and at bedtime. Hold metformin if creatinine is raised, lactate is high, or she becomes unstable. Update tetanus vaccine if the last dose was more than 10 years ago. 9. When the fever is gone and the edge has stopped (often 24-48 hours): cephalexin 500 mg by mouth every 6 hours. Total 5 days; longer if it has not improved by then. 10. Tell her: \"The blood flow to your foot is good, and this usually heals with antibiotics. Losing the leg is very unlikely, but I want to watch it closely. The redness may look a little worse on the first day.\" 11. Home: come back at once if redness passes the line, fever returns, pain gets much worse, or the skin turns dark or blisters. Recheck in the clinic within 48 hours of discharge. 12. To prevent another episode: daily moisturizer, daily foot check, clean and cover any scratch. After healing, consider compression stockings and ask her doctor whether amlodipine is causing the leg swelling."
   },
   "learning_objectives": [
-    "Recognize typical features of cellulitis and rule out necrotizing fasciitis."
+    "Tell moderate from mild cellulitis by the systemic signs",
+    "Choose a beta-lactam with a dose and duration, and explain why MRSA cover is not needed",
+    "Look again and again for signs of necrotizing infection",
+    "Answer the fear of losing a leg honestly"
   ],
   "teaching": {
     "diagnosis": "Cellulitis",
-    "one_liner": "Unilateral, poorly demarcated erythema, warmth, and swelling of the lower leg with fever.",
+    "one_liner": "One-sided, poorly defined, warm redness after a skin scratch; with fever and a fast heart rate it is moderate cellulitis and starts with an IV beta-lactam.",
     "differentials": [
       "Deep vein thrombosis (DVT)",
       "Stasis dermatitis"
     ],
     "red_flags": [
-      "Pain out of proportion (necrotizing fasciitis)",
-      "Crepitus"
+      "Pain out of proportion, or skin that becomes numb — necrotizing fasciitis",
+      "Crepitus, blood-filled blisters, or gray-purple skin — gas or dying tissue; surgeon now",
+      "Redness that passes the marked line within hours — fast-spreading deep infection",
+      "Low blood pressure, confusion, or fast breathing — sepsis or toxic shock"
     ],
     "must_ask": [
       {
@@ -123,6 +144,196 @@
           "blistering",
           "necrosis"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "134/82",
+      "hr": 94,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.5
+    },
+    "history": [
+      {
+        "answer": "My left lower leg has turned bright red, swollen, and it hurts terribly to touch.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It began about two days ago as a small reddish spot on my left shin, and it has spread quickly across my calf.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It's only my left lower leg. My right leg looks the same as always, just a little puffy.",
+        "topic": "Location and distribution"
+      },
+      {
+        "answer": "The skin looks bright red, shiny, and swollen, but there are no blisters, crusts, or open draining sores.",
+        "topic": "Lesion appearance"
+      },
+      {
+        "answer": "It throbs, burns, and hurts a lot when touched, but the pain matches where it looks inflamed and it isn't numb.",
+        "topic": "Pain and burning sensations"
+      },
+      {
+        "answer": "No, it hasn't faded or come and gone. It just keeps getting bigger.",
+        "topic": "Fluctuating or fleeting spots"
+      },
+      {
+        "answer": "I bumped and got a small scratch on my left shin while moving a box a few days ago.",
+        "topic": "Scratch or skin injury"
+      },
+      {
+        "answer": "Yes. Last night I started shaking with chills, and my temperature was 38.5.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, the skin is still intact with no peeling, purple spots, or black dead tissue.",
+        "topic": "Skin peeling or dark spots"
+      },
+      {
+        "answer": "No, there are no fluid blisters, pus pockets, or fluid leaking from the skin.",
+        "topic": "Blisters or discharge"
+      },
+      {
+        "answer": "No, my mouth, eyes, and private areas have no sores, redness, or ulcers.",
+        "topic": "Mucosal symptoms"
+      },
+      {
+        "answer": "No facial or lip swelling, no throat tightness, and no shortness of breath.",
+        "topic": "Allergic symptoms or swelling"
+      },
+      {
+        "answer": "I wondered if a spider bit me while I was cleaning out the basement, though I didn't see one bite me.",
+        "topic": "Tick or insect bite"
+      },
+      {
+        "answer": "No recent hiking, no travel, and I haven't been in any swimming pools, public baths, or hot tubs.",
+        "topic": "Outdoor activities or travel"
+      },
+      {
+        "answer": "No, I haven't used any new soap, lotion, or detergent, and I haven't eaten anything unusual.",
+        "topic": "New foods or contactants"
+      },
+      {
+        "answer": "No, my husband is completely healthy and has no skin problems or rash.",
+        "topic": "Similar symptoms in contacts"
+      },
+      {
+        "answer": "I've never had a leg infection or anything like this happen before.",
+        "topic": "Previous skin episodes"
+      },
+      {
+        "answer": "I rubbed a tiny bit of petroleum jelly on the initial scratch, but I haven't put any prescription cream or ointment on it.",
+        "topic": "Topical creams applied"
+      },
+      {
+        "answer": "My knee and ankle joints move normally and don't hurt inside; it is just the skin and tissue of my calf that hurt.",
+        "topic": "Joint pain or stiffness"
+      },
+      {
+        "answer": "No, my toenails look normal and I have no rashes on my scalp or between my toes.",
+        "topic": "Nail or scalp changes"
+      },
+      {
+        "answer": "No, I have never had eczema, asthma, or seasonal allergies.",
+        "topic": "Allergic disease history"
+      },
+      {
+        "answer": "I have been married to my husband for over thirty years, and I have no genital ulcers or discharge.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I really think a poisonous spider or some insect must have bitten my shin in the basement.",
+        "topic": "Patient idea"
+      },
+      {
+        "answer": "I am terrified that this is spreading so fast I might end up losing my leg.",
+        "topic": "Patient concern"
+      },
+      {
+        "answer": "I am hoping you can prescribe strong antibiotics to get rid of this infection.",
+        "topic": "Patient expectation"
+      },
+      {
+        "answer": "I have type 2 diabetes and high blood pressure. My doctor also said I have a little swelling in both lower legs.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been hospitalized.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take metformin for my blood sugar and amlodipine for my blood pressure every morning.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to penicillin or any other medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life, and I only have an occasional glass of wine maybe once a month.",
+        "topic": "Smoking and alcohol"
+      },
+      {
+        "answer": "I'm retired, and I mostly sit at home reading or watching TV.",
+        "topic": "Occupation and lifestyle"
+      },
+      {
+        "answer": "My mother had high blood pressure and diabetes, but no one in my family has had blood clots or chronic skin problems.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through menopause naturally about nine years ago, when I was fifty-one.",
+        "topic": "Menstrual and gynecologic history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 38.5°C, blood pressure 134/82 mmHg, heart rate 94 beats per minute, respiratory rate 18 breaths per minute, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented, appears mildly uncomfortable and flushed, resting in bed with left leg extended.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Large, ill-defined, blanching erythematous plaque across the left lower leg that is noticeably warm and tender; no fluctuance, bullae, skin necrosis, or crepitus.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Left calf is swollen, warm, and diffusely tender to palpation; right calf is soft, non-tender, and without swelling or acute erythema.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild 1+ pitting edema on the right lower extremity, and 2+ pitting edema on the swollen left lower leg.",
+        "maneuver": "extremity_edema",
+        "response": "pain"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are 2+ and symmetric bilaterally; capillary refill is under 2 seconds in all toes.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "A tender, enlarged left inguinal lymph node is palpable at approximately 1.5 cm; no inguinal hernia identified.",
+        "maneuver": "hernia_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Oral mucosa is pink, moist, and intact without ulcers, vesicles, or mucosal lesions.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are normal without pallor, petechiae, or conjunctival injection; sclerae are non-icteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
       }
     ]
   }

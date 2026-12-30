@@ -7,13 +7,13 @@
   "age": 75,
   "gender": "female",
   "chief_complaint": "fever, productive cough with rust-colored spit, and shortness of breath",
-  "hpi_details": "75F presents with 3 days of shaking chills, fever, a deep cough producing thick rust-colored sputum, and mild shortness of breath. Her family noticed she has been slightly confused today.",
+  "hpi_details": "75F with 3 days of sudden fever to nearly 39°C, violent shaking chills, and a deep cough with thick rust-colored sputum. Mildly short of breath on walking across the room, sore on the right side of the chest when she coughs, achy, and eating little. Acetaminophen helps for only about 2 hours. This morning her daughter noticed that she was confused and did not know the day of the week.",
   "ideas": "family worried she has pneumonia or a bad case of the flu",
   "concerns": "worried about hospitalization in the elderly",
   "expectations": "wants chest X-ray and antibiotics",
   "pmh": "Hypertension, COPD",
   "medications": "Lisinopril 10mg daily, Albuterol inhaler PRN",
-  "social_hx": "Retired, non-smoker",
+  "social_hx": "Retired, lives with her daughter and family, never smoked, no alcohol",
   "investigation_events": [
     {
       "id": "urgent_pneumonia_workup",
@@ -29,7 +29,7 @@
         "bun",
         "urea"
       ],
-      "availability_message": "The urgent chest radiograph and severity results are now available; oxygen and empiric antibiotics should not be delayed.",
+      "availability_message": "The urgent chest radiograph and severity results are now available; empiric antibiotics should not be delayed.",
       "results": [
         {
           "id": "chest_xray",
@@ -54,38 +54,42 @@
   "clinical_knowledge": {
     "topic": "Community-Acquired Pneumonia (elderly) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Community-Acquired Pneumonia (elderly) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "CURB-65 (Confusion, Urea >7mmol/L, Respiratory rate >=30, Blood pressure <90/60, Age >=65) guides the admission decision; a score of 2 typically warrants a short inpatient stay or closely supervised outpatient treatment.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever, chills, and rust-colored sputum with a focal area of dullness and bronchial breath sounds point to lobar pneumonia, often pneumococcal. A chest X-ray confirms it.",
+      "CURB-65 (Confusion, Urea >7 mmol/L or BUN >19 mg/dL, Respiratory rate >=30, Blood pressure systolic <90 or diastolic <=60, Age >=65) helps decide where to treat. She scores 3: confusion, BUN 24, and age 75. A score of 3 or more means severe illness and admission.",
+      "ATS/IDSA severe pneumonia needs 1 major criterion (vasopressor or ventilator) or at least 3 minor ones. She has 2 minor ones, confusion and high BUN, so she is one step away.",
+      "In COPD, oxygen is titrated to 88-92% until a blood gas shows that carbon dioxide is normal."
     ],
     "diagnostic_clues": [
       "Chief Complaint: fever, productive cough with rust-colored spit, and shortness of breath",
-      "Key HPI features: 75F presents with 3 days of shaking chills, fever, a deep cough producing thick rust-colored sputum, and mild shortness of breath. Her family noticed she has been slightly confused today.",
-      "Objective/Exam findings: Vitals: Temp 38.9C, HR 106, RR 24, BP 128/78, SpO2 92% on room air. New disorientation to time (confusion). Crackles and bronchial breath sounds over the right lower lung field with dullness to percussion. CURB-65 = 2 (confusion + age >=65).",
+      "Key HPI features: 75F with 3 days of sudden fever to nearly 39°C, violent shaking chills, and a deep cough with thick rust-colored sputum. Mildly short of breath on walking across the room, sore on the right side of the chest when she coughs, achy, and eating little. Acetaminophen helps for only about 2 hours. This morning her daughter noticed that she was confused and did not know the day of the week.",
+      "Objective/Exam findings: T 38.9°C, HR 106, RR 24, BP 128/78, SpO2 92% on room air. Flushed and breathing fast, no accessory muscle use. Knows person and place but not the day or date. Mouth mildly dry. Dull percussion, bronchial breath sounds, and coarse crackles over the right lower lung; no wheeze. Neck supple. Chest X-ray: right lower-lobe consolidation with air bronchograms, no effusion. BUN 24 mg/dL (high). CURB-65 = 3 (confusion, BUN above 19 mg/dL, age 65 or older).",
       "Relevant background/PMH: Hypertension, COPD",
       "Current medications: Lisinopril 10mg daily, Albuterol inhaler PRN"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Community-Acquired Pneumonia (elderly).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Influenza without completing a comprehensive diagnostic workup."
+      "\"Without a high CURB-65 breathing or blood pressure point she can go home.\" Confusion, BUN, and age already give 3 points.",
+      "\"Confusion at 75 is just age.\" It started this morning with the infection, so it is delirium and a marker of severity.",
+      "\"Every older patient with pneumonia needs vancomycin and an anti-Pseudomonas drug.\" These are for earlier infection with those germs, or a hospital stay with IV antibiotics in the last 90 days.",
+      "\"It is only a COPD flare.\" She has a high fever, focal lung signs, consolidation, and no wheeze."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New confusion in an elderly patient — one of the CURB-65 criteria, raises severity/admission risk."
+      "Sending her home on tablets with new confusion and a CURB-65 of 3.",
+      "Waiting for cultures or sputum results before the first antibiotic dose.",
+      "Giving high-flow oxygen to push SpO2 to 98-100% in a patient with COPD before a blood gas.",
+      "Continuing lisinopril while she is septic and dehydrated.",
+      "Giving azithromycin without looking at the QT interval on an ECG."
     ],
     "management_principles": [
-      "Order chest X-ray, CBC, BMP (including BUN for CURB-65), blood cultures, and pulse oximetry.",
-      "Calculate CURB-65 to guide admission decision (confusion, uremia, RR, BP, age); a score of 2 supports inpatient admission, especially with COPD and hypoxia.",
-      "Start empiric antibiotic therapy per CAP guidelines (e.g., Ceftriaxone plus Azithromycin) and provide supplemental oxygen to maintain SpO2 >=92%."
+      "Admit her, take cultures and lactate, and give ceftriaxone plus azithromycin within the hour.",
+      "Keep SpO2 at 88-92% until the blood gas is known, then adjust.",
+      "Look for sepsis and organ failure. Call the ICU team for shock, ventilator need, or 3 minor severity criteria.",
+      "Treat for 5 days if she is stable and thinking clearly by then. Look for a complication if there is no improvement in 48-72 hours.",
+      "Hold lisinopril during the acute illness, prevent delirium, falls, and clots, and update her vaccines before discharge."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Vancomycin or linezolid, and an anti-Pseudomonas beta-lactam, are added only for risk factors or positive cultures, and stopped if cultures are negative.",
+      "Some inpatients with nonsevere pneumonia can stop after 3-4 days once stable (2025 ATS guideline). Her confusion and score of 3 favor at least 5 days.",
+      "Steroids are not for nonsevere pneumonia. They are considered if she develops severe pneumonia."
     ],
     "source_refs": [
       {
@@ -95,16 +99,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "75F with COPD and hypertension, 3 days of shaking chills, fever, rust-colored productive cough, and mild dyspnea, with new confusion noted by family today.",
-    "objective": "T 38.9C, HR 106, RR 24, BP 128/78, SpO2 92% on room air. New disorientation to time. Crackles and bronchial breath sounds with dullness to percussion over the right lower lung field. CURB-65 = 2.",
-    "assessment": "Community-Acquired Pneumonia in an elderly patient with COPD, CURB-65 score 2, supporting inpatient admission.",
-    "plan": "1. Chest X-ray, CBC, BMP (including BUN), blood cultures, and pulse oximetry. 2. Admit given CURB-65 = 2 and comorbid COPD. 3. Start empiric IV antibiotics (Ceftriaxone plus Azithromycin) per CAP guidelines. 4. Supplemental oxygen to maintain SpO2 >=92%; monitor confusion and respiratory status closely."
+    "subjective": "75F with COPD and hypertension. Three days of sudden fever, shaking chills, cough with rust-colored sputum, right-sided chest soreness on coughing, and mild breathlessness on walking. Confused since this morning, according to her daughter. No sick contacts, travel, or recent hospital stay. Takes lisinopril 10 mg daily and albuterol as needed. No drug allergies. Never smoked, no alcohol. Lives with her daughter's family. Fears being admitted.",
+    "objective": "T 38.9°C, HR 106, RR 24, BP 128/78, SpO2 92% on room air. Flushed and breathing fast, no accessory muscle use. Knows person and place but not the day or date. Mouth mildly dry. Dull percussion, bronchial breath sounds, and coarse crackles over the right lower lung; no wheeze. Neck supple. Chest X-ray: right lower-lobe consolidation with air bronchograms, no effusion. BUN 24 mg/dL (high). CURB-65 = 3 (confusion, BUN above 19 mg/dL, age 65 or older).",
+    "assessment": "Community-acquired pneumonia of the right lower lobe with new confusion, in a 75-year-old woman with COPD. CURB-65 is 3, so she needs a hospital bed. Possible sepsis: heart rate, breathing rate, and mental state are all abnormal. She meets 2 minor ATS/IDSA criteria for severe pneumonia (confusion, high BUN); 3 would mean severe, so the missing tests matter. Rust-colored sputum suggests pneumococcus. No recent hospital stay, so no clear reason to cover MRSA or Pseudomonas. DDx: influenza or COVID-19, COPD exacerbation (no wheeze), heart failure, pulmonary embolism.",
+    "plan": "1. Admit today to a monitored bed. Call the ICU team if she needs a vasopressor or ventilator, or if she reaches 3 minor severity criteria, for example a breathing rate of 30 or more, low blood pressure, low white cells or platelets, or disease in several lobes. 2. Send now: lactate, blood cultures, sputum Gram stain and culture, CBC, creatinine, electrolytes, glucose, liver tests, blood gas, influenza and COVID-19 tests, and an ECG for the QT interval. Repeat lactate if it is high. 3. Start antibiotics within the hour; do not wait for results. Ceftriaxone 1-2 g IV once daily plus azithromycin 500 mg once daily. She has no known drug allergy. If the QT interval is long, use doxycycline 100 mg twice daily instead of azithromycin. Before the first dose, ask her daughter about antibiotics in the last 90 days and earlier MRSA or Pseudomonas. 4. Oxygen: she has COPD, so keep SpO2 at 88-92% until the blood gas is back. At 92% she needs none now. If PaCO2 is normal, aim for 94-98%. 5. Hold lisinopril while she is septic and eating little, because of the risk of low blood pressure and kidney injury. Give careful IV fluid if she is dry; if blood pressure falls or lactate is 4 mmol/L or more, treat as septic shock. Restart lisinopril when blood pressure and creatinine are stable. 6. Continue albuterol as needed. No steroid for the pneumonia now, because she does not meet criteria for severe disease. Give oseltamivir if the influenza test is positive. 7. Confusion: check glucose, oxygen, and carbon dioxide first. Avoid sedatives, keep her glasses and hearing aids on, and ask her daughter to stay. Test swallowing before food. Start clot prevention and get her out of bed early. 8. Check vital signs and mental state every 4 hours at first. If she is not better in 48-72 hours, repeat the X-ray and look for an effusion, empyema, a resistant organism, or another diagnosis. 9. Treat for 5 days, and stop only when she has no fever, has stable vital signs, thinks clearly, and can eat. Change to tablets when she can swallow and is improving. No routine follow-up chest X-ray if she recovers within 5-7 days. 10. Before discharge check her vaccines: pneumococcal (PCV20 or PCV21), influenza, COVID-19, and RSV. Clinic visit within 1 week. Tell her and her daughter to come back at once for new confusion, worse breathing, or fever that returns."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Community-Acquired Pneumonia (CAP) in an elderly patient (CURB-65 score 2).",
-    "Formulate prioritized differential diagnosis for fever, productive cough with rust-colored spit, and shortness of breath",
-    "Select appropriate laboratory and imaging studies for infectious disease",
-    "Implement evidence-based acute and long-term management strategies for Community-Acquired Pneumonia (CAP) in an elderly patient (CURB-65 score 2)."
+    "Calculate CURB-65 for this patient and use it to decide where she is treated",
+    "Recognize new confusion as a sign of severe infection in an older adult",
+    "Choose empiric antibiotics for an inpatient with pneumonia and COPD, and name the risk factors that would add MRSA or Pseudomonas cover",
+    "Set a safe oxygen target in COPD and list the signs that need an ICU call"
   ],
   "teaching": {
     "diagnosis": "Community-Acquired Pneumonia (elderly)",
@@ -115,7 +119,10 @@
       "Heart failure exacerbation"
     ],
     "red_flags": [
-      "New confusion in an elderly patient — one of the CURB-65 criteria, raises severity/admission risk"
+      "New confusion — a CURB-65 point and a possible sign of sepsis",
+      "Breathing rate of 30 or more, or low blood pressure — severe pneumonia, call the ICU team",
+      "Drowsiness after oxygen is started — carbon dioxide may be rising in COPD",
+      "Fever that lasts beyond 48-72 hours of treatment — empyema, resistant organism, or wrong diagnosis"
     ],
     "must_ask": [
       {
@@ -169,6 +176,220 @@
         "keywords": [
           "COPD"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/78",
+      "hr": 106,
+      "rr": 24,
+      "spo2": 92,
+      "temp_c": 38.9
+    },
+    "history": [
+      {
+        "answer": "I have had a high fever and a deep cough with rust-colored spit for the past three days.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started suddenly three days ago, right along with violent shaking chills.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "My temperature reached nearly 39 degrees at home, and the fever has stayed high without going away.",
+        "topic": "Temperature and pattern"
+      },
+      {
+        "answer": "I took acetaminophen yesterday and earlier today, but it only brought the fever down slightly for two hours before it rose again.",
+        "topic": "Fever medication response"
+      },
+      {
+        "answer": "It is a deep, heavy cough, and the phlegm is thick and has an orange, rust-colored look to it.",
+        "topic": "Cough and sputum character"
+      },
+      {
+        "answer": "I feel mildly short of breath, especially when I get up to walk across the room or use the bathroom.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "I have a little soreness on the right side of my chest when I cough hard, but no sharp or squeezing chest pain.",
+        "topic": "Chest discomfort"
+      },
+      {
+        "answer": "My daughter noticed I was confused this morning and did not know what day of the week it was, though my head just feels foggy.",
+        "topic": "Confusion and disorientation"
+      },
+      {
+        "answer": "No, I have not had any sore throat, runny nose, or sinus pressure.",
+        "topic": "Throat and nasal symptoms"
+      },
+      {
+        "answer": "My head feels heavy from the fever, but my neck does not feel stiff at all.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "No, I have no pain or burning when I urinate, no urge to go more often, and no pain in my sides.",
+        "topic": "Urinary and flank symptoms"
+      },
+      {
+        "answer": "No stomach pain, nausea, vomiting, or diarrhea; I just do not have much of an appetite.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "No, I have not seen any skin rashes, dark scabs, or insect bites anywhere on my body.",
+        "topic": "Rash and insect bites"
+      },
+      {
+        "answer": "My muscles feel achy all over from the fever, but none of my joints are swollen or red.",
+        "topic": "Joint and muscle symptoms"
+      },
+      {
+        "answer": "I break into sweats when the fever swings, but I haven't had drenching night sweats or unexplained weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I have not felt any swollen glands or lumps in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No, I have not traveled anywhere recently, worked in gardens or fields, or walked through tall brush.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "No, I do not keep any pets and have had no contact with farm or wild animals.",
+        "topic": "Animal contacts"
+      },
+      {
+        "answer": "No one at home is sick, and I have not knowingly been around anyone with an illness.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "My family is worried that this might be pneumonia or a severe case of the flu.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I am really worried about having to be admitted to the hospital at my age.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I was hoping to have a chest X-ray done and get some antibiotics to clear the infection.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have had high blood pressure for many years and chronic obstructive pulmonary disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy many years ago as a teenager, but no recent surgeries or hospital stays.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once a day, and I use an albuterol inhaler as needed when I feel tight.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have not started any new prescription pills or over-the-counter supplements recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "No, I have never received chemotherapy, steroids, or any medications that suppress the immune system.",
+        "topic": "Immunosuppressive treatments"
+      },
+      {
+        "answer": "No, I do not have heart failure or an artificial heart valve, and I have not had any dental work done lately.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I am a non-smoker; I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I do not drink alcohol.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am retired and live at home with my daughter and her family.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My mother had high blood pressure and my father died of a heart condition in his late seventies, with no family history of lung disease.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I am not sexually active, and I have never used illicit or intravenous drugs.",
+        "topic": "Sexual history and illicit drugs"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature 38.9 C, blood pressure 128/78 mmHg, heart rate 106 beats/min, respiratory rate 24 breaths/min, and oxygen saturation 92% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Ill-appearing, flushed, and tachypneic at rest, but without severe respiratory distress or accessory muscle use.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person and place, but disoriented to the day of the week and current date.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full passive range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Posterior pharynx and tonsils are non-erythematous without exudates; oral mucosa is mildly dry.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral external auditory canals are clear and both tympanic membranes are intact and translucent.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion over the right lower lung base; resonant over all other lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Bronchial breath sounds and coarse crackles over the right lower lung base; vesicular sounds without wheezing elsewhere.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic with regular rhythm; normal S1 and S2 without murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender without palpable organomegaly or guarding.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Warm and flushed without rash, petechiae, ecchymosis, or black eschar.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

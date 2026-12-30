@@ -33,36 +33,41 @@
   "clinical_knowledge": {
     "topic": "Severe Diabetic Ketoacidosis (DKA) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Severe Diabetic Ketoacidosis (DKA) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes aggressive IV normal saline resuscitation and continuous IV insulin infusion, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Without insulin the body breaks down fat into ketoacids. This patient has all three parts of DKA: diabetes with glucose 540 mg/dL, beta-hydroxybutyrate 6.8 mmol/L, and acidosis (pH 7.12, bicarbonate 8 mEq/L, anion gap 26).",
+      "The trigger was gastroenteritis plus two skipped insulin doses. Illness raises insulin needs even when the patient cannot eat.",
+      "Serum potassium of 5.2 mEq/L hides a large total-body deficit. Insulin and fluids push potassium into cells, so it will fall during treatment.",
+      "Treatment order: fluids first, check potassium, then insulin. Insulin clears the ketones; dextrose is added so that insulin can continue after the glucose falls."
     ],
     "diagnostic_clues": [
       "Chief Complaint: nausea, vomiting, abdominal pain, and rapid breathing for 12 hours",
       "Key HPI features: 24M with type 1 diabetes presenting with 12-hour history of severe nausea, vomiting, diffuse abdominal pain, and Kussmaul breathing. Fruity acetone odor on breath. Fingerstick glucose HIGH (>500 mg/dL). Recently missed insulin doses due to gastroenteritis.",
-      "Objective/Exam findings: Vitals: HR 122, BP 94/60, RR 28 (Kussmaul), Temp 37.2C. Dry mucous membranes. Bloods: Glucose 540 mg/dL, pH 7.12, HCO3 8 mEq/L, Anion gap 26, Serum ketones positive (+4), K+ 5.2 mEq/L.",
+      "Objective/Exam findings: Vitals: HR 122, BP 94/60, RR 28 (Kussmaul), Temp 37.2C, SpO2 98%. Lethargic and slow to respond but oriented. Fruity breath, dry mucous membranes, skin tenting, capillary refill about 3 seconds. Abdomen: mild diffuse tenderness, no guarding or rebound. Bloods: glucose 540 mg/dL, venous pH 7.12, HCO3 8 mEq/L, anion gap 26, beta-hydroxybutyrate 6.8 mmol/L, K+ 5.2 mEq/L.",
       "Relevant background/PMH: Type 1 Diabetes Mellitus (diagnosed age 14)",
       "Current medications: Insulin glargine 24 units QHS, insulin lispro sliding scale"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Severe Diabetic Ketoacidosis (DKA).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Gastroenteritis alone without completing a comprehensive diagnostic workup."
+      "\"I am not eating, so I should skip my insulin.\" In type 1 diabetes this causes DKA. Basal insulin must continue during illness.",
+      "\"Potassium is high, so he does not need any.\" Total-body potassium is low, and replacement starts as soon as the level falls below 5.0 mEq/L.",
+      "\"The glucose is normal now, so insulin can stop.\" Treatment ends when the ketones and acidosis clear, not when the glucose falls.",
+      "\"Vomiting and belly pain are just his stomach flu.\" Deep fast breathing, fruity breath, and missed insulin point to DKA."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Confusion or dizziness on standing — severe dehydration and acidosis needing urgent fluid resuscitation."
+      "Starting insulin before the potassium result is known, or continuing it when potassium is below 3.5 mEq/L. This can cause a fatal arrhythmia.",
+      "Stopping the insulin infusion without giving subcutaneous basal insulin 1-2 hours earlier, so the ketoacidosis comes back.",
+      "Sending him home with nausea medicine for gastroenteritis without checking glucose, ketones, and venous pH.",
+      "Giving sodium bicarbonate at pH 7.12, which has no proven benefit and lowers potassium further."
     ],
     "management_principles": [
-      "Aggressive IV normal saline resuscitation, continuous IV insulin infusion (0.1 units/kg/hr), monitor and replenish potassium (add KCl once serum K+ < 5.0 mEq/L), serial ABG and basic metabolic panel q2h"
+      "IV 0.9% saline or a balanced crystalloid at 500-1000 mL/h for the first 2-4 hours, then adjusted to blood pressure, urine output, and sodium.",
+      "Check potassium before insulin. Hold insulin if it is below 3.5 mEq/L; add 20-30 mEq per liter when it is below 5.0 mEq/L and he is passing urine.",
+      "IV regular insulin 0.1 units/kg/h. Below a glucose of 250 mg/dL, add dextrose and reduce insulin to 0.05 units/kg/h until ketones clear.",
+      "ICU or high-dependency care with hourly glucose, and electrolytes and venous pH every 2-4 hours.",
+      "Overlap subcutaneous basal insulin with the infusion by 1-2 hours, then teach sick-day rules before discharge."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Glucose can be below 200 mg/dL in DKA with an SGLT2 inhibitor or in pregnancy, so test ketones in any unwell patient with diabetes.",
+      "Belly pain usually improves as the acidosis clears. Pain that is local, has guarding, or persists after treatment needs imaging and a surgeon.",
+      "Give smaller fluid boluses with frequent review in heart failure, kidney failure, or frailty. Children follow a separate protocol because of cerebral edema."
     ],
     "source_refs": [
       {
@@ -73,9 +78,9 @@
   },
   "reference_soap": {
     "subjective": "24M T1DM presenting with classic diabetic ketoacidosis (DKA) symptoms: polyuria, polydipsia, vomiting, abdominal pain, and dyspnea post-gastroenteritis with missed insulin.",
-    "objective": "Vitals: HR 122, BP 94/60, RR 28 (Kussmaul), Temp 37.2C. Dry mucous membranes. Bloods: Glucose 540 mg/dL, pH 7.12, HCO3 8 mEq/L, Anion gap 26, Serum ketones positive (+4), K+ 5.2 mEq/L.",
+    "objective": "Vitals: HR 122, BP 94/60, RR 28 (Kussmaul), Temp 37.2C, SpO2 98%. Lethargic and slow to respond but oriented. Fruity breath, dry mucous membranes, skin tenting, capillary refill about 3 seconds. Abdomen: mild diffuse tenderness, no guarding or rebound. Bloods: glucose 540 mg/dL, venous pH 7.12, HCO3 8 mEq/L, anion gap 26, beta-hydroxybutyrate 6.8 mmol/L, K+ 5.2 mEq/L.",
     "assessment": "Severe Diabetic Ketoacidosis (DKA) precipitated by intercurrent illness and insulin omission.",
-    "plan": "Aggressive IV normal saline resuscitation, continuous IV insulin infusion (0.1 units/kg/hr), monitor potassium closely; replace potassium as it falls, and hold insulin if K+ is <3.5 mEq/L until potassium is corrected, serial ABG and basic metabolic panel q2h. NPO until gap closes."
+    "plan": "1. Treat in the resuscitation area and call the ICU team now: severe acidosis with drowsiness. Cardiac monitor, two IV lines, ECG, and hourly vitals, mental status, and urine output. 2. Give IV 0.9% saline (or a balanced crystalloid) at 500-1000 mL/h for the first 2-4 hours, starting with a rapid bolus because he is hypotensive. Then adjust the rate to blood pressure, urine output, and sodium. 3. Potassium before insulin: it is 5.2 mEq/L, so insulin can start now. Add 20-30 mEq of potassium to each liter once it falls below 5.0 mEq/L and he is passing urine; aim for 4-5 mEq/L. If it is ever below 3.5 mEq/L, hold insulin and replace potassium first. 4. Start IV regular insulin at 0.1 units/kg/h. When glucose falls below 250 mg/dL, add 5-10% dextrose and reduce insulin to 0.05 units/kg/h. Do not stop insulin while ketones remain. 5. Check glucose every hour, and electrolytes, venous pH, bicarbonate, and beta-hydroxybutyrate every 2-4 hours. Venous blood is enough; repeated arterial gases are not needed. No bicarbonate at pH 7.12: it is considered only below 7.0. 6. Send CBC, creatinine, magnesium, phosphate, and lipase, and look for infection. Keep him NPO while he is vomiting, give an antiemetic after checking the QT interval, and re-examine the abdomen as the acidosis clears. Pain that persists needs a surgical review. 7. DKA has resolved when ketones are below 0.6 mmol/L and venous pH is at least 7.3 or bicarbonate at least 18 mEq/L. When he can eat, give subcutaneous basal insulin (his glargine) 1-2 hours before stopping the infusion. 8. Before discharge, teach sick-day rules: never stop the basal insulin, even when he cannot eat; check glucose and ketones every few hours; and come in early if he keeps vomiting or ketones rise. Give him ketone strips and an early diabetes clinic visit."
   },
   "learning_objectives": [
     "Recognize classic signs and symptoms of Diabetic Ketoacidosis (DKA)",
@@ -142,6 +147,192 @@
           "confused",
           "dizzy"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "94/60",
+      "hr": 122,
+      "rr": 28,
+      "spo2": 98,
+      "temp_c": 37.2
+    },
+    "history": [
+      {
+        "answer": "I've been throwing up non-stop, my stomach hurts all over, and I can hardly catch my breath.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about 12 hours ago. Bad nausea first. Then the vomiting, the belly pain... and this heavy breathing. It keeps getting worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I've thrown up five or six times since this morning, even though my stomach is completely empty.",
+        "topic": "Vomiting frequency and timing"
+      },
+      {
+        "answer": "It is mostly clear fluid and yellowish-green bile, with no blood or dark coffee-ground material.",
+        "topic": "Vomit appearance"
+      },
+      {
+        "answer": "No, it's not shooting across the room, but the urge and retching are relentless.",
+        "topic": "Projectile vomiting"
+      },
+      {
+        "answer": "The pain is a dull, severe cramp spread across my entire belly, and vomiting doesn't relieve it at all.",
+        "topic": "Abdominal pain characteristics"
+      },
+      {
+        "answer": "Loose, watery stools two days ago, when this bug began. Nothing today. No gas either.",
+        "topic": "Bowel habits and diarrhea"
+      },
+      {
+        "answer": "A slight fever yesterday. None today. My roommate had stomach flu a few days ago... I think I caught it from him.",
+        "topic": "Fever and sick contacts"
+      },
+      {
+        "answer": "No headache. No stiff neck. But I feel foggy, and very dizzy when I sit or stand up.",
+        "topic": "Headache and neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't bumped my head or had any falls or accidents.",
+        "topic": "Recent head trauma"
+      },
+      {
+        "answer": "I can't keep even a sip of water down. My mouth feels completely parched like dry paper.",
+        "topic": "Oral intake and hydration"
+      },
+      {
+        "answer": "Yesterday I was drinking gallons of water and peeing constantly. The last several hours... I've barely peed at all.",
+        "topic": "Excessive thirst and urination"
+      },
+      {
+        "answer": "I couldn't keep food down. I was afraid my sugar would crash... so I skipped my last two insulin doses.",
+        "topic": "Insulin use during illness"
+      },
+      {
+        "answer": "I checked it a couple of hours ago. The meter just said 'HIGH'. That means over 500.",
+        "topic": "Home blood sugar check"
+      },
+      {
+        "answer": "Deep and fast. Like I just ran a sprint... but I've only been lying down.",
+        "topic": "Breathing pattern"
+      },
+      {
+        "answer": "No, I don't feel any chest tightness, pressure, or heart pain, just the fast panting.",
+        "topic": "Chest pain"
+      },
+      {
+        "answer": "No, definitely not. I have never made myself throw up.",
+        "topic": "Self-induced vomiting"
+      },
+      {
+        "answer": "I haven't weighed myself recently, but I feel like I've dropped several pounds of water weight over the last two days.",
+        "topic": "Weight changes"
+      },
+      {
+        "answer": "I thought it was just the stomach flu. Now I'm scared... I feel confused, weak, and dizzy. I need IV fluids, and something for the vomiting. Right away.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "I have type 1 diabetes, which was diagnosed when I was 14 years old. I don't have any other chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any operations, and the only time I was ever hospitalized was ten years ago when my diabetes was first discovered.",
+        "topic": "Past surgeries and hospital stays"
+      },
+      {
+        "answer": "I take long-acting glargine insulin 24 units at bedtime, and fast-acting lispro insulin before meals based on a sliding scale.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medicines, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used electronic cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I have an occasional beer on weekends, but I haven't had anything to drink this past week. I don't use marijuana or any other recreational drugs.",
+        "topic": "Alcohol and illicit drugs"
+      },
+      {
+        "answer": "I'm a college student living in an apartment near campus with one roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father has high blood pressure, and my mother is healthy. Nobody in my family has type 1 diabetes.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 94/60 mmHg, pulse 122 beats per minute, respiratory rate 28 breaths per minute, and temperature 37.2°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Ill-appearing, lethargic young male with deep, rapid Kussmaul respirations and a distinct sweet, fruity acetone odor on his breath.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mildly lethargic and slow to respond, but oriented to person, place, and time.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes and tongue are markedly dry and cracked, without pharyngeal exudates.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Poor skin turgor with tenting and delayed capillary refill of approximately three seconds.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest excursion with deep, rapid breathing and no chest wall tenderness.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with marked tachypnea and hyperpnea, without wheezes or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rate with regular rhythm, normal S1 and S2, and no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric, non-distended abdomen without surgical scars, visible pulsations, or peristalsis.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Hypoactive bowel sounds throughout all four quadrants, without vascular bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Mild, generalized tenderness to palpation across all quadrants without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full active range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

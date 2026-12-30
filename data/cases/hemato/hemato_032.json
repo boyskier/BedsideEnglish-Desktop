@@ -7,10 +7,10 @@
   "age": 38,
   "gender": "female",
   "chief_complaint": "unilateral calf pain, swelling, and warmth",
-  "hpi_details": "A 38-year-old female presents to the clinic with unilateral calf pain, swelling, and warmth. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to dvt",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 38-year-old female presents with 3 days of steadily worsening pain, swelling, warmth, and redness of her right calf. The throbbing pain is worse when she stands or walks. Four days ago she returned from a 14-hour flight and slept in her seat almost the whole time. No chest pain, shortness of breath, cough, or coughing up blood. No fever or skin wound.",
+  "ideas": "She thinks she pulled a calf muscle or tore a tendon while doing a workout class earlier this week.",
+  "concerns": "She is worried that she will be unable to walk or travel for an important business conference next week.",
+  "expectations": "She hopes to get an ultrasound or scan of her leg and leave with an elastic compression bandage and pain relievers.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -38,39 +38,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Deep Vein Thrombosis (DVT) evaluation and management",
+    "topic": "Acute Proximal Deep Vein Thrombosis (DVT) of the Right Leg evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Deep Vein Thrombosis (DVT) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Deep Vein Thrombosis emphasizes anticoagulation (apixaban / warfarin) and compression ultrasound, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Slow blood flow, vessel injury, and a clotting tendency cause DVT. Sitting still for 14 hours slowed the flow in her legs.",
+      "A clot in the popliteal vein or higher is proximal and can travel to the lungs, so it always needs treatment unless bleeding risk forbids it.",
+      "The Wells score decides the next test: low probability starts with D-dimer; likely DVT goes straight to ultrasound.",
+      "A clot with a temporary cause has a low risk of returning, so 3 months of treatment is usually enough."
     ],
     "diagnostic_clues": [
       "Chief Complaint: unilateral calf pain, swelling, and warmth",
-      "Key HPI features: A 38-year-old female presents to the clinic with unilateral calf pain, swelling, and warmth. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Deep Vein Thrombosis.",
+      "Key HPI features: A 38-year-old female presents with 3 days of steadily worsening pain, swelling, warmth, and redness of her right calf. The throbbing pain is worse when she stands or walks. Four days ago she returned from a 14-hour flight and slept in her seat almost the whole time. No chest pain, shortness of breath, cough, or coughing up blood. No fever or skin wound.",
+      "Objective/Exam findings: BP 120/78, HR 76, RR 16, SpO2 98% on room air, temperature 36.8°C. Right calf 3.5 cm larger than the left, red, warm, very tender along the deep veins; pitting edema of the right lower leg and ankle only. Foot pulses 2+ on both sides, no skin wounds. Lungs clear, heart normal, neck veins not raised, abdomen normal. Compression ultrasound: noncompressible clot from the popliteal vein into the distal femoral vein, no color flow.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Deep Vein Thrombosis (DVT).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cellulitis without completing a comprehensive diagnostic workup."
+      "\"She did a workout, so it is a pulled muscle.\" A warm, swollen calf with pitting edema after a long flight needs an ultrasound.",
+      "\"No chest symptoms means the clot is harmless.\" A proximal clot can cause pulmonary embolism at any time.",
+      "\"Everyone with a DVT needs bed rest.\" Walking is safe after anticoagulation starts.",
+      "\"Young people with a DVT need thrombophilia tests right away.\" Results are unreliable now and do not change early treatment."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain or shortness of breath — possible pulmonary embolism."
+      "Treating it as a strain with a wrap and ibuprofen.",
+      "Starting apixaban or rivaroxaban without a pregnancy test.",
+      "Forgetting the higher first dose, or not lowering it after 7 days (apixaban) or 21 days (rivaroxaban).",
+      "Prescribing an estrogen contraceptive after a DVT."
     ],
     "management_principles": [
-      "Plan for Deep Vein Thrombosis: Anticoagulation (Apixaban / Warfarin), compression ultrasound",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Anticoagulation today with apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.",
+      "Pregnancy test, CBC, creatinine, and liver tests at the start; reliable non-estrogen contraception.",
+      "Home treatment if stable, with early follow-up.",
+      "3 months of treatment for a clot provoked by travel, then review.",
+      "No NSAIDs, and clear warning signs for pulmonary embolism and bleeding."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Before imaging, start treatment only if suspicion is high, ultrasound is delayed, and bleeding risk is low.",
+      "Use warfarin instead in antiphospholipid syndrome with high-risk antibodies, and use heparin drugs in pregnancy.",
+      "A clot without a clear cause, or in active cancer, usually needs longer treatment."
     ],
     "source_refs": [
       {
@@ -80,25 +83,27 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of unilateral calf pain, swelling, and warmth. HPI: hypercoagulability, prolonged immobility.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Deep Vein Thrombosis.",
-    "assessment": "Condition highly suspicious for Deep Vein Thrombosis.",
-    "plan": "Assess pretest probability and obtain compression ultrasonography promptly. Start anticoagulation after confirmation, or before imaging only when clinical suspicion is high and imaging will be delayed with acceptable bleeding risk. Select the anticoagulant based on patient factors rather than routinely defaulting to warfarin."
+    "subjective": "38F with 3 days of worsening throbbing pain, swelling, warmth, and redness of the right calf, worse standing and walking, eased by raising the leg. 14-hour flight 4 days ago, barely moved. Workout class a few days ago without injury. More tired than usual. No chest pain, shortness of breath, palpitations, cough, or coughing up blood. No fever or skin cut. No previous clot, surgery, or cancer known; no family history of clots. No medicines, no hormones; uses condoms, last period 2 weeks ago. No allergies. Never smoked. Weighs about 60 kg. Lives with her husband. Thinks she pulled a muscle, fears missing a conference next week, hopes for an ultrasound, a compression wrap, and painkillers.",
+    "objective": "BP 120/78, HR 76, RR 16, SpO2 98% on room air, temperature 36.8°C. Right calf 3.5 cm larger than the left, red, warm, very tender along the deep veins; pitting edema of the right lower leg and ankle only. Foot pulses 2+ on both sides, no skin wounds. Lungs clear, heart normal, neck veins not raised, abdomen normal. Compression ultrasound: noncompressible clot from the popliteal vein into the distal femoral vein, no color flow.",
+    "assessment": "Acute proximal deep vein thrombosis of the right leg (popliteal to distal femoral vein), confirmed by ultrasound. Wells score before imaging 3 (calf swelling of more than 3 cm, pitting edema, deep vein tenderness): DVT likely. Probably provoked by a 14-hour flight, a minor temporary risk factor. No symptoms or signs of pulmonary embolism, normal foot pulses, no sign of a limb-threatening clot. Muscle strain, cellulitis, and ruptured Baker cyst do not explain the ultrasound.",
+    "plan": "1. Start anticoagulation today, because the ultrasound is positive. Before the first dose: pregnancy test, CBC with platelets, creatinine, liver tests, PT, and aPTT, and ask about past bleeding, ulcers, and heavy periods. Do not wait for results other than the pregnancy test if she is well. 2. Apixaban 10 mg by mouth twice a day for 7 days, then 5 mg twice a day. Alternative: rivaroxaban 15 mg twice a day with food for 21 days, then 20 mg once a day with food. No injections are needed first with these two drugs. 3. If she is pregnant or breastfeeding, do not use either drug; use low-molecular-weight heparin and call Obstetrics. She needs reliable contraception while taking the tablets. Avoid contraceptives with estrogen now and in the future; a progestin IUD is a good option. Tell us if her periods become heavy. 4. Treat at home if she can get the tablets today, pain is controlled, and her husband can help. Admit if there are signs of pulmonary embolism, high bleeding risk, severe leg swelling, or a cold, blue, or very painful leg; call Vascular Surgery at once for that leg. 5. Take the tablets for 3 months, then review. After a clot provoked by a long flight, treatment is usually stopped at 3 months. Do not stop early or miss doses without advice. 6. Acetaminophen for pain. No ibuprofen, naproxen, or aspirin, because of bleeding. She should walk as she is able and raise the leg when resting. Routine compression stockings do not prevent later problems, but a stocking may be used for comfort after the foot pulses are checked. 7. No thrombophilia tests now: the clot and the treatment change the results, and they would not alter the first 3 months. Discuss later if she has another clot, a clot without a cause, or a family history. Offer only age-appropriate cancer screening. 8. Conference next week: standing and walking are allowed if pain permits, but advise against another long flight until she has been reviewed. For later long flights: walk, move the calves, drink water, and ask about prevention before travel. 9. Call 911 for chest pain, sudden breathlessness, fainting, coughing blood, or a head injury. Seek same-day care for black stool, bleeding that does not stop, or more swelling. Phone call in 2 to 3 days, visit in 1 week to confirm the change of dose, and visit at 3 months."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Deep Vein Thrombosis",
-    "Select appropriate diagnostic workup for Deep Vein Thrombosis",
-    "Implement evidence-based management plan: Anticoagulation (Apixaban / Warfarin), compression ultrasound"
+    "Ask about recent travel, surgery, hormones, pregnancy, cancer, and past clots in one-sided leg swelling",
+    "Use the Wells score and compression ultrasound, and look for pulmonary embolism",
+    "Start a direct oral anticoagulant with the right first-week dose after a pregnancy test, and explain duration and bleeding signs"
   ],
   "teaching": {
-    "diagnosis": "Deep Vein Thrombosis (DVT)",
+    "diagnosis": "Acute Proximal Deep Vein Thrombosis (DVT) of the Right Leg",
     "one_liner": "A clot forms in a deep leg vein, often from prolonged immobility, causing unilateral calf pain, swelling, and warmth.",
     "differentials": [
       "Cellulitis",
       "Muscle strain"
     ],
     "red_flags": [
-      "Chest pain or shortness of breath — possible pulmonary embolism"
+      "Chest pain, sudden breathlessness, fainting, or coughing blood — pulmonary embolism",
+      "Very swollen, blue, cold, or extremely painful leg — limb-threatening clot, needs Vascular Surgery now",
+      "Head injury, black stool, or bleeding that does not stop while on an anticoagulant"
     ],
     "must_ask": [
       {
@@ -139,6 +144,193 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My right calf has been swollen, warm, and painful for the last few days, and it feels like it's getting worse.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The swelling is just in my right calf and lower leg. My left leg, face, and belly look completely normal.",
+        "topic": "Swelling location"
+      },
+      {
+        "answer": "It started three days ago as a dull ache, and the swelling and tightness have been steadily increasing since then.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It is a constant throbbing ache that gets sharper when I stand up or walk. Resting with my leg up helps take some pressure off.",
+        "topic": "Pain characteristics and aggravation"
+      },
+      {
+        "answer": "My right calf feels hot to the touch and looks somewhat red, but my left calf feels completely cool and normal.",
+        "topic": "Warmth and redness"
+      },
+      {
+        "answer": "It stays swollen all day and all night. It doesn't disappear when I wake up in the morning.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "Yes, when I push on my right shin it leaves a small dent, and my sock leaves a tight dent in my skin that takes a long time to go away.",
+        "topic": "Pitting and sock marks"
+      },
+      {
+        "answer": "No, my weight has been completely steady at around sixty kilograms.",
+        "topic": "Recent weight gain"
+      },
+      {
+        "answer": "Four days ago, I returned from a fourteen-hour direct flight from Europe, and I slept in my seat almost the entire time without walking around.",
+        "topic": "Prolonged immobility and travel"
+      },
+      {
+        "answer": "No, I have not had any shortness of breath, chest tightness, or trouble catching my breath.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No chest pain, no palpitations, and no cough or coughing up blood.",
+        "topic": "Chest pain and cough"
+      },
+      {
+        "answer": "No, I can lie completely flat without any breathing problems, and I haven't woken up gasping at night.",
+        "topic": "Orthopnea and paroxysmal nocturnal dyspnea"
+      },
+      {
+        "answer": "No, my urine looks normal pale yellow with no blood, foam, or decrease in amount.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, my stomach has not grown larger, my eyes and skin are not yellow, and I haven't noticed easy bruising or bleeding gums.",
+        "topic": "Abdominal swelling and liver symptoms"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, fever, or any cuts, scrapes, or bug bites on my leg.",
+        "topic": "Recent infections or skin cuts"
+      },
+      {
+        "answer": "No, I didn't twist my leg or slip. I did go to a workout class a few days ago, but I don't remember hurting anything there.",
+        "topic": "Trauma or muscle strain"
+      },
+      {
+        "answer": "I have felt generalized fatigue over the last few days, but I haven't had any cold sensitivity, dry skin, or constipation.",
+        "topic": "Fatigue and thyroid symptoms"
+      },
+      {
+        "answer": "My appetite is good, and I haven't had any diarrhea, vomiting, or unintended weight loss.",
+        "topic": "Appetite and gastrointestinal symptoms"
+      },
+      {
+        "answer": "I don't eat particularly salty foods, but at work I do sit at my computer desk for six to eight hours a day.",
+        "topic": "Dietary salt and posture"
+      },
+      {
+        "answer": "No, I have never had a blood clot, DVT, or vein issue before.",
+        "topic": "Prior blood clot history"
+      },
+      {
+        "answer": "I don't have any chronic illnesses like high blood pressure, diabetes, heart disease, or kidney trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription medicines, over-the-counter pain relievers, or vitamins.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "No, I do not have any known drug or food allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink socially once or twice a month, usually a glass of beer or wine, and I don't have hepatitis.",
+        "topic": "Alcohol and hepatitis history"
+      },
+      {
+        "answer": "I work as an office administrator and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my immediate family has a history of blood clots, pulmonary embolisms, heart attacks, or kidney failure.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My periods are regular every twenty-eight days, and my last period began two weeks ago. We use condoms and I am definitely not pregnant.",
+        "topic": "Menstrual history and pregnancy"
+      },
+      {
+        "answer": "I thought I just pulled a muscle or tore something in my calf during my workout class a few days ago.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I have a major work conference next week where I have to be on my feet, and I'm worried I won't even be able to walk. I was hoping you could do an ultrasound to make sure nothing is torn and give me a compression wrap and some painkillers.",
+        "topic": "Concerns and expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, pulse 76 beats per minute, respiratory rate 16 breaths per minute, oxygen saturation 98% on room air, body temperature 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Right calf has an increased circumference of 3.5 cm compared to the left, with visible erythema, local warmth, and marked tenderness along the deep posterior calf veins and on passive dorsiflexion.",
+        "maneuver": "calf_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Moderate unilateral pitting edema over the right lower leg and ankle; no pitting edema on the left lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "pain"
+      },
+      {
+        "finding": "Dorsalis pedis and posterior tibial pulses are 2+ and symmetrical bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No superficial skin abrasions, puncture wounds, insect bites, or spider angiomas on either lower extremity.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or third heart sound.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal jugular venous pressure without neck vein distention at 45 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid is normal in size, non-tender, and symmetrical without palpable nodules or bruits.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat, soft, and non-tender without hepatomegaly, splenomegaly, or shifting dullness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
       }
     ]
   }

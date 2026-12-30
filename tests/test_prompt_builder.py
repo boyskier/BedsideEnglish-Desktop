@@ -108,7 +108,9 @@ class TestBuildPatientPrompt(unittest.TestCase):
         self.assertIn("smoker", self.prompt)
 
     def test_contains_session_end_instruction(self):
-        self.assertIn("summarize", self.prompt.lower())
+        self.assertIn('The doctor sets the order, the pace and the ending.',self.prompt)
+        self.assertIn('A summary, an explanation or a plan is not the end of the visit',self.prompt)
+        self.assertIn('Only when the doctor clearly says goodbye or that the visit is finished',self.prompt)
 
     def test_hidden_info_instruction_present(self):
         self.assertIn("HIDDEN INFORMATION", self.prompt)

@@ -7,13 +7,13 @@
   "age": 35,
   "gender": "male",
   "chief_complaint": "sudden fever, severe body aches, sore throat, and cough",
-  "hpi_details": "A 35-year-old male presents to the clinic with sudden fever, severe body aches, sore throat, and cough. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to flu",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "35M with sudden high fever since yesterday morning, about 30 hours ago, up to 39°C with shaking chills. Severe muscle aches, dull headache, raw sore throat, dry cough, and exhaustion. No shortness of breath, chest pain, stiff neck, vomiting, or rash. Two coworkers had flu this week. Not vaccinated this season. His wife is pregnant and has asthma.",
+  "ideas": "He thinks he caught a severe strain of COVID-19 or got pneumonia from getting drenched during a rainy commute.",
+  "concerns": "He is worried that he will pass the illness to his pregnant wife who has asthma.",
+  "expectations": "He hopes to get a rapid swab test to know what it is and a medical sick note for his employer for the rest of the week.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office worker, lives with his pregnant wife who has asthma, never smoked, a beer once or twice a month",
   "investigation_events": [
     {
       "id": "point_of_care_influenza_test",
@@ -42,37 +42,40 @@
   "clinical_knowledge": {
     "topic": "Influenza evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Influenza is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Influenza: Rest, hydration, Oseltamivir (Tamiflu) if within 48 hours, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Influenza starts within hours: high fever, muscle aches, headache, dry cough. A common cold builds up slowly and is mostly in the nose.",
+      "During flu season, treat people at high risk or with severe illness on suspicion. A negative rapid antigen test does not rule it out.",
+      "Antivirals help most within 48 hours. In a healthy person they shorten the illness by about a day.",
+      "Pregnancy and asthma both raise the risk of severe flu, so the plan must include his wife."
     ],
     "diagnostic_clues": [
       "Chief Complaint: sudden fever, severe body aches, sore throat, and cough",
-      "Key HPI features: A 35-year-old male presents to the clinic with sudden fever, severe body aches, sore throat, and cough. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Vitals: Temp 39.0C, HR 96, BP 118/76, RR 18, SpO2 97% on room air. Pharyngeal erythema without exudate, mild cervical lymphadenopathy, lungs clear to auscultation bilaterally. Rapid influenza PCR/antigen test positive for Influenza A.",
+      "Key HPI features: 35M with sudden high fever since yesterday morning, about 30 hours ago, up to 39°C with shaking chills. Severe muscle aches, dull headache, raw sore throat, dry cough, and exhaustion. No shortness of breath, chest pain, stiff neck, vomiting, or rash. Two coworkers had flu this week. Not vaccinated this season. His wife is pregnant and has asthma.",
+      "Objective/Exam findings: T 39.0°C, HR 96, BP 118/76, RR 18, SpO2 97% on room air. Tired, alert, no breathing distress. Red throat without exudate, mildly tender front neck nodes, ears normal. Lungs clear. Neck supple. Abdomen soft, no enlarged spleen, no rash. Rapid influenza A test positive.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Influenza.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to COVID-19 without completing a comprehensive diagnostic workup."
+      "\"After 48 hours oseltamivir is useless.\" It is still given later to patients who are in hospital, very ill, or at high risk.",
+      "\"Getting cold and wet causes flu or pneumonia.\" A virus from another person causes it.",
+      "\"Oseltamivir is not safe in pregnancy.\" It is the preferred flu drug in pregnancy.",
+      "\"High fever means he needs an antibiotic.\" Antibiotics do nothing for influenza unless pneumonia or another bacterial infection follows."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe breathlessness or chest pain — suggests complication like pneumonia."
+      "Failing to ask who is at home, and missing a pregnant contact with asthma.",
+      "Giving aspirin to a child or teenager with flu, because of Reye syndrome.",
+      "Reassuring a patient whose fever returns with new shortness of breath.",
+      "Delaying treatment of a high-risk patient to wait for a test result."
     ],
     "management_principles": [
-      "Plan for Influenza: Rest, hydration, Oseltamivir (Tamiflu) if within 48 hours",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Oseltamivir 75 mg twice daily for 5 days, started today.",
+      "Preventive oseltamivir for his wife through her obstetrician, and treatment at the first symptom.",
+      "Acetaminophen or ibuprofen, fluids, and rest.",
+      "Stay home until 24 hours without fever, then 5 days of extra care.",
+      "Clear return advice for breathing trouble or returning fever."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Baloxavir is a single-dose choice for healthy outpatients, but it is not recommended in pregnancy.",
+      "Severe influenza, pneumonia, or low oxygen needs hospital care and oseltamivir at any time after onset.",
+      "In reduced kidney function the oseltamivir dose must be lowered."
     ],
     "source_refs": [
       {
@@ -82,15 +85,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: sudden fever, severe body aches, sore throat, and cough\n\nA 35-year-old male presents to the clinic with sudden fever, severe body aches, sore throat, and cough. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Vitals: Temp 39.0C, HR 96, BP 118/76, RR 18, SpO2 97% on room air. Pharyngeal erythema without exudate, mild cervical lymphadenopathy, lungs clear to auscultation bilaterally. Rapid influenza PCR/antigen test positive for Influenza A.",
-    "assessment": "Influenza A, uncomplicated, based on positive rapid antigen/PCR testing and consistent clinical picture (acute fever, myalgia, sore throat, cough).",
-    "plan": "Plan for Influenza: Rest, hydration, Oseltamivir (Tamiflu) if within 48 hours. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "35M, healthy, with abrupt fever to 39°C, chills, severe muscle aches, headache, sore throat, and dry cough for about 30 hours. No shortness of breath, chest pain, stiff neck, vomiting, or rash. Acetaminophen helps only for a few hours. Two coworkers had influenza this week. No flu vaccine this season. No medicines, no drug allergies. Lives with his pregnant wife, who has asthma, and fears infecting her. Wants a swab and a sick note.",
+    "objective": "T 39.0°C, HR 96, BP 118/76, RR 18, SpO2 97% on room air. Tired, alert, no breathing distress. Red throat without exudate, mildly tender front neck nodes, ears normal. Lungs clear. Neck supple. Abdomen soft, no enlarged spleen, no rash. Rapid influenza A test positive.",
+    "assessment": "Influenza A, uncomplicated, about 30 hours after onset, confirmed by a rapid test. No sign of pneumonia. He is not at high risk himself, but he lives with a pregnant woman with asthma, who is at high risk. DDx: COVID-19 (can occur together), streptococcal sore throat, early pneumonia.",
+    "plan": "1. Oseltamivir 75 mg by mouth twice daily for 5 days, first dose now, with food if it upsets his stomach. He is within 48 hours, and he lives with a high-risk person. Expect the illness to be about one day shorter. Ask about kidney disease; the dose is lower if kidney function is reduced. 2. Warn him about nausea and vomiting, and to stop and call for a rash or unusual behavior. 3. His wife should call her obstetrician today. Because she is pregnant and has asthma, she can be offered oseltamivir 75 mg once daily until 7 days after the last exposure, and a full treatment dose at once if she gets fever or cough. She needs the flu shot if she has not had it. She should not wait for a test result. 4. At home: separate bedroom and bathroom if possible, a mask in shared rooms, open windows, and hand washing. Someone else should care for her during this week. 5. Fever and aches: acetaminophen up to 3 g a day, or ibuprofen with food. Rest and drink enough for light-colored urine. No aspirin for anyone under 19 at home. No antibiotics. 6. COVID-19 test today, because the symptoms overlap and his wife is at high risk. 7. Sick note: stay home until he has had no fever for 24 hours without medicine and is clearly better, then wear a mask and keep distance for 5 more days. 8. Come back or go to the emergency department for shortness of breath, chest pain, confusion, fainting, not keeping fluids down, or fever that returns after getting better. If he is not better in 3-5 days, he needs a new exam and a chest X-ray. 9. Flu shot this season after he recovers, because other strains are still around."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Influenza",
-    "Select appropriate diagnostic workup for Influenza",
-    "Implement evidence-based management plan: Rest, hydration, Oseltamivir (Tamiflu) if within 48 hours"
+    "Recognize influenza by its abrupt onset, and establish hours since onset",
+    "Decide who should have oseltamivir, and give the correct dose",
+    "Protect a pregnant household contact with preventive treatment and early care",
+    "Explain isolation, return to work, and warning signs of pneumonia"
   ],
   "teaching": {
     "diagnosis": "Influenza",
@@ -98,10 +102,14 @@
     "differentials": [
       "COVID-19",
       "Bacterial pneumonia",
+      "Streptococcal sore throat",
       "Common cold"
     ],
     "red_flags": [
-      "Severe breathlessness or chest pain — suggests complication like pneumonia"
+      "Shortness of breath, chest pain, or low oxygen — viral or bacterial pneumonia",
+      "Fever that comes back after improvement — bacterial pneumonia on top of flu",
+      "Confusion, stiff neck, or seizure — brain or meningeal infection",
+      "Fever or cough in his pregnant wife — treat her the same day"
     ],
     "must_ask": [
       {
@@ -144,6 +152,199 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 96,
+      "rr": 18,
+      "spo2": 97,
+      "temp_c": 39
+    },
+    "history": [
+      {
+        "answer": "I suddenly came down with a high fever, severe body aches, a sore throat, and a cough yesterday.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started very abruptly yesterday morning, about thirty hours ago, and it has stayed high since.",
+        "topic": "Onset and duration of fever"
+      },
+      {
+        "answer": "I measured thirty-nine degrees Celsius at home, and I have been shivering with intense chills.",
+        "topic": "Peak temperature and chills"
+      },
+      {
+        "answer": "I took two acetaminophen pills last night, but my fever only dropped a little bit for a few hours before spiking back up.",
+        "topic": "Response to fever reducers"
+      },
+      {
+        "answer": "I have a dry, hacking cough and a raw sore throat, but I haven't coughed up any phlegm.",
+        "topic": "Cough and sore throat"
+      },
+      {
+        "answer": "No, I am not short of breath, and I don't feel any chest pain when I breathe in.",
+        "topic": "Shortness of breath"
+      },
+      {
+        "answer": "No, I don't have any pain or burning when I urinate, and I am not urinating more often.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't had any stomach pain, nausea, vomiting, or diarrhea.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I have a generalized dull headache from the high fever, but my neck doesn't feel stiff at all.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "My muscles and back ache severely all over, but I have not had any joint swelling, rash, or bug bites.",
+        "topic": "Muscle aches and skin changes"
+      },
+      {
+        "answer": "I sweat when the fever fluctuates, but I have not had chronic night sweats or any unexplained weight loss.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "I noticed a couple of small, slightly tender lumps along the sides of my neck this morning, but none in my armpits or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "No, I haven't traveled overseas recently, haven't been hiking or doing farm work, and haven't touched any animals.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "A couple of my coworkers at my office came down with influenza earlier this week.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I have never had cancer treatment, taken steroids, or taken medications that suppress the immune system.",
+        "topic": "History of immunosuppression"
+      },
+      {
+        "answer": "No, I don't have any heart disease or artificial valves, and I haven't had any dental procedures recently.",
+        "topic": "Heart condition and dental work"
+      },
+      {
+        "answer": "No, I haven't started any new prescription medications or supplements lately.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "I am married in a monogamous relationship, and I have never used injection drugs.",
+        "topic": "Sexual history and drug use"
+      },
+      {
+        "answer": "No, I haven't gotten the seasonal influenza vaccine this year.",
+        "topic": "Influenza vaccination status"
+      },
+      {
+        "answer": "My fever only started yesterday, so I hoped you could do a quick swab and tell me if there's medicine for it. I also need a sick note for work for the rest of the week.",
+        "topic": "Patient expectations and antiviral timing"
+      },
+      {
+        "answer": "I thought maybe I caught COVID-19 or came down with pneumonia after walking home in the freezing rain.",
+        "topic": "Patient ideas about illness"
+      },
+      {
+        "answer": "I'm really worried that I might pass this terrible fever and cough to my pregnant wife, especially since she has asthma.",
+        "topic": "Patient concerns and complications"
+      },
+      {
+        "answer": "I have always been healthy, with no chronic conditions like diabetes, hypertension, or asthma.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "None, I have never had any surgeries or been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "None, I don't take any regular daily medications.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, having a beer once or twice a month at most.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in an office, and I live in an apartment with my wife, who's pregnant.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Both of my parents are alive and healthy, and there are no major diseases in my family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 96 bpm, respiratory rate 18 breaths/min, temperature 39.0°C, oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient appears acutely ill, febrile, and fatigued, but is alert and in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Erythematous posterior pharynx without tonsillar enlargement, exudate, or petechiae.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are pearly gray, translucent, and intact with normal light reflexes.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild bilateral anterior cervical lymphadenopathy with slight tenderness on palpation; no posterior cervical or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Clear to auscultation bilaterally with normal vesicular breath sounds and no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender without voluntary guarding or muscular rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpated below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness elicited on gentle percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and flushed without rash, petechiae, purpura, or tick bites.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full range of motion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

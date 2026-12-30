@@ -4,6 +4,8 @@
 
 Desktop application for medical English speaking practice targeting Korean IMGs preparing for OSCE, OET, and US Internal Medicine residency match.
 
+**Docs:** start at [`docs/README.md`](docs/README.md) — the index of current documents (case-field schema, survival guide, `docs/parity/` ledger/specs read by the parity gates) and the `docs/legacy/` archive rules. Archived growth/launch docs are no longer at the repo root.
+
 ## Project context
 - Same product, two codebases in separate folders/repos: this **Desktop** app (Python/tkinter) and an **Android** app. The PC app was built first, then migrated to Android; **Android is currently ahead in features**.
 - Distribution: **Google Play** (Android) + open source on **GitHub under MIT**.
@@ -25,7 +27,7 @@ python main.py --dev    # mock/demo mode (no API calls, no audio hardware needed
 ```
 
 ## Project layout
-- `app/ui/` — all tkinter windows and tabs (main_window, session_base, dashboard_tab, exam_tab, encounter_tab, teachback_tab, interview_tab, lounge_tab, survival_tab, listening_lab_window, custom_tab, history_tab, onboarding_window, preferences_window, feedback_window, debrief_window, error_tracker_window)
+- `app/ui/` — all tkinter windows and tabs (main_window, session_base, dashboard_tab, exam_tab, encounter_tab, teachback_tab, interview_tab, lounge_tab, survival_tab, listening_lab_window, custom_tab, history_tab, onboarding_window, preferences_window, feedback_window, debrief_window, error_tracker_window; nursing_tab + nursing_scorecard_card for the Nursing track (Beta, `config.NURSING_TRACK_ENABLED`), free_talk_panel inside lounge_tab for Free Talk)
 - `app/voice/` — VoiceClient abstraction + Gemini/OpenAI/Mock implementations & audio I/O (`audio_io.py`), `capabilities.py` (provider guarantees and speed plans), `speed_control.py` (pitch-preserving WSOLA), `audio_effects.py` (deterministic listening environments), and `dictation.py` (push-to-talk STT + reply TTS for the debrief's voice mode — deliberately STT + text model + TTS, not the realtime APIs)
 - `app/analysis/` — LLM feedback engines, prompt builders, and metrics:
   - `feedback_engine.py`, `analysis_providers.py` — feedback analysis orchestration

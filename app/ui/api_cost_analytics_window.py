@@ -74,7 +74,11 @@ class ApiCostAnalyticsWindow:
         self.top.title(t("cost.window_title", "API Cost Analytics"))
         dialogs.place_window(self.top, parent, 780, 640, min_size=(620, 480))
         self.top.configure(bg=theme.PALETTE["bg"])
-        self._sessions = [s for s in queries.list_sessions(limit=5000) if _is_reportable(s)]
+        # Korean CPX stations spend the same API budget, so the cost report is the
+        # one English-side screen that asks for them too.
+        self._sessions = [
+            s for s in queries.list_sessions(limit=5000, include_kmle=True) if _is_reportable(s)
+        ]
         self._events = queries.get_api_usage_events(limit=200)
         self._expanded: set[int] = set()
         self._build()

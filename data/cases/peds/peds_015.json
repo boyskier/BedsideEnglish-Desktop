@@ -6,14 +6,14 @@
   "patient_name": "Green",
   "age": 10,
   "gender": "female",
-  "chief_complaint": "severe dehydration, Kussmaul breathing, fruity breath, and extreme fatigue in newly diagnosed 10-year-old with T1DM",
-  "hpi_details": "10-year-old girl with new polyuria, polydipsia, and weight loss over the past several weeks, presenting acutely with severe dehydration, Kussmaul breathing, and fruity breath. Initial labs show blood glucose 620 mg/dL, venous pH 7.08, and urine ketones +4.",
-  "ideas": "thinks this is related to pediatric diabetic ketoacidosis cerebral edema risk",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "No significant chronic medical history",
+  "chief_complaint": "Extreme tiredness, deep fast breathing, fruity breath, and vomiting in a 10-year-old girl not known to have diabetes",
+  "hpi_details": "10-year-old girl with 3 weeks of great thirst (4 to 5 liters a day), constant urination, waking 3 to 4 times a night, and bed-wetting twice this week. She lost 4 kg in a month in spite of a big appetite, and her sight was blurry at school. For 2 days she has been exhausted. This morning she vomited twice, had a stomachache, and began to breathe deeply and fast, with a sweet, fruity breath. She is very sleepy but opens her eyes and talks when called. No fever, cough, diarrhea, painful urination, head injury, or sick contacts. A maternal aunt has type 1 diabetes. Triage: glucose 620 mg/dL, venous pH 7.08, urine ketones 4+.",
+  "ideas": "She thinks her daughter has caught a severe stomach flu or a kidney infection that caused severe dehydration and weakness.",
+  "concerns": "She is terrified that her daughter is slipping into a coma, because she breathes so strangely and can hardly stay awake.",
+  "expectations": "She hopes the doctors will start IV fluids immediately and run blood tests to find out what is causing her extreme fatigue.",
+  "pmh": "Healthy until now, born at term, no surgery or hospital stay. Vaccines up to date. A maternal aunt has type 1 diabetes",
   "medications": "None",
-  "social_hx": "Pediatric age-appropriate social history",
+  "social_hx": "Fourth grade. Lives with her parents and younger brother. No smoke at home",
   "available_results": [
     {"id": "initial_glucose", "test": "Initial blood glucose", "value": "620", "unit": "mg/dL", "reference_range": "70-140", "flag": "critical", "collected_at": "At initial triage before the encounter"},
     {"id": "initial_venous_ph", "test": "Initial venous pH", "value": "7.08", "reference_range": "7.31-7.41", "flag": "critical", "collected_at": "At initial triage before the encounter"},
@@ -33,40 +33,43 @@
     ]
   }],
   "clinical_knowledge": {
-    "topic": "Pediatric diabetic ketoacidosis (new-onset T1DM) with cerebral edema risk evaluation and management",
+    "topic": "Severe diabetic ketoacidosis in new-onset type 1 diabetes evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Pediatric diabetic ketoacidosis (new-onset T1DM) with cerebral edema risk is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes cautious fluid resuscitation and gradual metabolic correction with hourly neurologic monitoring to minimize cerebral edema risk, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Without insulin the body burns fat and makes ketones. High glucose pulls water and salts into the urine, so the child dries out although she drinks liters.",
+      "Severe ketoacidosis in children means pH below 7.1 or bicarbonate below 5. Deep breathing is the body's attempt to remove acid, not a lung disease.",
+      "Brain swelling is rare but is the main cause of death. It usually comes 4-12 hours after treatment starts, and the risk is highest with new diabetes, young age, and severe acidosis.",
+      "Potassium in the blood can look normal while the body stores are empty; insulin drives it down within hours."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: severe dehydration, Kussmaul breathing, fruity breath, and extreme fatigue in newly diagnosed 10-year-old with T1DM",
-      "Key HPI features: 10-year-old girl with new polyuria, polydipsia, and weight loss over the past several weeks, presenting acutely with severe dehydration, Kussmaul breathing, and fruity breath. Initial labs show blood glucose 620 mg/dL, venous pH 7.08, and urine ketones +4.",
-      "Objective/Exam findings: Tachycardic with low-normal or low blood pressure, tachypneic with deep Kussmaul respirations, afebrile. Dry mucous membranes, sunken eyes, delayed capillary refill (~3 seconds), and decreased skin turgor consistent with moderate-to-severe dehydration. Fruity (acetone) breath odor. Mental status and pupillary response assessed serially for early cerebral edema; no focal neurologic deficits at presentation.",
-      "Relevant background/PMH: No significant chronic medical history"
+      "Chief Complaint: Extreme tiredness, deep fast breathing, fruity breath, and vomiting in a 10-year-old girl not known to have diabetes",
+      "Key HPI features: 10-year-old girl with 3 weeks of great thirst (4 to 5 liters a day), constant urination, waking 3 to 4 times a night, and bed-wetting twice this week. She lost 4 kg in a month in spite of a big appetite, and her sight was blurry at school. For 2 days she has been exhausted. This morning she vomited twice, had a stomachache, and began to breathe deeply and fast, with a sweet, fruity breath. She is very sleepy but opens her eyes and talks when called. No fever, cough, diarrhea, painful urination, head injury, or sick contacts. A maternal aunt has type 1 diabetes. Triage: glucose 620 mg/dL, venous pH 7.08, urine ketones 4+.",
+      "Objective/Exam findings: Temp 36.8C, HR 128, RR 32 and deep (Kussmaul), BP 88/54, SpO2 99%. Weight 28 kg (32 kg before), height 138 cm. Drowsy, GCS 14, wakes to voice and is oriented; pupils equal and quick, no papilledema, cranial nerves normal, neck soft. Very dry mouth, sunken eyes, tenting skin, capillary refill about 3 seconds, thready pulses. Mild diffuse belly tenderness, no guarding. Glucose 620 mg/dL, venous pH 7.08, bicarbonate 7, anion gap 28, beta-hydroxybutyrate 7.2 mmol/L, sodium 128 (about 136 corrected), potassium 4.8, urine ketones 4+.",
+      "Relevant background/PMH: Healthy until now, born at term, no surgery or hospital stay. Vaccines up to date. A maternal aunt has type 1 diabetes"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Pediatric diabetic ketoacidosis (new-onset T1DM) with cerebral edema risk.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Sepsis without completing a comprehensive diagnostic workup."
+      "'Thirst, bed-wetting, and vomiting are a stomach flu or a urinary infection.' Check glucose in every child with these signs.",
+      "'Give insulin first, because glucose is 620.' Fluids come first; insulin follows after an hour, without a bolus.",
+      "'Stop insulin when the glucose is normal.' Add dextrose and go on until the ketones are gone.",
+      "'Any fluid bolus causes brain swelling.' A measured bolus of 10-20 mL/kg is right when circulation is poor; uncontrolled large volumes are not."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Kussmaul breathing."
+      "Giving an insulin bolus, or insulin when potassium is below 3.5: dangerous low potassium and heart rhythm problems.",
+      "Giving sodium bicarbonate for the pH of 7.08: more brain swelling and lower potassium.",
+      "Sending her to CT before treatment when she gets drowsier: give 3% saline or mannitol first.",
+      "Stopping the insulin infusion before basal insulin has been given: ketoacidosis returns.",
+      "Putting the sleepiness down to exhaustion and letting her sleep without hourly checks."
     ],
     "management_principles": [
-      "Confirm the diagnosis and severity with venous blood gas, basic metabolic panel, and urine/serum ketones; calculate the anion gap and corrected sodium",
-      "Begin cautious isotonic fluid resuscitation (avoiding rapid boluses) followed by a low-dose IV insulin infusion (0.05-0.1 units/kg/hr), started only once serum potassium is confirmed at least 3.3 mEq/L",
-      "Monitor neurologic status hourly for early cerebral edema (headache, altered mental status, abnormal pupillary response, bradycardia/hypertension) and correct glucose/osmolality gradually",
-      "Once resolved, transition to subcutaneous insulin with diabetes education, and evaluate for a precipitating trigger such as infection."
+      "Fluids first: 10-20 mL/kg of isotonic saline over 20-30 minutes (within 10-15 minutes when blood pressure is low, as here), then the rest slowly over 24-48 hours.",
+      "Insulin 0.05-0.1 units/kg/h from 1 hour after the fluids start, never as a bolus.",
+      "Potassium 40 mEq/L early; if it is below 3.5, replace it before insulin.",
+      "Hourly neurologic checks, with 3% saline or mannitol ready at the bedside.",
+      "Basal insulin before the infusion stops, then teaching for the whole family before discharge."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With glucose above 600 mg/dL but little acid or ketones, think of a hyperosmolar state; it needs more fluid and later insulin.",
+      "Ketoacidosis alone rarely causes high fever. Fever, or a belly that stays painful after the acidosis clears, needs its own search.",
+      "Mild ketoacidosis in an awake child who drinks can sometimes be treated with subcutaneous insulin by an experienced team; she is too ill for that."
     ],
     "source_refs": [
       {
@@ -76,29 +79,34 @@
     ]
   },
   "reference_soap": {
-    "subjective": "10-year-old girl with new polyuria, polydipsia, and weight loss over the past several weeks, presenting acutely with severe dehydration, Kussmaul breathing, and fruity breath. Initial labs show blood glucose 620 mg/dL, venous pH 7.08, and urine ketones +4.",
-    "objective": "Tachycardic with low-normal or low blood pressure, tachypneic with deep Kussmaul respirations, afebrile. Dry mucous membranes, sunken eyes, delayed capillary refill (~3 seconds), and decreased skin turgor consistent with moderate-to-severe dehydration. Fruity (acetone) breath odor. Mental status and pupillary response assessed serially for early cerebral edema; no focal neurologic deficits at presentation.",
-    "assessment": "New-onset type 1 diabetes mellitus presenting in severe diabetic ketoacidosis (glucose 620 mg/dL, venous pH 7.08, ketonuria), with associated moderate-to-severe dehydration and cerebral edema risk given young age and severe acidosis.",
-    "plan": "Confirm severity with venous blood gas, basic metabolic panel, and ketones. Begin cautious isotonic saline resuscitation and a low-dose IV insulin infusion (0.05-0.1 u/kg/hr) started only after initial fluid resuscitation, while strictly monitoring neurological status and avoiding hypotonic fluids/boluses to prevent cerebral edema. Do not start or continue insulin if serum potassium is below 3.3 mEq/L; replace potassium first and monitor potassium frequently during treatment."
+    "subjective": "10-year-old girl with 3 weeks of thirst, frequent urination, bed-wetting, and 4 kg weight loss, now 2 days of exhaustion with vomiting, stomachache, deep breathing, and sleepiness since this morning. No fever or infection signs, no medicines or allergies. A maternal aunt has type 1 diabetes. Her mother suspects stomach flu and asks for IV fluids and tests.",
+    "objective": "Temp 36.8C, HR 128, RR 32 and deep (Kussmaul), BP 88/54, SpO2 99%. Weight 28 kg (32 kg before), height 138 cm. Drowsy, GCS 14, wakes to voice and is oriented; pupils equal and quick, no papilledema, cranial nerves normal, neck soft. Very dry mouth, sunken eyes, tenting skin, capillary refill about 3 seconds, thready pulses. Mild diffuse belly tenderness, no guarding. Glucose 620 mg/dL, venous pH 7.08, bicarbonate 7, anion gap 28, beta-hydroxybutyrate 7.2 mmol/L, sodium 128 (about 136 corrected), potassium 4.8, urine ketones 4+.",
+    "assessment": "Severe diabetic ketoacidosis (pH 7.08, below the limit of 7.1; bicarbonate 7) as the first sign of type 1 diabetes. She has lost about 10% of her fluids or more, with early shock: low BP, thready pulse, slow capillary refill. She has a high risk of brain swelling: new diabetes, severe acidosis, and drowsiness (GCS 14) already at the start. Potassium of 4.8 looks normal, but her body stores are low and it will fall with insulin. The belly pain fits ketoacidosis; it must fade as the acidosis clears.",
+    "plan": "1. Pediatric ICU now, with a pediatric endocrinologist on the phone. Nothing by mouth, heart monitor, two IV lines, exact urine record. 2. 0.9% saline 20 mL/kg (560 mL) IV as fast as possible, within 10-15 minutes, because her blood pressure is low. Check again; repeat 10 mL/kg if BP and pulses are still poor. Then replace the rest of the deficit, plus maintenance, evenly over 24-48 hours with 0.45-0.9% saline. 3. Regular insulin 0.1 units/kg/h (2.8 units/h) by IV infusion, starting 1 hour after the fluids. 0.05 units/kg/h is enough if she is very sensitive to insulin. Never give an insulin bolus. 4. Potassium is 4.8: add 40 mEq/L to the fluid after the bolus, once she passes urine. If it falls below 3.5, give potassium first and hold insulin. ECG now and during replacement. 5. When glucose falls to 250-300 mg/dL, or by more than about 100 mg/dL an hour, add 5% dextrose and do not stop insulin: insulin clears the ketones. No sodium bicarbonate; it raises the risk of brain swelling. 6. Every hour: glucose, vital signs, fluid balance, and GCS with pupils. Every 2 hours at first, then every 2-4 hours: electrolytes, blood gas, and beta-hydroxybutyrate. Sodium should rise as glucose falls. 7. Keep 3% saline 5 mL/kg (140 mL) or mannitol 0.5-1 g/kg (14-28 g) at the bedside. New headache, more sleepiness, vomiting again, slow pulse, rising BP, or unequal pupils: raise the head of the bed, give one of them over 10-15 minutes at once, call the ICU doctor, and only then do a CT. 8. Look for a trigger. She has no signs of infection, so no routine antibiotics; blood and urine cultures if she gets fever. 9. When she is awake, drinking, and pH is above 7.3 with ketones nearly gone, start subcutaneous basal and mealtime insulin; give the basal dose before the infusion stops. 10. Send HbA1c and diabetes antibodies, and later celiac and thyroid tests. Before discharge the family must be able to check glucose and ketones, inject insulin, treat low glucose (with glucagon at home), and follow sick-day rules. Daily phone contact at first; diabetes clinic within 1 week. Offer antibody screening for her brother. 11. Tell her mother: 'This is a serious problem with her sugar, not a stomach flu. We are treating it now, and we will watch her closely all night.' It is nobody's fault."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Pediatric Diabetic Ketoacidosis Cerebral Edema Risk",
-    "Formulate prioritized differential diagnosis for severe dehydration, Kussmaul breathing, fruity breath, and extreme fatigue in newly diagnosed 10-year-old with T1DM",
-    "Select appropriate labs (venous blood gas, metabolic panel, ketones) to confirm and stage pediatric DKA severity",
-    "Implement evidence-based acute and long-term management strategies"
+    "Take a history of thirst, urination, bed-wetting, and weight loss from a frightened parent",
+    "Grade ketoacidosis and dehydration from pH, bicarbonate, perfusion, and weight",
+    "Order fluids, potassium, and insulin in the right sequence, with weight-based doses for 28 kg",
+    "Recognize brain swelling early and treat it before a CT",
+    "Explain a new diagnosis of type 1 diabetes without blame"
   ],
   "teaching": {
-    "diagnosis": "Pediatric diabetic ketoacidosis (new-onset T1DM) with cerebral edema risk",
-    "one_liner": "10-year-old girl with severe dehydration, Kussmaul breathing, fruity breath, and extreme fatigue, blood glucose 620 with severe acidosis.",
+    "diagnosis": "Severe diabetic ketoacidosis in new-onset type 1 diabetes",
+    "one_liner": "10-year-old girl, 28 kg, with 3 weeks of thirst and weight loss, now drowsy with deep breathing: glucose 620, pH 7.08, bicarbonate 7.",
     "differentials": [
-      "Sepsis",
-      "Salicylate poisoning",
-      "Other causes of metabolic acidosis"
+      "Sepsis (fever, infection focus, high lactate)",
+      "Stomach flu with dehydration (diarrhea; glucose not this high)",
+      "Salicylate poisoning (fast breathing, ringing in the ears, access to pills)",
+      "Hyperosmolar hyperglycemic state (very high glucose, few ketones, pH above 7.25)",
+      "Appendicitis (pain in the right lower belly that does not fade with treatment)"
     ],
     "red_flags": [
-      "Kussmaul breathing",
-      "Severe dehydration with altered mental status risk",
-      "Very low pH (cerebral edema risk during correction)"
+      "More sleepiness, headache, slow pulse, or rising BP during treatment — brain swelling; treat before CT",
+      "Deep, fast breathing with clear lungs — severe acidosis",
+      "Low BP and thready pulse — shock from fluid loss",
+      "Potassium below 3.5 — hold insulin and replace potassium first",
+      "Thirst, new bed-wetting, and weight loss — new diabetes; check glucose the same day"
     ],
     "must_ask": [
       {
@@ -147,7 +155,7 @@
       },
       {
         "objective": "Explain the careful, gradual fluid correction plan",
-        "say": "We need to correct her fluids and blood sugar very gradually and carefully, because doing it too fast can cause dangerous brain swelling.",
+        "say": "We will give her fluids right away. After that we will bring her sugar down slowly and check on her every hour, because going too fast can make the brain swell.",
         "domains": [
           "expectations"
         ],
@@ -158,5 +166,216 @@
       }
     ]
   },
-  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is <3.3 mEq/L, replace potassium and hold insulin until it is corrected."
+  "clinical_safety_note": "In DKA, monitor potassium closely; if K+ is below 3.5 mEq/L, replace potassium first and hold insulin until it is corrected. Never give an insulin bolus to a child.",
+  "sp_script": {
+    "vitals": {
+      "bp": "88/54",
+      "hr": 128,
+      "rr": 32,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "She has been drinking massive amounts of water and peeing constantly for a few weeks, but today she became very weak and started breathing heavily.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "She pees huge amounts of clear urine every single time she goes, completely filling the toilet bowl multiple times an hour.",
+        "topic": "Urination volume and pattern"
+      },
+      {
+        "answer": "The heavy drinking and constant peeing began gradually about three weeks ago, but she became terribly exhausted and sick over the last two days.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "She is drinking between four and five liters of fluids every day, mostly cold water and several cartons of fruit juice.",
+        "topic": "Daily fluid intake and beverages"
+      },
+      {
+        "answer": "She wakes up three or four times every night to urinate, and she even wet her bed twice this past week for the first time in years.",
+        "topic": "Nocturia and bedwetting"
+      },
+      {
+        "answer": "Yes, she wakes up parched in the middle of the night and urgently asks for large cups of ice water from the refrigerator.",
+        "topic": "Nighttime thirst and cold water"
+      },
+      {
+        "answer": "She had a huge appetite and was eating non-stop at first, but despite eating constantly, she lost about four kilograms over the past month.",
+        "topic": "Appetite changes and weight loss"
+      },
+      {
+        "answer": "She threw up twice this morning and has been complaining of an aching stomach ache, but she has not had any diarrhea.",
+        "topic": "Nausea vomiting and abdominal pain"
+      },
+      {
+        "answer": "She has been taking deep, fast, heavy breaths all morning, as if she just finished sprinting, even though she is resting in bed.",
+        "topic": "Breathing pattern"
+      },
+      {
+        "answer": "Yes, her breath has had a distinct sweet, fruity smell all morning, almost like sweet candy or nail polish remover.",
+        "topic": "Breath odor"
+      },
+      {
+        "answer": "She has been severely fatigued and told me a few days ago that the blackboard at school looked blurry to her.",
+        "topic": "Fatigue and blurred vision"
+      },
+      {
+        "answer": "She is very sleepy and sluggish today; she opens her eyes and speaks when I call her, but then quickly drifts back to sleep.",
+        "topic": "Mental status and alertness"
+      },
+      {
+        "answer": "Her lips and tongue are completely parched and dry, her eyes look sunken, and she did not produce any tears when she cried earlier.",
+        "topic": "Signs of dehydration"
+      },
+      {
+        "answer": "No, she has not had any boils, skin rashes, vaginal discharge, or cuts that took long to heal.",
+        "topic": "Infections and wound healing"
+      },
+      {
+        "answer": "No, she does not have any pain, stinging, or difficulty when she passes urine.",
+        "topic": "Pain or difficulty urinating"
+      },
+      {
+        "answer": "No, she has never had a head injury or brain surgery, and she has not complained of a headache.",
+        "topic": "Head trauma and neurological symptoms"
+      },
+      {
+        "answer": "No, her bowels were regular until this morning, and she has never suffered from bone pain or kidney stones.",
+        "topic": "Bowel habits and bone pain"
+      },
+      {
+        "answer": "She is too weak to walk across the room on her own, but she has not had any muscle twitches or muscle cramps.",
+        "topic": "Muscle weakness and cramps"
+      },
+      {
+        "answer": "No, she does not take any prescription medications, water pills, steroids, or dietary supplements.",
+        "topic": "Current medications and supplements"
+      },
+      {
+        "answer": "No, she is ten years old and does not consume coffee, energy drinks, or soda with caffeine.",
+        "topic": "Caffeine and energy drinks"
+      },
+      {
+        "answer": "No, she has no psychiatric conditions, has never seen a counselor, and has been doing well at school without major stress.",
+        "topic": "Psychological history and stress"
+      },
+      {
+        "answer": "Her maternal aunt has type 1 diabetes and uses daily insulin injections, but neither my husband nor I have diabetes.",
+        "topic": "Family history of diabetes"
+      },
+      {
+        "answer": "She has always been healthy with no chronic medical problems or prior illnesses.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She has never had surgery and has never been hospitalized before this visit.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "She has no known allergies to any medicines, foods, or environmental triggers.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "Nobody in our home smokes, and she is never exposed to secondhand cigarette smoke.",
+        "topic": "Tobacco smoke exposure"
+      },
+      {
+        "answer": "She is in the fourth grade and lives at home with me, her father, and her younger brother.",
+        "topic": "Living situation and school"
+      },
+      {
+        "answer": "She was born at full term through a normal vaginal delivery without any complications.",
+        "topic": "Birth and neonatal history"
+      },
+      {
+        "answer": "Her developmental milestones and growth have always been normal, and all her childhood immunizations are up to date.",
+        "topic": "Growth and immunization history"
+      },
+      {
+        "answer": "No one in her school classroom or at home has been sick with a fever, cold, or stomach bug.",
+        "topic": "Sick contacts and infectious exposures"
+      },
+      {
+        "answer": "I thought she came down with a bad stomach flu or a urinary tract infection that completely wiped her out and dried her out.",
+        "topic": "Parent thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that she's slipping into a coma because she is breathing so strangely and can barely stay awake. I want her hooked up to an IV right away to get fluids in her and to run tests to see what's wrong.",
+        "topic": "Parent concerns and expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 88/54 mmHg, heart rate is 128 beats per minute, respiratory rate is 32 breaths per minute, oxygen saturation is 99% on room air, and body temperature is 36.8°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Appears ill, lethargic, and markedly dehydrated, breathing with deep, rapid Kussmaul respirations and a prominent sweet, fruity acetone breath odor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Sunken eyes with dry conjunctivae, normal visual fields, and pupils that are equal, round, and briskly reactive to light from 3 mm to 2 mm without papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes and tongue are markedly dry with cracked lips, while the posterior pharynx is clear without erythema or tonsillar exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin turgor is significantly decreased with noticeable tenting, and capillary refill time is prolonged to approximately 3 seconds without rashes or acanthosis nigricans.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Current weight is 28 kg reflecting a 4 kg acute loss from her baseline 32 kg, with a height of 138 cm at the 50th percentile.",
+        "maneuver": "developmental_growth",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2, without murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Loud and deep hyperpneic air entry bilaterally across all lung fields, clear without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft abdomen with mild, diffuse non-localized tenderness to deep palpation, without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness in any abdominal quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in the lower extremities, and radial and dorsalis pedis pulses are rapid and slightly thready.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Drowsy and lethargic but easily rouses to verbal stimulation, oriented to mother and examiner with a Glasgow Coma Scale score of 14.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial expressions and intact extraocular movements.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck without nuchal rigidity, and both Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      }
+    ]
+  }
 }

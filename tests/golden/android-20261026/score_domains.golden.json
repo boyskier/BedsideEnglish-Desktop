@@ -1,0 +1,289 @@
+{
+  "module": "score_domains",
+  "python_source": "app/analysis/score_domains.py",
+  "generated_by": "tools/golden/cases/score_domains.py",
+  "case_count": 25,
+  "cases": [
+    {
+      "id": "survival_case_flag",
+      "fn": "is_survival_case",
+      "args": {
+        "case_data": {
+          "survival_mode": true
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "survival_case_mode",
+      "fn": "is_survival_case",
+      "args": {
+        "case_data": {
+          "mode": "survival"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "survival_case_id_prefix",
+      "fn": "is_survival_case",
+      "args": {
+        "case_data": {
+          "id": "survival_airport_01"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "survival_case_false",
+      "fn": "is_survival_case",
+      "args": {
+        "case_data": {
+          "id": "cardio_001",
+          "mode": "encounter"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "survival_case_none",
+      "fn": "is_survival_case",
+      "args": {
+        "case_data": null
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "everyday_case_survival",
+      "fn": "is_everyday_case",
+      "args": {
+        "case_data": {
+          "mode": "survival"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_case_lounge_mode",
+      "fn": "is_everyday_case",
+      "args": {
+        "case_data": {
+          "mode": "lounge"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_case_analysis_domain",
+      "fn": "is_everyday_case",
+      "args": {
+        "case_data": {
+          "analysis_domain": "everyday"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_case_lounge_id_prefix",
+      "fn": "is_everyday_case",
+      "args": {
+        "case_data": {
+          "id": "lounge_debate_01"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_case_clinical_false",
+      "fn": "is_everyday_case",
+      "args": {
+        "case_data": {
+          "id": "cardio_001",
+          "mode": "encounter"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "infer_domain_mode_survival",
+      "fn": "infer_analysis_domain",
+      "args": {
+        "mode": "survival"
+      },
+      "output_canon": "\"everyday\""
+    },
+    {
+      "id": "infer_domain_everyday_metrics",
+      "fn": "infer_analysis_domain",
+      "args": {
+        "eval_data": {
+          "metrics": {
+            "naturalness": 1,
+            "interaction": 1
+          }
+        }
+      },
+      "output_canon": "\"everyday\""
+    },
+    {
+      "id": "infer_domain_everyday_eval_name",
+      "fn": "infer_analysis_domain",
+      "args": {
+        "eval_template": "Survival English Eval"
+      },
+      "output_canon": "\"everyday\""
+    },
+    {
+      "id": "infer_domain_clinical_default",
+      "fn": "infer_analysis_domain",
+      "args": {
+        "case_data": {
+          "id": "cardio_001"
+        },
+        "eval_data": {
+          "metrics": {
+            "grammar": 1
+          }
+        },
+        "mode": "encounter"
+      },
+      "output_canon": "\"clinical\""
+    },
+    {
+      "id": "survival_session_mode",
+      "fn": "is_survival_session",
+      "args": {
+        "session": {
+          "mode": "survival"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "survival_session_via_raw_case_json",
+      "fn": "is_survival_session",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"survival_market_02\"}"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "survival_session_false",
+      "fn": "is_survival_session",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"cardio_001\"}"
+        }
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "everyday_session_analysis_domain",
+      "fn": "is_everyday_session",
+      "args": {
+        "session": {
+          "analysis_domain": "everyday"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_session_lounge_mode",
+      "fn": "is_everyday_session",
+      "args": {
+        "session": {
+          "mode": "lounge"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "everyday_session_via_raw_case_json_lounge",
+      "fn": "is_everyday_session",
+      "args": {
+        "session": {
+          "mode": "encounter",
+          "raw_case_json": "{\"id\": \"lounge_casual_03\"}"
+        }
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "clinical_sessions_filters_everyday",
+      "fn": "clinical_sessions",
+      "args": {
+        "sessions": [
+          {
+            "id": "s1",
+            "mode": "encounter",
+            "raw_case_json": "{\"id\": \"cardio_001\"}"
+          },
+          {
+            "id": "s2",
+            "mode": "survival"
+          },
+          {
+            "id": "s3",
+            "analysis_domain": "everyday"
+          },
+          {
+            "id": "s4",
+            "mode": "interview",
+            "raw_case_json": "{\"id\": \"resp_002\"}"
+          }
+        ]
+      },
+      "project": "ids",
+      "output_canon": "[\"s1\",\"s4\"]"
+    },
+    {
+      "id": "normalize_scores_new_keys",
+      "fn": "normalize_survival_scores",
+      "args": {
+        "scores": {
+          "naturalness": 8,
+          "interaction": 7,
+          "comprehension_repair": 6,
+          "fluency": 9
+        }
+      },
+      "output_canon": "{\"naturalness\":8,\"interaction\":7,\"comprehension_repair\":6,\"fluency\":9}"
+    },
+    {
+      "id": "normalize_scores_legacy_fallback",
+      "fn": "normalize_survival_scores",
+      "args": {
+        "scores": {
+          "grammar": 8,
+          "medical_accuracy": 7,
+          "clinical_reasoning": 6,
+          "communication_fluency": 9
+        }
+      },
+      "output_canon": "{\"naturalness\":8,\"interaction\":7,\"comprehension_repair\":6,\"fluency\":9}"
+    },
+    {
+      "id": "normalize_scores_interaction_falls_back_to_fluency",
+      "fn": "normalize_survival_scores",
+      "args": {
+        "scores": {
+          "naturalness": 8,
+          "fluency": 9
+        }
+      },
+      "output_canon": "{\"naturalness\":8,\"interaction\":9,\"fluency\":9}"
+    },
+    {
+      "id": "normalize_scores_empty_drops_all",
+      "fn": "normalize_survival_scores",
+      "args": {
+        "scores": {}
+      },
+      "output_canon": "{}"
+    }
+  ]
+}

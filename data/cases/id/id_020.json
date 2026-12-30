@@ -7,12 +7,12 @@
   "age": 25,
   "gender": "female",
   "chief_complaint": "fever, severe sore throat, and swollen neck glands",
-  "hpi_details": "25F presents with a 5-day history of extreme fatigue, high fever, and a severely sore throat. She states it hurts to swallow. She has large, tender lumps on both sides of her neck, mostly in the back.",
+  "hpi_details": "25F presents with a 5-day history of high fever, chills, extreme fatigue, and a severe sore throat (8/10) on both sides that has become much worse over the last 3 days. Swallowing food and liquids hurts, but she can swallow her saliva. Her voice is slightly muffled; her breathing is normal, and she can open her mouth fully. She has large, tender lumps on both sides of her neck, mostly at the back, and a mild ache or fullness under the left ribs. No cough, runny nose, or rash. Some students in her dorm had sore throats 2 weeks ago.",
   "ideas": "thinks she has strep throat",
   "concerns": "worried because her throat is so swollen",
   "expectations": "wants antibiotics",
-  "pmh": "None",
-  "medications": "Ibuprofen PRN",
+  "pmh": "Healthy. No chronic illness, surgery, or hospital stay. No drug allergies.",
+  "medications": "Ibuprofen every 6-8 hours as needed; daily birth control pill",
   "social_hx": "College student",
   "investigation_events": [
     {
@@ -50,11 +50,12 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Infectious Mononucleosis (EBV)",
+    "topic": "Infectious Mononucleosis evaluation and management",
     "core_concepts": [
-      "Classic triad: Fever, pharyngitis/tonsillitis, lymphadenopathy (especially posterior cervical).",
-      "Extreme fatigue is a hallmark.",
-      "Splenomegaly occurs in about 50% of cases."
+      "Classic picture: fever, sore throat with exudate, posterior neck nodes, and extreme fatigue in a teenager or young adult.",
+      "It is caused by Epstein-Barr virus, spread mainly through saliva. Symptoms start about 4-6 weeks after exposure.",
+      "The spleen enlarges in about half of patients. Rupture is rare but can happen without any injury, mostly in the first weeks.",
+      "Mildly raised liver enzymes and atypical lymphocytes are common and support the diagnosis."
     ],
     "diagnostic_clues": [
       "Posterior cervical lymphadenopathy",
@@ -62,17 +63,28 @@
       "Tonsillar exudates"
     ],
     "common_misconceptions": [
-      "Misdiagnosing as Strep pharyngitis and prescribing Amoxicillin, which frequently causes a maculopapular rash in EBV patients."
+      "\"White patches on the tonsils mean strep.\" Mono looks the same; posterior nodes and a large spleen point to mono.",
+      "\"An amoxicillin rash in mono proves penicillin allergy.\" Usually it does not.",
+      "\"Steroids speed up recovery.\" They are not recommended for ordinary mono.",
+      "\"Only contact sport is dangerous.\" Heavy lifting and straining also carry a risk."
     ],
     "dangerous_errors": [
-      "Failing to advise against contact sports, risking splenic rupture."
+      "Giving amoxicillin because of the exudate, in spite of a negative strep test.",
+      "Sending her home without advice about the spleen, although it can be felt and is tender.",
+      "Missing a threatened airway or a peritonsillar abscess.",
+      "Not thinking of acute HIV in a sexually active patient."
     ],
     "management_principles": [
-      "Supportive care. Avoid contact sports for 4 weeks. Monospot test."
+      "Supportive care: fluids, ibuprofen or acetaminophen, rest as needed.",
+      "No sport for at least 3 weeks from onset; contact sport from 4 weeks and only when well.",
+      "CBC, liver tests, and HIV testing.",
+      "Clear return advice for the airway and the spleen; recheck in 1 week."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "The heterophile test can be falsely negative in up to 25% of adults in the first week. Repeat it or send EBV antibodies if suspicion stays high.",
+      "If the heterophile test stays negative, think of CMV, toxoplasmosis, and acute HIV.",
+      "In pregnancy or with a weak immune system, discuss the case with a specialist.",
+      "Routine ultrasound is not needed to decide on return to sport."
     ],
     "source_refs": [
       {
@@ -82,13 +94,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "25F with fever, severe fatigue, sore throat, and neck swelling for 5 days.",
-    "objective": "Exudative tonsillitis. Prominent posterior cervical lymphadenopathy. Mild splenomegaly on palpation.",
-    "assessment": "Infectious Mononucleosis.",
-    "plan": "Monospot test, Rapid Strep (to rule out co-infection). Supportive care (NSAIDs). Strict avoidance of contact sports/heavy lifting for 4 weeks."
+    "subjective": "25F university student with 5 days of high fever, chills, exhaustion, and severe sore throat (8/10, both sides), worse over 3 days. Painful swallowing but manages saliva; voice slightly muffled; breathing normal. Tender lumps at the back of the neck and a mild ache under the left ribs. No cough, runny nose, or rash. Sick contacts in the dorm 2 weeks ago. One steady partner for 6 months. Ibuprofen as needed and the birth control pill; no allergies. Thinks it is strep, is worried about the swelling and about falling behind, and wants antibiotics.",
+    "objective": "Temperature 38.6°C, HR 96, BP 115/75, RR 16, SpO2 99%. No stridor or distress. Both tonsils large with thick white exudate; uvula in the midline. Tender posterior neck nodes on both sides, mild anterior nodes. Spleen tip 2 cm below the left ribs with mild tenderness; no guarding or rebound; liver not enlarged. No rash or jaundice. Rapid strep antigen: negative. Heterophile antibody: positive.",
+    "assessment": "Infectious mononucleosis, day 5: typical fever, exudative tonsils, posterior neck nodes, and exhaustion with a positive heterophile test. Rapid strep is negative, so antibiotics would not help. Her spleen is enlarged and tender, which means a risk of rupture. The airway is safe now, but the large tonsils and muffled voice need clear return advice. No sign of a peritonsillar abscess. DDx: acute HIV (she is sexually active, and it can look the same), CMV, streptococcal pharyngitis.",
+    "plan": "1. No antibiotics: rapid strep is negative and this is a virus. Amoxicillin and ampicillin often cause a widespread rash in mono. 2. Pain and fever: ibuprofen 400 mg every 6 hours with food, or acetaminophen 650 mg every 6 hours (no more than 3 g a day while the liver tests are unknown). No aspirin. Cool drinks, soft food, salt-water gargle, and rest as needed. 3. Blood today: CBC with smear and platelets, liver tests, and an HIV antigen/antibody test with HIV RNA, with her consent, because early HIV can look like mono. 4. Spleen: no sport, gym, or heavy lifting for at least 3 weeks from the first day of illness. Contact sports not before 4 weeks, and only if she feels well, has no fever, and the spleen can no longer be felt. Start again with light exercise. 5. Call 911 for sudden or strong pain in the left upper belly or left shoulder, fainting, or a racing heart: the spleen may have torn, even without an injury. If the tenderness is worse at any visit, send her to the emergency department for ultrasound or CT. 6. Go to the emergency department for noisy or hard breathing, drooling, not being able to swallow fluids, not being able to open the mouth, or pain and swelling on one side of the throat. 7. No steroids for ordinary symptoms. Use them only with a specialist for a narrowing airway or severe hemolytic anemia or low platelets. 8. No alcohol until she is well and the liver tests are normal. Do not share cups, toothbrushes, or kisses while she is ill. She does not have to be isolated from her roommate. 9. Tell her: \"You were right that your throat is badly infected, but it is mono, not strep. Antibiotics won't clear it, and one of them could give you a rash. Most people feel much better in 2 to 4 weeks, but the tiredness can last longer.\" Give a letter for the university. 10. Recheck in 1 week: throat, fluids, spleen, and blood results; again before she returns to sport."
   },
   "learning_objectives": [
-    "Differentiate EBV mononucleosis from Strep pharyngitis and counsel on splenic rupture risk."
+    "Tell mononucleosis from strep throat by the nodes, spleen, fatigue, and tests",
+    "Explain kindly why antibiotics will not help",
+    "Give clear advice on sport and on signs of spleen rupture",
+    "Recognize a threatened airway and offer an HIV test"
   ],
   "teaching": {
     "diagnosis": "Infectious Mononucleosis",
@@ -99,8 +114,10 @@
       "CMV infection"
     ],
     "red_flags": [
-      "Airway compromise from severe tonsillar hypertrophy",
-      "Severe LUQ pain (splenic rupture)"
+      "Noisy breathing, drooling, or not able to lie flat — airway blocked by large tonsils",
+      "Sudden left upper belly or left shoulder pain, or fainting — ruptured spleen",
+      "One-sided throat swelling or a mouth that will not open — peritonsillar abscess",
+      "Yellow skin, bruising, or marked pallor — hepatitis, low platelets, or hemolysis"
     ],
     "must_ask": [
       {
@@ -158,6 +175,189 @@
           "left upper quadrant",
           "airway"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "115/75",
+      "hr": 96,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 38.6
+    },
+    "history": [
+      {
+        "answer": "I've had a terrible sore throat and a high fever for the last five days, and my neck is swollen.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about five days ago with a slight fever and scratchy throat, but over the last three days it has gotten much worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "It's about an eight out of ten. The pain is all across the back of my throat on both sides, not just on one side.",
+        "topic": "Pain severity and location"
+      },
+      {
+        "answer": "It hurts a lot to swallow food and drinks, but I can swallow my own spit. I'm not drooling.",
+        "topic": "Pain with swallowing and drooling"
+      },
+      {
+        "answer": "My breathing is normal, and I don't hear any noisy breathing. My voice sounds a bit muffled because my throat is swollen, but it's not completely hoarse.",
+        "topic": "Breathing difficulty and voice change"
+      },
+      {
+        "answer": "No, I can open my mouth fine, though swallowing is very painful.",
+        "topic": "Difficulty opening mouth"
+      },
+      {
+        "answer": "Yes, I have had high fevers reaching around 38.5 degrees and shaking chills since this began.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, I don't have a cough, runny nose, nasal congestion, or red eyes.",
+        "topic": "Cough and cold symptoms"
+      },
+      {
+        "answer": "Yes, I noticed swollen, painful lumps on both sides of my neck, especially towards the back of my neck.",
+        "topic": "Neck swelling and swollen glands"
+      },
+      {
+        "answer": "No, I haven't seen any rash, and my skin doesn't feel rough.",
+        "topic": "Skin rash"
+      },
+      {
+        "answer": "Yes, I feel completely exhausted and wiped out. I can barely get out of bed to go to classes.",
+        "topic": "Extreme fatigue"
+      },
+      {
+        "answer": "Now that you mention it, I have felt a slight fullness or mild ache under my ribs on the left side, but no severe belly pain.",
+        "topic": "Abdominal pain"
+      },
+      {
+        "answer": "No, the pain doesn't shoot up into my ears.",
+        "topic": "Ear pain"
+      },
+      {
+        "answer": "A couple of students in my college dorm had sore throats a couple of weeks ago, but I don't know anyone with the exact same illness.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I rarely get sore throats or tonsillitis. This is the first time I've ever felt this sick.",
+        "topic": "Previous throat infections"
+      },
+      {
+        "answer": "No, I don't have heartburn, and I don't need to clear my throat all the time.",
+        "topic": "Heartburn and throat clearing"
+      },
+      {
+        "answer": "I have had the same steady boyfriend for six months. We are sexually active, including oral sex, but no new partners.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "I don't have any problem with my immune system that I know of, and I don't take anything that weakens it.",
+        "topic": "Medical conditions and immune status"
+      },
+      {
+        "answer": "I think I might have strep throat because my throat is so red and swollen.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm really worried because my throat feels so swollen and I feel so drained that I'm falling behind in school.",
+        "topic": "Patient concerns and worries"
+      },
+      {
+        "answer": "I came in hoping to get antibiotics so this infection clears up quickly.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "No, I've always been healthy.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I've been taking over-the-counter ibuprofen every six to eight hours to help take the edge off the throat pain and fever.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known allergies to penicillin or any other medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used e-cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink one or two beers socially on the weekend, but none since I got sick. I don't use any recreational drugs.",
+        "topic": "Alcohol and recreational drugs"
+      },
+      {
+        "answer": "I'm a full-time university student, and I live in an on-campus dormitory with a roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents and siblings are healthy with no major medical conditions.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started two weeks ago and was normal. I take my birth control pill every day, so I don't think I'm pregnant.",
+        "topic": "Menstrual history and contraception"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Appears fatigued and moderately ill, sitting comfortably with no respiratory distress or stridor.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 115/75 mmHg, heart rate 96 bpm, respiratory rate 16 breaths/min, body temperature 38.6 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink and sclerae are anicteric without injection or pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral tympanic membranes are clear with normal landmarks and no erythema or effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral tonsillar enlargement with thick white exudates; uvula is midline with no soft palate deviation.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Prominent, tender posterior cervical lymphadenopathy bilaterally, as well as mild anterior cervical adenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or stridor.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, nondistended abdomen with mild tenderness in the left upper quadrant; no guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Spleen tip is palpated 2 cm below the left costal margin with mild tenderness; liver edge is not enlarged or tender.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rash, petechiae, or sandpaper-like lesions on the torso or extremities.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

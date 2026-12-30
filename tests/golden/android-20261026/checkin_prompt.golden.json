@@ -1,0 +1,130 @@
+{
+  "python_source": "app/ui/checkin_prompt.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "last_checkin_session": 0,
+        "voice_backend": "demo",
+        "total_sessions_analyzed": 50
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_demo_backend_never",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "last_checkin_session": 0,
+        "voice_backend": "gemini",
+        "total_sessions_analyzed": 4
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_below_interval",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "last_checkin_session": 0,
+        "voice_backend": "gemini",
+        "total_sessions_analyzed": 5
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_exactly_at_interval",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "last_checkin_session": 5,
+        "voice_backend": "gemini",
+        "total_sessions_analyzed": 7
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_too_soon_after_last",
+      "output_canon": "false"
+    },
+    {
+      "args": {
+        "last_checkin_session": 5,
+        "voice_backend": "gemini",
+        "total_sessions_analyzed": 10
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_due_again",
+      "output_canon": "true"
+    },
+    {
+      "args": {
+        "last_checkin_session": 0,
+        "voice_backend": "openai",
+        "total_sessions_analyzed": 5
+      },
+      "fn": "should_show_checkin",
+      "project": "",
+      "id": "checkin_openai_backend",
+      "output_canon": "true"
+    },
+    {
+      "args": {"rating": 2},
+      "fn": "should_ask_testimonial",
+      "project": "",
+      "id": "testimonial_rating_two",
+      "output_canon": "true"
+    },
+    {
+      "args": {"rating": 1},
+      "fn": "should_ask_testimonial",
+      "project": "",
+      "id": "testimonial_rating_one",
+      "output_canon": "false"
+    },
+    {
+      "args": {"rating": 0},
+      "fn": "should_ask_testimonial",
+      "project": "",
+      "id": "testimonial_rating_zero",
+      "output_canon": "false"
+    },
+    {
+      "args": {"json_text": ""},
+      "fn": "parse_checkin_history",
+      "project": "",
+      "id": "history_empty_string",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"json_text": "[]"},
+      "fn": "parse_checkin_history",
+      "project": "",
+      "id": "history_empty_array",
+      "output_canon": "[]"
+    },
+    {
+      "args": {"json_text": "[{\"rating\":2,\"date\":\"2026-08-01\"},{\"rating\":1,\"date\":\"2026-08-08\"}]"},
+      "fn": "parse_checkin_history",
+      "project": "",
+      "id": "history_two_records",
+      "output_canon": "[{\"rating\":2,\"date\":\"2026-08-01\"},{\"rating\":1,\"date\":\"2026-08-08\"}]"
+    },
+    {
+      "args": {"json_text": "[{}]"},
+      "fn": "parse_checkin_history",
+      "project": "",
+      "id": "history_missing_fields_default",
+      "output_canon": "[{\"rating\":0,\"date\":\"\"}]"
+    },
+    {
+      "args": {"json_text": "not json at all"},
+      "fn": "parse_checkin_history",
+      "project": "",
+      "id": "history_malformed_json",
+      "output_canon": "[]"
+    }
+  ],
+  "case_count": 14,
+  "module": "checkin_prompt"
+}

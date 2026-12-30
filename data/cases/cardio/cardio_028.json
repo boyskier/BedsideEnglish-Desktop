@@ -8,9 +8,9 @@
   "gender": "female",
   "chief_complaint": "acute retrosternal chest pain radiating to left arm and sweating for 1 hour",
   "hpi_details": "A 26-year-old female presents to the emergency department with sudden-onset retrosternal chest pain radiating to her left arm, accompanied by sweating, for the past 1 hour. She has no traditional cardiovascular risk factors.",
-  "ideas": "thinks it might be related to acs",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "She thinks she is suffering from a massive panic attack triggered by extreme deadlines at work.",
+  "concerns": "She is terrified that she might collapse and die alone in her apartment before anyone finds her.",
+  "expectations": "She hopes to get an ECG and fast-acting medicine to make the chest pain stop immediately.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -63,37 +63,39 @@
   "clinical_knowledge": {
     "topic": "Acute Coronary Syndrome evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Coronary Syndrome is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes obtaining a STAT 12-lead ECG and cardiac enzymes without delay, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Chest pressure with left arm radiation and sweating is an acute coronary syndrome until excluded, at any age. ECG within 10 minutes decides the next step.",
+      "SCAD is a tear or bleed in the coronary wall that compresses the lumen. It is a leading cause of heart attack in young women without risk factors.",
+      "Angiography makes the diagnosis and changes the treatment: with preserved flow and a stable patient, conservative treatment is preferred to stenting.",
+      "SCAD is linked to fibromuscular dysplasia, pregnancy, and strong emotional or physical stress."
     ],
     "diagnostic_clues": [
       "Chief Complaint: acute retrosternal chest pain radiating to left arm and sweating for 1 hour",
       "Key HPI features: A 26-year-old female presents to the emergency department with sudden-onset retrosternal chest pain radiating to her left arm, accompanied by sweating, for the past 1 hour. She has no traditional cardiovascular risk factors.",
-      "Objective/Exam findings: Vitals: assess for tachycardia, hypotension, or hypoxia. Cardiac auscultation for murmurs or gallops; check for signs of heart failure. STAT 12-lead ECG (looking for ST elevation/depression or new LBBB) and serial high-sensitivity troponin.",
+      "Objective/Exam findings: BP 118/76 right arm and 116/74 left arm, HR 96, RR 18, SpO2 98%, temperature 36.7°C. Pale, sweating and distressed. JVP normal, lungs clear, no murmur, gallop or rub. Chest wall not tender. Abdomen and calves normal, pulses symmetrical. 12-lead ECG: 2 mm ST elevation in V3-V5. High-sensitivity troponin T 0.31 ng/mL (high). Coronary angiography: type 2 spontaneous dissection of the mid-to-distal LAD with TIMI 3 flow.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Coronary Syndrome.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Aortic dissection without completing a comprehensive diagnostic workup."
+      "\"She is 26 and stressed, so it is a panic attack.\" ST elevation and a raised troponin prove myocardial infarction.",
+      "\"Every STEMI needs a stent.\" In SCAD with good flow, a stent can extend the tear; most dissections heal without one.",
+      "\"If the catheterization laboratory is far away, fibrinolysis is a safe alternative for her.\" In SCAD it can extend the dissection."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Ongoing pain, low blood pressure, or new breathlessness."
+      "Delaying the ECG or troponin because of her age or because she mentions stress.",
+      "Giving fibrinolysis.",
+      "Stenting a stable patient with TIMI 3 flow and no ongoing ischemia.",
+      "Sending her home within a day, or ignoring new chest pain in the first days, when the dissection can extend."
     ],
     "management_principles": [
-      "Obtain STAT 12-lead ECG and cardiac enzymes without delay",
-      "Give aspirin if not contraindicated; activate the emergency ACS pathway and individualize antiplatelet/reperfusion therapy after ECG, bleeding-risk, and coronary-anatomy assessment (consider SCAD in a young woman without traditional risk factors)",
-      "Consult specialist if symptoms worsen"
+      "Obtain a 12-lead ECG within 10 minutes and high-sensitivity troponin without delay, with continuous rhythm monitoring.",
+      "Give aspirin if not contraindicated and activate the catheterization team immediately for ST elevation. No fibrinolysis.",
+      "Treat SCAD conservatively when flow is preserved and she is stable; revascularize for ongoing ischemia, left main dissection, poor flow or instability.",
+      "Beta-blocker, echocardiogram and several days of monitored admission; stop heparin once SCAD is confirmed.",
+      "Screen for fibromuscular dysplasia, arrange cardiac rehabilitation, and advise on contraception and future pregnancy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Unequal arm pressures, a new diastolic murmur or tearing back pain would point to aortic dissection: image the aorta before antithrombotic drugs.",
+      "Shock, ongoing pain or loss of flow in the artery changes the plan from conservative treatment to urgent revascularization.",
+      "If angiography had shown a ruptured plaque, standard stenting and dual antiplatelet treatment would apply."
     ],
     "source_refs": [
       {
@@ -103,10 +105,10 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of acute retrosternal chest pain radiating to left arm and sweating for 1 hour. HPI: myocardial ischemia, plaque rupture.",
-    "objective": "Vitals: assess for tachycardia, hypotension, or hypoxia. Cardiac auscultation for murmurs or gallops; check for signs of heart failure. STAT 12-lead ECG (looking for ST elevation/depression or new LBBB) and serial high-sensitivity troponin.",
-    "assessment": "Acute Coronary Syndrome in a young woman without traditional cardiovascular risk factors; spontaneous coronary artery dissection (SCAD) should be actively considered alongside atherosclerotic ACS given her age and sex. DDx: aortic dissection, pulmonary embolism, oesophageal spasm.",
-    "plan": "Obtain STAT 12-lead ECG and cardiac enzymes without delay. Give aspirin if not contraindicated; activate the emergency ACS pathway and individualize antiplatelet/reperfusion therapy after ECG, bleeding-risk, and coronary-anatomy assessment (coronary angiography can identify SCAD, which is managed conservatively rather than with stenting in most cases). Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "26F with sudden retrosternal chest pain for 1 hour, spreading to the left arm, with sweating. The pain does not change with breathing, position or pressure on the chest. No hypertension, diabetes, high cholesterol or smoking; no earlier episodes, injury or heavy exertion. Home pregnancy test negative last week. Heavy work stress; she thinks it is a panic attack and fears dying alone in her apartment.",
+    "objective": "BP 118/76 right arm and 116/74 left arm, HR 96, RR 18, SpO2 98%, temperature 36.7°C. Pale, sweating and distressed. JVP normal, lungs clear, no murmur, gallop or rub. Chest wall not tender. Abdomen and calves normal, pulses symmetrical. 12-lead ECG: 2 mm ST elevation in V3-V5. High-sensitivity troponin T 0.31 ng/mL (high). Coronary angiography: type 2 spontaneous dissection of the mid-to-distal LAD with TIMI 3 flow.",
+    "assessment": "Anterior ST-elevation myocardial infarction caused by spontaneous coronary artery dissection (SCAD) of the mid-to-distal LAD, with normal flow, in a 26-year-old woman without risk factors. She is hemodynamically stable. Aortic dissection is unlikely (equal arm pressures, symmetrical pulses, no murmur); pulmonary embolism and esophageal spasm do not fit the ECG and angiogram.",
+    "plan": "1. Resuscitation area, continuous monitoring with a defibrillator, IV access, ECG within 10 minutes. 2. ST elevation: activate the catheterization team at once for emergency angiography. Aspirin if not contraindicated. Nitrate for pain if blood pressure allows and opioid if needed. Do not give fibrinolysis: it can extend a coronary dissection and is contraindicated in SCAD. 3. Angiography shows SCAD with TIMI 3 flow. If pain settles and she stays stable, treat conservatively without a stent, because wires and stents can extend the tear and most dissections heal. Revascularize for ongoing ischemia, poor flow, left main dissection, serious arrhythmia or shock. 4. After SCAD is confirmed, stop heparin; continue aspirin and a beta-blocker, with further antiplatelet treatment decided by the interventional cardiologist. Echocardiogram for left ventricular function. 5. Keep her in a monitored cardiac unit for several days, because early extension can occur. Repeat the ECG and call the interventional team for any new pain. 6. Before discharge: imaging of the arteries from head to pelvis for fibromuscular dysplasia, cardiac rehabilitation, advice to avoid extreme exertion and heavy straining, review of contraception (avoid estrogen) and specialist counseling before any pregnancy. 7. Tell her this is a real heart attack and not a panic attack, that she is not alone here, and ask whom she wants called. After discharge she calls emergency services for any new chest pain."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Acute Coronary Syndrome",
@@ -207,6 +209,202 @@
           "bypass",
           "angioplasty"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 96,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "About an hour ago, I got this sudden, crushing tightness in the middle of my chest and started breaking out in a heavy cold sweat.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started very suddenly about an hour ago while I was just sitting at my desk working on my computer.",
+        "topic": "Onset and activity at onset"
+      },
+      {
+        "answer": "It is right in the center of my chest, deep behind my breastbone, and it covers a wide area that I cannot pinpoint with one finger.",
+        "topic": "Location of pain"
+      },
+      {
+        "answer": "It feels like a heavy, squeezing pressure, as if a heavy weight is pressing down on my chest.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "Yes, the ache and tightness shoot down into my left arm toward my wrist.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "It has been continuous and unrelenting since it began an hour ago.",
+        "topic": "Duration and persistence"
+      },
+      {
+        "answer": "I would rate it an 8 out of 10, and it has stayed steadily severe the whole time.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "I was completely resting when it hit me, and staying still hasn't helped ease it at all.",
+        "topic": "Exertion and rest"
+      },
+      {
+        "answer": "Taking deep breaths, coughing, or leaning forward doesn't change it, and pressing on my chest doesn't make it hurt more.",
+        "topic": "Breathing posture and pressure"
+      },
+      {
+        "answer": "No, I haven't eaten recently, and there is no burning sensation, sour taste, or trouble swallowing.",
+        "topic": "Meals and swallowing"
+      },
+      {
+        "answer": "I am drenched in a cold sweat and feel mildly sick to my stomach, but I haven't vomited or felt like passing out.",
+        "topic": "Sweating nausea and dizziness"
+      },
+      {
+        "answer": "No fever, no chills, and no cough or sputum.",
+        "topic": "Fever cough or sputum"
+      },
+      {
+        "answer": "No, I haven't had any recent cold, sore throat, or flu-like symptoms.",
+        "topic": "Recent viral illness"
+      },
+      {
+        "answer": "Neither leg is swollen or painful, and I haven't had any recent surgeries, long trips, or periods of immobility.",
+        "topic": "Leg swelling and immobility"
+      },
+      {
+        "answer": "No, there is no rash, redness, or blisters on my chest or anywhere on my body.",
+        "topic": "Rash or skin changes"
+      },
+      {
+        "answer": "I feel terrified and anxious that something terrible is happening to my heart, but I don't have tingling in my hands.",
+        "topic": "Anxiety and impending doom"
+      },
+      {
+        "answer": "I have never had high blood pressure, diabetes, high cholesterol, or any heart trouble, and I have never smoked.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No, I have never experienced chest pain like this before, and I've never had any heart tests or procedures done.",
+        "topic": "Prior chest pain or procedures"
+      },
+      {
+        "answer": "No, I did not hurt my chest, and I haven't done any heavy lifting or intense exercise recently.",
+        "topic": "Chest trauma or strenuous strain"
+      },
+      {
+        "answer": "I thought maybe I was having a massive panic attack because work has been so overwhelming lately.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm terrified that I might pass out and die alone in my apartment before anyone finds me.",
+        "topic": "Patient main concern"
+      },
+      {
+        "answer": "I just want an ECG to check my heart and some strong medication to make this pain stop right away.",
+        "topic": "Patient expectation"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with any medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery and have never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter pills, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications or foods.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes, e-cigarettes, or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine on social occasions once or twice a month, and I do not use illicit drugs.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a graphic designer in an office, and I live alone in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There is no family history of heart disease, heart attacks at a young age, or sudden unexplained death.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last period started two weeks ago, and my menstrual cycles are always regular every 28 days.",
+        "topic": "Menstrual history and cycle"
+      },
+      {
+        "answer": "We use barrier protection, and a routine home pregnancy test last week was negative, so I am definitely not pregnant.",
+        "topic": "Contraception and pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 118/76 mmHg in the right arm and 116/74 mmHg in the left arm, pulse is 96 beats per minute, respiratory rate is 18 breaths per minute, oxygen saturation is 98% on room air, and temperature is 36.7 °C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Young female patient appearing pale, visibly diaphoretic, and in acute distress while clutching her central chest.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal with no visible jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "No chest wall abrasions, bruising, or skin lesions; no reproducible tenderness on palpation over the sternum, ribs, or costochondral junctions.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal resonance to percussion bilaterally over all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally with no rales, wheezes, or pleural friction rubs.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm with normal S1 and S2; no murmurs, gallops, or pericardial friction rubs appreciated.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender throughout with no epigastric tenderness, guarding, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No edema noted in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calves are supple, symmetric, and non-tender with no warmth or erythema bilaterally.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, posterior tibial, and dorsalis pedis pulses are intact, symmetric, and strong bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }

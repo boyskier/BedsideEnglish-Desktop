@@ -1,0 +1,201 @@
+{
+  "module": "l1_stats",
+  "python_source": "app/analysis/l1_stats.py",
+  "generated_by": "tools/golden/cases/l1_stats.py",
+  "case_count": 14,
+  "cases": [
+    {
+      "id": "normalize_canonical",
+      "fn": "_normalize",
+      "args": {
+        "category": "articles"
+      },
+      "output_canon": "\"articles\""
+    },
+    {
+      "id": "normalize_mixed_case",
+      "fn": "_normalize",
+      "args": {
+        "category": "KONGLISH"
+      },
+      "output_canon": "\"konglish\""
+    },
+    {
+      "id": "normalize_spaces",
+      "fn": "_normalize",
+      "args": {
+        "category": "verb tense"
+      },
+      "output_canon": "\"verb_tense\""
+    },
+    {
+      "id": "normalize_padded_spaces",
+      "fn": "_normalize",
+      "args": {
+        "category": "  word   order "
+      },
+      "output_canon": "\"word_order\""
+    },
+    {
+      "id": "normalize_unknown_becomes_other",
+      "fn": "_normalize",
+      "args": {
+        "category": "gibberish"
+      },
+      "output_canon": "\"other\""
+    },
+    {
+      "id": "normalize_empty_is_none",
+      "fn": "_normalize",
+      "args": {
+        "category": ""
+      },
+      "output_canon": "null"
+    },
+    {
+      "id": "normalize_whitespace_only_is_none",
+      "fn": "_normalize",
+      "args": {
+        "category": "   "
+      },
+      "output_canon": "null"
+    },
+    {
+      "id": "normalize_none_is_none",
+      "fn": "_normalize",
+      "args": {
+        "category": null
+      },
+      "output_canon": "null"
+    },
+    {
+      "id": "aggregate_ranks_most_common_first",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": [
+          {
+            "corrections": [
+              {
+                "category": "articles"
+              },
+              {
+                "category": "articles"
+              },
+              {
+                "category": "articles"
+              },
+              {
+                "category": "konglish"
+              },
+              {
+                "category": "konglish"
+              },
+              {
+                "category": "plurals"
+              }
+            ]
+          }
+        ]
+      },
+      "output_canon": "{\"articles\":3,\"konglish\":2,\"plurals\":1}"
+    },
+    {
+      "id": "aggregate_ties_keep_first_seen_order",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": [
+          {
+            "corrections": [
+              {
+                "category": "plurals"
+              },
+              {
+                "category": "articles"
+              }
+            ]
+          }
+        ]
+      },
+      "output_canon": "{\"plurals\":1,\"articles\":1}"
+    },
+    {
+      "id": "aggregate_parses_json_string_corrections",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": [
+          {
+            "corrections": "[{\"category\": \"prepositions\"}, {\"category\": \"prepositions\"}]"
+          },
+          {
+            "corrections": "[{\"category\": \"word_choice\"}]"
+          }
+        ]
+      },
+      "output_canon": "{\"prepositions\":2,\"word_choice\":1}"
+    },
+    {
+      "id": "aggregate_skips_untagged_and_bad_rows",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": [
+          {
+            "corrections": [
+              {
+                "note": "no category key"
+              },
+              {
+                "category": ""
+              },
+              {
+                "category": "register"
+              }
+            ]
+          },
+          {
+            "corrections": null
+          },
+          {
+            "corrections": ""
+          },
+          {
+            "corrections": "not json"
+          },
+          {
+            "no_corrections_key": true
+          }
+        ]
+      },
+      "output_canon": "{\"register\":1}"
+    },
+    {
+      "id": "aggregate_unknown_tags_fold_into_other",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": [
+          {
+            "corrections": [
+              {
+                "category": "made up"
+              },
+              {
+                "category": "also unknown"
+              },
+              {
+                "category": "other"
+              }
+            ]
+          }
+        ]
+      },
+      "output_canon": "{\"other\":3}"
+    },
+    {
+      "id": "aggregate_empty_sessions",
+      "fn": "aggregate_categories",
+      "args": {
+        "sessions": []
+      },
+      "output_canon": "{}"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   "age": 35,
   "gender": "female",
   "chief_complaint": "new tiny red spots on my legs and heavy bleeding from gums",
-  "hpi_details": "35F presents with sudden onset of a non-blanching pinpoint red rash (petechiae) on her lower legs. She noticed her gums bleeding profusely after brushing her teeth. She had a severe viral upper respiratory infection 2 weeks ago.",
+  "hpi_details": "35F with sudden non-blanching pinpoint red spots on both lower legs since yesterday morning, and gum bleeding for over an hour after brushing this morning. Viral cold 2 weeks ago, now resolved. No nosebleed, heavy period, blood in urine or stool, headache, vision change, fever, bone pain, or weight loss. No recent drugs, aspirin, or heparin. No previous bleeding problem, including after wisdom tooth removal.",
   "ideas": "thinks she has a blood disorder",
   "concerns": "worried about internal bleeding",
   "expectations": "wants blood tests immediately",
@@ -61,11 +61,11 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Immune Thrombocytopenic Purpura (ITP)",
+    "topic": "Suspected Immune Thrombocytopenia (ITP) evaluation and management",
     "core_concepts": [
-      "ITP involves IgG antibodies targeting platelets for destruction in the spleen.",
-      "Often follows a viral illness.",
-      "Presents with isolated severe thrombocytopenia (no anemia or leukopenia)."
+      "In ITP, antibodies cause destruction of platelets, mainly in the spleen, and reduce their production. It may follow a viral illness.",
+      "The typical pattern is a low platelet count with normal hemoglobin, white cells, PT, and aPTT, and a well patient with no enlarged spleen.",
+      "Bleeding, not only the count, guides treatment. Below 20,000/uL in a new adult case, admission is suggested even with minor bleeding."
     ],
     "diagnostic_clues": [
       "Petechiae",
@@ -73,17 +73,26 @@
       "Recent viral infection"
     ],
     "common_misconceptions": [
-      "Assuming a coagulation factor defect (PT/aPTT will be normal in ITP)."
+      "\"Low platelets need a platelet transfusion.\" In ITP it is for life-threatening bleeding only.",
+      "\"PT and aPTT will be prolonged.\" They are normal in ITP; abnormal results suggest DIC or liver disease.",
+      "\"Steroids should continue until platelets are normal.\" The course should be 6 weeks or less; the goal is a safe count, not a normal one."
     ],
     "dangerous_errors": [
-      "Discharging a patient with severe thrombocytopenia (<10k) due to risk of intracranial hemorrhage."
+      "Sending her home with platelets of 8,000/uL and bleeding gums.",
+      "Giving platelets or steroids without looking at the smear for schistocytes and blasts.",
+      "Prescribing ibuprofen or aspirin, or giving intramuscular injections.",
+      "Blaming a new severe headache on IV immunoglobulin without a head CT."
     ],
     "management_principles": [
-      "Corticosteroids, IVIG, hematology consult. Avoid NSAIDs and trauma."
+      "Admit; hematology now.",
+      "Dexamethasone 40 mg daily for 4 days or a short prednisone course.",
+      "IV immunoglobulin 1 g/kg for active bleeding or when a fast rise is needed.",
+      "Platelets, IV immunoglobulin, and high-dose IV steroid together for life-threatening bleeding.",
+      "Test for HIV, hepatitis C, and pregnancy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Schistocytes, anemia, or confusion point to TTP, which needs plasma exchange and no routine platelets.",
+      "An enlarged spleen, blasts, or low white cells is not ITP and needs bone marrow examination."
     ],
     "source_refs": [
       {
@@ -93,23 +102,23 @@
     ]
   },
   "reference_soap": {
-    "subjective": "35F with sudden petechiae and gingival bleeding following a viral illness.",
-    "objective": "Widespread petechiae on bilateral lower extremities. Blood in oral cavity. Hemodynamically stable.",
-    "assessment": "Isolated severe thrombocytopenia, likely ITP.",
-    "plan": "STAT CBC, peripheral smear. Avoid NSAIDs. Hematology consult for possible IVIG and steroids."
+    "subjective": "35F with petechiae on both lower legs since yesterday and gum bleeding for over an hour this morning, 2 weeks after a viral cold. No headache, other bleeding, fever, bone pain, or weight loss. No drugs that affect platelets. Uses condoms; last period began 10 days ago. Afraid of internal bleeding.",
+    "objective": "BP 120/78, HR 74, Temp 36.7C, SpO2 99%. Dense non-palpable petechiae on both lower legs, no large bruises. Minor active gum oozing, no blood blisters. No lymph node, liver, or spleen enlargement. Neurologic exam normal. STAT results: platelets 8,000/uL, hemoglobin 12.8 g/dL; smear shows occasional large platelets, no schistocytes or blasts.",
+    "assessment": "Probable immune thrombocytopenia (ITP) after a viral illness, platelets 8,000/uL with active minor mucosal bleeding. Hemodynamically stable, no sign of bleeding in the brain. ITP is a diagnosis of exclusion: the smear argues against TTP and acute leukemia, but white count, coagulation tests, HIV, and hepatitis C are still needed.",
+    "plan": "1. Admit today and call hematology now: platelets are below 20,000/uL with active gum bleeding. Bed area with fall precautions and neurological checks every 4 hours. 2. Repeat the CBC in a citrate tube to exclude clumping, with white cell differential, PT, aPTT, fibrinogen, creatinine, LDH, bilirubin, liver tests, blood group, HIV, hepatitis B and C, and a pregnancy test. Do not wait for these to start treatment. 3. Start a short steroid course today: dexamethasone 40 mg by mouth daily for 4 days, or prednisone 1 mg/kg/day for 1-2 weeks and then a taper, finished within 6 weeks. 4. IV immunoglobulin 1 g/kg today, because she is bleeding with platelets of 8,000/uL; repeat the next day if there is no response. Warn her about headache, and check kidney function first. A new severe headache still needs a CT scan. 5. Gum bleeding: pressure with gauze and tranexamic acid mouthwash; soft toothbrush. No platelet transfusion for minor bleeding, because transfused platelets are destroyed quickly. 6. Life-threatening bleeding, such as severe headache, confusion, or major GI bleeding: head CT at once, platelets, IV immunoglobulin, methylprednisolone 1 g IV, and calls to hematology, intensive care, and surgery together. 7. No aspirin, ibuprofen, or naproxen, no intramuscular injections, and no contact sports. Acetaminophen for pain. Check glucose, blood pressure, sleep, and mood on steroids. 8. Platelet count daily. Discharge when bleeding has stopped and platelets are above about 20,000-30,000/uL and rising, then CBC twice in the first week, weekly after that, and hematology within 1 week. If platelets fall again after steroids: a thrombopoietin receptor agonist or rituximab, not repeated steroids. 9. Tell her that the immune system is destroying platelets, that serious internal bleeding is uncommon, and that treatment usually raises the count within days. Emergency department for severe headache, vision change, confusion, any head injury, black stool, or bleeding that lasts over 10 minutes. A heavy next period needs a call the same day."
   },
   "learning_objectives": [
     "Identify clinical signs of severe thrombocytopenia (petechiae, mucosal bleeding)."
   ],
   "teaching": {
-    "diagnosis": "Immune Thrombocytopenic Purpura (ITP)",
+    "diagnosis": "Suspected Immune Thrombocytopenia (ITP)",
     "one_liner": "Sudden onset of petechiae and mucosal bleeding following a viral infection, indicative of ITP.",
     "differentials": [
       "TTP/HUS",
       "Acute Leukemia"
     ],
     "red_flags": [
-      "Severe headache (intracranial hemorrhage risk)"
+      "Severe headache, vision change, or confusion with very low platelets — possible bleeding in the brain"
     ],
     "must_ask": [
       {
@@ -170,6 +179,189 @@
           "confusion",
           "vision"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I woke up yesterday and noticed tiny red spots all over my lower legs, and when I brushed my teeth this morning, my gums started bleeding heavily and would not stop.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The red spots appeared abruptly yesterday morning on both of my lower legs without any bump or fall, and they have not faded.",
+        "topic": "Onset and rash progression"
+      },
+      {
+        "answer": "They are tiny pinpoint flat red dots that do not fade when pressed, and I have not had any large spreading bruises or swollen bumps in my muscles.",
+        "topic": "Rash appearance and depth"
+      },
+      {
+        "answer": "My gums started bleeding profusely as soon as I brushed this morning and kept oozing for over an hour, though I have not had nosebleeds or bleeding from small skin cuts.",
+        "topic": "Gum bleeding and mucosal bleeding"
+      },
+      {
+        "answer": "My last period started about ten days ago and was normal, so I haven't noticed a heavier flow or unusual clots.",
+        "topic": "Menstrual bleeding changes"
+      },
+      {
+        "answer": "No, my urine looks normal yellow, and my bowel movements are regular brown without any black tarry color or red blood.",
+        "topic": "Urine or stool bleeding"
+      },
+      {
+        "answer": "No, I have not vomited blood, thrown up dark coffee-ground material, or coughed up blood.",
+        "topic": "Vomiting or coughing blood"
+      },
+      {
+        "answer": "No, I feel completely clear-headed and have no headache, dizziness, visual blurring, weakness, or numbness.",
+        "topic": "Headache and neurological symptoms"
+      },
+      {
+        "answer": "No, I had my wisdom teeth pulled a few years back and had no abnormal bleeding or delayed clotting after the procedure.",
+        "topic": "Past prolonged bleeding"
+      },
+      {
+        "answer": "No, I do not have a fever, chills, night sweats, or frequent infections.",
+        "topic": "Fever and infection symptoms"
+      },
+      {
+        "answer": "No, I have not felt unusually exhausted, pale, short of breath, or experienced bone pain or unexplained weight loss.",
+        "topic": "Fatigue and systemic symptoms"
+      },
+      {
+        "answer": "I had a bad viral cold with a runny nose, mild fever, and sore throat about two weeks ago, but it cleared up completely after a few days.",
+        "topic": "Recent viral infection"
+      },
+      {
+        "answer": "No, I have not started any new prescription drugs, antibiotics, or received injections like heparin recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "No, I do not take aspirin, pain relievers like ibuprofen, blood thinners, steroids, or dietary supplements like ginkgo or omega-3.",
+        "topic": "Blood thinners and supplements"
+      },
+      {
+        "answer": "No, I have never had liver disease or hepatitis, my eyes are not yellow, and my belly has not swollen.",
+        "topic": "Liver disease and jaundice"
+      },
+      {
+        "answer": "I eat three regular, balanced meals a day with plenty of vegetables and fruits, and I do not have chronic diarrhea or digestive issues.",
+        "topic": "Diet and nutrition"
+      },
+      {
+        "answer": "No, the spots are smooth and flat rather than raised, and my joints and stomach feel completely fine.",
+        "topic": "Joint and abdominal pain"
+      },
+      {
+        "answer": "No one in my family has hemophilia, von Willebrand disease, or any tendency to bleed or bruise easily.",
+        "topic": "Family history of bleeding"
+      },
+      {
+        "answer": "No, nobody has hurt or struck me, and I feel completely safe at home with my husband.",
+        "topic": "Physical trauma and home safety"
+      },
+      {
+        "answer": "I am terrified that I might have some kind of serious blood disorder that is making my blood fail to clot.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I was terrified by how much my gums bled, and I am worried I could suddenly start bleeding internally into my organs or head.",
+        "topic": "Patient concerns and fears"
+      },
+      {
+        "answer": "I want to get a complete blood test done immediately so we can figure out what is wrong and stop the bleeding.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have never had any chronic medical conditions or health problems in the past.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never been hospitalized or had surgery, other than having my wisdom teeth extracted.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any regular prescription medications or over-the-counter medicines.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine on rare social occasions, maybe once a month.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my husband in a quiet apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last menstrual period began ten days ago and was normal. We use condoms for birth control, and there is no possibility that I am pregnant.",
+        "topic": "Menstrual cycle and contraception"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 120/78 mmHg, heart rate is 74 beats per minute, respiratory rate is 14 breaths per minute, body temperature is 36.7°C, and oxygen saturation is 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, oriented woman appearing anxious but in no acute cardiopulmonary distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pink conjunctivae without pallor or petechiae, and white sclerae without jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Active minor oozing and dried blood along the gingival margins, with no oral mucosal blood blisters or palate petechiae.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, supraclavicular, or submandibular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Flat, symmetrical abdomen without distension, visible veins, or spider angiomas.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender, with no palpable hepatomegaly or splenomegaly.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Dense, non-blanching, non-palpable pinpoint petechiae covering both lower legs and ankles, with no large ecchymoses.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both knees and ankles have full range of motion without swelling, effusion, warmth, or tenderness.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are intact, pupils are equal and reactive, and there are no focal deficits.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
       }
     ]
   }

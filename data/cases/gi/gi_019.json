@@ -90,38 +90,41 @@
   "clinical_knowledge": {
     "topic": "Acute Variceal Haemorrhage evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Variceal Haemorrhage is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Medical emergency: secure airway, insert x2 large-bore IV cannulae (14/16G), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Portal hypertension opens veins in the lower esophagus. When the pressure is too high, a vein bursts and bleeds fast.",
+      "Painless vomiting of a large amount of blood in a patient with cirrhosis is variceal bleeding until proved otherwise.",
+      "Drugs that lower portal pressure and an antibiotic start on suspicion, before endoscopy.",
+      "The first bleed marks decompensated cirrhosis. Rebleeding is most likely in the first days."
     ],
     "diagnostic_clues": [
       "Chief Complaint: vomiting large amounts of dark and bright red blood and dizziness for 2 hours",
       "Key HPI features: Presents via ambulance with 2-hour history of vomiting two large basinfuls of dark and bright red blood mixed with clots. Reports profound dizziness, lightheadedness, and black tarry stools since yesterday. Known to have hepatitis C cirrhosis with portal hypertension diagnosed 4 years ago.",
-      "Objective/Exam findings: Vitals: HR 122, BP 88/54 (haemodynamic shock). Airway assessment critical. Bloods: urgent FBC, coagulation (INR), LFTs, U&Es, cross-match 4-6 units packed red blood cells. Emergency upper GI endoscopy (OGD).",
+      "Objective/Exam findings: Pale, sweating, lethargic. BP 88/54, HR 122, RR 22, SpO2 96%, temperature 36.7°C. Cold, clammy skin. Mild jaundice, spider angiomas, palmar erythema. Abdomen soft, no ascites, spleen tip 2 cm below the ribs. Rectal exam: black tarry stool. Results: hemoglobin 6.8 g/dL, platelets 72 x10^3/mcL, INR 1.9. Emergency endoscopy: large distal esophageal varices, one spurting, bleeding stopped with band ligation.",
       "Relevant background/PMH: compensated hepatitis C cirrhosis, oesophageal varices Grade II seen on gastroscopy 2 years ago, portal hypertension",
       "Current medications: propranolol 40mg BD (reports missing doses recently), spironolactone 100mg OD"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Variceal Haemorrhage.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Severe peptic ulcer bleed without completing a comprehensive diagnostic workup."
+      "\"Give blood until hemoglobin is normal.\" Over-transfusion raises portal pressure and causes more bleeding.",
+      "\"INR 1.9 must be corrected with plasma before endoscopy.\" INR does not measure bleeding risk in cirrhosis.",
+      "\"Antibiotics are only for proven infection.\" In cirrhosis with bleeding they reduce infection and death.",
+      "\"A PPI treats this bleed.\" It does not lower portal pressure."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Dizziness and profuse sweating with large-volume haematemesis — signs of haemorrhagic shock."
+      "Endoscopy in a drowsy patient who vomits blood, without protecting the airway.",
+      "Waiting for endoscopy before giving octreotide or terlipressin and ceftriaxone.",
+      "Continuing propranolol during shock.",
+      "Discharge without a beta-blocker, repeat banding, and a refill plan."
     ],
     "management_principles": [
-      "Medical emergency: secure airway, insert x2 large-bore IV cannulae (14/16G)",
-      "Resuscitate with blood products (restrictive transfusion target Hb 70-80 g/L to avoid worsening portal pressure)",
-      "Immediate IV terlipressin (2mg bolus) or octreotide to reduce portal inflow"
+      "Airway, two large IV lines, and blood for shock, then hemoglobin 7-8 g/dL.",
+      "Octreotide 50 mcg bolus then 50 mcg per hour, or terlipressin 2 mg every 4 hours for up to 48 hours, then 1 mg.",
+      "Ceftriaxone 1 g IV daily for up to 7 days.",
+      "Endoscopic banding within 12 hours, then ICU.",
+      "Early TIPS within 72 hours if high risk; rescue TIPS if bleeding is not controlled."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "The hemoglobin target of 7-8 g/dL does not apply during rapid bleeding or with ischemic heart disease.",
+      "Child-Pugh class C with 14 points or more is outside the usual early TIPS criteria.",
+      "Gastric varices are usually treated with glue injection or TIPS, not with bands."
     ],
     "source_refs": [
       {
@@ -131,15 +134,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "55M with known hepatitis C cirrhosis and oesophageal varices presents with massive haematemesis, melaena, and haemodynamic instability.",
-    "objective": "Vitals: HR 122, BP 88/54 (haemodynamic shock). Airway assessment critical. Bloods: urgent FBC, coagulation (INR), LFTs, U&Es, cross-match 4-6 units packed red blood cells. Emergency upper GI endoscopy (OGD).",
-    "assessment": "Acute variceal haemorrhage secondary to portal hypertension in cirrhotic patient. DDx: severe peptic ulcer bleed, portal hypertensive gastropathy, Mallory-Weiss tear.",
-    "plan": "Medical emergency: secure airway, insert x2 large-bore IV cannulae (14/16G). Resuscitate with blood products (restrictive transfusion target Hb 70-80 g/L to avoid worsening portal pressure). Immediate IV terlipressin (2mg bolus) or octreotide to reduce portal inflow. Prophylactic IV antibiotics (ceftriaxone 1g OD) to prevent SBP and re-bleeding. Urgent emergency endoscopy for variceal band ligation. Balloon tamponade (Sengstaken-Blakemore tube) or TIPS on standby if uncontrolled."
+    "subjective": "55M with hepatitis C cirrhosis and known grade II esophageal varices. In the last 2 hours he vomited two large basins of dark and bright red blood with clots, without retching first. Black stools since yesterday. Faint, sweating, heart racing. Missed several doses of propranolol this week. Takes spironolactone. No NSAIDs, no blood thinners, no alcohol for over 20 years. No allergies.",
+    "objective": "Pale, sweating, lethargic. BP 88/54, HR 122, RR 22, SpO2 96%, temperature 36.7°C. Cold, clammy skin. Mild jaundice, spider angiomas, palmar erythema. Abdomen soft, no ascites, spleen tip 2 cm below the ribs. Rectal exam: black tarry stool. Results: hemoglobin 6.8 g/dL, platelets 72 x10^3/mcL, INR 1.9. Emergency endoscopy: large distal esophageal varices, one spurting, bleeding stopped with band ligation.",
+    "assessment": "Hemorrhagic shock from acute esophageal variceal bleeding, in hepatitis C cirrhosis with portal hypertension. Missed propranolol is a likely trigger. This bleed means his cirrhosis is now decompensated. Lethargy may be shock or early hepatic encephalopathy, so his airway is at risk. High risk of rebleeding, because the varix was actively spurting at endoscopy. DDx before endoscopy: peptic ulcer bleeding, portal hypertensive gastropathy, Mallory-Weiss tear (unlikely without retching).",
+    "plan": "1. Call the resuscitation team, ICU, endoscopy, and the blood bank now. Turn him on his left side, use suction, and give oxygen. Intubate before endoscopy if he keeps vomiting blood or becomes more drowsy. 2. Two large-bore IV lines. Give blood at once for shock with hemoglobin 6.8; use O-negative blood if crossmatched blood is not ready, and start the massive transfusion protocol if bleeding continues. Once he is stable, aim for hemoglobin 7-8 g/dL. More blood raises portal pressure and may restart bleeding. 3. Do not give plasma only to correct the INR of 1.9. The INR does not predict bleeding in cirrhosis, and the volume raises portal pressure. 4. Start a vasoactive drug before endoscopy: octreotide 50 mcg IV bolus, then 50 mcg per hour, or terlipressin 2 mg IV every 4 hours where available, reduced to 1 mg every 4 hours after 48 hours or when bleeding stops. Continue for 2-5 days. Avoid terlipressin in ischemic heart disease or low oxygen. 5. Ceftriaxone 1 g IV now, then daily for up to 7 days. It lowers infection, rebleeding, and death. 6. Endoscopy with band ligation as soon as he is resuscitated, within 12 hours. Give erythromycin 250 mg IV 30-120 minutes before if the QT interval is normal. 7. Hold propranolol and spironolactone while he is in shock. Check creatinine, electrolytes, bilirubin, albumin, and glucose. Start lactulose to clear blood from the bowel and prevent encephalopathy. 8. ICU care after banding. Ask the TIPS center today about early TIPS within 72 hours: active bleeding at endoscopy with Child-Pugh class B above 7 points, or class C up to 13 points, qualifies. 9. If bleeding continues: rescue TIPS. If it stops and then returns: repeat endoscopy once, then rescue TIPS. Balloon tamponade only as a bridge, for less than 24 hours, with the airway protected. 10. Before discharge: restart propranolol when BP is stable, book repeat banding until the varices are gone, check whether hepatitis C was ever cured, and refer for transplant assessment. Agree on a refill plan so that he never runs out. 11. Tell him in short sentences: \"A vein in your food pipe has burst. We are giving you blood and medicine now. Then a doctor will tie off the vein with a camera. I am staying with you.\" Ask whom to call, because he lives alone."
   },
   "learning_objectives": [
     "Execute emergency stabilization protocol for massive upper GI haemorrhage including airway safety and large-bore access",
-    "Apply specific pharmacological adjuncts for variceal bleeding immediately upon presentation (terlipressin/octreotide plus prophylactic antibiotics)",
-    "Explain the rationale behind restrictive transfusion strategy (target Hb 7-8 g/dL) in portal hypertensive bleeding",
+    "Start octreotide or terlipressin and ceftriaxone at once, before endoscopy",
+    "Explain why blood is given at once in shock, but only to a hemoglobin of 7-8 g/dL once he is stable",
     "Communicate urgently and calmly during a life-threatening gastrointestinal crisis"
   ],
   "teaching": {
@@ -229,6 +232,215 @@
           "alcohol",
           "drinking"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "88/54",
+      "hr": 122,
+      "rr": 22,
+      "spo2": 96,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Help me, doctor. I keep throwing up blood. So dizzy.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I vomited it. No coughing.",
+        "topic": "Vomiting versus coughing blood"
+      },
+      {
+        "answer": "No nosebleed. Nothing from my mouth or gums.",
+        "topic": "Nosebleed or swallowed blood"
+      },
+      {
+        "answer": "Dark red and bright red. With big clots, like jelly.",
+        "topic": "Color of blood"
+      },
+      {
+        "answer": "Twice in two hours. About a large basin full each time.",
+        "topic": "Amount and frequency of vomiting"
+      },
+      {
+        "answer": "Two hours ago. I was just resting at home.",
+        "topic": "Onset of bleeding"
+      },
+      {
+        "answer": "No retching. The blood just came up.",
+        "topic": "Retching before vomiting blood"
+      },
+      {
+        "answer": "Black and sticky since yesterday. Two times. It smelled awful.",
+        "topic": "Bowel movements and stool color"
+      },
+      {
+        "answer": "Very dizzy. Worse if I lift my head.",
+        "topic": "Dizziness and fainting"
+      },
+      {
+        "answer": "Yes. My heart is racing. I'm soaked in cold sweat.",
+        "topic": "Palpitations and cold sweats"
+      },
+      {
+        "answer": "No stomach pain. No heartburn.",
+        "topic": "Stomach pain and heartburn"
+      },
+      {
+        "answer": "No chest pain.",
+        "topic": "Chest pain after vomiting"
+      },
+      {
+        "answer": "Cirrhosis, from hepatitis C. They found it four years ago. High pressure in the liver veins too.",
+        "topic": "Known liver conditions"
+      },
+      {
+        "answer": "Swollen veins in my gullet. They saw them on a camera test two years ago. They never bled before.",
+        "topic": "Previous bleeding or swollen veins"
+      },
+      {
+        "answer": "No swelling in my belly. My eyes have been a bit yellow for a while.",
+        "topic": "Abdominal swelling and jaundice"
+      },
+      {
+        "answer": "Yes, I bruise very easily.",
+        "topic": "Easy bruising or bleeding"
+      },
+      {
+        "answer": "I was eating fine. No weight loss.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No trouble swallowing.",
+        "topic": "Difficulty swallowing food"
+      },
+      {
+        "answer": "No, never. My specialist said they are dangerous for me.",
+        "topic": "Painkillers and blood thinners"
+      },
+      {
+        "answer": "I used to drink a lot. I quit more than twenty years ago.",
+        "topic": "Alcohol intake"
+      },
+      {
+        "answer": "No ulcers. No treatment for stomach bacteria.",
+        "topic": "Past stomach ulcers and scopes"
+      },
+      {
+        "answer": "I ran out of the pills for my liver veins. I missed several doses this past week.",
+        "topic": "Medication adherence"
+      },
+      {
+        "answer": "I think those veins in my gullet have burst.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm scared I'm going to bleed to death.",
+        "topic": "Fears and concerns"
+      },
+      {
+        "answer": "Please give me blood. Do whatever you can to stop it.",
+        "topic": "Expectations for care"
+      },
+      {
+        "answer": "Just the liver disease. No diabetes, no kidney problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "In the hospital once, four years ago, for my liver. No surgery.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "Propranolol, forty milligrams, twice a day. Spironolactone, one hundred, once a day.",
+        "topic": "Current prescribed medications"
+      },
+      {
+        "answer": "No, nothing else.",
+        "topic": "Over-the-counter drugs and supplements"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I quit thirty years ago. About half a pack a day before that.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I injected drugs thirty years ago. That's how I got hepatitis C. Nothing since.",
+        "topic": "Past recreational drug use"
+      },
+      {
+        "answer": "I live alone. I'm on disability because of my liver.",
+        "topic": "Living situation and occupation"
+      },
+      {
+        "answer": "My father had a stroke. My mother had high blood pressure. No liver disease.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "The patient is pale, diaphoretic, lethargic, and visibly distressed while lying flat in bed.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 88/54 mmHg, heart rate is 122 beats per minute, respiratory rate is 22 breaths per minute, oxygen saturation is 96% on room air, and temperature is 36.7°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Orthostatic measurements are deferred due to profound resting hypotension, tachycardia, and severe lightheadedness.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Marked conjunctival pallor bilaterally with mild scleral icterus.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is pale with dried blood around the lips, but no active bleeding lesions in the oral cavity or posterior oropharynx.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is cold, clammy, and pale with several spider angiomas on the upper anterior chest and subtle palmar erythema.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with normal heart sounds and no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat with no surgical scars, caput medusae, or visible superficial venous engorgement.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended abdomen with mild diffuse non-localized tenderness, but no guarding, rigidity, or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Firm, slightly shrunken liver edge and a palpable spleen tip 2 cm below the left costal margin.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No shifting dullness to percussion and fluid wave test is negative.",
+        "maneuver": "ascites_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Digital rectal examination reveals copious black, tarry, sticky stool on the glove with no palpable rectal masses.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

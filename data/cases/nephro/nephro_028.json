@@ -7,12 +7,12 @@
   "age": 26,
   "gender": "female",
   "chief_complaint": "microalbuminuria and history of diabetes",
-  "hpi_details": "A 26-year-old female with type 2 diabetes presents after her most recent diabetic screening labs showed microalbuminuria on a urine albumin-to-creatinine ratio. She feels well overall and denies leg swelling, foamy urine, or vision changes, though her blood sugar has been poorly controlled over the past year.",
-  "ideas": "thinks it might be related to diabetic_nephropathy",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 26-year-old female with type 2 diabetes for 3 years presents after her latest screening showed microalbuminuria on a urine albumin-to-creatinine ratio, the first abnormal result she has had. She feels well overall and denies leg swelling, foamy or bloody urine, vision changes, or numbness. Her blood sugar has been poorly controlled over the past year: fasting readings at home are about 160-190 mg/dL, and she is more thirsty, a little tired, and passes urine more often, also at night. She sometimes forgets her evening metformin.",
+  "ideas": "She thinks the protein detected in her urine is just a temporary fluke caused by eating high-protein meals and having higher blood sugars recently.",
+  "concerns": "She is worried that her diabetes is already destroying her kidneys and that she will eventually end up on dialysis like her grandmother.",
+  "expectations": "She hopes the doctor can adjust her diabetes pills and offer diet guidance to clear the protein before it causes permanent harm.",
   "pmh": "Type 2 diabetes mellitus",
-  "medications": "Metformin",
+  "medications": "Metformin 1000 mg twice daily (sometimes misses the evening dose)",
   "social_hx": "Non-smoker, social drinker",
   "available_results": [
     {"id": "urine_acr", "test": "Urine albumin-to-creatinine ratio", "value": "45", "unit": "mg/g", "reference_range": "<30", "flag": "high"},
@@ -20,39 +20,40 @@
     {"id": "egfr", "test": "Estimated glomerular filtration rate", "value": "88", "unit": "mL/min/1.73m2", "reference_range": ">=60", "flag": "normal"}
   ],
   "clinical_knowledge": {
-    "topic": "Diabetic Nephropathy evaluation and management",
+    "topic": "Suspected Diabetic Nephropathy evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Diabetic Nephropathy is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management includes strict glycemic and blood pressure control, plus an SGLT2 inhibitor and ACE inhibitor/ARB to slow progression of albuminuria, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Urine albumin of 30-299 mg/g is the first sign of diabetic kidney disease, long before swelling, foamy urine, or a fall in eGFR.",
+      "One raised result is not a diagnosis. Two of 3 samples over 3-6 months should be raised, because high glucose, high BP, fever, and hard exercise can raise albumin for a short time.",
+      "Blood sugar control, BP control with an ACE inhibitor or ARB, and an SGLT2 inhibitor each slow kidney damage by a different route.",
+      "Type 2 diabetes in a young adult tends to cause complications early, so eyes, feet, and lipids are checked from diagnosis."
     ],
     "diagnostic_clues": [
       "Chief Complaint: microalbuminuria and history of diabetes",
-      "Key HPI features: A 26-year-old female with type 2 diabetes presents after her most recent diabetic screening labs showed microalbuminuria on a urine albumin-to-creatinine ratio. She feels well overall and denies leg swelling, foamy urine, or vision changes, though her blood sugar has been poorly controlled over the past year.",
-      "Objective/Exam findings: Vitals: BP 138/86, HR 72, afebrile, BMI 31. No peripheral edema. Fundoscopic exam without visible retinopathy. Labs: HbA1c 9.2%, urine albumin-to-creatinine ratio 45 mg/g (microalbuminuria), eGFR 88 mL/min/1.73m2, no hematuria.",
+      "Key HPI features: A 26-year-old female with type 2 diabetes for 3 years presents after her latest screening showed microalbuminuria on a urine albumin-to-creatinine ratio, the first abnormal result she has had. She feels well overall and denies leg swelling, foamy or bloody urine, vision changes, or numbness. Her blood sugar has been poorly controlled over the past year: fasting readings at home are about 160-190 mg/dL, and she is more thirsty, a little tired, and passes urine more often, also at night. She sometimes forgets her evening metformin.",
+      "Objective/Exam findings: Vitals: BP 138/86 right arm and 136/84 left arm, HR 72, afebrile, BMI 31. No edema, no renal bruit. No retinopathy on fundoscopy. Normal foot pulses and 10-gram monofilament sensation. Labs: HbA1c 9.2%, urine albumin-to-creatinine ratio 45 mg/g (microalbuminuria), eGFR 88 mL/min/1.73m2, no hematuria.",
       "Relevant background/PMH: Type 2 diabetes mellitus"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Diabetic Nephropathy.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Hypertensive nephrosclerosis without completing a comprehensive diagnostic workup."
+      "\"It is just from eating a lot of meat.\" Diet has only a small effect; HbA1c 9.2% and BP 138/86 are the more likely causes.",
+      "\"Protein in the urine means dialysis is coming.\" At 45 mg/g with eGFR 88 the damage can often be slowed or reversed.",
+      "\"Normal eGFR means healthy kidneys.\" Albumin leaks years before eGFR falls, so both tests are needed every year."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rapidly worsening proteinuria or edema."
+      "Starting an ACE inhibitor or ARB in a woman who could become pregnant without a pregnancy test and reliable contraception.",
+      "Starting an SGLT2 inhibitor without teaching her to stop it when she is vomiting, fasting, or due for surgery.",
+      "Combining an ACE inhibitor with an ARB, which raises the risk of high potassium and kidney injury.",
+      "Assuming diabetes is the cause when there is blood in the urine, rapid loss of eGFR, or very heavy proteinuria."
     ],
     "management_principles": [
-      "Optimize glycemic and blood pressure control, and start an SGLT2 inhibitor and ACE inhibitor/ARB for renoprotection",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Repeat urine albumin; 2 of 3 raised samples over 3-6 months confirm it.",
+      "Pregnancy test and reliable contraception, then lisinopril if high BP is confirmed; potassium and creatinine in 2-4 weeks.",
+      "Reliable daily metformin plus empagliflozin 10 mg, or a GLP-1 drug, for HbA1c 9.2%.",
+      "Dilated eye exam, foot exam, lipids, low-sodium diet, and weight loss.",
+      "HbA1c at 3 months; nephrology if albumin is 300 mg/g or higher or eGFR falls."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If she plans a pregnancy, stop the ACE inhibitor, SGLT2 inhibitor, GLP-1 drug, and statin beforehand and use drugs with known safety, such as insulin.",
+      "Finerenone is only for later: persistent albuminuria on the maximum ACE inhibitor or ARB dose, normal potassium, and reliable contraception."
     ],
     "source_refs": [
       {
@@ -62,25 +63,28 @@
     ]
   },
   "reference_soap": {
-    "subjective": "26F with type 2 diabetes presents after routine diabetic screening labs showed microalbuminuria on a urine albumin-to-creatinine ratio. She feels well overall and denies leg swelling, foamy urine, or vision changes, though her blood sugar has been poorly controlled over the past year.",
-    "objective": "Vitals: BP 138/86, HR 72, afebrile, BMI 31. No peripheral edema. Fundoscopic exam without visible retinopathy. Labs: HbA1c 9.2%, urine albumin-to-creatinine ratio 45 mg/g (microalbuminuria), eGFR 88 mL/min/1.73m2, no hematuria.",
-    "assessment": "Microalbuminuria in a patient with type 2 diabetes and poor glycemic control, consistent with early diabetic nephropathy.",
-    "plan": "Confirm albuminuria with repeat urine albumin-creatinine testing, optimize glycemic and blood-pressure control, and consider ACE inhibitor/ARB for albuminuria with creatinine and potassium monitoring. Consider an SGLT2 inhibitor when eGFR, diabetes type, pregnancy status, and contraindications permit; avoid ACE inhibitors/ARBs during pregnancy."
+    "subjective": "26F with type 2 diabetes for 3 years, referred after her first abnormal urine albumin result; all earlier yearly tests were normal. No swelling, foamy or bloody urine, vision change, or numbness. Fasting sugars 160-190 mg/dL, more thirst and night-time urination. Takes metformin 1000 mg twice daily but sometimes forgets the evening dose. No NSAIDs. Mother has diabetes and hypertension; grandmother was on dialysis from diabetes. Lives with her fiancé, uses condoms, last period 2 weeks ago, home pregnancy test negative last week. Fears dialysis and wants her pills adjusted and diet advice.",
+    "objective": "Vitals: BP 138/86 right arm and 136/84 left arm, HR 72, afebrile, BMI 31. No edema, no renal bruit. No retinopathy on fundoscopy. Normal foot pulses and 10-gram monofilament sensation. Labs: HbA1c 9.2%, urine albumin-to-creatinine ratio 45 mg/g (microalbuminuria), eGFR 88 mL/min/1.73m2, no hematuria.",
+    "assessment": "First raised urine albumin (45 mg/g) in type 2 diabetes with HbA1c 9.2% and BP 138/86. Early diabetic kidney disease is suspected, but one result does not prove it: high blood sugar, high BP, and illness can raise urine albumin for a short time, so 2 of 3 samples over 3-6 months must be raised. eGFR 88 is preserved. Lack of retinopathy and only 3 years of diabetes mean that another kidney disease stays possible. She could become pregnant, which affects the choice of an ACE inhibitor, SGLT2 inhibitor, GLP-1 drug, and statin.",
+    "plan": "1. Repeat a first-morning urine albumin-to-creatinine ratio, with urinalysis and microscopy. Diagnose persistent albuminuria only if 2 of 3 samples over 3-6 months are 30 mg/g or higher. Check creatinine and potassium. 2. Confirm high BP with home readings twice daily for 1 week. If it is confirmed, start lisinopril 10 mg by mouth once daily, only after a negative pregnancy test and with reliable contraception. Check potassium and creatinine 2-4 weeks later. Goal under 130/80. 3. Contraception first: ACE inhibitors harm a fetus, and condoms alone fail too often. Offer an IUD or implant today. Tell her to stop lisinopril and call the same day if a period is late. 4. Metformin: change to extended-release 2000 mg once daily with the evening meal, or link the second dose to a daily routine, so that doses are not missed. 5. Add a second drug, because HbA1c is 9.2%. With albuminuria, empagliflozin 10 mg by mouth each morning protects the kidney. Teach her to stop it when she is vomiting or not eating, and for at least 3 days before surgery (risk of ketoacidosis, even with near-normal glucose), and to report genital itching or fever. A weekly GLP-1 drug such as semaglutide is a good alternative or later addition for weight. 6. Plan pregnancy early: stop empagliflozin, lisinopril, and any statin before trying to conceive, and stop semaglutide at least 2 months before. Aim for HbA1c under 6.5% first. 7. Lipid panel, and discuss a statin only with reliable contraception. 8. Dilated eye exam by an eye specialist and a yearly foot exam. Fundoscopy in clinic can miss early retinopathy. 9. Diet: replace sweet iced tea with water, cut takeout and processed food to keep sodium under 2 g/day, and eat normal portions of protein. Build up to 150 minutes of walking a week and refer her to a dietitian. 10. No ibuprofen or naproxen as regular painkillers. 11. Review in 4 weeks, then HbA1c at 3 months. Refer to nephrology if albumin is 300 mg/g or higher, eGFR falls quickly or goes below 60, blood appears in the urine, or she develops swelling. 12. Reassure her: at this stage albumin often falls with treatment, and most people with early changes never need dialysis."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Diabetic Nephropathy",
-    "Select appropriate diagnostic workup for Diabetic Nephropathy",
-    "Implement evidence-based management plan: Strict glycemic and BP control, SGLT2 inhibitor, ACEi"
+    "Interpret a single raised urine albumin result and plan how to confirm it",
+    "Ask about pregnancy plans and contraception before choosing kidney-protective drugs",
+    "Explain a plan for glucose, blood pressure, diet, and follow-up, and answer her fear of dialysis"
   ],
   "teaching": {
-    "diagnosis": "Diabetic Nephropathy",
+    "diagnosis": "Suspected Diabetic Nephropathy",
     "one_liner": "Chronic hyperglycemia damages the glomerular filtration barrier over years, first appearing as microalbuminuria before progressing to overt proteinuria and declining kidney function.",
     "differentials": [
       "Hypertensive nephrosclerosis",
       "Other primary glomerular disease"
     ],
     "red_flags": [
-      "Rapidly worsening proteinuria or edema"
+      "Rapidly worsening proteinuria or edema — nephrotic syndrome or another kidney disease",
+      "Blood in the urine or a fast fall in eGFR — glomerulonephritis rather than diabetes",
+      "Late period while taking an ACE inhibitor or ARB — harm to the fetus",
+      "Vomiting, abdominal pain, or fast breathing on an SGLT2 inhibitor — ketoacidosis"
     ],
     "must_ask": [
       {
@@ -121,6 +125,205 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "138/86",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My doctor called me after my routine diabetic checkup and told me that protein was found in my urine, so I came in to get it evaluated.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Two days ago, my regular clinic phoned to tell me that my routine urine screening showed microalbumin, which they said is an early leak of protein.",
+        "topic": "Abnormal test details"
+      },
+      {
+        "answer": "Every year when they checked my urine before, it was completely clear. This is the very first time anything abnormal has shown up.",
+        "topic": "Prior screening results"
+      },
+      {
+        "answer": "I was resting normally and fasted overnight before giving the morning urine sample. I did not have a cold or do any heavy workouts that week.",
+        "topic": "Circumstances during testing"
+      },
+      {
+        "answer": "I check my fingerstick sugar at home a couple of times a week, and my fasting numbers have been high, usually around 160 to 190. I do not have a blood pressure cuff at home.",
+        "topic": "Home glucose and blood pressure"
+      },
+      {
+        "answer": "I have felt more thirsty than usual and have to use the bathroom more often, especially at night. I do feel a little tired, but I do not have headaches or dizziness.",
+        "topic": "Associated diabetic symptoms"
+      },
+      {
+        "answer": "No, my vision has been completely clear with no blurring or dark spots. I also have not had any chest pain, shortness of breath, or weakness on either side of my body.",
+        "topic": "Cardiovascular and vision symptoms"
+      },
+      {
+        "answer": "No, my urine looks totally clear and light yellow. I have not noticed any foam, froth, or pink discoloration, and it does not hurt when I pee.",
+        "topic": "Foamy urine and urinary symptoms"
+      },
+      {
+        "answer": "No, my shoes and socks fit normally and my face has not looked puffy in the morning. I also do not have any back or flank pain.",
+        "topic": "Swelling and kidney symptoms"
+      },
+      {
+        "answer": "No fevers, chills, or night sweats. My weight has stayed steady around 80 kilograms, and I have not had any lumps or coughed up blood.",
+        "topic": "Systemic red flag symptoms"
+      },
+      {
+        "answer": "No, I do not get sudden heart racing, cold sweats, or muscle cramps, and my partner tells me I do not snore at night.",
+        "topic": "Secondary hypertension clues"
+      },
+      {
+        "answer": "I try not to take painkillers; I have not taken ibuprofen, naproxen, cold medicines, or any herbal pills.",
+        "topic": "Medications affecting kidney function"
+      },
+      {
+        "answer": "I eat a lot of takeout and processed foods because of my busy schedule, and I drink sweet iced tea a few times a week. I do not do much exercise beyond walking around the office.",
+        "topic": "Diet and physical activity"
+      },
+      {
+        "answer": "I have never smoked cigarettes or vaped, and I do not drink coffee before tests. I work in an office and have never been around asbestos or industrial dust.",
+        "topic": "Smoking and occupational exposure"
+      },
+      {
+        "answer": "No, I have never broken any bones and have not lost height. I have regular periods and have never taken steroid pills.",
+        "topic": "Bone health and steroid use"
+      },
+      {
+        "answer": "No, I have never had tuberculosis and do not know anyone with tuberculosis. I have never been on immune-suppressing medications.",
+        "topic": "Tuberculosis and immune status"
+      },
+      {
+        "answer": "I was diagnosed with type 2 diabetes about three years ago. My blood sugar has been pretty poorly controlled over the last year, and they told me my three-month average was quite high.",
+        "topic": "Diabetes duration and control"
+      },
+      {
+        "answer": "No, I do not have any numbness, burning, or pins-and-needles feelings in my feet or fingers.",
+        "topic": "Diabetic neuropathy symptoms"
+      },
+      {
+        "answer": "I thought the protein showing up in my urine was just a fluke because my blood sugars have been a bit high and I ate a lot of meat recently. I'm terrified that my diabetes is already ruining my kidneys and that I'll end up hooked up to a dialysis machine like my grandmother did.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "I was hoping you could tweak my diabetes pills and give me some diet tips to wash the protein out before it turns into real damage.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Just type 2 diabetes, which was found three years ago. I have never had high blood pressure diagnosed before, though the doctor mentioned it was a bit high today.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take metformin 1000 mg twice a day, but to be honest, I sometimes forget to take the evening pill. I do not take vitamins or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have a glass of beer or wine once or twice a month socially, never more than that.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an administrative assistant at an advertising firm, and I live in an apartment with my fiancé.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My last period started two weeks ago, and my cycles come every 28 days regularly.",
+        "topic": "Last menstrual period and cycle"
+      },
+      {
+        "answer": "My partner and I use condoms every time. I took a home pregnancy test last week just to be certain, and it was negative.",
+        "topic": "Contraception and pregnancy status"
+      },
+      {
+        "answer": "My mother has type 2 diabetes and high blood pressure. My grandmother had kidney problems from diabetes and was on dialysis before she passed away.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 138/86 mmHg in the right arm and 136/84 mmHg in the left arm, heart rate is 72 beats per minute, respiratory rate is 16 breaths per minute, and temperature is 36.8 degrees Celsius.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-appearing young woman in no acute distress, with a body mass index of 31 kg/m2 and central adiposity.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Fundoscopic examination reveals normal retinal vessels and sharp disc margins without microaneurysms, hemorrhages, or exudates.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy palpated.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, without murmurs, gallops, or rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds present throughout, with no audible renal or aortic bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, and non-tender without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly detected on deep palpation.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema over the pretibial regions, ankles, or feet bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, femoral, dorsalis pedis, and posterior tibial pulses are 2+ bilaterally and symmetric.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Normal spinal alignment without kyphosis or tenderness on spinal palpation.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch and 10-gram monofilament sensation over the bilateral lower extremities and feet.",
+        "maneuver": "sensory_exam",
+        "response": "none"
       }
     ]
   }

@@ -6,48 +6,49 @@
   "patient_name": "Mr. Allen",
   "age": 77,
   "gender": "male",
-  "chief_complaint": "dental infection causing woody neck swelling under chin",
-  "hpi_details": "A 77-year-old male presents to the clinic with dental infection causing woody neck swelling under chin. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to ludwig_angina",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "hard, painful swelling under the chin after a toothache, with trouble breathing",
+  "hpi_details": "77M with a bad cavity in a lower left molar for weeks and a severe toothache for four days. Two days ago a hard, very painful swelling (8 out of 10) began under his chin and jaw on both sides, and it is spreading down his neck. Since yesterday he has fever and chills. His tongue is pushed up, his voice is muffled, he drools, and he cannot swallow food or drink. Breathing feels tight and he chokes when he lies flat. No drug allergies.",
+  "ideas": "He thinks an infection from a bad lower tooth simply traveled down into the muscle under his chin.",
+  "concerns": "He is worried that the hard swelling will continue expanding and block his windpipe, suffocating him.",
+  "expectations": "He hopes the doctor can drain the swelling today and provide strong antibiotics to bring the swelling down immediately.",
   "pmh": "Unremarkable",
-  "medications": "None",
+  "medications": "None regular; ibuprofen yesterday for the toothache",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Ludwig's Angina evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Ludwig's Angina is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate airway assessment with early definitive airway management when threatened, broad intravenous antibiotics, and urgent surgical consultation; drainage is indicated for a drainable abscess or inadequate response to medical therapy.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Infection from a lower molar spreads under the tongue on both sides. The tongue is pushed up and back into the airway.",
+      "The swelling is hard, not soft. Early on there is often no pocket of pus, so no fluctuance does not mean that it is mild.",
+      "Stridor and drooling are late signs. Oxygen saturation can stay normal until just before the airway closes."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: dental infection causing woody neck swelling under chin",
-      "Key HPI features: A 77-year-old male presents to the clinic with dental infection causing woody neck swelling under chin. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Ludwig Angina.",
+      "Chief Complaint: hard, painful swelling under the chin after a toothache, with trouble breathing",
+      "Key HPI features: 77M with a bad cavity in a lower left molar for weeks and a severe toothache for four days. Two days ago a hard, very painful swelling (8 out of 10) began under his chin and jaw on both sides, and it is spreading down his neck. Since yesterday he has fever and chills. His tongue is pushed up, his voice is muffled, he drools, and he cannot swallow food or drink. Breathing feels tight and he chokes when he lies flat. No drug allergies.",
+      "Objective/Exam findings: T 38.4 C, HR 104, RR 22, BP 135/85, SpO2 96% on room air. Moderate respiratory distress, leaning forward, drooling, muffled voice, mild inspiratory stridor. Tongue swollen and pushed against the palate, floor of the mouth hard, lower left molar very tender, uvula in the midline. Woody, very tender swelling under the chin and both sides of the jaw, not fluctuant. Skin tense, warm, and red, no crepitus. Lungs clear.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Ludwig's Angina.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Peritonsillar abscess without completing a comprehensive diagnostic workup."
+      "\"SpO2 is 96%, so there is time for CT.\" Saturation does not measure airway narrowing. Lying flat for CT can kill him.",
+      "\"Drain it first, as he asks.\" The airway comes first. Drainage follows when he is safely intubated.",
+      "\"Oral antibiotics and a dentist are enough.\" This is a deep neck infection that needs an operating room and an ICU."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Airway compromise."
+      "Laying him flat or sending him to CT before the airway is safe.",
+      "Giving sedatives or a paralyzing drug without a surgical airway team ready.",
+      "Pushing a tongue blade or a blind nasal tube into the swollen mouth.",
+      "Waiting for blood results or CT before giving IV antibiotics."
     ],
     "management_principles": [
-      "Immediate airway assessment, broad IV antibiotics, and urgent surgical consultation; secure the airway if threatened and drain a drainable abscess",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Keep him sitting up and call anesthesia, ENT, and oral surgery now; awake flexible scope intubation with a surgical airway ready.",
+      "Ampicillin-sulbactam 3 g IV every 6 hours at once, without waiting for imaging; clindamycin in serious penicillin allergy.",
+      "Contrast CT only when the airway is safe, then drain any pus and remove the infected molar.",
+      "Fluids and sepsis care; adjust drug doses to kidney function at 77.",
+      "ICU until the swelling settles, even if his breathing looks better at first."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If he stops breathing or cannot be intubated, do a surgical airway at once.",
+      "Weak immune system, IV drug use, or hospital contact: broader antibiotics, including MRSA cover.",
+      "Crepitus, skin color change, or chest pain suggests necrotizing infection or mediastinitis: urgent wide surgery."
     ],
     "source_refs": [
       {
@@ -57,24 +58,24 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of dental infection causing woody neck swelling under chin. HPI: Ludwig's angina.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Ludwig Angina.",
-    "assessment": "Presentation consistent with Ludwig's Angina: rapidly progressive, woody submandibular/submental swelling of dental origin — a potential airway emergency requiring urgent evaluation.",
-    "plan": "Perform immediate airway assessment and involve anesthesia/ENT early; secure a definitive airway if it is threatened. Start broad IV antibiotics and obtain urgent surgical consultation. Drain a drainable abscess or operate if there is inadequate response to medical therapy."
+    "subjective": "77M, speaking in short phrases. Bad cavity in a lower left molar for weeks, severe toothache for 4 days, then 2 days of fast-growing, hard, painful swelling under the chin and jaw on both sides (8/10). Tongue pushed up, muffled voice, drooling, cannot swallow food or drink, tight breathing, chokes when lying flat. Fever and chills since yesterday. No diabetes, no drug allergies. Ibuprofen yesterday did not help. Fears choking in his sleep. Wants drainage and strong antibiotics.",
+    "objective": "T 38.4 C, HR 104, RR 22, BP 135/85, SpO2 96% on room air. Moderate respiratory distress, leaning forward, drooling, muffled voice, mild inspiratory stridor. Tongue swollen and pushed against the palate, floor of the mouth hard, lower left molar very tender, uvula in the midline. Woody, very tender swelling under the chin and both sides of the jaw, not fluctuant. Skin tense, warm, and red, no crepitus. Lungs clear.",
+    "assessment": "Ludwig angina from a lower left molar infection, with a threatened airway now: stridor, drooling, raised tongue, and unable to lie flat. Fever and fast pulse and breathing: treat as sepsis. SpO2 of 96% does not mean that the airway is safe.",
+    "plan": "1. Call anesthesia, ENT, and oral surgery to the bedside now. He has stridor and drools: secure the airway before scans and before the operation. 2. Let him sit up and lean forward. Give oxygen, gentle suction, and full monitoring. Never leave him alone. Do not lay him flat, force his mouth open, or send him to CT yet. 3. Airway in the operating room if time allows: awake flexible scope intubation through the nose with numbing spray, neck marked, and the surgical team ready for a tracheostomy or cricothyrotomy. Avoid sedation and paralysis before the tube is in. 4. IV access, blood cultures, CBC, creatinine, glucose, and lactate, without delaying the airway. IV fluids for sepsis, with repeated checks at his age. Stop ibuprofen. 5. Start ampicillin-sulbactam 3 g IV every 6 hours at once. At 77, give the first full dose now and adjust the next doses to kidney function. Clindamycin 600 mg IV every 6 hours is for serious penicillin allergy; he has none. 6. When the airway is safe: contrast CT of the neck and chest, then drainage of any pus and removal of the infected molar, with cultures. Operate also if he does not improve on antibiotics. 7. ICU care. Keep the tube until the swelling goes down and there is a leak around the cuff. Watch for chest pain, spreading redness, or shock (mediastinitis). 8. Tell him in short sentences: \"Stay sitting up. We will make your breathing safe first. Then we treat the infection.\" Update his wife."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Ludwig Angina",
-    "Select appropriate diagnostic workup for Ludwig Angina",
-    "Implement evidence-based management plan: airway assessment, broad IV antibiotics, and selective surgical drainage"
+    "Recognize Ludwig angina: hard swelling on both sides under the jaw, raised tongue, drooling, and fever after a tooth infection",
+    "Know that stridor means airway first, and that CT waits until the airway is safe",
+    "Lead the first minutes: help, sitting position, awake intubation with surgical backup, IV antibiotics, drainage, and tooth removal"
   ],
   "teaching": {
     "diagnosis": "Ludwig's Angina",
     "one_liner": "A rapidly spreading dental infection causing woody floor-of-mouth swelling that threatens the airway.",
     "differentials": [
-      "Peritonsillar abscess"
+      "Peritonsillar abscess (one-sided throat pain, uvula pushed to the side, soft floor of the mouth)"
     ],
     "red_flags": [
-      "Airway compromise"
+      "Stridor, drooling, raised tongue, muffled voice, leaning forward, or unable to lie flat: the airway can close within minutes to hours"
     ],
     "must_ask": [
       {
@@ -111,6 +112,174 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "135/85",
+      "hr": 104,
+      "rr": 22,
+      "spo2": 96,
+      "temp_c": 38.4
+    },
+    "history": [
+      {
+        "answer": "Swelling... under my chin. Hard as rock. Hurts badly. Hard to breathe.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Toothache... four days ago. Swelling came... two days ago. Spread fast.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Under my chin. Jaw... both sides. Now down my neck.",
+        "topic": "Location and spread"
+      },
+      {
+        "answer": "Tight. Throbbing. Eight out of ten. Hard as wood.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "All the time. Bigger... every hour.",
+        "topic": "Course and duration"
+      },
+      {
+        "answer": "Worse when I swallow... or talk. Or tip my head back. Nothing helps.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Yes. Fever... shaking. Since yesterday afternoon.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "Feels tight. Can't lie flat. Sitting up... better.",
+        "topic": "Airway and breathing difficulty"
+      },
+      {
+        "answer": "Pushed up... to the roof of my mouth. Hard to move.",
+        "topic": "Tongue elevation and stiffness"
+      },
+      {
+        "answer": "Yes. Thick... like hot food in my mouth.",
+        "topic": "Voice change"
+      },
+      {
+        "answer": "Can't swallow. No food, no water. I spit... into this tissue.",
+        "topic": "Difficulty swallowing and drooling"
+      },
+      {
+        "answer": "Bad cavity. Bottom left, at the back. For weeks. Didn't see a dentist.",
+        "topic": "Dental history"
+      },
+      {
+        "answer": "Weak. Worn out. Two days now.",
+        "topic": "General fatigue"
+      },
+      {
+        "answer": "No bleeding. No numbness.",
+        "topic": "Bleeding or numbness"
+      },
+      {
+        "answer": "No. Weight was fine. No night sweats.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "No. Never before.",
+        "topic": "Prior episodes and tests"
+      },
+      {
+        "answer": "Ibuprofen. Yesterday. Didn't help.",
+        "topic": "Treatments tried"
+      },
+      {
+        "answer": "Just the tooth. No bites. No new food. No travel.",
+        "topic": "Triggers and exposures"
+      },
+      {
+        "answer": "No sleep last night. Lying down... I choke. Can't eat or drink.",
+        "topic": "Impact on daily life"
+      },
+      {
+        "answer": "That bad tooth. I think... the infection went down into my chin.",
+        "topic": "Patient ideas and thoughts"
+      },
+      {
+        "answer": "It'll choke me... in my sleep. I'm scared.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Drain it. Strong antibiotics. Please... now.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "Healthy. No diabetes. No blood pressure. Heart is fine.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgery. Never in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "Nothing regular. Just that ibuprofen.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "A beer... once or twice a month.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "Retired. Post office. Live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No. Nothing like this in the family.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Elderly male appearing acutely ill and in moderate respiratory distress, leaning forward with drooling and a muffled voice.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Temperature is 38.4°C, pulse 104 beats per minute, respiratory rate 22 breaths per minute, blood pressure 135/85 mmHg, and oxygen saturation 96% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Elevated and swollen tongue pushed against the roof of the mouth, brawny induration of the sublingual space, severe tenderness of the lower left molar, and no uvular deviation or peritonsillar swelling.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Bilateral submandibular and submental swelling that is woody, exquisitely tender, non-fluctuant, and indurated without distinct lymph node boundaries.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Tense, warm, and erythematous skin over the anterior neck and submandibular area without crepitus or fluctuant abscess pockets.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Tachypneic with mild audible inspiratory stridor over the larynx, but clear vesicular breath sounds throughout both lung fields.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic rhythm with regular S1 and S2, and no murmurs or extra sounds heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
       }
     ]
   }

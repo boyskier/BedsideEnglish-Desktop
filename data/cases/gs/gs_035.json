@@ -6,48 +6,49 @@
   "patient_name": "Mr. Taylor",
   "age": 32,
   "gender": "male",
-  "chief_complaint": "painful, red, fluctuating lump on back with pus",
-  "hpi_details": "32-year-old male presents with a painful, enlarging, erythematous, and fluctuant lump on his upper back for 5 days. It has developed a white pustular center and is exquisitely tender to palpation.",
-  "ideas": "thinks it might be related to abscess",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "painful, red, soft-centered lump on back with pus",
+  "hpi_details": "32-year-old male presents with a painful, enlarging, red lump on his upper back for 5 days, now with a soft center and a white pus head. He felt warm and flushed last night but had no shaking chills. The redness is not spreading. He tried to squeeze it 2 days ago. No diabetes, immune-suppressing medicine, or previous boils.",
+  "ideas": "He thinks the lump is an ingrown hair or a severe spider bite that got dirty and infected.",
+  "concerns": "He is worried that the infection is spreading through his bloodstream and the pain will make him miss his upcoming work shift.",
+  "expectations": "He hopes the doctor will numb the area and lance or drain the pus today to provide immediate pain relief.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Skin Abscess evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Skin Abscess is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Skin Abscess emphasizes incision and drainage (I&D) with wound packing, adding oral antibiotics if cellulitis is present, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A skin abscess is a collection of pus: red, painful, and soft in the center. Cellulitis has no collection.",
+      "Drainage is the treatment. Antibiotics alone do not work, because they do not reach pus well.",
+      "After drainage, trimethoprim-sulfamethoxazole or clindamycin raises the cure rate modestly, mainly where MRSA is common.",
+      "A small abscess like this one needs a dry dressing, not packing. Antibiotics are needed for spreading cellulitis, fever, or immune problems, and can be offered to others."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: painful, red, fluctuating lump on back with pus",
-      "Key HPI features: 32-year-old male presents with a painful, enlarging, erythematous, and fluctuant lump on his upper back for 5 days, with a white pustular center and exquisite tenderness to palpation.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Skin Abscess.",
+      "Chief Complaint: painful, red, soft-centered lump on back with pus",
+      "Key HPI features: 32-year-old male presents with a painful, enlarging, red lump on his upper back for 5 days, now with a soft center and a white pus head. He felt warm and flushed last night but had no shaking chills. The redness is not spreading. He tried to squeeze it 2 days ago. No diabetes, immune-suppressing medicine, or previous boils.",
+      "Objective/Exam findings: Vitals: Temp 37.8 C, HR 78, BP 120/80, RR 16, SpO2 99%. A 3 x 3 cm red, indurated, fluctuant nodule with a central pus head on the upper back, very tender, with minimal surrounding redness. No enlarged neck nodes. No midline spinal tenderness.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Skin Abscess.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Cellulitis (no fluctuant collection) without completing a comprehensive diagnostic workup."
+      "\"It must be a spider bite.\" Most lumps blamed on spiders are staphylococcal infections, often MRSA.",
+      "\"Every drained abscess must be packed.\" Small ones heal as well without packing, and with less pain.",
+      "\"Cephalexin covers it.\" It does not cover MRSA."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Spreading redness or fever — suggests cellulitis or systemic infection."
+      "Giving antibiotics without draining the pus.",
+      "Missing necrotizing infection: pain out of proportion, fast spread, blisters, or a very ill patient.",
+      "Injecting lidocaine into the abscess, or more than the safe dose.",
+      "Cutting a pulsating lump or one near large vessels without ultrasound."
     ],
     "management_principles": [
-      "Plan for Skin Abscess: Incision and drainage (I&D), pack wound, oral antibiotics if cellulitis",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Drain it today under local anesthesia and send pus for culture.",
+      "Offer trimethoprim-sulfamethoxazole DS 1 tablet twice daily for 7 days if there is no sulfa allergy.",
+      "Dry dressing without packing for this 3 cm abscess; daily washing.",
+      "Wound check at 48 hours, and emergency advice about spreading redness and fever."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Patients with diabetes, immune problems, fever with a fast pulse, or a large abscess need antibiotics and closer review.",
+      "Abscesses of the hand, face, breast, or anal area need a surgeon.",
+      "Repeated abscesses in the armpits or groin suggest hidradenitis suppurativa."
     ],
     "source_refs": [
       {
@@ -57,15 +58,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "32M presenting with an acutely painful, enlarging red lump on his upper back.",
-    "objective": "Vitals: Temp 37.8C. Exam reveals a 3x3 cm erythematous, indurated, and fluctuant nodule with central pointing/purulence on the upper back. Surrounding cellulitis is minimal.",
-    "assessment": "Cutaneous Abscess.",
-    "plan": "Perform Incision and Drainage (I&D) under local anesthesia. Pack with iodoform gauze or place a loop drain. No systemic antibiotics required unless significant surrounding cellulitis or systemic symptoms develop."
+    "subjective": "32M with 5 days of a painful, enlarging red lump on the upper back, now about golf ball size with a soft center and a pus head since yesterday. Felt warm and flushed last night; no shaking chills. Redness is not spreading. Squeezed it two days ago and used a warm washcloth. No central pore or cheesy discharge, no previous boils. No diabetes, immune problem, medicines, or allergies. He fears blood infection and missing his shift tomorrow, and wants it drained today.",
+    "objective": "Vitals: Temp 37.8 C, HR 78, BP 120/80, RR 16, SpO2 99%. A 3 x 3 cm red, indurated, fluctuant nodule with a central pus head on the upper back, very tender, with minimal surrounding redness. No enlarged neck nodes. No midline spinal tenderness.",
+    "assessment": "Uncomplicated 3 cm skin abscess of the upper back, probably Staphylococcus aureus, possibly MRSA. Slightly raised temperature but normal pulse, blood pressure, and breathing, so there is no sign of sepsis. Minimal cellulitis.",
+    "plan": "1. Incision and drainage now, in the clinic, which is the treatment and what he hopes for. Explain it, get consent, and check for lidocaine allergy (none known). 2. Numb the skin around, not inside, the abscess with 1% lidocaine, no more than 4.5 mg/kg without epinephrine. Warn him that numbing works less well in infected skin. Give acetaminophen 1 g beforehand. 3. Make one adequate cut over the softest point, let the pus out, break up pockets gently, and rinse. If the soft center is uncertain, look with bedside ultrasound first. 4. Send pus for culture with MRSA testing. 5. At 3 cm the wound does not need tight packing, which hurts and does not heal faster. Cover it with a dry dressing. 6. Offer trimethoprim-sulfamethoxazole DS (160/800 mg), 1 tablet twice daily for 7 days. Drainage alone cures most small abscesses, and the antibiotic adds a modest benefit. He has no sulfa allergy. Tell him to stop and call for a rash, and to drink plenty of water. 7. Ask about his last tetanus vaccine and update it if it was 5 years ago or more, because the wound is infected. 8. Home care: wash the wound with soap and water daily and change the dressing daily. Wash hands, and do not share towels or gym equipment without a clean towel. Acetaminophen or ibuprofen for pain. He can work tomorrow if the wound is covered, and give a letter if pain is too great. 9. Wound check in 48 hours. Call him with the culture result, and change the antibiotic if the bacteria are resistant. 10. Go to the emergency department for fever over 38 C, shaking chills, confusion, fast-spreading redness, pain far worse than the wound looks, blisters, or purple skin. These suggest sepsis or necrotizing infection."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Skin Abscess",
-    "Select appropriate diagnostic workup for Skin Abscess",
-    "Implement evidence-based management plan: Incision and drainage (I&D), pack wound, oral antibiotics if cellulitis"
+    "Recognize a skin abscess and separate it from cellulitis, an infected cyst, and necrotizing infection",
+    "Ask about fever, spread, diabetes, immune status, and allergies, and decide when culture or ultrasound helps",
+    "Explain drainage step by step, discuss an MRSA antibiotic honestly, and give wound care and return advice"
   ],
   "teaching": {
     "diagnosis": "Skin Abscess",
@@ -131,6 +132,172 @@
         "keywords": [
           "diabetes"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/80",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "I came in because I have a painful, red, soft-centered lump on my upper back that looks like it has pus inside.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about 5 days ago as a small sore bump, but it has grown bigger and much more painful each day.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It is located right on my upper back, right between my shoulder blades.",
+        "topic": "Location of the lump"
+      },
+      {
+        "answer": "It started out about the size of a coin, but over the last couple of days it swelled up to about the size of a golf ball.",
+        "topic": "Size progression"
+      },
+      {
+        "answer": "There is just this single lump on my upper back. I haven't noticed any other bumps anywhere else on my body.",
+        "topic": "Number of lumps and other locations"
+      },
+      {
+        "answer": "The outer rim feels firm and hard, but the center feels soft and squishy, like there is fluid trapped underneath.",
+        "topic": "Consistency and mobility"
+      },
+      {
+        "answer": "It throbs constantly, and it really hurts whenever my shirt rubs against it or anything touches it.",
+        "topic": "Pain and tenderness"
+      },
+      {
+        "answer": "The skin around it is hot and bright red, and just yesterday a yellowish-white pus head formed right in the middle.",
+        "topic": "Redness, warmth, and pus"
+      },
+      {
+        "answer": "The redness is mostly confined right around the lump itself. It hasn't been spreading down my back or streaking outward.",
+        "topic": "Spreading redness"
+      },
+      {
+        "answer": "No, there was never a blackhead or tiny hole there, and I haven't seen any cheesy white paste come out of it.",
+        "topic": "Central pore or cheesy discharge"
+      },
+      {
+        "answer": "No, it hasn't shrunk at all. It has just steadily grown larger over the past five days.",
+        "topic": "Size fluctuation"
+      },
+      {
+        "answer": "No, it hasn't bled or formed scabs; it just feels tense, swollen, and full of pus.",
+        "topic": "Bleeding or crusting"
+      },
+      {
+        "answer": "No, this is not a mole and I didn't have any dark spots or freckles there before. It just popped up as a red pimple-like bump.",
+        "topic": "Changes in moles or dark spots"
+      },
+      {
+        "answer": "I don't recall scratching, cutting, or injuring my back there, though I do sweat quite a bit when I work out at the gym.",
+        "topic": "Prior trauma or skin injury"
+      },
+      {
+        "answer": "No, I have never had recurrent boils, cysts, or painful lumps in my armpits, groin, or buttocks.",
+        "topic": "Previous lumps in armpits or groin"
+      },
+      {
+        "answer": "I felt a little warm and flushed last night, but I haven't had shaking chills.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, my weight has been completely stable, and I haven't had drenching night sweats or loss of appetite.",
+        "topic": "Weight loss and night sweats"
+      },
+      {
+        "answer": "I work indoors in an office, so I don't get much sun exposure, and I have never had severe blistering sunburns.",
+        "topic": "Sun exposure and sunburns"
+      },
+      {
+        "answer": "I tried to gently squeeze it two days ago thinking it was a pimple, but it hurt way too much so I stopped and just put a warm washcloth on it.",
+        "topic": "Squeezing or self-treatment"
+      },
+      {
+        "answer": "No, neither I nor anyone in my family has ever had skin cancer, melanoma, or abnormal moles.",
+        "topic": "Personal or family history of skin cancer"
+      },
+      {
+        "answer": "No, I don't have diabetes, and I am not taking any medications that suppress my immune system.",
+        "topic": "Diabetes and immune status"
+      },
+      {
+        "answer": "I thought it was just a nasty ingrown hair or maybe a spider bite that got dirty and infected.",
+        "topic": "Patient's idea about diagnosis"
+      },
+      {
+        "answer": "I'm really worried the infection is spreading into my blood, and the pain is so bad I won't be able to work my shift tomorrow.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I just want you to numb it and drain all this pus out today so I can finally get some immediate relief.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have no chronic medical conditions. I have always been in good health.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never been hospitalized.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescription medicines, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications, latex, or foods.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco or vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink alcohol socially, perhaps one or two beers on the weekend with friends.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an office clerk sitting at a desk, and I live in an apartment with my roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents and sister are all healthy, with no history of skin diseases, diabetes, or cancer.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Temperature is 37.8°C (100.0°F), blood pressure is 120/80 mmHg, pulse is 78 beats/min, respiratory rate is 16 breaths/min, and oxygen saturation is 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, alert male sitting uncomfortably and avoiding leaning his upper back against the chair backrest.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "A 3x3 cm erythematous, indurated, and fluctuant nodule with central pustular pointing on the upper back; exquisitely tender to light palpation with minimal surrounding erythema.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No enlarged or tender cervical or supraclavicular lymph nodes on either side.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal thoracic spine alignment without midline bony vertebral tenderness or paraspinal percussion pain.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

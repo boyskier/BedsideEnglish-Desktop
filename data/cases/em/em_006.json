@@ -7,7 +7,7 @@
   "patient_name": "Mrs. Foster",
   "age": 45,
   "gender": "female",
-  "chief_complaint": "high fever 40.1C, severe agitation, tachycardia 145 bpm, delirium, and profuse vomiting in Graves patient (Thyroid Storm)",
+  "chief_complaint": "high fever 40.2C, severe agitation, tachycardia 148 bpm, delirium, and profuse vomiting in Graves patient (Thyroid Storm)",
   "hpi_details": "45F with history of Graves disease brought by family due to rapid deterioration over 24 hours. Yesterday developed severe sore throat and fever, followed today by extreme restlessness, confusion, shaking, and vomiting four times. Patient is delirious, screaming intermittently, drenched in sweat, and breathing rapidly.",
   "ideas": "delirious, severely agitated, and unable to provide coherent history",
   "concerns": "family terrified she is having a brain infection or heart collapse",
@@ -65,38 +65,39 @@
   "clinical_knowledge": {
     "topic": "Thyroid Storm evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Thyroid Storm is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes STAT emergency multidisciplinary ICU protocol utilizing precise STEPWISE pharmacological blockade: Step 1 (Block peripheral sympathetic overdrive): administer IV Propranolol 1-2 mg slow push (or oral 60-80 mg q4h) which also inhibits T4 to T3 conversion, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Thyroid storm is a clinical diagnosis: high fever, delirium, marked tachycardia and vomiting in a patient with untreated Graves disease. Hormone levels do not separate storm from ordinary thyrotoxicosis.",
+      "Two triggers are present here: she stopped methimazole a month ago and developed an infection yesterday. Both need treatment.",
+      "Treatment blocks each step in order: beta-blocker for the effects, thionamide for synthesis, iodine for release, and a steroid for T4-to-T3 conversion."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: high fever 40.1C, severe agitation, tachycardia 145 bpm, delirium, and profuse vomiting in Graves patient (Thyroid Storm)",
+      "Chief Complaint: high fever 40.2C, severe agitation, tachycardia 148 bpm, delirium, and profuse vomiting in Graves patient (Thyroid Storm)",
       "Key HPI features: 45F with history of Graves disease brought by family due to rapid deterioration over 24 hours. Yesterday developed severe sore throat and fever, followed today by extreme restlessness, confusion, shaking, and vomiting four times. Patient is delirious, screaming intermittently, drenched in sweat, and breathing rapidly.",
-      "Objective/Exam findings: Vitals: HR 148 (sinus tachycardia with occasional PVCs), BP 156/68 (wide pulse pressure), Temp 40.2C (104.4F), RR 26, SpO2 96%. Patient is delirious, severely agitated, diaphoretic, and exhibits fine hand tremors and lid lag/exophthalmos. Thyroid gland is diffusely enlarged (goiter) with a loud audible continuous bruit. Burch-Wartofsky Point Scale score: 75 (score >=45 is highly diagnostic of Thyroid Storm). STAT Labs: TSH <0.01 uIU/mL, Free T4 >5.0 ng/dL (off the scale), Free T3 markedly elevated. Electrolytes show mild hypokalemia and dehydration.",
+      "Objective/Exam findings: Vitals: HR 148 (sinus tachycardia with occasional PVCs), BP 156/68 (wide pulse pressure), Temp 40.2C (104.4F), RR 26, SpO2 96%. Patient is delirious, severely agitated, diaphoretic, and exhibits fine hand tremors and lid lag/exophthalmos. Thyroid gland is diffusely enlarged (goiter) with a loud audible continuous bruit. Burch-Wartofsky Point Scale score: 95 (temperature 30, heart rate 25, delirium 20, vomiting 10, precipitant 10; score >=45 is highly diagnostic of Thyroid Storm). STAT Labs: TSH <0.01 uIU/mL, Free T4 >5.0 ng/dL (off the scale), Free T3 markedly elevated. Electrolytes show mild hypokalemia and dehydration.",
       "Relevant background/PMH: Graves Disease (stopped taking Methimazole 1 month ago because she felt fine)",
       "Current medications: None currently"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Thyroid Storm.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Sepsis without completing a comprehensive diagnostic workup."
+      "\"Iodine should be given first because it works fastest.\" Without a thionamide on board, iodine is used to make more hormone. Give it at least 1 hour after PTU.",
+      "\"Fever and confusion mean this is only sepsis.\" Goiter with a bruit, exophthalmos and stopped methimazole point to storm. Treat both storm and infection.",
+      "\"A higher free T4 proves storm.\" The level can be the same in stable thyrotoxicosis. Fever, brain, gut and heart signs make the diagnosis."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Extreme agitation with high fever in a known Graves' disease patient — treat as thyroid storm immediately."
+      "Giving iodine or iodinated contrast before a thionamide.",
+      "Giving aspirin for the fever. It displaces T4 from its binding protein and raises free hormone.",
+      "Restarting a thionamide without checking the neutrophil count in a patient with fever and sore throat who has taken methimazole.",
+      "Waiting for thyroid test results before starting treatment, or sending her to a general ward."
     ],
     "management_principles": [
-      "STAT emergency multidisciplinary ICU protocol utilizing precise STEPWISE pharmacological blockade: Step 1 (Block peripheral sympathetic overdrive): administer IV Propranolol 1-2 mg slow push (or oral 60-80 mg q4h) which also inhibits T4 to T3 conversion",
-      "Step 2 (Block new thyroid hormone synthesis): administer Propylthiouracil (PTU) 500 mg PO/NG loading dose, then 250 mg q4h (preferred over Methimazole in acute storm due to extra inhibition of T4-to-T3 conversion)",
-      "Step 3 (Block thyroid hormone release - CRITICAL TIMING MANDATE): administer Iodine (Lugol solution or SSKI 5 drops PO q6h) EXACTLY 1 TO 2 HOURS AFTER PTU administration (giving iodine before PTU provides substrate for new hormone synthesis via Jod-Basedow phenomenon, worsening the storm)"
+      "Admit to the ICU and call endocrinology now. Give IV propranolol 1-2 mg slowly (or 60-80 mg orally every 4 hours) after checking for heart failure and asthma.",
+      "Give propylthiouracil 500 mg PO/NG, then 250 mg every 4 hours. Send CBC with neutrophils and liver tests at the start.",
+      "Give iodine (Lugol solution or SSKI, 5 drops every 6 hours) at least 1 hour after propylthiouracil, never before.",
+      "Give IV hydrocortisone 300 mg, then 100 mg every 8 hours.",
+      "Cool her, give acetaminophen and IV fluids, correct potassium, take blood cultures and start empiric antibiotics."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In decompensated heart failure, a full dose of propranolol can cause collapse. Use a small dose of a short-acting beta-blocker with ICU supervision.",
+      "Propylthiouracil can cause severe liver injury. Change to methimazole once the storm is controlled, unless she is in the first trimester of pregnancy.",
+      "If a thionamide cannot be used because of agranulocytosis or liver failure, discuss early thyroidectomy with endocrinology and surgery."
     ],
     "source_refs": [
       {
@@ -107,9 +108,9 @@
   },
   "reference_soap": {
     "subjective": "45F with history of Graves disease presenting with rapid deterioration over 24 hours: high fever, extreme restlessness, confusion, tremor, and profuse vomiting following a preceding sore throat/fever and one month off Methimazole, classic for Thyroid Storm.",
-    "objective": "Vitals: HR 148 (sinus tachycardia with occasional PVCs), BP 156/68 (wide pulse pressure), Temp 40.2C (104.4F), RR 26, SpO2 96%. Patient is delirious, severely agitated, diaphoretic, and exhibits fine hand tremors and lid lag/exophthalmos. Thyroid gland is diffusely enlarged (goiter) with a loud audible continuous bruit. Burch-Wartofsky Point Scale score: 75 (score >=45 is highly diagnostic of Thyroid Storm). STAT Labs: TSH <0.01 uIU/mL, Free T4 >5.0 ng/dL (off the scale), Free T3 markedly elevated. Electrolytes show mild hypokalemia and dehydration.",
+    "objective": "Vitals: HR 148 (sinus tachycardia with occasional PVCs), BP 156/68 (wide pulse pressure), Temp 40.2C (104.4F), RR 26, SpO2 96%. Patient is delirious, severely agitated, diaphoretic, and exhibits fine hand tremors and lid lag/exophthalmos. Thyroid gland is diffusely enlarged (goiter) with a loud audible continuous bruit. Burch-Wartofsky Point Scale score: 95 (temperature 30, heart rate 25, delirium 20, vomiting 10, precipitant 10; score >=45 is highly diagnostic of Thyroid Storm). STAT Labs: TSH <0.01 uIU/mL, Free T4 >5.0 ng/dL (off the scale), Free T3 markedly elevated. Electrolytes show mild hypokalemia and dehydration.",
     "assessment": "Acute Thyrotoxic Crisis (Thyroid Storm) precipitated by acute infection and anti-thyroid drug cessation.",
-    "plan": "STAT emergency multidisciplinary ICU protocol utilizing precise STEPWISE pharmacological blockade: Step 1 (Block peripheral sympathetic overdrive): administer IV Propranolol 1-2 mg slow push (or oral 60-80 mg q4h) which also inhibits T4 to T3 conversion. Step 2 (Block new thyroid hormone synthesis): administer Propylthiouracil (PTU) 500 mg PO/NG loading dose, then 250 mg q4h (preferred over Methimazole in acute storm due to extra inhibition of T4-to-T3 conversion). Step 3 (Block thyroid hormone release - CRITICAL TIMING MANDATE): administer Iodine (Lugol solution or SSKI 5 drops PO q6h) EXACTLY 1 TO 2 HOURS AFTER PTU administration (giving iodine before PTU provides substrate for new hormone synthesis via Jod-Basedow phenomenon, worsening the storm). Step 4 (Block peripheral T4-to-T3 conversion and treat adrenal insufficiency): administer IV Hydrocortisone 100 mg q8h. Provide aggressive cooling blankets, antipyretics (strictly avoid Aspirin which displaces T4 from binding proteins), and empiric antibiotics for underlying infection."
+    "plan": "Call the ICU and endocrinology now; treat on clinical grounds without waiting for hormone results. Step 1 (Block peripheral sympathetic overdrive): administer IV Propranolol 1-2 mg slow push (or oral 60-80 mg q4h), which also inhibits T4 to T3 conversion. Check first for signs of heart failure and asthma; if either is present, use a cautiously titrated short-acting drug such as esmolol. Step 2 (Block new thyroid hormone synthesis): administer Propylthiouracil (PTU) 500 mg PO/NG loading dose, then 250 mg q4h (preferred over Methimazole in acute storm due to extra inhibition of T4-to-T3 conversion). Step 3 (Block thyroid hormone release): administer Iodine (Lugol solution or SSKI 5 drops PO q6h) AT LEAST 1 HOUR AFTER PTU (iodine given first becomes substrate for new hormone synthesis and can worsen the storm). Step 4 (Block T4-to-T3 conversion and cover possible adrenal insufficiency): administer IV Hydrocortisone 300 mg loading dose, then 100 mg q8h. Step 5 (Supportive care and precipitant): IV fluids with potassium replacement, cooling blankets, acetaminophen (strictly avoid Aspirin, which displaces T4 from binding proteins), blood cultures and empiric antibiotics. Send CBC with neutrophil count urgently: fever and sore throat after methimazole raise concern for agranulocytosis. She stopped the drug a month ago, so it is less likely, but if neutrophils are very low, do not give PTU and call endocrinology and hematology. Also send liver tests, glucose and ECG. Monitor continuously. After recovery, switch from PTU to methimazole and plan definitive treatment (radioiodine or surgery) with endocrinology, and explain to her and her husband that stopping the medicine can bring this back."
   },
   "learning_objectives": [
     "Calculate and apply the Burch-Wartofsky Point Scale incorporating thermoregulatory dysfunction, central nervous system effects, GI/hepatic dysfunction, and cardiovascular tachycardia/heart failure to diagnose Thyroid Storm",
@@ -131,7 +132,7 @@
     "must_ask": [
       {
         "objective": "Known Graves' disease and medication adherence",
-        "say": "You have Graves disease — have you been taking your thyroid medication?",
+        "say": "She has Graves disease - has she been taking her thyroid medication?",
         "domains": [
           "pmh",
           "medications"
@@ -181,6 +182,209 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "156/68",
+      "hr": 148,
+      "rr": 26,
+      "spo2": 96,
+      "temp_c": 40.2
+    },
+    "history": [
+      {
+        "answer": "My wife is burning up, she's shaking and talking nonsense, and she can't stop throwing up. Please help her!",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever and sore throat started yesterday. Then today she got much worse, very fast.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "It was over 40 degrees today and it hasn't come down. She's hot all the time, and she's been shaking.",
+        "topic": "Temperature and fever pattern"
+      },
+      {
+        "answer": "She took acetaminophen this morning, but it didn't bring the fever down at all.",
+        "topic": "Antipyretics and treatment response"
+      },
+      {
+        "answer": "She said her throat was very sore yesterday. She's breathing fast now, but I haven't heard her cough.",
+        "topic": "Respiratory symptoms and sore throat"
+      },
+      {
+        "answer": "No, she didn't say anything about burning when she pees or pain in her side.",
+        "topic": "Urinary symptoms and flank pain"
+      },
+      {
+        "answer": "She's thrown up four times today. No diarrhea, and she hasn't complained of bad belly pain.",
+        "topic": "Abdominal symptoms and vomiting"
+      },
+      {
+        "answer": "She said she felt dizzy this morning, before she got confused. She never mentioned a stiff neck, and she moves her head around fine.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "No, I haven't seen any rash or bites on her, and she hasn't complained about her joints.",
+        "topic": "Rash and insect bites"
+      },
+      {
+        "answer": "She's soaked in sweat. And she's lost about five kilos over the past few months without trying.",
+        "topic": "Sweating and weight loss"
+      },
+      {
+        "answer": "The front of her neck has been swollen since she got the thyroid problem. I haven't noticed any other lumps.",
+        "topic": "Neck and lymph node swelling"
+      },
+      {
+        "answer": "No, she hasn't traveled or gone hiking, and we don't have any animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No, nobody at home is sick, and she didn't mention anyone sick at work.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, she's never had chemotherapy, and she doesn't take steroids or anything like that.",
+        "topic": "Immunosuppression and chemotherapy"
+      },
+      {
+        "answer": "No, she's never had heart trouble or a heart operation, and she hasn't been to the dentist lately.",
+        "topic": "Heart disease and dental procedures"
+      },
+      {
+        "answer": "No, she hasn't started any new medicines, just the acetaminophen this morning.",
+        "topic": "Recently started medications"
+      },
+      {
+        "answer": "We've been together for twenty years, just the two of us. And no, she's never used drugs.",
+        "topic": "Sexual history and injection drugs"
+      },
+      {
+        "answer": "She found out she had Graves disease two years ago. She stopped her methimazole about a month ago because she felt fine.",
+        "topic": "Thyroid disease and medication adherence"
+      },
+      {
+        "answer": "Yes, I can feel her heart racing when I hold her, and her hands won't stop shaking.",
+        "topic": "Heart palpitations and tremor"
+      },
+      {
+        "answer": "She can't sit still, she screams out of nowhere, and she doesn't know where she is. She was completely herself two days ago.",
+        "topic": "Confusion and restlessness"
+      },
+      {
+        "answer": "Just the Graves disease. No high blood pressure, no diabetes, nothing else.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "She had her appendix out about twenty years ago. No other operations or hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Nothing regular right now. She quit the methimazole a month ago.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, she's not allergic to any medicine or food, or to iodine, as far as I know.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "No, she's never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Just a glass of wine on special occasions. Nothing recently.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "She manages a retail store. She lives with me and our teenage daughter.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Her mother had thyroid trouble. Nobody in her family has had heart disease or a stroke.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I think her last period started about two weeks ago. She told me they've been light and not very regular.",
+        "topic": "Last menstrual period"
+      },
+      {
+        "answer": "I had a vasectomy years ago, so I don't think she could be pregnant.",
+        "topic": "Contraception and pregnancy status"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 156/68 mmHg, pulse 148 beats per minute, respirations 26 breaths per minute, temperature 40.2°C, and oxygen saturation 96% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Severely agitated, diaphoretic, delirious female in acute distress with rapid breathing.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Delirious, agitated, disoriented to time and place, and unable to sustain attention or follow complex commands.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Prominent bilateral exophthalmos and lid lag are present without conjunctival pallor or scleral icterus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild pharyngeal erythema without tonsillar exudates, swelling, or uvular deviation.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical, submandibular, or supraclavicular lymphadenopathy palpable.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Diffusely enlarged, non-tender goiter with a loud continuous bruit audible bilaterally over the thyroid gland.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with symmetric breath sounds and no wheezes, rales, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Marked tachycardia with occasional premature beats, but no audible murmurs, gallops, or pericardial friction rub.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-distended, with mild diffuse non-localized tenderness on deep palpation, but no guarding, rebound, or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness elicited on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is markedly diaphoretic, warm, and flushed with no rash, eschar, purpura, or petechiae.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive range of motion, and Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Continuous fine tremors observed in both hands and outstretched fingers.",
+        "maneuver": "tremor_observation",
+        "response": "none"
       }
     ]
   }

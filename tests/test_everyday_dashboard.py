@@ -80,7 +80,9 @@ class TestEverydayDashboardTab:
             tab.frame.pack(fill=tk.BOTH, expand=True)
             root.update()
             # The last feature card built is pronunciation_lab; find and click it.
-            card = tab.frame.winfo_children()[0].winfo_children()[-2]
+            # (The cards live in the tab's scrolling body since Free Talk
+            # made the list taller than a default-height window.)
+            card = tab._shell.winfo_children()[-2]
             card.event_generate("<Button-1>")
             assert opened == ["pronunciation_lab"]
         finally:

@@ -7,49 +7,52 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "coughing up bright red blood, shortness of breath, and dark brown urine for 2 weeks",
-  "hpi_details": "2-week history of rapidly worsening shortness of breath accompanied by a persistent cough that is now expectorating daily quantities of bright red, pure blood (frank haemoptysis up to 50-100 mL daily). Over the same timeframe, has experienced profound, exhausting fatigue, low-grade fevers, pale skin, and noticed her urine turning dark, smoky brown/red ('Coca-Cola coloured' urine) with noticeable reduction in daily urine output (oliguria). Noticeably, she reports completely normal nasal sinuses, zero nasal crusting, zero ear pains, and zero joint pains. Previously healthy until a mild flu-like upper respiratory illness 4 weeks ago. Never smoked.",
-  "ideas": "thinks the flu virus attacked the blood vessel walls in both her lungs and kidneys simultaneously",
-  "concerns": "terrified she will bleed to death inside her lungs or require emergency kidney dialysis",
-  "expectations": "wants specific basement membrane antibody blood tests, emergency plasma cleaning, and high-dose IV steroids",
-  "pmh": "none, healthy non-smoker",
-  "medications": "paracetamol PRN",
-  "social_hx": "never smoked, zero alcohol, primary school teacher, married",
-  "investigation_events": [{"id":"alveolar_hemorrhage_renal_workup","title":"Urgent alveolar-haemorrhage and renal results","order_terms":["urinalysis","urine microscopy","cbc","hemoglobin","creatinine","renal function","chest x ray","chest x-ray","cxr","chest ct","ct chest"],"availability_message":"The urgent results show diffuse alveolar haemorrhage with rapidly progressive kidney injury; critical-care and nephrology involvement should not await serology or biopsy.","results":[{"id":"hemoglobin","test":"Hemoglobin","value":"7.2","unit":"g/dL","reference_range":"12.0-16.0","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"creatinine","test":"Serum creatinine","value":"4.8","unit":"mg/dL","reference_range":"0.5-1.1","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"urine_microscopy","test":"Urinalysis and urine microscopy","value":"4+ blood, 3+ protein, dysmorphic erythrocytes, and abundant red-cell casts","flag":"critical","specimen":"Urine","collected_at":"At emergency presentation"},{"id":"chest_imaging","test":"Chest radiograph","value":"Bilateral perihilar air-space opacities consistent with diffuse alveolar haemorrhage","flag":"critical","collected_at":"During emergency assessment"}]}],
+  "hpi_details": "2-week history of quickly worsening shortness of breath, now when crossing a room, and cough with bright red blood. First only spots, for the last week almost half a cup (up to about 100 mL) of pure blood a day. At the same time dark, cola-colored urine, much less urine than usual, extreme tiredness, and low-grade fever. No sinus problems, nosebleeds, ear or joint pain, rash, chest pain, weight loss, or leg swelling. Mild flu-like illness 4 weeks ago that went away. Never smoked, no chemical fumes.",
+  "ideas": "wonders if the flu a month ago damaged the blood vessels in her lungs and kidneys",
+  "concerns": "terrified she will bleed to death inside her lungs or need dialysis",
+  "expectations": "wants urgent antibody blood tests, blood cleaning, and high-dose IV steroids",
+  "pmh": "No chronic diseases, no surgery or hospital stay. No drug allergies. Regular periods, last one 2 weeks ago; uses barrier contraception.",
+  "medications": "Acetaminophen as needed for fever",
+  "social_hx": "Never smoked, no alcohol. Elementary school teacher, lives with her husband.",
+  "investigation_events": [{"id":"alveolar_hemorrhage_renal_workup","title":"Urgent alveolar-hemorrhage and renal results","order_terms":["urinalysis","urine microscopy","cbc","hemoglobin","creatinine","renal function","chest x ray","chest x-ray","cxr","chest ct","ct chest"],"availability_message":"The urgent results show diffuse alveolar hemorrhage with rapidly progressive kidney injury; critical-care and nephrology involvement should not await serology or biopsy.","results":[{"id":"hemoglobin","test":"Hemoglobin","value":"7.2","unit":"g/dL","reference_range":"12.0-16.0","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"creatinine","test":"Serum creatinine","value":"4.8","unit":"mg/dL","reference_range":"0.5-1.1","flag":"critical","specimen":"Blood","collected_at":"At emergency presentation"},{"id":"urine_microscopy","test":"Urinalysis and urine microscopy","value":"4+ blood, 3+ protein, dysmorphic erythrocytes, and abundant red-cell casts","flag":"critical","specimen":"Urine","collected_at":"At emergency presentation"},{"id":"chest_imaging","test":"Chest radiograph","value":"Bilateral perihilar air-space opacities consistent with diffuse alveolar hemorrhage","flag":"critical","collected_at":"During emergency assessment"}]}],
   "clinical_knowledge": {
-    "topic": "Anti-GBM Disease (Goodpasture Syndrome) evaluation and management",
+    "topic": "Suspected Anti-GBM Disease (Goodpasture Syndrome) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Goodpasture's Syndrome (Anti-GBM Disease -> Type II hypersensitivity autoimmune pulmonary-renal syndrome) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Medical and nephrological emergency requiring immediate ICU admission and respiratory support, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Antibodies attack type IV collagen in the kidney filters and lung air sacs. Both organs can fail within days.",
+      "Smoking, solvent fumes, and airway infections can open the way for lung bleeding.",
+      "Treatment has three parts: plasma exchange removes the antibody, cyclophosphamide stops new production, and steroids reduce inflammation.",
+      "Kidney recovery depends on creatinine and dialysis need at the start, so hours count."
     ],
     "diagnostic_clues": [
       "Chief Complaint: coughing up bright red blood, shortness of breath, and dark brown urine for 2 weeks",
-      "Key HPI features: 2-week history of rapidly worsening shortness of breath accompanied by a persistent cough that is now expectorating daily quantities of bright red, pure blood (frank haemoptysis up to 50-100 mL daily). Over the same timeframe, has experienced profound, exhausting fatigue, low-grade fevers, pale skin, and noticed her urine turning dark, smoky brown/red ('Coca-Cola coloured' urine) with noticeable reduction in daily urine output (oliguria). Noticeably, she reports completely normal nasal sinuses, zero nasal crusting, zero ear pains, and zero joint pains. Previously healthy until a mild flu-like upper respiratory illness 4 weeks ago. Never smoked.",
-      "Objective/Exam findings: Perform targeted emergency physical examination. Vitals: tachypnoea RR 26, tachycardia HR 112, O2 sat 90% on room air, marked conjunctival and facial pallor. ENT/Upper airway exam: completely normal nasal septum without crusting or saddle-nose deformity (critical distinction from GPA). Chest auscultation: widespread bilateral inspiratory crackles throughout both lung fields indicating Diffuse Alveolar Haemorrhage. Dipstick urinalysis: 4+ blood and 3+ protein. Urine microscopy: abundant Red Blood Cell Casts and dysmorphic RBCs confirming acute glomerulonephritis. Bloods: severe normocytic anaemia (Hb 72 g/L secondary to pulmonary haemorrhage), serum creatinine markedly elevated (creatinine 420 umol/L confirming rapidly progressive renal failure). CRITICAL AUTOANTIBODY SEROLOGY: check Anti-Glomerular Basement Membrane (Anti-GBM antibodies -> markedly positive high titre directed against the non-collagenous NC1 domain of the alpha-3 chain of Type IV collagen). Check ANCA (negative, though 20-30% of patients can be double-positive). Chest X-ray and HRCT Chest: reveals bilateral, symmetrical, alveolar bilateral ground-glass opacities and consolidation radiating from the hila ('bat-wing' appearance) sparing the apices, typical of acute alveolar haemorrhage. Urgent Renal Biopsy: confirms Crescentric Glomerulonephritis with pathognomonic LINEAR IgG and C3 deposition along the glomerular basement membrane on direct immunofluorescence.",
-      "Relevant background/PMH: none, healthy non-smoker",
-      "Current medications: paracetamol PRN"
+      "Key HPI features: 2-week history of quickly worsening shortness of breath, now when crossing a room, and cough with bright red blood. First only spots, for the last week almost half a cup (up to about 100 mL) of pure blood a day. At the same time dark, cola-colored urine, much less urine than usual, extreme tiredness, and low-grade fever. No sinus problems, nosebleeds, ear or joint pain, rash, chest pain, weight loss, or leg swelling. Mild flu-like illness 4 weeks ago that went away. Never smoked, no chemical fumes.",
+      "Objective/Exam findings: BP 135/85, HR 112, RR 26, SpO2 90% on room air, Temp 37.8°C. Acutely ill, very pale, sitting upright with labored breathing. Nose and throat normal, sinuses not tender. Fine crackles in the lower and middle zones of both lungs, no wheeze. Neck veins not raised, no murmur, no edema, no purpura. When requested: hemoglobin 7.2 g/dL, creatinine 4.8 mg/dL, urine 4+ blood and 3+ protein with misshapen red cells and many red-cell casts, chest X-ray with perihilar opacities on both sides that fit bleeding into the air spaces. Anti-GBM antibody, ANCA, and biopsy have no result yet.",
+      "Relevant background/PMH: No chronic diseases, no surgery or hospital stay. No drug allergies. Regular periods, last one 2 weeks ago; uses barrier contraception.",
+      "Current medications: Acetaminophen as needed for fever"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Goodpasture's Syndrome (Anti-GBM Disease -> Type II hypersensitivity autoimmune pulmonary-renal syndrome).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Community-acquired pneumonia without completing a comprehensive diagnostic workup."
+      "\"Goodpasture syndrome occurs only in young male smokers.\" She never smoked and is 44.",
+      "\"A little blood means a little bleeding.\" Much of the blood stays in the lungs; hemoglobin shows more.",
+      "\"The antibody result must come first.\" Plasma exchange begins on strong suspicion.",
+      "\"Creatinine 4.8 means the kidneys are lost.\" Without dialysis need, many can still recover."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe hypoxemia (SpO2 < 90%)."
+      "Treating as pneumonia and bronchitis only, without looking at urine and creatinine.",
+      "Waiting for antibody or biopsy before plasma exchange.",
+      "Giving heparin, NSAIDs, or a large fluid load.",
+      "Giving cyclophosphamide right before plasma exchange or without a pregnancy test."
     ],
     "management_principles": [
-      "Medical and nephrological emergency requiring immediate ICU admission and respiratory support",
-      "Remission-induction treatment is selected urgently by nephrology and rheumatology after diagnostic and infection assessment.",
-      "Plasma exchange may be considered by the specialist team for selected severe presentations."
+      "ICU, oxygen, early planned intubation, and red cells.",
+      "Plasma exchange every day, with fresh frozen plasma because of lung bleeding.",
+      "Methylprednisolone IV, then prednisone, plus cyclophosphamide 2 mg/kg a day.",
+      "Same-day anti-GBM and ANCA; biopsy when safe.",
+      "Dialysis if needed; honest talk about kidney recovery."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With ANCA also positive, relapses are more common and long-term maintenance treatment is needed.",
+      "Patients on dialysis with crescents in almost all filters and no lung bleeding may not benefit from this strong treatment.",
+      "Some patients have a negative blood antibody test; then the biopsy decides."
     ],
     "source_refs": [
       {
@@ -59,39 +62,42 @@
     ]
   },
   "reference_soap": {
-    "subjective": "44F presents with acute 2-week pulmonary-renal syndrome: frank haemoptysis, progressive dyspnoea, oliguria, and macroscopic haematuria, WITHOUT upper airway/sinus involvement.",
-    "objective": "Perform targeted emergency physical examination. Vitals: tachypnoea RR 26, tachycardia HR 112, O2 sat 90% on room air, marked conjunctival and facial pallor. ENT/Upper airway exam: completely normal nasal septum without crusting or saddle-nose deformity (critical distinction from GPA). Chest auscultation: widespread bilateral inspiratory crackles throughout both lung fields indicating Diffuse Alveolar Haemorrhage. Dipstick urinalysis: 4+ blood and 3+ protein. Urine microscopy: abundant Red Blood Cell Casts and dysmorphic RBCs confirming acute glomerulonephritis. Bloods: severe normocytic anaemia (Hb 72 g/L secondary to pulmonary haemorrhage), serum creatinine markedly elevated (creatinine 420 umol/L confirming rapidly progressive renal failure). CRITICAL AUTOANTIBODY SEROLOGY: check Anti-Glomerular Basement Membrane (Anti-GBM antibodies -> markedly positive high titre directed against the non-collagenous NC1 domain of the alpha-3 chain of Type IV collagen). Check ANCA (negative, though 20-30% of patients can be double-positive). Chest X-ray and HRCT Chest: reveals bilateral, symmetrical, alveolar bilateral ground-glass opacities and consolidation radiating from the hila ('bat-wing' appearance) sparing the apices, typical of acute alveolar haemorrhage. Urgent Renal Biopsy: confirms Crescentric Glomerulonephritis with pathognomonic LINEAR IgG and C3 deposition along the glomerular basement membrane on direct immunofluorescence.",
-    "assessment": "Goodpasture's Syndrome (Anti-GBM Disease -> Type II hypersensitivity autoimmune pulmonary-renal syndrome). DDx: Granulomatosis with Polyangiitis (GPA -> shows c-ANCA/anti-PR3 positive, destructive upper sinus/nasal disease, and pauci-immune renal immunofluorescence), Microscopic Polyangiitis (MPA -> p-ANCA positive, pauci-immune), Systemic Lupus Erythematosus (shows granular immune complex deposition), idiopathic pulmonary haemosiderosis.",
-    "plan": "This is a medical and nephrological emergency: admit urgently and involve nephrology, respiratory, and critical-care teams. Monitor gas exchange, haemoglobin, renal function, urine output, and haemodynamics; confirm anti-GBM disease with appropriate serology and biopsy when safe while excluding infection and other pulmonary-renal syndromes. The specialist team may initiate immunosuppression and consider plasma exchange or renal-replacement/ventilatory support according to severity, contraindications, and local protocols."
+    "subjective": "44F, healthy and never smoked, with 2 weeks of worsening breathlessness, up to about 100 mL of bright red blood coughed up a day, cola-colored urine, and much less urine. Low-grade fever and exhaustion. Flu-like illness 4 weeks ago. No nose, ear, joint, or skin symptoms. Fears dialysis and bleeding to death.",
+    "objective": "BP 135/85, HR 112, RR 26, SpO2 90% on room air, Temp 37.8°C. Acutely ill, very pale, sitting upright with labored breathing. Nose and throat normal, sinuses not tender. Fine crackles in the lower and middle zones of both lungs, no wheeze. Neck veins not raised, no murmur, no edema, no purpura. When requested: hemoglobin 7.2 g/dL, creatinine 4.8 mg/dL, urine 4+ blood and 3+ protein with misshapen red cells and many red-cell casts, chest X-ray with perihilar opacities on both sides that fit bleeding into the air spaces. Anti-GBM antibody, ANCA, and biopsy have no result yet.",
+    "assessment": "Life-threatening pulmonary-renal syndrome: diffuse alveolar hemorrhage with low oxygen and anemia, plus rapidly progressive glomerulonephritis. Anti-GBM disease is most likely after a flu-like illness and without nose, ear, joint, or skin signs. ANCA vasculitis is still possible, and both antibodies can be present together. Lupus, pneumonia with sepsis, and heart failure must be checked, but casts and a normal neck vein pressure argue against pneumonia or heart failure alone. She is not on dialysis yet, so treatment within hours gives the best chance to save the kidneys.",
+    "plan": "1. ICU now with nephrology, critical care, lung, and apheresis teams. Sit her upright, high-flow oxygen, target SpO2 92-96%. Early planned intubation if she tires, oxygen keeps falling, or blood blocks the airway; noninvasive mask ventilation is risky with much blood. 2. Two large IV lines, blood type and crossmatch. Hemoglobin 7.2 with active bleeding and low oxygen: transfuse 1 unit of red cells now, recheck after each unit, avoid fluid overload. Correct clotting and platelets. No heparin, aspirin, or NSAIDs. 3. Blood tests now, treatment does not wait for them: anti-GBM and ANCA with same-day result, ANA, complement, clotting, potassium, blood gas, blood cultures, influenza and COVID-19 test, hepatitis B and C, HIV, and a pregnancy test. 4. Plasma exchange today: about 4 liters a day with 5% albumin for 14 days or until the antibody is no longer detectable. Because of lung bleeding, or after a biopsy, add fresh frozen plasma at the end of each session. Watch calcium, clotting, and line infection. 5. Methylprednisolone 500-1,000 mg IV once a day for 3 days, given after the exchange. Then prednisone 1 mg/kg a day, at most 80 mg, tapered over about 6 months. 6. Cyclophosphamide 2 mg/kg by mouth once a day for 2-3 months, after the exchange, adjusted by nephrology for kidney function. Blood count at least weekly; stop when white cells are below 4,000/µL. 7. Before the first dose: exclude pregnancy, and discuss possible early menopause and egg protection with a fertility specialist, but do not delay lifesaving treatment. Reliable contraception without estrogen during and after treatment. 8. Antibiotics such as ceftriaxone 2 g IV daily until pneumonia is excluded. Pneumocystis prevention at a kidney-adjusted dose, stomach and bone protection, blood sugar. No live vaccines. 9. Kidney biopsy as soon as bleeding, blood pressure, and clotting allow it. Linear IgG along the filter membrane confirms the disease. Do not delay plasma exchange for the biopsy. 10. Urine output every hour, creatinine and potassium at least twice a day, hemoglobin every 6 hours. Dialysis for high potassium, severe acidosis, fluid overload, or uremia, without heparin at first. 11. Explain in short sentences: 'Your immune system is probably attacking your lungs and kidneys. We start today to remove the harmful antibodies. You may need dialysis for a time; I cannot promise that the kidneys recover, but starting now gives them the best chance.' Bring in her husband. 12. After discharge: blood count, creatinine, and urine weekly, anti-GBM level until it stays negative, kidney clinic within 1 week. No smoking, vaping, or solvent fumes. If the kidneys do not recover, transplant only after at least 6 months without antibody. New blood or breathlessness: 911."
   },
   "learning_objectives": [
-    "Differentiate Goodpasture's Syndrome from Granulomatosis with Polyangiitis based on complete absence of upper airway sinus/nasal necrosis and specific autoantibody targets",
-    "Correlate circulating Anti-GBM antibodies targeting Type IV collagen with linear IgG deposition along the glomerular basement membrane",
-    "Recognize the need for urgent specialist-directed immunosuppression and consideration of plasma exchange in severe anti-GBM disease",
-    "Monitor serial hemoglobin and arterial blood gases to catch catastrophic diffuse alveolar haemorrhage mandating early mechanical ventilation"
+    "Recognize lung bleeding with kidney inflammation from bloody cough, pallor, and cola-colored urine",
+    "Ask short, clear questions to a breathless patient and compare anti-GBM disease with GPA",
+    "Explain why plasma exchange, steroids, and cyclophosphamide start before the results are complete",
+    "Watch hemoglobin, oxygen, and urine output, and know when to intubate or dialyze"
   ],
   "teaching": {
-    "diagnosis": "Anti-GBM Disease (Goodpasture Syndrome)",
-    "one_liner": "Pulmonary haemorrhage with rapidly progressive glomerulonephritis suggests an anti-GBM pulmonary-renal syndrome.",
+    "diagnosis": "Suspected Anti-GBM Disease (Goodpasture Syndrome)",
+    "one_liner": "An autoimmune emergency in which antibodies against the basement membrane cause lung bleeding and rapid kidney failure.",
     "differentials": [
-      "Granulomatosis with polyangiitis",
-      "Microscopic polyangiitis",
-      "Systemic lupus erythematosus with pulmonary-renal syndrome"
+      "Granulomatosis with polyangiitis or microscopic polyangiitis",
+      "Lupus with lung bleeding and nephritis",
+      "Severe pneumonia with acute kidney injury",
+      "Acute heart failure with kidney failure"
     ],
     "red_flags": [
-      "Severe hypoxemia (SpO2 < 90%)",
-      "Massive hemoptysis"
+      "SpO2 below 90% or tiring — respiratory failure from lung bleeding",
+      "Falling hemoglobin, even with little visible blood — hidden bleeding in the lungs",
+      "Very little urine or high potassium — dialysis may be needed",
+      "Fever during treatment — infection under immune suppression"
     ],
     "must_ask": [
       {
-        "objective": "Rapid onset haemoptysis and volume",
+        "objective": "Rapid onset hemoptysis and volume",
         "say": "How much blood have you been coughing up each day, and how quickly did this start?",
         "domains": [
           "onset_duration",
           "severity"
         ],
         "keywords": [
-          "haemoptysis",
+          "hemoptysis",
           "blood",
           "rapid onset",
           "volume",
@@ -99,13 +105,13 @@
         ]
       },
       {
-        "objective": "Haematuria and reduced urine output",
+        "objective": "Hematuria and reduced urine output",
         "say": "Have you noticed your urine turning dark or brown, or passing less urine than usual?",
         "domains": [
           "associated_symptoms"
         ],
         "keywords": [
-          "haematuria",
+          "hematuria",
           "dark urine",
           "oliguria",
           "kidney",
@@ -153,6 +159,222 @@
           "linear IgG",
           "confirm"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "135/85",
+      "hr": 112,
+      "rr": 26,
+      "spo2": 90,
+      "temp_c": 37.8
+    },
+    "history": [
+      {
+        "answer": "I'm coughing up... bright red blood. Two weeks now. Can't get my breath. And my urine... it's dark brown.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "From my lungs... when I cough. No vomiting. No nosebleeds.",
+        "topic": "Source of bleeding"
+      },
+      {
+        "answer": "Just spots at first. This last week... almost half a cup a day.",
+        "topic": "Amount of blood"
+      },
+      {
+        "answer": "Bright red. Just blood... no food in it.",
+        "topic": "Appearance of blood"
+      },
+      {
+        "answer": "Two weeks ago. Worse... every day.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "A dry cough... just before the blood. Nothing before that.",
+        "topic": "Preceding cough and phlegm"
+      },
+      {
+        "answer": "No... no phlegm. No chest infections.",
+        "topic": "Chronic sputum and infections"
+      },
+      {
+        "answer": "A little fever... on and off. No shaking.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No weight loss... no sweats. I'm just... so weak.",
+        "topic": "Weight loss and fatigue"
+      },
+      {
+        "answer": "Even across a room... I'm out of breath. No chest pain.",
+        "topic": "Chest pain and breathlessness"
+      },
+      {
+        "answer": "No. Legs are fine. No surgery... no long trips.",
+        "topic": "Leg swelling and clot risks"
+      },
+      {
+        "answer": "Lying flat is... no different. I don't wake up gasping. Feet aren't swollen.",
+        "topic": "Orthopnea and heart symptoms"
+      },
+      {
+        "answer": "No... my nose is fine. No crusts... no sinus pain.",
+        "topic": "Nose and sinus symptoms"
+      },
+      {
+        "answer": "No. Ears and joints... are fine.",
+        "topic": "Ear and joint symptoms"
+      },
+      {
+        "answer": "Dark... like Coke. Two weeks. And I pee... much less.",
+        "topic": "Urine color and volume"
+      },
+      {
+        "answer": "No other bleeding. No bruises. No blood thinners.",
+        "topic": "Bleeding from other sites"
+      },
+      {
+        "answer": "No. Stomach's fine. No black stools.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "Yes... a mild flu. Four weeks ago. It went away.",
+        "topic": "Preceding viral illness"
+      },
+      {
+        "answer": "No tuberculosis. Not around it... either.",
+        "topic": "Tuberculosis exposure"
+      },
+      {
+        "answer": "No travel. I'm a teacher... no fumes, no dust.",
+        "topic": "Travel and occupational exposures"
+      },
+      {
+        "answer": "That flu... maybe it hurt my lungs... and my kidneys?",
+        "topic": "Patient thoughts"
+      },
+      {
+        "answer": "I'm scared... I'll bleed to death. Or need... dialysis.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I've always been healthy. No blood pressure... no kidney trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgeries. Never... in the hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "Only Tylenol... for the fever. Two weeks.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No allergies.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "Never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "No alcohol.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I teach... elementary school. I live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No. Nobody in my family.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "Two weeks ago. Always... regular.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "No... we use condoms.",
+        "topic": "Pregnancy possibility"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 135/85 mmHg, pulse 112 beats per minute, respiratory rate 26 breaths per minute, temperature 37.8°C, oxygen saturation 90% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Acutely ill-appearing female with prominent facial pallor, sitting upright with labored respirations.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Marked conjunctival pallor bilaterally; sclerae are anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa is intact without ulcers, crusting, perforation, or saddle-nose deformity; posterior pharynx is clear with no active bleeding.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness elicited over the frontal or maxillary sinuses.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pulsation is visible at 2 cm above the sternal angle with no jugular venous distention.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrical resonant percussion notes throughout all lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Widespread bilateral inspiratory fine crackles throughout both lung bases and mid-zones without wheezing.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm with normal S1 and S2; no murmurs, gallops, or pericardial rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without guarding or palpable hepatosplenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on gentle percussion bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in the lower extremities; no digital clubbing.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Calves are supple, symmetric, and non-tender without swelling, warmth, or cord sign.",
+        "maneuver": "calf_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Generalized pallor without petechiae, purpura, ecchymoses, or vasculitic skin lesions.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

@@ -446,16 +446,69 @@ class MockAnalysisEngine:
                 MockAnalysisEngine._everyday_mock_result()
                 if everyday else copy.deepcopy(MOCK_ANALYSIS_RESULT)
             )
+            # --dev keeps every feedback surface exercisable without a key: a
+            # nursing session gets the `nursing_assessment` object the real
+            # analysis contract asks for, so the nursing scorecard card renders
+            # with criteria, task statuses and a line upgrade.
+            from app.analysis import nursing_track
+            if not everyday and nursing_track.is_nursing_case(case_data):
+                result["nursing_assessment"] = MockAnalysisEngine._mock_nursing_assessment(
+                    case_data, eval_data)
             if self_scores:
+                from app.analysis import score_scale
                 delta = {}
                 for k, v in result.get("overall_scores", {}).items():
-                    self_val = self_scores.get(k, 5.0)
+                    # 0-100 scale (LOG-32): an unrated dimension reads as the
+                    # slider default, as on Android (`values[key] ?: 50f`).
+                    self_val = self_scores.get(k, score_scale.SELF_ASSESSMENT_DEFAULT)
                     delta[k] = round(v - self_val, 1)
                 result["self_assessment_delta"] = delta
 
         # Write a mock cost report so the file is always generated in dev mode too
         MockAnalysisEngine._write_mock_cost_report(session_id, transcript, duration_seconds)
         return result
+
+    @staticmethod
+    def _mock_nursing_assessment(case_data: dict, eval_data: Optional[dict]) -> dict:
+        """A plausible ``nursing_assessment`` for developer mode.
+
+        Shaped exactly as :func:`nursing_track.assessment_contract` requests it:
+        OET bands for an OET role-play, 0-100 scores per rubric metric
+        otherwise, and one status per brief task in the brief's own order.
+        """
+        from app.analysis import nursing_track
+        if nursing_track.framework_of(case_data) == nursing_track.FRAMEWORK_OET:
+            linguistic = dict(zip((k for k, _ in nursing_track.OET_LINGUISTIC), (5, 4, 5, 4)))
+            clinical = dict(zip((k for k, _ in nursing_track.OET_CLINICAL), (2, 2, 3, 2, 2)))
+            criteria = {
+                key: {"band": band, "evidence": "Mock evidence for developer mode."}
+                for key, band in {**linguistic, **clinical}.items()
+            }
+        else:
+            metrics = (eval_data or {}).get("metrics")
+            keys = list(metrics) if isinstance(metrics, dict) else []
+            criteria = {
+                key: {"score": 82 - 6 * (index % 3),
+                      "evidence": "Mock evidence for developer mode."}
+                for index, key in enumerate(keys)
+            }
+        statuses = ("done", "done", "partial")
+        task_items = [
+            {"item": task, "status": statuses[index % len(statuses)],
+             "evidence": ("" if statuses[index % len(statuses)] == "done"
+                          else "Mentioned, but not completed clearly.")}
+            for index, task in enumerate(nursing_track.must_include(case_data))
+        ]
+        return {
+            "criteria": criteria,
+            "task_items": task_items,
+            "safety_flags": [],
+            "line_upgrades": [{
+                "original": "I think maybe you should come.",
+                "better": "I am concerned about this patient and I need you to review them now.",
+                "why": "States the concern and the request plainly.",
+            }],
+        }
 
     @staticmethod
     def _everyday_mock_result() -> dict:

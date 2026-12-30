@@ -6,14 +6,14 @@
   "patient_name": "Ms. Roberts",
   "age": 50,
   "gender": "female",
-  "chief_complaint": "chronic cough, weight loss, night sweats, and hemoptysis",
-  "hpi_details": "A 50-year-old female presents to the clinic with chronic cough, weight loss, night sweats, and hemoptysis. The patient states the symptoms started about 6 weeks ago and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to tb",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "six weeks of cough, now with blood, plus weight loss and night sweats",
+  "hpi_details": "50F with a cough for 6 weeks that keeps getting worse. For the past week she has coughed up phlegm streaked with bright red blood, 1-2 teaspoons a few times on most days. Low fever and chills in the evenings, drenching night sweats, exhaustion, and 6 kg of weight loss in 2 months. Slightly winded on stairs. No chest pain, leg swelling, or blood from the nose or stomach. A coworker in her office was diagnosed with active TB about 4 months ago.",
+  "ideas": "She thinks she has developed lung cancer because she is coughing up blood and shedding weight without trying.",
+  "concerns": "She is worried she will need debilitating chemotherapy and will no longer be able to financially support or care for her family.",
+  "expectations": "She hopes to get an urgent chest CT scan today and some strong medicine to halt the coughing and bleeding.",
   "pmh": "Unremarkable",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office clerk, lives in an apartment with her husband and grown daughter, never smoked, wine once or twice a month",
   "available_results": [
     {
       "id": "sputum_afb_smear",
@@ -31,39 +31,43 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Active Pulmonary Tuberculosis evaluation and management",
+    "topic": "Suspected Active Pulmonary Tuberculosis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Active Pulmonary Tuberculosis is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Active Pulmonary Tuberculosis: Airborne isolation, RIPE therapy, report to public health, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Cough for more than 3 weeks with night sweats, weight loss, or blood is TB until shown otherwise. Isolate before testing.",
+      "A cavity and a 3+ smear mean many bacteria and high infectiousness.",
+      "A smear shows mycobacteria, not which one. NAAT confirms TB in hours and finds rifampin resistance; culture guides the full drug choice.",
+      "Rifampin speeds up the breakdown of many drugs, including birth control pills, warfarin, and some HIV drugs."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: chronic cough, weight loss, night sweats, and hemoptysis",
-      "Key HPI features: A 50-year-old female presents to the clinic with chronic cough, weight loss, night sweats, and hemoptysis. The patient states the symptoms started about 6 weeks ago and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Vitals: Temp 38.1C (low-grade), HR 92, BP 108/68, weight down 6kg over 2 months. Cachectic appearance, post-tussive crackles in the right upper lobe. Sputum AFB smear positive; chest X-ray shows right upper lobe cavitary infiltrate.",
+      "Chief Complaint: six weeks of cough, now with blood, plus weight loss and night sweats",
+      "Key HPI features: 50F with a cough for 6 weeks that keeps getting worse. For the past week she has coughed up phlegm streaked with bright red blood, 1-2 teaspoons a few times on most days. Low fever and chills in the evenings, drenching night sweats, exhaustion, and 6 kg of weight loss in 2 months. Slightly winded on stairs. No chest pain, leg swelling, or blood from the nose or stomach. A coworker in her office was diagnosed with active TB about 4 months ago.",
+      "Objective/Exam findings: T 38.1°C, HR 92, BP 108/68, RR 18, SpO2 97%. Thin and tired, no breathing distress. Right upper chest: dull to percussion, crackles after coughing. No enlarged nodes, no clubbing. Heart and legs normal. Sputum acid-fast smear 3+. Chest X-ray: cavity with infiltrate in the right upper lobe.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Active Pulmonary Tuberculosis.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Lung cancer without completing a comprehensive diagnostic workup."
+      "\"She never traveled, so TB is unlikely.\" She shared an office with someone who had it.",
+      "\"A normal oxygen level means she can wait in the waiting room.\" Infectiousness does not depend on oxygen level.",
+      "\"Blood and weight loss mean cancer.\" TB does the same; test sputum before planning a biopsy.",
+      "\"She can stop when she feels well.\" Stopping early leads to relapse and drug resistance."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Significant hemoptysis."
+      "Leaving her unmasked in a shared room.",
+      "Treating with a fluoroquinolone for pneumonia, which can hide TB and cause resistance.",
+      "Starting or adding one TB drug alone.",
+      "Missing HIV infection, which changes drugs and timing.",
+      "Going on with TB drugs when she is jaundiced or vomiting."
     ],
     "management_principles": [
-      "Plan for Active Pulmonary Tuberculosis: Airborne isolation, RIPE therapy, report to public health",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Airborne isolation, N95 for staff, and a mask for her.",
+      "Three sputum samples with NAAT and culture, plus an HIV test.",
+      "Isoniazid, rifampin, pyrazinamide, ethambutol, and pyridoxine, doses by weight, given under direct observation.",
+      "Same-day health department report and contact testing.",
+      "Monthly review of liver symptoms, vision, weight, and sputum culture."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If rifampin resistance is found, stop the standard plan and get a TB expert the same day.",
+      "With HIV and a CD4 count under 50, start HIV treatment within 2 weeks of TB treatment, unless TB meningitis is present.",
+      "TB meningitis and bone TB need longer treatment, and meningitis also needs steroids."
     ],
     "source_refs": [
       {
@@ -73,26 +77,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: chronic cough, weight loss, night sweats, and hemoptysis\n\nA 50-year-old female presents to the clinic with chronic cough, weight loss, night sweats, and hemoptysis. The patient states the symptoms started about 6 weeks ago and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Vitals: Temp 38.1C (low-grade), HR 92, BP 108/68, weight down 6kg over 2 months. Cachectic appearance, post-tussive crackles in the right upper lobe. Sputum AFB smear positive; chest X-ray shows right upper lobe cavitary infiltrate.",
-    "assessment": "Active Pulmonary Tuberculosis, sputum AFB smear-positive with right upper lobe cavitary disease on chest imaging.",
-    "plan": "Plan for Active Pulmonary Tuberculosis: Airborne isolation, RIPE therapy, report to public health. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "50F, previously healthy, never smoked, with 6 weeks of worsening cough and 1 week of blood-streaked phlegm (1-2 teaspoons, a few times on most days). Evening fever, drenching night sweats, exhaustion, and 6 kg of weight loss in 2 months. Slightly winded on stairs. Shared an office with a coworker diagnosed with active TB 4 months ago. No travel, no shelter or prison stay. No medicines or allergies. Lives with her husband and grown daughter. Fears lung cancer and losing her income.",
+    "objective": "T 38.1°C, HR 92, BP 108/68, RR 18, SpO2 97%. Thin and tired, no breathing distress. Right upper chest: dull to percussion, crackles after coughing. No enlarged nodes, no clubbing. Heart and legs normal. Sputum acid-fast smear 3+. Chest X-ray: cavity with infiltrate in the right upper lobe.",
+    "assessment": "Suspected active pulmonary TB, very likely and highly infectious: smear 3+, a cavity in the right upper lobe, typical symptoms, and a workplace contact. A nucleic acid test (NAAT) must confirm M. tuberculosis, because other mycobacteria look the same on a smear. Isolation and treatment should not wait for culture. Blood loss is small now, but a cavity can bleed heavily. DDx: nontuberculous mycobacteria, lung cancer, lung abscess, fungal infection.",
+    "plan": "1. Put a surgical mask on her and move her to an airborne isolation (negative-pressure) room now. Staff wear N95 respirators. 2. Send three sputum samples at least 8 hours apart for smear and culture, with NAAT that includes rifampin resistance on at least one. Get drug susceptibility on the first positive culture. 3. Before treatment: HIV test, hepatitis B and C tests, liver tests, creatinine, CBC, HbA1c, weight, pregnancy test (her periods are irregular, not stopped), and visual acuity with color vision. Ask about earlier TB treatment and whether the coworker's TB was drug-resistant. 4. Start four drugs once samples are sent, by mouth daily: isoniazid 300 mg, rifampin 600 mg, pyrazinamide 1,000 mg, and ethambutol 800 mg if she weighs 40-55 kg (1,500 mg and 1,200 mg if 56-75 kg). Add pyridoxine 25-50 mg daily because she is undernourished. Do not give a single drug, or a fluoroquinolone for \"pneumonia\", first. 5. Length: four drugs for 2 months, then isoniazid and rifampin for 4 months if the germ is susceptible. Because she has a cavity, continue 7 months (9 in total) if the 2-month culture is still positive. The health department gives directly observed therapy. 6. Admit today, because of daily bleeding and no safe isolation yet. Lie her on the right side if bleeding increases. Mouthfuls of pure blood or trouble breathing: call the rapid response team, protect the airway, and call Pulmonology and Interventional Radiology for embolization. 7. Report to the health department today. They will trace and test her husband, daughter, and office coworkers. Children under 5 and people with weak immunity come first. 8. Discharge only with a health department plan: a home where isolation is possible and no new visitors. Many people can stop home isolation after at least 5 days of effective treatment, but a cavity and heavy smear may mean 14 days or longer. 9. Every month: weight, symptoms, vision, sputum culture until two are negative in a row, and side effects. Stop all TB drugs and call the same day for yellow skin, dark urine, vomiting, or belly pain. Stop ethambutol and call for blurred vision or trouble seeing red and green. Stop liver-toxic drugs if ALT is 3 times normal with symptoms, or 5 times without. No alcohol. Urine and tears turn orange with rifampin. 10. Tell her: \"This looks like tuberculosis, not cancer, and it can be cured. You will need medicine for at least six months, not chemotherapy. You can go back to work when you are no longer contagious.\" Repeat the X-ray at 2 months, and get a chest CT if NAAT is negative or the cavity does not improve. Offer a social worker and a work letter."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Active Pulmonary Tuberculosis",
-    "Select appropriate diagnostic workup for Active Pulmonary Tuberculosis",
-    "Implement evidence-based management plan: Airborne isolation, RIPE therapy, report to public health"
+    "Isolate first when cough, blood, weight loss, and night sweats suggest TB",
+    "Confirm with three sputum samples and a NAAT that checks rifampin resistance",
+    "Start four-drug treatment with liver, vision, and nerve safety checks",
+    "Explain TB, isolation, and contact testing without blame, and answer her fear of cancer"
   ],
   "teaching": {
-    "diagnosis": "Active Pulmonary Tuberculosis",
-    "one_liner": "Mycobacterium tuberculosis infection of the lungs causing chronic cough, weight loss, night sweats, and hemoptysis — requires airborne isolation and multi-drug (RIPE) therapy.",
+    "diagnosis": "Suspected Active Pulmonary Tuberculosis",
+    "one_liner": "Mycobacterium tuberculosis infection of the lungs causing weeks of cough, fever, night sweats, weight loss, and sometimes blood in the sputum. It spreads through the air, so isolate at once, confirm with NAAT and culture, and treat with four drugs.",
     "differentials": [
       "Lung cancer",
-      "Bacterial pneumonia",
+      "Nontuberculous mycobacterial infection",
+      "Lung abscess",
       "Fungal lung infection"
     ],
     "red_flags": [
-      "Significant hemoptysis"
+      "Mouthfuls of pure blood, or trouble breathing — major bleeding from a cavity",
+      "Headache, confusion, or stiff neck — TB meningitis",
+      "Yellow skin, dark urine, or vomiting on treatment — liver injury from TB drugs",
+      "Blurred vision or loss of red-green color — ethambutol eye damage"
     ],
     "must_ask": [
       {
@@ -129,6 +138,193 @@
         "domains": [
           "living_work"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "108/68",
+      "hr": 92,
+      "rr": 18,
+      "spo2": 97,
+      "temp_c": 38.1
+    },
+    "history": [
+      {
+        "answer": "I've been coughing up blood lately, and I've lost quite a bit of weight without trying.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The blood definitely comes up when I cough from deep in my chest, not from throwing up or running down my throat.",
+        "topic": "Source of bleeding"
+      },
+      {
+        "answer": "It's about a teaspoon or two of blood mixed into my phlegm a few times a day, not large mouthfuls.",
+        "topic": "Amount and frequency of bleeding"
+      },
+      {
+        "answer": "It is bright red streaks mixed with phlegm, and there is no food or dark coffee-ground material in it.",
+        "topic": "Color and appearance of blood"
+      },
+      {
+        "answer": "I first noticed the blood in my phlegm about a week ago, and it has happened almost every day since.",
+        "topic": "Onset of hemoptysis"
+      },
+      {
+        "answer": "The cough actually started about six weeks ago and has been steadily getting worse over time.",
+        "topic": "Cough duration and progression"
+      },
+      {
+        "answer": "I cough up a modest amount of yellowish phlegm every morning, but it doesn't smell foul or come up in huge cupfuls.",
+        "topic": "Sputum characteristics"
+      },
+      {
+        "answer": "I've had a low fever and mild chills on and off, especially in the late afternoons and evenings.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "I wake up drenched in sweat almost every night, and I've been feeling completely worn out.",
+        "topic": "Night sweats and fatigue"
+      },
+      {
+        "answer": "I've lost about six kilograms over the last two months without changing my diet, and my clothes are very loose.",
+        "topic": "Weight loss"
+      },
+      {
+        "answer": "I feel slightly winded when climbing stairs, but I haven't had sudden breathlessness or sharp chest pain.",
+        "topic": "Shortness of breath and chest pain"
+      },
+      {
+        "answer": "Neither of my legs is swollen or painful, and I haven't had recent surgery, prolonged bed rest, or long trips.",
+        "topic": "Leg swelling and clot risk"
+      },
+      {
+        "answer": "I can lie flat comfortably at night, and I don't wake up choking or gasping for air.",
+        "topic": "Orthopnea and heart failure symptoms"
+      },
+      {
+        "answer": "No, I haven't had any nosebleeds, nasal scabs, or sinus headaches.",
+        "topic": "Nasal and sinus symptoms"
+      },
+      {
+        "answer": "My urine looks normal light yellow, never dark or cola-colored, and my output has been regular.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't had any unusual skin bruises, bleeding gums, or blood in my stool.",
+        "topic": "Bleeding tendency"
+      },
+      {
+        "answer": "I haven't had any stomach pain, nausea, vomiting, heartburn, or black tarry stools.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "A coworker sharing my office was diagnosed with active pulmonary tuberculosis about four months ago.",
+        "topic": "Tuberculosis contact"
+      },
+      {
+        "answer": "I haven't traveled overseas recently, and I have never lived in a shelter or correctional facility.",
+        "topic": "Travel and high-risk settings"
+      },
+      {
+        "answer": "I thought maybe I have lung cancer, since I've been coughing up blood and losing weight so fast without even trying.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm terrified that I might need chemotherapy and won't be able to work and take care of my family.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping to get an urgent chest scan today and some medicine that will stop this coughing and bleeding right away.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have always been healthy, with no history of asthma, pneumonia, high blood pressure, or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I don't take any prescription medications, over-the-counter pills, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medications, foods, or materials.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink a glass of wine socially once or twice a month, and I don't use recreational drugs.",
+        "topic": "Alcohol and substances"
+      },
+      {
+        "answer": "I work as an office clerk, and I live in an apartment with my husband and grown daughter.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has had lung disease, tuberculosis, bleeding disorders, or cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period started three weeks ago and my cycle has been somewhat irregular lately, but there is no chance of pregnancy.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient appears thin, fatigued, and mildly cachectic, but is in no acute respiratory distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 108/68 mmHg, pulse 92 beats/min, respiratory rate 18 breaths/min, temperature 38.1°C, oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Nasal mucosa and oral cavity are clear, with no active bleeding, mucosal ulcers, or blood crusting.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or axillary lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Dullness to percussion over the right upper posterior chest; resonant throughout all other lung fields.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Post-tussive crackles auscultated over the right upper lung field; normal vesicular breath sounds without wheezing elsewhere.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal with no visible jugular venous distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "No digital clubbing, cyanosis, or peripheral edema noted in either extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are supple, non-tender, and symmetric in girth with no signs of deep vein thrombosis.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

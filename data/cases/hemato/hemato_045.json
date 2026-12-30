@@ -6,48 +6,50 @@
   "patient_name": "Mr. White",
   "age": 77,
   "gender": "male",
-  "chief_complaint": "painless firm lump in upper outer quadrant of breast",
-  "hpi_details": "A 77-year-old male presents to the clinic with painless firm lump in upper outer quadrant of breast. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to breast cancer",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "a painless, hard lump in the left breast that is getting bigger",
+  "hpi_details": "A 77-year-old male presents with a single, hard, painless lump in the upper outer part of his left breast. He found it 3 weeks ago in the shower. It was the size of a marble and has grown larger and firmer. He bumped his chest on a fence post a few weeks ago. He has been unusually tired. No nipple discharge or change, skin dimpling, armpit lump, weight loss, bone pain, or cough. No hormone, steroid, or prostate medicines and no liver disease. No family history of breast or ovarian cancer.",
+  "ideas": "He thinks the lump is merely a harmless fatty deposit or scar tissue from bumping his chest against a fence post while working outside.",
+  "concerns": "He is worried that this lump is an aggressive breast cancer and feels embarrassed about facing painful surgery in an area men don't expect to have checked.",
+  "expectations": "He hopes to have an ultrasound today to verify that it is benign so he can avoid an invasive procedure.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
-    "topic": "Breast Cancer (suspicious mass, pending biopsy) evaluation and management",
+    "topic": "Suspected Male Breast Cancer (biopsy not yet done) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Breast Cancer (suspicious mass, pending biopsy) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Breast Cancer: Order mammogram and ultrasound, refer for core needle biopsy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "About 1% of breast cancers occur in men, usually after age 60, and often later because nobody thinks of it.",
+      "Gynecomastia is rubbery tissue centered under the nipple, often tender and on both sides. Cancer is more often hard, fixed, and to one side.",
+      "Diagnosis needs three steps: exam, imaging, and core biopsy.",
+      "Risk rises with BRCA2 variants, family history, Klinefelter syndrome, liver disease, and past chest radiation."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: painless firm lump in upper outer quadrant of breast",
-      "Key HPI features: A 77-year-old male presents to the clinic with painless firm lump in upper outer quadrant of breast. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Breast Cancer.",
+      "Chief Complaint: a painless, hard lump in the left breast that is getting bigger",
+      "Key HPI features: A 77-year-old male presents with a single, hard, painless lump in the upper outer part of his left breast. He found it 3 weeks ago in the shower. It was the size of a marble and has grown larger and firmer. He bumped his chest on a fence post a few weeks ago. He has been unusually tired. No nipple discharge or change, skin dimpling, armpit lump, weight loss, bone pain, or cough. No hormone, steroid, or prostate medicines and no liver disease. No family history of breast or ovarian cancer.",
+      "Objective/Exam findings: BP 124/78, HR 72, RR 16, SpO2 98%, temperature 36.6°C. Slightly tired. Left breast: 2 cm firm, nontender, fixed mass in the upper outer quadrant. No skin dimpling, nipple retraction, or discharge. No enlarged armpit, neck, or collarbone nodes. Heart, lungs, and abdomen normal, liver not enlarged. Testes normal. No imaging results yet.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Breast Cancer (suspicious mass, pending biopsy).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Fibroadenoma (benign, mobile) without completing a comprehensive diagnostic workup."
+      "\"Men do not get breast cancer.\" They do, and delay makes the outcome worse.",
+      "\"A lump after an injury is a scar.\" An injury often only draws attention to a lump that was already there.",
+      "\"No pain means harmless.\" Most breast cancers in men are painless.",
+      "\"A normal ultrasound is enough.\" A suspicious lump needs a biopsy whatever imaging shows."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Skin dimpling, nipple retraction, or axillary lymphadenopathy — suggests more advanced disease."
+      "Reassuring him because of the fence post injury.",
+      "Calling it gynecomastia without noticing that it is hard, fixed, and away from the nipple.",
+      "Telling him that he has cancer before the biopsy.",
+      "Forgetting genetic testing because there is no family history."
     ],
     "management_principles": [
-      "Plan for Breast Cancer: Order mammogram and ultrasound, refer for core needle biopsy",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Mammogram of both breasts plus ultrasound of the breast and armpit this week.",
+      "Core needle biopsy within 1 to 2 weeks, with receptor tests if positive.",
+      "Breast clinic referral at the same time.",
+      "BRCA1/BRCA2 testing and counseling if cancer is confirmed."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In a man under 25 with an unclear lump, ultrasound comes first.",
+      "Clear gynecomastia on exam needs no imaging; review drugs (spironolactone, finasteride, hormones), liver, and testes.",
+      "If he does not want surgery, or is not fit for it, hormone treatment can be discussed for receptor-positive cancer."
     ],
     "source_refs": [
       {
@@ -57,26 +59,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of painless firm lump in upper outer quadrant of breast. HPI: malignant epithelial proliferation.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Breast Cancer.",
-    "assessment": "Condition highly suspicious for Breast Cancer.",
-    "plan": "Plan for Breast Cancer: Order mammogram and ultrasound, refer for core needle biopsy. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "77M with one hard, painless lump in the upper outer left breast, found 3 weeks ago in the shower, first marble-sized, now larger and firmer. No nipple discharge or retraction, skin change, or armpit lump. Unusually tired lately. No weight loss, bone pain, cough, breathlessness, or fever. Bumped his chest on a fence post a few weeks ago. No past breast disease, chest radiation, liver disease, or testicular problem. No medicines, hormones, or prostate drugs. No allergies or surgery. No family cancer known. Never smoked, 1 beer once or twice a month. Retired accountant, lives with his wife. Thinks of a fatty lump or scar, embarrassed, fears aggressive cancer and major surgery, hopes for an ultrasound today to prove it is harmless.",
+    "objective": "BP 124/78, HR 72, RR 16, SpO2 98%, temperature 36.6°C. Slightly tired. Left breast: 2 cm firm, nontender, fixed mass in the upper outer quadrant. No skin dimpling, nipple retraction, or discharge. No enlarged armpit, neck, or collarbone nodes. Heart, lungs, and abdomen normal, liver not enlarged. Testes normal. No imaging results yet.",
+    "assessment": "Hard, fixed, growing 2 cm breast mass in a 77-year-old man: breast cancer is suspected until a biopsy shows otherwise. It has not been proven. Hard, fixed, away from the nipple, and on one side only are all worrying. DDx: gynecomastia (usually rubbery, tender, and centered under the nipple), fat necrosis after the bump (can look the same, so needs biopsy), lipoma, abscess (no pain or redness), metastasis, or lymphoma. No drug, liver, or testicular cause of gynecomastia found. Tiredness needs its own basic workup.",
+    "plan": "1. Same-week diagnostic mammogram of both breasts (with tomosynthesis if available). In a man over 25, mammography comes first; add ultrasound of the left breast and armpit at the same visit. Mark the lump on the request: \"2 cm hard fixed mass, suspected cancer, male, 77.\" 2. Ultrasound-guided core needle biopsy within 1 to 2 weeks, even if imaging does not look typical for cancer, because the lump is hard, fixed, and growing. Fine-needle aspiration alone is not enough. Biopsy any abnormal armpit node too. Ask about blood thinners first; he takes none. 3. If cancer is found: estrogen receptor, progesterone receptor, and HER2 testing on the biopsy. 4. Refer to a breast surgeon or breast clinic now, not after the biopsy result, with a visit within 2 weeks. If cancer is confirmed, a team of Surgery, Medical Oncology, and Radiation Oncology plans care. 5. Genetic counseling and BRCA1/BRCA2 testing for every man with confirmed breast cancer, even without a family history. The result matters for his children and other relatives. 6. Explain what may follow, without promising: surgery is usually mastectomy or, for some men, breast-conserving surgery, with a check of the armpit nodes. Most breast cancers in men are estrogen receptor-positive and are treated with tamoxifen, usually for 5 years. Tamoxifen raises clot risk, which matters at 77. CT or bone scans only if the stage or symptoms call for them. 7. For tiredness: CBC, ferritin, TSH, creatinine, calcium, and liver tests. No hormone blood tests are needed unless imaging shows gynecomastia. 8. Be honest and kind: \"I understand why you want an ultrasound to prove that it is harmless. An ultrasound helps, but it cannot prove that. This lump is hard and growing, so we need a small needle sample. It may be cancer, but we do not know yet. Men get breast cancer too, and it is nothing to be embarrassed about.\" The biopsy uses local anesthetic and is not surgery. Offer privacy and a chaperone, and invite his wife. 9. Book the results visit within 1 week after the biopsy, in person. If the biopsy is benign but does not fit the exam, repeat it or remove the lump. He should come back sooner for skin breakdown, bleeding or nipple discharge, fast growth, an armpit lump, new bone pain, or breathlessness."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Breast Cancer",
-    "Select appropriate diagnostic workup for Breast Cancer",
-    "Implement evidence-based management plan: Order mammogram and ultrasound, refer for core needle biopsy"
+    "Tell a suspicious breast mass from gynecomastia in a man by exam",
+    "Order mammogram, ultrasound, and core biopsy without delay, and do not reassure on ultrasound alone",
+    "Discuss possible breast cancer with an embarrassed man honestly and without naming it as proven"
   ],
   "teaching": {
-    "diagnosis": "Breast Cancer (suspicious mass, pending biopsy)",
-    "one_liner": "A painless, firm lump in the breast — especially in the upper outer quadrant, where most breast cancers arise — that requires imaging and biopsy to confirm malignancy.",
+    "diagnosis": "Suspected Male Breast Cancer (biopsy not yet done)",
+    "one_liner": "A painless, firm breast lump in an older man is suspected cancer until imaging and a core biopsy show otherwise. In men most breast cancers start behind the nipple, but any hard, fixed, one-sided lump needs a biopsy.",
     "differentials": [
-      "Fibroadenoma (benign, mobile)",
-      "Breast cyst",
-      "Fat necrosis"
+      "Gynecomastia",
+      "Fat necrosis after injury",
+      "Lipoma or epidermal cyst"
     ],
     "red_flags": [
-      "Skin dimpling, nipple retraction, or axillary lymphadenopathy — suggests more advanced disease"
+      "Hard, fixed, or growing lump, or one away from the nipple, in a man — biopsy needed",
+      "Skin dimpling, nipple retraction or bleeding, or an ulcer — locally advanced cancer",
+      "Enlarged armpit or collarbone nodes — spread to lymph nodes",
+      "New bone pain, breathlessness, or headache — possible distant spread"
     ],
     "must_ask": [
       {
@@ -113,6 +118,198 @@
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "124/78",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in because I noticed a hard lump in my left breast about three weeks ago, and it seems to be getting bigger.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I first noticed it about three weeks ago while I was washing up in the shower, and it definitely wasn't there before.",
+        "topic": "Onset and discovery"
+      },
+      {
+        "answer": "It is located in the upper outer area of my left breast, just a single firm lump, and there is nothing on the right side.",
+        "topic": "Location and size"
+      },
+      {
+        "answer": "It started out about the size of a small marble, but over the last couple of weeks it has gradually grown larger and firmer.",
+        "topic": "Size progression"
+      },
+      {
+        "answer": "No, it doesn't hurt at all, even when I press directly on it.",
+        "topic": "Pain or tenderness"
+      },
+      {
+        "answer": "I haven't seen any dimpling, puckering, redness, or orange-peel texture on the skin over my breast.",
+        "topic": "Skin changes"
+      },
+      {
+        "answer": "My nipple looks completely normal with no retraction, pulling inward, or eczema-like scaling.",
+        "topic": "Nipple changes"
+      },
+      {
+        "answer": "No, there has been no fluid, blood, or discharge coming from my nipples.",
+        "topic": "Nipple discharge"
+      },
+      {
+        "answer": "I tried feeling under my armpits, and I didn't feel any swollen glands or lumps there.",
+        "topic": "Axillary swelling"
+      },
+      {
+        "answer": "No, I haven't had any fevers or chills, and my chest has not felt hot or red.",
+        "topic": "Fever, warmth, and redness"
+      },
+      {
+        "answer": "Yes, I have been feeling unusually tired and run-down lately, which isn't like me.",
+        "topic": "Generalized fatigue"
+      },
+      {
+        "answer": "My appetite has been fairly normal, and I haven't noticed any unintentional weight loss.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No, I don't have any bone pain or aching in my back or hips.",
+        "topic": "Bone pain"
+      },
+      {
+        "answer": "No, I haven't had any cough, shortness of breath, or trouble breathing.",
+        "topic": "Cough or shortness of breath"
+      },
+      {
+        "answer": "I bumped my chest on a fence post a few weeks ago, but that's all. I have never had any procedures or biopsies done on my breasts.",
+        "topic": "Breast trauma or surgery"
+      },
+      {
+        "answer": "I've never had any breast disease before, and I've never received radiation therapy to my chest.",
+        "topic": "Prior breast disease or radiation"
+      },
+      {
+        "answer": "No, I have never taken estrogen, testosterone, or any other hormone medications.",
+        "topic": "Hormonal medications"
+      },
+      {
+        "answer": "No, I'm not taking any steroids, prostate medications, or anti-androgen treatments.",
+        "topic": "Steroids and anti-androgens"
+      },
+      {
+        "answer": "I have never had hepatitis, cirrhosis, or any liver problems, and I only drink alcohol very rarely.",
+        "topic": "Liver disease and alcohol"
+      },
+      {
+        "answer": "No, I haven't had any testicular pain, swelling, or changes in my sex drive.",
+        "topic": "Testicular problems and libido"
+      },
+      {
+        "answer": "I figured it was just a harmless fatty bump or some scar tissue from when I banged my chest against a fence post a few weeks ago.",
+        "topic": "Patient's thoughts on cause"
+      },
+      {
+        "answer": "I'm embarrassed to even have a lump there, but I'm deeply worried it could be an aggressive cancer that requires major surgery.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could do an ultrasound today to prove it's harmless so I don't have to go through surgery.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have generally been very healthy and have no history of chronic illnesses like hypertension or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions in my life.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter drugs, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any allergies to medications or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe a single beer once or twice a month at most.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a retired accountant, and I currently live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has ever had breast cancer, ovarian cancer, or any other malignancy that I know of.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 124/78 mmHg, heart rate 72/min, respiratory rate 16/min, body temperature 36.6°C, SpO2 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Elderly gentleman in no acute distress, looking slightly fatigued but alert, cooperative, and comfortable at rest.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Palpable 2 cm firm, non-tender, fixed mass in the upper outer quadrant of the left breast; no skin dimpling, peau d'orange, nipple retraction, discharge, or palpable axillary lymphadenopathy.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric chest wall expansion without chest wall tenderness or rib deformities.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-tender abdomen with no distension, guarding, or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpable; normal liver span.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No jaundice, spider angiomas, palmar erythema, or unusual skin lesions.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal male external genitalia with symmetric, non-tender testes and no palpable scrotal masses or atrophy.",
+        "maneuver": "genital_exam",
+        "response": "none"
       }
     ]
   }

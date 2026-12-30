@@ -8,9 +8,9 @@
   "gender": "male",
   "chief_complaint": "severe muscle weakness and resistant hypertension",
   "hpi_details": "45M with resistant hypertension on 3 meds presenting with hypokalemic cramps, weakness, and polyuria. High PAC/PRA ratio.",
-  "ideas": "thinks this is related to primary hyperaldosteronism conn syndrome",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
+  "ideas": "He thinks his three blood pressure medications are interacting badly, causing a toxic reaction that is draining all strength from his muscles.",
+  "concerns": "He is worried that his legs will give out at work and his chronic weakness will cause him to lose his full-time job.",
+  "expectations": "He hopes the doctor will adjust his blood pressure medications to a gentler combination and run blood tests to see what nutrients he is depleted of.",
   "pmh": "Hypertension",
   "medications": "Amlodipine, lisinopril, hydrochlorothiazide",
   "social_hx": "Non-smoker, social drinker, employed full-time",
@@ -24,39 +24,39 @@
   "clinical_knowledge": {
     "topic": "Primary Hyperaldosteronism (Conn's Syndrome) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Primary Hyperaldosteronism (Conn's Syndrome) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes confirmatory testing (saline infusion or captopril challenge) followed by adrenal CT and adrenal vein sampling to guide surgical versus medical therapy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Too much aldosterone makes the kidneys keep sodium and lose potassium. The result is resistant hypertension with cramps, weakness, thirst, and frequent urination.",
+      "The aldosterone-to-renin ratio is aldosterone divided by renin activity: 28 / 0.4 = 70. The low renin matters as much as the high ratio.",
+      "Lisinopril and hydrochlorothiazide normally raise renin. A low renin while he takes both makes the result more convincing.",
+      "Vein sampling decides treatment: surgery for one gland, and spironolactone or eplerenone for both."
     ],
     "diagnostic_clues": [
       "Chief Complaint: severe muscle weakness and resistant hypertension",
       "Key HPI features: 45M with resistant hypertension on 3 meds presenting with hypokalemic cramps, weakness, and polyuria. High PAC/PRA ratio.",
-      "Objective/Exam findings: Vitals: BP 168/102, HR 78. Neurological exam shows reduced lower-extremity strength consistent with hypokalemia. Bloods: K+ 2.9 mEq/L, HCO3 29 mEq/L (metabolic alkalosis), elevated Plasma Aldosterone Concentration with suppressed Plasma Renin Activity and an aldosterone-to-renin ratio (ARR) > 30.",
+      "Objective/Exam findings: Vitals: BP 168/102, HR 78. Strength 4/5 in both lower extremities and 4+/5 in the upper extremities, reflexes 1+, sensation intact, no abdominal bruit, no edema. Bloods: K+ 2.9 mEq/L, HCO3 29 mEq/L (upper limit of normal), Plasma Aldosterone Concentration 28 ng/dL (high) with Plasma Renin Activity 0.4 ng/mL/h (low); aldosterone-to-renin ratio (ARR) 70.",
       "Relevant background/PMH: Hypertension",
       "Current medications: Amlodipine, lisinopril, hydrochlorothiazide"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Primary Hyperaldosteronism (Conn's Syndrome).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Renal artery stenosis without completing a comprehensive diagnostic workup."
+      "\"Three blood pressure tablets together are toxic to his muscles.\" The weakness comes from low potassium.",
+      "\"Hydrochlorothiazide alone explains the potassium.\" A thiazide alone would raise renin, not suppress it.",
+      "\"The screening ratio must be repeated after stopping every drug.\" A clearly positive result on lisinopril and a thiazide can be used."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Severe muscle weakness."
+      "Sending him home with potassium 2.9 mEq/L and increasing weakness without an ECG, replacement, and an early recheck.",
+      "Giving a saline infusion test with low potassium and BP 168/102.",
+      "Adding spironolactone to lisinopril and potassium tablets without early potassium and creatinine checks.",
+      "Choosing adrenalectomy from CT alone."
     ],
     "management_principles": [
-      "Correct hypokalemia with oral potassium chloride and hold potassium-wasting diuretics",
-      "Confirm the diagnosis with a saline infusion or captopril challenge test, then obtain adrenal CT and consider adrenal vein sampling to differentiate unilateral adenoma from bilateral hyperplasia",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "ECG, oral potassium chloride, and magnesium check today, with a same-day potassium recheck.",
+      "Stop hydrochlorothiazide; add doxazosin while tests continue.",
+      "Endocrinology referral, adrenal CT, and adrenal vein sampling before surgery.",
+      "Adrenalectomy for one-sided disease; spironolactone or eplerenone for disease on both sides, with potassium and creatinine checks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "High renin with high aldosterone points to renal artery stenosis or diuretic use.",
+      "Sudden weakness with low potassium in a patient with weight loss or tremor should prompt a TSH for thyrotoxic paralysis.",
+      "Hypertension at a young age or a relative with primary aldosteronism is a reason for genetic testing."
     ],
     "source_refs": [
       {
@@ -67,15 +67,15 @@
   },
   "reference_soap": {
     "subjective": "45M with resistant hypertension on 3 antihypertensive agents presenting with hypokalemic muscle cramps, weakness, and polyuria.",
-    "objective": "Vitals: BP 168/102, HR 78. Neurological exam shows reduced lower-extremity strength consistent with hypokalemia. Bloods: K+ 2.9 mEq/L, HCO3 29 mEq/L (metabolic alkalosis), elevated Plasma Aldosterone Concentration with suppressed Plasma Renin Activity and an aldosterone-to-renin ratio (ARR) > 30.",
+    "objective": "Vitals: BP 168/102, HR 78. Strength 4/5 in both lower extremities and 4+/5 in the upper extremities, reflexes 1+, sensation intact, no abdominal bruit, no edema. Bloods: K+ 2.9 mEq/L, HCO3 29 mEq/L (upper limit of normal), Plasma Aldosterone Concentration 28 ng/dL (high) with Plasma Renin Activity 0.4 ng/mL/h (low); aldosterone-to-renin ratio (ARR) 70.",
     "assessment": "Primary Hyperaldosteronism (Conn's Syndrome), likely aldosterone-producing adenoma or bilateral adrenal hyperplasia.",
-    "plan": "Correct hypokalemia with oral potassium chloride and hold potassium-wasting diuretics. Confirm the diagnosis with a saline infusion or captopril challenge test. Obtain adrenal CT and consider adrenal vein sampling to differentiate unilateral adenoma from bilateral hyperplasia before choosing between adrenalectomy and mineralocorticoid receptor antagonist therapy."
+    "plan": "1. Potassium is 2.9 mEq/L and his weakness gets worse each day, so treat him today: ECG now, oral potassium chloride in divided doses, magnesium, creatinine, and CK. Recheck potassium the same day. 2. Use monitored IV potassium in the emergency department if the ECG is abnormal, he cannot walk safely, breathing or swallowing becomes weak, or potassium does not rise. 3. Stop hydrochlorothiazide. Continue amlodipine 10 mg and lisinopril 20 mg, and add doxazosin for BP 168/102, because it does not disturb the aldosterone and renin tests. 4. Refer to Endocrinology. Renin is low although lisinopril and hydrochlorothiazide normally raise it. With aldosterone 28 ng/dL and low potassium, a confirmatory test may not be needed. If one is wanted, do it only after potassium is normal; avoid a saline infusion while blood pressure is this high. 5. Adrenal CT to exclude a large or malignant tumor, then adrenal vein sampling before any surgery, because at 45 a nodule on CT may be harmless. 6. One-sided disease: laparoscopic adrenalectomy. Both sides, or no surgery: spironolactone or eplerenone. Spironolactone can cause breast tenderness and sexual side effects in men, and eplerenone does so less often. He also takes lisinopril, so stop potassium tablets or reduce them when this starts, and check potassium and creatinine within 1 week and again at about 4 weeks. 7. Explain that his three tablets are not poisoning him. The water pill added to the potassium loss, but an adrenal hormone is the main cause. He must not stop the other tablets. Advise a low-salt diet and no ibuprofen or licorice. 8. Give a work note until his strength returns, and advise him not to use ladders or drive if his legs give way. Recheck potassium within a few days and blood pressure within 1 week. 9. Call an ambulance for palpitations, fainting, trouble breathing, legs that cannot hold him, chest pain, or stroke symptoms. His father had a stroke in his early fifties, so blood pressure control matters early."
   },
   "learning_objectives": [
     "Recognize resistant hypertension with hypokalemia as a clinical clue for primary aldosteronism",
     "Calculate and interpret the plasma aldosterone-to-renin ratio (ARR) as a screening test",
     "Differentiate unilateral adenoma from bilateral adrenal hyperplasia using adrenal vein sampling",
-    "Discuss medical (mineralocorticoid receptor antagonist) versus surgical (adrenalectomy) management options"
+    "Discuss medical (mineralocorticoid receptor antagonist) versus surgical (adrenalectomy) management, and treat low potassium first"
   ],
   "teaching": {
     "diagnosis": "Primary Hyperaldosteronism (Conn's Syndrome)",
@@ -122,6 +122,195 @@
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "168/102",
+      "hr": 78,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My arms and legs have been feeling so weak lately, and I keep getting terrible muscle cramps.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It feels like true weakness rather than numbness; my legs feel heavy and struggle to hold my weight.",
+        "topic": "Nature of weakness"
+      },
+      {
+        "answer": "It affects both sides equally, but my legs feel much weaker than my arms.",
+        "topic": "Location and distribution"
+      },
+      {
+        "answer": "The muscle cramps started about a month ago, but this noticeable weakness has gotten much worse over the past week.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "The cramps come and go, but the weakness has been persistent and is slowly getting worse each day.",
+        "topic": "Course of symptoms"
+      },
+      {
+        "answer": "I have a hard time standing up from a low chair and climbing the stairs at my house.",
+        "topic": "Functional impairment"
+      },
+      {
+        "answer": "The cramping often hits me at night or after walking, but the weakness stays pretty constant throughout the day.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I do not have any neck pain, back pain, or pain shooting down my legs.",
+        "topic": "Neck and back pain"
+      },
+      {
+        "answer": "No, I haven't had any slurred speech, facial drooping, blurred vision, or dizziness.",
+        "topic": "Stroke warning signs"
+      },
+      {
+        "answer": "I have been urinating a whole lot and waking up three or four times every night to pee, but no numbness around my groin.",
+        "topic": "Urination and saddle sensation"
+      },
+      {
+        "answer": "No, I have had no shortness of breath, trouble chewing, droopy eyelids, or double vision.",
+        "topic": "Myasthenia and cranial symptoms"
+      },
+      {
+        "answer": "I feel sudden painful cramps and tiny twitches occasionally, but my muscles haven't shrunk or gotten smaller.",
+        "topic": "Muscle twitching and wasting"
+      },
+      {
+        "answer": "No, I haven't had a cold, cough, fever, or diarrhea recently.",
+        "topic": "Preceding infections"
+      },
+      {
+        "answer": "I have had high blood pressure for several years, but no history of diabetes, high cholesterol, or heart problems.",
+        "topic": "Vascular risk factors"
+      },
+      {
+        "answer": "I eat a regular, balanced diet with plenty of meat and vegetables, and I've never had any stomach surgery.",
+        "topic": "Diet and nutritional risk"
+      },
+      {
+        "answer": "No, I work at an office desk and do not do repetitive wrist movements or squat for long periods.",
+        "topic": "Repetitive strain and posture"
+      },
+      {
+        "answer": "My blood pressure remains very high, usually around 160 to 170 over 100, even though I take all three of my prescriptions faithfully.",
+        "topic": "Blood pressure control"
+      },
+      {
+        "answer": "I find myself feeling constantly thirsty, so I am drinking water all day long.",
+        "topic": "Thirst and fluid intake"
+      },
+      {
+        "answer": "Only high blood pressure, which was diagnosed about five years ago.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take amlodipine 10 mg, lisinopril 20 mg, and hydrochlorothiazide 25 mg every morning.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not have any allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink one or two beers on weekends when socializing, but nothing heavy.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work full-time as an office administrator and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure and suffered a stroke in his early fifties.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I thought taking all three of these blood pressure pills together was causing a bad reaction and draining all the strength from my muscles.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm worried that my legs will give out on the job and I won't be able to keep working to support my family.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can switch me to a different blood pressure pill that doesn't drain me, and check my blood to see what's depleted.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert, well-developed male appearing mildly fatigued, in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 168/102 mmHg, heart rate 78 bpm, respiratory rate 16 breaths/min, temperature 36.7 C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils equal, round, and reactive to light; extraocular movements intact without ptosis; facial movements and speech normal.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Motor power is 4/5 symmetrically in both lower extremities (proximal and distal) and 4+/5 in upper extremities, without muscle atrophy or fasciculations.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sensory testing to light touch, pinprick, and vibration is intact and symmetrical in all four extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are symmetrically 1+ (hypoactive) in biceps, patellar, and Achilles reflexes bilaterally; Babinski sign is negative.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Gait is slightly unsteady and slow due to leg weakness, with normal finger-to-nose testing and negative Romberg sign.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No midline spinal tenderness; bilateral straight leg raise tests are negative.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal heart sounds; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal bowel sounds present; no abdominal or renal artery bruits auscultated.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Both calves are supple, symmetrical, and non-tender without swelling or cords.",
+        "maneuver": "calf_exam",
+        "response": "none"
       }
     ]
   }

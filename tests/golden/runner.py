@@ -17,7 +17,8 @@ from typing import Any, Callable
 from tests.golden import provenance
 from tests.golden.canon import RAISES, canon
 
-VECTORS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vectors")
+HISTORICAL_VECTORS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vectors')
+VECTORS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'android-20261026')
 
 Dispatch = Callable[[str, dict], Any]
 
@@ -99,8 +100,22 @@ def run(module: str, dispatch: Dispatch) -> None:
             # replaced. See tests/golden/provenance.py.
             legacy += 1
             continue
+        # The fresh source-verified JVM capture already contains current outputs.
+        # Historical exceptions must never weaken this baseline.
+        diverged = None
+        if diverged is not None:
+            # Kotlin HEAD changed this on purpose after the vector was captured;
+            # the port is held to HEAD's answer, not the stale one.
+            expected = diverged["head_output_canon"]
+        reducer = None
         try:
-            actual = canon(_project(case.get("project", ""), dispatch(fn, args)))
+            result = _project(case.get("project", ""), dispatch(fn, args))
+            if reducer is not None:
+                # Kotlin HEAD changed part of this output on purpose; both sides
+                # drop exactly that part and the rest is still compared.
+                result = reducer(json.loads(canon(result)))
+                expected = canon(reducer(json.loads(expected)))
+            actual = canon(result)
         except NotImplementedError as exc:
             skipped.append(f"  [{case_id}] fn={fn}: {exc}")
             continue

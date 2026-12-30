@@ -7,13 +7,13 @@
   "age": 58,
   "gender": "female",
   "chief_complaint": "progressive severe headache, nausea, and new-onset seizure yesterday",
-  "hpi_details": "58F presents after having a first-time generalized tonic-clonic seizure yesterday. For the past month, she has had a progressive, dull headache that is worst in the morning and associated with mild nausea.",
-  "ideas": "husband terrified by her seizure and morning headaches",
+  "hpi_details": "58F had a first generalized tonic-clonic seizure yesterday. Her husband saw her head and eyes turn to the left, then stiffening and shaking for 2-3 minutes; she lost bladder control and was confused for about 30 minutes. No tongue bite or head injury. For a month she has had a worsening headache, worst on waking and with bending, coughing, or straining, with morning nausea but no vomiting. For 2 weeks her left hand has been clumsy and weak, and for a month she has been irritable, forgetful, and slow to answer. No fever. Acetaminophen barely helped.",
+  "ideas": "fears that the seizure and morning headaches mean a brain tumor",
   "concerns": "worried about a brain tumor",
   "expectations": "wants brain MRI and neurologist check",
   "pmh": "No prior history",
-  "medications": "None",
-  "social_hx": "Housewife, non-smoker",
+  "medications": "None regularly; acetaminophen as needed for the headache",
+  "social_hx": "Homemaker, lives with her husband; never smoked; no alcohol; usually drives but stopped since the seizure",
   "investigation_events": [{
     "id": "urgent_intracranial_mass_mri",
     "title": "Urgent contrast-enhanced brain MRI",
@@ -22,38 +22,41 @@
     "results": [{"id": "brain_mri", "test": "Contrast-enhanced brain MRI", "value": "4.1 cm irregular ring-enhancing right frontal mass with central necrosis, extensive vasogenic edema, and 5 mm leftward midline shift", "flag": "critical", "note": "Imaging favors a high-grade primary brain tumor; tissue diagnosis is required."}]
   }],
   "clinical_knowledge": {
-    "topic": "Intracranial Mass (Brain Tumor) evaluation and management",
+    "topic": "Suspected High-Grade Glioma of the Right Frontal Lobe evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Intracranial Mass (Brain Tumor) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A first seizure in an adult over 50 with progressive headache is a brain mass until imaging shows otherwise.",
+      "Morning headache that worsens with cough or bending, nausea, and papilledema mean raised intracranial pressure.",
+      "Ring enhancement has several causes: high-grade glioma, metastasis, abscess, and lymphoma. MRI suggests; tissue decides.",
+      "The side of the signs locates the lesion: left arm weakness and head turning to the left fit the right frontal lobe."
     ],
     "diagnostic_clues": [
       "Chief Complaint: progressive severe headache, nausea, and new-onset seizure yesterday",
-      "Key HPI features: 58F presents after having a first-time generalized tonic-clonic seizure yesterday. For the past month, she has had a progressive, dull headache that is worst in the morning and associated with mild nausea.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis."
+      "Key HPI features: 58F had a first generalized tonic-clonic seizure yesterday. Her husband saw her head and eyes turn to the left, then stiffening and shaking for 2-3 minutes; she lost bladder control and was confused for about 30 minutes. No tongue bite or head injury. For a month she has had a worsening headache, worst on waking and with bending, coughing, or straining, with morning nausea but no vomiting. For 2 weeks her left hand has been clumsy and weak, and for a month she has been irritable, forgetful, and slow to answer. No fever. Acetaminophen barely helped.",
+      "Objective/Exam findings: Vitals normal (BP 128/82), glucose 104 mg/dL. Alert and oriented, thinking mildly slow. Mild papilledema on both sides, flat left nasolabial fold. Left arm 4/5 with drift; other limbs 5/5. Left reflexes 3+ and left Babinski sign. Clumsy left hand, steady gait. No neck stiffness, no tongue bite or injury. MRI with contrast, when ordered: 4.1 cm irregular ring-enhancing right frontal mass with central necrosis, extensive edema, and 5 mm shift to the left."
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Intracranial Mass (Brain Tumor).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Glioblastoma without completing a comprehensive diagnostic workup."
+      "\"The MRI shows glioblastoma.\" It shows a necrotic ring-enhancing mass; the diagnosis needs tissue.",
+      "\"She is awake and walking, so she can wait for a clinic visit.\" Papilledema and shift need admission today.",
+      "\"Every brain tumor needs an antiseizure drug.\" It is for patients who have had a seizure, as she has.",
+      "\"No tongue bite means it was not a seizure.\" Many tonic-clonic seizures leave no bite."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: New seizure with progressive headache."
+      "Doing a lumbar puncture with papilledema and midline shift.",
+      "Starting dexamethasone without asking about lymphoma or abscess, or stopping it suddenly after weeks.",
+      "Letting her drive home, or not giving any driving advice.",
+      "Telling her she has a fatal brain cancer before there is tissue, or avoiding her question."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis",
-      "Order contrast-enhanced brain MRI",
-      "Treat the new seizure per acute-care protocol; use corticosteroids for suspected mass-effect edema only with specialist guidance"
+      "Admit today, neurosurgery now, contrast MRI with diffusion images; no lumbar puncture.",
+      "Levetiracetam 500 mg twice daily after this seizure; benzodiazepine for a seizure of 5 minutes or more.",
+      "Dexamethasone 8 mg twice daily after the lymphoma question, with omeprazole, glucose checks, and a taper.",
+      "CT of chest, abdomen, and pelvis for a primary tumor, then resection or biopsy with molecular tests.",
+      "Honest staged talk with her and her husband; no driving; seizure first aid."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Fever, a known infection, or bright diffusion in the center suggests an abscess: urgent aspiration and IV antibiotics.",
+      "If lymphoma is likely and she is stable, hold steroids until the biopsy. Falling consciousness overrides this.",
+      "A brain tumor found without any seizure does not need a preventive antiseizure drug."
     ],
     "source_refs": [
       {
@@ -63,27 +66,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "A 58-year-old woman presents after a first generalized tonic-clonic seizure yesterday, with a month of progressive dull headaches that are worse in the morning and associated with mild nausea.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis.",
-    "assessment": "Clinical presentation highly suggestive of Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis.",
-    "plan": "Obtain contrast-enhanced brain MRI and refer urgently to neurosurgery. Treat the new seizure per acute-care protocol; use corticosteroids for suspected mass-effect edema only with specialist guidance. Provide comprehensive patient counseling."
+    "subjective": "58F with a first seizure yesterday that began with head and eye turning to the left and lasted 2-3 minutes, then 30 minutes of confusion. One month of worsening morning headache with nausea, worse on bending and coughing; 2 weeks of left hand clumsiness; irritability and slowness noticed by her husband. No fever, head injury, cancer history, or alcohol. No regular drugs, no allergies. Both she and her husband are terrified of a brain tumor.",
+    "objective": "Vitals normal (BP 128/82), glucose 104 mg/dL. Alert and oriented, thinking mildly slow. Mild papilledema on both sides, flat left nasolabial fold. Left arm 4/5 with drift; other limbs 5/5. Left reflexes 3+ and left Babinski sign. Clumsy left hand, steady gait. No neck stiffness, no tongue bite or injury. MRI with contrast, when ordered: 4.1 cm irregular ring-enhancing right frontal mass with central necrosis, extensive edema, and 5 mm shift to the left.",
+    "assessment": "Right frontal mass with raised intracranial pressure and a first focal-onset seizure. Left face and arm weakness, left reflex changes, and head turning to the left all fit the right frontal lobe. One irregular necrotic ring-enhancing mass favors a high-grade glioma, but only tissue can prove it. Metastasis, brain abscess, and lymphoma remain possible. A meningioma usually enhances evenly and sits on the dura. Papilledema and midline shift make this an admission today, not an outpatient workup.",
+    "plan": "1. Admit today and call neurosurgery now. Neurologic checks every 1-2 hours at first, head of bed 30 degrees. Brain MRI with contrast if not yet done; have diffusion images read, because bright diffusion in the center suggests an abscess. 2. No lumbar puncture: she has papilledema and midline shift, and it could cause herniation. 3. Seizure: levetiracetam 500 mg twice daily by mouth or IV, because she has had a seizure. Adjust to kidney function and watch her mood, since she is already irritable. If a seizure lasts 5 minutes or repeats without recovery: lorazepam 4 mg IV slowly and the seizure team. 4. Swelling: ask neurosurgery first whether lymphoma is likely, since steroids can spoil the biopsy. If not, dexamethasone 8 mg twice daily (16 mg a day) for papilledema, weakness, and shift, last dose in the early afternoon; reduce as soon as she improves, and taper. Add omeprazole 20 mg daily, check glucose daily, and warn about poor sleep and mood change. 5. Search for a primary tumor before surgery: breast, skin, and lymph node exam and CT of chest, abdomen, and pelvis with contrast. Blood tests: CBC, electrolytes, creatinine, glucose, PT/INR, type and screen, HIV; blood cultures and CRP if there is fever or an abscess pattern. 6. Neurosurgery plans maximal safe resection, or a biopsy if resection is not safe, with molecular tests (IDH, MGMT). A tumor board then decides on radiation and chemotherapy. No aspirin or NSAIDs before surgery; leg compression devices now. 7. If she becomes drowsy, vomits, or has a dilated pupil: protect the airway, mannitol or hypertonic saline, CT, and the neurosurgeon at the bedside. 8. Breaking the news: ask whom she wants present, sit down, say plainly that the scan shows a growth in the brain, that we do not yet know the type, and what happens next. Pause for questions and offer support for her and her husband. 9. Safety: no driving, ladders, swimming, or baths alone. States require a seizure-free time of about 3-12 months; tell her the rule of her state. Teach her husband seizure first aid: turn her on her side, nothing in the mouth, call 911 after 5 minutes. 10. Before discharge: neurosurgery and neuro-oncology visits booked, written steroid taper, and levetiracetam continued until neurology reviews it."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis.",
-    "Formulate prioritized differential diagnosis for progressive severe headache, nausea, and new-onset seizure yesterday",
-    "Select appropriate laboratory and imaging studies for neurosurgery",
-    "Implement evidence-based acute and long-term management strategies for Intracranial Mass (Brain Tumor), differential includes glioblastoma vs meningioma vs metastasis."
+    "Take a seizure history with a witness, and link head turning and left arm weakness to the right frontal lobe",
+    "Recognize raised intracranial pressure from morning headache, nausea, and papilledema",
+    "List the causes of a ring-enhancing mass and explain why tissue is needed",
+    "Start seizure and edema treatment safely, avoid lumbar puncture, and share the news with care"
   ],
   "teaching": {
-    "diagnosis": "Intracranial Mass (Brain Tumor)",
-    "one_liner": "A new seizure with a month of morning-worse headaches and nausea points to a mass lesion, needing urgent MRI and antiseizure treatment.",
+    "diagnosis": "Suspected High-Grade Glioma of the Right Frontal Lobe",
+    "one_liner": "A first seizure after a month of morning headaches with left arm weakness and papilledema means a brain mass; admit, image with contrast, control swelling, and get tissue.",
     "differentials": [
-      "Glioblastoma",
-      "Meningioma",
-      "Metastasis"
+      "Glioblastoma or other high-grade glioma",
+      "Brain metastasis",
+      "Brain abscess",
+      "Primary CNS lymphoma",
+      "Meningioma"
     ],
     "red_flags": [
-      "New seizure with progressive headache"
+      "New seizure with progressive headache — brain mass; contrast MRI now",
+      "Papilledema, morning vomiting, or drowsiness — raised intracranial pressure and risk of herniation",
+      "New weakness on one side — local pressure or swelling around the mass",
+      "Fever or immune suppression with a ring-enhancing mass — abscess or lymphoma",
+      "Seizure over 5 minutes or repeated without recovery — status epilepticus"
     ],
     "must_ask": [
       {
@@ -120,6 +129,194 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "128/82",
+      "hr": 76,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I had a seizure yesterday out of nowhere, and my head has been aching terribly every morning for the past month.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My husband said I suddenly went stiff, fell onto the couch, and began violently shaking all over with my eyes rolled upward.",
+        "topic": "Seizure description and witness report"
+      },
+      {
+        "answer": "He told me the whole shaking lasted about two to three minutes, and it only happened that one time without repeating.",
+        "topic": "Seizure duration and frequency"
+      },
+      {
+        "answer": "I don't remember any warning signs like strange smells, a rising stomach sensation, or dizziness; I just blacked out completely.",
+        "topic": "Aura and preceding symptoms"
+      },
+      {
+        "answer": "My husband didn't see one specific limb twitching first, but he noticed my head and eyes seemed turned toward the left when it started.",
+        "topic": "Focal onset and head deviation"
+      },
+      {
+        "answer": "I didn't bite my tongue or cheeks, but my husband said I lost bladder control and wet my pants.",
+        "topic": "Tongue biting and urinary incontinence"
+      },
+      {
+        "answer": "I was groggy, confused, and had trouble recognizing what happened for about thirty minutes after waking up, and all my muscles felt deeply sore.",
+        "topic": "Postictal confusion and muscle soreness"
+      },
+      {
+        "answer": "Thankfully I collapsed onto the living room sofa, so I didn't strike my head or hurt my shoulders.",
+        "topic": "Trauma during seizure"
+      },
+      {
+        "answer": "No, this was the very first seizure I have ever had. I have never had blackouts, staring spells, or morning jerks.",
+        "topic": "Prior seizures or twitching episodes"
+      },
+      {
+        "answer": "I have not had any fever, chills, neck stiffness, or continuous loss of consciousness.",
+        "topic": "Fever and meningeal symptoms"
+      },
+      {
+        "answer": "It started a month ago as a dull ache all over my head, but it has steadily gotten more intense and throbbing, especially right when I wake up in the morning.",
+        "topic": "Headache pattern and progression"
+      },
+      {
+        "answer": "The headache gets noticeably worse when I bend over to tie my shoes, cough, or strain on the toilet.",
+        "topic": "Aggravating factors for headache"
+      },
+      {
+        "answer": "I have had queasiness and mild nausea almost every morning along with the headache, though I haven't thrown up.",
+        "topic": "Associated nausea and vomiting"
+      },
+      {
+        "answer": "Now that I think about it, my left hand has felt a bit clumsy and weak when holding plates over the past couple of weeks.",
+        "topic": "Focal weakness and clumsiness"
+      },
+      {
+        "answer": "My husband mentioned that I have seemed more irritable, forgetful, and slower to respond to questions over the past month.",
+        "topic": "Personality and cognitive changes"
+      },
+      {
+        "answer": "I wasn't sleep-deprived, sick, stressed, or around flashing lights before this happened.",
+        "topic": "Potential seizure triggers"
+      },
+      {
+        "answer": "I do not drink alcohol at all, and I have never taken any illicit drugs or sedatives.",
+        "topic": "Alcohol and substance use"
+      },
+      {
+        "answer": "I don't have diabetes, I don't take insulin or blood sugar pills, and my eating has been regular without vomiting or diarrhea.",
+        "topic": "Diabetes and metabolic causes"
+      },
+      {
+        "answer": "I have never had any head injuries, concussions, stroke, meningitis, or brain surgery.",
+        "topic": "Past head trauma and neurological illness"
+      },
+      {
+        "answer": "I hold a driver's license and usually drive for errands, but my husband drove me here today and I will not drive until this is resolved.",
+        "topic": "Driving and high risk activities"
+      },
+      {
+        "answer": "My husband was terrified seeing me convulse, and with these worsening morning headaches, I am terrified that I might have a brain tumor.",
+        "topic": "Patient ideas and concerns"
+      },
+      {
+        "answer": "I want to get a brain MRI done right away and be evaluated by a brain specialist to find out what is wrong.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I have no chronic medical conditions, no high blood pressure, and no heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never undergone any surgical procedures or had any hospital stays.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescribed medications. I only tried taking over-the-counter acetaminophen for the headache, but it barely helped.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medicines, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I am a homemaker and I live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "Nobody in my family has ever had seizures, epilepsy, brain tumors, or neurological conditions.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through natural menopause about seven years ago and have not had any bleeding since.",
+        "topic": "Menstrual history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 128/82 mmHg, heart rate 76 beats/min, respiratory rate 16 breaths/min, body temperature 36.7 C, oxygen saturation 98% on room air, and fingerstick blood glucose 104 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, fully oriented to person, place, and time; speech is fluent, though processing speed appears mildly delayed.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and briskly reactive to light; fundoscopy shows mild bilateral optic disc swelling (papilledema), and there is subtle flattening of the left nasolabial fold.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk throughout; motor strength is 4/5 in the left upper extremity with a mild pronator drift, and 5/5 in the right upper extremity and both lower extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Hyperreflexia (3+) at the left biceps and patellar tendons compared to normal (2+) on the right; left Babinski sign is extensor (upgoing toe), right is flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Intact sensation to light touch, pinprick, and vibration symmetrically across all four extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and rapid alternating movements are mildly clumsy on the left; gait is steady without gross ataxia.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full passive flexion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Oral cavity clear; no lateral tongue lacerations, bite wounds, bleeding, or mucosal injury.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No scalp hematoma, laceration, contusion, or signs of acute bodily trauma.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

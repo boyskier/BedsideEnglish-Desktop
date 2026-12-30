@@ -7,54 +7,57 @@
   "age": 66,
   "gender": "male",
   "chief_complaint": "newly diagnosed localized prostate cancer after elevated PSA and MRI-targeted biopsy, seeking treatment counseling",
-  "hpi_details": "66M asymptomatic male whose PSA rose from 3.1 to 8.4 ng/mL over 18 months; MRI-targeted biopsy has confirmed localized prostate adenocarcinoma. He denies urinary symptoms, bone pain, weight loss, or family history of prostate cancer.",
-  "ideas": "thinks his high PSA is just from getting older or riding his bicycle",
-  "concerns": "anxious about the possibility of prostate cancer and terrified of biopsy complications or incontinence/impotence from surgery",
+  "hpi_details": "66M without symptoms whose PSA rose from 3.1 to 8.4 ng/mL over 18 months; MRI-targeted biopsy has confirmed prostate adenocarcinoma on the right side. Normal stream, no urgency, up at most once a night. No blood in the urine, bone or back pain, weight loss, fever, leg weakness, or numbness. Sexually active with normal erections. He loses sleep from worry. No family history of prostate, breast, ovarian, or colon cancer.",
+  "ideas": "had assumed his high PSA was just from getting older or riding his bicycle",
+  "concerns": "anxious about what the cancer diagnosis means and terrified of incontinence or impotence after treatment",
   "expectations": "wants thorough counseling regarding modern treatment options and their risks",
-  "pmh": "Hyperlipidemia",
+  "pmh": "High cholesterol. No hypertension, diabetes, or heart disease. No surgery. No drug allergies.",
   "medications": "Atorvastatin 20mg daily",
-  "social_hx": "Architect, non-smoker",
+  "social_hx": "Architect, works full-time, lives with his wife. Never smoked. A glass or two of wine on weekends. Cycles on weekends.",
   "available_results": [
     {"id": "prostate_cancer_psa_prior", "test": "Prostate-specific antigen", "value": "3.1", "unit": "ng/mL", "reference_range": "0.0-4.0", "flag": "normal", "specimen": "Blood", "collected_at": "18 months before diagnosis"},
     {"id": "prostate_cancer_psa_current", "test": "Prostate-specific antigen", "value": "8.4", "unit": "ng/mL", "reference_range": "0.0-4.0", "flag": "high", "specimen": "Blood", "collected_at": "Before MRI and biopsy"},
-    {"id": "prostate_mri", "test": "Multiparametric prostate MRI", "value": "1.2 cm PI-RADS 5 lesion in the right peripheral zone; no pelvic nodal or distant metastatic disease", "flag": "abnormal", "collected_at": "Before biopsy"},
+    {"id": "prostate_mri", "test": "Multiparametric prostate MRI", "value": "1.2 cm PI-RADS 4 lesion in the right peripheral zone; no extraprostatic extension or suspicious pelvic lymph nodes", "flag": "abnormal", "collected_at": "Before biopsy"},
     {"id": "prostate_biopsy", "test": "MRI-targeted prostate biopsy", "value": "Adenocarcinoma in 6 of 12 cores, Gleason 4+3=7, Grade Group 3, up to 50% core involvement", "flag": "abnormal", "collected_at": "Before treatment-counseling visit"}
   ],
   "clinical_knowledge": {
-    "topic": "Localized Unfavorable Intermediate-Risk Prostate Adenocarcinoma (cT2a N0 M0, Gleason 4+3=7, Grade Group 3, PSA 8.4) evaluation and management",
+    "topic": "Localized prostate cancer, unfavorable intermediate risk evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Localized Unfavorable Intermediate-Risk Prostate Adenocarcinoma (cT2a N0 M0, Gleason 4+3=7, Grade Group 3, PSA 8.4) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes reviewing multidisciplinary treatment options such as radical prostatectomy or radiation with short-course androgen deprivation therapy, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Grade Group 3 (Gleason 4+3) makes intermediate-risk cancer unfavorable, even with PSA below 10 and cT2a.",
+      "Staging with PSMA PET, or bone scan with CT or MRI, comes before treatment in this risk group.",
+      "Prostatectomy and radiation with 4-6 months of hormone therapy are both curative choices; side effects differ.",
+      "Function before treatment predicts function after it, so measure it first."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: routine screening reveals elevated PSA 8.4 ng/mL and hard nodule on right prostate lobe requiring biopsy counseling",
-      "Key HPI features: 66M asymptomatic male referred by primary care provider after routine annual screening showed a steady rise in Prostate-Specific Antigen (PSA) from 3.1 to 8.4 ng/mL over the past 18 months. Denies urinary symptoms, bone pain, weight loss, or family history of prostate cancer.",
-      "Objective/Exam findings: Vitals: HR 70, BP 126/80. Abdominal exam normal. Digital rectal examination (DRE) reveals a distinct, 1 cm firm, indurated, painless nodule palpable in the right peripheral zone of the prostate gland without fixation to pelvic sidewalls (Clinical Stage cT2a). Multi-parametric MRI (mpMRI) of the prostate demonstrates a 1.2 cm PI-RADS 5 lesion in the right peripheral zone with restricted diffusion and early contrast enhancement. Prostate biopsy via MRI-transrectal ultrasound fusion confirms Prostate Adenocarcinoma in 6 of 12 cores (all right peripheral zone), Gleason Score 4+3 = 7 (Grade Group 3) involving 50% core length. Bone scan and CT pelvis negative for metastases.",
-      "Relevant background/PMH: Hyperlipidemia",
+      "Chief Complaint: newly diagnosed localized prostate cancer after elevated PSA and MRI-targeted biopsy, seeking treatment counseling",
+      "Key HPI features: 66M without symptoms whose PSA rose from 3.1 to 8.4 ng/mL over 18 months; MRI-targeted biopsy has confirmed prostate adenocarcinoma on the right side. Normal stream, no urgency, up at most once a night. No blood in the urine, bone or back pain, weight loss, fever, leg weakness, or numbness. Sexually active with normal erections. He loses sleep from worry. No family history of prostate, breast, ovarian, or colon cancer.",
+      "Objective/Exam findings: BP 126/80, HR 70, RR 14, Temp 36.6°C, SpO2 98%. Abdomen normal, bladder not palpable, no spine tenderness. Prostate: 1 cm firm, non-tender nodule in the right peripheral zone, not fixed (cT2a). PSA 3.1, then 8.4 ng/mL. MRI: 1.2 cm PI-RADS 4 lesion in the right peripheral zone, no spread outside the prostate, no suspicious pelvic nodes. Biopsy: adenocarcinoma in 6 of 12 cores, Gleason 4+3=7, Grade Group 3, up to 50% of a core.",
+      "Relevant background/PMH: High cholesterol. No hypertension, diabetes, or heart disease. No surgery. No drug allergies.",
       "Current medications: Atorvastatin 20mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Localized Unfavored Intermediate-Risk Prostate Adenocarcinoma (cT2a N0 M0, Gleason 4+3=7, Grade Group 3, PSA 8.4).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Urinary tract infection without completing a comprehensive diagnostic workup."
+      "'PSA below 10 means low risk.' Grade Group and stage count too.",
+      "'Gleason 3+4 and 4+3 are both 7, so they are the same.' 4+3 behaves worse and is Grade Group 3.",
+      "'Radiation does not affect erections.' It does, but later and more slowly, and hormone therapy lowers desire.",
+      "'Cancer must be treated this week.' He has time for staging and two opinions."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Acute total urinary retention."
+      "Recommending only the treatment of one's own specialty and not offering the other.",
+      "Giving hormone therapy alone as if it could cure.",
+      "Calling the cancer free of spread before staging is done.",
+      "Offering surveillance as an equal choice for Grade Group 3 at age 66 and in good health."
     ],
     "management_principles": [
-      "Review multidisciplinary treatment options for intermediate-risk localized disease, including surgery versus radiation therapy:",
-      "Radical Prostatectomy (Robot-assisted laparoscopic) with bilateral pelvic lymph node dissection",
-      "External Beam Radiation Therapy (EBRT) plus short-course (4-6 months) Androgen Deprivation Therapy (ADT)"
+      "PSMA PET/CT, or bone scan with CT or MRI, before the decision.",
+      "Urology and radiation oncology visits within 2-3 weeks.",
+      "Prostatectomy with lymph node removal by risk, or radiation plus 4-6 months of hormone therapy.",
+      "IPSS and SHIM scores, pelvic floor training, and an erection plan before treatment.",
+      "PSA follow-up for life."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Favorable intermediate risk (Grade Group 2, few cores) can include active surveillance.",
+      "With a life expectancy below 10 years, watchful waiting may be the better choice.",
+      "Active bowel inflammation, earlier pelvic radiation, or a severely blocked bladder outlet argue against radiation."
     ],
     "source_refs": [
       {
@@ -64,29 +67,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "66M asymptomatic male presenting with elevated/doubling PSA (8.4 ng/mL) and suspicious palpable prostate nodule requiring diagnosis and staging.",
-    "objective": "Vitals: HR 70, BP 126/80. Abdominal exam normal. Digital rectal examination (DRE) reveals a distinct, 1 cm firm, indurated, painless nodule palpable in the right peripheral zone of the prostate gland without fixation to pelvic sidewalls (Clinical Stage cT2a). Multi-parametric MRI (mpMRI) of the prostate demonstrates a 1.2 cm PI-RADS 5 lesion in the right peripheral zone with restricted diffusion and early contrast enhancement. Prostate biopsy via MRI-transrectal ultrasound fusion confirms Prostate Adenocarcinoma in 6 of 12 cores (all right peripheral zone), Gleason Score 4+3 = 7 (Grade Group 3) involving 50% core length. Bone scan and CT pelvis negative for metastases.",
-    "assessment": "Localized Unfavored Intermediate-Risk Prostate Adenocarcinoma (cT2a N0 M0, Gleason 4+3=7, Grade Group 3, PSA 8.4).",
-    "plan": "Review multidisciplinary treatment options for intermediate-risk localized disease: 1. Radical Prostatectomy (Robot-assisted laparoscopic) with bilateral pelvic lymph node dissection. 2. External Beam Radiation Therapy (EBRT) plus short-course (4-6 months) Androgen Deprivation Therapy (ADT). Counsel patient regarding expected side effect profiles: urinary incontinence and erectile dysfunction (higher early risk with surgery) vs bowel toxicity, fatigue, and late erectile decline (with radiation/ADT)."
+    "subjective": "66M without symptoms, PSA up from 3.1 to 8.4 ng/mL in 18 months, and a biopsy that shows prostate cancer. He thought age or cycling explained the PSA. He is terrified of leaking urine and losing erections, is sexually active with normal erections now, and wants a clear, unbiased comparison of surgery and radiation. No family history of cancer.",
+    "objective": "BP 126/80, HR 70, RR 14, Temp 36.6°C, SpO2 98%. Abdomen normal, bladder not palpable, no spine tenderness. Prostate: 1 cm firm, non-tender nodule in the right peripheral zone, not fixed (cT2a). PSA 3.1, then 8.4 ng/mL. MRI: 1.2 cm PI-RADS 4 lesion in the right peripheral zone, no spread outside the prostate, no suspicious pelvic nodes. Biopsy: adenocarcinoma in 6 of 12 cores, Gleason 4+3=7, Grade Group 3, up to 50% of a core.",
+    "assessment": "Localized prostate cancer, cT2a, PSA 8.4, Gleason 4+3=7 (Grade Group 3): unfavorable intermediate risk, because Grade Group 3 alone puts him there. MRI shows no pelvic nodes; staging for spread is not complete. He is healthy, with a life expectancy well over 10 years, so treatment aimed at cure is advised. Surgery and radiation with short hormone therapy control the cancer about equally well; the side effects differ, so his own priorities decide.",
+    "plan": "1. Finish staging before he chooses: PSMA PET/CT, or a bone scan plus CT or MRI of the abdomen and pelvis. If it shows spread, the plan changes and he sees medical oncology. 2. Appointments with both a urologist and a radiation oncologist within 2-3 weeks, with his wife if he wishes. There is time to decide: a few weeks do not harm. 3. Record his function now with the International Prostate Symptom Score and the SHIM erection score, because both affect the choice. 4. Option 1, radical prostatectomy, usually robot-assisted, nerve-sparing on the left and on the right if safe, with lymph node removal by risk. Expect a catheter for about 1 week, leaking that improves over months, and weaker or lost erections at first; recovery can take 2-3 years. PSA should be undetectable at 6-8 weeks; if not, he may need radiation. 5. Option 2, external beam radiation, with or without brachytherapy, plus 4-6 months of hormone therapy, for example leuprolide 22.5 mg into the muscle every 3 months. Expect urinary and bowel irritation, less leaking, hot flashes, low sex drive, tiredness, and a slower loss of erections. Before the first injection check lipids, HbA1c, blood pressure, and bone density. 6. Active surveillance is not advised for him: Grade Group 3 and a long life expectancy raise the risk of spread. Say this openly rather than leaving it out. Hormone therapy alone does not cure. 7. Pelvic floor exercises taught before surgery. For erections later: sildenafil or tadalafil (he takes no nitrates), a vacuum device, or injections. Offer sexual counseling to both of them. 8. Genetic risk: no cancer in the family. Ask about Ashkenazi Jewish ancestry and have pathology checked for cribriform or intraductal growth; if present, offer germline testing. 9. Tell him: 'So far the cancer appears to be only in the prostate, and we aim to cure it. Cycling did not cause it. Both treatments work well. Tell me what matters most to you.' Offer a written decision aid. 10. Ask about sleep and mood with PHQ-9 and GAD-7 and offer a support group. Call him in 1 week; visit with the staging result in 2-3 weeks. Emergency care for no urine, leg weakness, numbness, or new severe back pain."
   },
   "learning_objectives": [
-    "Interpret Prostate-Specific Antigen (PSA) kinetics (velocity >0.75 ng/mL/yr, doubling time) and multi-parametric MRI PI-RADS scoring (1 to 5 scale) in risk stratification",
+    "Read PSA trend, PI-RADS score, and biopsy report together to assign a risk group",
     "Correlate digital rectal exam findings (peripheral zone indurated nodule) with clinical T-staging (cT1 vs cT2 vs cT3)",
-    "Explain the Gleason grading and ISUP Grade Group (1 to 5) classification systems based on glandular architecture differentiation",
-    "Compare curative intent treatment modalities (Robot-assisted Radical Prostatectomy vs Radiation Therapy plus ADT vs Active Surveillance) based on risk category and patient life expectancy"
+    "Explain Gleason 4+3 and Grade Group 3 in words a patient understands",
+    "Compare prostatectomy and radiation with short hormone therapy fairly, and explain why active surveillance does not suit him"
   ],
   "teaching": {
-    "diagnosis": "Localized Unfavored Intermediate-Risk Prostate Adenocarcinoma (cT2a N0 M0, Gleason 4+3=7, Grade Group 3, PSA 8.4).",
-    "one_liner": "Urology evaluation for patient presenting with routine screening reveals elevated PSA 8.4 ng/mL and hard nodule on right prostate lobe requiring biopsy counseling.",
+    "diagnosis": "Localized prostate cancer, unfavorable intermediate risk",
+    "one_liner": "Treatment counseling for a 66-year-old man with newly diagnosed, biopsy-confirmed, unfavorable intermediate-risk localized prostate cancer.",
     "differentials": [
-      "Benign prostatic hyperplasia",
-      "Chronic prostatitis",
-      "Age-related benign PSA elevation"
+      "Favorable intermediate-risk prostate cancer",
+      "High-risk or locally advanced prostate cancer",
+      "Metastatic prostate cancer (staging not complete)",
+      "PSA rise from benign enlargement or prostatitis in addition to the cancer"
     ],
     "red_flags": [
-      "Bone pain (possible metastatic disease)",
-      "Acute urinary retention",
-      "New neurological deficits (possible cord compression from vertebral metastasis)"
+      "New bone or back pain — possible spread to bone",
+      "Leg weakness, saddle numbness, or loss of bladder control — spinal cord compression; emergency MRI",
+      "No urine — acute retention",
+      "Fever or chills after a prostate biopsy — sepsis; hospital at once",
+      "Hopelessness or thoughts of suicide after the diagnosis — same-day mental health care"
     ],
     "must_ask": [
       {
@@ -102,8 +108,8 @@
         ]
       },
       {
-        "objective": "Explore ideas and worries about the PSA rise",
-        "say": "What do you think might be causing your PSA to rise?",
+        "objective": "Explore what he believed was causing the PSA rise",
+        "say": "Before the biopsy, what did you think was causing your PSA to rise?",
         "domains": [
           "ideas"
         ],
@@ -125,29 +131,188 @@
         ]
       },
       {
-        "objective": "Screen for fear about biopsy and treatment side effects",
-        "say": "What worries you most about the biopsy or about treatment side effects like incontinence or impotence?",
+        "objective": "Screen for fear about the diagnosis and treatment side effects",
+        "say": "What worries you most about the diagnosis, or about treatment side effects like incontinence or impotence?",
         "domains": [
           "concerns"
         ],
         "keywords": [
-          "biopsy",
+          "diagnosis",
           "incontinence",
           "impotence",
           "side effects"
         ]
       },
       {
-        "objective": "Explain the diagnosis and treatment options",
-        "say": "Your biopsy confirmed intermediate-risk prostate cancer, and we should discuss surgery versus radiation with hormone therapy.",
+        "objective": "Explore what he knows about treatment and his priorities",
+        "say": "What have you heard about the treatment options, such as surgery or radiation, and what matters most to you?",
         "domains": [
           "expectations"
         ],
         "keywords": [
-          "prostatectomy",
+          "surgery",
           "radiation",
           "treatment options"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "126/80",
+      "hr": 70,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told my prostate biopsy came back positive for cancer, and I'm here to understand what my treatment options are.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My primary doctor noticed my PSA was creeping up at my routine checkup about a year and a half ago, and it kept rising until they ordered an MRI and biopsy.",
+        "topic": "Discovery of prostate issue"
+      },
+      {
+        "answer": "I have no physical discomfort, pain, or pain when urinating; I feel completely healthy otherwise.",
+        "topic": "Presence of pain or discomfort"
+      },
+      {
+        "answer": "Over the past eighteen months my PSA went from around 3 up to 8.4, but I still have not felt any change in my body.",
+        "topic": "PSA trend and course"
+      },
+      {
+        "answer": "My urine stream is normal, and I don't have to push, strain, or wait for it to start.",
+        "topic": "Urinary stream and hesitancy"
+      },
+      {
+        "answer": "I don't need to run to the bathroom urgently, and I usually wake up at most once a night, which has been my normal for years.",
+        "topic": "Urinary frequency and nocturia"
+      },
+      {
+        "answer": "No, my urine has always looked clear and light yellow; I have never seen any blood or dark discoloration.",
+        "topic": "Blood in the urine"
+      },
+      {
+        "answer": "No, I have never had a burning sensation or pain while passing urine.",
+        "topic": "Pain with urination"
+      },
+      {
+        "answer": "No, I have never had sudden trouble passing urine or needed a catheter.",
+        "topic": "Urinary retention episodes"
+      },
+      {
+        "answer": "No bone aches, hip pain, or back pain at all.",
+        "topic": "Bone or back pain"
+      },
+      {
+        "answer": "No, my weight has been steady, and my appetite has been completely normal.",
+        "topic": "Weight loss and appetite"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No numbness, tingling, or weakness in my legs, and my bowel and bladder control are completely normal.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "My PSA was 3.1 about eighteen months ago, then rose to 8.4; after that, I had an MRI and a prostate biopsy that showed cancer on the right side.",
+        "topic": "Previous tests and biopsy"
+      },
+      {
+        "answer": "I cut back a bit on long weekend bike rides just in case the seat was irritating my prostate, but I didn't take any supplements or over-the-counter medicine.",
+        "topic": "Self-management and remedies"
+      },
+      {
+        "answer": "I haven't been exposed to radiation or harsh chemicals; I work in an office designing buildings.",
+        "topic": "Environmental and occupational exposures"
+      },
+      {
+        "answer": "I've been losing sleep worrying about having cancer and what surgery might do to me, but I am still able to work full-time.",
+        "topic": "Impact on daily life and sleep"
+      },
+      {
+        "answer": "I honestly thought the elevated PSA was just normal aging or maybe pressure on my prostate from riding my bicycle on weekends.",
+        "topic": "Patient ideas about elevated PSA"
+      },
+      {
+        "answer": "I am terrified of ending up with leaking urine or losing my erectile function after surgery or radiation.",
+        "topic": "Worries about treatment complications"
+      },
+      {
+        "answer": "I want a clear, unbiased explanation of modern options like surgery and radiation so I can decide what is best for me.",
+        "topic": "Expectations for the consultation"
+      },
+      {
+        "answer": "I have high cholesterol, but no history of high blood pressure, diabetes, or heart disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and have never been admitted to a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take atorvastatin 20 milligrams once every evening for my cholesterol.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No one in my family had prostate cancer, and there is no history of breast, ovarian, or colon cancer either.",
+        "topic": "Family history of cancer"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I might have a glass or two of wine on the weekend with dinner, but nothing more than that.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an architect and live with my wife in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My wife and I are sexually active, and I have had no issues with erections up until now, which makes me very anxious about treatment side effects.",
+        "topic": "Sexual history and baseline function"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 126/80 mmHg, pulse 70 beats/min, respiratory rate 14 breaths/min, temperature 36.6°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-nourished, well-groomed male who appears comfortable but mildly anxious; no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended, with no palpable bladder distension, organomegaly, or masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; prostate demonstrates a distinct, 1 cm firm, indurated, non-tender nodule in the right peripheral zone without fixation to the pelvic sidewall.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No spinal or paraspinal tenderness along the thoracic or lumbosacral spine; full painless range of motion.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

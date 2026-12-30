@@ -7,10 +7,10 @@
   "age": 56,
   "gender": "female",
   "chief_complaint": "memory loss, getting lost driving, MoCA score 17/30",
-  "hpi_details": "A 56-year-old female presents to the clinic with memory loss, getting lost driving, moca score 17/30. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to alzheimer_fm",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 56-year-old woman has had memory loss for 6-8 months that is slowly getting worse. She repeats questions, has trouble finding words, and finds bills and recipes confusing. Last week she got lost for nearly an hour on a route she has driven for 10 years. She washes and dresses herself. Her MoCA score is 17/30.",
+  "ideas": "She thinks her forgetfulness and getting lost are just severe brain fog from menopause combined with chronic fatigue.",
+  "concerns": "She is terrified that she will lose her driver's license and be forced to quit her job.",
+  "expectations": "She hopes to get blood tests to check her hormone or vitamin levels and receive medication to help clear up her memory.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -25,39 +25,41 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Alzheimer Disease (cognitive decline) evaluation and management",
+    "topic": "Suspected Alzheimer Disease (young-onset dementia) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Alzheimer Disease (cognitive decline) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "A MoCA score identifies cognitive impairment but does not establish Alzheimer disease; evaluate functional decline, medications, mood, reversible contributors, and appropriate structural imaging. Address immediate driving and home-safety risks while the diagnosis is clarified.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Dementia means cognitive decline that interferes with daily life. In mild cognitive impairment, the person still manages independently.",
+      "MoCA shows impairment, not its cause. History from someone close, daily function, blood tests, and brain imaging complete the first evaluation.",
+      "Onset before 65 is young-onset dementia. It needs early specialist referral, because work, family, treatment, and genetic questions differ."
     ],
     "diagnostic_clues": [
       "Chief Complaint: memory loss, getting lost driving, MoCA score 17/30",
-      "Key HPI features: A 56-year-old female presents to the clinic with memory loss, getting lost driving, moca score 17/30. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: MoCA score 17/30 (below normal cutoff), normal vital signs and general physical exam, no focal neurological deficits.",
+      "Key HPI features: A 56-year-old woman has had memory loss for 6-8 months that is slowly getting worse. She repeats questions, has trouble finding words, and finds bills and recipes confusing. Last week she got lost for nearly an hour on a route she has driven for 10 years. She washes and dresses herself. Her MoCA score is 17/30.",
+      "Objective/Exam findings: Vital signs normal, HR 72. MoCA 17/30, with impaired delayed recall, visuospatial tasks, and orientation to date. Cranial nerves, strength, sensation, reflexes, and gait normal. No tremor. Thyroid and skin normal.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Alzheimer Disease (cognitive decline).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Vascular dementia without completing a comprehensive diagnostic workup."
+      "\"Getting lost at 56 is just menopause.\" Brain fog in menopause does not cause getting lost on a familiar route or trouble with bills.",
+      "\"A low MoCA proves Alzheimer disease.\" Depression, poor sleep, alcohol, medicines, and thyroid or B12 problems can also lower the score.",
+      "\"A positive blood biomarker is enough.\" It supports the diagnosis only in a person with cognitive symptoms and must be read with the full evaluation.",
+      "\"Donepezil stops the disease.\" It gives modest help with symptoms and does not slow the disease."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Getting lost while driving."
+      "Letting her drive home after she got lost on a familiar route.",
+      "Naming Alzheimer disease or starting donepezil from the MoCA score alone.",
+      "Giving donepezil without checking for a slow pulse, heart block, fainting, or beta-blocker use.",
+      "Prescribing a sedative, an antihistamine such as diphenhydramine, or another anticholinergic drug, which worsens confusion."
     ],
     "management_principles": [
-      "Perform a cognitive-decline evaluation and address driving/home safety; consider disease-specific medication only after establishing the diagnosis and stage",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "No driving from today, with a formal driving evaluation.",
+      "CBC, metabolic panel, TSH, B12, HIV and syphilis tests, and a brain MRI.",
+      "Urgent referral to Neurology or a memory clinic because of onset before 65.",
+      "Stove, medicine, and money safety at home, with her husband's help.",
+      "Legal and care planning now, and review of both in 2-4 weeks."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A rapid decline over weeks, seizures, or new gait or focal signs need urgent hospital evaluation.",
+      "Lecanemab and donanemab require confirmed amyloid, mild disease, APOE testing, and repeated MRI scans for brain swelling and bleeding. Blood thinners raise the bleeding risk.",
+      "Memantine is for moderate to severe Alzheimer disease, not for her current stage."
     ],
     "source_refs": [
       {
@@ -67,18 +69,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of memory loss, getting lost driving, MoCA score 17/30. HPI: Alzheimer disease.",
-    "objective": "MoCA score 17/30 (below normal cutoff), normal vital signs and general physical exam, no focal neurological deficits.",
-    "assessment": "Cognitive impairment with unsafe driving; evaluate for Alzheimer disease and alternative or reversible causes.",
-    "plan": "Address immediate driving and home-safety concerns and involve family/support services as appropriate. Evaluate functional decline, mood, medications, CBC/metabolic testing, thyroid and B12 status, and obtain structural neuroimaging when indicated. Consider a cholinesterase inhibitor after an Alzheimer diagnosis is established; reserve memantine for appropriate disease stage."
+    "subjective": "56-year-old woman with 6-8 months of slowly worsening memory loss, repeated questions, word-finding trouble, and difficulty with bills and recipes. Got lost for nearly an hour last week on a familiar route. Left a pan on the stove twice this month. Washes and dresses herself. No hallucinations, fluctuation, falls, gait or bladder change, or low mood. No medicines, very little alcohol. Maternal grandmother had dementia in her late eighties. She blames menopause and wants blood tests and a drug to sharpen her memory. Her husband is in the lobby.",
+    "objective": "Vital signs normal, HR 72. MoCA 17/30, with impaired delayed recall, visuospatial tasks, and orientation to date. Cranial nerves, strength, sensation, reflexes, and gait normal. No tremor. Thyroid and skin normal.",
+    "assessment": "Probable major neurocognitive disorder (dementia), because memory loss now affects driving, bills, and cooking. Onset before 65 with early memory loss suggests young-onset Alzheimer disease, but MoCA does not prove it. Still to exclude: vascular dementia, frontotemporal dementia, depression, thyroid disease, vitamin B12 deficiency, sleep apnea, and a brain lesion. She is not safe to drive now.",
+    "plan": "1. She must stop driving today. Her husband drives her home. Arrange a formal driving evaluation, and follow state law on reporting, which differs between states. 2. With her permission, ask her husband about memory, behavior, daily tasks, and safety, using a short informant questionnaire. Screen for depression, hearing loss, and sleep apnea. 3. Blood tests: CBC, metabolic panel, TSH, and vitamin B12. Add HIV and syphilis tests because she is young. Order a brain MRI without contrast. 4. Refer urgently to Neurology or a memory clinic because she is under 65. The specialist decides on a p-tau217 blood test, spinal fluid test, or amyloid PET scan to look for Alzheimer disease. 5. Answer her request honestly: blood tests are useful, but no pill clears the mind, and hormones do not treat this. Do not start a memory drug before the diagnosis. 6. If Alzheimer disease is confirmed, options are donepezil 5 mg at night, raised to 10 mg after 4-6 weeks, or lecanemab or donanemab for mild disease with proven amyloid. Check pulse and ECG before donepezil. It can cause a slow pulse, fainting, nausea, and diarrhea. 7. Home safety: cook only with someone present, automatic stove shutoff, pill box, husband in charge of bills, and a medical ID bracelet. 8. Talk about work changes and leave. Advise choosing a health care proxy and a financial power of attorney now, while she can decide. 9. Give her and her husband the contact for the Alzheimer's Association. Review both in 2-4 weeks with the results. 10. Emergency care for sudden confusion, weakness, trouble speaking, a seizure, or a rapid decline over days."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Alzheimer Disease cognitive",
-    "Select appropriate diagnostic workup for Alzheimer Disease cognitive",
-    "Implement evidence-based management plan: diagnostic evaluation, immediate safety planning, and stage-appropriate treatment"
+    "Take a cognitive history from the patient and her husband that covers onset, daily function, mood, safety, and driving",
+    "Explain what a low MoCA score does and does not mean, and which causes still have to be excluded",
+    "Tell her with empathy to stop driving today, and plan tests, urgent referral, home safety, and follow-up"
   ],
   "teaching": {
-    "diagnosis": "Alzheimer Disease (cognitive decline)",
+    "diagnosis": "Suspected Alzheimer Disease (young-onset dementia)",
     "one_liner": "Progressive memory loss, getting lost while driving, and a low MoCA score indicate cognitive impairment requiring diagnostic evaluation and immediate safety planning.",
     "differentials": [
       "Vascular dementia",
@@ -122,6 +124,181 @@
         "domains": [
           "concerns"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I've been forgetting things lately, and the other day I got completely lost while driving home, which really frightened me.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Yes, my husband is waiting in the lobby, and he is very willing to speak with you about what he has noticed.",
+        "topic": "Speaking with family"
+      },
+      {
+        "answer": "It started about six to eight months ago and has been gradually and steadily getting worse.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "I misplace everyday items like my purse and car keys, and my husband says I keep asking the same questions over and over.",
+        "topic": "Specific memory lapses"
+      },
+      {
+        "answer": "Last week, I took a wrong turn on a route I've driven for ten years and could not find my way home for nearly an hour.",
+        "topic": "Getting lost while driving"
+      },
+      {
+        "answer": "Sometimes I struggle to find common words in conversation, and balancing our monthly bills has become very confusing for me.",
+        "topic": "Other cognitive difficulties"
+      },
+      {
+        "answer": "I can still shower and dress myself, but preparing familiar multi-step recipes has become quite overwhelming.",
+        "topic": "Daily functioning and chores"
+      },
+      {
+        "answer": "No, my memory is consistently fuzzy throughout the day rather than shifting between clear and confused moments.",
+        "topic": "Fluctuation and alertness"
+      },
+      {
+        "answer": "No, I haven't seen or heard anything that isn't there, and I don't feel suspicious of anyone.",
+        "topic": "Hallucinations and behavioral changes"
+      },
+      {
+        "answer": "I've been feeling quite worn out with some general fatigue, but I don't feel depressed and I sleep fine.",
+        "topic": "Mood and fatigue"
+      },
+      {
+        "answer": "No, my walking is steady without any dragging or stumbling, and my bladder control is completely fine.",
+        "topic": "Gait and urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't bumped my head or had any falls, and I haven't had any new headaches.",
+        "topic": "Head trauma and headaches"
+      },
+      {
+        "answer": "No, I have not had any weakness or numbness in my arms or legs, and my speech has not been slurred.",
+        "topic": "Weakness and numbness"
+      },
+      {
+        "answer": "No, I haven't experienced cold intolerance, unusual weight gain, constipation, or tingling in my fingers.",
+        "topic": "Thyroid and systemic symptoms"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, cough, or pain when I pass urine.",
+        "topic": "Fever and infectious symptoms"
+      },
+      {
+        "answer": "Twice this month I left a pan on the stove and my husband smelled the smoke. He has started to handle the bills. We don't keep any guns at home.",
+        "topic": "Safety concerns"
+      },
+      {
+        "answer": "I thought this terrible forgetfulness was just severe brain fog from menopause and being so run-down, but it keeps getting worse.",
+        "topic": "Ideas about the cause"
+      },
+      {
+        "answer": "I'm terrified that I might lose my driver's license and end up having to step down from my job if I can't even find my way home.",
+        "topic": "Concerns and worries"
+      },
+      {
+        "answer": "I was hoping you could check my blood for hormone or vitamin deficiencies and give me something to clear my head and sharpen my memory.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I have always been healthy and have never been diagnosed with high blood pressure, diabetes, high cholesterol, or a stroke.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions in the past.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, sleeping pills, or regular over-the-counter drugs.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not have any known allergies to medications or foods.",
+        "topic": "Drug and food allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have an occasional glass of wine at social dinners, maybe once or twice a month at most.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work part-time as an administrative clerk and live in an apartment with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "I went through menopause about five years ago and have not had any vaginal bleeding since then.",
+        "topic": "Menstrual and gynecologic history"
+      },
+      {
+        "answer": "My maternal grandmother had dementia in her late eighties, but neither of my parents had memory problems or strokes.",
+        "topic": "Family history of dementia"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/78 mmHg, heart rate 72 bpm, respiratory rate 14/min, temperature 36.6°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and cooperative; Montreal Cognitive Assessment score is 17/30 with notable impairments in delayed recall, visuospatial drawing, and date orientation.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with normal pupillary light reflexes and full extraocular movements.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone throughout; motor strength 5/5 in all four extremities without cogwheel rigidity.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal and symmetric sensation to light touch and pinprick throughout all extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes 2+ bilaterally at biceps, patellar, and Achilles tendons; plantar responses are flexor bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal stride length, balance, and arm swing without shuffling; finger-to-nose and Romberg tests are normal.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No resting tremor, action tremor, or facial masking observed.",
+        "maneuver": "tremor_observation",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and dry with normal texture; no coarse hair, dry patches, or myxedema noted.",
+        "maneuver": "skin_exam",
+        "response": "none"
       }
     ]
   }

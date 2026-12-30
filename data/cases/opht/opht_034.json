@@ -7,56 +7,57 @@
   "age": 44,
   "gender": "female",
   "chief_complaint": "excruciating eye pain, steamy cornea, fixed oval pupil",
-  "hpi_details": "A 44-year-old female presents to the clinic with excruciating eye pain, steamy cornea, fixed oval pupil. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to aacg",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
-  "pmh": "Unremarkable",
+  "hpi_details": "44F with sudden, severe, throbbing pain (9/10) deep in the right eye that began 3 hours ago while she watched a movie in a dark room and has become worse. The right eye is red and its vision very hazy, with rainbow rings around lights. Headache over the right brow and temple, light sensitivity, nausea, and one episode of vomiting. No injury, contact lenses, pus, or itching. She has never had eye disease, takes no drugs, and has no asthma. A maternal aunt had glaucoma in her fifties.",
+  "ideas": "She thinks a severe complicated migraine or an intense sinus blockage has created dangerous pressure behind her eyeball.",
+  "concerns": "She is worried that her eyeball will literally burst from the agonizing pressure and leave her permanently blind.",
+  "expectations": "She hopes to receive emergency pain relief and medication to immediately release the unbearable pressure in her eye.",
+  "pmh": "No chronic illness; no asthma, hypertension, or diabetes; no surgery, no earlier eye disease. Maternal aunt had glaucoma in her fifties",
   "medications": "None",
-  "social_hx": "Non-smoker, social drinker",
+  "social_hx": "Office administrator, lives with her husband; never smoked; an occasional glass of wine",
   "investigation_events": [{
     "id": "stat_angle_closure_assessment",
     "title": "Emergency intraocular pressure and angle assessment",
     "order_terms": ["intraocular pressure", "IOP", "Tonopen", "applanation", "gonioscopy"],
     "availability_message": "Emergency pressure and gonioscopy results are now available. Pressure-lowering therapy and ophthalmology assessment should proceed immediately.",
     "results": [
-      {"id": "iop", "test": "Intraocular pressure, affected eye", "value": "58", "unit": "mmHg", "reference_range": "10-21", "flag": "critical"},
-      {"id": "gonioscopy", "test": "Gonioscopy", "value": "Closed iridocorneal angle throughout 360 degrees in the affected eye", "flag": "critical"}
+      {"id": "iop", "test": "Intraocular pressure, right eye", "value": "58", "unit": "mmHg", "reference_range": "10-21", "flag": "critical"},
+      {"id": "gonioscopy", "test": "Gonioscopy", "value": "Closed iridocorneal angle throughout 360 degrees in the right eye", "flag": "critical"}
     ]
   }],
   "clinical_knowledge": {
     "topic": "Acute angle-closure glaucoma evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute angle-closure glaucoma is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "This is an ophthalmic emergency: immediately lower intraocular pressure with appropriate topical agents and systemic acetazolamide when not contraindicated, obtain urgent ophthalmology involvement, and arrange definitive laser peripheral iridotomy once the cornea permits.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "The iris blocks the drainage angle, fluid builds up, and the pressure rises within hours. The pressure cuts the blood flow to the optic nerve.",
+      "Dim light, stress, and drugs that dilate the pupil can set it off in an eye with a narrow angle.",
+      "Drops and acetazolamide only win time. The laser hole in the iris removes the block, and the other eye needs it as well."
     ],
     "diagnostic_clues": [
       "Chief Complaint: excruciating eye pain, steamy cornea, fixed oval pupil",
-      "Key HPI features: A 44-year-old female presents to the clinic with excruciating eye pain, steamy cornea, fixed oval pupil. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Acute Angle-Closure Glaucoma.",
-      "Relevant background/PMH: Unremarkable"
+      "Key HPI features: 44F with sudden, severe, throbbing pain (9/10) deep in the right eye that began 3 hours ago while she watched a movie in a dark room and has become worse. The right eye is red and its vision very hazy, with rainbow rings around lights. Headache over the right brow and temple, light sensitivity, nausea, and one episode of vomiting. No injury, contact lenses, pus, or itching. She has never had eye disease, takes no drugs, and has no asthma. A maternal aunt had glaucoma in her fifties.",
+      "Objective/Exam findings: BP 132/84, HR 88, SpO2 99%, temperature 36.7 C. In severe pain, shielding the eye. Right eye: counts fingers at 1 meter, steamy cornea, fixed mid-dilated vertically oval pupil, intense ciliary redness, rock-hard to gentle touch. Left eye unremarkable. Eye movements full. No sinus tenderness, rash, or neck stiffness. When measured: right intraocular pressure 58 mmHg (10-21); gonioscopy shows the right angle closed all around.",
+      "Relevant background/PMH: No chronic illness; no asthma, hypertension, or diabetes; no surgery, no earlier eye disease. Maternal aunt had glaucoma in her fifties"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute angle-closure glaucoma.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Anterior uveitis without completing a comprehensive diagnostic workup."
+      "'Headache with vomiting and a red eye is a migraine.' Look at the pupil, the cornea, and the pressure first.",
+      "'Pilocarpine is the first drop to give.' It does not work while the pressure is very high.",
+      "'When the pain is gone, the attack is over.' The angle can close again until the iridotomy is done."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rock-hard globe."
+      "Waiting for a specialist before giving the first pressure-lowering drugs.",
+      "Giving timolol to a patient with asthma, heart block, or a slow pulse, or acetazolamide in severe kidney disease.",
+      "Dilating the pupil to look at the fundus, or covering the eye.",
+      "Sending her home with migraine or sinus tablets."
     ],
     "management_principles": [
-      "Treat as an emergency with IOP-lowering therapy while arranging immediate ophthalmology assessment and definitive laser peripheral iridotomy",
-      "Counsel patient"
+      "Ophthalmology at once; flat on the back; no patch, no dilating drops.",
+      "Right eye: timolol 0.5% and brimonidine 0.2%, one drop each; acetazolamide 500 mg IV after the safety questions.",
+      "Pilocarpine 2% only when the pressure is below about 40 mmHg; mannitol if it does not fall.",
+      "Treat pain and vomiting; measure pressure every 30-60 minutes.",
+      "Laser iridotomy in the right eye when the cornea is clear and in the left eye as prevention."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Angle closure in both eyes in a patient who started topiramate: stop the drug; pilocarpine and iridotomy do not help.",
+      "A diabetic patient with new vessels on the iris has neovascular glaucoma and needs a different treatment."
     ],
     "source_refs": [
       {
@@ -66,28 +67,31 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: excruciating eye pain, steamy cornea, fixed oval pupil\n\nA 44-year-old female presents to the clinic with excruciating eye pain, steamy cornea, fixed oval pupil. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Acute Angle-Closure Glaucoma.",
-    "assessment": "Condition highly suspicious for Acute Angle-Closure Glaucoma.",
-    "plan": "Treat as an ophthalmic emergency. Start appropriate topical IOP-lowering therapy and systemic acetazolamide if not contraindicated while obtaining immediate ophthalmology assessment; arrange laser peripheral iridotomy once feasible. Assess the fellow eye for prophylactic treatment and provide safety-net advice."
+    "subjective": "44F with 3 hours of sudden severe pain in the right eye (9/10), hazy vision, colored halos, redness, light sensitivity, a headache over the right brow, nausea, and one vomit. Began in a dark living room. No injury, contact lenses, fever, or discharge. No drugs, no drug allergies, no asthma; not pregnant. Aunt with glaucoma. Thinks of a migraine or blocked sinuses; terrified that the eye will burst and that she will go blind; wants the pain and pressure relieved now.",
+    "objective": "BP 132/84, HR 88, SpO2 99%, temperature 36.7 C. In severe pain, shielding the eye. Right eye: counts fingers at 1 meter, steamy cornea, fixed mid-dilated vertically oval pupil, intense ciliary redness, rock-hard to gentle touch. Left eye unremarkable. Eye movements full. No sinus tenderness, rash, or neck stiffness. When measured: right intraocular pressure 58 mmHg (10-21); gonioscopy shows the right angle closed all around.",
+    "assessment": "Acute angle closure of the right eye with a pressure of 58 mmHg: a sight-threatening emergency. The oval mid-dilated pupil, steamy cornea, and halos separate it from uveitis (small pupil, usually low or normal pressure), conjunctivitis, and migraine. The dark room dilated the pupil and most likely set off the attack. She takes no drug that causes angle closure, but ask once more. The left eye probably has a narrow angle too. No reason against timolol or acetazolamide is known from the history.",
+    "plan": "1. Call the on-call ophthalmologist now. If you are in a clinic, send her by ambulance, but give the first drops before she leaves. Lay her flat on her back in a lit room, do not cover the eye, and give no dilating drops. 2. Ask quickly about asthma, COPD, heart block, slow heart rate, heart failure, kidney disease, kidney stones, and sulfa reactions. She reports no asthma, no illness, and no allergy, and her pulse is 88. Also ask about topiramate, sulfa drugs, cold remedies, and antihistamines. Topiramate causes a different, usually two-sided closure: stop it and use no pilocarpine and no iridotomy. 3. Right eye drops, a few minutes apart: timolol 0.5% one drop and brimonidine 0.2% one drop. No dorzolamide together with acetazolamide. 4. Acetazolamide 500 mg IV now, because she is vomiting; then 250 mg by mouth every 6 hours if ophthalmology wants it continued. Send creatinine and electrolytes and a pregnancy test, but do not wait for them. 5. Ondansetron 4 mg IV for vomiting, and IV pain relief such as morphine in small doses with monitoring. Avoid promethazine and scopolamine, which can dilate the pupil. 6. Pilocarpine 2%, one drop in the right eye, repeated after 15 minutes, only when the pressure has fallen below about 40 mmHg. At 58 mmHg the iris muscle does not respond. 7. Measure pressure and vision again every 30-60 minutes. If it is not clearly falling after about an hour, ophthalmology decides on mannitol 1 g/kg IV, not in heart failure or kidney failure. 8. Ophthalmologist: steroid drops, then laser peripheral iridotomy in the right eye as soon as the cornea is clear, and preventive iridotomy in the left eye. If the attack does not break, laser or surgery the same day; lens removal may follow. 9. Tell her: the eye will not burst. The fluid outflow is blocked, the pressure can harm the nerve within hours, and we are lowering it now. 10. Home only when ophthalmology is satisfied, with an eye visit the next day. Until both eyes are treated: no decongestants or sedating antihistamines, no long stay in the dark, and return at once for pain, halos, or blur in either eye. No driving until her vision has been checked. Her brothers, sisters, and parents should have their angles examined."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Angle-Closure Glaucoma",
-    "Select appropriate diagnostic workup for Acute Angle-Closure Glaucoma",
-    "Implement evidence-based management plan: STAT drops (Timolol/Brimonidine), IV Acetazolamide, urgent LPI"
+    "Recognize acute angle closure: sudden pain, halos, vomiting, steamy cornea, and a fixed mid-dilated pupil.",
+    "Give first treatment with doses and ask about asthma, heart block, kidney disease, and sulfa reactions first.",
+    "Explain why pilocarpine must wait and why both eyes need laser iridotomy.",
+    "Calm a terrified patient in short, clear sentences while treatment goes on."
   ],
   "teaching": {
     "diagnosis": "Acute angle-closure glaucoma",
-    "one_liner": "Patient with excruciating eye pain, a steamy/hazy cornea, and a fixed mid-dilated oval pupil.",
+    "one_liner": "44F with 3 hours of sudden severe pain in the right eye, halos, and vomiting; steamy cornea, fixed mid-dilated pupil, pressure 58 mmHg, closed angle.",
     "differentials": [
       "Anterior uveitis",
-      "Bacterial conjunctivitis",
-      "Migraine"
+      "Migraine or cluster headache",
+      "Bacterial keratitis",
+      "Drug-induced angle closure (topiramate)"
     ],
     "red_flags": [
-      "Rock-hard globe",
-      "Fixed mid-dilated pupil",
-      "Severe pain with nausea/vomiting"
+      "Rock-hard globe — very high eye pressure that damages the optic nerve within hours",
+      "Fixed mid-dilated pupil with a steamy cornea — acute angle closure",
+      "Severe eye pain with vomiting and halos — angle closure, not a migraine or stomach illness",
+      "Pain or halos in the other eye — it can close as well"
     ],
     "must_ask": [
       {
@@ -151,6 +155,212 @@
         "keywords": [
           "emergency IOP reduction"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/84",
+      "hr": 88,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "My right eye suddenly started hurting terribly, and my vision has gotten so cloudy that I can hardly see.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The pain came on suddenly about three hours ago while I was watching a movie at home, and it has gotten progressively worse.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "It is only affecting my right eye, and the deep ache shoots right into the side of my forehead.",
+        "topic": "Location and affected eye"
+      },
+      {
+        "answer": "It feels like an excruciating, throbbing pressure deep behind my eye, easily a nine out of ten.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Everything out of my right eye is extremely blurry and hazy, like looking through thick steam.",
+        "topic": "Visual changes"
+      },
+      {
+        "answer": "Yes, when I look at lamps or lights, I see bright rainbow-colored rings around them.",
+        "topic": "Halos around lights"
+      },
+      {
+        "answer": "The whole white of my right eye is red, especially in a ring right around the colored part.",
+        "topic": "Eye redness pattern"
+      },
+      {
+        "answer": "I feel sick to my stomach from how intense the pain is, and I threw up once shortly before coming in.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "I have a pounding headache concentrated right above my right brow and temple.",
+        "topic": "Headache and facial pain"
+      },
+      {
+        "answer": "Yes, turning on the lights makes my eye throb even harder, so I have to keep it shut.",
+        "topic": "Photophobia"
+      },
+      {
+        "answer": "My eye has been tearing up continuously with clear fluid, but there is no pus, crust, or stickiness.",
+        "topic": "Eye discharge and tearing"
+      },
+      {
+        "answer": "No, it does not itch at all, and there is no scratchy or sandy feeling.",
+        "topic": "Itching or foreign body sensation"
+      },
+      {
+        "answer": "My right eyelid feels heavy and swollen, but there are no painful lumps or crusts along the lashes.",
+        "topic": "Eyelid swelling or lumps"
+      },
+      {
+        "answer": "My vision is not doubled and moving my eye does not make it hurt worse, but the eye itself just constantly throbs.",
+        "topic": "Eye movement and double vision"
+      },
+      {
+        "answer": "It started while I was sitting in my dark living room watching television for a couple of hours.",
+        "topic": "Dim lighting trigger"
+      },
+      {
+        "answer": "No, I didn't get hit, nothing splashed into my eye, and I haven't been exposed to welding or dust.",
+        "topic": "Trauma or foreign body"
+      },
+      {
+        "answer": "I have never worn contact lenses; I just wear regular reading glasses.",
+        "topic": "Contact lens use"
+      },
+      {
+        "answer": "No, I haven't had a fever, chills, sore throat, or runny nose, though I do feel exhausted.",
+        "topic": "Fever or systemic infection"
+      },
+      {
+        "answer": "No, nobody at home or work has had conjunctivitis or red eyes.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I do not have asthma, seasonal allergies, or eczema.",
+        "topic": "Allergies or atopy"
+      },
+      {
+        "answer": "My eyes are usually fine, with no dry gritty feelings or dry mouth.",
+        "topic": "Dry eyes or screen strain"
+      },
+      {
+        "answer": "No morning back stiffness, aching joints, mouth sores, or chronic diarrhea.",
+        "topic": "Joint pain or autoimmune symptoms"
+      },
+      {
+        "answer": "No, I have never had shingles or cold sores, and there are no blisters on my face.",
+        "topic": "Forehead or facial blisters"
+      },
+      {
+        "answer": "No heavy coughing, heavy lifting, or straining before this happened.",
+        "topic": "Coughing or straining"
+      },
+      {
+        "answer": "I have never had any eye disease, eye surgery, or high eye pressure before.",
+        "topic": "Prior eye disease"
+      },
+      {
+        "answer": "I thought I was having the worst migraine of my life, or that a blocked sinus was putting all this pressure behind my eye.",
+        "topic": "Patient ideas and fears"
+      },
+      {
+        "answer": "I'm terrified that the pressure inside my eye is going to make it pop and that I'll be permanently blinded.",
+        "topic": "Patient main concerns"
+      },
+      {
+        "answer": "I need strong pain medicine immediately and whatever emergency treatment will bring this pressure down right now.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I do not have any chronic medical conditions, no high blood pressure or diabetes.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I am not taking any prescribed medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to any medicines.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I only have an occasional glass of wine when out with friends.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as an office administrator and live at home with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My maternal aunt was diagnosed with glaucoma in her fifties, but there is no other significant eye disease in the family.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "My last period was two weeks ago, my cycles are regular every 28 days, and there is no chance I am pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 132/84 mmHg, heart rate 88 beats/min, respiratory rate 16 breaths/min, temperature 36.7 °C, oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient appears acutely uncomfortable, sitting holding her right forehead with her eyes squinted, visibly distressed by bright light.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Right eye shows visual acuity reduced to finger counting at one meter, cloudy steamy cornea, vertically oval fixed mid-dilated pupil unreactive to light, and markedly elevated intraocular pressure with a rock-hard globe on gentle palpation; left eye exam is unremarkable.",
+        "maneuver": "eye_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Right eye exhibits intense circumcorneal ciliary injection and generalized conjunctival hyperemia without subconjunctival hemorrhage; left conjunctiva and sclera are clear and non-injected.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Extraocular movements are fully intact bilaterally without nystagmus or proptosis; the right pupil does not react to light shone into either eye, while the left pupil reacts normally to light in either eye.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness to palpation over the frontal or maxillary sinuses bilaterally.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No rash, vesicles, or lesions on the forehead, temple, or nasal tip.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable preauricular, submandibular, or anterior cervical lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full range of motion; Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

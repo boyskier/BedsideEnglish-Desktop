@@ -7,12 +7,12 @@
   "age": 55,
   "gender": "male",
   "chief_complaint": "high fever, shaking chills, and extreme fatigue 10 days after chemotherapy",
-  "hpi_details": "55M undergoing active chemotherapy for lymphoma presents with a temperature of 38.9C, shaking chills, and severe weakness that started this morning. Finished his last chemo cycle 10 days ago.",
+  "hpi_details": "55M undergoing active R-CHOP chemotherapy for non-Hodgkin lymphoma presents with a temperature of 38.9°C at home, shaking chills, and severe weakness that started suddenly about 6 hours ago. Finished his last chemo cycle 10 days ago. He has a chest port. No cough, urinary, abdominal, or skin symptoms. He has not taken any fever medicine.",
   "ideas": "knows he is at risk of infection due to low white blood cells",
   "concerns": "terrified of septic shock",
   "expectations": "wants immediate IV antibiotics",
   "pmh": "Non-Hodgkin Lymphoma (on R-CHOP chemotherapy)",
-  "medications": "None",
+  "medications": "R-CHOP chemotherapy at the cancer clinic (last cycle 10 days ago); no daily medicines at home",
   "social_hx": "Retired, non-smoker",
   "investigation_events": [
     {
@@ -56,10 +56,10 @@
   "clinical_knowledge": {
     "topic": "Neutropenic Fever (post-chemotherapy oncologic emergency) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Neutropenic Fever (post-chemotherapy oncologic emergency) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management follows an evidence-based diagnostic and therapeutic protocol for neutropenic fever (oncologic emergency) in post-chemotherapy nadir, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Neutropenic fever is an oral temperature of 38.3°C once, or 38.0°C for an hour, with a neutrophil count below 500/mcL or expected to fall below it.",
+      "The lowest count usually comes in the second week after chemotherapy. He is on day 10, so the timing alone is enough to start treatment.",
+      "Without neutrophils there may be no pus, redness, or infiltrate. A normal exam does not exclude serious infection.",
+      "The port and the lining of the gut are important sources of bacteria."
     ],
     "diagnostic_clues": [
       "Fever ≥38C with shaking chills during the expected post-chemotherapy neutrophil nadir window (10 days after last cycle)",
@@ -67,25 +67,28 @@
       "Severe weakness of acute onset without an obvious localizing source"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Neutropenic Fever (post-chemotherapy oncologic emergency).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Tumor fever (non-infectious) without completing a comprehensive diagnostic workup."
+      "\"Wait for the neutrophil count before antibiotics.\" The first dose is due within 60 minutes of triage.",
+      "\"Every patient needs vancomycin.\" It is added only for shock, line or skin infection, pneumonia, or gram-positive bacteria in cultures.",
+      "\"No cough or dysuria means tumor fever.\" Tumor fever is accepted only after infection has been excluded.",
+      "\"BP 115/75 means he can go home with pills.\" He looks ill with rigors and tachycardia, so he needs IV treatment in the hospital."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Any fever ≥38°C in a patient within the expected nadir window after chemotherapy — treat as neutropenic fever until proven otherwise."
+      "Delaying the first antibiotic dose for blood results, imaging, or transfer to a ward.",
+      "Taking a rectal temperature or doing a rectal exam.",
+      "Using an antibiotic that does not cover Pseudomonas, such as ceftriaxone alone.",
+      "Missing early septic shock because the blood pressure was normal at arrival."
     ],
     "management_principles": [
-      "Draw bilateral blood cultures, check STAT CBC with differential",
-      "Administer empiric antipseudomonal IV antibiotics (e.g., Cefepime or Piperacillin-Tazobactam) within 1 hour",
-      "Do not wait for neutrophil count results before starting antibiotics if neutropenic fever is suspected"
+      "Cefepime 2 g IV every 8 hours or piperacillin-tazobactam 4.5 g IV every 6 hours, first dose within 60 minutes.",
+      "Two blood culture sets, one from the port and one from an arm vein, before antibiotics if there is no delay.",
+      "Admission, frequent vital signs, lactate, and early sepsis treatment.",
+      "Vancomycin only for a clear reason; antifungal treatment for fever that lasts 4 to 7 days.",
+      "Prevention with G-CSF before the next cycle."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Selected well patients with a MASCC score of 21 or more may go home on ciprofloxacin plus amoxicillin-clavulanate after the first dose and at least 4 hours of observation, if they have help and live near the hospital.",
+      "With a severe penicillin allergy, use a regimen without penicillin and get Infectious Diseases or pharmacy advice. He has no allergy.",
+      "Cefepime can cause confusion or seizures if the dose is not reduced in kidney failure."
     ],
     "source_refs": [
       {
@@ -95,16 +98,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "55M on R-CHOP chemotherapy for lymphoma, last cycle 10 days ago, with acute-onset fever, shaking chills, and severe weakness since this morning.",
-    "objective": "Temperature 38.9C, tachycardic. No clear localizing source of infection on exam. Hemodynamically stable at present.",
-    "assessment": "Neutropenic fever, an oncologic emergency, in the post-chemotherapy nadir window.",
-    "plan": "Draw bilateral blood cultures, check STAT CBC with differential. Administer empiric antipseudomonal IV antibiotics (e.g., Cefepime or Piperacillin-Tazobactam) within 1 hour without waiting for neutrophil count results. Admit for monitoring and oncology/hematology consultation."
+    "subjective": "55M on R-CHOP for non-Hodgkin lymphoma diagnosed 3 months ago, last cycle 10 days ago. Sudden fever of 38.9°C, violent chills, and weakness for 6 hours; can barely get out of bed. Lightheaded, not confused. No cough, sore throat, dyspnea, urinary symptoms, abdominal pain, diarrhea, rash, or sick contacts. Has a chest port. Took no antipyretic. No daily medicines, no drug allergies. Never smoked, no alcohol. Lives with his wife. Terrified of septic shock and expects immediate IV antibiotics.",
+    "objective": "Temperature 38.9°C, BP 115/75, HR 108, RR 18, SpO2 98% on room air. Alert, acutely ill, shivering. Mouth, ears, neck, lungs, heart, and abdomen normal apart from tachycardia. No flank tenderness, no neck stiffness. Port site on the right upper chest clean, no rash. STAT blood count: white cells 0.7 x10^3/mcL, absolute neutrophil count 0.2 x10^3/mcL (both critical).",
+    "assessment": "Neutropenic fever 10 days after R-CHOP: temperature 38.9°C with an absolute neutrophil count of 200/mcL. No source on exam, which is common because too few neutrophils are left to make pus or redness. Possible sources are gut bacteria and the port. No shock now, but he is ill and tachycardic with rigors, so he is high risk and at risk of sepsis. DDx: tumor fever and drug fever, considered only after infection is excluded.",
+    "plan": "1. Start the first antibiotic dose within 60 minutes of triage. Do not wait for the blood count, cultures, or X-ray results. No drug allergy: cefepime 2 g IV every 8 hours, or piperacillin-tazobactam 4.5 g IV every 6 hours if an abdominal source is likely. Give the full first dose, then adjust to kidney function. 2. Before the first dose, if this causes no delay: two sets of blood cultures, one from the port and one from an arm vein. Also CBC with differential, creatinine, electrolytes, liver tests, lactate, urinalysis and urine culture, and a respiratory virus test. Chest X-ray, and CT if chest symptoms appear. 3. Do not add vancomycin routinely. Add it for low blood pressure, port or skin infection, pneumonia, or gram-positive bacteria in a culture. Stop it after 48 hours if cultures do not support it. 4. Check vital signs every 15 to 30 minutes at first. For low blood pressure, high lactate, or confusion: treat as sepsis with IV crystalloid, norepinephrine if BP stays low, broader antibiotics, and an ICU call at once. 5. Admit him today under Oncology or Hematology and phone his oncologist now. The MASCC and CISNE scores are for stable, well patients who may go home; he looks ill, so they must not be used to discharge him. 6. No rectal temperature, rectal exam, enema, or suppository. Strict hand hygiene. Acetaminophen for comfort only after the temperature is recorded; no NSAIDs because platelets may also be low. 7. Repeat cultures and exam daily while he has fever. If fever lasts 4 to 7 days without a cause, ask Infectious Diseases, get a chest CT, and start an antifungal drug. Discuss port removal for tunnel or pocket infection, Staphylococcus aureus, Pseudomonas, or Candida. 8. Oncology decides on G-CSF now; it is not routine once fever has started, but can be considered in high-risk patients. Before the next cycle, plan preventive pegfilgrastim or a dose change. Confirm his hepatitis B result, because rituximab can reactivate the virus. 9. Tell him: \"You did the right thing by coming straight in. The antibiotic is starting now, before all results are back.\" At discharge: thermometer at home, and come back at once for 38.0°C or higher, chills, or feeling faint."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Neutropenic Fever (oncologic emergency) in post-chemotherapy nadir.",
-    "Formulate prioritized differential diagnosis for high fever, shaking chills, and extreme fatigue 10 days after chemotherapy",
-    "Select appropriate laboratory and imaging studies for hematology & oncology",
-    "Implement evidence-based acute and long-term management strategies for Neutropenic Fever (oncologic emergency) in post-chemotherapy nadir."
+    "Recognize fever in the second week after chemotherapy as neutropenic fever until proven otherwise",
+    "Give a first antipseudomonal antibiotic dose within 60 minutes, without waiting for the neutrophil count",
+    "Take blood cultures from the port and an arm vein, and search for a hidden source without rectal exam or temperature",
+    "State when to add vancomycin, when to add an antifungal drug, and who may be treated at home"
   ],
   "teaching": {
     "diagnosis": "Neutropenic Fever (post-chemotherapy oncologic emergency)",
@@ -174,6 +177,190 @@
         "keywords": [
           "weakness"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "115/75",
+      "hr": 108,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.9
+    },
+    "history": [
+      {
+        "answer": "I had chemotherapy ten days ago, and since this morning I have developed a high fever and violent shaking chills.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started suddenly early this morning, about six hours ago, and it has stayed high without coming down.",
+        "topic": "Onset and duration of fever"
+      },
+      {
+        "answer": "When I checked at home it was 38.9 degrees, and my whole body was shaking with intense chills.",
+        "topic": "Fever pattern and shaking chills"
+      },
+      {
+        "answer": "I didn't take any fever reducers because my oncologist told me to go straight to the emergency room if I spiked a fever.",
+        "topic": "Antipyretic use and response"
+      },
+      {
+        "answer": "No, I don't have any cough, phlegm, sore throat, or shortness of breath.",
+        "topic": "Respiratory symptoms"
+      },
+      {
+        "answer": "No pain or burning when I urinate, no need to go more often, and no back or flank pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, I haven't had any stomach pain, nausea, vomiting, or diarrhea.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I feel lightheaded from the fever, but I don't have a severe headache, stiff neck, or confusion.",
+        "topic": "Neurological symptoms"
+      },
+      {
+        "answer": "No, I haven't noticed any rashes, bug bites, dark scabs, or joint aches.",
+        "topic": "Skin rash and insect bites"
+      },
+      {
+        "answer": "I had night sweats and lost a little weight before starting chemo, but nothing like that over the past few weeks.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "No, I haven't noticed any new lumps or tender swelling in my neck, armpits, or groin.",
+        "topic": "Lymph node swelling"
+      },
+      {
+        "answer": "No, I haven't traveled anywhere, haven't spent time outdoors or in the woods, and haven't been around animals.",
+        "topic": "Travel and outdoor exposure"
+      },
+      {
+        "answer": "No, my wife is healthy and no one I've been in contact with has been sick.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I am being treated for non-Hodgkin lymphoma with R-CHOP chemotherapy, and I finished my last cycle ten days ago.",
+        "topic": "Cancer and chemotherapy regimen"
+      },
+      {
+        "answer": "No history of heart valve issues or heart disease, and I haven't had any dental work done recently.",
+        "topic": "Heart conditions and dental procedures"
+      },
+      {
+        "answer": "No, I haven't started any new medications or changed anything recently.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I have only been with my wife, and I have never used injection drugs.",
+        "topic": "Sexual history and illicit drugs"
+      },
+      {
+        "answer": "I've felt completely wiped out since this morning, so weak that I could barely get out of bed.",
+        "topic": "Functional status"
+      },
+      {
+        "answer": "I know chemotherapy drops my white blood cells around ten days after treatment, so I suspect my body caught an infection.",
+        "topic": "Ideas about symptoms"
+      },
+      {
+        "answer": "I am terrified that this could quickly turn into septic shock.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I came right in because my care team told me I would need immediate IV antibiotics if I got a fever.",
+        "topic": "Expectations of care"
+      },
+      {
+        "answer": "I was diagnosed with non-Hodgkin lymphoma about three months ago, but otherwise I have had no major medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had major surgery, just the minor procedure to put in my chemo port on my chest.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any regular daily pills or supplements at home, just the treatments they give me at the cancer clinic.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any known drug allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I don't drink any alcohol.",
+        "topic": "Alcohol history"
+      },
+      {
+        "answer": "I am retired and live at home with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure, but there is no history of lymphoma or other blood cancers in my family.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Alert but appears acutely ill, fatigued, and shivering under blankets.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 115/75 mmHg, heart rate 108 beats/min, respiratory rate 18 breaths/min, temperature 38.9°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is moist without erythema, ulcerations, or tonsillar exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Both tympanic membranes are clear without erythema, bulging, or effusion.",
+        "maneuver": "ear_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical or supraclavicular lymphadenopathy or tenderness.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with no crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic with regular rhythm, normal heart sounds, and no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without guarding or rebound tenderness.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Chemotherapy port site on right upper chest is clean without erythema, swelling, or discharge; no rash, eschar, or petechiae elsewhere.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

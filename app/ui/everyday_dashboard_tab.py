@@ -25,6 +25,12 @@ _FEATURE_CARDS = [
     ("listening", "dash_everyday.card_listening", "🎧", "Listening Lab",
      "dash_everyday.card_listening_desc",
      "Train your ear on accents, pace, and natural connected speech."),
+    # Free Talk sits between Listening Lab and the Lounge, as on Android's
+    # Everyday home; the description is the panel's own intro line.
+    ("free_talk", "tab.free_talk", "🗣", "Free Talk",
+     "free_talk.intro",
+     "Talk about anything you like. Your partner keeps every reply to one short line, "
+     "so you do most of the talking."),
     ("lounge", "dash_everyday.card_lounge", "☕", "Free English Lounge",
      "dash_everyday.card_lounge_desc",
      "Open-ended small talk with no case to follow."),
@@ -65,7 +71,14 @@ class EverydayDashboardTab:
 
     def _build_ui(self) -> None:
         p = theme.PALETTE
-        shell = tk.Frame(self.frame, bg=p["bg"])
+        # Scrolls rather than clips: with the Free Talk card the list no longer
+        # fits a default-height window (the last cards and the "Change practice
+        # experience" button were cut off below the fold).
+        from app.ui.widgets import ScrollableFrame
+        self._scroll = ScrollableFrame(self.frame, bg=p["bg"])
+        self._scroll.pack(fill=tk.BOTH, expand=True)
+        shell = tk.Frame(self._scroll.scrollable_frame, bg=p["bg"])
+        self._shell = shell
         shell.pack(fill=tk.BOTH, expand=True, padx=16, pady=14)
 
         tk.Label(shell, text=t("dash_everyday.title", "Everyday English"),

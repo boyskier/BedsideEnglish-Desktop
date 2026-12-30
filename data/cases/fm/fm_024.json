@@ -50,36 +50,40 @@
   "clinical_knowledge": {
     "topic": "Acute Cystitis (UTI) in a male evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Cystitis (UTI) in a male is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes investigating for a predisposing structural or sexually transmitted cause before treating a UTI in a young male as routine, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Bladder infection is uncommon in young men, so always look for urethritis, prostatitis, and a problem with bladder emptying.",
+      "Positive nitrite with leukocyte esterase strongly suggests a bacterial bladder infection. Chlamydia and gonorrhea do not make nitrite positive.",
+      "Every man with a suspected urinary infection needs a urine culture before antibiotics.",
+      "A 7-day course is enough for a man without fever. Prostatitis needs a longer course."
     ],
     "diagnostic_clues": [
       "Chief Complaint: acute burning urination and urinary frequency without fever or flank pain",
       "Key HPI features: 26M presents with 3 days of burning pain during urination and needing to urinate frequently. Denies fever, back pain, or penile discharge.",
-      "Objective/Exam findings: Afebrile with normal vital signs; genital exam to check for urethral discharge or tenderness; no costovertebral angle tenderness.",
+      "Objective/Exam findings: Afebrile (36.7 C), BP 118/76, HR 72. Mild suprapubic tenderness, bladder not distended. No costovertebral angle tenderness. No urethral discharge, penile lesions, or testicular tenderness. Prostate smooth and non-tender. Urine dipstick: leukocyte esterase 2+, nitrite positive.",
       "Relevant background/PMH: No prior history"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Cystitis (UTI) in a male.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Sexually transmitted urethritis (Chlamydia/Gonorrhea) without completing a comprehensive diagnostic workup."
+      "\"No discharge means no STI.\" Chlamydia often causes only burning or no symptoms, so test after unprotected sex.",
+      "\"Every man with one bladder infection needs a scan and cystoscopy.\" A young man who recovers quickly from a single infection does not.",
+      "\"My partner feels fine, so it cannot be an STI.\" Most women with chlamydia have no symptoms.",
+      "\"A 3-day course is enough.\" That is for uncomplicated infection in women. Men need 7 days."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever or flank pain — suggests ascending infection or prostatitis."
+      "Using nitrofurantoin when fever or a tender prostate suggests prostatitis or pyelonephritis. It does not reach enough drug levels in tissue.",
+      "Giving antibiotics before the urine culture and STI samples are collected.",
+      "Leaving out the sexual history, so that chlamydia or gonorrhea is missed and the partner is not treated.",
+      "Massaging the prostate when acute prostatitis is suspected. This can spread bacteria into the blood."
     ],
     "management_principles": [
-      "Check urine dipstick and culture",
-      "Screen for STIs (Chlamydia/Gonorrhea PCR)"
+      "Urinalysis and urine culture, and NAAT for chlamydia and gonorrhea on first-stream urine, before antibiotics.",
+      "Trimethoprim-sulfamethoxazole 160/800 mg twice a day for 7 days. Nitrofurantoin 100 mg twice a day for 7 days is the alternative only without signs of prostatitis.",
+      "Treat an STI only if the test is positive or if discharge appears, and treat the partner. No sex until the results are negative or both have finished treatment (7 days after an injection).",
+      "Call with results in 2-3 days. Same-day visit for fever, flank pain, perineal pain, or no urine."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Fever, chills, perineal pain, or a tender prostate means acute prostatitis. Use an antibiotic that enters the prostate, for a longer course.",
+      "Fever with flank pain or vomiting means pyelonephritis and may need hospital care.",
+      "A painful swollen testicle is an emergency: exclude torsion at once, then think of epididymitis.",
+      "Recurrent infection, stones, weak stream, or blood that stays in the urine calls for imaging and Urology."
     ],
     "source_refs": [
       {
@@ -89,16 +93,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Acute Cystitis (UTI) in a male host, requiring investigation for predisposing factors or STI. acute burning urination and urinary frequency without fever or flank pain. 26M presents with 3 days of burning pain during urination and needing to urinate frequently. Denies fever, back pain, or penile discharge.",
-    "objective": "Afebrile, vital signs normal. No urethral discharge on exam, no costovertebral angle tenderness.",
-    "assessment": "Acute cystitis (UTI) in a young male; warrants investigation for a predisposing cause or STI given the atypical demographic.",
-    "plan": "Obtain urinalysis and urine culture before antibiotics and evaluate for urethritis/STIs and predisposing factors. Select empiric treatment based on local resistance patterns, renal function, allergy history, and culture results; avoid nitrofurantoin when prostatitis is suspected because it has poor prostatic penetration. Reassess promptly for fever, flank pain, pelvic/perineal pain, or treatment failure."
+    "subjective": "26M graduate student with 3 days of burning on urination, urgency, urination every 1-2 hours, and waking twice at night. Urine is cloudy with a strong smell. Dull ache above the pubic bone. No fever, flank pain, discharge, penile lesions, testicular pain, perineal pain, visible blood, or weak stream. No earlier infection, stones, catheter, or diabetes. One female partner without symptoms; unprotected sex 2 weeks ago. Drinks little and holds his urine while studying. No medicines or allergies. Suspects a bladder infection, fears spread to his kidneys or an STI, and wants a urine test and antibiotics.",
+    "objective": "Afebrile (36.7 C), BP 118/76, HR 72. Mild suprapubic tenderness, bladder not distended. No costovertebral angle tenderness. No urethral discharge, penile lesions, or testicular tenderness. Prostate smooth and non-tender. Urine dipstick: leukocyte esterase 2+, nitrite positive.",
+    "assessment": "Acute bacterial cystitis in a young man. Positive nitrite, suprapubic pain, and cloudy urine support bladder infection. No fever, flank pain, or prostate tenderness, so pyelonephritis and prostatitis are unlikely. Chlamydia or gonorrhea is still possible after unprotected sex 2 weeks ago, even without discharge, and needs a test. No sign of blockage or another predisposing cause.",
+    "plan": "1. Send a urine culture before the first tablet. Culture is needed in every man with a urinary infection. 2. Test the first part of the urine stream for chlamydia and gonorrhea (NAAT), collected before the midstream sample. Offer blood tests for HIV and syphilis. 3. Start trimethoprim-sulfamethoxazole 160/800 mg twice a day for 7 days today. He has no allergy, takes no other medicines, and has no known kidney disease. If local E. coli resistance is above 20%, use nitrofurantoin 100 mg twice a day for 7 days, which is suitable only because his prostate is not tender and he has no fever. 4. Tell him to finish the course, drink water through the day, protect his skin from the sun, and stop the tablets and call for a rash or mouth sores. 5. Do not treat for an STI yet. If chlamydia is positive, give doxycycline 100 mg twice a day for 7 days. If gonorrhea is positive, give ceftriaxone 500 mg once by injection. His partner then needs treatment too. No sex until the results are back. If he is treated, no sex until the 7-day course is finished, or 7 days after the injection, and until his partner is treated. 6. Call him in 2-3 days with the culture and STI results. Change the antibiotic if the germ is resistant. If symptoms continue and the culture is negative, think of urethritis or prostatitis. 7. Answer his fears: spread to the kidneys is unlikely with treatment, and a positive nitrite points to a common bladder infection. Holding urine and drinking little may add to the risk, so he should drink regularly and take bathroom breaks. 8. He must come the same day for fever, chills, flank pain, vomiting, or pain between the legs, and go to the emergency department at once for a painful or swollen testicle or if he cannot urinate. 9. One infection that clears quickly needs no imaging. Refer to Urology with kidney ultrasound if infection returns, blood stays in the urine, his stream is weak, or he gets pyelonephritis."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Acute Cystitis (UTI) in a male host, requiring investigation for predisposing factors or STI.",
-    "Formulate prioritized differential diagnosis for acute burning urination and urinary frequency without fever or flank pain",
-    "Select appropriate laboratory and imaging studies for family medicine",
-    "Implement evidence-based acute and long-term management strategies for Acute Cystitis (UTI) in a male host, requiring investigation for predisposing factors or STI."
+    "Take a urinary history in a man that covers discharge, fever, flank and perineal pain, stream, stones, and earlier procedures",
+    "Take a respectful sexual history, and explain why STI tests are needed even without discharge",
+    "Tell cystitis, urethritis, prostatitis, and pyelonephritis apart with the history, prostate exam, dipstick, and culture",
+    "Prescribe a 7-day antibiotic course after culture, arrange follow-up of results, and know when Urology referral is needed"
   ],
   "teaching": {
     "diagnosis": "Acute Cystitis (UTI) in a male",
@@ -145,6 +149,189 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 16,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "It burns really badly when I pee, and I feel like I have to run to the bathroom all the time.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "This started about three days ago and has been pretty constant ever since.",
+        "topic": "Onset and duration"
+      },
+      {
+        "answer": "It's a sharp, burning stinging sensation right as the urine passes through.",
+        "topic": "Pain characteristics"
+      },
+      {
+        "answer": "The burning lasts throughout urination, but it feels most intense right near the end.",
+        "topic": "Timing during urination"
+      },
+      {
+        "answer": "I have to pee every hour or two, and when the urge hits, I have to rush to the bathroom immediately.",
+        "topic": "Urinary frequency and urgency"
+      },
+      {
+        "answer": "I have been waking up twice each night to use the bathroom for the past couple of nights.",
+        "topic": "Nocturia"
+      },
+      {
+        "answer": "My urine stream is normal once it starts, and I don't feel like urine is still trapped inside afterward.",
+        "topic": "Stream and emptying"
+      },
+      {
+        "answer": "No, I don't have trouble starting the stream or have to push to get it out.",
+        "topic": "Hesitancy or straining"
+      },
+      {
+        "answer": "It looks slightly cloudy and darker yellow, but I haven't seen any pink or red blood.",
+        "topic": "Urine color and hematuria"
+      },
+      {
+        "answer": "Yes, it definitely smells stronger and more foul than usual.",
+        "topic": "Urine odor"
+      },
+      {
+        "answer": "No, I haven't noticed any pus, fluid, or discharge coming from my penis.",
+        "topic": "Urethral discharge"
+      },
+      {
+        "answer": "No, there is no itching, sores, blisters, or rash anywhere on my penis.",
+        "topic": "Penile itching or lesions"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or night sweats at all.",
+        "topic": "Fever or chills"
+      },
+      {
+        "answer": "No, my back and sides don't hurt at all.",
+        "topic": "Flank or back pain"
+      },
+      {
+        "answer": "I have a dull, heavy ache right above my pubic bone, especially when my bladder gets full.",
+        "topic": "Lower abdominal pain"
+      },
+      {
+        "answer": "No, my stomach feels fine and I haven't had any nausea or vomiting.",
+        "topic": "Nausea or vomiting"
+      },
+      {
+        "answer": "No, my testicles aren't swollen, tender, or painful.",
+        "topic": "Scrotal or testicular pain"
+      },
+      {
+        "answer": "No, I don't have any aching between my legs or discomfort when sitting down.",
+        "topic": "Perineal or rectal pain"
+      },
+      {
+        "answer": "I've been studying long hours in the library, forgetting to drink water, and holding my urine for hours.",
+        "topic": "Fluid intake and holding urine"
+      },
+      {
+        "answer": "No, I have never had a urinary catheter or any camera or tube placed in my bladder.",
+        "topic": "Catheterization or urologic procedures"
+      },
+      {
+        "answer": "No, I have never had kidney stones, kidney infections, or urinary tract issues before.",
+        "topic": "History of stones or kidney disease"
+      },
+      {
+        "answer": "No, I don't have diabetes or any condition that weakens my immune system.",
+        "topic": "Diabetes and immune status"
+      },
+      {
+        "answer": "I have one female sexual partner. We usually use condoms, but we had unprotected intercourse about two weeks ago.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "She hasn't mentioned having any burning, frequency, or unusual discharge.",
+        "topic": "Partner symptoms"
+      },
+      {
+        "answer": "I think I might have developed a bladder infection or urinary tract infection from holding my urine so long.",
+        "topic": "Patient thoughts on cause"
+      },
+      {
+        "answer": "I'm worried this might spread up to my kidneys or turn out to be a sexually transmitted infection.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping to get a urine test done today and receive antibiotics if there is an infection.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or hospital admissions.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I am not taking any prescription drugs, over-the-counter medicines, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used vape products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I might have one or two beers on the weekend with friends, but that's all.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I am a graduate student living alone in an apartment near campus.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents are both healthy, and there is no family history of kidney or bladder problems.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient is alert, comfortable at rest, and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 118/76 mmHg, pulse 72 bpm, respiratory rate 16 breaths/min, temperature 36.7 C, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Mild tenderness to palpation in the suprapubic area without guarding or rebound tenderness; bladder is not distended.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Normal circumcised male genitalia without penile lesions, erythema, or urethral discharge; no scrotal swelling or tenderness.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone; prostate is smooth, non-tender, normal in size, and without bogginess.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
       }
     ]
   }

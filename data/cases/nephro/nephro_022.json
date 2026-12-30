@@ -6,20 +6,20 @@
   "patient_name": "Mrs. Lee",
   "age": 65,
   "gender": "female",
-  "chief_complaint": "generalized weakness, decreased urination, and nausea 4 days after severe diarrhea",
-  "hpi_details": "65F presents with severe exhaustion, nausea, and dark, sparse urine (oliguria) for the past 2 days. Had severe watery diarrhea 4 days ago after eating suspect seafood and could not keep fluids down.",
+  "chief_complaint": "generalized weakness, decreased urination, and nausea after 4 days of severe diarrhea",
+  "hpi_details": "65F has had severe watery diarrhea for 4 days, more than 10 times a day, starting after she ate raw seafood. She vomited twice, still feels sick, and can barely keep water down. For the last 2 days she has passed only a few spoonfuls of dark urine once or twice a day. She is exhausted and very thirsty. Her vision goes dark when she sits up or stands, her heart is racing, and her arms and legs feel heavy. She has kept taking lisinopril 20 mg every morning and ibuprofen 400 mg three times a day. No fever, flank pain, burning, bladder fullness, swelling, or confusion. No heart failure or earlier kidney disease.",
   "ideas": "thinks she has persistent stomach flu or dehydration",
   "concerns": "worried about permanent kidney damage",
   "expectations": "wants IV fluids to flush kidneys",
-  "pmh": "Hypertension, Osteoarthritis",
-  "medications": "Lisinopril 20mg daily, Ibuprofen 400mg TID (taken for joint pain)",
-  "social_hx": "Retired, non-smoker",
+  "pmh": "Hypertension for 10 years, osteoarthritis of both knees for 5 years, appendectomy at age 25",
+  "medications": "Lisinopril 20 mg daily, ibuprofen 400 mg three times daily for knee pain (both continued during the illness)",
+  "social_hx": "Retired teacher, lives with her husband. Never smoked.",
   "investigation_events": [
     {
       "id": "urgent_volume_depletion_aki_workup",
       "title": "Urgent volume depletion and kidney injury assessment",
       "order_terms": ["BMP", "basic metabolic panel", "renal function", "BUN", "creatinine", "urine sodium", "fractional excretion of sodium", "FeNa"],
-      "availability_message": "Urgent serum and urine renal indices are now available. Cautious IV rehydration should not be delayed in this clinically volume-depleted patient.",
+      "availability_message": "Urgent serum and urine renal indices are now available. IV rehydration, with repeated reassessment, should not be delayed in this clinically volume-depleted patient.",
       "results": [
         {"id": "bun", "test": "Blood urea nitrogen", "value": "55", "unit": "mg/dL", "reference_range": "7-20", "flag": "high"},
         {"id": "creatinine", "test": "Serum creatinine", "value": "2.8", "unit": "mg/dL", "reference_range": "0.6-1.1", "flag": "high", "note": "Baseline creatinine is 1.0 mg/dL."},
@@ -30,38 +30,39 @@
   "clinical_knowledge": {
     "topic": "Prerenal Acute Kidney Injury (volume depletion) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Prerenal Acute Kidney Injury (volume depletion) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management prioritizes immediately holding nephrotoxic and renin-angiotensin-blocking agents (ACE inhibitors, NSAIDs) that impair renal autoregulation during volume depletion, followed by cautious volume repletion guided by urine output and renal function trends.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Severe diarrhea lowers blood flow to the kidneys. The kidneys hold on to sodium, so FeNa is low (0.6% here) and the urine is dark and scant.",
+      "In dehydration the kidney needs prostaglandins to open the vessel entering the filter and angiotensin II to tighten the vessel leaving it. Ibuprofen blocks the first and lisinopril blocks the second, so filtration collapses.",
+      "If volume is restored early, creatinine usually falls within 1 to 3 days. If it does not, think of acute tubular necrosis."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: generalized weakness, decreased urination, and nausea 4 days after severe diarrhea",
-      "Key HPI features: 65F presents with severe exhaustion, nausea, and dark, sparse urine (oliguria) for the past 2 days. Had severe watery diarrhea 4 days ago after eating suspect seafood and could not keep fluids down.",
-      "Objective/Exam findings: Vitals: BP 98/62, HR 108, orthostatic drop of ~20 mmHg systolic on standing, afebrile. Dry mucous membranes, poor skin turgor. Labs: BUN 55 mg/dL, Creatinine 2.8 mg/dL (baseline 1.0), BUN:Cr ratio >20:1, FeNa <1%, urine sodium <20 mEq/L.",
-      "Relevant background/PMH: Hypertension, Osteoarthritis",
-      "Current medications: Lisinopril 20mg daily, Ibuprofen 400mg TID (taken for joint pain)"
+      "Chief Complaint: generalized weakness, decreased urination, and nausea after 4 days of severe diarrhea",
+      "Key HPI features: 65F has had severe watery diarrhea for 4 days, more than 10 times a day, starting after she ate raw seafood. She vomited twice, still feels sick, and can barely keep water down. For the last 2 days she has passed only a few spoonfuls of dark urine once or twice a day. She is exhausted and very thirsty. Her vision goes dark when she sits up or stands, her heart is racing, and her arms and legs feel heavy. She has kept taking lisinopril 20 mg every morning and ibuprofen 400 mg three times a day. No fever, flank pain, burning, bladder fullness, swelling, or confusion. No heart failure or earlier kidney disease.",
+      "Objective/Exam findings: BP 98/62 mmHg and HR 108/min lying, 78/50 mmHg and 126/min standing with lightheadedness. RR 18/min, temperature 36.7°C, SpO2 98% on room air. Lethargic but oriented. Very dry mouth, sunken eyes, poor skin turgor, flat neck veins. Lungs clear, no edema. Abdomen mildly tender without guarding, bladder not palpable. BUN 55 mg/dL, creatinine 2.8 mg/dL (baseline 1.0), BUN-to-creatinine ratio about 20, FeNa 0.6%, urine sodium <20 mEq/L.",
+      "Relevant background/PMH: Hypertension for 10 years, osteoarthritis of both knees for 5 years, appendectomy at age 25",
+      "Current medications: Lisinopril 20 mg daily, ibuprofen 400 mg three times daily for knee pain (both continued during the illness)"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Prerenal Acute Kidney Injury (volume depletion).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute tubular necrosis (if prerenal injury persists untreated) without completing a comprehensive diagnostic workup."
+      "\"Ibuprofen 400 mg is safe because it is sold over the counter.\" With lisinopril and dehydration it can cause kidney failure.",
+      "\"IV fluid flushes the kidneys clean.\" Fluid restores blood flow. Extra fluid after that only causes swelling and breathlessness.",
+      "\"She is 65, so give fluid very slowly.\" She has low BP and no heart failure. Giving too little fluid prolongs the injury."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Confusion or very low blood pressure — suggests more severe volume depletion."
+      "Continuing lisinopril or ibuprofen while she has diarrhea.",
+      "Not checking potassium and an ECG in a patient with kidney injury on an ACE inhibitor and an NSAID.",
+      "Treating low urine output with furosemide when the patient is dry.",
+      "Sending her home with ibuprofen for her knees again."
     ],
     "management_principles": [
-      "Check BUN, creatinine, electrolytes, and urine studies (FeNa, urine sodium) to confirm a prerenal etiology",
-      "Hold Lisinopril and Ibuprofen immediately",
-      "Administer cautious IV hydration"
+      "Give balanced crystalloid in 500 mL steps, with a check of BP, urine, and lungs after each one.",
+      "Hold lisinopril and ibuprofen immediately, and use acetaminophen for pain.",
+      "Check potassium, ECG, bicarbonate, urinalysis, and a bladder scan.",
+      "Test stool, including Vibrio culture, because of the raw seafood.",
+      "Teach sick-day rules, and recheck creatinine within 1 week and at 3 months."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "FeNa can mislead after a diuretic. Use fractional excretion of urea then; below 35% supports a pre-renal cause.",
+      "In heart failure or advanced kidney disease, use smaller steps such as 250 mL and check the lungs more often.",
+      "Raw seafood is dangerous for people with liver disease, because Vibrio can cause fatal sepsis. They need antibiotics early."
     ],
     "source_refs": [
       {
@@ -71,26 +72,29 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: generalized weakness, decreased urination, and nausea 4 days after severe diarrhea\n\n65F presents with severe exhaustion, nausea, and dark, sparse urine (oliguria) for the past 2 days. Had severe watery diarrhea 4 days ago after eating suspect seafood and could not keep fluids down.",
-    "objective": "Vitals: BP 98/62, HR 108, orthostatic drop of ~20 mmHg systolic on standing, afebrile. Dry mucous membranes, poor skin turgor. Labs: BUN 55 mg/dL, Creatinine 2.8 mg/dL (baseline 1.0), BUN:Cr ratio >20:1, FeNa <1%, urine sodium <20 mEq/L.",
-    "assessment": "Prerenal AKI due to severe volume depletion from watery diarrhea, exacerbated by continued Lisinopril and NSAID use, which impair renal autoregulation in the setting of hypovolemia.",
-    "plan": "Hold Lisinopril and Ibuprofen immediately. Administer cautious IV hydration. Monitor creatinine, BUN, and urine output. Refer to specialty team and provide comprehensive patient counseling."
+    "subjective": "65F with 4 days of watery diarrhea, more than 10 times a day, after raw seafood, with nausea and 2 episodes of vomiting. Two days of very little dark urine. Faint on sitting up, palpitations, heavy limbs. Kept taking lisinopril 20 mg daily and ibuprofen 400 mg three times daily. No fever, urinary symptoms, or swelling. No heart failure. No drug allergies.",
+    "objective": "BP 98/62 mmHg and HR 108/min lying, 78/50 mmHg and 126/min standing with lightheadedness. RR 18/min, temperature 36.7°C, SpO2 98% on room air. Lethargic but oriented. Very dry mouth, sunken eyes, poor skin turgor, flat neck veins. Lungs clear, no edema. Abdomen mildly tender without guarding, bladder not palpable. BUN 55 mg/dL, creatinine 2.8 mg/dL (baseline 1.0), BUN-to-creatinine ratio about 20, FeNa 0.6%, urine sodium <20 mEq/L.",
+    "assessment": "1. Pre-renal acute kidney injury from severe fluid loss: creatinine 2.8 mg/dL from a baseline of 1.0, FeNa 0.6%, urine sodium <20 mEq/L, and a systolic BP drop of 20 mmHg on standing. 2. Lisinopril and ibuprofen together removed the kidney's protection against low blood flow. 3. Potassium is unknown. Both drugs can raise it, and she has palpitations and heavy limbs. 4. Acute diarrhea after raw seafood: Vibrio, norovirus, and other infections are possible. No fever. 5. Acute tubular necrosis is possible if urine does not return after fluid. Obstruction is unlikely because the bladder is not palpable.",
+    "plan": "1. Start IV fluid at once: lactated Ringer's 500 mL over 15 minutes. Check BP, pulse, and lungs, and repeat until BP and perfusion improve. She will probably need 2 L or more. She has no heart failure, so do not underfill her. Aim for a mean arterial pressure of at least 65 mmHg. 2. ECG and heart monitor now, with potassium, sodium, bicarbonate, magnesium, glucose, CBC, and lactate. If potassium is above 6.5 mEq/L or the ECG shows changes, give IV calcium gluconate and insulin with glucose at once. 3. Stop ibuprofen and lisinopril today. No other NSAIDs and no furosemide to \"flush\" the kidneys. 4. Bladder scan and urinalysis with microscopy. Muddy brown casts suggest acute tubular necrosis. 5. Admit to a monitored bed. Measure urine hourly, aim for at least 0.5 mL/kg/hour, and weigh daily. After BP recovers, replace diarrhea losses, and slow the fluid if crackles, edema, or a rising oxygen need appear. Give oral rehydration solution in small sips as nausea settles. 6. Creatinine, BUN, and electrolytes at 6 hours, then at least daily. 7. Stool tests including Vibrio culture. Tell the laboratory about the raw seafood, because it needs a special medium. Antibiotics only if a bacterial cause is proven or strongly suspected, or for sepsis. Avoid loperamide while she is this unwell. 8. Call the ICU if mean arterial pressure stays below 65 mmHg after about 2 L, or for confusion, fever with low BP, or bloody blisters on the skin (Vibrio sepsis). 9. Call nephrology if creatinine is still rising or urine is absent once volume is restored, or for potassium, acidosis, or fluid overload that does not respond to treatment. Those last three need dialysis. 10. Knee pain: acetaminophen 500 to 1,000 mg every 8 hours as needed, at most 3 g a day, plus knee exercises. No oral NSAIDs with lisinopril in the future. Diclofenac gel can be discussed after the kidneys recover. 11. Restart lisinopril only when she eats and drinks normally, BP is up, and creatinine is close to 1.0. Check potassium and creatinine 1 to 2 weeks later. 12. Sick-day rule in writing: with vomiting or diarrhea, pause lisinopril and call. Restart after 24 to 48 hours of normal eating and drinking. No raw seafood. Creatinine and BP within 1 week of discharge and again at 3 months, with urine albumin. 13. Tell her: \"IV fluid does not wash the kidneys out. It brings blood back to them. Your tests suggest that they can still recover, and we will check that they do.\""
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Prerenal Acute Kidney Injury (AKI) exacerbated by Lisinopril and NSAID use in setting of volume depletion.",
-    "Formulate prioritized differential diagnosis for generalized weakness, decreased urination, and nausea 4 days after severe diarrhea",
-    "Select appropriate laboratory and imaging studies for nephrology",
-    "Implement evidence-based acute and long-term management strategies for Prerenal Acute Kidney Injury (AKI) exacerbated by Lisinopril and NSAID use in setting of volume depletion."
+    "Take a focused history of diarrhea, fluid intake, urine output, and medicines continued during illness",
+    "Explain how an ACE inhibitor and an NSAID together worsen kidney injury in dehydration",
+    "Interpret orthostatic BP, BUN, creatinine, and FeNa to separate pre-renal injury from acute tubular necrosis",
+    "Plan stepwise IV fluid, potassium checks, safe pain relief, and sick-day advice"
   ],
   "teaching": {
     "diagnosis": "Prerenal Acute Kidney Injury (volume depletion)",
-    "one_liner": "Severe fluid loss from diarrhea reduces blood flow to the kidneys, and continuing an ACE inhibitor or NSAID during this state worsens the injury — treated by holding those drugs and cautious rehydration.",
+    "one_liner": "Severe fluid loss from diarrhea reduces blood flow to the kidneys, and continuing an ACE inhibitor or NSAID during this state worsens the injury — treated by stopping those drugs and giving prompt IV fluid with repeated checks.",
     "differentials": [
       "Acute tubular necrosis (if prerenal injury persists untreated)",
       "Sepsis-associated AKI"
     ],
     "red_flags": [
-      "Confusion or very low blood pressure — suggests more severe volume depletion"
+      "Confusion, or mean arterial pressure below 65 mmHg after fluid — shock or sepsis",
+      "Palpitations, muscle weakness, or ECG changes — dangerous potassium level",
+      "No urine after volume is restored — acute tubular necrosis or obstruction",
+      "Fever with bloody skin blisters after raw seafood — Vibrio sepsis"
     ],
     "must_ask": [
       {
@@ -138,6 +142,205 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "98/62",
+      "hr": 108,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "I've had terrible watery diarrhea for four days. For two days I've barely made any urine. I'm so exhausted.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The diarrhea hit me four days ago. The last two days, I've only peed once or twice a day, just a few spoonfuls.",
+        "topic": "Onset and urine output changes"
+      },
+      {
+        "answer": "I ate raw seafood four days ago, and then it started. More than ten times a day. I threw up twice, and I can barely keep water down.",
+        "topic": "Diarrhea and fluid intake"
+      },
+      {
+        "answer": "My mouth feels like sandpaper. I'm so thirsty, but water makes me feel sick.",
+        "topic": "Thirst and dry mouth"
+      },
+      {
+        "answer": "I get extremely lightheaded and my vision darkens every time I try to sit up or stand out of bed.",
+        "topic": "Dizziness upon standing"
+      },
+      {
+        "answer": "The little urine I did pass was very dark brown, like strong black tea, but I didn't see blood or foam in it.",
+        "topic": "Urine color and characteristics"
+      },
+      {
+        "answer": "No, there is no pain or burning when I urinate, and my lower belly does not feel full or bloated at all.",
+        "topic": "Dysuria and urinary retention"
+      },
+      {
+        "answer": "No, I don't have any pain in my back or flanks, and I've never had kidney stones before.",
+        "topic": "Flank pain and stone history"
+      },
+      {
+        "answer": "No, my legs and face haven't swollen at all, and I have not felt short of breath.",
+        "topic": "Edema and breathing difficulty"
+      },
+      {
+        "answer": "I've been feeling persistent nausea and lost my appetite since the diarrhea started, but no itching, hiccups, or confusion.",
+        "topic": "Nausea and uremic symptoms"
+      },
+      {
+        "answer": "My heart is beating really fast. My arms and legs feel so heavy.",
+        "topic": "Palpitations and muscle weakness"
+      },
+      {
+        "answer": "No, I haven't had any fever or chills, skin rash, or bloody phlegm.",
+        "topic": "Fever rash and systemic symptoms"
+      },
+      {
+        "answer": "No, I haven't had a sore throat, runny nose, or any skin boils or infections recently.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I haven't done heavy exercise, had any falls, or remained immobilized on the floor.",
+        "topic": "Muscle pain trauma or immobility"
+      },
+      {
+        "answer": "No, I haven't had any CT scans, dye injections, or procedures recently.",
+        "topic": "Recent contrast studies or procedures"
+      },
+      {
+        "answer": "Lisinopril, 20 milligrams, every morning for blood pressure. And ibuprofen, 400 milligrams, three times a day for my knees. I kept taking both while I was sick.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have never had heart failure, liver cirrhosis, or any kidney problems in the past.",
+        "topic": "Past organ disease history"
+      },
+      {
+        "answer": "No, I have never had any pelvic cancers, pelvic surgery, or radiation therapy.",
+        "topic": "Pelvic conditions and radiation history"
+      },
+      {
+        "answer": "I have had high blood pressure for ten years and osteoarthritis in both knees for five years.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty-five, but no other surgeries or hospitalizations.",
+        "topic": "Past surgical and hospital history"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or materials.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I might have a glass of wine on holidays, but I haven't had any alcohol in months.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I am a retired teacher and live with my husband in a quiet apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had high blood pressure and passed away from a stroke in his eighties, but no one in my family had kidney disease.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I went through menopause around age fifty-two and haven't had any vaginal bleeding since.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "I thought this might just be a lingering stomach flu with severe dehydration from the bad seafood.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "I'm really frightened that my kidneys have shut down and suffered permanent damage because I stopped peeing.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I was hoping you could give me IV fluids to rehydrate me and flush out my kidneys so they start working again.",
+        "topic": "Patient's expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Lethargic, ill-appearing elderly female lying in bed with dry lips and sunken eyes.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 98/62 mmHg, heart rate 108 beats/min, respiratory rate 18 breaths/min, body temperature 36.7°C, SpO2 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Supine blood pressure 98/62 mmHg with pulse 108 beats/min drops to 78/50 mmHg with pulse 126 beats/min upon standing, accompanied by lightheadedness.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Pale, very dry oral mucosa with cracked lips and a dry, furrowed tongue; pharynx is clear.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Flat neck veins with jugular venous pressure below 5 cm H2O, not visible even at 30 degrees.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm without murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without crackles, wheezes, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft, non-distended, mildly tender diffusely without guarding or rebound tenderness; no suprapubic distension or palpable bladder.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Tympanic throughout with dullness absent above the symphysis pubis; no shifting dullness.",
+        "maneuver": "abdominal_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness bilaterally.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral edema in bilateral lower extremities.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Significantly decreased skin turgor with delayed skin recoil lasting over 3 seconds on the clavicle and forearm; no rash.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral Heberden and Bouchard nodes on distal and proximal interphalangeal joints without acute erythema, warmth, or active effusion.",
+        "maneuver": "joint_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented to person, place, and time, though responding with mild psychomotor slowing due to fatigue.",
+        "maneuver": "mental_status",
+        "response": "none"
       }
     ]
   }

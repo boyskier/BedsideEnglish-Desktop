@@ -758,6 +758,40 @@ class TestGeminiClientConnectionFallbacks(unittest.TestCase):
         self.assertEqual(transcripts, ["replacement answer"])
         self.assertEqual(sum(e.get("type") == "audio_interrupted" for e in events), 1)
 
+    def test_receive_loop_mutes_audio_from_a_safety_notice_until_the_turn_ends(self):
+        from app.voice.gemini_client import GeminiLiveClient
+        client = GeminiLiveClient(self.q)
+        client._running = True
+        fake_session = MagicMock()
+        client._session = fake_session
+
+        def response(text, audio, turn_complete=False):
+            r = MagicMock()
+            r.server_content.input_transcription = None
+            r.server_content.output_transcription.text = text
+            r.server_content.turn_complete = turn_complete
+            r.server_content.interrupted = False
+            r.data = audio
+            return r
+
+        async def mock_receive():
+            yield response("네, 혈압약 먹어요. ", b"answer")
+            yield response("이 정보는 의료 정보가 ", b"notice")
+            yield response("아닙니다.", b"notice tail", turn_complete=True)
+            yield response("사흘 됐어요.", b"next turn", turn_complete=True)
+            client._running = False
+
+        fake_session.receive = mock_receive
+        asyncio.run(client._receive_loop())
+
+        events = []
+        while not self.q.empty():
+            events.append(self.q.get_nowait())
+        audio = [e["data"] for e in events if e.get("type") == "audio_out"]
+        # The first notice chunk is not yet recognisable, so it still plays.
+        self.assertEqual(audio, [b"answer", b"notice", b"next turn"])
+        self.assertEqual(sum(e.get("type") == "audio_interrupted" for e in events), 1)
+
     def test_receive_loop_clean_websocket_close(self):
         from app.voice.gemini_client import GeminiLiveClient
         client = GeminiLiveClient(self.q)

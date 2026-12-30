@@ -72,6 +72,13 @@ class DebriefWindow:
         from app.analysis.score_domains import is_everyday_session
 
         self.standalone = standalone
+        from app.analysis.tutor_prompt_builder import Mode
+        self.mode = Mode.GUIDED_PRACTICE
+        self._mode_chats = {}
+        self._mode_drafts = {}
+        self._mode_saved = {}
+        self._reply_generation = 0
+        self._request_generation = 0
         self.session = session or {}
         self.analysis = analysis or {}
         # §진입점: a standalone coach pulls in no session material at all —
@@ -119,6 +126,7 @@ class DebriefWindow:
         self._show_typed_input = False
         self._stt_available = True
         self._insights_saved = False
+        self._extraction_running = False
         self._debrief_finished = False
         self._closing = False
         self._loading_row: Optional[tk.Frame] = None
@@ -181,6 +189,16 @@ class DebriefWindow:
         )
         ctrl_row = tk.Frame(self.win, bg=p["surface"])
         ctrl_row.pack(fill=tk.X)
+        if self.standalone:
+            from app.analysis.tutor_prompt_builder import Mode
+            self._mode_labels = {Mode.GUIDED_PRACTICE:t('debrief.guided_mode','Guided practice'),
+                                 Mode.FREE_CORRECTION:t('debrief.free_mode','Free correction')}
+            self._mode_var = tk.StringVar(value=self._mode_labels[self.mode])
+            self._mode_picker = ttk.Combobox(ctrl_row,textvariable=self._mode_var,
+                values=list(self._mode_labels.values()),state='readonly',width=24)
+            self._mode_picker.pack(side=tk.LEFT,padx=12,pady=4)
+            self._mode_picker.bind('<<ComboboxSelected>>',lambda e:self.switch_mode(next(
+                m for m,label in self._mode_labels.items() if label==self._mode_var.get())))
         self._speaker_btn = tk.Label(
             ctrl_row, font=theme.font(13), bg=p["surface"], fg=p["text_muted"], cursor="hand2",
         )
@@ -378,9 +396,43 @@ class DebriefWindow:
             self._show_loading_bubble()
         else:
             self._hide_loading_bubble()
-        state = tk.DISABLED if busy else tk.NORMAL
+        state = tk.DISABLED if busy or self._debrief_finished else tk.NORMAL
         self.entry.config(state=state)
         self.send_btn.config(state=state)
+        if hasattr(self,'_mode_picker'):
+            self._mode_picker.config(state=tk.DISABLED if self._busy() or self._debrief_finished else 'readonly')
+        self._update_finish_lock()
+
+    def _busy(self):
+        return self._recording or self._transcribing or self._tutor_loading
+
+    def switch_mode(self, mode):
+        """Standalone chats/drafts never share context; in-flight work owns its mode."""
+        from app.analysis.tutor_prompt_builder import Mode
+        mode = Mode(mode)
+        if not self.standalone or self._closing or self._busy() or self._debrief_finished:
+            if hasattr(self,'_mode_var'):
+                self._mode_var.set(self._mode_labels[self.mode])
+            return False
+        if mode == self.mode:
+            return True
+        self._mode_chats[self.mode] = self._messages
+        self._mode_drafts[self.mode] = self.entry.get()
+        self._mode_saved[self.mode] = self._insights_saved
+        self._stop_reply_playback()
+        self._request_generation += 1
+        self.mode = mode
+        self._mode_var.set(self._mode_labels[mode])
+        self._messages = self._mode_chats.setdefault(mode,[])
+        self._insights_saved = self._mode_saved.get(mode,False)
+        self.entry.delete(0,tk.END)
+        self.entry.insert(0,self._mode_drafts.get(mode,''))
+        for child in self._chat_body.winfo_children():
+            child.destroy()
+        self._set_status('')
+        self._init_conversation()
+        self._update_finish_lock()
+        return True
 
     # ── conversation lifecycle ────────────────────────────────────────────
 
@@ -394,7 +446,7 @@ class DebriefWindow:
             self._update_finish_lock()
             return
         from app.analysis import tutor_prompt_builder as tpb
-        opener = tpb.standalone_opener() if self.standalone else tpb.opener(self.everyday)
+        opener = tpb.standalone_opener(self.mode) if self.standalone else tpb.opener(self.everyday)
         self._append_bubble("assistant", opener)
         self._messages.append({"role": "assistant", "content": opener})
         if not self.standalone:
@@ -409,6 +461,8 @@ class DebriefWindow:
             queries.save_debrief_chat(self.session["id"], json.dumps(self._messages))
 
     def _send_typed(self) -> None:
+        if self._closing or self._busy() or self._debrief_finished:
+            return
         text = self.entry.get().strip()
         if not text:
             return
@@ -417,8 +471,10 @@ class DebriefWindow:
 
     def _send_turn(self, text: str) -> None:
         text = text.strip()
-        if not text or self._tutor_loading:
+        if not text or self._closing or self._busy() or self._debrief_finished:
             return
+        self._stop_reply_playback()
+        self._insights_saved = False
         self._append_bubble("user", text)
         self._messages.append({"role": "user", "content": text})
         if not self.standalone:
@@ -431,35 +487,43 @@ class DebriefWindow:
         from app.analysis import tutor_prompt_builder as tpb
         everyday = self.everyday
         backend = self.backend
+        mode = self.mode
+        generation = self._request_generation
         chat_pairs = [(m.get("role", ""), m.get("content", "")) for m in self._messages]
         prompt = tpb.turn_prompt(
             everyday=everyday, learner_profile=self.learner_profile,
             session_summary=self.session_summary, soap_note=self.soap_note,
             transcript=self.transcript, chat_history=chat_pairs,
+            mode=mode,
         )
 
         def worker():
             try:
                 if backend == "demo":
-                    prior = sum(1 for m in self._messages if m.get("role") == "assistant")
-                    reply = _DEMO_TUTOR_TURNS[min(prior, len(_DEMO_TUTOR_TURNS) - 1)]
+                    prior = sum(1 for role,_ in chat_pairs if role == 'assistant')
+                    reply = ('(Demo) Say your intended meaning in English or a mix of languages. Live correction needs your API key.'
+                             if mode == tpb.Mode.FREE_CORRECTION else _DEMO_TUTOR_TURNS[min(prior,len(_DEMO_TUTOR_TURNS)-1)])
                 else:
                     from app.analysis.analysis_providers import call_analysis
                     domain = "everyday" if everyday else "clinical"
                     raw, _usage = call_analysis(
                         backend, prompt, domain=domain,
-                        system_prompt=tpb.system_instruction(everyday),
+                        system_prompt=tpb.system_instruction(everyday,mode),
                     )
                     reply = (raw or "").strip()
-                self._messages.append({"role": "assistant", "content": reply})
-                if not self.standalone:
-                    self._save_chat_to_db()
-                self._safe_after(0, lambda: self._on_reply_success(reply))
+                self._safe_after(0, lambda: self._accept_reply(reply,mode,generation))
             except Exception as exc:
                 error_text = f"Sorry, I couldn't reply right now. {exc}"
-                self._safe_after(0, lambda: self._on_reply_error(error_text))
+                self._safe_after(0, lambda: self._on_reply_error(error_text) if not self._closing and generation==self._request_generation and mode==self.mode else None)
 
         threading.Thread(target=worker, daemon=True).start()
+
+    def _accept_reply(self, reply, mode, generation):
+        if self._closing or generation != self._request_generation or mode != self.mode:
+            return
+        self._messages.append({'role':'assistant','content':reply})
+        self._save_chat_to_db()
+        self._on_reply_success(reply)
 
     def _on_reply_success(self, text: str) -> None:
         if self._closing:
@@ -481,7 +545,7 @@ class DebriefWindow:
     # ── voice input (push-to-talk STT) ────────────────────────────────────
 
     def _toggle_recording(self) -> None:
-        if not self._stt_available or self._tutor_loading:
+        if not self._stt_available or self._closing or self._tutor_loading or self._transcribing or self._debrief_finished:
             return
         if self._recording:
             self._stop_recording()
@@ -509,6 +573,9 @@ class DebriefWindow:
             self._set_status(t("debrief.mic_error", "Microphone error: {error}", error=str(exc)), error=True)
             return
         self._recording = True
+        if hasattr(self,'_mode_picker'):
+            self._mode_picker.config(state=tk.DISABLED)
+        self._update_finish_lock()
         self.mic_btn.config(text="⏹", bg=theme.PALETTE["danger_strong"], fg="#ffffff")
         self._set_status(t("debrief.listening", "Listening — tap the mic again when you're done."))
         self._speak_hint.pack_forget()
@@ -532,8 +599,12 @@ class DebriefWindow:
             self._pcm_buffer = bytearray()
         if not pcm:
             self._set_status("")
+            if hasattr(self,'_mode_picker'):
+                self._mode_picker.config(state='readonly')
+            self._update_finish_lock()
             return
         self._transcribing = True
+        self._update_finish_lock()
         self._update_speak_hint()
         self._set_status("")
 
@@ -567,6 +638,9 @@ class DebriefWindow:
         if self._closing:
             return
         self._transcribing = False
+        if hasattr(self,'_mode_picker'):
+            self._mode_picker.config(state='readonly')
+        self._update_finish_lock()
         self._update_speak_hint()
         if error:
             self._set_status(t("debrief.stt_failed", "Speech recognition failed: {error}", error=error), error=True)
@@ -597,6 +671,8 @@ class DebriefWindow:
         self._speaker_btn.config(text="\U0001f50a" if on else "\U0001f507")
 
     def _speak_reply(self, text: str) -> None:
+        generation = self._reply_generation
+        mode = self.mode
         try:
             from app.voice.audio_io import sounddevice_available
             if not sounddevice_available():
@@ -610,7 +686,7 @@ class DebriefWindow:
                 result = synthesize_reply(text)
             except Exception:
                 result = None
-            self._safe_after(0, lambda: self._play_reply(result))
+            self._safe_after(0, lambda: self._play_reply(result) if not self._closing and generation==self._reply_generation and mode==self.mode and self._voice_reply_enabled.get() and not self._recording else None)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -627,11 +703,12 @@ class DebriefWindow:
             player.play(audio)
             self._reply_player = player
             duration_ms = int(len(audio) / (sample_rate * 2) * 1000) + 500
-            self.win.after(duration_ms, self._stop_reply_playback)
+            self.win.after(duration_ms, lambda: self._stop_reply_playback() if self._reply_player is player else None)
         except Exception:
             self._stop_reply_playback()
 
     def _stop_reply_playback(self) -> None:
+        self._reply_generation += 1
         if self._reply_player is not None:
             try:
                 self._reply_player.stop()
@@ -652,7 +729,7 @@ class DebriefWindow:
             MIN_LEARNER_TURNS, MIN_LEARNER_CHARS, learner_engagement,
         )
         turns, chars = learner_engagement(self._messages, "")
-        unlocked = turns >= MIN_LEARNER_TURNS and chars >= MIN_LEARNER_CHARS
+        unlocked = turns >= MIN_LEARNER_TURNS and chars >= MIN_LEARNER_CHARS and not self._busy()
         if unlocked:
             self.finish_btn.config(state=tk.NORMAL, **self._finish_btn_active_colors)
             self._finish_lock_label.config(text="")
@@ -675,17 +752,28 @@ class DebriefWindow:
 
     def _needs_extraction(self) -> bool:
         from app.analysis.debrief_engine import worth_extracting, already_extracted
+        if self._extraction_running:
+            return False
+        if self.standalone:
+            return bool(self._pending_mode_extractions())
         if self._insights_saved:
             return False
         if not worth_extracting(self._messages, ""):
             return False
-        if self.standalone:
-            return True  # no prior session row to compare a saved extraction against
         return not already_extracted(self.session, self._messages, "")
+
+    def _pending_mode_extractions(self):
+        from app.analysis.debrief_engine import worth_extracting
+        chats = {**self._mode_chats,self.mode:self._messages}
+        saved = {**self._mode_saved,self.mode:self._insights_saved}
+        return [(mode,list(messages)) for mode,messages in chats.items()
+                if not saved.get(mode,False) and worth_extracting(messages,'')]
 
     def _finish_debrief(self) -> None:
         """Explicit end: extract takeaways with visible progress, then report."""
         from app.i18n import t
+        if self._busy() or self._closing:
+            return
         try:
             if not self._needs_extraction():
                 self._on_close()
@@ -695,6 +783,7 @@ class DebriefWindow:
             return
 
         self._set_busy(True)
+        self._extraction_running = True
         self.finish_btn.config(state=tk.DISABLED)
         self._append_system_note(
             t("debrief.saving_takeaways", "Saving your takeaways into the learning loop…"))
@@ -702,10 +791,20 @@ class DebriefWindow:
         session_id = None if self.standalone else self.session.get("id")
         messages = list(self._messages)
         analysis = None if self.standalone else self.analysis
+        batches = self._pending_mode_extractions() if self.standalone else []
 
         def worker():
             from app.analysis.debrief_engine import run_debrief_extraction
-            insights = run_debrief_extraction(session_id, messages, analysis, kickoff_message="")
+            if self.standalone:
+                insights = None
+                for _mode,chat in batches:
+                    result = run_debrief_extraction(None,chat,None,kickoff_message='')
+                    if result:
+                        insights = insights or {'corrections':[],'commitments':[]}
+                        for key in ('corrections','commitments'):
+                            insights[key].extend(result.get(key) or [])
+            else:
+                insights = run_debrief_extraction(session_id, messages, analysis, kickoff_message="")
             self._safe_after(0, lambda: self._on_extraction_done(insights))
 
         threading.Thread(target=worker, daemon=True).start()
@@ -714,8 +813,12 @@ class DebriefWindow:
         from app.i18n import t
         if self._closing:
             return
+        self._extraction_running = False
         self._insights_saved = insights is not None
         self._debrief_finished = True
+        if self.standalone:
+            for mode in self._mode_chats:
+                self._mode_saved[mode] = True
         if insights:
             if not self.standalone:
                 self.session["debrief_insights"] = json.dumps(insights)
@@ -759,6 +862,7 @@ class DebriefWindow:
         extraction, destroy. §액션 — must run on every exit path, not just the
         explicit Finish button."""
         self._closing = True
+        self._request_generation += 1
         if self._capture is not None:
             try:
                 self._capture.stop()
@@ -771,10 +875,15 @@ class DebriefWindow:
                 session_id = None if self.standalone else self.session.get("id")
                 messages = list(self._messages)
                 analysis = None if self.standalone else self.analysis
+                batches = self._pending_mode_extractions() if self.standalone else []
 
                 def worker():
                     from app.analysis.debrief_engine import run_debrief_extraction
-                    run_debrief_extraction(session_id, messages, analysis, kickoff_message="")
+                    if self.standalone:
+                        for _mode,chat in batches:
+                            run_debrief_extraction(None,chat,None,kickoff_message='')
+                    else:
+                        run_debrief_extraction(session_id, messages, analysis, kickoff_message="")
 
                 threading.Thread(target=worker, daemon=True).start()
         except Exception:

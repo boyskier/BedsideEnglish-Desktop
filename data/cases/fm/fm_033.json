@@ -8,45 +8,49 @@
   "gender": "male",
   "chief_complaint": "preventative check, father had colon cancer at age 62",
   "hpi_details": "A 41-year-old male presents to the clinic for a routine preventive health check. He is asymptomatic, feels well, and has no current complaints, but mentions that his father was diagnosed with colon cancer at age 62 and he wants to know when he should start screening.",
-  "ideas": "thinks it might be related to wellness_exam_45",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "He thinks his dad's bowel cancer might run in the family and that he could already have silent polyps growing inside him.",
+  "concerns": "He is terrified of putting his family through the exhausting chemo and surgery ordeal he watched his father go through.",
+  "expectations": "He hopes to walk away with a referral to schedule a camera screening test and a clear timeline for how often he should be checked.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Preventative Health Screening (colon cancer risk) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Preventative Health Screening (colon cancer risk) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "With one first-degree relative diagnosed at age 62 and no alarm symptoms, he follows average-risk colorectal screening timing and should begin screening at age 45; lipid screening can be performed now.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "One first-degree relative with colorectal cancer or an advanced polyp at 60 or older: start at 40, then follow average-risk tests and intervals (colonoscopy every 10 years or FIT every year).",
+      "One first-degree relative diagnosed before 60, or two at any age: colonoscopy at 40 or 10 years before the youngest diagnosis, whichever is earlier, and then every 5 years.",
+      "Without a family history, average-risk screening starts at 45.",
+      "Screening is for people without symptoms. Bleeding, weight loss, or a change in bowel habit needs a diagnostic colonoscopy."
     ],
     "diagnostic_clues": [
       "Chief Complaint: preventative check, father had colon cancer at age 62",
       "Key HPI features: A 41-year-old asymptomatic male presents for a routine preventive health check; his father was diagnosed with colon cancer at age 62, and he wants to know when to start colorectal cancer screening.",
-      "Objective/Exam findings: Normal vital signs, unremarkable physical exam; no abdominal tenderness or masses. Lipid panel and routine preventive labs to be reviewed.",
+      "Objective/Exam findings: BP 118/76, heart rate 72, BMI 22.8 kg/m2. No pallor. Heart and lungs normal. Abdomen soft and non-tender, no mass or enlarged liver, old appendectomy scar. Rectal exam: no mass, brown stool without visible blood.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Preventative Health Screening (colon cancer risk).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation."
+      "\"His father was over 60, so family history does not matter.\" It moves the start from 45 to 40. What stays the same is the choice of test and the interval.",
+      "\"Only colonoscopy counts as screening.\" A yearly FIT is a good choice too, as long as every positive result leads to a colonoscopy.",
+      "\"He feels well, so he cannot have polyps.\" Polyps and early cancer usually cause no symptoms.",
+      "\"A normal stool guaiac test in the office is enough.\" A single sample from a rectal exam is not a screening test."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rectal bleeding or unexplained weight loss — would prompt earlier/more urgent colonoscopy."
+      "Telling him to come back at 45, when screening is already due.",
+      "Repeating FIT after a positive result, instead of arranging a colonoscopy.",
+      "Treating rectal bleeding or weight loss as something that can wait for the screening date.",
+      "Missing Lynch syndrome by asking only about colon cancer and not about uterine, ovarian, and stomach cancer."
     ],
     "management_principles": [
-      "Plan preventive screening: arrange colorectal cancer screening at age 45 unless symptoms or additional risk factors emerge; obtain a lipid panel now",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Screen now: colonoscopy every 10 years if normal, or FIT every year.",
+      "Take a three-generation family history and ask for the father's tumor test for Lynch syndrome.",
+      "Lipid panel, hepatitis C and HIV tests once, glucose, and influenza vaccine.",
+      "Advise brothers and sisters to start at 40.",
+      "Diagnostic colonoscopy at once for bleeding, weight loss, or change in bowel habit."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Some insurers and the USPSTF use 45 as the starting age and do not give a rule for family history, so cover may need to be checked.",
+      "A Lynch or polyposis gene in the family needs much earlier and more frequent colonoscopy, planned by a genetics team.",
+      "Polyps found at colonoscopy change the interval: the next date depends on their number, size, and type."
     ],
     "source_refs": [
       {
@@ -56,21 +60,21 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting for a routine preventive health check. HPI: Asymptomatic 41-year-old man; father diagnosed with colon cancer at age 62; no rectal bleeding, weight loss, or bowel-habit change.",
-    "objective": "Normal vital signs, unremarkable physical and abdominal exam; no masses or tenderness.",
-    "assessment": "Average-risk adult presenting for preventive health screening; one first-degree relative with colon cancer diagnosed at age 62 does not meet criteria for early/high-risk screening.",
-    "plan": "Obtain a lipid panel and address routine preventive care. In the absence of alarm symptoms or a stronger family history, arrange average-risk colorectal cancer screening beginning at age 45; investigate rectal bleeding, weight loss, or bowel-habit change diagnostically if present."
+    "subjective": "41-year-old male without symptoms, here for a preventive visit. His father had colon cancer at 62, was treated with surgery and chemotherapy, and is well. No other relative with colon, stomach, uterine, or breast cancer. No bleeding, change in bowel habit, abdominal pain, or weight loss. No polyps or inflammatory bowel disease. Never had a colonoscopy. Appendectomy at 17. Never smoked, drinks once or twice a month, jogs three times a week. No medicines.",
+    "objective": "BP 118/76, heart rate 72, BMI 22.8 kg/m2. No pallor. Heart and lungs normal. Abdomen soft and non-tender, no mass or enlarged liver, old appendectomy scar. Rectal exam: no mass, brown stool without visible blood.",
+    "assessment": "Healthy 41-year-old man whose father had colorectal cancer at 62. With one first-degree relative diagnosed at 60 or older, screening should start at 40, not 45, using the same tests and intervals as for average risk. He is therefore due now. Nothing suggests Lynch syndrome or familial polyposis: one case, not before 50, and no related cancers. No symptoms, so this is screening and not a diagnostic test.",
+    "plan": "1. Tell him that his question was right: with a father who had colon cancer at 62, screening starts at 40, so he should be screened now and not wait until 45. 2. Offer the two main tests and let him choose. Colonoscopy, repeated every 10 years if normal, finds and removes polyps, and it needs bowel preparation, sedation, and a driver. It carries a small risk of bleeding and perforation. FIT is a stool test done at home every year. A positive FIT must be followed by a colonoscopy soon, not by a second FIT. 3. He wants a camera test, so refer him to Gastroenterology for a screening colonoscopy. Give the preparation instructions in writing. Ask him to check his insurance cover first, because some plans pay in full only from 45. 4. Find out whether his father's tumor was tested for Lynch syndrome (mismatch repair) and whether his father had polyps. Refer to genetic counseling if the test was abnormal, if a relative had cancer before 50, or if other related cancers appear. 5. His brothers and sisters have the same risk and should ask their doctors about screening from 40. 6. Other preventive care today: lipid panel and 10-year heart risk, one-time hepatitis C and HIV tests, fasting glucose or HbA1c, a mood question, and influenza vaccine this season. His tetanus booster (5 years ago) and hepatitis B vaccines are up to date. 7. Lowering risk: keep the exercise and vegetables, limit red and processed meat, stay a non-smoker, and keep alcohol low. 8. He should not wait for a screening date if he has rectal bleeding, a lasting change in bowel habit, or weight loss. These need a diagnostic colonoscopy at any age. Black stool is an emergency and needs an upper endoscopy first. Unexplained tiredness needs a blood count and iron tests first. Review the results with him in 4-6 weeks."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Preventative Health screening",
-    "Select appropriate diagnostic workup for Preventative Health screening",
-    "Implement evidence-based management plan: lipid screening now and colorectal cancer screening beginning at age 45"
+    "Take a cancer family history: which relative, which cancer, age at diagnosis, and related cancers",
+    "Explain why screening starts at 40 when a parent had colorectal cancer at 60 or older",
+    "Compare colonoscopy and FIT in plain language, share the decision, and answer his fear without false reassurance"
   ],
   "teaching": {
     "diagnosis": "Preventative Health Screening (colon cancer risk)",
-    "one_liner": "A routine visit where the father's colon cancer diagnosis at 62 confirms average-risk screening starting at age 45, alongside lipid screening.",
+    "one_liner": "A well 41-year-old whose father had colon cancer at 62: colorectal screening starts at 40 in this situation, so it is due now, with average-risk tests and intervals.",
     "differentials": [
-      "Average-risk preventive care needs",
+      "One first-degree relative diagnosed at 60 or older: start at 40, average-risk tests",
       "Increased hereditary cancer risk",
       "Symptoms requiring diagnostic evaluation rather than screening"
     ],
@@ -113,6 +117,221 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/76",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I came in for a routine checkup today. My father had colon cancer at age sixty-two, so I wanted to see if I need to start screening now.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I'd like to know whether my dad's cancer changes when I should be checked, and which test would be right for me.",
+        "topic": "Primary goal of consultation"
+      },
+      {
+        "answer": "No, I do not have any pain, fever, fatigue, or physical symptoms at all. I feel completely well.",
+        "topic": "Current physical symptoms"
+      },
+      {
+        "answer": "I haven't had any stomach ache, indigestion, nausea, or abdominal cramping.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "My bowels move once every day with soft, normal stool. I haven't noticed any diarrhea, constipation, or narrowing of my stools.",
+        "topic": "Bowel habits"
+      },
+      {
+        "answer": "No, I have never seen bright red blood on the toilet paper or in the bowl, and my stools have never looked black or tarry.",
+        "topic": "Rectal bleeding or dark stools"
+      },
+      {
+        "answer": "I had a general company health exam two years ago and everything was normal, but I have never had a colonoscopy or stomach scope.",
+        "topic": "Prior cancer screening"
+      },
+      {
+        "answer": "I receive an annual influenza vaccine, had the hepatitis B vaccines during college, and received a tetanus booster about five years ago.",
+        "topic": "Vaccination history"
+      },
+      {
+        "answer": "My father was diagnosed with colon cancer when he was sixty-two years old. He had surgery followed by chemotherapy, and he is doing well today.",
+        "topic": "Father's cancer diagnosis"
+      },
+      {
+        "answer": "No one else in my family has had colon cancer, stomach cancer, breast cancer, or uterine cancer.",
+        "topic": "Other family cancer history"
+      },
+      {
+        "answer": "I eat three balanced meals each day with plenty of vegetables and rice, though I occasionally have grilled pork or beef on weekends.",
+        "topic": "Diet and eating habits"
+      },
+      {
+        "answer": "I jog for about thirty minutes three times a week and walk during my lunch breaks.",
+        "topic": "Physical activity and exercise"
+      },
+      {
+        "answer": "My weight has been steady at around seventy kilograms for several years, with no unintentional weight loss.",
+        "topic": "Weight change"
+      },
+      {
+        "answer": "No, I don't feel unusually tired or cold, and my bowel movements are completely regular.",
+        "topic": "Fatigue and cold sensitivity"
+      },
+      {
+        "answer": "I sleep soundly for about seven hours a night, and my wife says I do not snore or gasp for air.",
+        "topic": "Snoring and sleep quality"
+      },
+      {
+        "answer": "No, I do not drink abnormal amounts of water, and I don't need to get up during the night to pee.",
+        "topic": "Thirst and urination frequency"
+      },
+      {
+        "answer": "No, I never feel chest pressure, tightness, or shortness of breath when I jog or climb stairs.",
+        "topic": "Chest pain or dyspnea on exertion"
+      },
+      {
+        "answer": "I have never passed out, felt lightheaded, or had my heart race irregularly during exercise.",
+        "topic": "Fainting and palpitations"
+      },
+      {
+        "answer": "No one in my family passed away suddenly or had a heart attack at a young age.",
+        "topic": "Family history of early heart disease"
+      },
+      {
+        "answer": "I have never had a concussion, head injury, or chronic joint and back problems.",
+        "topic": "Prior injuries and joint health"
+      },
+      {
+        "answer": "No, I never cough, wheeze, or feel tight in my chest when I exercise outdoors.",
+        "topic": "Exercise-induced respiratory symptoms"
+      },
+      {
+        "answer": "I have never been diagnosed with colon polyps, Crohn's disease, or ulcerative colitis.",
+        "topic": "Personal history of bowel conditions"
+      },
+      {
+        "answer": "I have been married for ten years and only have sex with my wife. Neither of us has ever had a sexually transmitted infection.",
+        "topic": "Sexual history and infection risk"
+      },
+      {
+        "answer": "I read that average screening might start around age forty-five, but I wondered if my dad's history meant I should start right now.",
+        "topic": "Thoughts on screening timing"
+      },
+      {
+        "answer": "I saw firsthand how much agony my dad went through with chemotherapy, and I'm scared to death of putting my own family through that.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I'm hoping you can give me a referral for a colon screening today and tell me a straightforward plan for how often I should come in.",
+        "topic": "Patient expectations"
+      },
+      {
+        "answer": "I do not have high blood pressure, diabetes, high cholesterol, or any other chronic medical issues.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an uncomplicated appendectomy when I was seventeen, but no other operations or hospital admissions.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter painkillers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes, e-cigarettes, or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have a glass of beer once or twice a month at social dinners, never heavily.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in logistics office management and live in an apartment with my wife and two young children.",
+        "topic": "Occupation and living situation"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 118/76 mmHg, pulse 72 beats per minute, respirations 14 breaths per minute, temperature 36.6°C, and BMI is 22.8 kg/m².",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, well-developed male appearing his stated age and in no acute distress.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Conjunctivae are pink without pallor, and sclerae are white and anicteric.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid is normal in size, non-tender, and moves freely on swallowing without nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2, without murmurs, rubs, or gallops in supine and standing positions.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with vesicular breath sounds and no wheezing or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and symmetrical with a faint, well-healed right lower quadrant scar and no distension.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds heard in all four quadrants with no abdominal bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender throughout with no voluntary guarding, rigidity, or palpable masses.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No hepatomegaly or splenomegaly palpable below the costal margins.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Normal sphincter tone, smooth rectal mucosa with no palpable masses or hemorrhoids, and brown stool with no visible blood.",
+        "maneuver": "digital_rectal_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Femoral and distal pedal pulses are 2+ and equal bilaterally.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "Skin is warm and dry with normal turgor, no purple abdominal striae, and no abnormal skin lesions.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Full range of motion in bilateral knees, hips, and spine with no joint effusion, tenderness, or deformity.",
+        "maneuver": "joint_exam",
+        "response": "none"
       }
     ]
   }

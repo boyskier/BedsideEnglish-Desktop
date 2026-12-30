@@ -6,14 +6,14 @@
   "patient_name": "Mrs. Baker",
   "age": 54,
   "gender": "female",
-  "chief_complaint": "severe left flank pain, high fever, shaking chills, and cloudy urine due to 8 mm obstructing ureteral stone",
-  "hpi_details": "54F with history of kidney stones presents with 24 hours of severe, colicky left flank pain radiating to the groin accompanied by shaking rigors, high fever, nausea, and dysuria. Complains that her pain medication is no longer working and she feels dizzy and weak when standing.",
-  "ideas": "thinks her kidney stone has completely blocked her kidney causing a severe backup infection",
+  "chief_complaint": "severe left flank pain, high fever, shaking chills, and cloudy urine since yesterday",
+  "hpi_details": "54F with a calcium oxalate stone 5 years ago presents with 24 hours of severe left flank pain, 10/10, in waves that never fully clear, radiating to the groin. High fever above 39°C and shaking chills, nausea with dry heaving, burning and frequent urination, and cloudy, reddish urine. Dizzy, weak, and faint when standing; breathing fast. Ibuprofen and acetaminophen did not help. No chest pain, vaginal discharge, or bowel change. Periods stopped 2 years ago.",
+  "ideas": "thinks a stone has completely blocked her left kidney and caused a severe infection behind it",
   "concerns": "terrified of septic shock and kidney failure after her sister needed ICU care for a kidney infection",
   "expectations": "wants immediate IV antibiotics, pain medication, and emergency drainage of her blocked kidney",
-  "pmh": "Nephrolithiasis (prior calcium oxalate stones), Type 2 Diabetes Mellitus",
-  "medications": "Metformin 1000mg BID",
-  "social_hx": "High school teacher, non-smoker",
+  "pmh": "Type 2 diabetes. Calcium oxalate kidney stone 5 years ago, passed during a short hospital stay. No surgery. No drug allergies.",
+  "medications": "Metformin 1000 mg twice daily; ibuprofen and acetaminophen since the pain began (doses not recorded)",
+  "social_hx": "High school teacher, lives with her husband. Never smoked. Rare glass of wine. Sister needed ICU care for a kidney infection.",
   "available_results": [
     {"id": "infected_stone_wbc", "test": "White blood cell count", "value": "19.5", "unit": "×10^9/L", "reference_range": "4.0-11.0", "flag": "high", "specimen": "Blood", "collected_at": "At emergency assessment"},
     {"id": "infected_stone_bands", "test": "Band neutrophils", "value": "14", "unit": "%", "reference_range": "0-5", "flag": "high", "specimen": "Blood", "collected_at": "At emergency assessment"},
@@ -23,41 +23,43 @@
     {"id": "infected_stone_ct", "test": "Noncontrast CT abdomen and pelvis", "value": "8 mm obstructing left proximal ureteral calculus with severe hydronephrosis and perinephric fat stranding", "flag": "abnormal", "collected_at": "At emergency assessment"}
   ],
   "clinical_knowledge": {
-    "topic": "Ureteral Calculus (Renal Colic) evaluation and management",
+    "topic": "Infected obstructing ureteral stone with sepsis evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Ureteral Calculus (Renal Colic) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes STAT urological surgical emergency: immediate decompression of the collecting system is mandatory to prevent fatal urosepsis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Fever plus an obstructing stone is an emergency: the infected urine is under pressure and antibiotics hardly reach it.",
+      "Drain first, remove the stone later. A stent and a nephrostomy tube both work.",
+      "Systolic 92 and lactate 4.3 in this patient call for the septic shock bundle within the hour.",
+      "Creatinine 2.1 means metformin and NSAIDs are stopped, but the first antibiotic doses are not reduced."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: severe left flank pain, high fever, shaking chills, and cloudy urine due to 8 mm obstructing ureteral stone",
-      "Key HPI features: 54F with history of kidney stones presents with 24 hours of severe, colicky left flank pain radiating to the groin accompanied by shaking rigors, high fever, nausea, and dysuria. Complains that her pain medication is no longer working and she feels dizzy and weak when standing.",
-      "Objective/Exam findings: Vitals: HR 124, BP 92/56, RR 24, Temp 39.4C. Exquisite left costovertebral angle (CVA) tenderness. Labs: WBC 19,500 /uL with 14% band forms, Serum Creatinine elevated at 2.1 mg/dL (baseline 0.9). Urinalysis shows 4+ pyuria (>100 WBC/HPF), positive nitrite, positive leukocyte esterase, and many bacteria with 3+ hematuria. Non-contrast low-dose CT of abdomen and pelvis confirms an 8 mm obstructing radiopaque calculus in the left proximal ureter with severe left hydronephrosis and perinephric fat stranding.",
-      "Relevant background/PMH: Nephrolithiasis (prior calcium oxalate stones), Type 2 Diabetes Mellitus",
-      "Current medications: Metformin 1000mg BID"
+      "Chief Complaint: severe left flank pain, high fever, shaking chills, and cloudy urine since yesterday",
+      "Key HPI features: 54F with a calcium oxalate stone 5 years ago presents with 24 hours of severe left flank pain, 10/10, in waves that never fully clear, radiating to the groin. High fever above 39°C and shaking chills, nausea with dry heaving, burning and frequent urination, and cloudy, reddish urine. Dizzy, weak, and faint when standing; breathing fast. Ibuprofen and acetaminophen did not help. No chest pain, vaginal discharge, or bowel change. Periods stopped 2 years ago.",
+      "Objective/Exam findings: BP 92/56, HR 124, RR 24, Temp 39.4°C, SpO2 97%. Ill, flushed, shivering. Severe left CVA tenderness; abdomen soft without guarding; Murphy and appendicitis signs negative; pelvic exam normal. WBC 19.5 with 14% bands, lactate 4.3 mmol/L, creatinine 2.1 mg/dL (baseline 0.9). Urine: >100 WBC/HPF, nitrite and leukocyte esterase positive, many bacteria, blood 3+. Noncontrast CT: 8 mm obstructing stone in the left proximal ureter, severe hydronephrosis, perinephric stranding.",
+      "Relevant background/PMH: Type 2 diabetes. Calcium oxalate kidney stone 5 years ago, passed during a short hospital stay. No surgery. No drug allergies.",
+      "Current medications: Metformin 1000 mg twice daily; ibuprofen and acetaminophen since the pain began (doses not recorded)"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Ureteral Calculus (Renal Colic).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute pyelonephritis without completing a comprehensive diagnostic workup."
+      "'Antibiotics first, drainage if she does not improve.' Delay of drainage raises the risk of death.",
+      "'Take the stone out at the same time.' Working on an infected stone can push bacteria into the blood.",
+      "'Reduce the first antibiotic dose because of her kidneys.' Early dose reduction in septic shock is linked to worse results.",
+      "'A stone causes fever by itself.' Fever means infection."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Infected obstructed stone (fever, chills, urosepsis)."
+      "Sending her to the ward on antibiotics without urgent drainage.",
+      "Laser or shock wave treatment of the stone during sepsis.",
+      "Ketorolac or more ibuprofen with creatinine 2.1.",
+      "Continuing metformin with lactate 4.3 and kidney injury."
     ],
     "management_principles": [
-      "This is septic shock from an infected obstructed system: begin sepsis resuscitation, obtain blood and urine cultures when this does not delay treatment, give renal-adjusted broad-spectrum IV antibiotics promptly, and arrange ICU-level monitoring.",
-      "STAT urological surgical emergency: immediate decompression of the collecting system is mandatory to prevent fatal urosepsis",
-      "Transfer to operating room for emergency placement of a retrograde double-J ureteral stent OR percutaneous nephrostomy (PCN) tube drainage under fluoroscopic/ultrasound guidance",
-      "DO NOT attempt definitive stone fragmentation (ureteroscopy/lithotripsy) during acute sepsis"
+      "Urology, interventional radiology, and ICU called together; drainage within hours by stent or nephrostomy.",
+      "Cultures, 30 mL/kg crystalloid, and piperacillin-tazobactam 4.5 g IV within the first hour.",
+      "Norepinephrine for a mean pressure of at least 65 mmHg.",
+      "Stop metformin and NSAIDs; insulin for high glucose.",
+      "Remove the stone only after the infection is treated."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "A single working kidney, both ureters blocked, or no urine makes drainage just as urgent, even without fever.",
+      "A normal urine test does not exclude infection above a complete blockage.",
+      "In a woman who can be pregnant, do a pregnancy test and use ultrasound first; this patient is past menopause."
     ],
     "source_refs": [
       {
@@ -67,28 +69,32 @@
     ]
   },
   "reference_soap": {
-    "subjective": "54F diabetic presenting with obstructing ureteral calculus complicated by acute pyelonephritis and urosepsis.",
-    "objective": "Vitals: HR 124, BP 92/56, RR 24, Temp 39.4C. Exquisite left costovertebral angle (CVA) tenderness. Labs: WBC 19,500 /uL with 14% band forms, Serum Creatinine elevated at 2.1 mg/dL (baseline 0.9). Urinalysis shows 4+ pyuria (>100 WBC/HPF), positive nitrite, positive leukocyte esterase, and many bacteria with 3+ hematuria. Non-contrast low-dose CT of abdomen and pelvis confirms an 8 mm obstructing radiopaque calculus in the left proximal ureter with severe left hydronephrosis and perinephric fat stranding.",
-    "assessment": "Obstructing Left Proximal Ureteral Calculus complicated by Acute Pyelonephritis and Urosepsis (Obstructive Uropathy with Infection).",
-    "plan": "Treat as septic shock: begin IV crystalloid resuscitation, obtain blood and urine cultures if this does not delay therapy, give prompt renal-adjusted broad-spectrum IV antibiotics, monitor urine output and arrange ICU-level care as indicated. Urgently decompress the collecting system with a retrograde double-J ureteral stent or percutaneous nephrostomy; do not attempt definitive stone fragmentation during acute sepsis. Hold metformin during this acute kidney injury and reassess renal function."
+    "subjective": "54F with diabetes and a past calcium oxalate stone, with 24 hours of severe left flank pain, fever above 39°C, shaking chills, dysuria, cloudy reddish urine, and near-fainting on standing. She took ibuprofen without relief. She fears septic shock and kidney failure like her sister and asks for antibiotics, pain relief, and drainage.",
+    "objective": "BP 92/56, HR 124, RR 24, Temp 39.4°C, SpO2 97%. Ill, flushed, shivering. Severe left CVA tenderness; abdomen soft without guarding; Murphy and appendicitis signs negative; pelvic exam normal. WBC 19.5 with 14% bands, lactate 4.3 mmol/L, creatinine 2.1 mg/dL (baseline 0.9). Urine: >100 WBC/HPF, nitrite and leukocyte esterase positive, many bacteria, blood 3+. Noncontrast CT: 8 mm obstructing stone in the left proximal ureter, severe hydronephrosis, perinephric stranding.",
+    "assessment": "Sepsis from an infected kidney blocked by an 8 mm left proximal ureteral stone, with acute kidney injury. BP 92/56 and lactate 4.3 mean she must be treated as septic shock. Pus under pressure behind the stone cannot clear with antibiotics alone, so drainage is the life-saving step. Ibuprofen and low blood pressure add to the kidney injury. CT shows a cause, so appendicitis and an aortic aneurysm are unlikely.",
+    "plan": "1. Call the urologist, interventional radiology, and the ICU now, all at the same time. The blocked kidney must be drained today, as soon as she is safe to move and within hours; do not wait for her to improve on antibiotics. 2. Within the first hour: blood cultures twice and urine culture without delaying treatment, 30 mL/kg IV balanced crystalloid because of low pressure and lactate above 4, oxygen if SpO2 falls, and a urinary catheter with hourly urine output. 3. Antibiotic within the hour: piperacillin-tazobactam 4.5 g IV, full first doses every 6 hours even with creatinine 2.1, then adjusted by kidney function after about 48 hours. If she had a resistant germ or recent antibiotics, use meropenem instead. Ask again about penicillin allergy; she reports none. 4. If mean pressure stays below 65 mmHg during or after fluids, start norepinephrine, through a good peripheral vein if needed. Repeat lactate in 2 hours. 5. Drainage: ureteral stent or percutaneous nephrostomy, whichever can be done first. Check CBC with platelets, INR, and electrolytes; low platelets or clotting problems favor a stent. Send urine from above the stone for culture. 6. No ureteroscopy, laser, or shock waves now. The stone is removed after the infection is fully treated, usually some weeks later. 7. Pain: small IV doses of an opioid such as hydromorphone, repeated by effect. No ketorolac or more ibuprofen: her kidneys are injured. IV ondansetron for nausea after a look at the ECG. 8. Hold metformin (lactate 4.3, kidney injury). Check glucose now; treat above 180 mg/dL with insulin, target 140-180 mg/dL. 9. Tell her and her husband in short sentences: 'A stone is blocking your kidney and the urine behind it is infected. The most important treatment is a small tube to drain it, today.' Get consent for the stent or nephrostomy now. 10. Later: antibiotic by culture for 7-14 days, creatinine daily until normal, urology visit within 1-2 weeks with a fixed date for stone removal so that no stent is forgotten, then stone analysis, 24-hour urine, and at least 2.5 L of urine a day. Return at once for fever, chills, or no urine."
   },
   "learning_objectives": [
-    "Recognize the absolute urological emergency of an obstructed, infected renal collecting system (obstructing stone plus pyelonephritis/sepsis)",
-    "Understand why immediate minimally invasive drainage (ureteral stent or percutaneous nephrostomy) MUST precede any definitive stone removal procedures during sepsis",
-    "Interpret urinalysis, CT non-contrast KUB findings, and inflammatory markers in obstructive uropathy",
-    "Outline sepsis resuscitation protocols combined with broad-spectrum antimicrobial selection for complicated urinary tract infections"
+    "Recognize that fever with an obstructing stone is a life-threatening emergency",
+    "Explain why drainage by stent or nephrostomy comes before removal of the stone",
+    "Give the sepsis bundle with a named antibiotic, dose, fluid volume, and blood pressure target",
+    "Give clear, short explanations to a very sick, frightened patient and her husband"
   ],
   "teaching": {
-    "diagnosis": "Infected Obstructing Ureteral Stone (Urosepsis)",
-    "one_liner": "Acute obstruction of the ureter by a kidney stone, producing severe colicky flank pain radiating to the groin with hematuria.",
+    "diagnosis": "Infected obstructing ureteral stone with sepsis",
+    "one_liner": "Flank pain with fever, low blood pressure, and an obstructing stone is an infected, blocked kidney. She needs the sepsis bundle and drainage the same day; the stone is removed later.",
     "differentials": [
-      "Acute pyelonephritis",
-      "Acute appendicitis",
-      "Ruptured abdominal aortic aneurysm"
+      "Acute pyelonephritis without obstruction",
+      "Renal or perinephric abscess",
+      "Emphysematous pyelonephritis (diabetes)",
+      "Ruptured abdominal aortic aneurysm",
+      "Ovarian torsion or complicated diverticulitis"
     ],
     "red_flags": [
-      "Infected obstructed stone (fever, chills, urosepsis)",
-      "Anuria in solitary kidney"
+      "Fever or chills with a ureteral stone — infected obstruction; drain the same day",
+      "Low blood pressure or lactate of 4 or more — septic shock treatment and ICU",
+      "No urine, or a stone in a single kidney — acute kidney failure; urgent drainage",
+      "Confusion or fast breathing — sepsis is affecting organs"
     ],
     "must_ask": [
       {
@@ -162,8 +168,195 @@
           "chills",
           "shaking",
           "fevers",
-          "urosepsis"
+          "sick"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "92/56",
+      "hr": 124,
+      "rr": 24,
+      "spo2": 97,
+      "temp_c": 39.4
+    },
+    "history": [
+      {
+        "answer": "My left side... it hurts so bad. Since yesterday. And now I'm burning up and shaking.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It came on suddenly, yesterday. It keeps getting worse.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Left side... and my lower back. It hasn't moved.",
+        "topic": "Pain location and migration"
+      },
+      {
+        "answer": "Yes. Down into my groin.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "In waves. It eases a little... but never goes away.",
+        "topic": "Nature of pain"
+      },
+      {
+        "answer": "Ten. The worst ever.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Nothing helps. I can't get comfortable. The pills at home did nothing.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I had one stone, five years ago. No fever or chills that time.",
+        "topic": "Previous similar episodes"
+      },
+      {
+        "answer": "Very sick to my stomach. Just dry heaves, since last night.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My bowels are normal. No diarrhea, no blood.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "Yes... over 39 at home. My teeth are chattering.",
+        "topic": "Fever and shaking chills"
+      },
+      {
+        "answer": "No. No yellow skin or eyes.",
+        "topic": "Jaundice and stool color"
+      },
+      {
+        "answer": "It burns. It's cloudy, a bit red. And I have to go all the time.",
+        "topic": "Urinary symptoms and hematuria"
+      },
+      {
+        "answer": "Yes. When I stand up, I almost faint.",
+        "topic": "Dizziness and lightheadedness"
+      },
+      {
+        "answer": "No, I have not had any vaginal discharge or bleeding.",
+        "topic": "Vaginal bleeding or discharge"
+      },
+      {
+        "answer": "No chest pain. My heart is racing... I'm breathing fast.",
+        "topic": "Chest pain and breathing"
+      },
+      {
+        "answer": "Just a normal dinner at home. No alcohol.",
+        "topic": "Recent meals and alcohol"
+      },
+      {
+        "answer": "Ibuprofen and acetaminophen. Neither helped.",
+        "topic": "Pain medication use"
+      },
+      {
+        "answer": "No. No heart trouble.",
+        "topic": "Heart conditions or arrhythmias"
+      },
+      {
+        "answer": "Another stone, I think. It's stuck... and it's infected behind it.",
+        "topic": "Patient ideas about illness"
+      },
+      {
+        "answer": "Septic shock. My kidneys failing. My sister ended up in the ICU with a kidney infection.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "Antibiotics... something for the pain... and please unblock my kidney.",
+        "topic": "Expectations of care"
+      },
+      {
+        "answer": "Type 2 diabetes. And kidney stones.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "No surgery. One hospital stay, five years ago, for the first stone.",
+        "topic": "Past hospitalizations and surgeries"
+      },
+      {
+        "answer": "Metformin, 1000 milligrams, twice a day.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any allergies to medications.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "Hardly ever. A glass of wine at the holidays.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I teach high school. I live with my husband.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My sister had that bad kidney infection. My parents had high blood pressure.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My periods stopped two years ago. I can't be pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 92/56 mmHg, heart rate is 124 beats per minute, respiratory rate is 24 breaths per minute, and temperature is 39.4°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Ill-appearing, flushed woman in severe distress, visibly shivering with chills on the examination table. Speaks in short phrases but is alert and oriented.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetrical abdomen with no distension, skin changes, or surgical scars.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normal active bowel sounds heard across all four quadrants with no audible bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Soft abdomen with mild deep tenderness over the left lower quadrant and left flank, but no involuntary guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "No rebound tenderness or signs of peritoneal irritation.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy sign with no right upper quadrant tenderness or inspiratory arrest.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Negative McBurney point tenderness, negative psoas sign, and negative obturator sign.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Exquisite, severe tenderness elicited by gentle percussion over the left costovertebral angle, with no right-sided costovertebral angle tenderness.",
+        "maneuver": "cva_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal external genitalia with no cervical motion tenderness or adnexal mass.",
+        "maneuver": "pelvic_exam",
+        "response": "none"
       }
     ]
   }

@@ -46,37 +46,42 @@
   "clinical_knowledge": {
     "topic": "Hyperlipidemia with elevated ASCVD risk evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hyperlipidemia with elevated ASCVD risk is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes calculating a 10-year ASCVD risk score to guide statin initiation, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Treatment depends on his total risk and not on LDL alone. Age, smoking, hypertension, and low HDL add up.",
+      "A statin lowers the risk of heart attack and stroke even though he feels well.",
+      "An LDL of 190 or higher, xanthomas, or early heart disease in the family would suggest familial hypercholesterolemia. He has none of these.",
+      "Look for causes of high LDL before treatment: hypothyroidism, diabetes, kidney or liver disease, and medicines."
     ],
     "diagnostic_clues": [
       "Chief Complaint: elevated cholesterol on screening, high LDL, and history of smoking",
       "Key HPI features: 55M presents to review screening labs. Total cholesterol is 240 mg/dL, LDL is 165 mg/dL, and HDL is 38 mg/dL. He has a 15 pack-year smoking history and drinks socially.",
-      "Objective/Exam findings: Blood pressure and BMI recorded for risk calculation; no xanthomas or xanthelasma noted on exam. Lipid panel: total cholesterol 240 mg/dL, LDL 165 mg/dL, HDL 38 mg/dL.",
+      "Objective/Exam findings: BP 132/84, HR 74, BMI 26.8 kg/m², waist 92 cm. No xanthomas, xanthelasma, corneal arcus, or carotid bruits. Thyroid normal, peripheral pulses full. Fasting lipids: total cholesterol 240 mg/dL, LDL 165 mg/dL, HDL 38 mg/dL.",
       "Relevant background/PMH: Hypertension",
       "Current medications: Lisinopril 10mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hyperlipidemia with elevated ASCVD risk.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Familial hypercholesterolemia without completing a comprehensive diagnostic workup."
+      "\"Eggs and cheese caused this.\" Saturated fat matters more than the cholesterol in eggs, and genes and age matter too. Diet alone usually lowers LDL only modestly.",
+      "\"I feel fine, so I do not need treatment.\" High cholesterol has no symptoms until an artery is narrowed.",
+      "\"Statins ruin the muscles and liver.\" Serious harm is rare, and most aches during treatment are not caused by the statin.",
+      "\"Half a pack a day is light smoking.\" Even a few cigarettes a day raise the risk of a heart attack clearly."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Chest pain or exertional dyspnea — needs urgent cardiac evaluation, not just a risk-score calculation."
+      "Calculating a risk score for someone who has chest pain on exertion. He needs a heart evaluation first.",
+      "Treating the cholesterol and leaving out smoking and blood pressure.",
+      "Starting varenicline in a professional driver without a warning about dizziness and sleepiness.",
+      "Prescribing a statin with no repeat lipid test, so missed doses or a poor response stay hidden."
     ],
     "management_principles": [
-      "Calculate 10-year ASCVD risk score to guide the decision on statin intensity",
-      "Recommend Mediterranean diet, smoking cessation, and discuss initiating moderate-to-high intensity statin (Atorvastatin 20mg daily)"
+      "Calculate the PREVENT 10-year risk and check creatinine, glucose, ALT, TSH, and lipoprotein(a).",
+      "Atorvastatin 20 mg daily (moderate intensity) with LDL below 100. Use 40 mg with LDL below 70 if the risk is 10% or higher.",
+      "Repeat lipids in 4-12 weeks, then every year. Add ezetimibe if the goal is not reached.",
+      "Quit date with varenicline for 12 weeks or combined nicotine replacement, and quitline support.",
+      "Mediterranean diet and 150 minutes of activity a week. Home blood pressure readings, and lisinopril 20 mg if the average is 130/80 or higher."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "With known artery disease, use a high-intensity statin without a risk calculation.",
+      "Triglycerides of 500 mg/dL or higher bring a risk of pancreatitis and need their own treatment.",
+      "Avoid statins in pregnancy and with active liver disease.",
+      "If the risk is borderline, a calcium score of 0 can support waiting, but this is less reassuring in a smoker."
     ],
     "source_refs": [
       {
@@ -86,16 +91,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Hyperlipidemia / Dyslipidemia with elevated 10-year ASCVD risk. elevated cholesterol on screening, high LDL, and history of smoking. 55M presents to review screening labs. Total cholesterol is 240 mg/dL, LDL is 165 mg/dL, and HDL is 38 mg/dL. He has a 15 pack-year smoking history and drinks socially.",
-    "objective": "Blood pressure and BMI recorded. No xanthomas or xanthelasma. Lipid panel: total cholesterol 240 mg/dL, LDL 165 mg/dL, HDL 38 mg/dL.",
-    "assessment": "Hyperlipidemia with elevated 10-year ASCVD risk given smoking history and lipid profile.",
-    "plan": "Calculate 10-year ASCVD risk score. Recommend Mediterranean diet, smoking cessation counseling, and discuss initiating moderate-to-high intensity statin (Atorvastatin 20mg daily)."
+    "subjective": "55M delivery driver called in for high cholesterol at a routine checkup, after a 12-hour fast. No chest pain, breathlessness, leg pain on walking, or stroke symptoms. No thyroid, kidney, or liver symptoms and no drugs that raise lipids. Hypertension for 5 years on lisinopril 10 mg. Smokes half a pack a day for 30 years (15 pack-years). Eggs and cheese most mornings, fast food on the road, little exercise. No diabetes and no early heart disease or severe cholesterol disorder in the family. Never took a statin. He blames eggs and cheese, fears a heart attack or stroke, and asks about diet and a statin.",
+    "objective": "BP 132/84, HR 74, BMI 26.8 kg/m², waist 92 cm. No xanthomas, xanthelasma, corneal arcus, or carotid bruits. Thyroid normal, peripheral pulses full. Fasting lipids: total cholesterol 240 mg/dL, LDL 165 mg/dL, HDL 38 mg/dL.",
+    "assessment": "High LDL cholesterol (165 mg/dL) and low HDL in a 55-year-old with treated hypertension and current smoking. Several risk factors together make a statin likely to help him; a 10-year risk estimate sets its intensity and LDL goal. Familial hypercholesterolemia is unlikely: LDL is below 190, he has no xanthomas, and no early heart disease runs in the family. Blood pressure 132/84 is above the goal of 130/80.",
+    "plan": "1. Go through the numbers with him: LDL 165 is high, and HDL 38 is low. Calculate his 10-year heart attack and stroke risk with the PREVENT calculator today. It needs a creatinine result. 2. Tests: creatinine and electrolytes, A1C or fasting glucose, ALT, TSH, triglycerides, and urine albumin-to-creatinine ratio. Measure lipoprotein(a) once. 3. Start atorvastatin 20 mg daily if he agrees, with an LDL goal below 100. If his risk is 10% or higher, use 40 mg with a goal below 70. If the risk is borderline or he is unsure, a coronary calcium score can help him decide. 4. Explain statin safety: mild muscle aches are possible, and true muscle injury is rare. He should call for severe muscle pain, weakness, or dark urine, and ask before taking clarithromycin or other new medicines. 5. Repeat lipids in 4-12 weeks. LDL should fall by about 30-49% on 20 mg and by about half on 40 mg. If it is not at goal, check missed doses, then raise the dose or add ezetimibe 10 mg. After that, test every year. 6. Stop smoking. This protects him as much as the statin. Set a quit date within 2 weeks. Offer varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily, 12 weeks in total. It can cause dizziness and sleepiness, so he should not drive for work until he knows how it affects him. A nicotine patch with gum or lozenges is the alternative. Refer to 1-800-QUIT-NOW and call within a week of the quit date. 7. Diet: answer his idea directly. Cheese, fatty meat, and fast food raise LDL more than eggs do. Suggest oats, fruit, nuts, fish, vegetables, and olive oil, and packed meals for the road. Build up to 150 minutes of brisk walking a week. 8. Blood pressure 132/84 is above goal. Ask for 7 days of home readings. If the average is still 130/80 or higher, raise lisinopril to 20 mg and check potassium and creatinine in 2-4 weeks. 9. Offer colorectal cancer screening if he has not had it. With 15 pack-years he does not meet the 20 pack-years needed for lung cancer screening. 10. He should call 911 for chest pressure, sudden weakness, trouble speaking, or sudden vision loss."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Hyperlipidemia / Dyslipidemia with elevated 10-year ASCVD risk.",
-    "Formulate prioritized differential diagnosis for elevated cholesterol on screening, high LDL, and history of smoking",
-    "Select appropriate laboratory and imaging studies for family medicine",
-    "Implement evidence-based acute and long-term management strategies for Hyperlipidemia / Dyslipidemia with elevated 10-year ASCVD risk."
+    "Ask about all major heart risk factors: smoking, blood pressure, diabetes, family history, diet, and exercise, and about symptoms of artery disease",
+    "Look for secondary causes and for signs of familial hypercholesterolemia before calling high LDL a diet problem",
+    "Use a 10-year risk estimate to choose statin intensity and an LDL goal, and time the repeat lipid test",
+    "Correct the belief about eggs, explain statin benefits and side effects, and offer real treatment for smoking"
   ],
   "teaching": {
     "diagnosis": "Hyperlipidemia with elevated ASCVD risk",
@@ -105,7 +110,7 @@
     ],
     "red_flags": [
       "Chest pain or exertional dyspnea — needs urgent cardiac evaluation, not just a risk-score calculation",
-      "LDL >190 mg/dL — consider familial hypercholesterolemia, which needs more aggressive treatment and family screening",
+      "LDL 190 mg/dL or higher — consider familial hypercholesterolemia, which needs more aggressive treatment and family screening",
       "Claudication or cold extremities — signs of peripheral arterial disease reflecting advanced atherosclerosis"
     ],
     "must_ask": [
@@ -147,6 +152,169 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "132/84",
+      "hr": 74,
+      "rr": 14,
+      "spo2": 98,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I got a call after my routine health checkup saying my cholesterol was high, so I came in to have it checked out.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The clinic said my total cholesterol and bad cholesterol were quite high, but they told me you would go over the exact numbers with me today.",
+        "topic": "Understanding of lab results"
+      },
+      {
+        "answer": "Yes, I fasted for twelve hours before the blood draw, and I did not drink alcohol or eat greasy food the night before.",
+        "topic": "Fasting and pre-test meal"
+      },
+      {
+        "answer": "My cholesterol was slightly borderline a couple of years ago, but this is the first time anyone said it was definitely high. I have never taken cholesterol medication before.",
+        "topic": "Previous cholesterol history"
+      },
+      {
+        "answer": "No, I do not get any chest pain, tightness, or shortness of breath when I walk or climb stairs.",
+        "topic": "Chest pain or breathlessness"
+      },
+      {
+        "answer": "No, I have never had sudden weakness, numbness on one side, slurred speech, or vision trouble.",
+        "topic": "Transient weakness or numbness"
+      },
+      {
+        "answer": "No, my legs feel fine when I walk, and I do not get calf cramps or aches.",
+        "topic": "Leg pain when walking"
+      },
+      {
+        "answer": "I have high blood pressure, but I do not have diabetes. I also smoke cigarettes.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "No, I have not noticed any yellowish bumps on my eyelids, hands, or heels.",
+        "topic": "Yellow skin bumps"
+      },
+      {
+        "answer": "No, I have not felt unusually sensitive to the cold, gained sudden weight, had constipation, or felt fatigued.",
+        "topic": "Thyroid symptoms"
+      },
+      {
+        "answer": "No, my legs do not swell up, my urine is not foamy, and my skin and eyes are not yellow or itchy.",
+        "topic": "Kidney and liver symptoms"
+      },
+      {
+        "answer": "No, I have never taken steroids, water pills, acne medications, or psychiatric drugs.",
+        "topic": "Lipid raising medications"
+      },
+      {
+        "answer": "I eat eggs and cheese almost every morning, and I often grab fast food while working on the road. I wonder if all those eggs and cheese caused this.",
+        "topic": "Dietary habits and beliefs"
+      },
+      {
+        "answer": "I drive for a living, so I sit most of the day and rarely get regular exercise. My weight has stayed pretty stable around eighty kilograms.",
+        "topic": "Physical activity and weight"
+      },
+      {
+        "answer": "No, I have never had severe upper belly pain or vomiting.",
+        "topic": "Severe abdominal pain"
+      },
+      {
+        "answer": "I am really worried this might lead to a heart attack or stroke down the road. I would like to hear what foods to change and whether I need to take a statin.",
+        "topic": "Patient concerns and expectations"
+      },
+      {
+        "answer": "No, I feel completely fine right now and do not have any day-to-day symptoms.",
+        "topic": "Current symptoms"
+      },
+      {
+        "answer": "I was diagnosed with high blood pressure about five years ago, but I have no other chronic conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had an appendectomy when I was twenty, but I have had no other surgeries or hospital stays.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril ten milligrams once every morning for my blood pressure. I do not take any over-the-counter pills or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medications.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have smoked about half a pack of cigarettes a day for thirty years.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, usually just one or two beers on the weekend with friends.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "My father had high blood pressure, but no one in my immediate family had early heart attacks, strokes, or severe cholesterol disorders.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I work full-time as a delivery driver and live with my wife.",
+        "topic": "Occupation and living situation"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 132/84 mmHg, heart rate 74 bpm, respiratory rate 14 breaths/min, and oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert, comfortable, well-nourished male; BMI 26.8 kg/m2 with waist circumference 92 cm.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal and reactive; no xanthelasma on either eyelid and no corneal arcus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal size, symmetrical, non-tender, and without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, rubs, gallops, or carotid bruits.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Lungs are clear to auscultation bilaterally with no wheezes, rhonchi, or crackles.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, non-distended, with no palpable hepatosplenomegaly or pulsatile mass.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Radial, dorsalis pedis, and posterior tibial pulses are 2+ bilaterally and symmetric.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
+      },
+      {
+        "finding": "No tendon xanthomas over the Achilles tendons or hands, and no eruptive xanthomas.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pretibial or ankle edema bilaterally.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

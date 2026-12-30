@@ -8,9 +8,9 @@
   "gender": "male",
   "chief_complaint": "incidental painless lump in neck on ultrasound",
   "hpi_details": "A 41-year-old male presents to the clinic with incidental painless lump in neck on ultrasound. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to thyroid_nodule",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "ideas": "He thinks the lump might just be an inflamed lymph node left over from a cold he had a few weeks ago.",
+  "concerns": "He is worried that the neck lump might turn out to be throat cancer like his uncle had.",
+  "expectations": "He hopes to find out whether he needs a needle biopsy or if he can safely monitor it with another ultrasound.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -25,37 +25,39 @@
   "clinical_knowledge": {
     "topic": "Thyroid Nodule evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Thyroid Nodule is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes checking TSH, performing ultrasound, and pursuing fine-needle aspiration if indicated for Thyroid Nodule, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "A lump that moves up with swallowing is usually in the thyroid. A lymph node does not move this way.",
+      "TSH comes first. A low TSH leads to a radionuclide scan. A normal or high TSH leads to a decision about biopsy.",
+      "Ultrasound pattern and size decide on biopsy. A solid hypoechoic nodule with smooth margins needs aspiration from 1 cm (ATA) or 1.5 cm (ACR).",
+      "Most thyroid nodules are benign, and most thyroid cancers have a very good outcome."
     ],
     "diagnostic_clues": [
       "Chief Complaint: incidental painless lump in neck on ultrasound",
       "Key HPI features: A 41-year-old male presents to the clinic with incidental painless lump in neck on ultrasound. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Thyroid Nodule.",
+      "Objective/Exam findings: BP 120/80 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.6°C. Firm, non-tender nodule of about 1.5 to 2 cm in the lower right thyroid lobe that moves up with swallowing, no bruit. No enlarged neck nodes. No tremor or eye signs, normal throat, heart and lungs. Ultrasound: 1.8 cm solid hypoechoic right-lobe nodule with smooth margins, no suspicious lymph nodes.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Thyroid Nodule.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Benign adenoma without completing a comprehensive diagnostic workup."
+      "\"It is painless and he feels well, so it can be watched.\" Most thyroid cancers are painless. Size and ultrasound pattern decide.",
+      "\"Normal thyroid blood tests exclude cancer.\" Most people with thyroid cancer have a normal TSH.",
+      "\"CT or PET is the next step.\" Fine-needle aspiration under ultrasound gives the answer."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Rapid growth or hoarseness."
+      "Calling it a leftover lymph node from a cold and arranging no biopsy.",
+      "Doing a biopsy or surgery without checking TSH first.",
+      "Ignoring new hoarseness, fast growth, noisy breathing or enlarged neck nodes, which need urgent surgical review.",
+      "Telling him it is benign before the cell result is back."
     ],
     "management_principles": [
-      "Plan for Thyroid Nodule: TSH check, ultrasound, fine-needle aspiration if indicated",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Check TSH, then radionuclide scan if it is low.",
+      "Arrange ultrasound-guided fine-needle aspiration now if TSH is normal or high.",
+      "Use the Bethesda category to choose follow-up ultrasound, repeat aspiration, molecular testing or surgery.",
+      "Do not use levothyroxine to shrink the nodule.",
+      "Address his fear of cancer honestly and give a clear date for results."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Childhood neck radiation, a parent or sibling with thyroid cancer, or MEN2 raises the risk. Add calcitonin if medullary cancer or MEN2 is suspected.",
+      "Purely cystic nodules do not need a diagnostic biopsy.",
+      "A rapidly growing painful mass in an older patient may be anaplastic cancer or lymphoma and needs same-week review."
     ],
     "source_refs": [
       {
@@ -65,15 +67,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of incidental painless lump in neck on ultrasound. HPI: nodular hyperplasia, adenoma, carcinoma.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Thyroid Nodule.",
-    "assessment": "Condition highly suspicious for Thyroid Nodule.",
-    "plan": "Plan for Thyroid Nodule: TSH check, ultrasound, fine-needle aspiration if indicated. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "41-year-old man with a single painless lump in the lower right neck, found by chance on a screening ultrasound two weeks ago. No growth, hoarseness, trouble swallowing or breathing, fever or weight change. Recent tiredness, no palpitations, tremor or heat or cold intolerance. A cold a few weeks ago. No childhood radiation. No family thyroid cancer. An uncle had throat cancer. No medications.",
+    "objective": "BP 120/80 mmHg, HR 72 bpm, RR 14/min, SpO2 99% on room air, temperature 36.6°C. Firm, non-tender nodule of about 1.5 to 2 cm in the lower right thyroid lobe that moves up with swallowing, no bruit. No enlarged neck nodes. No tremor or eye signs, normal throat, heart and lungs. Ultrasound: 1.8 cm solid hypoechoic right-lobe nodule with smooth margins, no suspicious lymph nodes.",
+    "assessment": "Single 1.8 cm solid, hypoechoic thyroid nodule with smooth margins. This pattern is of intermediate suspicion, and the size is above the biopsy threshold (1 cm in ATA guidance, 1.5 cm in ACR TI-RADS). It moves with swallowing, so it is in the thyroid and is not a lymph node. No high-risk history, voice change or abnormal nodes. Most nodules are benign, but cancer must be excluded.",
+    "plan": "1. TSH today, before any biopsy. If TSH is low, order a radionuclide thyroid scan, because a hot nodule is rarely cancer and usually needs no biopsy. 2. If TSH is normal or high, arrange ultrasound-guided fine-needle aspiration within the next few weeks. The 1.8 cm solid hypoechoic nodule meets both ATA and ACR size limits, so watching alone is not the right choice. Confirm that the ultrasound report covers the neck nodes on both sides. 3. Ask about blood thinners and bleeding problems. He takes none. Explain that the needle is thin, takes a few minutes and may leave a small bruise. 4. Act on the Bethesda result: benign, repeat ultrasound in 12 to 24 months; non-diagnostic, repeat the aspiration; indeterminate, repeat it, use molecular testing or discuss lobectomy; suspicious or malignant, refer to an experienced thyroid surgeon. 5. Check CBC, ferritin and glucose for the tiredness. A nodule with normal TSH does not explain it. 6. No levothyroxine to shrink the nodule and no antibiotics. 7. Call within days for hoarseness, fast growth, trouble swallowing or a new neck lump. Call emergency services for noisy or difficult breathing. Tell him that this is not a lymph node from his cold, that throat cancer in his uncle does not raise his thyroid cancer risk in a meaningful way, and that most nodules are benign. Give him a date for the result."
   },
   "learning_objectives": [
     "Recognize clinical presentation and diagnostic markers of Thyroid Nodule",
     "Select appropriate diagnostic workup for Thyroid Nodule",
-    "Implement evidence-based management plan: TSH check, ultrasound, fine-needle aspiration if indicated"
+    "Implement evidence-based management plan: TSH first, then ultrasound-guided fine-needle aspiration of a 1.8 cm solid hypoechoic nodule if TSH is not low"
   ],
   "teaching": {
     "diagnosis": "Thyroid Nodule",
@@ -120,6 +122,176 @@
         "domains": [
           "family_hx"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "120/80",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.6
+    },
+    "history": [
+      {
+        "answer": "I was told I have a lump in my neck during a routine checkup ultrasound a couple of weeks ago, and lately I've also been feeling quite fatigued.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "I didn't feel anything myself. It was picked up incidentally on a routine health screening ultrasound two weeks ago, and I haven't noticed any sudden growth since then.",
+        "topic": "Discovery and growth"
+      },
+      {
+        "answer": "The clinic doctor told me it is located on the lower right side of the front of my neck.",
+        "topic": "Lump location"
+      },
+      {
+        "answer": "As far as I know, there is just that single spot in my neck. I haven't noticed any swollen bumps in my armpits or groin.",
+        "topic": "Number and other lumps"
+      },
+      {
+        "answer": "No, it does not hurt at all, even when I touch or press on it.",
+        "topic": "Pain or tenderness"
+      },
+      {
+        "answer": "I haven't noticed it catching, but the screening doctor said neck lumps can move when you swallow or stick your tongue out.",
+        "topic": "Movement with swallowing"
+      },
+      {
+        "answer": "No, eating meals doesn't cause any swelling, tightness, or pain around my neck or jaw.",
+        "topic": "Meals and swelling"
+      },
+      {
+        "answer": "I had a bad cold a few weeks ago, but it cleared up on its own. No sore throat now, no dental problem, no skin infections.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I haven't had any fevers, chills, or night sweats.",
+        "topic": "Fever or night sweats"
+      },
+      {
+        "answer": "I've felt gradually more worn out and fatigued recently, but my body weight has stayed completely the same.",
+        "topic": "Fatigue and weight"
+      },
+      {
+        "answer": "No, my voice has been completely normal with no hoarseness or vocal changes.",
+        "topic": "Voice change or hoarseness"
+      },
+      {
+        "answer": "No, I can swallow food and liquids normally, and I haven't had any trouble breathing or feeling short of breath.",
+        "topic": "Swallowing and breathing"
+      },
+      {
+        "answer": "No, I don't have ear pain, a blocked nose, nosebleeds, or pain when I swallow.",
+        "topic": "Ear and nose symptoms"
+      },
+      {
+        "answer": "No heart palpitations, no shakiness in my hands, and no problems handling heat or cold.",
+        "topic": "Thyroid hormone symptoms"
+      },
+      {
+        "answer": "No, I have never had tuberculosis, and I haven't been in contact with anyone sick with it.",
+        "topic": "Tuberculosis history"
+      },
+      {
+        "answer": "No, I never had any radiation treatments to my head or neck when I was a child.",
+        "topic": "Childhood radiation exposure"
+      },
+      {
+        "answer": "No, I don't keep pets and haven't had any scratches or contact with cats or other animals.",
+        "topic": "Animal contact"
+      },
+      {
+        "answer": "I don't have any chronic medical conditions like diabetes, hypertension, or thyroid disease.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I've never had any operations and have never been admitted to a hospital.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I'm not taking any medications, over-the-counter pills, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I don't have any allergies to medications or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I drink socially, maybe one beer once or twice a month at dinner with coworkers.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office accountant and live with my wife and our son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one has had thyroid cancer or thyroid nodules. My uncle had throat cancer.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I was wondering if it's just a swollen lymph node from the bad cold I had a few weeks ago.",
+        "topic": "Patient ideas"
+      },
+      {
+        "answer": "I'm terrified that this could be cancer. My uncle's throat cancer started as a lump in his neck, just like this.",
+        "topic": "Patient concerns"
+      },
+      {
+        "answer": "I hope you can tell me if I need a needle test on this lump or if we can just keep an eye on it.",
+        "topic": "Patient expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 120/80 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.6 degrees Celsius, oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Well-developed, alert male in no acute distress; no obvious neck asymmetry or visible mass on casual inspection.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "No exophthalmos, lid lag, or conjunctival pallor; extraocular movements are full.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is pink and moist; pharynx and tonsils are clear without erythema, exudates, or mucosal lesions.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, submental, or supraclavicular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "A discrete, non-tender, firm nodule measuring approximately 1.5 to 2 cm is palpable in the lower right thyroid lobe that moves upward smoothly upon swallowing; no bruit auscultated.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rate and rhythm with normal S1 and S2; no murmurs, gallops, or friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezes, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No postural or resting tremor noted with outstretched hands.",
+        "maneuver": "tremor_observation",
+        "response": "none"
       }
     ]
   }

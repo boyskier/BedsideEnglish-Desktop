@@ -7,10 +7,10 @@
   "age": 47,
   "gender": "male",
   "chief_complaint": "mild confusion and nausea with low serum sodium 128",
-  "hpi_details": "A 47-year-old male presents to the clinic with mild confusion and nausea with low serum sodium 128. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
+  "hpi_details": "A 47-year-old male presents with 3-4 days of gradually worsening mental fogginess, slow responses, nausea, and marked tiredness. His family noticed that he loses track of the date. A blood test before today's visit showed sodium 128 mEq/L. His appetite is slightly reduced, but he drinks his usual amount of water. He denies headache, vomiting, diarrhea, seizures, head injury, weakness, slurred speech, fever, cough, new medicines, water pills, pain relievers, or drug use.",
   "ideas": "isn't sure what's wrong, but is worried it's something serious with his brain since he's been feeling foggy",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "concerns": "He is worried he is losing his mental sharpness and that making mistakes could cost him his job as an accountant.",
+  "expectations": "He hopes to get a head CT scan today to rule out any brain damage and leave with medicine to settle his stomach.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -42,37 +42,39 @@
   "clinical_knowledge": {
     "topic": "Hyponatremia evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Hyponatremia is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes correcting the underlying cause -- fluid restriction for SIADH or isotonic saline for hypovolemic hyponatremia -- while limiting the rate of sodium correction to avoid osmotic demyelination, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "First confirm low serum osmolality, then judge volume status, then use urine osmolality and urine sodium to find the cause.",
+      "SIADH: euvolemic patient, urine osmolality above 100 mOsm/kg, urine sodium above 30 mEq/L, and normal thyroid, adrenal, and kidney function.",
+      "Symptoms and duration decide urgency. Chronic means more than 48 hours, or unknown; the brain has adapted, so fast correction is dangerous.",
+      "SIADH is not a final diagnosis. Look for drugs, lung disease, brain disease, and cancer."
     ],
     "diagnostic_clues": [
       "Chief Complaint: mild confusion and nausea with low serum sodium 128",
-      "Key HPI features: A 47-year-old male presents to the clinic with mild confusion and nausea with low serum sodium 128. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Vitals: BP 122/76 without orthostatic changes, HR 74, afebrile. Mild confusion (oriented to person and place, not date), no focal neurologic deficits, euvolemic exam (moist mucous membranes, no edema, no jugular venous distension). Labs: Serum sodium 128 mEq/L, serum osmolality 262 mOsm/kg, urine osmolality 450 mOsm/kg, urine sodium 45 mEq/L (consistent with SIADH), normal TSH and cortisol, normal renal function.",
+      "Key HPI features: A 47-year-old male presents with 3-4 days of gradually worsening mental fogginess, slow responses, nausea, and marked tiredness. His family noticed that he loses track of the date. A blood test before today's visit showed sodium 128 mEq/L. His appetite is slightly reduced, but he drinks his usual amount of water. He denies headache, vomiting, diarrhea, seizures, head injury, weakness, slurred speech, fever, cough, new medicines, water pills, pain relievers, or drug use.",
+      "Objective/Exam findings: Vitals: BP 122/76 without orthostatic changes, HR 74, RR 16, SpO2 98%, afebrile; fingerstick glucose 102 mg/dL. Mild confusion (oriented to person and place, not date), no focal neurologic deficits, no neck stiffness, tremor, or asterixis. Euvolemic: moist mucous membranes, no edema, normal jugular venous pressure. Lungs clear. Labs: serum sodium 128 mEq/L, serum osmolality 262 mOsm/kg, urine osmolality 450 mOsm/kg, urine sodium 45 mEq/L, normal TSH and cortisol, normal renal function.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Hyponatremia.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to SIADH without completing a comprehensive diagnostic workup."
+      "\"Low sodium means he needs more salt or a saline drip.\" In SIADH the problem is too much water; saline can lower sodium further.",
+      "\"The faster the sodium returns to normal, the better.\" Fast correction can cause osmotic demyelination with lasting paralysis and speech loss.",
+      "\"128 is only slightly low, so the confusion must be a stroke.\" Symptoms depend on how fast sodium fell; still, look for another cause of confusion."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Seizure or severe confusion — suggests dangerously low or rapidly falling sodium."
+      "Raising sodium by more than 8 mEq/L in 24 hours.",
+      "Giving normal saline to a euvolemic patient with concentrated urine.",
+      "Delaying 3% saline for test results when the patient has a seizure or is hard to wake.",
+      "Sending a confused patient home with advice to drink less."
     ],
     "management_principles": [
-      "Confirm hypotonic hyponatremia and assess volume status, urine osmolality, and urine sodium to determine the etiology",
-      "For SIADH: fluid restriction (~1L/day); for hypovolemic hyponatremia: isotonic (normal) saline",
-      "Correct sodium slowly (no more than 8 mEq/L in 24 hours) to avoid osmotic demyelination; reserve hypertonic saline for severe symptoms (seizure, severe confusion) under close monitoring"
+      "Admit, restrict fluids to less than 1 L/day, and check sodium every 4-6 hours at first.",
+      "Rise of 4-8 mEq/L in 24 hours, and not above 8.",
+      "3% saline 100 mL bolus only for severe symptoms.",
+      "Head CT and chest imaging to look for the cause.",
+      "Urea or tolvaptan by nephrology if fluid restriction fails."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Low volume (dry mouth, fall in BP on standing, urine sodium below 30 mEq/L) is treated with 0.9% saline.",
+      "Heart failure or cirrhosis with edema needs fluid restriction and treatment of that disease.",
+      "Alcohol use disorder, malnutrition, low potassium, or sodium of 105 or less raises the risk of demyelination; use lower targets."
     ],
     "source_refs": [
       {
@@ -82,15 +84,15 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: mild confusion and nausea with low serum sodium 128\n\nA 47-year-old male presents with several days of mild confusion, nausea, and fatigue; family noticed he seemed 'foggy'. Denies vomiting, diarrhea, or reduced oral intake. No headache or seizure.",
-    "objective": "Vitals: BP 122/76 without orthostatic changes, HR 74, afebrile. Mild confusion (oriented to person and place, not date), no focal neurologic deficits, euvolemic exam (moist mucous membranes, no edema, no jugular venous distension). Labs: Serum sodium 128 mEq/L, serum osmolality 262 mOsm/kg, urine osmolality 450 mOsm/kg, urine sodium 45 mEq/L (consistent with SIADH), normal TSH and cortisol, normal renal function.",
-    "assessment": "Symptomatic hyponatremia (Na 128) with mild confusion, most consistent with SIADH given the elevated urine osmolality and natriuresis in a euvolemic patient; hypovolemic and hypervolemic causes are excluded on exam.",
-    "plan": "Confirm hypotonic hyponatremia and assess volume status, urine osmolality, and urine sodium. Because confusion may represent clinically significant symptoms, assess acuity and need for monitored hypertonic saline; otherwise treat the underlying cause (for example, fluid restriction for SIADH or isotonic saline for hypovolemia). Limit correction to avoid osmotic demyelination."
+    "subjective": "47M with 3-4 days of gradually worsening mental fogginess, slow responses, nausea, and tiredness; wife confirms the time course. Loses track of the date but knows who and where he is. Appetite slightly reduced, usual fluid intake. No headache, vomiting, diarrhea, seizure, head injury, weakness, fever, or cough. No medicines, no drug use, 1-2 beers once or twice a month. Works as an accountant and fears brain damage and losing his job; asks for a head CT and nausea medicine.",
+    "objective": "Vitals: BP 122/76 without orthostatic changes, HR 74, RR 16, SpO2 98%, afebrile; fingerstick glucose 102 mg/dL. Mild confusion (oriented to person and place, not date), no focal neurologic deficits, no neck stiffness, tremor, or asterixis. Euvolemic: moist mucous membranes, no edema, normal jugular venous pressure. Lungs clear. Labs: serum sodium 128 mEq/L, serum osmolality 262 mOsm/kg, urine osmolality 450 mOsm/kg, urine sodium 45 mEq/L, normal TSH and cortisol, normal renal function.",
+    "assessment": "Hypotonic hyponatremia (sodium 128 mEq/L, serum osmolality 262 mOsm/kg) with mild confusion and nausea, lasting more than 48 hours, so it is treated as chronic. He is euvolemic, with urine osmolality 450 mOsm/kg, urine sodium 45 mEq/L, and normal TSH, cortisol, and kidney function: this fits SIADH. No drug explains it, so a lung or brain cause must be looked for. His symptoms need hospital monitoring, but he has no seizure, coma, or vomiting that would call for a hypertonic saline bolus now.",
+    "plan": "1. Admit today to a monitored bed: he is confused. Fall precautions, no driving, and neurologic checks every 4 hours. 2. Fluid restriction to less than 1 L/day of all drinks. He may eat freely with normal salt and protein. 3. No normal saline: his urine (450 mOsm/kg) is more concentrated than saline, so he would keep the water and sodium could fall further. Saline is for low volume, which he does not have. 4. Check sodium every 4-6 hours on the first day, then daily, and record urine output. Aim for a rise of 4-8 mEq/L in 24 hours and never more than 8 mEq/L in any 24 hours, to avoid osmotic demyelination. If sodium rises too fast or urine output suddenly increases, call nephrology at once for desmopressin and 5% dextrose. 5. Emergency step for seizure, vomiting, severe drowsiness, or coma: 100 mL of 3% saline IV over 10 minutes, repeated up to 2 more times, aiming for a rise of 4-6 mEq/L, with intensive care and nephrology called immediately. 6. Head CT without contrast today, because he has new confusion and no explanation for the SIADH; this also answers his request. Chest X-ray, and chest CT if no cause is found, to look for lung cancer or infection. HIV test. 7. Ondansetron 4 mg by mouth or IV every 8 hours if needed for nausea, after an ECG shows a normal QT interval. 8. If sodium has not risen after 24-48 hours of restriction, nephrology chooses oral urea or low-dose tolvaptan in hospital. Do not restrict fluids while he takes tolvaptan. 9. Avoid thiazides, SSRIs, carbamazepine, desmopressin, and NSAIDs, which can lower sodium further. 10. Explain to him and his wife that low sodium makes the brain work slowly and that thinking usually clears as sodium rises. This does not mean permanent damage. Give a work note until his thinking is normal. 11. Discharge when he is fully oriented and sodium is stable, usually 130 mEq/L or more. Recheck sodium in 3-5 days and weekly until normal. Return at once for worse confusion, vomiting, severe headache, or a seizure."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Hyponatremia",
-    "Select appropriate diagnostic workup for Hyponatremia",
-    "Implement evidence-based management plan: Fluid restriction for SIADH, normal saline for hypovolemic"
+    "Assess hyponatremia by symptoms, duration, and volume status",
+    "Use serum osmolality, urine osmolality, and urine sodium to identify SIADH, and look for its cause",
+    "Explain fluid restriction, safe limits of correction, and when hypertonic saline is needed"
   ],
   "teaching": {
     "diagnosis": "Hyponatremia",
@@ -101,7 +103,9 @@
       "Heart failure/cirrhosis (hypervolemic hyponatremia)"
     ],
     "red_flags": [
-      "Seizure or severe confusion — suggests dangerously low or rapidly falling sodium"
+      "Seizure, vomiting, severe drowsiness, or coma — brain swelling; needs 3% saline at once",
+      "Sodium rising by more than 8 mEq/L in 24 hours — risk of osmotic demyelination",
+      "Severe headache, focal weakness, or fever — another brain disease such as bleeding or meningitis"
     ],
     "must_ask": [
       {
@@ -138,6 +142,217 @@
         "domains": [
           "associated_symptoms"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/76",
+      "hr": 74,
+      "rr": 16,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Sorry, I'm a bit slow today. I've been foggy and mildly confused for the past few days, and I feel sick to my stomach. My wife came with me to help.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "My memory and thinking were completely normal before this started. I had no trouble managing my daily routine or work.",
+        "topic": "Baseline cognitive function"
+      },
+      {
+        "answer": "My wife says it started about three or four days ago. It has slowly gotten worse, and I'm very tired.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "My family noticed I seem out of it and slow to respond. I know who I am and where I am, but I've been losing track of the date.",
+        "topic": "Orientation and confusion"
+      },
+      {
+        "answer": "No, I haven't seen or heard anything unusual. I just feel mentally foggy and slow.",
+        "topic": "Hallucinations and alertness"
+      },
+      {
+        "answer": "No, I haven't had any falls, bumps to the head, or recent injuries.",
+        "topic": "Head trauma and falls"
+      },
+      {
+        "answer": "No, I don't have any weakness in my arms or legs, no numbness, and no trouble walking.",
+        "topic": "Weakness and numbness"
+      },
+      {
+        "answer": "No, my speech has been clear and my face doesn't feel or look uneven.",
+        "topic": "Speech and facial symmetry"
+      },
+      {
+        "answer": "I don't have a headache, and although I feel quite nauseated, I haven't actually thrown up.",
+        "topic": "Headache and vomiting"
+      },
+      {
+        "answer": "No, I haven't had any seizures, blank spells, tongue biting, or loss of bladder control.",
+        "topic": "Seizures and staring spells"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, cough, or trouble breathing.",
+        "topic": "Fever and respiratory symptoms"
+      },
+      {
+        "answer": "No burning, no increased frequency, and no change in the color or smell of my urine.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "No, my neck isn't stiff, lights don't bother my eyes, and I haven't noticed any skin rashes.",
+        "topic": "Neck stiffness and rash"
+      },
+      {
+        "answer": "I don't have diabetes, so I don't take insulin or diabetes pills, and I haven't been unusually thirsty.",
+        "topic": "Diabetes and hypoglycemia"
+      },
+      {
+        "answer": "My wife says I've been drinking my usual amount of water. I've had no diarrhea, and I'm passing urine normally.",
+        "topic": "Fluid intake and hydration"
+      },
+      {
+        "answer": "No, I haven't started or changed any medications recently, and I don't take sleeping pills, water pills, or pain relievers.",
+        "topic": "Recent medication changes"
+      },
+      {
+        "answer": "No, I have never used illicit drugs and I haven't taken any overdose or extra pills.",
+        "topic": "Substances and overdose"
+      },
+      {
+        "answer": "My appetite is a bit decreased because of the nausea, but I eat balanced meals, and I don't have double vision or balance problems.",
+        "topic": "Nutrition and vision"
+      },
+      {
+        "answer": "No issues with heaters or gas at home, and nobody else in my family is feeling sick.",
+        "topic": "Environmental exposures"
+      },
+      {
+        "answer": "No, I've never had liver or kidney disease, no yellowing of my skin or eyes, and no belly swelling.",
+        "topic": "Liver and kidney disease"
+      },
+      {
+        "answer": "No, I've never had depression or any other psychiatric condition, and nothing like this has ever happened before.",
+        "topic": "Prior psychiatric history"
+      },
+      {
+        "answer": "I'm not sure what's going on, but because my head feels so cloudy, I'm worried it might be something serious in my brain.",
+        "topic": "Patient's ideas on cause"
+      },
+      {
+        "answer": "I'm deeply worried I'm losing my mental sharpness and that making mistakes could cost me my job as an accountant.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I'm hoping to get a brain scan today to make sure nothing is damaged in my head and something to help with the nausea.",
+        "topic": "Patient's expectations"
+      },
+      {
+        "answer": "I have always been healthy with no high blood pressure, heart disease, or other chronic conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I've never stayed in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I don't take any prescription medicines, over-the-counter drugs, or vitamins.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I don't have any known allergies to medicines, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any nicotine products.",
+        "topic": "Smoking"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers once or twice a month. My wife says my last drink was over two weeks ago.",
+        "topic": "Alcohol"
+      },
+      {
+        "answer": "I'm an accountant and work in an office. I live with my wife and teenage children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "There's no family history of kidney disease, stroke, dementia, or neurological conditions.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Well-nourished man who appears tired and mildly confused, with no signs of head trauma, facial asymmetry, or tongue lacerations.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure 122/76 mmHg, heart rate 74 beats per minute, respiratory rate 16 breaths per minute, temperature 36.8°C, oxygen saturation 98% on room air; fingerstick blood glucose is 102 mg/dL.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No orthostatic drop in blood pressure or compensatory increase in heart rate upon standing.",
+        "maneuver": "orthostatic_vitals",
+        "response": "none"
+      },
+      {
+        "finding": "Sclerae anicteric and conjunctivae pink without pallor.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils equal, round, and reactive to light; extraocular movements full bilaterally without nystagmus.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucous membranes moist without dryness, tongue without bite marks, and no abnormal breath odor.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Jugular venous pressure is normal at approximately 2 cm above the sternal angle without distension.",
+        "maneuver": "jugular_venous_pressure",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally with normal respiratory excursion and no adventitious sounds.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Regular rhythm and rate with normal S1 and S2; no murmurs, rubs, or gallops heard.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No peripheral pitting edema in either lower extremity.",
+        "maneuver": "extremity_edema",
+        "response": "none"
+      },
+      {
+        "finding": "Alert but mildly confused, oriented to person and place but not date, with intact immediate registration but mild difficulty tracking dates.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Motor strength 5/5 across all four limbs symmetrically with no drift, flaccidity, or spasticity.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive range of motion; Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "No resting tremor, postural tremor, or asterixis observed.",
+        "maneuver": "tremor_observation",
+        "response": "none"
       }
     ]
   }

@@ -7,7 +7,7 @@
   "age": 38,
   "gender": "male",
   "chief_complaint": "tingling in toes and rapidly spreading weakness up both legs over 5 days",
-  "hpi_details": "5-day history of progressive, symmetrical tingling and pins-and-needles (paraesthesia) starting in the toes and soles of both feet, which has now ascended to involve his fingertips and hands. Over the past 3 days, noticed heavy weakness in both lower limbs, stumbling when walking up steps and now unable to stand without assistance. This morning, noticed mild difficulty swallowing dry bread and facial weakness on both sides. Three weeks ago, suffered a severe bout of watery, cramping gastroenteritis (confirmed Campylobacter jejuni on stool test) while on a camping trip.",
+  "hpi_details": "Five days of symmetric tingling that began in the toes and climbed up both legs to his hands. For 3 days his legs have been heavy and weak; he tripped on stairs, and today he cannot stand or walk without help. His fingers are clumsy. This morning both sides of his face became weak, dry bread stuck in his throat, and his speech is muffled. He is a little short of breath when speaking in long sentences or breathing deeply. Dull low back ache. Bladder and bowel normal, no groin numbness, no double vision. Three weeks ago he had severe watery diarrhea, with Campylobacter jejuni in the stool.",
   "ideas": "thinks the food poisoning bacteria from his camping trip attacked his peripheral nerves",
   "concerns": "terrified the paralysis will spread up to his lung muscles and stop him breathing in his sleep",
   "expectations": "wants immediate admission to intensive care, immunoglobulin infusions, and close breathing monitoring",
@@ -26,44 +26,46 @@
       "results": [
         {"id": "fvc", "test": "Bedside forced vital capacity", "value": "17", "unit": "mL/kg", "reference_range": ">20", "flag": "low"},
         {"id": "nif", "test": "Negative inspiratory force", "value": "-28", "unit": "cm H2O", "reference_range": "More negative than -30", "flag": "abnormal"},
-        {"id": "csf", "test": "Cerebrospinal fluid analysis", "value": "Protein 1.24 g/L; 2 WBC/uL", "flag": "abnormal", "note": "Albuminocytologic dissociation."}
+        {"id": "csf", "test": "Cerebrospinal fluid analysis", "value": "Protein 124 mg/dL; 2 WBC/uL", "flag": "abnormal", "note": "Albuminocytologic dissociation."}
       ]
     }
   ],
   "clinical_knowledge": {
     "topic": "Guillain-Barré Syndrome (GBS) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Guillain-Barré Syndrome (GBS) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Medical emergency: immediate hospital admission with high-dependency/ICU bed availability and continuous ECG/autonomic and respiratory monitoring, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Symmetric weakness that climbs over days with absent reflexes, after diarrhea or a respiratory infection, is Guillain-Barré syndrome until excluded.",
+      "Breathing failure can come before low oxygen. Use the 20/30/40 rule: FVC below 20 mL/kg, inspiratory pressure weaker than 30 cm H2O, or expiratory pressure weaker than 40 cm H2O.",
+      "NIF is written as a negative number. -28 is weaker than -30, and values closer to zero are worse.",
+      "CSF usually shows high protein with few cells, but protein can be normal in the first week."
     ],
     "diagnostic_clues": [
       "Chief Complaint: tingling in toes and rapidly spreading weakness up both legs over 5 days",
-      "Key HPI features: 5-day history of progressive, symmetrical tingling and pins-and-needles (paraesthesia) starting in the toes and soles of both feet, which has now ascended to involve his fingertips and hands. Over the past 3 days, noticed heavy weakness in both lower limbs, stumbling when walking up steps and now unable to stand without assistance. This morning, noticed mild difficulty swallowing dry bread and facial weakness on both sides. Three weeks ago, suffered a severe bout of watery, cramping gastroenteritis (confirmed Campylobacter jejuni on stool test) while on a camping trip.",
-      "Objective/Exam findings: Neurological exam: bilateral lower limb weakness (power 2/5 distal, 3/5 proximal), bilateral upper limb weakness (4/5), bilateral lower motor neuron facial diplegia. Deep tendon reflexes: complete generalized areflexia (absent ankle, knee, biceps, and triceps jerks). Sensory exam: mild distal stocking-glove loss to vibration and pinprick. Vitals: check for autonomic instability (fluctuating BP, tachycardia). Respiratory assessment is critical: measure bedside Forced Vital Capacity (FVC) and Negative Inspiratory Force (NIF) every 4 hours; FVC <15 mL/kg or NIF <-30 cm H2O mandates elective intubation/ICU transfer. Lumbar puncture may show albuminocytological dissociation after week 1. Nerve Conduction Studies (NCS) show acute demyelinating polyradiculopathy features (prolonged distal latencies, slowed conduction velocities, conduction block).",
+      "Key HPI features: Five days of symmetric tingling that began in the toes and climbed up both legs to his hands. For 3 days his legs have been heavy and weak; he tripped on stairs, and today he cannot stand or walk without help. His fingers are clumsy. This morning both sides of his face became weak, dry bread stuck in his throat, and his speech is muffled. He is a little short of breath when speaking in long sentences or breathing deeply. Dull low back ache. Bladder and bowel normal, no groin numbness, no double vision. Three weeks ago he had severe watery diarrhea, with Campylobacter jejuni in the stool.",
+      "Objective/Exam findings: BP 142/92, HR 104, RR 20, Temp 36.8C, SpO2 97% on room air. Alert, shallow chest movement, diaphragm movement mildly reduced, lungs clear. Weakness on both sides of the face, weak eye closure, sluggish palate; eye movements and pupils normal. Strength: legs 2/5 distal and 3/5 proximal, arms 4/5. Reflexes absent throughout; plantar responses flexor. Pinprick and vibration mildly reduced to the ankles and wrists; no sensory level. No spine tenderness. Needs two people to stand. FVC 17 mL/kg (low). NIF -28 cm H2O (weak). CSF: protein 124 mg/dL, 2 WBC/uL. Stool 3 weeks ago: Campylobacter jejuni.",
       "Relevant background/PMH: recent Campylobacter jejuni gastroenteritis 3 weeks ago, otherwise healthy",
       "Current medications: none regular"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Guillain-Barré Syndrome (GBS).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Transverse myelitis without completing a comprehensive diagnostic workup."
+      "\"SpO2 of 97% means his breathing is fine.\" Oxygen falls late; FVC and NIF show the danger first.",
+      "\"Steroids help because it is an autoimmune disease.\" They do not work in Guillain-Barré syndrome.",
+      "\"Treatment can wait for nerve conduction studies.\" They may be normal early; treat when the clinical picture is clear."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Difficulty swallowing or facial weakness — signals the paralysis is ascending toward the muscles controlling breathing."
+      "Giving succinylcholine for intubation.",
+      "Sending him to a general ward with FVC checks once a day.",
+      "Letting him eat and drink despite face and throat weakness.",
+      "Missing cord compression when there is a sensory level, bladder failure, or brisk reflexes."
     ],
     "management_principles": [
-      "Medical emergency: immediate hospital admission with high-dependency/ICU bed availability and continuous ECG/autonomic and respiratory monitoring",
-      "Initiate disease-modifying immunotherapy immediately: Intravenous Immunoglobulin (IVIG 0.4 g/kg/day for 5 days) or Plasma Exchange (plasmapheresis)"
+      "ICU, with FVC and NIF every 2-4 hours and planned early intubation.",
+      "IVIG 0.4 g/kg daily for 5 days, or plasma exchange, but not both in sequence.",
+      "Continuous ECG and BP monitoring for autonomic instability.",
+      "Swallow test, clot prevention, eye protection, pain control, and early therapy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Miller Fisher syndrome is eye movement weakness, unsteadiness, and absent reflexes, often with little limb weakness.",
+      "Weakness that keeps progressing beyond 8 weeks suggests CIDP, where steroids do help.",
+      "More than 50 white cells in the CSF suggests infection such as HIV or Lyme disease, or cancer."
     ],
     "source_refs": [
       {
@@ -73,16 +75,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "38M post-Campylobacter gastroenteritis presents with rapidly ascending symmetrical paraesthesia and quadriparesis over 5 days, now involving bilateral facial and bulbar muscles.",
-    "objective": "Neurological exam: bilateral lower limb weakness (power 2/5 distal, 3/5 proximal), bilateral upper limb weakness (4/5), bilateral lower motor neuron facial diplegia. Deep tendon reflexes: complete generalized areflexia (absent ankle, knee, biceps, and triceps jerks). Sensory exam: mild distal stocking-glove loss to vibration and pinprick. Vitals: check for autonomic instability (fluctuating BP, tachycardia). Respiratory assessment critical: measure bedside Forced Vital Capacity (FVC) and Negative Inspiratory Force (NIF) every 4 hours (FVC <15 mL/kg or NIF <-30 cm H2O mandates elective endotracheal intubation/ICU transfer). Lumbar puncture: classical albuminocytological dissociation (markedly elevated CSF protein >1.0 g/L with normal white blood cell count <5 cells/uL after week 1). Nerve Conduction Studies (NCS): acute demyelinating polyradiculopathy features (prolonged distal latencies, slowed conduction velocities, conduction block).",
-    "assessment": "Guillain-Barré Syndrome (Acute Inflammatory Demyelinating Polyradiculopathy - AIDP) triggered by Campylobacter jejuni infection. DDx: transverse myelitis (shows sensory level and brisk reflexes after spinal shock), myasthenia gravis (no sensory loss, fatigable reflexes intact), chronic inflammatory demyelinating polyneuropathy (CIDP - duration >8 weeks), botulism (descending paralysis).",
-    "plan": "Medical emergency: immediate hospital admission with high-dependency/ICU bed availability and continuous ECG/autonomic and respiratory monitoring. Initiate disease-modifying immunotherapy immediately: Intravenous Immunoglobulin (IVIG 0.4 g/kg/day for 5 days) or Plasma Exchange (plasmapheresis). Critical instruction: corticosteroids (prednisolone/methylprednisolone) are NOT effective in GBS and should not be used. Deep vein thrombosis prophylaxis and intensive physiotherapy/rehabilitation planning."
+    "subjective": "38M, previously healthy, with 5 days of ascending symmetric tingling and 3 days of worsening leg weakness, now unable to stand alone. Since this morning: weakness on both sides of the face, trouble swallowing dry food, muffled speech, and mild shortness of breath on long sentences. Bladder and bowel normal, no saddle numbness. Campylobacter gastroenteritis 3 weeks ago. No regular medicines or allergies. Afraid of not breathing in his sleep.",
+    "objective": "BP 142/92, HR 104, RR 20, Temp 36.8C, SpO2 97% on room air. Alert, shallow chest movement, diaphragm movement mildly reduced, lungs clear. Weakness on both sides of the face, weak eye closure, sluggish palate; eye movements and pupils normal. Strength: legs 2/5 distal and 3/5 proximal, arms 4/5. Reflexes absent throughout; plantar responses flexor. Pinprick and vibration mildly reduced to the ankles and wrists; no sensory level. No spine tenderness. Needs two people to stand. FVC 17 mL/kg (low). NIF -28 cm H2O (weak). CSF: protein 124 mg/dL, 2 WBC/uL. Stool 3 weeks ago: Campylobacter jejuni.",
+    "assessment": "Guillain-Barré syndrome after Campylobacter jejuni infection: rapidly ascending symmetric weakness, absent reflexes, weakness of both sides of the face, and CSF protein 124 mg/dL with only 2 white cells. Impending respiratory failure: FVC 17 mL/kg (danger below 20), NIF -28 cm H2O (danger when weaker than -30), swallowing trouble, and rapid progression. SpO2 of 97% is falsely reassuring. Nerve conduction studies are needed to tell the demyelinating from the axonal form. Normal bladder function, no sensory level, facial weakness, and flexor plantar responses argue against spinal cord disease.",
+    "plan": "1. Admit to the ICU now and call the ICU, anesthesia, and neurology teams to the bedside. He meets the danger limits (FVC below 20 mL/kg and NIF weaker than -30 cm H2O), so do not wait for a low oxygen level or a high carbon dioxide level. 2. Decide on early, planned intubation with the ICU team today, because swallowing is failing too. Intubate if FVC drops to 15 mL/kg or less, falls by more than 30%, or if he cannot clear secretions, tires, or retains carbon dioxide. Otherwise repeat FVC, NIF, and maximal expiratory pressure every 2-4 hours, day and night, using a mask because his lips are weak. 3. Never give succinylcholine; it can cause fatal hyperkalemia in this disease. Use rocuronium. Expect sudden swings in heart rate and blood pressure during intubation. 4. Start IVIG 0.4 g/kg IV daily for 5 days today. Before the first dose check creatinine, CBC, and IgA level, but do not wait for the IgA result. Watch for headache, allergic reaction, clots, and kidney injury. Plasma exchange, 4-6 sessions over 1-2 weeks, is equally good if IVIG is unsuitable. Do not give one after the other. 5. No corticosteroids; they do not help, and oral steroids may slow recovery. 6. Continuous ECG and BP monitoring, preferably with an arterial line. Avoid long-acting BP drugs, because pressure can swing quickly. Atropine and pacing equipment at the bedside. Check for urinary retention and ileus. 7. Nothing by mouth until a speech-language swallow test; feeding tube if unsafe. Head up at least 30 degrees, with suction ready. 8. Enoxaparin 40 mg subcutaneously daily if kidney function is normal, starting after the lumbar puncture timing is safe, plus leg compression devices, until he can walk. 9. Nerve conduction studies and EMG. MRI of the whole spine with contrast if bladder trouble, a sensory level, brisk reflexes, or severe back pain appears. Also electrolytes including potassium, magnesium, and phosphate, CK, liver tests, HIV test, and anti-ganglioside antibodies. 10. Pain: gabapentin 300 mg at night, increased slowly, if kidney function is normal. Avoid sedatives, and avoid opioids outside a monitored setting. 11. Lubricating drops by day, ointment and tape at night for weak eye closure. Turn him every 2 hours and start physical therapy early. 12. Tell him and his wife: \"Your breathing muscles are weaker than they should be, so we are watching them all the time in the ICU. If you need a breathing machine, it will be planned and temporary in most cases.\" About 80% of patients walk on their own at 6 months. Agree on a communication board now. 13. Neurology and rehabilitation follow-up after discharge. If he gets worse again after improving, call neurology; repeat treatment may be needed. Report the Campylobacter case to public health if this was not done."
   },
   "learning_objectives": [
     "Link antecedent Campylobacter jejuni gastroenteritis with molecular mimicry driving acute inflammatory demyelinating polyradiculopathy",
     "Identify the cardinal neurological exam findings of GBS: ascending symmetrical weakness coupled with generalized areflexia",
     "Execute rigorous bedside respiratory monitoring (serial FVC and Negative Inspiratory Force) to catch impending neuromuscular respiratory failure",
-    "Explain the therapeutic superiority of IVIG or plasmapheresis and the lack of efficacy of corticosteroids in acute GBS"
+    "Explain why IVIG or plasma exchange is used and why corticosteroids are not"
   ],
   "teaching": {
     "diagnosis": "Guillain-Barré Syndrome (GBS)",
@@ -94,7 +96,10 @@
       "Botulism"
     ],
     "red_flags": [
-      "Difficulty swallowing or facial weakness — signals the paralysis is ascending toward the muscles controlling breathing"
+      "Trouble swallowing or facial weakness — the weakness is close to the breathing and airway muscles",
+      "FVC below 20 mL/kg or NIF weaker than -30 cm H2O — respiratory failure is near, even with normal oxygen",
+      "Swings in pulse or blood pressure — autonomic failure that can cause cardiac arrest",
+      "Sensory level or loss of bladder control — look for spinal cord compression"
     ],
     "must_ask": [
       {
@@ -147,6 +152,185 @@
         "domains": [
           "character"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "142/92",
+      "hr": 104,
+      "rr": 20,
+      "spo2": 97,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "My toes started tingling five days ago. Now my legs are so weak... I can barely stand.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is definitely both. It started as pins and needles, but over the last three days my legs became really heavy and genuinely weak.",
+        "topic": "Nature of symptoms"
+      },
+      {
+        "answer": "Both sides, the same. Toes first, then my legs, now my hands. My arms are weak too.",
+        "topic": "Symptom distribution and symmetry"
+      },
+      {
+        "answer": "It began five days ago and has crept up steadily each day. I was completely fine before last Thursday.",
+        "topic": "Onset and timing"
+      },
+      {
+        "answer": "The weakness started in my feet and has been climbing upward rapidly. Just this morning it reached my hands, face, and throat.",
+        "topic": "Progression and ascending pattern"
+      },
+      {
+        "answer": "Three days ago I tripped on the stairs. Today I can't stand up without someone holding me. Buttons are hard too.",
+        "topic": "Impact on daily activities"
+      },
+      {
+        "answer": "Nothing specific makes it better or worse, and resting does not bring back my strength. It stays constant throughout the day rather than worsening by evening.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I have a dull ache in my lower back, but no sharp shooting pains down my legs or around my neck.",
+        "topic": "Neck or back pain"
+      },
+      {
+        "answer": "Yes, this morning. Both sides of my face feel weak. And dry bread got stuck in my throat.",
+        "topic": "Facial weakness and swallowing"
+      },
+      {
+        "answer": "My speech sounds muffled. My lips are weak. No double vision.",
+        "topic": "Speech and vision changes"
+      },
+      {
+        "answer": "No, my bowel and bladder control is completely normal, and I have no numbness around my groin area.",
+        "topic": "Bowel and bladder function"
+      },
+      {
+        "answer": "A little. I run out of breath... when I say long sentences, or breathe deeply. It scares me.",
+        "topic": "Breathing difficulty"
+      },
+      {
+        "answer": "No, I have not noticed any twitching under my skin, and my muscles have not shrunk.",
+        "topic": "Muscle twitching or wasting"
+      },
+      {
+        "answer": "Three weeks ago, on a camping trip. Bad cramps and watery diarrhea. The clinic found Campylobacter.",
+        "topic": "Recent infections"
+      },
+      {
+        "answer": "No, I do not have high blood pressure, diabetes, high cholesterol, or irregular heartbeats.",
+        "topic": "Cardiovascular risk factors"
+      },
+      {
+        "answer": "I eat a regular balanced diet with meat, I have never had stomach surgery, and I only drink socially on weekends.",
+        "topic": "Diet and vitamin deficiency"
+      },
+      {
+        "answer": "No, I do not take diuretics, chemotherapy, steroids, or any other regular medications.",
+        "topic": "Medications affecting nerves or muscles"
+      },
+      {
+        "answer": "No, my job is mostly project planning, and I do not do repetitive assembly line work, lean on my elbows, or squat for long periods.",
+        "topic": "Repetitive stress or compression"
+      },
+      {
+        "answer": "Maybe that food poisoning... made my immune system attack my nerves.",
+        "topic": "Ideas about the cause"
+      },
+      {
+        "answer": "I'm terrified it will reach my lungs. That I'll stop breathing in my sleep.",
+        "topic": "Concerns and fears"
+      },
+      {
+        "answer": "I want to be in intensive care, with my breathing watched. And the immunoglobulin treatment.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "I have always been completely healthy other than that bout of food poisoning three weeks ago.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries and I have never stayed overnight in a hospital.",
+        "topic": "Surgical and hospital history"
+      },
+      {
+        "answer": "I do not take any prescription medications, over-the-counter pills, herbal remedies, or supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I have no known allergies to medicines, foods, or anything else.",
+        "topic": "Allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, usually just one or two beers on the weekend.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as a civil engineer, and I live with my wife and our two young children.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has ever had nerve disease, muscle weakness, or autoimmune disorders.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 142/92 mmHg, pulse 104 beats per minute, respiratory rate 20 breaths per minute, temperature 36.8°C, and oxygen saturation 97% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "The patient is alert, anxious, and lying comfortably in bed, but demonstrates bilateral facial weakness and shallow thoracic excursion.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Bilateral lower motor neuron facial weakness with weak eye closure and blunted smile, along with symmetrically sluggish soft palate elevation, but normal extraocular movements and pupils.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Symmetric flaccid weakness: lower extremities are grade 2/5 distally and 3/5 proximally; upper extremities are grade 4/5 bilaterally, with normal muscle bulk and no fasciculations.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Mild symmetric reduction of pinprick and vibration sensation in a stocking-and-glove pattern up to the ankles and wrists, with intact sensation proximally.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Complete generalized areflexia with absent biceps, triceps, patellar, and Achilles reflexes bilaterally, and bilateral flexor plantar responses.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Unable to stand or walk without two-person assistance due to profound bilateral leg weakness.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "Breath sounds are clear bilaterally without crackles or wheezes, though diaphragmatic excursion is mildly reduced.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical or lumbar midline tenderness, and straight-leg raise testing is negative bilaterally.",
+        "maneuver": "spine_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full passive range of motion, and Kernig and Brudzinski signs are absent.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

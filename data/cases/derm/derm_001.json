@@ -31,10 +31,10 @@
   "clinical_knowledge": {
     "topic": "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate discontinuation of the culprit drug and transfer to a Burn Intensive Care Unit for barrier nursing, ophthalmology co-management, and multidisciplinary supportive care, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Painful dusky atypical targets, sheets of detaching skin, and erosions of the mouth, eyes, and genitals two weeks after starting allopurinol are SJS/TEN until proven otherwise. Treatment starts before the biopsy result.",
+      "Detachment of 10-30% of the body surface is SJS/TEN overlap. He has about 18%; count skin that is detached or detachable, not skin that is only red.",
+      "Allopurinol is one of the most common causes, usually within the first weeks of treatment. HLA-B*58:01 raises the risk and is relatively common in Korean, Han Chinese, and Thai people, so testing is advised in these groups before starting the drug.",
+      "Survival depends on stopping the drug early and on burn-unit supportive care. No drug treatment has proven benefit equal to these two steps."
     ],
     "diagnostic_clues": [
       "Chief Complaint: rapid onset of painful skin peeling, mucosal erosions across mouth and eyes, and targetoid rash 2 weeks after starting Allopurinol",
@@ -44,25 +44,28 @@
       "Current medications: Allopurinol 300mg daily (started 2 weeks ago), Lisinopril 10mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap.",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Staphylococcal scalded skin syndrome without completing a comprehensive diagnostic workup."
+      "\"Treat the fluid loss like a thermal burn.\" SJS/TEN needs less fluid; burn formulas can cause pulmonary edema. Titrate to urine output.",
+      "\"High fever means he needs prophylactic antibiotics.\" Fever is part of the disease. Take cultures and treat proven or clinically likely infection.",
+      "\"This is staphylococcal scalded skin syndrome.\" That disease splits the skin superficially and spares the mucous membranes. He has erosions at three mucosal sites and a new high-risk drug.",
+      "\"The lisinopril could be the cause because he takes it too.\" The timing points to allopurinol, started 14 days ago. Lisinopril is held for his blood pressure, not as the likely cause."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Eye involvement — risk of permanent blindness without urgent ophthalmology care."
+      "Continuing allopurinol, or restarting it later at a lower dose.",
+      "Keeping him on a general ward or sending him home with a topical steroid for a \"drug rash.\"",
+      "Postponing the eye examination until the skin improves. Scarring starts early and can cause permanent blindness.",
+      "Continuing lisinopril or giving an NSAID while he is losing fluid with a blood pressure of 105/65."
     ],
     "management_principles": [
-      "STAT dermatological and burn emergency",
-      "Immediately discontinue Allopurinol (and all other non-essential drugs)",
-      "Transfer immediately to a verified Burn Intensive Care Unit for specialized barrier nursing, sterile non-adherent dressings, and fluid/electrolyte resuscitation calculated like thermal burns"
+      "Stop allopurinol and all other non-essential drugs immediately; earlier withdrawal lowers mortality. Hold lisinopril while his blood pressure is low and he is losing fluid.",
+      "Transfer now to a burn or intensive-care unit experienced in SJS/TEN for barrier nursing, sterile non-adherent dressings, a warm environment, and gentle handling of the skin.",
+      "Titrate IV fluids to a urine output of 0.5-1 mL/kg/h and to perfusion; needs are lower than in thermal burns of the same size, so burn formulas cause fluid overload.",
+      "Obtain ophthalmology review immediately and daily, with frequent lubrication and early amniotic membrane transplantation for severe ocular involvement; assess the mouth and genitals as well.",
+      "Provide opioid analgesia, early enteral nutrition, and thromboprophylaxis; watch for sepsis and give antibiotics for infection, not as prophylaxis.",
+      "Calculate SCORTEN, discuss cyclosporine or etanercept with specialists because evidence is limited, and document lifelong avoidance of allopurinol and oxypurinol."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Cyclosporine, etanercept, and corticosteroids are specialist decisions because the evidence is limited; they never delay transfer.",
+      "If the biopsy or the course does not fit SJS/TEN, consider linear IgA disease, erythema multiforme major after infection, and staphylococcal scalded skin syndrome."
     ],
     "source_refs": [
       {
@@ -74,8 +77,8 @@
   "reference_soap": {
     "subjective": "Chief Complaint: rapid onset of painful skin peeling, mucosal erosions across mouth and eyes, and targetoid rash 2 weeks after starting Allopurinol\n\n42M presents to emergency department in acute distress with a 3-day history of high fever, flu-like malaise, and burning skin pain. Today developed extensive, painful, sloughing blisters across his face, trunk, and arms. Reports severe burning pain when swallowing with raw, bleeding sores inside his mouth, eyes, and genitals. Started taking Allopurinol 300 mg daily for gout 14 days ago.",
     "objective": "Vitals: HR 122, BP 105/65, Temp 39.1C. Skin examination reveals dusky, violaceous, atypical targetoid macules coalescing over the trunk and extremities. Positive Nikolsky sign (gentle lateral finger pressure on uninvolved skin causes immediate shearing and detachment of the upper epidermis forming a blister). Epidermal detachment currently involves ~18% Total Body Surface Area (TBSA). Severe hemorrhagic crusting and painful erosions involve three mucous membranes: lips/oropharynx, bilateral conjunctivae (severe keratoconjunctivitis), and urethral meatus.",
-    "assessment": "Steven-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap (SJS/TEN Overlap, involving 18% TBSA detachment), secondary to Allopurinol hypersensitivity.",
-    "plan": "STAT dermatological and burn emergency: 1. Immediately discontinue Allopurinol (and all other non-essential drugs). 2. Transfer immediately to a verified Burn Intensive Care Unit for specialized barrier nursing, sterile non-adherent dressings, and fluid/electrolyte resuscitation calculated like thermal burns. 3. Immediate ophthalmology consultation for daily amniotic membrane placement and lubricating drops to prevent permanent blindness/symblepharon. 4. Multidisciplinary supportive care (pain management with opioids, enteral nutrition via NG tube). Consider short-course high-dose IVIG or cyclosporine/etanercept in consultation with specialist."
+    "assessment": "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap (SJS/TEN Overlap, involving 18% TBSA detachment), secondary to Allopurinol hypersensitivity.",
+    "plan": "LIFE-THREATENING DERMATOLOGIC EMERGENCY. 1. Stop allopurinol now and record it as the cause. Hold lisinopril while he is losing fluid and his blood pressure is 105/65, and avoid NSAIDs. 2. Call the burn center now and transfer him directly to a burn ICU with SJS/TEN experience: barrier nursing, warm room, gentle handling, sterile non-adherent dressings. 3. Place IV lines through intact skin and a urinary catheter. Titrate fluids to a urine output of 0.5-1 mL/kg/h; he needs less than burn formulas would give. 4. Call ophthalmology to see him today and then daily: frequent lubricating drops and early amniotic membrane transplantation for severe eye involvement. Ask urology to review the urethral erosions. 5. Give IV opioid analgesia, early nutrition by a soft feeding tube if he cannot swallow, mouth care, and thromboprophylaxis. 6. Send blood and skin cultures because of the fever, repeat them as the course changes, and give antibiotics only for clinical infection, not as prophylaxis. 7. SCORTEN on the first-day results is 3 (age over 40, heart rate over 120, detachment over 10%), which predicts a mortality of about 35%; tell him and his wife honestly how serious this is, and repeat the score during the first days. 8. Discuss cyclosporine or etanercept with the burn and dermatology team; evidence for IVIG alone is weak. 9. Before discharge: written lifelong avoidance of allopurinol and oxypurinol, a gout plan with another drug, and eye and skin follow-up."
   },
   "learning_objectives": [
     "Classify severe cutaneous adverse reactions by epidermal detachment percentage (SJS <10% TBSA, SJS/TEN overlap 10-30% TBSA, TEN >30% TBSA)",
@@ -85,7 +88,7 @@
   ],
   "teaching": {
     "diagnosis": "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis Overlap",
-    "one_liner": "A severe drug-induced mucocutaneous emergency — here from allopurinol — causing skin sloughing and mucosal erosions in the mouth, eyes, and genitals; the drug must be stopped immediately and the patient managed like a burn victim.",
+    "one_liner": "A severe drug-induced mucocutaneous emergency — here from allopurinol — causing skin sloughing and mucosal erosions in the mouth, eyes, and genitals; the drug must be stopped immediately and the patient cared for in a burn or intensive-care unit.",
     "differentials": [
       "Staphylococcal scalded skin syndrome",
       "Erythema multiforme major",
@@ -154,6 +157,185 @@
           "burning",
           "pain"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "105/65",
+      "hr": 122,
+      "rr": 22,
+      "spo2": 98,
+      "temp_c": 39.1
+    },
+    "history": [
+      {
+        "answer": "Doctor, my skin is peeling off like a severe burn, and my mouth and eyes are covered in agonizing sores.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started three days ago with a fever and body aches, but today large blisters erupted and my skin started falling apart.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It began across my chest and back, and now it has spread over my face, neck, and both arms.",
+        "topic": "Rash distribution"
+      },
+      {
+        "answer": "There are dark purplish target-like spots and huge loose blisters that easily tear open into raw skin.",
+        "topic": "Rash appearance"
+      },
+      {
+        "answer": "It feels like my skin is literally on fire, and the burning pain is unbearable even without touching it.",
+        "topic": "Pain and burning"
+      },
+      {
+        "answer": "No, the spots do not vanish or come and go. They stay, turn dark purple, blister, and peel.",
+        "topic": "Lesion persistence"
+      },
+      {
+        "answer": "I have never experienced anything even remotely like this before.",
+        "topic": "Previous episodes"
+      },
+      {
+        "answer": "Yes, I have had a high fever and felt completely exhausted with terrible chills for the past three days.",
+        "topic": "Fever and malaise"
+      },
+      {
+        "answer": "Yes, my lips and inner mouth are raw and bleeding, my eyes burn constantly, and it hurts terribly when I pee.",
+        "topic": "Mucosal symptoms"
+      },
+      {
+        "answer": "Yes, large sheets of skin are sloughing right off, leaving dark purplish spots that do not fade when pressed.",
+        "topic": "Skin peeling and dark spots"
+      },
+      {
+        "answer": "Swallowing is extremely painful, but my breathing is fine and my tongue and throat are not swollen shut.",
+        "topic": "Breathing and throat swelling"
+      },
+      {
+        "answer": "My doctor prescribed allopurinol 300 milligrams daily for my gout, and I started taking it exactly fourteen days ago.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "No, I have not eaten anything unusual, and I haven't used any new soaps, lotions, detergents, or jewelry.",
+        "topic": "Contact and food exposures"
+      },
+      {
+        "answer": "No one in my house or at my workplace has any rash or illness.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "No, I haven't traveled anywhere, haven't been hiking in the woods, and haven't had any bug bites.",
+        "topic": "Bug bites and travel"
+      },
+      {
+        "answer": "No, I do not have a history of asthma, eczema, or allergic rhinitis.",
+        "topic": "Allergy history"
+      },
+      {
+        "answer": "I get gout flares in my big toe, but I have no joint pain right now and my nails look completely normal.",
+        "topic": "Joint pain and nail changes"
+      },
+      {
+        "answer": "I haven't applied any creams or ointments because my skin is way too raw and painful to touch.",
+        "topic": "Topical treatments tried"
+      },
+      {
+        "answer": "I have been faithfully married for fifteen years, with no outside partners and no history of genital ulcers.",
+        "topic": "Sexual history"
+      },
+      {
+        "answer": "It is a ten out of ten. The burning agony is the worst pain I have ever felt.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "I have high blood pressure and chronic gout.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I had my appendix removed when I was a teenager, but nothing else.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once a day for blood pressure, and I started allopurinol 300 milligrams daily two weeks ago.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have never had any known allergic reactions to medications in the past.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I do not smoke and have never smoked.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I stopped drinking alcohol entirely after my gout diagnosis.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work as a mail carrier for the postal service and live with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had gout and hypertension, but nobody in my family has had severe skin conditions.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "I feel like my body is being burned alive, and I am terrified that my entire skin is going to peel off and that I will go blind.",
+        "topic": "Ideas and concerns"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Patient is in severe acute distress and agony, shivering with extensive skin sloughing and dark patches.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Blood pressure is 105/65 mmHg, heart rate is 122 beats per minute, respiratory rate is 22 breaths per minute, oxygen saturation is 98% on room air, and temperature is 39.1°C.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Dusky violaceous atypical targetoid macules coalescing over trunk and extremities with flaccid blisters, approximately 18% total body surface area epidermal detachment, and positive Nikolsky sign with lateral pressure.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Bilateral conjunctival injection, chemosis, copious discharge, and painful mucosal erosions on the conjunctivae.",
+        "maneuver": "eye_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Severe hemorrhagic crusting on lips and diffuse, tender mucosal sloughing and erosions across the buccal mucosa and palate.",
+        "maneuver": "nose_throat_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Severe painful erosions and denuded mucosa around the urethral meatus and glans.",
+        "maneuver": "genital_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "No lymphadenopathy in cervical chains; touching the surrounding skin causes exquisite pain.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "pain"
+      },
+      {
+        "finding": "Tachycardic rate with regular rhythm; normal S1 and S2 with no murmurs, rubs, or gallops.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds bilaterally without wheezing, crackles, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without guarding or organomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
       }
     ]
   }

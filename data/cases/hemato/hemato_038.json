@@ -6,11 +6,11 @@
   "patient_name": "Ms. Nguyen",
   "age": 56,
   "gender": "female",
-  "chief_complaint": "fatigue, fever, easy bruising, and circulating myeloblasts",
-  "hpi_details": "A 56-year-old female presents to the clinic with fatigue, fever, easy bruising, and circulating myeloblasts. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to aml",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "chief_complaint": "extreme tiredness, fever, bleeding gums, and bruises all over the arms and legs",
+  "hpi_details": "A 56-year-old female was told to come to the hospital after a blood test 3 days ago showed a very high white cell count with blast cells. For 2 to 3 weeks she has had worsening exhaustion. She has large bruises without injury, and her gums bleed when she brushes her teeth. For the past week she has had daily fever and chills with drenching night sweats and a mild sore throat. She is breathless when walking across a room, lightheaded on standing, and has lost 2 kg. No cough, black stools, or urinary symptoms.",
+  "ideas": "She thinks her sudden severe bruising and extreme fatigue are due to severe nutritional anemia or her blood thinning out for some unknown reason.",
+  "concerns": "She is worried that her sudden bruising and fevers are signs of a severe blood cancer that will hospitalize her and make her miss her daughter's wedding next month.",
+  "expectations": "She hopes to receive a blood transfusion or an intravenous iron infusion today to quickly restore her strength.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
@@ -53,39 +53,42 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Acute Myeloid Leukemia (AML) evaluation and management",
+    "topic": "Suspected Acute Myeloid Leukemia (AML) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Acute Myeloid Leukemia (AML) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management for Acute Myeloid Leukemia emphasizes admission for induction chemotherapy and monitoring for tumor lysis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Blasts fill the marrow, so normal red cells, neutrophils, and platelets fall even when the white cell count is high.",
+      "20% or more myeloblasts in blood or marrow usually defines AML; some gene changes define it at lower counts.",
+      "APL is the subtype that kills early by bleeding, yet it is the most curable when ATRA starts at once.",
+      "Age, fitness, and genetic results decide treatment and the need for a transplant."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: fatigue, fever, easy bruising, and circulating myeloblasts",
-      "Key HPI features: A 56-year-old female presents to the clinic with fatigue, fever, easy bruising, and circulating myeloblasts. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Acute Myeloid Leukemia.",
+      "Chief Complaint: extreme tiredness, fever, bleeding gums, and bruises all over the arms and legs",
+      "Key HPI features: A 56-year-old female was told to come to the hospital after a blood test 3 days ago showed a very high white cell count with blast cells. For 2 to 3 weeks she has had worsening exhaustion. She has large bruises without injury, and her gums bleed when she brushes her teeth. For the past week she has had daily fever and chills with drenching night sweats and a mild sore throat. She is breathless when walking across a room, lightheaded on standing, and has lost 2 kg. No cough, black stools, or urinary symptoms.",
+      "Objective/Exam findings: BP 118/74, HR 104, RR 18, SpO2 98%, temperature 38.2°C. Marked pallor. Gums oozing; throat not red. Many bruises and petechiae on the arms and shins, no skin infection. No enlarged nodes. Heart regular and fast with a soft 2/6 systolic flow murmur. Lungs clear. Abdomen nontender, spleen tip 1 cm below the left costal margin. No leg edema. Labs: white cells 38.0 x10^3/mcL, myeloblasts 62%, hemoglobin 8.0 g/dL, platelets 22 x10^3/mcL (all critical).",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Acute Myeloid Leukemia (AML).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Acute lymphoblastic leukemia without completing a comprehensive diagnostic workup."
+      "\"A white cell count of 38 means she can fight infection.\" Most of these cells are blasts that do not work.",
+      "\"She needs iron.\" Her anemia comes from marrow failure; iron does not help.",
+      "\"Wait for genetic results before ATRA.\" Start it on suspicion and stop it if APL is excluded.",
+      "\"Without enlarged nodes it is not leukemia.\" Enlarged nodes are uncommon in AML."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Fever (possible neutropenic fever)."
+      "Sending her home with a referral for next week.",
+      "Delaying antibiotics until a neutrophil count or culture result is back.",
+      "Not checking PT and fibrinogen in a bleeding patient with blasts.",
+      "Giving ibuprofen or aspirin for fever."
     ],
     "management_principles": [
-      "Plan for Acute Myeloid Leukemia: Admit for induction chemotherapy, monitor for tumor lysis",
-      "Consult specialist if symptoms worsen",
-      "Counsel patient"
+      "Same-day admission to an acute leukemia center.",
+      "Cultures and cefepime 2 g IV within 60 minutes.",
+      "Smear, PT, and fibrinogen within the hour; ATRA 45 mg/m2 a day if APL is suspected.",
+      "Platelets for bleeding, irradiated products, and tumor lysis prevention.",
+      "Marrow and rapid gene tests before choosing induction."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If she is not fit for intensive treatment, azacitidine with venetoclax is a common choice.",
+      "If ATRA is given, watch for differentiation syndrome (fever, breathlessness, weight gain) and treat it with dexamethasone.",
+      "If flow cytometry shows lymphoblasts, she needs treatment for acute lymphoblastic leukemia."
     ],
     "source_refs": [
       {
@@ -95,18 +98,18 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with chief complaint of fatigue, fever, easy bruising, and circulating myeloblasts. HPI: malignant myeloid precursor proliferation.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Acute Myeloid Leukemia.",
-    "assessment": "Condition highly suspicious for Acute Myeloid Leukemia.",
-    "plan": "Plan for Acute Myeloid Leukemia: Admit for induction chemotherapy, monitor for tumor lysis. Consult specialist if symptoms worsen. Counsel patient."
+    "subjective": "56F called in after a blood test 3 days ago showed a very high white cell count with blasts. 2-3 weeks of worsening exhaustion, hardly able to do housework. Large bruises without injury, gums bleed with brushing. Daily low-grade fever and chills for a week, drenching night sweats, mild sore throat. Breathless walking across a room, lightheaded on standing, 2 kg weight loss. No cough, urinary symptoms, diarrhea, or black stools. No past illness, surgery, medicines, or allergies. Menopause 5 years ago. Never smoked. No family blood disease. Office clerk, lives with her husband. Thinks of iron deficiency or thin blood, fears leukemia and missing her daughter's wedding next month, hopes for an iron infusion or a transfusion today.",
+    "objective": "BP 118/74, HR 104, RR 18, SpO2 98%, temperature 38.2°C. Marked pallor. Gums oozing; throat not red. Many bruises and petechiae on the arms and shins, no skin infection. No enlarged nodes. Heart regular and fast with a soft 2/6 systolic flow murmur. Lungs clear. Abdomen nontender, spleen tip 1 cm below the left costal margin. No leg edema. Labs: white cells 38.0 x10^3/mcL, myeloblasts 62%, hemoglobin 8.0 g/dL, platelets 22 x10^3/mcL (all critical).",
+    "assessment": "Suspected acute myeloid leukemia, a medical emergency: 62% myeloblasts, hemoglobin 8.0 g/dL, and platelets 22 x10^3/mcL with gum bleeding and fever of 38.2°C. Three dangers today: (1) acute promyelocytic leukemia (APL) with DIC, not yet excluded; (2) infection with few working neutrophils; (3) serious bleeding. Tumor lysis and leukostasis are also possible. DDx: acute lymphoblastic leukemia, blast phase of chronic myeloid leukemia, myelodysplastic syndrome. Aplastic anemia does not fit 62% blasts.",
+    "plan": "1. Admit now to a hospital with an acute leukemia team. Call the on-call Hematologist while she is still in the room. Private room, continuous monitoring, two IV lines. No injections into muscle, no rectal temperature or rectal medicines, no aspirin or NSAIDs. 2. Within 60 minutes: two sets of blood cultures, then cefepime 2 g IV every 8 hours (adjust for kidney function). She has no known drug allergies. Do not wait for the neutrophil count. Then urinalysis and chest X-ray. 3. Within the hour: blood smear read by a Hematologist, PT, aPTT, fibrinogen, and D-dimer. If APL is suspected from the smear or DIC, start ATRA (tretinoin) 45 mg/m2 a day by mouth in 2 divided doses at once, before the PML-RARA result. Then keep platelets above 30 to 50 x10^3/mcL and fibrinogen above 150 mg/dL, and repeat the tests every 6 to 12 hours. 4. Bleeding: platelet transfusion now, because she is bleeding with platelets of 22. Red cells one unit at a time if hemoglobin falls below 7 to 8 g/dL or for severe symptoms; avoid extra units while the white cell count is high. Use irradiated, leukocyte-reduced products. Type and screen now. 5. Tumor lysis: potassium, phosphate, calcium, uric acid, creatinine, and LDH now and every 6 to 12 hours. IV fluids with a check of urine output and lungs, and allopurinol 300 mg a day if kidney function is normal. Rasburicase if uric acid is very high; test for G6PD deficiency first. 6. Leukostasis: breathlessness at rest, low oxygen, confusion, or vision change needs an emergency call to Hematology for hydroxyurea and possible leukapheresis. Leukapheresis is usually avoided if APL is suspected. New headache or confusion: CT head at once for bleeding. 7. Diagnosis: bone marrow with morphology, flow cytometry, cytogenetics, and rapid tests for PML-RARA, FLT3, and NPM1, and a wider gene panel. HIV, hepatitis B and C, liver tests, HLA typing for a possible transplant, and an echocardiogram before anthracycline treatment. 8. Treatment after subtype and fitness are known: usually cytarabine for 7 days with an anthracycline for 3 days, plus an FLT3 inhibitor if FLT3 is mutated. APL is treated differently, with ATRA and arsenic trioxide in most patients who are not high risk. 9. Explain with her husband present if she wishes: \"Your blood test strongly suggests an acute leukemia. We need to start treatment for infection and bleeding now, and tests will show the exact type.\" Iron will not help. She will probably be in the hospital for several weeks. Be honest that she may miss the wedding, and ask the team early about joining by video or moving the date. Offer psychological support and an interpreter if she wants one."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Acute Myeloid Leukemia",
-    "Select appropriate diagnostic workup for Acute Myeloid Leukemia",
-    "Implement evidence-based management plan: Admit for induction chemotherapy, monitor for tumor lysis"
+    "Treat fever in suspected acute leukemia as neutropenic fever: cultures and IV antibiotics within 60 minutes",
+    "Exclude APL within the hour and start ATRA on suspicion",
+    "Tell a patient about probable leukemia honestly and answer her worry about the wedding"
   ],
   "teaching": {
-    "diagnosis": "Acute Myeloid Leukemia (AML)",
+    "diagnosis": "Suspected Acute Myeloid Leukemia (AML)",
     "one_liner": "Malignant proliferation of myeloid precursor cells (blasts) crowds out normal marrow function, causing fatigue, fever, easy bruising, and circulating blasts on a blood smear.",
     "differentials": [
       "Acute lymphoblastic leukemia",
@@ -114,8 +117,11 @@
       "Myelodysplastic syndrome"
     ],
     "red_flags": [
-      "Fever (possible neutropenic fever)",
-      "Spontaneous bleeding"
+      "Fever of 38°C or more — infection that can kill within hours",
+      "Bleeding with low fibrinogen or long clotting times — APL with DIC",
+      "New headache, confusion, or vision change — brain bleeding or leukostasis",
+      "Breathlessness at rest or low oxygen — leukostasis, pneumonia, or lung bleeding",
+      "High potassium, phosphate, or uric acid — tumor lysis"
     ],
     "must_ask": [
       {
@@ -153,6 +159,211 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "118/74",
+      "hr": 104,
+      "rr": 18,
+      "spo2": 98,
+      "temp_c": 38.2
+    },
+    "history": [
+      {
+        "answer": "I have been feeling completely drained and weak, running a fever, and noticing bruises showing up all over my arms and legs.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It is a profound whole-body weakness and exhaustion, not just being sleepy. Even walking around the house takes all my energy.",
+        "topic": "Nature of fatigue"
+      },
+      {
+        "answer": "It started about two to three weeks ago and has been steadily getting worse each day. There was no specific trigger or accident.",
+        "topic": "Onset and course"
+      },
+      {
+        "answer": "I can barely do basic housework or my job, and resting in bed does not restore my energy at all.",
+        "topic": "Impact on daily life and rest"
+      },
+      {
+        "answer": "The fatigue stays heavy all day long from the moment I wake up until night.",
+        "topic": "Diurnal variation"
+      },
+      {
+        "answer": "I sleep around seven to eight hours every night, but I wake up feeling unrefreshed. I do not snore or stop breathing in my sleep.",
+        "topic": "Sleep and snoring"
+      },
+      {
+        "answer": "I feel anxious because of how sick I am, but I have not had a depressed mood, loss of interest in life, or thoughts of hurting myself.",
+        "topic": "Mood and depression"
+      },
+      {
+        "answer": "I feel lightheaded when I stand up, and I get winded just walking up a few stairs.",
+        "topic": "Dizziness and shortness of breath"
+      },
+      {
+        "answer": "No, I have never had black tarry stools, bloody stools, or vomited blood.",
+        "topic": "Gastrointestinal bleeding"
+      },
+      {
+        "answer": "I went through menopause five years ago and have had no vaginal spotting or bleeding since then.",
+        "topic": "Menstrual history"
+      },
+      {
+        "answer": "Large dark bruises appear even without bumping into anything, and my gums have started bleeding whenever I brush my teeth.",
+        "topic": "Bruising and gum bleeding"
+      },
+      {
+        "answer": "No, I have not felt any numbness, tingling, or pins-and-needles in my hands or feet.",
+        "topic": "Numbness or tingling"
+      },
+      {
+        "answer": "No, I have not noticed increased cold sensitivity, sudden weight gain, severe constipation, or brittle dry skin.",
+        "topic": "Hypothyroid symptoms"
+      },
+      {
+        "answer": "No, I have not been unusually thirsty, and my urination frequency is normal.",
+        "topic": "Thirst and frequent urination"
+      },
+      {
+        "answer": "No, my skin has not turned dark or bronze. My appetite has dropped a little over the past week due to the fever, though.",
+        "topic": "Skin darkening and appetite"
+      },
+      {
+        "answer": "No, I do not have generalized itching, and my urine color and volume have been normal.",
+        "topic": "Skin itching and urinary changes"
+      },
+      {
+        "answer": "I have had a low-grade fever and chills almost every day for the past week, and I wake up drenched in sweat at night.",
+        "topic": "Fever and night sweats"
+      },
+      {
+        "answer": "I have lost about two kilograms over the last two weeks, likely from sweating and eating less.",
+        "topic": "Weight changes"
+      },
+      {
+        "answer": "I get short of breath when I walk across the room, but my feet and legs have not swollen at all.",
+        "topic": "Exertional dyspnea and leg swelling"
+      },
+      {
+        "answer": "My work stress has been ordinary, and I only drink one cup of mild coffee in the morning.",
+        "topic": "Workload stress and caffeine"
+      },
+      {
+        "answer": "I have had a mild sore throat for a few days, but no cough, phlegm, painful urination, or diarrhea.",
+        "topic": "Infection symptoms"
+      },
+      {
+        "answer": "I had a routine blood test at my local clinic three days ago, and the doctor called me urgently saying my white cell count was very high with abnormal blast cells and told me to come to the hospital.",
+        "topic": "Prior blood counts"
+      },
+      {
+        "answer": "I thought maybe I had developed severe iron-deficiency anemia or that my blood was thinning out for some reason.",
+        "topic": "Thoughts on diagnosis"
+      },
+      {
+        "answer": "I'm terrified that this might be leukemia and that I'll be stuck in a hospital bed missing my daughter's wedding next month.",
+        "topic": "Concerns and worries"
+      },
+      {
+        "answer": "I really hope you can give me an iron infusion or a blood transfusion today so I can get back on my feet quickly.",
+        "topic": "Expectations of visit"
+      },
+      {
+        "answer": "I have never been diagnosed with high blood pressure, diabetes, liver disease, or kidney problems.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I have never been hospitalized before.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I do not take any prescribed medications, over-the-counter pain relievers, or herbal supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or anything else.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes in my life.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only have half a glass of wine socially once or twice a month, and I have not had any alcohol recently.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an office clerk doing administrative work, and I live with my husband in an apartment.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "No one in my family has had leukemia, lymphoma, or any other blood diseases or cancers.",
+        "topic": "Family history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 118/74 mmHg, pulse 104 beats per minute, respiratory rate 18 breaths per minute, body temperature 38.2 degrees Celsius, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked pallor of both palpebral conjunctivae; sclerae are white without jaundice.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Pale oral mucous membranes with mild oozing along the gingival margins, but no pharyngeal erythema or exudate.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, submandibular, or supraclavicular lymph nodes.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Thyroid gland is normal in size, smooth, and non-tender without palpable nodules.",
+        "maneuver": "thyroid_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable axillary lymphadenopathy on either side.",
+        "maneuver": "breast_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic, regular rhythm with a soft grade 2/6 systolic hemic flow murmur at the left upper sternal border; no S3 or S4.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Clear breath sounds throughout both lung fields without crackles, wheezing, or rhonchi.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, flat, and non-tender across all four quadrants without guarding or rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Splenic tip palpable approximately 1 cm below the left costal margin on inspiration; liver is not enlarged.",
+        "maneuver": "liver_spleen_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "Multiple ecchymoses and petechiae scattered over both upper extremities and pretibial regions; no skin necrosis or cellulitis.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No pitting edema over either tibia or ankle.",
+        "maneuver": "extremity_edema",
+        "response": "none"
       }
     ]
   }

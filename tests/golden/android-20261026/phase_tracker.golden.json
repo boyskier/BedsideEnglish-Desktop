@@ -1,0 +1,309 @@
+{
+  "python_source": "app/analysis/phase_tracker.py",
+  "generated_by": "GoldenExportTest.kt (Kotlin is the spec)",
+  "cases": [
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": []
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "no_turns_at_all",
+      "output_canon": "{\"phase_after_each_turn\":[],\"final_phase\":0,\"asked_items\":[],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"Start\",\"hint_question\":\"What brings you in today?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"opening\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "opening_only",
+      "output_canon": "{\"phase_after_each_turn\":[0],\"final_phase\":0,\"asked_items\":[\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"When did chest pain start?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"onset_duration\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did the chest pain start, and how long has it lasted?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "opening_then_onset",
+      "output_canon": "{\"phase_after_each_turn\":[0,1],\"final_phase\":1,\"asked_items\":[\"1_onset\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"active\",\"covered\":1,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"Where exactly do you feel chest pain?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"location\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did the chest pain start, and how long has it lasted?",
+          "On a scale of one to ten, how bad is the pain?",
+          "Does the pain move anywhere, like your arm or jaw?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "full_hpi_sweep",
+      "output_canon": "{\"phase_after_each_turn\":[0,1,1,1],\"final_phase\":1,\"asked_items\":[\"1_onset\",\"1_radiation\",\"1_severity\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"active\",\"covered\":2,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"Where exactly do you feel chest pain?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"location\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "Are you taking any medications at the moment?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "jump_straight_to_medications",
+      "output_canon": "{\"phase_after_each_turn\":[0,3],\"final_phase\":3,\"asked_items\":[\"3_meds\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"skipped\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"skipped\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"active\",\"covered\":1,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"Meds & allergies\",\"hint_question\":\"Do you have any allergies, especially to medicines?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"allergies\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "Have you had any medical problems in the past?",
+          "When did the chest pain start, and how long has it lasted?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "past_history_then_back_to_hpi",
+      "output_canon": "{\"phase_after_each_turn\":[0,2,2],\"final_phase\":2,\"asked_items\":[\"1_onset\",\"phase_0\",\"phase_2\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"visited\",\"covered\":1,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"active\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"Meds & allergies\",\"hint_question\":\"Are you taking any medications at the moment?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"medications\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "What are you worried this might be?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "ice_question",
+      "output_canon": "{\"phase_after_each_turn\":[0,4],\"final_phase\":4,\"asked_items\":[\"4_concerns\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"skipped\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"skipped\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"skipped\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"active\",\"covered\":1,\"total\":8,\"complete\":false}],\"hint_category\":\"Social / patient perspective\",\"hint_question\":\"Do you smoke or vape?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"smoking\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did the chest pain start, and how long has it lasted?",
+          "On a scale of one to ten, how bad is the pain?",
+          "Does the pain move anywhere, like your arm or jaw?",
+          "Have you had any medical problems in the past?",
+          "Are you taking any medications at the moment?",
+          "What are you worried this might be?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "long_interview",
+      "output_canon": "{\"phase_after_each_turn\":[0,1,1,1,2,3,4],\"final_phase\":4,\"asked_items\":[\"1_onset\",\"1_radiation\",\"1_severity\",\"3_meds\",\"4_concerns\",\"phase_0\",\"phase_2\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"visited\",\"covered\":2,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":3,\"status\":\"visited\",\"covered\":1,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"active\",\"covered\":1,\"total\":8,\"complete\":false}],\"hint_category\":\"Social / patient perspective\",\"hint_question\":\"Do you smoke or vape?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"smoking\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Nice weather today.",
+          "How was your journey in?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "small_talk_only",
+      "output_canon": "{\"phase_after_each_turn\":[0,0],\"final_phase\":0,\"asked_items\":[],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"Start\",\"hint_question\":\"What brings you in today?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"opening\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "",
+          "   "
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "empty_and_blank_turns",
+      "output_canon": "{\"phase_after_each_turn\":[0,0],\"final_phase\":0,\"asked_items\":[],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"Start\",\"hint_question\":\"What brings you in today?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"opening\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "shortness of breath for three days",
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "chief_complaint_split_on_for",
+      "output_canon": "{\"phase_after_each_turn\":[0],\"final_phase\":0,\"asked_items\":[\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"When did shortness of breath start?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"onset_duration\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "abdominal pain since last night",
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "chief_complaint_split_on_since",
+      "output_canon": "{\"phase_after_each_turn\":[0],\"final_phase\":0,\"asked_items\":[\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"When did abdominal pain start?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"onset_duration\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "",
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "chief_complaint_absent",
+      "output_canon": "{\"phase_after_each_turn\":[0],\"final_phase\":0,\"asked_items\":[\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"active\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"not_started\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"not_started\",\"covered\":0,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"not_started\",\"covered\":0,\"total\":8,\"complete\":false}],\"hint_category\":\"HPI\",\"hint_question\":\"When did symptoms start?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"onset_duration\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 3,
+        "turns": []
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_at_the_start",
+      "output_canon": "[{\"category\":\"Start\",\"question\":\"What brings you in today?\",\"reason\":\"continue\",\"domain_key\":\"opening\"},{\"category\":\"HPI\",\"question\":\"When did chest pain start?\",\"reason\":\"continue\",\"domain_key\":\"onset_duration\"},{\"category\":\"HPI\",\"question\":\"Where exactly do you feel chest pain?\",\"reason\":\"continue\",\"domain_key\":\"location\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 3,
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_after_opening",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"When did chest pain start?\",\"reason\":\"continue\",\"domain_key\":\"onset_duration\"},{\"category\":\"HPI\",\"question\":\"Where exactly do you feel chest pain?\",\"reason\":\"continue\",\"domain_key\":\"location\"},{\"category\":\"HPI\",\"question\":\"Does it move or spread anywhere else?\",\"reason\":\"continue\",\"domain_key\":\"radiation\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 3,
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did the chest pain start, and how long has it lasted?",
+          "On a scale of one to ten, how bad is the pain?"
+        ]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_after_hpi",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"Where exactly do you feel chest pain?\",\"reason\":\"continue\",\"domain_key\":\"location\"},{\"category\":\"HPI\",\"question\":\"Does it move or spread anywhere else?\",\"reason\":\"continue\",\"domain_key\":\"radiation\"},{\"category\":\"HPI\",\"question\":\"Can you describe what chest pain feels like?\",\"reason\":\"continue\",\"domain_key\":\"character\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 1,
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_limit_one",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"When did chest pain start?\",\"reason\":\"continue\",\"domain_key\":\"onset_duration\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 0,
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_limit_zero",
+      "output_canon": "[{\"category\":\"Wrap up\",\"question\":\"Before we finish \u2014 is there anything else you'd like to mention?\",\"reason\":\"continue\",\"domain_key\":\"summary_closing\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 99,
+        "turns": ["Hello, I'm Doctor Kim. What brings you in today?"]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "hints_limit_beyond_supply",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"When did chest pain start?\",\"reason\":\"continue\",\"domain_key\":\"onset_duration\"},{\"category\":\"HPI\",\"question\":\"Where exactly do you feel chest pain?\",\"reason\":\"continue\",\"domain_key\":\"location\"},{\"category\":\"HPI\",\"question\":\"Does it move or spread anywhere else?\",\"reason\":\"continue\",\"domain_key\":\"radiation\"},{\"category\":\"HPI\",\"question\":\"Can you describe what chest pain feels like?\",\"reason\":\"continue\",\"domain_key\":\"character\"},{\"category\":\"HPI\",\"question\":\"On a scale of one to ten, how bad is it?\",\"reason\":\"continue\",\"domain_key\":\"severity\"},{\"category\":\"HPI\",\"question\":\"Does anything make it worse?\",\"reason\":\"continue\",\"domain_key\":\"aggravating\"},{\"category\":\"HPI\",\"question\":\"Does anything make it better?\",\"reason\":\"continue\",\"domain_key\":\"relieving\"},{\"category\":\"HPI\",\"question\":\"Has it changed since it started?\",\"reason\":\"continue\",\"domain_key\":\"progression\"},{\"category\":\"HPI\",\"question\":\"Have you noticed any other chest pain along with it?\",\"reason\":\"continue\",\"domain_key\":\"associated_symptoms\"},{\"category\":\"PMH\",\"question\":\"Do you have any medical conditions I should know about?\",\"reason\":\"continue\",\"domain_key\":\"pmh\"},{\"category\":\"Meds & allergies\",\"question\":\"Are you taking any medications at the moment?\",\"reason\":\"continue\",\"domain_key\":\"medications\"},{\"category\":\"Meds & allergies\",\"question\":\"Do you have any allergies, especially to medicines?\",\"reason\":\"continue\",\"domain_key\":\"allergies\"},{\"category\":\"Social / patient perspective\",\"question\":\"Do you smoke or vape?\",\"reason\":\"continue\",\"domain_key\":\"smoking\"},{\"category\":\"Social / patient perspective\",\"question\":\"Do you drink alcohol?\",\"reason\":\"continue\",\"domain_key\":\"alcohol\"},{\"category\":\"Social / patient perspective\",\"question\":\"Do you use any recreational drugs?\",\"reason\":\"continue\",\"domain_key\":\"substances\"},{\"category\":\"Social / patient perspective\",\"question\":\"Who do you live with at home?\",\"reason\":\"continue\",\"domain_key\":\"living_work\"},{\"category\":\"Social / patient perspective\",\"question\":\"Are there any major illnesses that run in your family?\",\"reason\":\"continue\",\"domain_key\":\"family_hx\"},{\"category\":\"Social / patient perspective\",\"question\":\"Do you have any thoughts about what might be causing this?\",\"reason\":\"continue\",\"domain_key\":\"ideas\"},{\"category\":\"Social / patient perspective\",\"question\":\"Is there anything in particular you're worried about?\",\"reason\":\"continue\",\"domain_key\":\"concerns\"},{\"category\":\"Social / patient perspective\",\"question\":\"What were you hoping we could do for you today?\",\"reason\":\"continue\",\"domain_key\":\"expectations\"},{\"category\":\"Social / patient perspective\",\"question\":\"Let me summarize what we've discussed to make sure I've got it right.\",\"reason\":\"continue\",\"domain_key\":\"summary_closing\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "limit": 5,
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did it start?",
+          "Where exactly is it?",
+          "What does it feel like?",
+          "What makes it worse?",
+          "What makes it better?",
+          "Has it changed over time?",
+          "How severe is it?"
+        ]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "radiation_is_offered_for_a_painful_chief",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"Does it move or spread anywhere else?\",\"reason\":\"continue\",\"domain_key\":\"radiation\"},{\"category\":\"HPI\",\"question\":\"Have you noticed any other chest pain along with it?\",\"reason\":\"continue\",\"domain_key\":\"associated_symptoms\"},{\"category\":\"PMH\",\"question\":\"Do you have any medical conditions I should know about?\",\"reason\":\"continue\",\"domain_key\":\"pmh\"},{\"category\":\"Meds & allergies\",\"question\":\"Are you taking any medications at the moment?\",\"reason\":\"continue\",\"domain_key\":\"medications\"},{\"category\":\"Meds & allergies\",\"question\":\"Do you have any allergies, especially to medicines?\",\"reason\":\"continue\",\"domain_key\":\"allergies\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "shortness of breath for three days",
+        "limit": 5,
+        "turns": [
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "When did it start?",
+          "Where exactly is it?",
+          "What does it feel like?",
+          "What makes it worse?",
+          "What makes it better?",
+          "Has it changed over time?",
+          "How severe is it?"
+        ]
+      },
+      "fn": "rescue_hint_options",
+      "project": "",
+      "id": "radiation_is_not_offered_without_pain",
+      "output_canon": "[{\"category\":\"HPI\",\"question\":\"Have you noticed any other shortness of breath along with it?\",\"reason\":\"continue\",\"domain_key\":\"associated_symptoms\"},{\"category\":\"PMH\",\"question\":\"Do you have any medical conditions I should know about?\",\"reason\":\"continue\",\"domain_key\":\"pmh\"},{\"category\":\"Meds & allergies\",\"question\":\"Are you taking any medications at the moment?\",\"reason\":\"continue\",\"domain_key\":\"medications\"},{\"category\":\"Meds & allergies\",\"question\":\"Do you have any allergies, especially to medicines?\",\"reason\":\"continue\",\"domain_key\":\"allergies\"},{\"category\":\"Social / patient perspective\",\"question\":\"Do you smoke or vape?\",\"reason\":\"continue\",\"domain_key\":\"smoking\"}]"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "Are you taking any medications at the moment?",
+          "When did the chest pain start, and how long has it lasted?",
+          "What are you worried this might be?",
+          "Hello, I'm Doctor Kim. What brings you in today?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "returning_to_an_earlier_question_keeps_the_furthest_phase",
+      "output_canon": "{\"phase_after_each_turn\":[3,3,4,4],\"final_phase\":4,\"asked_items\":[\"1_onset\",\"3_meds\",\"4_concerns\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"visited\",\"covered\":1,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"skipped\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"visited\",\"covered\":1,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"active\",\"covered\":1,\"total\":8,\"complete\":false}],\"hint_category\":\"Social / patient perspective\",\"hint_question\":\"Do you smoke or vape?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"smoking\"}"
+    },
+    {
+      "args": {
+        "chief_complaint": "chest pain for two hours",
+        "turns": [
+          "What are you worried this might be?",
+          "Hello, I'm Doctor Kim. What brings you in today?",
+          "Are you taking any medications at the moment?"
+        ]
+      },
+      "fn": "walk_turns",
+      "project": "",
+      "id": "backwards_then_forwards_again",
+      "output_canon": "{\"phase_after_each_turn\":[4,4,4],\"final_phase\":4,\"asked_items\":[\"3_meds\",\"4_concerns\",\"phase_0\"],\"progress\":[{\"phase\":0,\"status\":\"completed\",\"covered\":1,\"total\":1,\"complete\":true},{\"phase\":1,\"status\":\"skipped\",\"covered\":0,\"total\":8,\"complete\":false},{\"phase\":2,\"status\":\"skipped\",\"covered\":0,\"total\":1,\"complete\":false},{\"phase\":3,\"status\":\"visited\",\"covered\":1,\"total\":2,\"complete\":false},{\"phase\":4,\"status\":\"active\",\"covered\":1,\"total\":8,\"complete\":false}],\"hint_category\":\"Social / patient perspective\",\"hint_question\":\"Do you smoke or vape?\",\"hint_reason\":\"continue\",\"hint_domain_key\":\"smoking\"}"
+    }
+  ],
+  "case_count": 23,
+  "module": "phase_tracker"
+}

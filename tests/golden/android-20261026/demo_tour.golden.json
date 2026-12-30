@@ -1,0 +1,127 @@
+{
+  "module": "demo_tour",
+  "python_source": "app/analysis/demo_tour.py",
+  "generated_by": "tools/golden/cases/demo_tour.py",
+  "case_count": 11,
+  "cases": [
+    {
+      "id": "progress_none_done",
+      "fn": "tour_progress",
+      "args": {
+        "completed": []
+      },
+      "output_canon": "[0,3]"
+    },
+    {
+      "id": "progress_one_done",
+      "fn": "tour_progress",
+      "args": {
+        "completed": [
+          "chest_pain"
+        ]
+      },
+      "output_canon": "[1,3]"
+    },
+    {
+      "id": "progress_all_done",
+      "fn": "tour_progress",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "dyspnea",
+          "abdominal_pain"
+        ]
+      },
+      "output_canon": "[3,3]"
+    },
+    {
+      "id": "progress_stale_extra_id_clamped",
+      "fn": "tour_progress",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "dyspnea",
+          "abdominal_pain",
+          "some_old_removed_case"
+        ]
+      },
+      "output_canon": "[3,3]"
+    },
+    {
+      "id": "complete_false_partial",
+      "fn": "is_tour_complete",
+      "args": {
+        "completed": [
+          "chest_pain"
+        ]
+      },
+      "output_canon": "false"
+    },
+    {
+      "id": "complete_true_all",
+      "fn": "is_tour_complete",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "dyspnea",
+          "abdominal_pain"
+        ]
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "complete_true_with_stale_extra",
+      "fn": "is_tour_complete",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "dyspnea",
+          "abdominal_pain",
+          "ghost"
+        ]
+      },
+      "output_canon": "true"
+    },
+    {
+      "id": "first_unseen_from_empty",
+      "fn": "get_first_unseen_demo_case_id",
+      "args": {
+        "completed": []
+      },
+      "output_canon": "\"chest_pain\""
+    },
+    {
+      "id": "first_unseen_after_first",
+      "fn": "get_first_unseen_demo_case_id",
+      "args": {
+        "completed": [
+          "chest_pain"
+        ]
+      },
+      "output_canon": "\"dyspnea\""
+    },
+    {
+      "id": "first_unseen_skips_middle_gap",
+      "fn": "get_first_unseen_demo_case_id",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "abdominal_pain"
+        ]
+      },
+      "output_canon": "\"dyspnea\""
+    },
+    {
+      "id": "first_unseen_all_done_returns_last",
+      "fn": "get_first_unseen_demo_case_id",
+      "args": {
+        "completed": [
+          "chest_pain",
+          "dyspnea",
+          "abdominal_pain"
+        ]
+      },
+      "output_canon": "\"abdominal_pain\""
+    }
+  ]
+}

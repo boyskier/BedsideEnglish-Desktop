@@ -8,47 +8,46 @@
   "age": 29,
   "gender": "male",
   "chief_complaint": "bumped head in basketball, mild headache, no LOC",
-  "hpi_details": "A 29-year-old male presents to the clinic with bumped head in basketball, mild headache, no loc. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-  "ideas": "thinks it might be related to a concussion",
-  "concerns": "worried about potential complications and long term recovery",
-  "expectations": "wants complete diagnostic evaluation and treatment plan",
+  "hpi_details": "A 29-year-old male presents to the ED 2 hours after another player's head struck his left forehead during basketball. He did not lose consciousness and remembers everything. He has a dull headache (3-4/10) that has slowly increased, with fatigue, a foggy feeling, brief nausea without vomiting, and sensitivity to light and noise. He takes no blood thinners.",
+  "ideas": "He thinks he banged heads with another player going for a rebound and gave his head a mild jolt.",
+  "concerns": "He is worried that there could be slow internal bleeding in his head that might make him lose consciousness in his sleep tonight.",
+  "expectations": "He hopes the doctor will check his eyes and reflexes, confirm he is safe to go home, and give him a sick note for work tomorrow.",
   "pmh": "Unremarkable",
   "medications": "None",
   "social_hx": "Non-smoker, social drinker",
   "clinical_knowledge": {
     "topic": "Concussion (Mild Traumatic Brain Injury) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Concussion (Mild Traumatic Brain Injury) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Plan for Concussion Head Injury: Apply Canadian CT Head Rule (not indicated), adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Headache, fogginess, fatigue, and light sensitivity after a blow to the head are a concussion even though he never lost consciousness and his exam is normal.",
+      "The Canadian CT Head Rule was built for patients with loss of consciousness, amnesia, or disorientation. He had none of these, so the rule does not strictly apply; the decision rests on clinical judgment.",
+      "With GCS 15, a normal neurologic exam, no vomiting, no anticoagulant, no skull-fracture signs, and a low-energy mechanism, CT is not needed. Because his headache has slowly increased, reassess him before he goes home."
     ],
     "diagnostic_clues": [
       "Chief Complaint: bumped head in basketball, mild headache, no LOC",
-      "Key HPI features: A 29-year-old male presents to the clinic with bumped head in basketball, mild headache, no loc. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-      "Objective/Exam findings: Focused physical exam and vital signs check. Tailored diagnostics for Concussion Head Injury.",
+      "Key HPI features: A 29-year-old male presents to the ED 2 hours after another player's head struck his left forehead during basketball. He did not lose consciousness and remembers everything. He has a dull headache (3-4/10) that has slowly increased, with fatigue, a foggy feeling, brief nausea without vomiting, and sensitivity to light and noise. He takes no blood thinners.",
+      "Objective/Exam findings: BP 122/78, HR 72, RR 14, T 36.8°C, SpO2 99%. GCS 15, fully oriented, immediate and delayed recall intact. Small tender contusion over the left frontal scalp without depression or signs of basilar skull fracture. Pupils, eye movements, optic discs, cranial nerves, strength, sensation, reflexes, and gait normal. No midline cervical tenderness.",
       "Relevant background/PMH: Unremarkable"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Concussion (Mild Traumatic Brain Injury).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Intracranial hemorrhage without completing a comprehensive diagnostic workup."
+      "\"No loss of consciousness means no concussion.\" Most concussions occur without it.",
+      "\"The Canadian CT Head Rule applies to every bumped head.\" It needs an eligible patient: loss of consciousness, amnesia, or disorientation with a GCS of 13-15.",
+      "\"He must be kept awake all night.\" After a normal assessment he can sleep; a companion should know the warning signs."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Worsening symptoms."
+      "Allowing him to go back to the game the same day.",
+      "Discharging him while his headache is still increasing without a repeat GCS and neurologic exam.",
+      "Overlooking anticoagulant use, repeated vomiting, seizure, or a focal deficit, any of which calls for immediate head CT."
     ],
     "management_principles": [
-      "Plan for concussion: perform neurologic assessment and apply the Canadian CT Head Rule only after confirming eligibility and all high- and medium-risk features",
-      "Symptom rest",
-      "Consult specialist if symptoms worsen"
+      "Document GCS, memory, cranial nerves, strength, balance, scalp, and cervical spine.",
+      "No CT at present; observe briefly in the ED and repeat the neurologic exam. Obtain a CT if the headache becomes severe, he vomits repeatedly, or he becomes drowsy or confused.",
+      "No same-day return to sport. Advise 24-48 hours of relative rest, then a stepwise return to work and sport.",
+      "Offer acetaminophen, and give the work note he asked for.",
+      "Give written return precautions to him and his roommate and arrange primary care follow-up."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "Age 65 or over, anticoagulant use, or a dangerous mechanism lowers the threshold for CT even without loss of consciousness.",
+      "Symptoms lasting beyond a few weeks need referral to a concussion clinic."
     ],
     "source_refs": [
       {
@@ -58,24 +57,24 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Chief Complaint: bumped head in basketball, mild headache, no LOC\n\nA 29-year-old male presents to the clinic with bumped head in basketball, mild headache, no loc. The patient states the symptoms started recently and have been gradually worsening, accompanied by generalized fatigue.",
-    "objective": "Focused physical exam and vital signs check. Tailored diagnostics for Concussion Head Injury.",
-    "assessment": "Condition highly suspicious for Concussion Head Injury.",
-    "plan": "Perform neurologic assessment and apply the Canadian CT Head Rule only after confirming eligibility and all high- and medium-risk features; obtain CT if indicated. Provide written return precautions for worsening headache, repeated vomiting, seizure, confusion, focal weakness, or drowsiness. Recommend 24-48 hours of relative rest followed by a graded return to activity; no same-day return to sport."
+    "subjective": "Chief Complaint: bumped head in basketball, mild headache, no LOC\n\nA 29-year-old male presents to the ED 2 hours after another player's head struck his left forehead during basketball. He did not lose consciousness and remembers everything. He has a dull headache (3-4/10) that has slowly increased, with fatigue, a foggy feeling, brief nausea without vomiting, and sensitivity to light and noise. He takes no blood thinners.",
+    "objective": "BP 122/78, HR 72, RR 14, T 36.8°C, SpO2 99%. GCS 15, fully oriented, immediate and delayed recall intact. Small tender contusion over the left frontal scalp without depression or signs of basilar skull fracture. Pupils, eye movements, optic discs, cranial nerves, strength, sensation, reflexes, and gait normal. No midline cervical tenderness.",
+    "assessment": "Concussion (mild traumatic brain injury) without loss of consciousness, amnesia, or disorientation. GCS 15 and normal neurologic exam with no anticoagulant use, vomiting, or skull-fracture signs make intracranial hemorrhage very unlikely.",
+    "plan": "Full neurologic examination. The Canadian CT Head Rule does not strictly apply because he had no loss of consciousness, amnesia, or disorientation; with no risk feature on clinical assessment, CT is not indicated now. Observe briefly and repeat the GCS and neurologic exam because his headache has slowly increased; obtain CT if it becomes severe or if vomiting, confusion, drowsiness, or a focal deficit appears. Acetaminophen for headache. No same-day return to sport; 24-48 hours of relative rest followed by a graded return to work and activity, with a work note. Discharge with his roommate and written return precautions for worsening headache, repeated vomiting, seizure, confusion, focal weakness, or drowsiness. Tell him that it is safe to sleep."
   },
   "learning_objectives": [
-    "Recognize clinical presentation and diagnostic markers of Concussion Head Injury",
-    "Select appropriate diagnostic workup for Concussion Head Injury",
-    "Implement evidence-based management plan: Apply Canadian CT Head Rule (not indicated). Symptom rest"
+    "Recognize concussion without loss of consciousness",
+    "Decide on head CT by checking whether the Canadian CT Head Rule applies and by looking for risk features",
+    "Give advice on relative rest, graded return to work and sport, and return precautions"
   ],
   "teaching": {
     "diagnosis": "Concussion (Mild Traumatic Brain Injury)",
-    "one_liner": "A head injury causing mild headache and disorientation without loss of consciousness, assessed with the Canadian CT Head Rule.",
+    "one_liner": "A blow to the head causing headache, fatigue, and fogginess without loss of consciousness, amnesia, or disorientation; clinical assessment for risk features decides whether CT is needed.",
     "differentials": [
       "Intracranial hemorrhage"
     ],
     "red_flags": [
-      "Worsening symptoms"
+      "Severe or steadily worsening headache, repeated vomiting, seizure, confusion, drowsiness, or new weakness"
     ],
     "must_ask": [
       {
@@ -112,6 +111,220 @@
         "domains": [
           "pmh"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "122/78",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "I bumped my head while playing basketball earlier today, and I have had a dull headache and felt really worn out since then.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "Another player and I collided going for a rebound about two hours ago, and his head hit the left side of my forehead.",
+        "topic": "Head trauma mechanism"
+      },
+      {
+        "answer": "No, I did not pass out or lose consciousness at all; I was awake the whole time.",
+        "topic": "Loss of consciousness"
+      },
+      {
+        "answer": "I remember everything before, during, and right after the collision clearly without any gaps.",
+        "topic": "Memory of the event"
+      },
+      {
+        "answer": "The headache started right after the bump as a mild ache, but it has been gradually getting worse over the past couple of hours.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It has been aching continuously for the past two hours, and I do not usually get headaches like this.",
+        "topic": "Duration and prior headaches"
+      },
+      {
+        "answer": "It is mainly across the front of my head and around my left forehead where I was hit.",
+        "topic": "Pain location"
+      },
+      {
+        "answer": "It feels like a dull, throbbing pressure, maybe around a 3 or 4 out of 10.",
+        "topic": "Pain character and severity"
+      },
+      {
+        "answer": "Moving around and bright lights make it throb more, while sitting quietly in a dim room helps a little.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "I feel surprisingly exhausted and a little foggy, but I have not had any neck pain or ringing in my ears.",
+        "topic": "Fatigue and other symptoms"
+      },
+      {
+        "answer": "I felt slightly queasy right after it happened, but I have not thrown up at all.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "Yes, bright lights and loud gym noises were bothering me, so I had to sit out.",
+        "topic": "Light and sound sensitivity"
+      },
+      {
+        "answer": "No, I did not see any flashing lights, zigzag lines, or have any tingling before the headache started.",
+        "topic": "Visual or sensory aura"
+      },
+      {
+        "answer": "No blurred vision, double vision, or pain behind my eyes.",
+        "topic": "Vision changes or eye pain"
+      },
+      {
+        "answer": "No, my arms and legs feel completely normal, no numbness, speech trouble, or shaking spells.",
+        "topic": "Weakness, numbness, or seizures"
+      },
+      {
+        "answer": "No eye watering, redness, or runny nose.",
+        "topic": "Autonomic symptoms"
+      },
+      {
+        "answer": "No fever, chills, neck stiffness, or skin rashes.",
+        "topic": "Fever, stiff neck, or rash"
+      },
+      {
+        "answer": "No, this is the first time I have ever had a head injury or concussion.",
+        "topic": "Prior concussions"
+      },
+      {
+        "answer": "I have not taken any pain medications yet because I wanted to get checked out first.",
+        "topic": "Pain medications tried"
+      },
+      {
+        "answer": "No lack of sleep or unusual stress; the pain was triggered directly by the blow to my head.",
+        "topic": "Triggers and lifestyle factors"
+      },
+      {
+        "answer": "I do not have high blood pressure, and I do not take any blood thinners or aspirin.",
+        "topic": "Blood pressure and blood thinners"
+      },
+      {
+        "answer": "None of my teammates or family members have headaches, and we were playing in an open gymnasium.",
+        "topic": "Carbon monoxide and shared symptoms"
+      },
+      {
+        "answer": "No, I have never had cancer or any immune system problems.",
+        "topic": "Cancer or immunosuppression"
+      },
+      {
+        "answer": "I think I just banged heads with the other guy going for a rebound and gave myself a bit of a bump.",
+        "topic": "Thoughts on cause"
+      },
+      {
+        "answer": "I'm worried that there could be hidden bleeding inside my skull that might get worse when I fall asleep tonight.",
+        "topic": "Worries about complications"
+      },
+      {
+        "answer": "I'm hoping you can check my reflexes and pupils to make sure it's safe for me to sleep, and write me a doctor's note for work tomorrow.",
+        "topic": "Expectations for the visit"
+      },
+      {
+        "answer": "I have always been healthy and have no chronic medical conditions.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had surgery or been admitted to a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I do not take any prescription medications or over-the-counter supplements.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I have no known allergies to medications, foods, or anything else.",
+        "topic": "Allergies to medications"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink socially, maybe one or two beers on the weekend, but none today.",
+        "topic": "Alcohol use"
+      },
+      {
+        "answer": "I work in an office as an accountant and live in an apartment with my roommate.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My parents are both healthy in their fifties, and there is no family history of migraines or brain diseases.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 122/78 mmHg, heart rate 72 beats per minute, respiratory rate 14 breaths per minute, temperature 36.8°C, and oxygen saturation 99% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and oriented young male sitting comfortably without acute distress, appearing mildly fatigued.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Mild localized tenderness over a small contusion on the left frontal scalp, with no laceration, depression, or signs of basilar skull fracture.",
+        "maneuver": "skin_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Glasgow Coma Scale score of 15, fully alert and oriented to person, place, and time, with intact immediate and delayed recall.",
+        "maneuver": "mental_status",
+        "response": "none"
+      },
+      {
+        "finding": "Neck is supple with full range of motion; Kernig and Brudzinski signs are negative.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and briskly reactive to light; extraocular movements are intact without nystagmus, and fundoscopy reveals sharp disc margins with no papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial sensation and movement.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Muscle bulk and tone are normal, with 5/5 motor strength throughout all four limbs.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Sensation to light touch and pinprick is intact and symmetric across all extremities.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ and symmetric bilaterally; plantar responses are flexor.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Normal finger-to-nose testing, steady tandem gait, and negative Romberg test.",
+        "maneuver": "coordination_gait",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness elicited over the frontal or maxillary sinuses.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "No cervical midline spinal tenderness, step-off, or paraspinal muscle spasms.",
+        "maneuver": "spine_exam",
+        "response": "none"
       }
     ]
   }

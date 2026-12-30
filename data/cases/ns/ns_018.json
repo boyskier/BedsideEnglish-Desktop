@@ -6,14 +6,14 @@
   "patient_name": "Ms. Clark",
   "age": 41,
   "gender": "female",
-  "chief_complaint": "severe orthostatic headache that completely vanishes within minutes of lying flat",
-  "hpi_details": "41F presenting with severe positional headache when standing, neck stiffness, and MRI showing diffuse pachymeningeal enhancement, sagging brainstem, and epidural fluid collection.",
-  "ideas": "thinks this is related to spontaneous intracranial hypotension csf leak",
-  "concerns": "worried about serious complications and prolonged recovery",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "Hypertension, mild dyslipidemia",
-  "medications": "Lisinopril 10mg daily",
-  "social_hx": "Non-smoker, active lifestyle",
+  "chief_complaint": "severe headache for 5 days whenever she is upright, gone within minutes of lying flat",
+  "hpi_details": "41F with 5 days of headache that comes on every time she sits or stands, up to 8/10, and fades within 2-3 minutes and is gone within 10 minutes of lying flat. It built up over a few hours from a dull ache, is worst at the back of the head and neck, and spreads to both temples. Coughing and walking make it worse; she wakes free of pain. When upright she has a stiff neck, mild nausea, light sensitivity, slightly blurry vision, and muffled ears. No fever, weakness, confusion, double vision, or injury. No lumbar puncture, epidural, or spine surgery ever. Ibuprofen and acetaminophen do not help. No aspirin or blood thinners.",
+  "ideas": "She thinks her headaches are caused by severe dehydration and a strained neck muscle that pulls whenever she stands upright.",
+  "concerns": "She is worried that she has a brain tumor and that she will not be able to get out of bed to raise her daughter.",
+  "expectations": "She hopes to find out what is causing the pain when upright and get a treatment that allows her to stand without agony.",
+  "pmh": "Hypertension and mildly high cholesterol for a few years; no surgery; no allergies",
+  "medications": "Lisinopril 10 mg daily, multivitamin; ibuprofen and acetaminophen a few times a day since the headache began",
+  "social_hx": "Accountant, lives with her husband and teenage daughter; never smoked; wine a couple of times a month",
   "available_results": [{
     "id": "brain_spine_mri",
     "test": "Contrast-enhanced brain and spine MRI",
@@ -24,39 +24,41 @@
   "clinical_knowledge": {
     "topic": "Spontaneous Intracranial Hypotension (CSF Leak) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Spontaneous Intracranial Hypotension (CSF Leak) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes Evidence-based diagnostic and therapeutic protocol for Spontaneous Intracranial Hypotension CSF Leak, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Low spinal fluid volume lets the brain sag when upright and pulls on pain-sensitive tissue; lying flat takes the pull away.",
+      "MRI signs: smooth dural enhancement, subdural collections, full venous sinuses, large pituitary, and a sagging brain. A normal MRI does not exclude it.",
+      "Opening pressure is often normal, so a lumbar puncture is not needed and may harm.",
+      "An early epidural blood patch is the main treatment; about two thirds improve after the first."
     ],
     "diagnostic_clues": [
-      "Chief Complaint: severe orthostatic headache that completely vanishes within minutes of lying flat",
-      "Key HPI features: 41F presenting with severe positional headache when standing, neck stiffness, and MRI showing diffuse pachymeningeal enhancement, sagging brainstem, and epidural fluid collection.",
-      "Objective/Exam findings: Complete vital signs and focused physical examination required. Diagnostic workup tailored for Spontaneous Intracranial Hypotension CSF Leak.",
-      "Relevant background/PMH: Hypertension, mild dyslipidemia",
-      "Current medications: Lisinopril 10mg daily"
+      "Chief Complaint: severe headache for 5 days whenever she is upright, gone within minutes of lying flat",
+      "Key HPI features: 41F with 5 days of headache that comes on every time she sits or stands, up to 8/10, and fades within 2-3 minutes and is gone within 10 minutes of lying flat. It built up over a few hours from a dull ache, is worst at the back of the head and neck, and spreads to both temples. Coughing and walking make it worse; she wakes free of pain. When upright she has a stiff neck, mild nausea, light sensitivity, slightly blurry vision, and muffled ears. No fever, weakness, confusion, double vision, or injury. No lumbar puncture, epidural, or spine surgery ever. Ibuprofen and acetaminophen do not help. No aspirin or blood thinners.",
+      "Objective/Exam findings: Vitals normal: BP 126/80, HR 72, temperature 36.7 C. Comfortable lying flat, distressed on sitting up; standing brings the headache back at once. Discs sharp, pupils and eye movements normal, cranial nerves intact. Mild stiffness at the end of neck flexion, Kernig and Brudzinski negative; tender neck muscles. Strength 5/5, sensation normal, reflexes 2+, steady gait. MRI brain and spine with contrast: smooth diffuse enhancement of the dura, sagging of the brainstem, and a spinal epidural fluid collection.",
+      "Relevant background/PMH: Hypertension and mildly high cholesterol for a few years; no surgery; no allergies",
+      "Current medications: Lisinopril 10 mg daily, multivitamin; ibuprofen and acetaminophen a few times a day since the headache began"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Spontaneous Intracranial Hypotension (CSF Leak).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Post-lumbar puncture headache without completing a comprehensive diagnostic workup."
+      "\"A headache on standing is dehydration.\" Five days with a stiff neck and muffled ears needs an MRI.",
+      "\"Dural enhancement means meningitis or cancer.\" Smooth, even enhancement with brain sagging means low pressure.",
+      "\"A subdural collection here must be drained.\" First close the leak; drainage alone can make the sagging worse.",
+      "\"Caffeine and rest cure it.\" They ease symptoms; do not wait longer than 2 weeks for a patch."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as progressive worsening despite lying flat, which could suggest a subdural hematoma complication."
+      "Doing a lumbar puncture to prove low pressure after a typical MRI.",
+      "Missing a change from postural to constant headache, which can mean subdural bleeding or a venous clot.",
+      "Placing a blood patch in a patient with fever, infection, or a blood thinner.",
+      "Labeling her with migraine or anxiety and only giving painkillers."
     ],
     "management_principles": [
-      "Evidence-based diagnostic and therapeutic protocol for Spontaneous Intracranial Hypotension CSF Leak",
-      "Refer to specialty team and provide comprehensive patient counseling",
-      "Assess clinical stability, monitor vital parameters, and perform targeted diagnostic investigations.",
-      "Implement targeted therapeutic interventions per evidence-based clinical practice guidelines."
+      "Contrast MRI of the brain and whole spine confirms it; no lumbar puncture for pressure.",
+      "Rest flat, fluids, and brief caffeine only until an epidural blood patch of 20-40 mL, within 2 weeks of onset.",
+      "Flat for 24-72 hours after the patch; no straining for 4-6 weeks.",
+      "Review at 10-14 days; repeat patch at 2-4 weeks, then myelography and targeted treatment.",
+      "Emergency care for constant headache, drowsiness, or seizure."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "After a recent lumbar puncture or epidural, the diagnosis is post-dural puncture headache, treated with a smaller patch near that level.",
+      "A brain venous clot needs anticoagulation together with treatment of the leak.",
+      "A fast rise in heart rate on standing with a normal MRI suggests postural tachycardia syndrome."
     ],
     "source_refs": [
       {
@@ -66,27 +68,33 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Spontaneous Intracranial Hypotension CSF Leak: severe orthostatic headache that completely vanishes within minutes of lying flat. 41F presenting with severe positional headache when standing, neck stiffness, and MRI showing diffuse pachymeningeal enhancement, sagging brainstem, and epidural fluid collection.",
-    "objective": "Complete vital signs and focused physical examination required. Diagnostic workup tailored for Spontaneous Intracranial Hypotension CSF Leak.",
-    "assessment": "Clinical presentation highly suggestive of Spontaneous Intracranial Hypotension CSF Leak.",
-    "plan": "Evidence-based diagnostic and therapeutic protocol for Spontaneous Intracranial Hypotension CSF Leak. Refer to specialty team and provide comprehensive patient counseling."
+    "subjective": "41F with 5 days of headache only when upright, up to 8/10, gone within 10 minutes of lying flat, with stiff neck, nausea, blurry vision, and muffled ears when standing. No trauma and no spinal procedure. No fever or weakness. Painkillers do not help. Thinks it is dehydration and a strained neck; fears a tumor; wants to be on her feet again.",
+    "objective": "Vitals normal: BP 126/80, HR 72, temperature 36.7 C. Comfortable lying flat, distressed on sitting up; standing brings the headache back at once. Discs sharp, pupils and eye movements normal, cranial nerves intact. Mild stiffness at the end of neck flexion, Kernig and Brudzinski negative; tender neck muscles. Strength 5/5, sensation normal, reflexes 2+, steady gait. MRI brain and spine with contrast: smooth diffuse enhancement of the dura, sagging of the brainstem, and a spinal epidural fluid collection.",
+    "assessment": "Spontaneous intracranial hypotension from a spinal fluid leak: typical headache on standing, no spinal puncture, and MRI showing a sagging brain with spinal epidural fluid. The even enhancement of the dura comes from low pressure, not from infection or tumor. Fever is absent and she is alert, so meningitis is unlikely. Complications to look for are subdural bleeding and a clot in a brain vein. Postural tachycardia can mimic it; heart rate and BP standing were not recorded.",
+    "plan": "1. Neurology review now and referral to a team that does epidural blood patches, for treatment within days and no later than 2 weeks after the headache began. 2. Ask radiology to check the MRI for subdural fluid or blood, a clot in the venous sinuses, and the levels of the spinal fluid collection. The collection does not always mark the exact hole. 3. No lumbar puncture to measure pressure: the MRI has answered the question and another hole can make the leak worse. 4. Until the patch: lie flat as much as she needs, drink normally, stool softener if constipated, avoid lifting, straining, and twisting. An abdominal binder may help. Move the legs often; ask about clot risk. 5. Acetaminophen 1,000 mg every 8 hours as needed, at most 3 g a day. Caffeine, for example one cup of coffee in the morning, for a few days only; it does not close the leak, and it can raise BP and disturb sleep. Stop ibuprofen before the patch as the procedure team advises. 6. Lying and standing BP and heart rate for 10 minutes, to check for postural tachycardia and too much effect of lisinopril. 7. Lumbar epidural blood patch without a fixed target: 20-40 mL of her own blood, slowly, stopping for strong back pain. Before it: CBC, platelets, PT/INR, no infection, no blood thinner, pregnancy test by local rule. Explain back pain, infection, nerve injury, and that about 1 in 3 need more treatment. 8. After the patch: watch lying flat for at least 2 hours with leg strength and bladder checks, lie flat as much as possible for 24-72 hours, and avoid heavy lifting and straining for 4-6 weeks. No driving home herself. 9. Rebound headache: worse lying down, better upright, often behind the eyes. It usually settles; raise the head of the bed and call. The specialist may add acetazolamide if severe; check her discs. 10. Clinic at 10-14 days. If not better, repeat the patch 2-4 weeks after the first. If that fails: dynamic CT or digital subtraction myelography to find the leak, then a targeted patch, fibrin glue, vein embolization for a CSF-venous fistula, or surgery. 11. Ask about loose joints, unusual tallness, lens problems, and aneurysm in the family (Marfan or Ehlers-Danlos); refer to genetics if present. 12. Emergency department for a headache that no longer improves lying down, drowsiness, confusion, vomiting, seizure, weakness, or fever. Tell her: 'This is a leak of the fluid around the spine, not a brain tumor. Most people get better with a blood patch.'"
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Spontaneous Intracranial Hypotension CSF Leak",
-    "Formulate prioritized differential diagnosis for severe orthostatic headache that completely vanishes within minutes of lying flat",
-    "Select appropriate laboratory and imaging studies for neurosurgery",
-    "Implement evidence-based acute and long-term management strategies"
+    "Recognize spontaneous intracranial hypotension from headache on standing without a spinal puncture",
+    "Choose contrast MRI of brain and spine and avoid a lumbar puncture",
+    "Explain an epidural blood patch, its risks, and aftercare in plain words",
+    "Identify subdural bleeding, venous clot, and rebound headache"
   ],
   "teaching": {
     "diagnosis": "Spontaneous Intracranial Hypotension (CSF Leak)",
     "one_liner": "A leak of cerebrospinal fluid, often from a small tear in the spinal dura, causes a distinctive headache that is severe when upright but vanishes within minutes of lying flat, because the brain literally 'sags' when CSF volume drops.",
     "differentials": [
-      "Post-lumbar puncture headache",
+      "Post-dural puncture headache (needs a recent puncture)",
+      "Postural tachycardia syndrome",
+      "Cerebral venous thrombosis",
       "Migraine",
-      "Cervicogenic headache"
+      "Cervicogenic headache",
+      "Meningitis"
     ],
     "red_flags": [
-      "Progressive worsening despite lying flat, which could suggest a subdural hematoma complication"
+      "Headache no longer relieved by lying flat — subdural hematoma or venous clot",
+      "Drowsiness or confusion — severe brain sagging or bleeding; emergency",
+      "Leg weakness, numbness, or trouble passing urine after a blood patch — pressure on the nerve roots",
+      "Fever with neck stiffness — meningitis"
     ],
     "must_ask": [
       {
@@ -131,6 +139,218 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "126/80",
+      "hr": 72,
+      "rr": 14,
+      "spo2": 99,
+      "temp_c": 36.7
+    },
+    "history": [
+      {
+        "answer": "Whenever I stand up or sit upright, I get this terrible, throbbing headache, but it completely goes away within minutes when I lie flat.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "It started about five days ago as a dull ache, and over the course of a few hours, it became this intense headache that strikes every time I stand up.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "It happens continuously every single day whenever I am upright. I used to get an occasional mild tension headache, but I have never felt anything like this before.",
+        "topic": "Frequency and past headache history"
+      },
+      {
+        "answer": "It hurts all over the back of my head and neck, and then spreads forward to both temples.",
+        "topic": "Location of headache"
+      },
+      {
+        "answer": "It feels like a heavy, pulling, throbbing pressure. When I am standing on my feet, it reaches about an 8 out of 10 in severity.",
+        "topic": "Pain quality and severity"
+      },
+      {
+        "answer": "The headache stays the entire time I am upright and gets heavier through the day, but after a night of sleeping flat in bed, I wake up completely free of pain.",
+        "topic": "Daily timing and diurnal variation"
+      },
+      {
+        "answer": "Standing up, walking around, and coughing make it unbearable, but lying down completely flat relieves it completely.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "Once my head is completely flat on a pillow, the pain starts fading within two or three minutes and is totally gone within ten minutes.",
+        "topic": "Time to pain relief"
+      },
+      {
+        "answer": "No, I have not had any flashing lights, blind spots, zigzag patterns, or tingling sensations before it starts.",
+        "topic": "Aura symptoms"
+      },
+      {
+        "answer": "I get a bit nauseated and sensitive to bright lights when the headache is severe, but I have not thrown up.",
+        "topic": "Nausea and sensory sensitivity"
+      },
+      {
+        "answer": "No, my eyes do not tear up or get red, and I do not have a runny or stuffy nose.",
+        "topic": "Eye tearing and nasal symptoms"
+      },
+      {
+        "answer": "I have not had any fever, chills, or skin rashes at all.",
+        "topic": "Fever and rash"
+      },
+      {
+        "answer": "Yes, the back of my neck feels very stiff and tight whenever I am upright, but it loosens up as soon as I lie down flat.",
+        "topic": "Neck symptoms"
+      },
+      {
+        "answer": "No, I do not have any weakness in my arms or legs, and no numbness or tingling anywhere.",
+        "topic": "Weakness and numbness"
+      },
+      {
+        "answer": "No, my speech has been totally clear, and I have not had any confusion or seizures.",
+        "topic": "Speech and alertness"
+      },
+      {
+        "answer": "My vision gets slightly blurry and my ears feel muffled or full when I stand, but I do not have double vision or hearing loss.",
+        "topic": "Vision and hearing changes"
+      },
+      {
+        "answer": "No, I have not bumped my head, fallen, or had any physical trauma recently.",
+        "topic": "Head or neck injury"
+      },
+      {
+        "answer": "I tried taking ibuprofen and acetaminophen a couple of times each day, but neither of them helped while I was standing.",
+        "topic": "Pain medication response"
+      },
+      {
+        "answer": "There are no triggers like stress, certain foods, or missed sleep; the only trigger is sitting up or standing on my feet.",
+        "topic": "Headache triggers"
+      },
+      {
+        "answer": "No, I have never had a spinal tap, an epidural injection, or any kind of back or neck surgery in my life.",
+        "topic": "Prior spinal procedures"
+      },
+      {
+        "answer": "This positional headache has been going on continuously for the past five days.",
+        "topic": "Total duration of illness"
+      },
+      {
+        "answer": "I have high blood pressure and take a blood pressure pill every morning, but I do not take aspirin or any blood thinners.",
+        "topic": "Blood pressure and blood thinners"
+      },
+      {
+        "answer": "No one else at home has a headache, and our home heating is modern and working properly.",
+        "topic": "Household symptoms and carbon monoxide"
+      },
+      {
+        "answer": "No, I have never had cancer, and I have no immune problems or immune-suppressing medications.",
+        "topic": "Cancer and immune history"
+      },
+      {
+        "answer": "I thought I was just severely dehydrated and had a strained neck muscle pulling on my head whenever I stand up.",
+        "topic": "Suspected cause"
+      },
+      {
+        "answer": "I'm worried sick that there is a tumor in my brain and that I won't be able to get out of bed to look after my daughter.",
+        "topic": "Fears and complications"
+      },
+      {
+        "answer": "I want an answer as to why this only hits me when I stand up, and some treatment so I can be on my feet again today.",
+        "topic": "Expectations for visit"
+      },
+      {
+        "answer": "I was diagnosed with high blood pressure and mild high cholesterol a few years ago.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and I have never stayed overnight in a hospital.",
+        "topic": "Past surgeries and hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams once a day every morning, plus an over-the-counter daily multivitamin. Since the headache began I have also taken ibuprofen and acetaminophen a few times a day.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "No, I do not have any allergies to medications, foods, or latex.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "No, I have never smoked cigarettes or used any nicotine products.",
+        "topic": "Tobacco and smoking history"
+      },
+      {
+        "answer": "I drink socially on occasion, maybe one glass of wine a couple of times a month, but I have not had any alcohol since this started.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an accountant and live with my husband and teenage daughter in an apartment.",
+        "topic": "Occupation and home life"
+      },
+      {
+        "answer": "My mother has high blood pressure, but no one in my family has had brain aneurysms, migraines, or any neurological disorders.",
+        "topic": "Family medical history"
+      },
+      {
+        "answer": "My last menstrual period started two weeks ago and my cycles are normal and regular. My husband had a vasectomy, and there is no chance that I am pregnant.",
+        "topic": "Menstrual and pregnancy history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure is 126/80 mmHg, pulse 72 beats per minute, respirations 14 breaths per minute, temperature 36.7 degrees Celsius, and oxygen saturation 99% on ambient air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Alert and comfortable while lying flat on the examination table, but displays noticeable distress and grimacing when asked to sit up.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Pupils are equal, round, and reactive to light, extraocular movements are full without nystagmus, and fundoscopy demonstrates sharp optic disc margins without papilledema.",
+        "maneuver": "eye_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No tenderness on palpation of the frontal or maxillary sinuses, and temporal arteries are soft and non-tender with normal pulses and no bruits.",
+        "maneuver": "sinus_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Mild resistance and pain on passive terminal neck flexion, with negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "pain"
+      },
+      {
+        "finding": "Mild tenderness and spasm in the posterior cervical paraspinal muscles without focal midline cervical or thoracic spine bony tenderness.",
+        "maneuver": "spine_exam",
+        "response": "pain"
+      },
+      {
+        "finding": "Cranial nerves II through XII are grossly intact with symmetric facial sensation, normal palate elevation, and symmetric shoulder shrug.",
+        "maneuver": "cranial_nerves",
+        "response": "none"
+      },
+      {
+        "finding": "Normal muscle bulk and tone, with 5/5 motor strength in all major muscle groups of the bilateral upper and lower extremities.",
+        "maneuver": "motor_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Intact light touch, pinprick, and vibration sensation symmetrically throughout all dermatomes.",
+        "maneuver": "sensory_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Deep tendon reflexes are 2+ and symmetric at the biceps, triceps, patellar, and Achilles tendons; plantar responses are flexor bilaterally.",
+        "maneuver": "reflexes",
+        "response": "none"
+      },
+      {
+        "finding": "Finger-to-nose and heel-to-shin testing are intact without dysmetria, and gait is steady without ataxia, though standing promptly reproduces her severe headache.",
+        "maneuver": "coordination_gait",
+        "response": "pain"
       }
     ]
   }

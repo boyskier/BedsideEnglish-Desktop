@@ -7,11 +7,11 @@
   "age": 50,
   "gender": "male",
   "chief_complaint": "fever, chest pain, and coughing up blood in leukemia patient during prolonged low white cell count",
-  "hpi_details": "50M with AML undergoing induction chemotherapy with prolonged neutropenia presenting with pleuritic chest pain, hemoptysis, and halo sign / crescent sign on chest CT. Serum galactomannan positive.",
-  "ideas": "thinks this is related to invasive pulmonary aspergillosis in neutropenia",
-  "concerns": "worried about serious complications and prolonged illness",
-  "expectations": "wants diagnostic certainty and immediate evidence-based management",
-  "pmh": "Hypertension, mild dyslipidemia",
+  "hpi_details": "50M with acute myeloid leukemia (AML) diagnosed last month, who finished induction chemotherapy 2 weeks ago and still has almost no white cells. For 3 days: constant fever around 39°C with shaking chills, dry cough, and sharp right-sided chest pain that is worse on deep breaths and coughing. Since yesterday he coughs up bright red blood, about a teaspoon each time. Short of breath walking across the room. Drenching night sweats and 3 kg weight loss since chemotherapy began. Acetaminophen hardly helps. No rash, headache, or sick contacts.",
+  "ideas": "He thinks the intense chemotherapy treatments damaged his lung tissue or that he picked up a regular chest cold from a visitor.",
+  "concerns": "He is worried that coughing up blood means his leukemia has spread to his lungs and his cancer treatment is failing.",
+  "expectations": "He hopes to get a chest X-ray and medicine to stop the bleeding so his upcoming chemotherapy cycle will not be delayed.",
+  "pmh": "Acute myeloid leukemia diagnosed last month, induction chemotherapy finished 2 weeks ago; hypertension, mild dyslipidemia",
   "medications": "Lisinopril 10mg daily",
   "social_hx": "Non-smoker, social drinker, employed full-time",
   "available_results": [
@@ -31,41 +31,44 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Invasive Pulmonary Aspergillosis (in neutropenia) evaluation and management",
+    "topic": "Suspected Invasive Pulmonary Aspergillosis (in neutropenia) evaluation and management",
     "core_concepts": [
-      "Prompt recognition and structured assessment of Invasive Pulmonary Aspergillosis (in neutropenia) is essential for guiding targeted diagnostic workup and clinical decision-making.",
-      "A thorough clinical history, baseline risk assessment, and targeted objective testing must be synthesized rather than relying on any single symptom in isolation.",
-      "Standard management emphasizes immediate targeted antifungal therapy with IV voriconazole while correcting severe thrombocytopenia before any invasive procedures, given the risk of life-threatening hemoptysis, adapted to individual patient risk factors and clinical severity.",
-      "Diagnostic workup and therapeutic decisions should adhere to established clinical guidelines while accounting for patient-specific comorbidities."
+      "Neutrophils normally kill mold. The risk is highest when the count stays below 500/uL for more than 10 days.",
+      "The mold grows into blood vessels. This causes dead lung tissue, chest pain, and bleeding.",
+      "The halo sign is early bleeding around the nodule. The air-crescent sign comes later, when neutrophils recover.",
+      "Galactomannan is a blood or lavage test for Aspergillus. Mold-active drugs can make it falsely negative."
     ],
     "diagnostic_clues": [
       "Chief Complaint: fever, chest pain, and coughing up blood in leukemia patient during prolonged low white cell count",
-      "Key HPI features: 50M with AML undergoing induction chemotherapy with prolonged neutropenia presenting with pleuritic chest pain, hemoptysis, and halo sign / crescent sign on chest CT. Serum galactomannan positive.",
-      "Objective/Exam findings: Vitals: Temp 39.2C, HR 112, BP 108/68, RR 24, SpO2 91% on room air. Decreased breath sounds and dullness at the right lower lung field, pallor, pleuritic chest wall tenderness; no rash or lymphadenopathy. Bloods: Absolute neutrophil count < 100 /uL (severe, prolonged neutropenia from AML induction), Platelets 18,000 /uL, Serum galactomannan index 1.8 (positive, threshold > 0.5), (1,3)-beta-D-glucan elevated. Chest CT shows a right upper lobe nodule with a surrounding ground-glass halo (halo sign).",
-      "Relevant background/PMH: Hypertension, mild dyslipidemia",
+      "Key HPI features: 50M with acute myeloid leukemia (AML) diagnosed last month, who finished induction chemotherapy 2 weeks ago and still has almost no white cells. For 3 days: constant fever around 39°C with shaking chills, dry cough, and sharp right-sided chest pain that is worse on deep breaths and coughing. Since yesterday he coughs up bright red blood, about a teaspoon each time. Short of breath walking across the room. Drenching night sweats and 3 kg weight loss since chemotherapy began. Acetaminophen hardly helps. No rash, headache, or sick contacts.",
+      "Objective/Exam findings: Temperature 39.2°C, HR 112, BP 108/68, RR 24, SpO2 91% on room air. Marked pallor, dry mouth. Tender right front chest wall with splinting; dullness, decreased breath sounds, and faint crackles over the right upper lung field. No rash, petechiae, or black skin lesions. Neck supple. Absolute neutrophil count below 100/uL, platelets 18,000/uL. Serum galactomannan index 1.8 (positive above 0.5); beta-D-glucan raised. Chest CT: right upper lobe nodule with a surrounding ground-glass halo.",
+      "Relevant background/PMH: Acute myeloid leukemia diagnosed last month, induction chemotherapy finished 2 weeks ago; hypertension, mild dyslipidemia",
       "Current medications: Lisinopril 10mg daily"
     ],
     "common_misconceptions": [
-      "Assuming that an atypical or mild presentation rules out Invasive Pulmonary Aspergillosis (in neutropenia).",
-      "Relying solely on a single normal laboratory value or imaging result to prematurely exclude pathology.",
-      "Equating temporary symptomatic relief with full resolution of the underlying condition without completing standard evaluation.",
-      "Misattributing symptoms exclusively to Bacterial pneumonia without completing a comprehensive diagnostic workup."
+      "\"The halo sign is found only in aspergillosis.\" Mucormycosis, septic emboli, and bleeding can cause it too.",
+      "\"A larger lesion in the first week means treatment has failed.\" It often grows at first, even with good treatment.",
+      "\"Recovering neutrophils end the danger.\" Lung bleeding is most common at that time.",
+      "\"An antifungal is enough.\" Neutropenic fever always needs antibacterial treatment as well."
     ],
     "dangerous_errors": [
-      "Failing to recognize red-flag features and delaying urgent escalation or emergency intervention.",
-      "Prematurely discharging or reassuring the patient before completing appropriate diagnostic assessment.",
-      "Initiating empirical treatment without considering major patient contraindications or drug interactions.",
-      "Ignoring critical warning signs such as: Hemoptysis in a neutropenic patient — high risk of massive pulmonary hemorrhage."
+      "Giving voriconazole but no antipseudomonal antibiotic.",
+      "Waiting for a culture or biopsy before the antifungal.",
+      "Bronchoscopy or biopsy with platelets of 18,000/uL and no transfusion.",
+      "Not checking interactions and QT interval with leukemia drugs.",
+      "Sending him for an X-ray only and calling it a chest cold."
     ],
     "management_principles": [
-      "Start immediate targeted antifungal therapy with IV Voriconazole (6 mg/kg IV q12h x2 loading doses, then 4 mg/kg IV q12h maintenance) as first-line treatment for invasive pulmonary aspergillosis",
-      "Transfuse platelets to keep the count above 50,000 /uL given active hemoptysis and severe thrombocytopenia, and hold any antiplatelet/anticoagulant agents, before considering bronchoscopy or biopsy",
-      "Consider adjunctive G-CSF (filgrastim) to hasten neutrophil recovery, since resolution of neutropenia is a key determinant of outcome",
-      "Monitor closely for massive hemoptysis; have interventional radiology (bronchial artery embolization) on standby, and obtain early pulmonology/hematology co-management"
+      "Cefepime 2 g IV every 8 hours plus vancomycin within 60 minutes, after blood cultures.",
+      "Voriconazole 6 mg/kg IV every 12 hours for 2 doses, then 4 mg/kg every 12 hours, with a trough level after 4-7 days.",
+      "Platelets above 50,000/uL while bleeding, and an embolization plan for massive hemoptysis.",
+      "Repeat CT after about 2 weeks; treat for at least 6-12 weeks.",
+      "Hematology decides about filgrastim and the next chemotherapy."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "If mucormycosis is possible, or he had mold-active prevention, liposomal amphotericin B is safer than voriconazole.",
+      "Isavuconazole shortens the QT interval, so it can help when the QT is long; avoid it in familial short QT syndrome.",
+      "Aspergillosis does not spread from person to person; the special room protects him."
     ],
     "source_refs": [
       {
@@ -75,32 +78,35 @@
     ]
   },
   "reference_soap": {
-    "subjective": "Patient presenting with symptoms of Invasive Pulmonary Aspergillosis in Neutropenia: fever, chest pain, and coughing up blood in leukemia patient during prolonged low white cell count. 50M with AML undergoing induction chemotherapy with prolonged neutropenia presenting with pleuritic chest pain, hemoptysis, and halo sign / crescent sign on chest CT. Serum galactomannan positive.",
-    "objective": "Vitals: Temp 39.2C, HR 112, BP 108/68, RR 24, SpO2 91% on room air. Decreased breath sounds and dullness at the right lower lung field, pallor, pleuritic chest wall tenderness; no rash or lymphadenopathy. Bloods: Absolute neutrophil count < 100 /uL (severe, prolonged neutropenia from AML induction), Platelets 18,000 /uL, Serum galactomannan index 1.8 (positive, threshold > 0.5), (1,3)-beta-D-glucan elevated. Chest CT shows a right upper lobe nodule with a surrounding ground-glass halo (halo sign).",
-    "assessment": "Invasive pulmonary aspergillosis in a severely neutropenic AML patient (halo sign on CT, positive serum galactomannan), with hemoptysis compounded by chemotherapy-induced thrombocytopenia.",
-    "plan": "1. Start immediate targeted antifungal therapy with IV Voriconazole (6 mg/kg IV q12h x2 loading doses, then 4 mg/kg IV q12h maintenance) as first-line treatment for invasive pulmonary aspergillosis. 2. Transfuse platelets to keep the count above 50,000 /uL given active hemoptysis and severe thrombocytopenia, and hold any antiplatelet/anticoagulant agents, before considering bronchoscopy or biopsy. 3. Consider adjunctive G-CSF (filgrastim) to hasten neutrophil recovery, since resolution of neutropenia is a key determinant of outcome. 4. Monitor closely for massive hemoptysis; have interventional radiology (bronchial artery embolization) on standby, and obtain early pulmonology/hematology co-management."
+    "subjective": "50M with AML, 2 weeks after the end of induction chemotherapy. Three days of constant fever near 39°C with shaking chills, cough, and sharp right-sided chest pain worse with deep breaths; since yesterday bright red blood, about a teaspoon each time. Breathless walking across a room. Night sweats and 3 kg weight loss since starting chemotherapy. No headache, rash, urinary or bowel symptoms, travel, or sick contacts. Takes lisinopril 10 mg daily; no known allergies. Never smoked. Fears that leukemia has spread to his lungs; hopes for an X-ray, medicine to stop the bleeding, and no delay of chemotherapy.",
+    "objective": "Temperature 39.2°C, HR 112, BP 108/68, RR 24, SpO2 91% on room air. Marked pallor, dry mouth. Tender right front chest wall with splinting; dullness, decreased breath sounds, and faint crackles over the right upper lung field. No rash, petechiae, or black skin lesions. Neck supple. Absolute neutrophil count below 100/uL, platelets 18,000/uL. Serum galactomannan index 1.8 (positive above 0.5); beta-D-glucan raised. Chest CT: right upper lobe nodule with a surrounding ground-glass halo.",
+    "assessment": "Suspected invasive pulmonary aspergillosis: prolonged severe neutropenia after AML induction, a nodule with a halo sign, and a positive serum galactomannan. This meets the usual definition of 'probable' disease, and treatment must start now. He also has neutropenic fever with low oxygen, so bacterial pneumonia and sepsis must be treated at the same time. Hemoptysis with platelets of 18,000/uL can become massive, also when the neutrophils recover. DDx: mucormycosis, bacterial pneumonia (Pseudomonas, Staphylococcus aureus), septic emboli, lung bleeding from low platelets, leukemia in the lung (less likely).",
+    "plan": "1. Admit to a high-dependency bed in a single room with filtered air. Oxygen to keep SpO2 at 92% or higher. Two sets of blood cultures (one from each lumen of any central line), lactate, and first antibiotics within 60 minutes. 2. Neutropenic fever cover now: cefepime 2 g IV every 8 hours, plus vancomycin because he has pneumonia with low oxygen; stop vancomycin after 48-72 hours if no resistant gram-positive bacteria are found. If BP falls below 90 systolic or lactate is 4 mmol/L or higher: crystalloid 30 mL/kg, change to meropenem, and call the ICU. 3. Antifungal today: voriconazole 6 mg/kg IV every 12 hours for 2 doses, then 4 mg/kg IV every 12 hours. Isavuconazole or posaconazole are alternatives. First ask Hematology which antifungal prevention he received: after a mold-active azole, or if mucormycosis is possible (sinus pain, black lesions, reversed halo), use liposomal amphotericin B 5 mg/kg IV daily. 4. Voriconazole safety: ECG today and again after loading, with potassium and magnesium kept normal because it lengthens the QT interval. Liver tests twice a week. Trough level after 4-7 days, target 1-5.5 mcg/mL. Pharmacist check of every drug, mainly midostaurin, venetoclax, vincristine, statins, and ondansetron. Warn him about blurred vision, seeing things, and sunburn. 5. Bleeding: irradiated platelets now, target above 50,000/uL while he is bleeding. No NSAIDs, anticoagulants, rectal temperature, or injections into muscle. Send clotting tests and a blood type and crossmatch. Red cells by hemoglobin. 6. Measure all the blood he coughs up. If it is more than about 100 mL in 24 hours, or oxygen falls: right side down, call the airway team, ICU, Interventional Radiology for bronchial artery embolization, and Thoracic Surgery. 7. Pulmonology and Infectious Diseases today. Bronchoscopy with galactomannan, Aspergillus and Mucorales PCR, and bacterial and fungal cultures when platelets and oxygen allow; do not delay treatment for it. Check for sinus or brain symptoms. 8. Hold lisinopril while he may be septic. Hematology decides about filgrastim and the date of the next chemotherapy. 9. Tell him: \"This looks like a mold infection in the lung. It is not the leukemia spreading. We are treating it now. Your next chemo may have to wait a little so that it is safe.\" 10. Repeat the CT after about 2 weeks, or at once if he gets worse. The lesion can look larger in the first week even when treatment works. Continue for at least 6-12 weeks and until neutrophils recover and the CT improves, with antifungal prevention during later chemotherapy. After discharge: Hematology within 1 week, and emergency care for any fever of 38.0°C or higher, or any blood."
   },
   "learning_objectives": [
-    "Recognize clinical features and diagnostic criteria of Invasive Pulmonary Aspergillosis in Neutropenia",
-    "Formulate prioritized differential diagnosis for fever, chest pain, and coughing up blood in leukemia patient during prolonged low white cell count",
-    "Select appropriate laboratory and imaging studies for infectious_disease",
-    "Implement evidence-based acute and long-term management strategies"
+    "Suspect mold infection when fever, chest pain, and hemoptysis appear during prolonged neutropenia",
+    "Treat neutropenic fever with an antipseudomonal antibiotic within 60 minutes and add voriconazole",
+    "Check voriconazole levels, ECG, liver tests, and interactions",
+    "Prepare for massive hemoptysis and explain the plan to a frightened patient"
   ],
   "teaching": {
-    "diagnosis": "Invasive Pulmonary Aspergillosis (in neutropenia)",
-    "one_liner": "A life-threatening fungal lung infection in a severely neutropenic patient, causing pleuritic chest pain and hemoptysis, diagnosed by a halo sign on CT and a positive serum galactomannan.",
+    "diagnosis": "Suspected Invasive Pulmonary Aspergillosis (in neutropenia)",
+    "one_liner": "A life-threatening mold infection of the lung in a patient with prolonged neutropenia, causing fever, sharp chest pain, and hemoptysis; a halo sign on CT with a positive galactomannan makes it very likely.",
     "differentials": [
       "Bacterial pneumonia",
       "Pulmonary hemorrhage from another cause",
       "Mucormycosis"
     ],
     "red_flags": [
-      "Hemoptysis in a neutropenic patient — high risk of massive pulmonary hemorrhage"
+      "Fever with neutrophils below 500/uL — emergency; antibiotics within 60 minutes",
+      "Hemoptysis with low platelets — risk of massive lung bleeding",
+      "Low oxygen, low blood pressure, or confusion — sepsis; ICU review",
+      "Face pain, black lesions in the nose or mouth, or a new neurologic sign — mucormycosis or spread to the brain"
     ],
     "must_ask": [
       {
         "objective": "Neutropenia context",
-        "say": "How long have you been neutropenic from your chemotherapy?",
+        "say": "When did you finish your chemotherapy, and what did they tell you about your white blood cell count?",
         "domains": [
           "pmh"
         ],
@@ -135,7 +141,7 @@
       },
       {
         "objective": "Fever",
-        "say": "Have you had a fever that hasn't responded to antibiotics?",
+        "say": "Have you had a fever, and did any medicine bring it down?",
         "domains": [
           "associated_symptoms"
         ],
@@ -150,6 +156,199 @@
         "domains": [
           "onset_duration"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "108/68",
+      "hr": 112,
+      "rr": 24,
+      "spo2": 91,
+      "temp_c": 39.2
+    },
+    "history": [
+      {
+        "answer": "I have a high fever and I'm coughing up blood. And my right chest... it really hurts when I breathe in.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "The fever started about three days ago and has stayed high ever since.",
+        "topic": "Fever onset and duration"
+      },
+      {
+        "answer": "It has stayed continuously high around 39 degrees, and I have been having severe shaking chills.",
+        "topic": "Fever pattern and chills"
+      },
+      {
+        "answer": "I took acetaminophen, but it barely brought the temperature down and the fever came right back.",
+        "topic": "Fever medications"
+      },
+      {
+        "answer": "Sharp. Like a knife, on the right side. It's worse when I breathe deep or cough.",
+        "topic": "Chest pain character"
+      },
+      {
+        "answer": "It started yesterday. Bright red. About a teaspoon each time.",
+        "topic": "Hemoptysis character"
+      },
+      {
+        "answer": "A dry cough for three days, until the blood came. I get short of breath just crossing the room.",
+        "topic": "Cough and shortness of breath"
+      },
+      {
+        "answer": "I have no burning when I urinate, no need to go frequently, and no flank pain.",
+        "topic": "Urinary symptoms"
+      },
+      {
+        "answer": "My stomach feels fine, with no abdominal pain, nausea, vomiting, or diarrhea.",
+        "topic": "Gastrointestinal symptoms"
+      },
+      {
+        "answer": "I do not have any severe headache, and my neck moves freely without stiffness.",
+        "topic": "Headache and neck stiffness"
+      },
+      {
+        "answer": "I have not seen any skin rashes, strange bug bites, or swollen joints.",
+        "topic": "Rashes or joint pain"
+      },
+      {
+        "answer": "I have had drenching night sweats over the past few nights and have lost around three kilograms since starting chemo.",
+        "topic": "Night sweats and weight loss"
+      },
+      {
+        "answer": "I have not noticed any lumps or swollen lymph nodes in my neck, armpits, or groin.",
+        "topic": "Swollen lymph nodes"
+      },
+      {
+        "answer": "I have not traveled anywhere recently, and I have stayed indoors away from woods, soil, or animals.",
+        "topic": "Travel and outdoor exposures"
+      },
+      {
+        "answer": "No one around me has been sick; my family wears masks and follows strict hygiene precautions.",
+        "topic": "Sick contacts"
+      },
+      {
+        "answer": "I have acute myeloid leukemia. I finished my first round of chemo two weeks ago. They told me my white count is almost zero.",
+        "topic": "Chemotherapy and neutropenia"
+      },
+      {
+        "answer": "I do not have any heart murmurs or artificial valves, and I have not had any dental procedures recently.",
+        "topic": "Heart disease or dental procedures"
+      },
+      {
+        "answer": "I have not started any new prescription medicines at home, just the treatments given in the hospital.",
+        "topic": "Recent new medications"
+      },
+      {
+        "answer": "I do not use any illicit drugs or needles, and I have only been sexually active with my wife.",
+        "topic": "High-risk exposures"
+      },
+      {
+        "answer": "I have had high blood pressure and mild high cholesterol for five years, in addition to the leukemia diagnosed last month.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries, and this leukemia treatment is my only hospital stay.",
+        "topic": "Past surgeries or hospitalizations"
+      },
+      {
+        "answer": "I take lisinopril 10 milligrams daily for my blood pressure.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known drug or food allergies.",
+        "topic": "Drug allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes or used any tobacco products.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only had a glass of beer socially in the past, but I have not had any alcohol since my leukemia diagnosis.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work in an office as an accountant, and I live in an apartment with my wife.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father had hypertension, but there is no family history of blood cancers or serious lung diseases.",
+        "topic": "Family history"
+      },
+      {
+        "answer": "I thought the chemo had irritated my lungs. Or maybe I caught a bad cold from a visitor.",
+        "topic": "Patient's ideas"
+      },
+      {
+        "answer": "The blood really scared me. I'm afraid the leukemia is in my lungs and the chemo isn't working.",
+        "topic": "Patient's concerns"
+      },
+      {
+        "answer": "I hope you can X-ray my chest and give me something to stop the bleeding. I don't want my next chemo delayed.",
+        "topic": "Patient's expectations"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 108/68 mmHg, pulse 112 bpm, temperature 39.2°C, respiratory rate 24 breaths/min, and oxygen saturation 91% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked conjunctival pallor bilaterally; sclerae are anicteric without injection.",
+        "maneuver": "conjunctiva_sclera",
+        "response": "none"
+      },
+      {
+        "finding": "Oral mucosa is pale and dry; posterior pharynx is clear without exudate, erythema, or ulceration.",
+        "maneuver": "nose_throat_exam",
+        "response": "none"
+      },
+      {
+        "finding": "No palpable cervical, supraclavicular, or submandibular lymphadenopathy.",
+        "maneuver": "neck_lymph_nodes",
+        "response": "none"
+      },
+      {
+        "finding": "Tenderness to palpation over the right anterior chest wall with associated respiratory splinting; no chest wall deformity or crepitus.",
+        "maneuver": "chest_inspection_palpation",
+        "response": "pain"
+      },
+      {
+        "finding": "Dullness to percussion over the right upper lung field; normal resonance over the rest of the right lung and the left lung.",
+        "maneuver": "lung_percussion",
+        "response": "none"
+      },
+      {
+        "finding": "Decreased breath sounds with faint inspiratory crackles over the right upper lung field; clear breath sounds elsewhere.",
+        "maneuver": "lung_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Tachycardic regular rhythm; normal S1 and S2 without murmurs, gallops, or pericardial friction rubs.",
+        "maneuver": "heart_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft, non-tender, and non-distended without hepatomegaly or splenomegaly.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No costovertebral angle tenderness on either side.",
+        "maneuver": "cva_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Marked generalized skin pallor without rash, petechiae, purpura, or necrotic eschars.",
+        "maneuver": "skin_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Supple neck with full active flexion; negative Kernig and Brudzinski signs.",
+        "maneuver": "meningeal_signs",
+        "response": "none"
       }
     ]
   }

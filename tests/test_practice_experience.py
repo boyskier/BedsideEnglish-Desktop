@@ -42,6 +42,38 @@ def test_set_experience_rejects_unknown_values(tmp_path, monkeypatch):
         set_experience("clinical_only")
 
 
+def test_korean_cpx_is_a_third_experience(tmp_path, monkeypatch):
+    """Android's ``PracticeExperience.KOREAN_CPX`` (stored as ``korean_cpx``)."""
+    _init_db(tmp_path, monkeypatch)
+    from app import practice_experience as pe
+
+    assert pe.KOREAN_CPX == "korean_cpx"
+    assert pe.EXPERIENCES == (pe.ALL_FEATURES, pe.EVERYDAY_ENGLISH, pe.KOREAN_CPX)
+    assert pe.is_korean_cpx() is False
+    pe.set_experience(pe.KOREAN_CPX)
+    assert pe.get_experience() == pe.KOREAN_CPX
+    assert pe.effective_experience() == pe.KOREAN_CPX
+    assert pe.is_korean_cpx() is True
+    # The Korean track is not the Everyday-only filter, and vice versa.
+    assert pe.is_everyday_only() is False
+    pe.set_experience(pe.EVERYDAY_ENGLISH)
+    assert pe.is_korean_cpx() is False
+
+
+def test_from_storage_forgives_case_and_whitespace_only():
+    """Mirrors ``PracticeExperience.fromStorage`` (golden: current_track_routing)."""
+    from app.practice_experience import from_storage
+
+    assert from_storage(None) is None
+    assert from_storage("all_features") == "all_features"
+    assert from_storage("everyday_english") == "everyday_english"
+    assert from_storage("korean_cpx") == "korean_cpx"
+    assert from_storage(" KOREAN_CPX ") == "korean_cpx"
+    assert from_storage("invalid") is None
+    assert from_storage("") is None
+    assert from_storage(1) is None
+
+
 # ── Entry ① — forced onboarding step wiring ─────────────────────────────────
 
 def test_language_step_is_no_longer_terminal_and_experience_step_follows():
@@ -167,18 +199,20 @@ def test_experience_cards_render_and_selecting_one_invokes_callback(tmp_path, mo
         _init_db(tmp_path, monkeypatch)
         from app.i18n import reset_for_tests
         from app.ui.practice_experience_widgets import build_experience_cards
-        from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH
+        from app.practice_experience import ALL_FEATURES, EVERYDAY_ENGLISH, KOREAN_CPX
         reset_for_tests("en")
 
         chosen = []
         wrap = build_experience_cards(root, chosen.append)
         root.update()
         cards = wrap.winfo_children()
-        assert len(cards) == 2
+        # The third card is the Korean CPX track (한국 의사국시 CPX).
+        assert len(cards) == 3
 
         cards[0].event_generate("<Button-1>")
         cards[1].event_generate("<Button-1>")
-        assert chosen == [ALL_FEATURES, EVERYDAY_ENGLISH]
+        cards[2].event_generate("<Button-1>")
+        assert chosen == [ALL_FEATURES, EVERYDAY_ENGLISH, KOREAN_CPX]
     finally:
         root.destroy()
 

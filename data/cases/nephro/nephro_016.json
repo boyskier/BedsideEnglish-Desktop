@@ -7,13 +7,13 @@
   "age": 45,
   "gender": "male",
   "chief_complaint": "sudden excruciating right flank pain",
-  "hpi_details": "45M presents with acute onset of severe, colicky right flank pain that radiates down to his right groin. The pain started 2 hours ago. He is pacing around the room unable to find a comfortable position. He has nausea and vomiting. He noticed his urine looked slightly pink this morning.",
+  "hpi_details": "45M with sudden, severe right flank pain that started 2 hours ago and reached its worst within minutes. It comes in waves, is 10/10, and moves to his right groin and testicle. No position helps and he keeps pacing. He has vomited twice. His urine looked pink this morning and he is passing urine often, without burning. No fever, chills, fainting, or chest pain. He is still passing gas and his bowels are normal. He took 2 ibuprofen tablets about 1 hour ago with no relief. This is his first episode. He drinks only about 1 cup of coffee and 1 glass of water a day. No aneurysm in the family.",
   "ideas": "thinks he has a kidney stone",
   "concerns": "terrified the pain will not stop",
   "expectations": "wants pain medication and a scan",
-  "pmh": "Gout",
-  "medications": "Allopurinol",
-  "social_hx": "Low water intake",
+  "pmh": "Gout for 3 years. No surgeries.",
+  "medications": "Allopurinol daily. Ibuprofen, 2 tablets about 1 hour before arrival.",
+  "social_hx": "Office accountant, lives with his wife and son. Drinks very little water. Never smoked. Rare beer.",
   "investigation_events": [
     {
       "id": "stat_renal_colic_workup",
@@ -27,10 +27,11 @@
     }
   ],
   "clinical_knowledge": {
-    "topic": "Nephrolithiasis (Kidney Stone)",
+    "topic": "Nephrolithiasis (Ureteral Colic) evaluation and management",
     "core_concepts": [
-      "Classic presentation is acute, severe, colicky flank pain radiating to the groin with hematuria.",
-      "Patients typically cannot sit still, differentiating it from peritonitis."
+      "Ureteral colic is sudden, severe pain that comes in waves and moves from the flank to the groin or testicle. Patients cannot keep still, unlike patients with peritonitis, who lie still.",
+      "Most stones under 5 mm at the bladder end of the ureter pass without a procedure. This stone is 4 mm and sits at the ureterovesical junction, which also explains his urinary frequency.",
+      "Gout, acidic urine, and low fluid intake favor uric acid stones, which can dissolve when the urine is made less acidic. Only analysis of the stone proves the type."
     ],
     "diagnostic_clues": [
       "Flank pain to groin",
@@ -38,17 +39,26 @@
       "Hematuria"
     ],
     "common_misconceptions": [
-      "Assuming all flank pain is pyelonephritis (which typically has fever)."
+      "\"All flank pain is pyelonephritis.\" Infection usually brings fever and white cells in the urine. He has neither.",
+      "\"Extra IV fluid flushes the stone out.\" It does not speed passage and can increase pain. Give fluid only to correct dehydration.",
+      "\"No blood in the urine rules out a stone.\" Some patients with a proven stone have a normal urinalysis, so imaging decides."
     ],
     "dangerous_errors": [
-      "Missing an infected stone (fever + stone), which is a urologic emergency."
+      "Sending home a patient with fever and an obstructing stone. This can become septic shock within hours and needs same-day drainage.",
+      "Giving ketorolac soon after ibuprofen, or before thinking about dehydration and kidney function. The two NSAIDs add up and can cause bleeding or kidney injury.",
+      "Assuming a first \"kidney stone\" in an older man without looking at the aorta. A leaking abdominal aortic aneurysm can cause the same flank pain."
     ],
     "management_principles": [
-      "Analgesia (NSAIDs/opioids), antiemetics, non-contrast CT abdomen/pelvis, urology consult if >10mm or infected."
+      "Give pain relief and an antiemetic first. Do not wait for the scan.",
+      "Check temperature, urinalysis, and creatinine in every patient. Infection, a single kidney, or kidney failure turns a stone into an emergency.",
+      "Confirm the size and position with low-dose non-contrast CT. Uncomplicated ureteral stones up to 10 mm can be observed at first.",
+      "Offer tamsulosin 0.4 mg daily for distal stones, with the clearest benefit at 5 to 10 mm.",
+      "Refer for stone removal if the stone has not passed after 4 to 6 weeks, or earlier if pain or kidney function worsens."
     ],
     "boundaries_and_exceptions": [
-      "Specific drug dosages, monitoring protocols, and referral criteria must be tailored to organ function, comorbidities, and local hospital pathways.",
-      "Atypical presentations in elderly, pediatric, or immunocompromised patients may require lower thresholds for inpatient monitoring and specialist consultation."
+      "In pregnancy, use ultrasound first and avoid NSAIDs.",
+      "If kidney function is reduced or he is dehydrated, avoid ketorolac and ibuprofen and use acetaminophen and an opioid.",
+      "With gout and stones, check urine pH before giving drugs that increase uric acid excretion, such as probenecid. They can cause new uric acid stones."
     ],
     "source_refs": [
       {
@@ -58,13 +68,16 @@
     ]
   },
   "reference_soap": {
-    "subjective": "45M with severe, colicky right flank pain radiating to groin, nausea, and hematuria.",
-    "objective": "Writhing in pain. Afebrile. Right CVA tenderness.",
-    "assessment": "Nephrolithiasis / Ureteral colic.",
-    "plan": "IV Toradol, Ondansetron. Non-contrast CT Abdomen/Pelvis. Urinalysis."
+    "subjective": "45M with 2 hours of sudden, colicky, 10/10 right flank pain moving to the right groin and testicle, with 2 episodes of vomiting, pink urine, and urinary frequency. No fever, chills, or dysuria. First episode. Gout for 3 years on allopurinol, low fluid intake. Took 2 ibuprofen tablets 1 hour ago without relief. No drug allergies.",
+    "objective": "BP 142/88 mmHg, HR 102/min, RR 20/min, temperature 36.8°C, SpO2 98% on room air. Sweating, pacing, in severe pain. Abdomen soft and non-tender with no guarding, pulsation, or bruit. Marked right costovertebral angle tenderness. Normal genital exam, no hernia. Femoral and pedal pulses equal. Urinalysis: 3+ blood, >50 RBC/hpf, no pyuria or nitrites. Non-contrast CT: 4 mm obstructing stone at the right ureterovesical junction with mild right hydroureteronephrosis.",
+    "assessment": "1. Right ureteral colic from a 4 mm obstructing stone at the ureterovesical junction, confirmed by CT, with mild hydroureteronephrosis. No fever and no pyuria or nitrites, so no sign of an infected obstructed kidney now. 2. Kidney function not yet known. 3. Likely causes: very low fluid intake; a uric acid stone is possible because of gout. 4. The CT and equal pulses argue against abdominal aortic aneurysm, and the normal genital exam argues against testicular torsion.",
+    "plan": "1. Treat pain now: acetaminophen 1 g IV and morphine 4 mg IV, repeated in small doses until the pain is controlled, with breathing, sedation, and SpO2 checks. 2. Do not give ketorolac on top of the ibuprofen he took 1 hour ago. When his next ibuprofen dose would be due, and if creatinine is normal and he is not dehydrated, ketorolac 15 mg IV can be used. Use one NSAID at a time, and ketorolac for no more than 5 days in total. 3. Ondansetron 4 mg IV for vomiting. Give IV fluid only to replace losses; extra fluid does not push the stone out. 4. Send creatinine, potassium, calcium, uric acid, and CBC now, and a urine culture. 5. Call urology immediately if he has fever, chills, infected urine, a single kidney, very little urine, a rising creatinine, or pain or vomiting that cannot be controlled. An infected obstructed kidney needs IV antibiotics and drainage by a stent or nephrostomy the same day, not a trial of waiting. 6. If pain is controlled, he can drink, and creatinine is normal, send him home: a 4 mm stone at the bladder end of the ureter usually passes on its own. 7. At home: ibuprofen 400 mg every 6 hours with food as needed if creatinine is normal, plus acetaminophen. Offer tamsulosin 0.4 mg once daily until the stone passes, for up to 4 weeks. Explain that the benefit is smaller for stones under 5 mm and that it can cause dizziness on standing. 8. Strain all urine and send the stone for analysis. Check urine pH. If it is uric acid, plan potassium citrate to keep urine pH at 6 to 6.5. 9. Prevention: drink enough, mostly water, to pass at least 2.5 L of urine a day. Continue allopurinol. 10. Clinic visit in 1 to 2 weeks with an ultrasound, to confirm that the stone has passed and the swelling of the kidney has gone. Use low-dose CT if CT is needed again. Refer to urology for stone removal if it has not passed after 4 to 6 weeks. 11. Tell him: return at once for fever or shaking chills, no urine, repeated vomiting, or pain that the tablets do not control."
   },
   "learning_objectives": [
-    "Recognize the clinical presentation of ureteral colic and appropriate initial imaging."
+    "Take a focused history of flank pain, including radiation, vomiting, fever, urine color, and pain medicines already taken.",
+    "Choose safe pain relief for ureteral colic when the patient has already taken an NSAID.",
+    "Recognize an infected obstructed kidney and explain why it needs same-day drainage.",
+    "Explain to the patient how a 4 mm stone usually passes, how to strain urine, and when to come back."
   ],
   "teaching": {
     "diagnosis": "Nephrolithiasis (Ureteral Colic)",
@@ -74,7 +87,10 @@
       "Abdominal aortic aneurysm rupture"
     ],
     "red_flags": [
-      "Fever with a stone (infected urolithiasis)"
+      "Fever, chills, or infected urine with an obstructing stone — infected obstructed kidney, needs same-day drainage",
+      "Very little or no urine, or a single kidney — risk of acute kidney failure",
+      "Low blood pressure, fainting, or a pulsating abdominal mass — possible ruptured abdominal aortic aneurysm",
+      "Pain or vomiting that cannot be controlled — needs admission and urology review"
     ],
     "must_ask": [
       {
@@ -134,6 +150,194 @@
           "nausea",
           "vomiting"
         ]
+      }
+    ]
+  },
+  "sp_script": {
+    "vitals": {
+      "bp": "142/88",
+      "hr": 102,
+      "rr": 20,
+      "spo2": 98,
+      "temp_c": 36.8
+    },
+    "history": [
+      {
+        "answer": "Doctor, please help me. My right side... it's killing me. It came on suddenly, and I can't get comfortable.",
+        "topic": "Opening statement"
+      },
+      {
+        "answer": "About two hours ago, out of the blue. Within minutes it was unbearable.",
+        "topic": "Onset and progression"
+      },
+      {
+        "answer": "Right here, in my right side and lower back. And it moves.",
+        "topic": "Pain location and shift"
+      },
+      {
+        "answer": "Yes, the pain shoots down from my right side straight into my right groin and towards my testicle.",
+        "topic": "Radiation of pain"
+      },
+      {
+        "answer": "Sharp, squeezing waves. Each one builds up for a few minutes.",
+        "topic": "Pain character"
+      },
+      {
+        "answer": "It is easily a ten out of ten. I have never felt pain this severe in my entire life.",
+        "topic": "Pain severity"
+      },
+      {
+        "answer": "Nothing relieves it at all, and moving or changing positions doesn't help. That's why I can't stop pacing around the room.",
+        "topic": "Aggravating and relieving factors"
+      },
+      {
+        "answer": "No, I have never experienced anything like this before. This is the very first time.",
+        "topic": "Prior similar episodes"
+      },
+      {
+        "answer": "I felt sick to my stomach as soon as the pain peaked, and I threw up clear fluid and stomach juices twice.",
+        "topic": "Nausea and vomiting"
+      },
+      {
+        "answer": "My bowel movements are normal. I went to the bathroom normally this morning with no diarrhea or blood, and I am still passing gas.",
+        "topic": "Bowel habits and stool"
+      },
+      {
+        "answer": "No, I haven't had any fever, chills, or shaking.",
+        "topic": "Fever and chills"
+      },
+      {
+        "answer": "No, my eyes look clear, and my stool has looked normal brown, not pale or white.",
+        "topic": "Jaundice and stool color changes"
+      },
+      {
+        "answer": "I noticed my urine had a distinct pink tint this morning, and I feel like I need to urinate frequently, but there is no burning.",
+        "topic": "Urinary symptoms and hematuria"
+      },
+      {
+        "answer": "No, I have not felt dizzy, faint, or passed out, just overwhelmed by the pain.",
+        "topic": "Dizziness and fainting"
+      },
+      {
+        "answer": "No chest pain, palpitations, or trouble catching my breath.",
+        "topic": "Chest pain and shortness of breath"
+      },
+      {
+        "answer": "I had a normal light dinner last night, nothing especially greasy, and I haven't had any alcohol to drink.",
+        "topic": "Recent diet and alcohol"
+      },
+      {
+        "answer": "I took two ibuprofen tablets about an hour ago, when it wouldn't stop. They didn't help at all.",
+        "topic": "Painkiller or aspirin use"
+      },
+      {
+        "answer": "No, I have never had an irregular heartbeat, atrial fibrillation, or any vascular problems.",
+        "topic": "Heart disease and vascular history"
+      },
+      {
+        "answer": "A coworker once had a kidney stone and said the pain was unbearable and radiated down low, so I wonder if I might have one.",
+        "topic": "Patient thought on cause"
+      },
+      {
+        "answer": "I am terrified that this pain isn't going to let up, because I genuinely cannot bear another hour of this.",
+        "topic": "Main worry or concern"
+      },
+      {
+        "answer": "I desperately need something strong to take away the pain, and I hope we can do a scan to see what is causing it.",
+        "topic": "Expectations for today"
+      },
+      {
+        "answer": "To be honest, I drink very little water during the day, usually just a cup of coffee in the morning and maybe one glass of water.",
+        "topic": "Daily fluid intake"
+      },
+      {
+        "answer": "I was diagnosed with gout three years ago, but I don't have high blood pressure, diabetes, or kidney trouble.",
+        "topic": "Past medical history"
+      },
+      {
+        "answer": "I have never had any surgeries or stayed overnight in a hospital.",
+        "topic": "Past surgical history"
+      },
+      {
+        "answer": "I take allopurinol daily for my gout prevention, and nothing else regularly.",
+        "topic": "Current medications"
+      },
+      {
+        "answer": "I do not have any known allergies to medicines, foods, or anything else.",
+        "topic": "Medication allergies"
+      },
+      {
+        "answer": "I have never smoked cigarettes.",
+        "topic": "Smoking history"
+      },
+      {
+        "answer": "I only drink an occasional beer maybe once or twice a month, none recently.",
+        "topic": "Alcohol consumption"
+      },
+      {
+        "answer": "I work as an accountant at an office desk, and I live with my wife and son.",
+        "topic": "Occupation and living situation"
+      },
+      {
+        "answer": "My father suffered from gout, but no one in my family has had kidney disease, stones, or an aneurysm.",
+        "topic": "Family medical history"
+      }
+    ],
+    "exam": [
+      {
+        "finding": "Blood pressure 142/88 mmHg, pulse 102 beats per minute, respiratory rate 20 breaths per minute, temperature 36.8°C, oxygen saturation 98% on room air.",
+        "maneuver": "vital_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Patient is visibly distressed, diaphoretic, and restlessly pacing and writhing, unable to find a comfortable position.",
+        "maneuver": "general_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is flat and non-distended without surgical scars, visible pulsations, or skin lesions.",
+        "maneuver": "abdominal_inspection",
+        "response": "none"
+      },
+      {
+        "finding": "Normoactive bowel sounds heard in all four quadrants; no renal artery or abdominal aortic bruits.",
+        "maneuver": "abdominal_auscultation",
+        "response": "none"
+      },
+      {
+        "finding": "Abdomen is soft and non-tender across all quadrants without involuntary guarding or abdominal wall rigidity.",
+        "maneuver": "abdominal_palpation",
+        "response": "none"
+      },
+      {
+        "finding": "No rebound tenderness elicited in any abdominal quadrant.",
+        "maneuver": "rebound_tenderness",
+        "response": "none"
+      },
+      {
+        "finding": "Negative Murphy sign with no tenderness or inspiratory pause on deep right upper quadrant palpation.",
+        "maneuver": "murphy_sign",
+        "response": "none"
+      },
+      {
+        "finding": "Negative McBurney point tenderness, negative Rovsing sign, and negative psoas and obturator signs.",
+        "maneuver": "appendicitis_signs",
+        "response": "none"
+      },
+      {
+        "finding": "Marked, sharp right costovertebral angle tenderness on gentle percussion; no left costovertebral angle tenderness.",
+        "maneuver": "cva_tenderness",
+        "response": "pain"
+      },
+      {
+        "finding": "Normal external genitalia without scrotal swelling, erythema, testicular tenderness, or inguinal hernia.",
+        "maneuver": "genital_exam",
+        "response": "none"
+      },
+      {
+        "finding": "Femoral and distal pedal pulses are strong, symmetrical, and equal bilaterally with no lower extremity edema.",
+        "maneuver": "peripheral_pulses",
+        "response": "none"
       }
     ]
   }
